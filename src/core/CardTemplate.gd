@@ -1610,6 +1610,22 @@ func move_to(targetHost: Node,
 		
 	if from_top_of_deck and to_discard:
 		scripting_bus.emit_signal_on_stack("card_discarded_from_top_of_deck", self,	self.last_move_result)
+
+	#the card was in play and isn't anymore (defeated, discarded, returned to
+	#hand or deck, removed from the game...), emitted once it is at its
+	#destination. card_leaves_play (check_death) comes before a defeat, for
+	#interrupts; card_left_play is for responses ("After a minion leaves
+	#play", The Raft)
+	if emit_signals and source_str.to_lower() == "board" \
+			and destination_str.to_lower() != "board":
+		scripting_bus.emit_signal_on_stack("card_left_play", self,
+				{
+					"destination": destination_str,
+					"source": source_str,
+					"source_grid": source_grid,
+					"tags": tags
+				}
+		)
 				
 	cfc.remove_ongoing_process(self)
 

@@ -3215,7 +3215,18 @@ func can_attack():
 	if get_property("cannot_attack", false):
 		return false
 	
-	return get_property("can_attack", false)
+	return get_can_action("attack")
+
+#can_attack / can_thwart / can_scheme are set from the card data at load
+#(CFControlExtended). A card that got its stats another way (facedown with
+#set_properties, saved facedown_properties, e.g. Ultron's drones) doesn't
+#have them: same rule, computed when read. An explicit value always wins
+func get_can_action(action: String) -> bool:
+	var explicit = get_property("can_" + action, null)
+	if explicit != null:
+		return bool(explicit)
+	return get_property("type_code", "") in CFConst.CHARACTER_CARD_TYPES \
+		and get_property(action, null) != null
 
 #returns the amount of healing that could happen for a given heal value
 func can_heal(value):

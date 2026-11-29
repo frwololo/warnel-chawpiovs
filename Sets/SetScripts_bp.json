@@ -8,6 +8,17 @@
 			],
 			"trigger": "self",
 			"is_optional_board": true,
+			"condition_board": {
+				"func_name": "count_cards",
+				"func_params": {
+					"subject": "boardseek",
+					"filter_state_seek": [
+						"group_upgrade_support_my_hero",
+						"upgrade",
+						"trait_black_panther"
+					]
+				}
+			},
 			"board": [
 				{
 					"name": "execute_scripts",
@@ -797,7 +808,11 @@
 	},
 	"The Raft": {
 		"response": {
-			"event_name": "card_leaves_play",
+			"event_name": "card_left_play",
+			"event_filters": {
+				"destination": "discard_villain"
+			},
+			"_comments": "after the minion left play and is in the encounter discard pile (not in the victory display, not dealt from here as an encounter card)",
 			"filter_state_trigger": [
 				"minion"
 			],

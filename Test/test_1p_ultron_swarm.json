@@ -1,0 +1,191 @@
+{
+	"_comments": "Bug: Swarm not triggering attack",
+	"init": {
+		"phase": "VILLAIN_DEAL_ENCOUNTER",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "She-Hulk"
+				}
+			}
+		],
+		"board": {
+			"deck_villain": [
+				{
+					"card": "Hydra Soldier"
+				},
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Advance"
+				},
+				{
+					"card": "Armored Guard"
+				},
+				{
+					"card": "Swarm Attack"
+				}
+			],
+			"villain": [
+				{
+					"card": "01134"
+				}
+			],
+			"schemes": [
+				{
+					"card": "Assault on NORAD",
+					"tokens": {
+						"threat": 2
+					}
+				}
+			],
+			"identity1": [
+				{
+					"card": "She-Hulk"
+				}
+			],
+			"deck1": [
+				{
+					"card": "the Power of Aggression"
+				},
+				{
+					"card": "Mockingbird"
+				},
+				{
+					"card": "Nick Fury"
+				},
+				{
+					"card": "Strength"
+				}
+			],
+			"enemies1": [
+				{
+					"card": "01027",
+					"facedown_properties": {
+						"_code": "01027",
+						"code": "01027",
+						"attack": 0,
+						"health": 0,
+						"scheme": 0,
+						"trait_drone": 1,
+						"type_code": "minion",
+						"shortname": "Drone"
+					}
+				}
+			],
+			"hand1": [
+				{
+					"card": "01056"
+				}
+			],
+			"villain_misc": [
+				{
+					"card": "Ultron Drones"
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "select",
+			"value": "cancel",
+			"_comments": "undefended attack"
+		},
+		{
+			"type": "other",
+			"value": "wait_for_player_turn"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "She-Hulk"
+				}
+			}
+		],
+		"board": {
+			"discard_villain": [
+				{
+					"card": "Swarm Attack"
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Hydra Soldier"
+				},
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Advance"
+				},
+				{
+					"card": "Armored Guard"
+				}
+			],
+			"villain": [
+				{
+					"card": "01134"
+				}
+			],
+			"schemes": [
+				{
+					"card": "Assault on NORAD",
+					"tokens": {
+						"threat": 2
+					}
+				}
+			],
+			"identity1": [
+				{
+					"card": "She-Hulk",
+					"tokens": {
+						"damage": 1
+					}
+				}
+			],
+			"deck1": [
+				{
+					"card": "the Power of Aggression"
+				},
+				{
+					"card": "Mockingbird"
+				},
+				{
+					"card": "Nick Fury"
+				},
+				{
+					"card": "Strength"
+				}
+			],
+			"enemies1": [
+				{
+					"card": "01027",
+					"facedown_properties": {
+						"_code": "01027",
+						"code": "01027",
+						"attack": 0,
+						"health": 0,
+						"scheme": 0,
+						"trait_drone": 1,
+						"type_code": "minion",
+						"shortname": "Drone"
+					}
+				}
+			],
+			"hand1": [
+				{
+					"card": "01056"
+				}
+			],
+			"villain_misc": [
+				{
+					"card": "Ultron Drones"
+				}
+			]
+		}
+	}
+}

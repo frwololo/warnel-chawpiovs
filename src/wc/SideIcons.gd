@@ -264,7 +264,12 @@ func display_icons():
 			if text:
 				text = str(text)
 			else:
-				var can = data_source.get_property("can_" + property, false) if typeof(property) == TYPE_STRING else false
+				var can = false
+				if typeof(property) == TYPE_STRING:
+					if property in ["attack", "thwart", "scheme"] and data_source.has_method("get_can_action"):
+						can = data_source.get_can_action(property)
+					else:
+						can = data_source.get_property("can_" + property, false)
 				text = "0" if can else "-"
 				
 			var label = get_node("label_" + icon)

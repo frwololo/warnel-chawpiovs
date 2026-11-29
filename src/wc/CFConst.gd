@@ -13,10 +13,10 @@ extends Reference
 # * FAILED is returned when the function failed to modify the card for some reason
 # * WAITING the function is waiting for something else to happen (in a different thread/coroutine, generally)
 enum ReturnCode {
-	OK,
-	CHANGED,
-	FAILED,
-	WAITING
+	OK,      #0
+	CHANGED, #1
+	FAILED,  #2
+	WAITING  #3
 }
 
 enum FLIP_STATUS {
@@ -306,6 +306,7 @@ const OPTIONAL_SIGNALS:= [
 
 	"card_exhausted",
 	"card_leaves_play",
+	"card_left_play",
 	"card_readied",
 	"character_dies",
 

@@ -131,6 +131,10 @@
 							]
 						}
 					}
+				},
+				{
+					"name": "shuffle_container",
+					"dest_container": "deck"
 				}
 			]
 		}
@@ -1210,7 +1214,7 @@
 					}
 				}
 			]
-		},	
+		},
 		"attach_upgrade_to_target": {
 			"__filter_state_subject__": [
 				{

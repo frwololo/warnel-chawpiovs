@@ -1431,10 +1431,8 @@
 		}
 	},
 	"Speed-Metal Alloy": {
-		"interrupt_enemy_attack_damage": {
-			"event_filters": {
-				"defender": "my_hero"
-			},
+		"interrupt_defender_chosen": {
+			"trigger": "my_hero",
 			"is_optional_board": true,
 			"board": [
 				{

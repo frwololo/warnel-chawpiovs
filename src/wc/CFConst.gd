@@ -956,7 +956,7 @@ const NOOB_SKIP_ANNOUNCE_STACK_EVENTS:= {
 		"move_to_player_zone": true,
 		"pre_receive_damage": true,		
 		"restore_scripts": true,			
-		"remove_script_override": true,
+		"remove_script_overrides": true,
 	}
 }
 const SKIP_ANNOUNCE_STACK_EVENTS:= {
@@ -987,7 +987,7 @@ const SKIP_ANNOUNCE_STACK_EVENTS:= {
 		"move_to_player_zone": true,
 		"pre_receive_damage": true,
 		"restore_scripts": true,				
-		"remove_script_override": true,
+		"remove_script_overrides": true,
 	}	
 }
 

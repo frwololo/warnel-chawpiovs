@@ -1794,16 +1794,9 @@ func host_card(script: ScriptTask) -> int:
 
 #skip_attach_rule: a task that attaches a card somewhere (host_card,
 #attach_to_card) wins over the attachment's own attach rule. The
-#attachment's "card_moved_to_board" script is replaced, for the time it is
-#being attached, by the same script without its own attach_to_card step (and
-#that step's "else" branch, for when there was nothing to attach to), followed
-#by a step restoring the original script. The rest of that script still runs,
-#on the host the card was given. Beetle attaching Cold as Ice: "Attach to the
-#minion with the highest base hit points and give that minion a tough status
-#card": Cold as Ice stays on Beetle, and Beetle gets the tough status.
+#attachment's "card_moved_to_board" script is replaced temporarily.
 static func skip_attach_rules(script: ScriptTask):
 	for subject in script.subjects:
-		var backup_script = subject.scripts.get("card_moved_to_board", null)
 		var replacement = { 
 			"trigger": "self",
 			"board" : [
@@ -1815,8 +1808,6 @@ static func skip_attach_rules(script: ScriptTask):
 			] 
 		}
 		subject.set_script_override("card_moved_to_board", replacement)
-		if subject.has_method("instance_scripts_changed"):
-			subject.instance_scripts_changed()
 
 func remove_script_overrides(script: ScriptTask) -> int:
 	var retcode: int = CFConst.ReturnCode.CHANGED
@@ -1835,8 +1826,6 @@ func remove_script_overrides(script: ScriptTask) -> int:
 	for subject in script.subjects:
 		for trigger in triggers_to_remove:
 			subject.remove_script_override(trigger)
-		if subject.has_method("instance_scripts_changed"):
-			subject.instance_scripts_changed()
 	
 	return retcode		
 

@@ -128,6 +128,7 @@
 	},
 	"Bishop - Lucas Bishop": {
 		"enemy_attack_happened": {
+			"display_section": "response",
 			"event_filters": {
 				"target": "my_hero"
 			},
@@ -142,6 +143,7 @@
 			]
 		},
 		"interrupt": {
+			"display_section": "interrupt",
 			"event_name": "attack",
 			"trigger": "self",
 			"is_optional_board": true,

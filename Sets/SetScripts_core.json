@@ -2926,6 +2926,7 @@
 				{
 					"name": "add_threat",
 					"amount": "per_boardseek",
+					"multiplier_amount": 2,
 					"subject": "self",
 					"per_boardseek": {
 						"subject": "boardseek",

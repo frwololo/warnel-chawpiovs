@@ -15,6 +15,9 @@ var text_edit:TextEdit = null
 var stack:= []
 #stores data relevant to the ongoing interrupt signal
 var _current_interrupted_event: Dictionary = {}
+#result of the last compute_interrupts made by _process, for the Announcer
+#(see get_single_interrupter_for)
+var last_interrupt_state: Dictionary = {}
 
 #configuration for optimizations that might break multiplayer mode,
 #but help speed up single player mode
@@ -1297,6 +1300,7 @@ func _process(delta: float):
 	gameData.set_current_acting_identity(script_identity)
 	
 	var _interrupt_state = compute_interrupts(stack_object)
+	last_interrupt_state = _interrupt_state
 	
 	if !_sent_about_to_execute_signal.has(stack_object):
 		_sent_about_to_execute_signal[stack_object] = true
@@ -1614,6 +1618,7 @@ func compute_interrupts(script):
 		cards_to_check +=\
 				cfc.get_tree().get_nodes_in_group("cards")	
 	
+	var interrupted_task = null
 	for mode in [InterruptMode.FORCED_INTERRUPT_CHECK, InterruptMode.OPTIONAL_INTERRUPT_CHECK]:
 		var interrupters_found = false
 		
@@ -1664,21 +1669,28 @@ func compute_interrupts(script):
 			#we break here if we found interrupters for the current subtask
 			#this ensures the _current_interrupted_event variable matches the current interruption
 			if interrupters_found:
+				interrupted_task = task
 				break					
 		
 
 		if interrupters_found:
 			potential_interrupters = _filter_potential_interrupters(potential_interrupters)
-			#reset temp variables
-			interrupt_mode = current_mode
-			run_mode = current_run_mode
-			interrupting_hero_id = current_interrupting_hero
-			return {
+			var result = {
 				"potential_interrupters" : potential_interrupters,
 				"interrupt_mode" : mode,
 				"interruptmode_str": InterruptModeStr[mode],
 				"stack_uid" : script_uid
 			}
+			#settings.json "announce_single_interrupter": the announce shows
+			#the interrupting card when there is only one. Its trigger is
+			#looked for while the interrupt mode is still the one it was found in
+			if cfc.game_settings.get("announce_single_interrupter", false):
+				_add_single_interrupter(result, interrupted_task)
+			#reset temp variables
+			interrupt_mode = current_mode
+			run_mode = current_run_mode
+			interrupting_hero_id = current_interrupting_hero
+			return result
 	
 	#no interrupt found, set status to "nobody_is_interrupting"	
 	_heroes_passed_optional_interrupt = {}	
@@ -1690,6 +1702,46 @@ func compute_interrupts(script):
 		"interrupt_mode": InterruptMode.NOBODY_IS_INTERRUPTING,
 		"interruptmode_str": InterruptModeStr[InterruptMode.NOBODY_IS_INTERRUPTING],
 		"stack_uid": script_uid
+	}
+
+#if a single card (all heroes together) can interrupt, adds its guid and the
+#trigger of its interrupt script to the compute_interrupts result
+func _add_single_interrupter(interrupt_state:Dictionary, interrupted_task):
+	var guids := {}
+	for hero_id in interrupt_state.get("potential_interrupters", {}):
+		for guid in interrupt_state["potential_interrupters"][hero_id]:
+			guids[guid] = true
+	if guids.size() != 1:
+		return
+	var guid = guids.keys()[0]
+	var card = guidMaster.get_object_by_guid(guid)
+	#scriptables (temporary effects) have no card to show
+	if !is_instance_valid(card) or !(card is WCCard):
+		return
+	var trigger = ""
+	if interrupted_task and is_instance_valid(interrupted_task.owner):
+		var interrupt_data = card.find_interrupt_script(interrupted_task.owner, _current_interrupted_event)
+		trigger = interrupt_data.get("trigger", "")
+	interrupt_state["single_interrupter"] = guid
+	interrupt_state["single_interrupter_trigger"] = trigger
+
+#the card that is the only one that can interrupt stack_object, if the last
+#compute_interrupts of _process found one for it (see _add_single_interrupter)
+#returns {"card": card, "trigger": trigger name of its interrupt script}, or {}
+func get_single_interrupter_for(stack_object) -> Dictionary:
+	if !is_instance_valid(stack_object):
+		return {}
+	if last_interrupt_state.get("stack_uid", -1) != stack_object.stack_uid:
+		return {}
+	var guid = last_interrupt_state.get("single_interrupter", "")
+	if !guid:
+		return {}
+	var card = guidMaster.get_object_by_guid(guid)
+	if !is_instance_valid(card):
+		return {}
+	return {
+		"card": card,
+		"trigger": last_interrupt_state.get("single_interrupter_trigger", "")
 	}
 
 #sometimes multiple heroes can react to the same card. This can lead to bugs

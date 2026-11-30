@@ -456,13 +456,19 @@ func _stack_interrupt(stack_object, mode = GlobalScriptStack.InterruptMode.NONE)
 	init_generic_stack_display(stack_object, false )
 
 func init_generic_stack_display(stack_object, show_ok):
-
+	var storage = {}
+	#settings.json "announce_single_interrupter": when a single card can
+	#interrupt this event, show that card's interrupt text instead of the event
+	if cfc.game_settings.get("announce_single_interrupter", false):
+		var interrupter = gameData.theStack.get_single_interrupter_for(stack_object)
+		if interrupter:
+			storage["interrupter"] = interrupter
 
 	var announce = {
 		"announce" :"generic_stack",
 		"object" : stack_object,
 		"is_blocking" : show_ok, #when not showing the ok button, it means it's an interrupt
-		"storage": {},
+		"storage": storage,
 		"current_delta" : 0.0,
 		"show_ok": show_ok,
 	}			
@@ -499,7 +505,11 @@ func announce_from_stack(script):
 func init_generic_stack(script, announce):
 	var storage = announce["storage"]
 	var announce_scene = _STACK_GENERIC_SCENE.instance()
-	announce_scene.load_from_event(script)
+	var interrupter = storage.get("interrupter", {})
+	if interrupter:
+		announce_scene.load_from_interrupter(script, interrupter["card"], interrupter.get("trigger", ""))
+	else:
+		announce_scene.load_from_event(script)
 	
 	#var announce_scene = StackEventDisplay.new(script)
 	storage["scene"] = announce_scene

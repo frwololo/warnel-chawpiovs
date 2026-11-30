@@ -1,0 +1,150 @@
+{
+	"_comments": "Bug Crossbones Legions of Hydra",
+	"init": {
+		"phase": "VILLAIN_DEAL_ENCOUNTER",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Spider-Woman"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Crossbones - 2"
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "hydra regular"
+				},
+				{
+					"card": "Madame Hydra"
+				},
+				{
+					"card": "Full Auto"
+				},
+				{
+					"card": "Legions of Hydra"
+				}
+			],
+			"schemes": [
+				{
+					"card": "Attack on Mount Athena"
+				}
+			],
+			"deck1": [
+				{
+					"card": "Nick Fury"
+				}
+			],
+			"hand1": [
+				{
+					"card": "Clear the Area"
+				},
+				{
+					"card": "Pheromones #04036"
+				}
+			],
+			"identity1": [
+				{
+					"card": "Spider-Woman"
+				}
+			],
+			"allies1": [
+				{
+					"card": "Jessica Jones"
+				}
+			],
+			"others": [
+				{
+					"card": "Crossbones' Machine Gun",
+					"host": "Crossbones - 2",
+					"tokens": {
+						"ammo": 2
+					}
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "other",
+			"value": "wait_for_player_turn"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Spider-Woman"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Crossbones - 2"
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "hydra regular"
+				},
+				{
+					"card": "Full Auto"
+				}
+			],
+			"schemes": [
+				{
+					"card": "Attack on Mount Athena"
+				},
+				{
+					"card": "Legions of Hydra",
+					"tokens": {
+						"threat": 7
+					}
+				}
+			],
+			"deck1": [
+				{
+					"card": "Nick Fury"
+				}
+			],
+			"hand1": [
+				{
+					"card": "Clear the Area"
+				},
+				{
+					"card": "Pheromones #04036"
+				}
+			],
+			"identity1": [
+				{
+					"card": "Spider-Woman"
+				}
+			],
+			"enemies1": [
+				{
+					"card": "Madame Hydra"
+				}
+			],
+			"allies1": [
+				{
+					"card": "Jessica Jones"
+				}
+			],
+			"others": [
+				{
+					"card": "Crossbones' Machine Gun",
+					"host": "Crossbones - 2",
+					"tokens": {
+						"ammo": 2
+					}
+				}
+			]
+		}
+	}
+}

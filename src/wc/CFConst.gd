@@ -1206,6 +1206,9 @@ const DEFAULT_SETTINGS:= {
 	},
 	'server': 'https://wololo.net/',
 	'notifications_level': 'normal',
+	#when a single card can interrupt an event, its announce shows that
+	#card's interrupt text instead of the event
+	'announce_single_interrupter': false,
 	'adventure_mode': true,
 	'unlocked_heroes': ["01001a"], #default unlocked character
 	'unlocked_villains': ["01097"], #default unlocked villain

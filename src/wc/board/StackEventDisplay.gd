@@ -322,6 +322,21 @@ func load_from_event(event):
 		return	
 	subjects = stack_event.get_subjects()
 
+#the event is about to be interrupted by a single card: show that card and
+#its interrupt text (as load_from_past_event does), with an arrow to the
+#card of the event. Closes with the event, like load_from_event
+func load_from_interrupter(event, interrupter, interrupt_trigger := ""):
+	load_from_event(event)
+	if status == ANIMATION_STATUS.STOPPING:
+		return
+	var trigger_card = owner_card
+	owner_card = interrupter
+	prioritize_text_from_owner_card = true
+	trigger = interrupt_trigger
+	subjects = []
+	if is_instance_valid(trigger_card) and trigger_card != interrupter:
+		subjects.append(trigger_card)
+
 func load_from_past_event(event, storage):
 	terminate_on_event_completion = false
 	prioritize_text_from_owner_card = true

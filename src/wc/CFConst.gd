@@ -1210,7 +1210,7 @@ const DEFAULT_SETTINGS:= {
 	#card's interrupt text instead of the event. When false, it still does
 	#for an optional interrupt to an event that isn't shown (a player's own
 	#action)
-	'announce_single_interrupter': false,
+	'announce_single_interrupter': true,
 	'adventure_mode': true,
 	'unlocked_heroes': ["01001a"], #default unlocked character
 	'unlocked_villains': ["01097"], #default unlocked villain

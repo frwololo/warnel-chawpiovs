@@ -47,6 +47,12 @@ var _ghost_card = null
 
 var extra_scripts := {}
 var extra_script_uid := 0
+#trigger -> script: replaces only that trigger of the card's scripts (printed,
+#or `scripts` for a facedown card given an identity). Every other trigger is
+#untouched. Unlike `scripts`, which replaces all of the card's scripts.
+#Used by skip_attach_rule for card_moved_to_board while the card is being
+#attached. Not saved: it lasts until its restore step resolves.
+var script_overrides := {}
 var script_variables = {}
 var _get_extra_scripts_cache := {}
 
@@ -2111,6 +2117,9 @@ func retrieve_scripts(trigger: String, filters := {}) -> Dictionary:
 	if _hidden_properties and properties.get("type_code", ""):
 		result = get_instance_runtime_scripts(trigger, filters)
 
+	if script_overrides.has(trigger):
+		result = script_overrides[trigger].duplicate(true)
+
 	var engine_addons = retrieve_engine_scripts(trigger, filters)
 	if engine_addons:
 		result = WCUtils.merge_dict(result, engine_addons.duplicate(), true)
@@ -2154,6 +2163,7 @@ func retrieve_script_by_path(path:String):
 		# The seeks in them the specific trigger we're using in this
 		# execution
 		found_scripts = cfc.set_scripts.get(canonical_id,{}).duplicate(true)	
+	found_scripts = apply_script_overrides(found_scripts)
 	var nodes = path.split("/")
 	for node in nodes:
 		
@@ -2161,18 +2171,40 @@ func retrieve_script_by_path(path:String):
 	
 	return found_scripts
 
+#all scripts (trigger -> script) with script_overrides on top
+func apply_script_overrides(all_scripts: Dictionary) -> Dictionary:
+	if !script_overrides:
+		return all_scripts
+	var result = all_scripts.duplicate(true)
+	for trigger in script_overrides:
+		result[trigger] = script_overrides[trigger].duplicate(true)
+	return result
+
+func retrieve_all_scripts() -> Dictionary:
+	return apply_script_overrides(.retrieve_all_scripts())
+
+func set_script_override(trigger: String, script_definition: Dictionary) -> void:
+	script_overrides[trigger] = script_definition.duplicate(true)
+	instance_scripts_changed()
+
+func remove_script_override(trigger: String) -> void:
+	if !script_overrides.has(trigger):
+		return
+	script_overrides.erase(trigger)
+	instance_scripts_changed()
+
 func retrieve_scripts_by_state(seek_state:String):
 	# The card's printed scripts (stored in cfc), with its runtime scripts
 	# on top, trigger by trigger. Runtime scripts used to replace the
 	# printed ones entirely: Contingency Planning tucks a card with
-	# skip_attach_rule (runtime scripts = a card_moved_to_board
-	# override only), then fetches its "*/hand" scripts, which came back
-	# empty: the tucked card could not be played. It only worked while
-	# _get_extra_scripts_cache still held a stale {} for the card
+	# skip_attach_rule (which then put a card_moved_to_board override
+	# there; it now uses script_overrides), then fetches its "*/hand"
+	# scripts, which came back empty: the tucked card could not be played
 	var my_scripts = cfc.set_scripts.get(canonical_id,{}).duplicate(true)
 	var runtime_scripts = get_instance_runtime_scripts()
 	for key in runtime_scripts:
 		my_scripts[key] = runtime_scripts[key]
+	my_scripts = apply_script_overrides(my_scripts)
 	
 	var results = {}
 	for key in my_scripts:

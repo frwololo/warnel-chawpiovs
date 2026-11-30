@@ -1804,41 +1804,28 @@ func host_card(script: ScriptTask) -> int:
 static func skip_attach_rules(script: ScriptTask):
 	for subject in script.subjects:
 		var backup_script = subject.scripts.get("card_moved_to_board", null)
-		var restore_task = {
-			"name": "restore_scripts",
-			"subject" :"self",
-			"scripts": {"card_moved_to_board" : backup_script},
-		}
 		var replacement = { 
 			"trigger": "self",
-			"board" : [restore_task] 
+			"board" : [
+				{
+					"name": "remove_script_overrides",
+					"subject" :"self",
+					"triggers": ["card_moved_to_board"],
+				}
+			] 
 		}
-		var effective = backup_script
-		if !effective:
-			effective = cfc.set_scripts.get(subject.canonical_id, {}).get("card_moved_to_board", null)
-		if typeof(effective) == TYPE_DICTIONARY:
-			replacement = effective.duplicate(true)
-			var tasks = []
-			for task in replacement.get("board", []):
-				if typeof(task) == TYPE_DICTIONARY \
-						and (task.get("name", "") == "attach_to_card" \
-						or task.get("is_else", false)):
-					continue
-				tasks.append(task)
-			tasks.append(restore_task)
-			replacement["board"] = tasks
-		subject.scripts["card_moved_to_board"] = replacement
+		subject.set_script_override("card_moved_to_board", replacement)
 		if subject.has_method("instance_scripts_changed"):
 			subject.instance_scripts_changed()
 
-func restore_scripts(script: ScriptTask) -> int:
+func remove_script_overrides(script: ScriptTask) -> int:
 	var retcode: int = CFConst.ReturnCode.CHANGED
 	
 	if !script.subjects:
 		return CFConst.ReturnCode.FAILED
 
-	var scripts_to_restore = script.get_property("scripts")
-	if !scripts_to_restore:	
+	var triggers_to_remove = script.get_property("triggers")
+	if !triggers_to_remove:	
 		return CFConst.ReturnCode.FAILED
 		
 	if (costs_dry_run()): 
@@ -1846,12 +1833,8 @@ func restore_scripts(script: ScriptTask) -> int:
 		
 
 	for subject in script.subjects:
-		for key in scripts_to_restore:
-			var value = scripts_to_restore[key]
-			if value:
-				subject.scripts[key] = value
-			else:
-				subject.scripts.erase(key)
+		for trigger in triggers_to_remove:
+			subject.remove_script_override(trigger)
 		if subject.has_method("instance_scripts_changed"):
 			subject.instance_scripts_changed()
 	

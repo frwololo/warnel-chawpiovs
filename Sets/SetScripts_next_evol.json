@@ -1685,7 +1685,7 @@
 				{
 					"name": "host_card",
 					"tags": [
-						"disable_attach_trigger"
+						"skip_attach_rule"
 					],
 					"subject": "tutor",
 					"src_container": "any_discard",
@@ -9773,7 +9773,7 @@
 					"subject": "previous",
 					"host": "my_identity",
 					"tags": [
-						"disable_attach_trigger"
+						"skip_attach_rule"
 					]
 				}
 			]

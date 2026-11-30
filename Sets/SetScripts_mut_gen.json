@@ -5135,9 +5135,9 @@
 						}
 					],
 					"tags": [
-						"disable_attach_trigger"
+						"skip_attach_rule"
 					],
-					"_comments": "disable_attach_trigger in tags prevents the attachment from moving somewhere else as it comes into play"
+					"_comments": "skip_attach_rule in tags prevents the attachment from moving somewhere else as it comes into play"
 				}
 			]
 		},
@@ -5296,9 +5296,9 @@
 						}
 					],
 					"tags": [
-						"disable_attach_trigger"
+						"skip_attach_rule"
 					],
-					"_comments": "disable_attach_trigger in tags prevents the attachment from moving somewhere else as it comes into play"
+					"_comments": "skip_attach_rule in tags prevents the attachment from moving somewhere else as it comes into play"
 				}
 			]
 		}

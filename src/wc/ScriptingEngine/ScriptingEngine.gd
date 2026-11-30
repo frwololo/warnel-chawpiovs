@@ -1774,8 +1774,8 @@ func attach_to_card(script: ScriptTask) -> int:
 		return CFConst.ReturnCode.FAILED
 	
 	if !costs_dry_run():
-		if script.has_tag("disable_attach_trigger"):
-			disable_attach_triggers(script)
+		if script.has_tag("skip_attach_rule"):
+			skip_attach_rules(script)
 	
 	var result = .attach_to_card(script)
 	
@@ -1784,32 +1784,50 @@ func attach_to_card(script: ScriptTask) -> int:
 
 func host_card(script: ScriptTask) -> int:
 	if !costs_dry_run():
-		if script.has_tag("disable_attach_trigger"):
-			disable_attach_triggers(script)
+		if script.has_tag("skip_attach_rule"):
+			skip_attach_rules(script)
 	
 	var result = .host_card(script)
 	
 	
 	return result
 
-#disable_attach_trigger is a hack to address a card such as Zola's Mutate
-#which attaches an attachment to itself, overriding the attachment's own rules
-#for now we do this by "hiding" the attachment's "card_moved_to_board" script
-#temporarily (which is done by adding a hardcoded temporary "card_moved_to_board" 
-# script to the cards scripts property) while it's being attached, but that feels like it could lead to bugs
-static func disable_attach_triggers(script: ScriptTask):
+#skip_attach_rule: a task that attaches a card somewhere (host_card,
+#attach_to_card) wins over the attachment's own attach rule. The
+#attachment's "card_moved_to_board" script is replaced, for the time it is
+#being attached, by the same script without its own attach_to_card step (and
+#that step's "else" branch, for when there was nothing to attach to), followed
+#by a step restoring the original script. The rest of that script still runs,
+#on the host the card was given. Beetle attaching Cold as Ice: "Attach to the
+#minion with the highest base hit points and give that minion a tough status
+#card": Cold as Ice stays on Beetle, and Beetle gets the tough status.
+static func skip_attach_rules(script: ScriptTask):
 	for subject in script.subjects:
 		var backup_script = subject.scripts.get("card_moved_to_board", null)
-		subject.scripts["card_moved_to_board"] = { 
-			"trigger": "self",
-			"board" : [
-				{
-					"name": "restore_scripts",
-					"subject" :"self",
-					"scripts": {"card_moved_to_board" : backup_script},
-				}
-			] 
+		var restore_task = {
+			"name": "restore_scripts",
+			"subject" :"self",
+			"scripts": {"card_moved_to_board" : backup_script},
 		}
+		var replacement = { 
+			"trigger": "self",
+			"board" : [restore_task] 
+		}
+		var effective = backup_script
+		if !effective:
+			effective = cfc.set_scripts.get(subject.canonical_id, {}).get("card_moved_to_board", null)
+		if typeof(effective) == TYPE_DICTIONARY:
+			replacement = effective.duplicate(true)
+			var tasks = []
+			for task in replacement.get("board", []):
+				if typeof(task) == TYPE_DICTIONARY \
+						and (task.get("name", "") == "attach_to_card" \
+						or task.get("is_else", false)):
+					continue
+				tasks.append(task)
+			tasks.append(restore_task)
+			replacement["board"] = tasks
+		subject.scripts["card_moved_to_board"] = replacement
 		if subject.has_method("instance_scripts_changed"):
 			subject.instance_scripts_changed()
 

@@ -2165,7 +2165,7 @@ func retrieve_scripts_by_state(seek_state:String):
 	# The card's printed scripts (stored in cfc), with its runtime scripts
 	# on top, trigger by trigger. Runtime scripts used to replace the
 	# printed ones entirely: Contingency Planning tucks a card with
-	# disable_attach_trigger (runtime scripts = a card_moved_to_board
+	# skip_attach_rule (runtime scripts = a card_moved_to_board
 	# override only), then fetches its "*/hand" scripts, which came back
 	# empty: the tucked card could not be played. It only worked while
 	# _get_extra_scripts_cache still held a stale {} for the card

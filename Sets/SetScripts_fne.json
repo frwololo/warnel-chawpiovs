@@ -1137,6 +1137,9 @@
 				{
 					"name": "host_card",
 					"host": "self",
+					"tags": [
+						"skip_attach_rule"
+					],
 					"subject": "tutor_and_choose",
 					"src_container": [
 						"deck_villain",
@@ -2219,12 +2222,6 @@
 					]
 				},
 				{
-					"name": "mod_tokens",
-					"token_name": "tough",
-					"modification": 1,
-					"subject": "host"
-				},
-				{
 					"name": "surge",
 					"is_else": true
 				},
@@ -2232,6 +2229,17 @@
 					"name": "discard",
 					"subject": "self",
 					"is_else": true
+				}
+			]
+		},
+		"card_attached": {
+			"trigger": "self",
+			"board": [
+				{
+					"name": "mod_tokens",
+					"token_name": "tough",
+					"modification": 1,
+					"subject": "host"
 				}
 			]
 		},
@@ -2338,7 +2346,7 @@
 				{
 					"name": "host_card",
 					"tags": [
-						"disable_attach_trigger"
+						"skip_attach_rule"
 					],
 					"host": "self",
 					"subject": "tutor_and_choose",
@@ -3036,7 +3044,7 @@
 					]
 				}
 			}
-		],	
+		],
 		"phase_ended": {
 			"event_filters": {
 				"phase": "villain_phase"
@@ -3061,7 +3069,7 @@
 					"name": "victory"
 				}
 			]
-		},
+		}
 	},
 	"Drained of Power": {
 		"uses": {
@@ -4545,12 +4553,6 @@
 					]
 				},
 				{
-					"name": "mod_tokens",
-					"token_name": "tough",
-					"modification": 1,
-					"subject": "host"
-				},
-				{
 					"name": "surge",
 					"is_else": true
 				},
@@ -4558,6 +4560,17 @@
 					"name": "discard",
 					"subject": "self",
 					"is_else": true
+				}
+			]
+		},
+		"card_attached": {
+			"trigger": "self",
+			"board": [
+				{
+					"name": "mod_tokens",
+					"token_name": "tough",
+					"modification": 1,
+					"subject": "host"
 				}
 			]
 		},

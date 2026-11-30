@@ -368,7 +368,7 @@
 						}
 					],
 					"tags": [
-						"disable_attach_trigger"
+						"skip_attach_rule"
 					]
 				}
 			]

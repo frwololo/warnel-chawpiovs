@@ -414,7 +414,7 @@
 						}
 					],
 					"tags": [
-						"disable_attach_trigger"
+						"skip_attach_rule"
 					]
 				}
 			]
@@ -440,7 +440,7 @@
 						}
 					],
 					"tags": [
-						"disable_attach_trigger"
+						"skip_attach_rule"
 					]
 				}
 			]
@@ -1631,7 +1631,7 @@
 					"subject": "trigger",
 					"tags": [
 						"facedown",
-						"disable_attach_trigger"
+						"skip_attach_rule"
 					]
 				}
 			]

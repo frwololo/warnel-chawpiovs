@@ -883,7 +883,7 @@
 						"Cybernetic Enhancements"
 					],
 					"tags": [
-						"disable_attach_trigger"
+						"skip_attach_rule"
 					]
 				},
 				{
@@ -1641,7 +1641,7 @@
 						"Cybernetic Enhancements"
 					],
 					"tags": [
-						"disable_attach_trigger"
+						"skip_attach_rule"
 					]
 				},
 				{

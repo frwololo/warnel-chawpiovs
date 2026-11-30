@@ -250,6 +250,14 @@ func _get_display_text_nocache():
 			 owner_name = "facedown card"	
 		#display_section override in script json always gets precedence
 		var display_section = task.trigger_details.get("display_section", "")
+		#the reveal_encounter event is created by GameData, not from the
+		#card's scripts: its display_section is the one of the card's "reveal"
+		#script (a card whose When Revealed text has no plain "When Revealed"
+		#section, e.g. Mad Genius: "When Revealed (Green Goblin)")
+		if !display_section and task.script_name == "reveal_encounter" and owner:
+			var reveal_scripts = owner.retrieve_scripts("reveal")
+			if typeof(reveal_scripts) == TYPE_DICTIONARY:
+				display_section = reveal_scripts.get("display_section", "")
 		if display_section and owner:
 			var text = owner.get_printed_text(display_section)
 			if text:

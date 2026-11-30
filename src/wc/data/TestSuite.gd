@@ -89,8 +89,16 @@ var last_rng_state = 0
 var start_time = 0
 var end_time = 0
 var test_list_filters:= []
-var _last_announce_text = ""
+#texts of the announces (StackEventDisplay) shown during the current test,
+#in order, lowercase and without bbcode. assert_announce_text looks for its
+#text in the ones shown since the previous assert_announce_text matched
+var _announce_log := []
+var _announce_log_cursor := 0
+#test file -> errors of its assert_announce_text steps (reported in results)
 var text_errors = {}
+#if true, a failed assert_announce_text also fails its test. A step can
+#override this with "fail_test": true/false
+var announce_text_errors_fail_tests := false
 
 enum TestStatus {
 	NONE,
@@ -416,7 +424,19 @@ func _init():
 	create_text_edit()
 
 func _announce_text_loaded(object, text):
-	_last_announce_text = text.to_lower()
+	_announce_log.append(_normalize_announce_text(text))
+
+func _normalize_announce_text(text) -> String:
+	return cfc.remove_bbcode(str(text)).to_lower().strip_edges()
+
+#index in _announce_log of the first announce (from the cursor on) that
+#contains the text, -1 if none
+func _find_announce_text(text) -> int:
+	var my_text = _normalize_announce_text(text)
+	for i in range(_announce_log_cursor, _announce_log.size()):
+		if my_text in _announce_log[i]:
+			return i
+	return -1
 
 func reset_between_tests():
 	start_timer("reset_between_tests")
@@ -452,6 +472,8 @@ func reset_between_tests():
 	_action_ongoing = 0
 	_remote_waiting_for_input = false
 	_force_failed = ""	
+	_announce_log = []
+	_announce_log_cursor = 0
 	if cfc.is_game_master():
 		var my_seed = "test suite"
 		var my_state = 0
@@ -490,6 +512,7 @@ func reset():
 	fail_details = []
 
 	skipped_reason = []
+	text_errors = {}
 	finished = false
 
 	gameData.theAnnouncer.skip_announcer()
@@ -679,6 +702,23 @@ func should_wait(my_action, _delta, _ready_delta = -1.0):
 		count_delay("cards_animating_before_action")
 		return true
 
+	#an announce is shown whenever its event goes on the stack, whatever the
+	#test is doing: it can be on screen before this step (a reveal during the
+	#villain phase) or come a bit later (the effect of the previous step). Wait
+	#for it, but not for the game: a window waiting for the next step (the
+	#defense choice of an attack) must not block it
+	if action_type == "assert_announce_text":
+		if _find_announce_text(action_value) >= 0:
+			return false
+		if _delta >= SELECT_WINDOW_MAX_WAIT * delay_multiplier:
+			return false
+		#nothing else will happen without a player action
+		if _delta >= long_wait_time * delay_multiplier \
+				and _locally_done_frames >= _settle_frames_needed():
+			return false
+		count_delay("action_assert_announce_text")
+		return true
+
 	if (action_type == "other"):
 		match action_value:
 			"wait_for_interrupt":
@@ -809,6 +849,9 @@ func should_wait(my_action, _delta, _ready_delta = -1.0):
 	return false		
 
 func should_wait_after_action(my_action, _delta):
+	#checks a log, changes nothing in the game
+	if my_action.get("type", "") == "assert_announce_text":
+		return false
 	var wait_time = long_wait_time *gameData.network_players.size() *gameData.network_players.size()
 	if _delta >= wait_time:
 		#the action is reported complete only because the timer ran out:
@@ -1257,14 +1300,36 @@ func action_pass(hero_id):
 	var result = heroPhase.heroPhase_action()
 	return		
 
+#{"type": "assert_announce_text", "value": "<text>"}: an announce containing
+#<text> (case and bbcode ignored) was shown since the previous
+#assert_announce_text matched (or since the test started). Asserts are
+#matched in order: two asserts need two announces.
+#Optional "fail_test": true/false, default announce_text_errors_fail_tests.
+#Errors are listed under "Text Errors" in the results
 func action_assert_announce_text(action):
-	var my_text = action.get("value")
-	my_text = my_text.to_lower()
-	if !my_text in _last_announce_text:
-		if !text_errors.has(current_test_file):
-			text_errors[current_test_file] = []
-		text_errors[current_test_file].append("expected:\n" + my_text + "\n" + "actual:\n" + _last_announce_text+"\n\n")
-	return
+	var my_text = str(action.get("value", ""))
+	var index = _find_announce_text(my_text)
+	if index >= 0:
+		trace("announce text found: " + my_text)
+		_announce_log_cursor = index + 1
+		return
+	var msg = "expected:\n" + _normalize_announce_text(my_text) + "\nannounces shown:\n"
+	if _announce_log_cursor >= _announce_log.size():
+		msg += "(none)\n"
+	for i in range(_announce_log_cursor, _announce_log.size()):
+		msg += "- " + _announce_log[i] + "\n"
+	trace("announce text not found: " + my_text)
+	var fail_test = action.get("fail_test", announce_text_errors_fail_tests)
+	cfc._rpc_id(self, 1, "announce_text_error", msg, fail_test)
+
+#master: results are reported from the master. The step can run on a
+#remote client (the hero it's for belongs to that client)
+mastersync func announce_text_error(msg, fail_test):
+	if !text_errors.has(current_test_file):
+		text_errors[current_test_file] = []
+	text_errors[current_test_file].append(msg + "\n")
+	if fail_test and !_force_failed:
+		force_fail_current_test("announce text: " + msg)
 
 func get_default_hero() -> int:
 	#TODO error handling

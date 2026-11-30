@@ -1220,6 +1220,7 @@
 	},
 	"Mad Genius": {
 		"reveal": {
+			"display_section": "all",
 			"all": [
 				{
 					"name": "conditional_script",

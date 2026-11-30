@@ -1207,7 +1207,9 @@ const DEFAULT_SETTINGS:= {
 	'server': 'https://wololo.net/',
 	'notifications_level': 'normal',
 	#when a single card can interrupt an event, its announce shows that
-	#card's interrupt text instead of the event
+	#card's interrupt text instead of the event. When false, it still does
+	#for an optional interrupt to an event that isn't shown (a player's own
+	#action)
 	'announce_single_interrupter': false,
 	'adventure_mode': true,
 	'unlocked_heroes': ["01001a"], #default unlocked character

@@ -305,12 +305,15 @@ func load_text():
 
 	set_text_loaded(text_loaded)	
 
-func load_from_event(event):
+#ignore_prepaid: show it even if the event was paid for manually (see below)
+func load_from_event(event, ignore_prepaid := false):
 	stack_event = event
-	var sceng = stack_event.get_sceng()
 	
-	#don't show the message if this was paid for manually
-	if sceng and sceng.trigger_details.get("network_prepaid", {}):
+	#don't show the message if this was paid for manually: the player chose
+	#to do it. Unless its script names the text to show ("display_section"):
+	#that text is meant to be seen (Bishop - Lucas Bishop: his "Interrupt"
+	#and "Response" are optional, so accepting them made them "paid for")
+	if !ignore_prepaid and is_hidden_as_prepaid(stack_event):
 		terminate()
 		return
 		
@@ -326,7 +329,10 @@ func load_from_event(event):
 #its interrupt text (as load_from_past_event does), with an arrow to the
 #card of the event. Closes with the event, like load_from_event
 func load_from_interrupter(event, interrupter, interrupt_trigger := ""):
-	load_from_event(event)
+	#the text shown is the interrupter's, not the event's: whether the event
+	#was paid for manually (a player's attack, e.g. Bishop's own interrupt
+	#on his attack) doesn't matter
+	load_from_event(event, true)
 	if status == ANIMATION_STATUS.STOPPING:
 		return
 	var trigger_card = owner_card
@@ -336,6 +342,27 @@ func load_from_interrupter(event, interrupter, interrupt_trigger := ""):
 	subjects = []
 	if is_instance_valid(trigger_card) and trigger_card != interrupter:
 		subjects.append(trigger_card)
+
+#true if load_from_event doesn't show this event: paid for manually, and no
+#explicit display_section
+static func is_hidden_as_prepaid(event) -> bool:
+	if !is_instance_valid(event):
+		return false
+	var sceng = event.get_sceng()
+	if !sceng or !sceng.trigger_details.get("network_prepaid", {}):
+		return false
+	return !_has_explicit_display_section(event)
+
+#true if the script of the event names the section of the card text to show
+static func _has_explicit_display_section(event) -> bool:
+	if !is_instance_valid(event):
+		return false
+	var task = event.get_first_task()
+	if !task or !("trigger_details" in task):
+		return false
+	if task.trigger_details.get("display_section", ""):
+		return true
+	return false
 
 func load_from_past_event(event, storage):
 	terminate_on_event_completion = false

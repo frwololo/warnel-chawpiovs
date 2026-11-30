@@ -1681,11 +1681,10 @@ func compute_interrupts(script):
 				"interruptmode_str": InterruptModeStr[mode],
 				"stack_uid" : script_uid
 			}
-			#settings.json "announce_single_interrupter": the announce shows
-			#the interrupting card when there is only one. Its trigger is
+			#the announce can show the interrupting card when there is only
+			#one (see Announcer.init_generic_stack_display). Its trigger is
 			#looked for while the interrupt mode is still the one it was found in
-			if cfc.game_settings.get("announce_single_interrupter", false):
-				_add_single_interrupter(result, interrupted_task)
+			_add_single_interrupter(result, interrupted_task)
 			#reset temp variables
 			interrupt_mode = current_mode
 			run_mode = current_run_mode

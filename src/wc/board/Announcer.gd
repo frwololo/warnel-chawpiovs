@@ -457,11 +457,17 @@ func _stack_interrupt(stack_object, mode = GlobalScriptStack.InterruptMode.NONE)
 
 func init_generic_stack_display(stack_object, show_ok):
 	var storage = {}
-	#settings.json "announce_single_interrupter": when a single card can
-	#interrupt this event, show that card's interrupt text instead of the event
-	if cfc.game_settings.get("announce_single_interrupter", false):
-		var interrupter = gameData.theStack.get_single_interrupter_for(stack_object)
-		if interrupter:
+	#when a single card can interrupt this event, show that card's interrupt
+	#text instead of the event:
+	#- always with settings.json "announce_single_interrupter"
+	#- otherwise only while a player decides on an optional interrupt
+	#  (no OK button) to an event that would not be shown (a player's own
+	#  action, e.g. Bishop's attack and his "Interrupt"): the text of the
+	#  interrupt shows before it is played, instead of after
+	var interrupter = gameData.theStack.get_single_interrupter_for(stack_object)
+	if interrupter:
+		if cfc.game_settings.get("announce_single_interrupter", false) \
+				or (!show_ok and StackEventDisplay.is_hidden_as_prepaid(stack_object)):
 			storage["interrupter"] = interrupter
 
 	var announce = {

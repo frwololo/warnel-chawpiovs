@@ -4934,12 +4934,17 @@
 				{
 					"name": "attach_to_card",
 					"subject": "Death"
-				},
+				}
+			]
+		},
+		"card_attached": {
+			"trigger": "self",
+			"board": [
 				{
 					"name": "move_token_to",
 					"token_name": "active_counter",
 					"source": "current",
-					"subject": "Death"
+					"subject": "host"
 				}
 			]
 		},

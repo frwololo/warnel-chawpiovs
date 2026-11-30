@@ -245,10 +245,15 @@
 				{
 					"name": "attach_to_card",
 					"subject": "Iron Man"
-				},
+				}
+			]
+		},
+		"card_attached": {
+			"trigger": "self",
+			"board": [
 				{
 					"name": "mod_tokens",
-					"subject": "Iron Man",
+					"subject": "host",
 					"token_name": "tough",
 					"modification": 1
 				}
@@ -4466,10 +4471,15 @@
 				{
 					"name": "attach_to_card",
 					"subject": "Iron Man"
-				},
+				}
+			]
+		},
+		"card_attached": {
+			"trigger": "self",
+			"board": [
 				{
 					"name": "mod_tokens",
-					"subject": "Iron Man",
+					"subject": "host",
 					"token_name": "tough",
 					"modification": 1
 				}

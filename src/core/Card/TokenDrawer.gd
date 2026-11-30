@@ -402,11 +402,21 @@ func is_payment_locked(token_name, amount_to_modify, script, owner = null):
 	#there are still enough unlocked tokens to pay for this	
 	return false	
 
+#returns the signature the lock is stored under (see unlock_for_payment)
 func lock_for_payment(token_name, amount, script, owner = null):
 	if !_locked_for_payment.has(token_name):
 		_locked_for_payment[token_name] = {}
 	var script_signature = WCUtils.script_signature(script, owner)
 	_locked_for_payment[token_name][script_signature] = amount
+	return script_signature
+
+#removes one lock set by lock_for_payment, leaves the others
+func unlock_for_payment(token_name, script_signature):
+	if !_locked_for_payment.has(token_name):
+		return
+	_locked_for_payment[token_name].erase(script_signature)
+	if !_locked_for_payment[token_name]:
+		_locked_for_payment.erase(token_name)
 	
 func remove_resource_lock():
 	if _locked_for_payment:

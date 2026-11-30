@@ -5344,8 +5344,33 @@ var _locked_for_resource = null
 var _lockable_for_subject = true
 
 
+#token locks this card's resource script put on cards, its own or another
+#one's (Phoenix: the power of Phoenix Force): [{drawer, token_name, signature}]
+var _payment_token_locks := []
+
 func remove_resource_lock():
 	_locked_for_resource = null
+	#tokens.remove_resource_lock() only clears this card's own tokens: a lock
+	#on another card's tokens stayed after the payment, and blocked the next
+	#use of those tokens (Phoenix Firebird "Ready Phoenix" paid with Phoenix's
+	#resource: its own "spend 1 power" cost failed, 1 power left instead of 0)
+	for lock in _payment_token_locks:
+		if is_instance_valid(lock["drawer"]):
+			lock["drawer"].unlock_for_payment(lock["token_name"], lock["signature"])
+	_payment_token_locks = []
+
+func _lock_tokens_for_payment(target, token_name, modification, task, owner = null):
+	var signature = target.tokens.lock_for_payment(token_name, modification, task, owner)
+	#the lock is renewed each time the payment is primed again
+	for lock in _payment_token_locks:
+		if lock["drawer"] == target.tokens and lock["token_name"] == token_name \
+				and lock["signature"] == signature:
+			return
+	_payment_token_locks.append({
+		"drawer": target.tokens,
+		"token_name": token_name,
+		"signature": signature
+	})
 
 #script can either be a script object (in which case its owner will be computed)
 #or a dict script definition (in which case the owner object also needs to be passed as parameter)			
@@ -5370,7 +5395,7 @@ func set_resource_lock(script, owner = null):
 					var modification = script.retrieve_integer_property("modification")
 					var subjects = script.subjects
 					for s in subjects:
-						s.tokens.lock_for_payment(token_name, modification, script, owner)	
+						_lock_tokens_for_payment(s, token_name, modification, script, owner)
 
 	var signature = WCUtils.script_signature(script, owner)
 	_locked_for_resource = signature
@@ -5403,7 +5428,7 @@ func lock_tokens_for_network_payment(script):
 			if !targets and task.script_definition.get("subject", "") == "self":
 				targets = [self]
 			for s in targets:
-				s.tokens.lock_for_payment(token_name, modification, task)
+				_lock_tokens_for_payment(s, token_name, modification, task)
 				locked += 1
 				cfc.LOG("{payment} " + canonical_name + ": locked " + str(modification) + " " + token_name + " on " + s.canonical_name, true)
 	if !locked:

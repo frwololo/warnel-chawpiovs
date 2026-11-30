@@ -1,0 +1,175 @@
+{
+	"_comments": "Bug: Phoenix Firebird not consuming token under certain circumstances",
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Phoenix"
+				}
+			}
+		],
+		"board": {
+			"deck_villain": [
+				{
+					"card": "Shocker"
+				},
+				{
+					"card": "Stampede"
+				},
+				{
+					"card": "Burning Hunger"
+				}
+			],
+			"villain": [
+				{
+					"card": "01113"
+				}
+			],
+			"set_aside": [
+				{
+					"card": "Consume the World"
+				},
+				{
+					"card": "Dark Phoenix"
+				}
+			],
+			"schemes": [
+				{
+					"card": "01116b",
+					"tokens": {
+						"threat": 3
+					}
+				}
+			],
+			"deck1": [
+				{
+					"card": "Relentless Assault"
+				},
+				{
+					"card": "Chase Them Down"
+				},
+				{
+					"card": "Mockingbird"
+				},
+				{
+					"card": "The Power of Aggression"
+				}
+			],
+			"enemies1": [],
+			"upgrade_support1": [
+				{
+					"card": "Phoenix Force #34002b",
+					"tokens": {
+						"power": 2
+					}
+				}
+			],
+			"identity1": [
+				{
+					"card": "Phoenix",
+					"tokens": {
+						"__psionic_bond": 1
+					},
+					"exhausted": true
+				}
+			],
+			"hand1": [
+				{
+					"card": "Phoenix Firebird"
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "play",
+			"value": "Phoenix Firebird"
+		},
+		{
+			"type": "choose",
+			"value": "Ready Phoenix"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Phoenix"
+				}
+			}
+		],
+		"board": {
+			"deck_villain": [
+				{
+					"card": "Shocker"
+				},
+				{
+					"card": "Stampede"
+				},
+				{
+					"card": "Burning Hunger"
+				}
+			],
+			"villain": [
+				{
+					"card": "01113"
+				}
+			],
+			"set_aside": [
+				{
+					"card": "Consume the World"
+				},
+				{
+					"card": "Dark Phoenix"
+				}
+			],
+			"schemes": [
+				{
+					"card": "01116b",
+					"tokens": {
+						"threat": 3
+					}
+				}
+			],
+			"deck1": [
+				{
+					"card": "Relentless Assault"
+				},
+				{
+					"card": "Chase Them Down"
+				},
+				{
+					"card": "Mockingbird"
+				},
+				{
+					"card": "The Power of Aggression"
+				}
+			],
+			"enemies1": [],
+			"upgrade_support1": [
+				{
+					"card": "Phoenix Force #34002b",
+					"tokens": {
+						"power": 0
+					}
+				}
+			],
+			"identity1": [
+				{
+					"card": "Phoenix",
+					"tokens": {
+						"__psionic_bond": 0
+					},
+					"exhausted": false
+				}
+			],
+			"discard1": [
+				{
+					"card": "Phoenix Firebird"
+				}
+			]
+		}
+	}
+}

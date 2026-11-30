@@ -328,6 +328,21 @@ func _on_ArrowHead_area_exited(area: Area2D) -> void:
 
 
 # Draws a curved arrow, from the center of a card, to the mouse pointer
+#see _draw_targeting_arrow
+const MAX_ARROW_POINTS := 300
+#length of the line the arrowhead covers (pixels)
+const ARROW_HEAD_COVERS := 15.0
+
+#a point can be drawn to if it is on screen, or off screen by less than the
+#size of the screen (the set_aside pile is), and is a real number
+func _is_drawable_position(point) -> bool:
+	if typeof(point) != TYPE_VECTOR2:
+		return false
+	if is_nan(point.x) or is_nan(point.y) or is_inf(point.x) or is_inf(point.y):
+		return false
+	var screen = get_viewport_rect()
+	return screen.grow_individual(screen.size.x, screen.size.y, screen.size.x, screen.size.y).has_point(point)
+
 func _draw_targeting_arrow(destination = null) -> void:
 	if (!destination):
 		destination = get_stored_destination_position()
@@ -340,6 +355,13 @@ func _draw_targeting_arrow(destination = null) -> void:
 	var centerpos = global_position + card_half_size #* scale
 	# We want the line to be drawn anew every frame
 	clear_points()
+	#an end far off screen (another player's hand is, on purpose): don't
+	#draw. The line would be thousands of points long, more than the canvas
+	#polygon buffer takes ("buffer_ofs_after > data.polygon_buffer_size")
+	if !_is_drawable_position(centerpos) or !_is_drawable_position(destination):
+		modulate.a = 0.0
+		return
+	modulate.a = 1.0
 	# The final position is the mouse position,
 	# but we offset it by the position of the card center on the map
 	var final_point =  destination \
@@ -363,6 +385,9 @@ func _draw_targeting_arrow(destination = null) -> void:
 			Vector2(0, 0), Vector2(0, 0))
 	# Finally we use the Curve2D object to get the points which will be drawn
 	# by our lined2D
+	#at most MAX_ARROW_POINTS points, whatever the length (the default bake
+	#interval, 5px, is kept for arrows up to MAX_ARROW_POINTS * 5px)
+	curve.bake_interval = max(5.0, curve.get_baked_length() / MAX_ARROW_POINTS)
 	var curve_points = curve.get_baked_points()
 	#set_points(curve_points)
 	$Highlight.set_points(curve_points)
@@ -371,9 +396,14 @@ func _draw_targeting_arrow(destination = null) -> void:
 	# We place the arrowhead to start from the last point in the line2D
 	$ArrowHead.position = $Highlight.get_point_position(
 			$Highlight.get_point_count( ) - 1)
-	# We delete the last 3 Line2D points, because the arrowhead will
-	# be covering those areas
-	for _del in range(1,4):
+	# We delete the last Line2D points, because the arrowhead will be
+	# covering those areas: the ones less than ARROW_HEAD_COVERS from its tip
+	# (3 points at the default bake interval, as before)
+	var arrow_tip = $ArrowHead.position
+	while $Highlight.get_point_count() > 2:
+		var last_point = $Highlight.get_point_position($Highlight.get_point_count() - 1)
+		if last_point.distance_to(arrow_tip) >= ARROW_HEAD_COVERS:
+			break
 		$Line.remove_point($Line.get_point_count( ) - 1)
 		$Highlight.remove_point($Highlight.get_point_count( ) - 1)
 	# We setup the angle the arrowhead is pointing by finding the angle of

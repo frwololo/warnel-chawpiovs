@@ -117,7 +117,7 @@ func _process(_delta):
 
 
 	if gameData.is_multiplayer_game:
-		var remote_activity = gameData.theStack.is_waiting_for_remote_player()
+		var remote_activity = gameData.theStack.get_lasting_remote_activity()
 		if hero_index in remote_activity:
 			player_hint.texture = get_texture("network_activity") 
 			show_player_hint = true

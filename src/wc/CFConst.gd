@@ -1292,6 +1292,11 @@ const FORCE_NON_RECURSIVE_ATTACHMENTS := false
 const DISABLE_THREADS:= true 
 #this disables the announcer messages. Should be set to false unless you want to speed up debugging sessions
 const DISABLE_ANNOUNCER:= false
+
+#multiplayer: how long (seconds) a remote player must be acting before this
+#screen shows it (network_activity icon in HeroPhase, darker wallpaper in
+#Board). Shorter "background" activity isn't shown: it only flickered
+const REMOTE_ACTIVITY_DISPLAY_DELAY:= 0.3
 #useful only for debuggingto accelerate the loading of the game and get to gameplay faster
 const SKIP_MULLIGAN:= false
 #enables various performance tweaks for lowend platforms such as the Nintendo Switch. Disable only for debugging

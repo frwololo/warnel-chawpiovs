@@ -376,10 +376,23 @@ func _process(delta:float):
 	else:
 		phasebar.modulate.a = 1.0
 
+	#a remote player is blocking us: only once it has lasted
+	#CFConst.REMOTE_ACTIVITY_DISPLAY_DELAY, short "background" activity made
+	#the wallpaper flicker. Both conditions together: the remote activity
+	#alone can last (a player still in their turn) while we can't click only
+	#for a moment
+	var remote_blocking = false
 	if gameData.is_multiplayer_game:
 		var remote_activity = gameData.theStack.is_waiting_for_remote_player()
-		if remote_activity and !gameData.theStack.is_player_allowed_to_click():
+		remote_blocking = remote_activity and !gameData.theStack.is_player_allowed_to_click()
+	if remote_blocking:
+		var now = OS.get_ticks_msec()
+		if !_remote_blocking_since:
+			_remote_blocking_since = now
+		elif now - _remote_blocking_since >= CFConst.REMOTE_ACTIVITY_DISPLAY_DELAY * 1000:
 			need_lights_down = true
+	else:
+		_remote_blocking_since = 0
 	
 	#show a "darker" ambiance when a remote player is blocking us,
 	#or when we're making a decision
@@ -2300,6 +2313,10 @@ func resize():
 
 
 var _backup_mouse_disabled = false
+
+#OS.get_ticks_msec() when "a remote player is blocking us" became true, 0
+#when it is false (see _process)
+var _remote_blocking_since := 0
 func _on_ViewBoard_pressed():
 	var modal_menu = cfc.get_modal_menu()
 	var viewboard = get_node("%ViewBoard")

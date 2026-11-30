@@ -1946,6 +1946,27 @@ func is_waiting_for_remote_player() -> Array:
 			result.append(hero_id)
 	return result
 
+#hero_id -> OS.get_ticks_msec() when is_waiting_for_remote_player() started
+#to list it (see get_lasting_remote_activity)
+var _remote_activity_since := {}
+
+#is_waiting_for_remote_player(), only with the heroes it has listed for at
+#least CFConst.REMOTE_ACTIVITY_DISPLAY_DELAY: for display (HeroPhase), short
+#activity would only flicker. A hero is removed as soon as it stops
+func get_lasting_remote_activity() -> Array:
+	var current = is_waiting_for_remote_player()
+	var now = OS.get_ticks_msec()
+	for hero_id in _remote_activity_since.keys():
+		if !(hero_id in current):
+			_remote_activity_since.erase(hero_id)
+	var result = []
+	for hero_id in current:
+		if !_remote_activity_since.has(hero_id):
+			_remote_activity_since[hero_id] = now
+		elif now - _remote_activity_since[hero_id] >= CFConst.REMOTE_ACTIVITY_DISPLAY_DELAY * 1000:
+			result.append(hero_id)
+	return result
+
 func _append_unique(array:Array, values:Array):
 	for value in values:
 		if !(value in array):

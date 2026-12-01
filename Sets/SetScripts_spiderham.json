@@ -620,8 +620,7 @@
 						"is_cost": true,
 						"token_name": "toon",
 						"modification": -1,
-						"subject": "my_hero",
-						"is_cost": true
+						"subject": "my_hero"
 					},
 					{
 						"name": "say",
@@ -675,8 +674,7 @@
 						"is_cost": true,
 						"token_name": "toon",
 						"modification": -1,
-						"subject": "my_hero",
-						"is_cost": true
+						"subject": "my_hero"
 					},
 					{
 						"name": "say",

@@ -2834,7 +2834,7 @@
 							"filter_properties": {
 								"type_code": "minion"
 							},
-							"filter_properties": {
+							"filter_properties2": {
 								"trait_criminal": 1
 							}
 						}

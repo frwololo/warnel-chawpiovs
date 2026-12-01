@@ -207,7 +207,7 @@
 		"card_token_modified": {
 			"display_section": "forced response",
 			"trigger": "self",
-			"filter_count_difference": "increase",
+			"filter_count_difference": "increased",
 			"condition_board": {
 				"func_name": "count_tokens>=10",
 				"func_params": {

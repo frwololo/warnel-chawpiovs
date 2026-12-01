@@ -1528,7 +1528,7 @@
 		},
 		"card_token_modified": {
 			"trigger": "Spider-Woman",
-			"filter_count_difference": "increase",
+			"filter_count_difference": "increased",
 			"filter_token_name": "stunned",
 			"board": [
 				{
@@ -2541,7 +2541,7 @@
 		"card_token_modified": {
 			"_comment": "not more than 3 skill tokens",
 			"trigger": "self",
-			"filter_count_difference": "increase",
+			"filter_count_difference": "increased",
 			"condition_board": {
 				"func_name": "count_tokens>3",
 				"func_params": {
@@ -2791,40 +2791,15 @@
 		}
 	},
 	"Guerilla Warfare - 2B": {
-		"_comments": "dirty way to handle multiple token types",
 		"card_token_modified": {
 			"display_section": "forced response",
 			"trigger": "villain",
-			"filter_count_difference": "increase",
-			"filter_token_name": "stunned",
-			"board": [
-				{
-					"name": "add_threat",
-					"amount": 1,
-					"subject": "self"
-				}
-			]
-		},
-		"card_token_added": {
-			"display_section": "forced response",
-			"trigger": "villain",
-			"event_filters": {
-				"token_name": "tough"
-			},
-			"board": [
-				{
-					"name": "add_threat",
-					"amount": 1,
-					"subject": "self"
-				}
-			]
-		},
-		"card_token_added": {
-			"display_section": "forced response",
-			"trigger": "villain",
-			"event_filters": {
-				"token_name": "confused"
-			},
+			"filter_count_difference": "increased",
+			"filter_token_name": [
+				"stunned",
+				"tough",
+				"confused"
+			],
 			"board": [
 				{
 					"name": "add_threat",
@@ -3474,7 +3449,7 @@
 						]
 					}
 				],
-				"Each Minion Activates": [
+				"Each Minion Activates (alter-ego)": [
 					{
 						"name": "constraints",
 						"is_cost": true,

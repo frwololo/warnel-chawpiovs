@@ -731,9 +731,7 @@
 						}
 					]
 				}
-			]
-		},
-		"manual": {
+			],
 			"board": [
 				{
 					"name": "constraints",

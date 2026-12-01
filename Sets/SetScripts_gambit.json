@@ -424,7 +424,7 @@
 					"filter_properties": {
 						"type_code": "event"
 					},
-					"filter_properties": {
+					"filter_properties2": {
 						"trait_attack": 1
 					},
 					"filter_same_controller": true

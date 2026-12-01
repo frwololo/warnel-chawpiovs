@@ -2095,9 +2095,7 @@
 		"response_attack_happened": {
 			"trigger": "my_hero",
 			"event_filters": {
-				"damage": ">0"
-			},
-			"event_filters": {
+				"damage": ">0",
 				"target": "host"
 			},
 			"is_optional_hand": true,
@@ -2486,9 +2484,7 @@
 		"response_attack_happened": {
 			"trigger": "my_hero",
 			"event_filters": {
-				"damage": ">0"
-			},
-			"event_filters": {
+				"damage": ">0",
 				"target": "Citizen V"
 			},
 			"is_optional_hand": true,
@@ -2798,7 +2794,6 @@
 					"modification": -1,
 					"token_name": "all-purpose",
 					"subject": "boardseek",
-					"subject_count": "all",
 					"needs_selection": true,
 					"selection_count": 1,
 					"selection_type": "equal",
@@ -3090,7 +3085,6 @@
 					"modification": -1,
 					"token_name": "all-purpose",
 					"subject": "boardseek",
-					"subject_count": "all",
 					"needs_selection": true,
 					"selection_count": 1,
 					"selection_type": "equal",
@@ -5288,7 +5282,7 @@
 							"filter_properties": {
 								"Name": "Alert Level"
 							},
-							"filter_properties": {
+							"filter_properties2": {
 								"trait_low": 1
 							}
 						}

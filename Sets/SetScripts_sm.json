@@ -1258,7 +1258,7 @@
 							"filter_properties": {
 								"type_code": "support"
 							},
-							"filter_properties": {
+							"filter_properties2": {
 								"trait_persona": 1,
 								"comparison": "ge"
 							}
@@ -1290,7 +1290,7 @@
 							"filter_properties": {
 								"type_code": "support"
 							},
-							"filter_properties": {
+							"filter_properties2": {
 								"trait_persona": 1,
 								"comparison": "ge"
 							}
@@ -4747,7 +4747,7 @@
 					"filter_properties": {
 						"type_code": "minion"
 					},
-					"filter_properties": {
+					"filter_properties2": {
 						"is_unique": true
 					}
 				}
@@ -6810,7 +6810,6 @@
 					"name": "sequence",
 					"sequence_ability": "special",
 					"subject": "boardseek",
-					"subject_count": 1,
 					"subject_count": "all",
 					"filter_state_seek": [
 						{
@@ -6832,7 +6831,6 @@
 					"name": "sequence",
 					"sequence_ability": "special",
 					"subject": "boardseek",
-					"subject_count": 1,
 					"subject_count": "all",
 					"filter_state_seek": [
 						{

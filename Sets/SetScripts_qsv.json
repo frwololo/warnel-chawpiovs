@@ -596,7 +596,7 @@
 							"filter_properties": {
 								"type_code": "event"
 							},
-							"filter_properties": {
+							"filter_properties2": {
 								"trait_defense": 1
 							}
 						}
@@ -892,7 +892,7 @@
 							"filter_properties": {
 								"type_code": "event"
 							},
-							"filter_properties": {
+							"filter_properties2": {
 								"trait_thwart": 1
 							}
 						}

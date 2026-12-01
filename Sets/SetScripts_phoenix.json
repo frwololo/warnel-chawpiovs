@@ -188,6 +188,7 @@
 			]
 		},
 		"card_leaves_play": {
+			"display_section": "response2",
 			"trigger": "self",
 			"all": [
 				{

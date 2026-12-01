@@ -519,7 +519,7 @@
 			"display_section": "forced response",
 			"trigger": "self",
 			"condition_board": {
-				"func_name": "count_engaged_minions==0",
+				"func_name": "count_engaged_minions==1",
 				"func_params": {
 					"subject": "my_hero"
 				}

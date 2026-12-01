@@ -4657,7 +4657,7 @@ func count_engaged_minions(params, script:ScriptObject= null) -> int:
 	var controller_hero_id = subject.get_controller_hero_id()
 	if controller_hero_id <1:
 		return 0
-	var my_cards = get_tree().get_nodes_in_group("enemies" + str(controller_hero_id))
+	var my_cards = get_tree().get_nodes_in_group("group_enemies" + str(controller_hero_id))
 	var count = 0
 	for card in my_cards:
 		if card.get_property("type_code", "") == "minion":

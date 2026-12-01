@@ -1379,12 +1379,23 @@ func set_interrupting_hero(hero_id, interrupters):
 #	activate_exclusive_hero(hero_id)
 	cfc._rpc_id(self,1, "master_set_interrupting_hero", hero_id, interrupters)
 
-func set_current_interrupting_cards(interrupters):
+#show_icon: CFConst.INTERRUPT_ICON above these cards (WCCard.set_interrupt_icon)
+#while they can interrupt. Not for a forced interrupt: the card is played
+#right away
+func set_current_interrupting_cards(interrupters, show_icon := true):
 	display_debug("setting current_interrupting_cards to :" + to_json(interrupters))
+	var previous_cards = _current_interrupting_cards
 	_current_interrupting_cards = []
 	for card_guid in interrupters:
 		var card = guidMaster.get_object_by_guid(card_guid)
 		_current_interrupting_cards.append(card)	
+	for card in previous_cards:
+		if is_instance_valid(card) and !(card in _current_interrupting_cards) \
+				and card.has_method("set_interrupt_icon"):
+			card.set_interrupt_icon(false)
+	for card in _current_interrupting_cards:
+		if is_instance_valid(card) and card.has_method("set_interrupt_icon"):
+			card.set_interrupt_icon(show_icon)
 
 remotesync func clients_set_interrupting_hero(hero_id, _interrupters):
 	activate_exclusive_hero(hero_id)
@@ -1443,7 +1454,7 @@ remotesync func clients_pass_interrupt_for_card (event_uid, card_guid):
 #forced activation of card for forced interrupt
 func force_play_card(interrupters, stack_object):
 	#TODO force interrupt mode here for security
-	set_current_interrupting_cards(interrupters)
+	set_current_interrupting_cards(interrupters, false)
 	#_current_interrupting_mode = InterruptMode.FORCED_INTERRUPT_CHECK
 	
 	var card = _current_interrupting_cards[0]

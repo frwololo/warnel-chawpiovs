@@ -728,6 +728,25 @@ const HERO_GRID_LAYOUT := {
 	]
 }
 
+#icon shown above a card that can interrupt the current event, centred
+#(visual_cues/InterruptIcon.gd, WCCard.set_interrupt_icon). Sizes in card
+#pixels (CARD_SIZE card: scaled with the card)
+const INTERRUPT_ICON:= {
+	"path": "res://assets/icons/exclamation.png",
+	#width from the picture's proportions
+	"height": 80.0,
+	#space between the card's top edge (the edge on top for an exhausted or
+	#horizontal card) and the bottom of the icon. Negative: the icon goes
+	#over the top of the card by that much
+	"gap": -15.0,
+	#to the right of the card's centre, in icon widths: 0.5 = the icon's left
+	#side on the centre of the card
+	"shift_right": 0.5,
+	#shadow: the picture in this colour, offset
+	"shadow_color": Color(0, 0, 0, 0.5),
+	"shadow_offset": Vector2(3, 3),
+}
+
 const TRANSITION_HIGHLIGHT_COLORS:= {
 	"default": Color(0, 0.5, 1) * 10,	
 	"villain": Color(1, 0.1, 1) * 10,

@@ -1276,6 +1276,38 @@ func _wc_process(delta) -> void:
 	display_play_highlight()	
 
 
+const _INTERRUPT_ICON_SCRIPT = preload("res://src/wc/visual_cues/InterruptIcon.gd")
+var _interrupt_icon = null
+
+#CFConst.INTERRUPT_ICON above the card, centred, with a shadow, while it can
+#interrupt the current event (GlobalScriptStack.set_current_interrupting_cards).
+#In the card's $Control: it turns with the card (shows face down too). For
+#an exhausted or horizontal card (turned by 90 degrees) it is turned back,
+#centred above it (see InterruptIcon.update_layout)
+func set_interrupt_icon(enabled: bool) -> void:
+	if !enabled:
+		if is_instance_valid(_interrupt_icon):
+			_interrupt_icon.visible = false
+		return
+	if !is_instance_valid(_interrupt_icon):
+		#loaded from the file (cached), as other icons: no import needed
+		var texture = cfc.get_external_texture(CFConst.INTERRUPT_ICON.get("path", ""))
+		var icon = _INTERRUPT_ICON_SCRIPT.new()
+		if !icon.setup(texture):
+			icon.free()
+			return
+		icon.card = self
+		#above the cards next to this one
+		icon.z_index = 100
+		_interrupt_icon = icon
+		_control.add_child(_interrupt_icon)
+	_interrupt_icon.visible = true
+	_interrupt_icon.update_layout()
+
+#true if the card is shown turned by 90 degrees (exhausted, or horizontal)
+func is_shown_sideways() -> bool:
+	return _is_exhausted or _horizontal
+
 func display_play_highlight():
 	if not gameData.is_game_started():
 		return

@@ -3104,7 +3104,14 @@ func start_play_sequence(cards, trigger, script):
 	#sequence: it waited for the player turn, the reveal step waited for the
 	#sequence, and the game was stuck
 	var owner_is_encounter = is_instance_valid(script.owner) and script.owner.is_encounter()
-	if cards[0].is_encounter() or owner_is_encounter or !owner_hero_id:
+	#the same for a player card's sequence started in the villain phase: the
+	#player isn't allowed to click before the player turn, while the villain
+	#phase step waits for the sequence. Vibranium Suit (its Special, used as
+	#Black Panther's response to an attack, then "do_discard_opt" as a
+	#sequence) stopped the game
+	var in_villain_phase = phaseContainer and is_instance_valid(phaseContainer) \
+			and phaseContainer.is_villain_phase()
+	if cards[0].is_encounter() or owner_is_encounter or !owner_hero_id or in_villain_phase:
 		if !owner_hero_id:
 			owner_hero_id = self.get_current_activity_hero_target()
 		is_villain = true

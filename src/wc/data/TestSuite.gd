@@ -689,6 +689,15 @@ func should_wait(my_action, _delta, _ready_delta = -1.0):
 		if action_type == "select" and has_open_selection_window():
 			return false
 
+	#a targeting arrow is waiting for its target: that is the user
+	#interaction. A target chosen while a script is running (Vibranium Suit's
+	#Special, run by Black Panther's response: the stack is running, neither
+	#pending user interaction nor idle) waited below for the stack, the stack
+	#waited for the target, until someone clicked
+	if action_type == "target" and is_instance_valid(_current_targeting_card) \
+			and _current_targeting_card.targeting_arrow.is_targeting:
+		return false
+
 	var delay_multiplier = get_delay_multiplier(my_action)
 
 	#the master only starts a test step once its own cards are still, but a

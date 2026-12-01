@@ -3155,6 +3155,7 @@
 	},
 	"New World Hydra - 2B": {
 		"step_ended": {
+			"display_section": "forced response",
 			"event_filters": {
 				"step_name": "VILLAIN_THREAT"
 			},
@@ -5416,6 +5417,7 @@
 	},
 	"The Rise of Red Skull - 1B": {
 		"step_ended": {
+			"display_section": "forced response",
 			"event_filters": {
 				"step_name": "VILLAIN_THREAT"
 			},

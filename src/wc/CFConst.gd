@@ -1210,7 +1210,7 @@ const DEFAULT_SETTINGS:= {
 	#card's interrupt text instead of the event. When false, it still does
 	#for an optional interrupt to an event that isn't shown (a player's own
 	#action)
-	'announce_single_interrupter': true,
+	'announce_single_interrupter': false,
 	'adventure_mode': true,
 	'unlocked_heroes': ["01001a"], #default unlocked character
 	'unlocked_villains': ["01097"], #default unlocked villain
@@ -1328,7 +1328,7 @@ const SCRIPT_BREAKPOINT_TRIGGER_NAME := "interrupt_thwart_started"
 
 
 const GAME_VERSION := "1.10.0"
-const BUILD_NUMBER := "20261127-1430"
+const BUILD_NUMBER := "20261201-1230"
 const VERSION_CHECK_URL := "https://api.github.com/repos/frwololo/warnel-chawpiovs/releases"
 const GITHUB_URL := "https://github.com/frwololo/warnel-chawpiovs/releases"
 

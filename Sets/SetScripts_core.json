@@ -350,7 +350,8 @@
 				},
 				{
 					"name": "ready_card",
-					"subject": "my_hero"
+					"subject": "my_hero",
+					"is_cost": true,
 				}
 			]
 		}
@@ -607,6 +608,7 @@
 	},
 	"Black Cat - Felicia Hardy": {
 		"card_moved_to_board": {
+			"display_section": "forced response",
 			"trigger": "self",
 			"board": [
 				{
@@ -1222,6 +1224,7 @@
 					{
 						"name": "deal_damage",
 						"subject": "my_hero",
+						"is_cost": true,
 						"amount": "per_boardseek",
 						"per_boardseek": {
 							"subject": "boardseek",

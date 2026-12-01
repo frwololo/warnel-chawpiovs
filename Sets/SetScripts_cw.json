@@ -509,6 +509,7 @@
 	},
 	"Audacity": {
 		"paid_as_resource": {
+			"display_section": "hero response",
 			"trigger": "self",
 			"is_optional_all": true,
 			"all": [
@@ -2792,6 +2793,7 @@
 	"Guerilla Warfare - 2B": {
 		"_comments": "dirty way to handle multiple token types",
 		"card_token_modified": {
+			"display_section": "forced response",
 			"trigger": "villain",
 			"filter_count_difference": "increase",
 			"filter_token_name": "stunned",
@@ -2804,6 +2806,7 @@
 			]
 		},
 		"card_token_added": {
+			"display_section": "forced response",
 			"trigger": "villain",
 			"event_filters": {
 				"token_name": "tough"
@@ -2817,6 +2820,7 @@
 			]
 		},
 		"card_token_added": {
+			"display_section": "forced response",
 			"trigger": "villain",
 			"event_filters": {
 				"token_name": "confused"
@@ -3267,6 +3271,7 @@
 		},
 		"_comments": "super hardcoded here, need something better in the future",
 		"card_moved_to_board": {
+			"display_section": "forced response",
 			"trigger": "Government Contractor",
 			"board": [
 				{
@@ -3279,6 +3284,7 @@
 			]
 		},
 		"card_attached": {
+			"display_section": "forced response",
 			"trigger": "Unregistered Super",
 			"board": [
 				{
@@ -3301,6 +3307,7 @@
 			]
 		},
 		"response_card_played": {
+			"display_section": "hero response",
 			"filter_state_trigger": [
 				"event",
 				"filter_same_controller"
@@ -4533,6 +4540,7 @@
 	},
 	"Moon Knight - Marc Spector": {
 		"card_moved_to_board": {
+			"display_section": "forced response",
 			"trigger": "self",
 			"board": [
 				{
@@ -5079,6 +5087,7 @@
 	},
 	"Preservation": {
 		"paid_as_resource": {
+			"display_section": "hero response",
 			"trigger": "self",
 			"is_optional_all": true,
 			"all": [
@@ -5167,6 +5176,7 @@
 			]
 		},
 		"step_ended": {
+			"display_section": "forced response",
 			"event_filters": {
 				"step_name": "VILLAIN_THREAT"
 			},
@@ -6084,6 +6094,7 @@
 	},
 	"Spider-Girl - Anya Corazon": {
 		"card_moved_to_board": {
+			"display_section": "response",
 			"trigger": "self",
 			"board": [
 				{
@@ -6652,6 +6663,7 @@
 	},
 	"Superhero Jailbreak - 2B": {
 		"step_ended": {
+			"display_section": "forced response",
 			"event_filters": {
 				"step_name": "VILLAIN_THREAT"
 			},
@@ -7884,6 +7896,7 @@
 	},
 	"Wiccan - William Kaplan": {
 		"card_played": {
+			"display_section": "response",
 			"trigger": "self",
 			"event_filters": {
 				"from": "hand_my_hero"

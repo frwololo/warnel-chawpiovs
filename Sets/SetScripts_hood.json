@@ -358,6 +358,7 @@
 			]
 		},
 		"do_foul": {
+			"display_section": "forced response",
 			"all": {
 				"_rules": {
 					"forced": true,
@@ -1886,6 +1887,7 @@
 	},
 	"Shocker": {
 		"attack_happened": {
+			"display_section": "forced response",
 			"event_filters": {
 				"target": "self"
 			},

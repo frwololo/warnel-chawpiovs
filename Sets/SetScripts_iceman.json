@@ -906,6 +906,7 @@
 	},
 	"Shadowcat - Kitty Pryde": {
 		"card_played": {
+			"display_section": "response",
 			"trigger": "self",
 			"event_filters": {
 				"from": "hand_my_hero"
@@ -962,6 +963,7 @@
 	},
 	"Beak - Barnell Bohusk": {
 		"card_played": {
+			"display_section": "response",
 			"trigger": "self",
 			"is_optional_board": true,
 			"board": [
@@ -1111,6 +1113,7 @@
 			]
 		},
 		"card_attached": {
+			"display_section": "forced response",
 			"filter_state_trigger": [
 				"Frostbite"
 			],

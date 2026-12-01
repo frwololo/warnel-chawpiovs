@@ -475,6 +475,7 @@
 	},
 	"Moon Girl - Lunella Lafayette": {
 		"card_played": {
+			"display_section": "response",
 			"event_filters": {
 				"from": "hand_my_hero"
 			},
@@ -842,6 +843,7 @@
 	},
 	"The Locust - Fernanda Rodriguez": {
 		"card_moved_to_board": {
+			"display_section": "hero response",
 			"trigger": "self",
 			"is_optional_board": true,
 			"board": [

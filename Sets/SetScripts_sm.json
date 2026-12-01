@@ -425,6 +425,7 @@
 			]
 		},
 		"enemy_attack_happened": {
+			"display_section": "forced response",
 			"trigger": "host",
 			"board": [
 				{
@@ -2978,6 +2979,7 @@
 	},
 	"Hapless Pedestrians - 1B": {
 		"card_token_added": {
+			"display_section": "forced response",
 			"trigger": "self",
 			"filter_token_name": "acceleration",
 			"board": [
@@ -5992,6 +5994,7 @@
 	},
 	"Silk - Cindy Moon": {
 		"card_played": {
+			"display_section": "response",
 			"trigger": "self",
 			"is_optional_board": true,
 			"condition_board": {
@@ -6530,6 +6533,7 @@
 	},
 	"Spider-Man - Miles Morales": {
 		"card_played": {
+			"display_section": "response",
 			"trigger": "self",
 			"is_optional_board": true,
 			"condition_board": {
@@ -7890,6 +7894,7 @@
 	},
 	"Venom - Eddie Brock": {
 		"reveal_encounter": {
+			"display_section": "response",
 			"is_optional_board": true,
 			"board": [
 				{
@@ -8430,6 +8435,7 @@
 			]
 		},
 		"card_leaves_play": {
+			"display_section": "response",
 			"filter_state_trigger": [
 				{
 					"filter_properties": {

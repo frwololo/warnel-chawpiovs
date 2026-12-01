@@ -1004,6 +1004,7 @@
 	},
 	"Sandman": {
 		"card_damaged": {
+			"display_section": "forced response",
 			"trigger": "self",
 			"event_filters": {
 				"tags": [
@@ -1500,6 +1501,7 @@
 	"Spider-Man - Otto Octavius": {
 		"__web_warrior_play_restriction": {},
 		"card_played": {
+			"display_section": "response",
 			"trigger": "self",
 			"event_filters": {
 				"from": "hand_my_hero"

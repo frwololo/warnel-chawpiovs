@@ -158,6 +158,7 @@
 	},
 	"Magneto's Armor": {
 		"script_executed": {
+			"display_section": "response",
 			"event_filters": {
 				"action_name_id": "magnetic_pull"
 			},
@@ -1710,6 +1711,7 @@
 	},
 	"Sebastian Shaw": {
 		"attack_happened": {
+			"display_section": "forced response",
 			"event_filters": {
 				"target": "self"
 			},

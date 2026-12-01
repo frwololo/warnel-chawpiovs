@@ -1600,6 +1600,7 @@
 			]
 		},
 		"step_ended": {
+			"display_section": "forced response",
 			"event_filters": {
 				"step_name": "VILLAIN_THREAT"
 			},
@@ -1682,6 +1683,7 @@
 			]
 		},
 		"attack_happened": {
+			"display_section": "hero response",
 			"trigger": "my_hero",
 			"event_filters": {
 				"target": "host",
@@ -1758,6 +1760,7 @@
 			]
 		},
 		"attack_happened": {
+			"display_section": "hero response",
 			"trigger": "my_hero",
 			"event_filters": {
 				"target": "host",

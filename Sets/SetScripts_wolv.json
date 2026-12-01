@@ -361,6 +361,7 @@
 			]
 		},
 		"phase_ended": {
+			"display_section": "forced response",
 			"event_filters": {
 				"phase": "player_phase"
 			},
@@ -1071,6 +1072,7 @@
 	},
 	"Sunfire - Shiro Yoshida": {
 		"card_played": {
+			"display_section": "response",
 			"trigger": "self",
 			"event_filters": {
 				"from": "hand_my_hero"
@@ -1286,6 +1288,7 @@
 	},
 	"Wolverine": {
 		"step_started": {
+			"display_section": "response",
 			"event_filters": {
 				"step_name": "PLAYER_TURN"
 			},

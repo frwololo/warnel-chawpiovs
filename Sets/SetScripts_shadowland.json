@@ -1156,6 +1156,7 @@
 	"Daredevil - A": {
 		"once_per_round_per_player": {},
 		"attack_happened": {
+			"display_section": "forced response",
 			"event_filters": {
 				"target": "self"
 			},
@@ -1476,6 +1477,7 @@
 	"Daredevil - B": {
 		"once_per_round_per_player": {},
 		"attack_happened": {
+			"display_section": "forced response",
 			"event_filters": {
 				"target": "self"
 			},
@@ -2638,6 +2640,7 @@
 			]
 		},
 		"do_activate": {
+			"display_section": "forced response",
 			"all": {
 				"_rules": {
 					"forced": true,
@@ -2653,6 +2656,7 @@
 		},
 		"once_per_round_per_player": {},
 		"thwart_happened": {
+			"display_section": "forced response",
 			"trigger": "self",
 			"board": [
 				{
@@ -3611,6 +3615,7 @@
 	},
 	"Dark Invitation - 1B": {
 		"do_choose": {
+			"display_section": "forced response",
 			"all": {
 				"_rules": {
 					"forced": true,

@@ -386,6 +386,7 @@
 	},
 	"Ironheart": {
 		"card_played": {
+			"display_section": "response",
 			"event_filters": {
 				"from": "hand_my_hero"
 			},
@@ -951,6 +952,7 @@
 	},
 	"Spider-Man - Miles Morales": {
 		"card_played": {
+			"display_section": "response",
 			"event_filters": {
 				"from": "hand_my_hero"
 			},
@@ -1022,6 +1024,7 @@
 			]
 		},
 		"card_played": {
+			"display_section": "hero response",
 			"trigger": "self",
 			"all": [
 				{
@@ -1115,6 +1118,7 @@
 	},
 	"Thor - Jane Foster": {
 		"card_played": {
+			"display_section": "response",
 			"event_filters": {
 				"from": "hand_my_hero"
 			},

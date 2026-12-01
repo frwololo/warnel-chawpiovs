@@ -205,6 +205,7 @@
 	},
 	"Ancient Ritual": {
 		"card_token_modified": {
+			"display_section": "forced response",
 			"trigger": "self",
 			"filter_count_difference": "increase",
 			"condition_board": {
@@ -227,6 +228,7 @@
 			]
 		},
 		"do_encounters": {
+			"display_section": "forced response",
 			"board": {
 				"_rules": {
 					"for_each_player": true
@@ -2153,6 +2155,7 @@
 	},
 	"Death - B": {
 		"enemy_attack_happened": {
+			"display_section": "forced response",
 			"trigger": "self",
 			"condition_board": {
 				"func_name": "get_remaining_damage",
@@ -2174,6 +2177,7 @@
 			]
 		},
 		"post_attack": {
+			"display_section": "forced response",
 			"board": [
 				{
 					"name": "nop",
@@ -2232,6 +2236,7 @@
 			]
 		},
 		"step_started": {
+			"display_section": "forced response",
 			"event_filters": {
 				"step_name": "PLAYER_TURN"
 			},
@@ -2353,6 +2358,7 @@
 	},
 	"En Sabah Nur's Pyramid - 1B": {
 		"step_ended": {
+			"display_section": "forced response",
 			"event_filters": {
 				"step_name": "VILLAIN_THREAT"
 			},
@@ -2738,6 +2744,7 @@
 	},
 	"Famine - B": {
 		"enemy_attack_happened": {
+			"display_section": "forced response",
 			"trigger": "self",
 			"condition_board": {
 				"func_name": "get_remaining_damage",
@@ -2759,6 +2766,7 @@
 			]
 		},
 		"post_attack": {
+			"display_section": "forced response",
 			"board": [
 				{
 					"name": "nop",
@@ -3482,6 +3490,7 @@
 			]
 		},
 		"attack_happened": {
+			"display_section": "hero response",
 			"event_filters": {
 				"target": "host"
 			},
@@ -3514,6 +3523,7 @@
 			]
 		},
 		"do_discard": {
+			"display_section": "hero response",
 			"board": [
 				{
 					"name": "discard",
@@ -4002,6 +4012,7 @@
 	},
 	"Hunting Gene Traitors - 1B": {
 		"step_ended": {
+			"display_section": "forced response",
 			"event_filters": {
 				"step_name": "VILLAIN_THREAT"
 			},
@@ -4965,6 +4976,7 @@
 			]
 		},
 		"attack_happened": {
+			"display_section": "hero response",
 			"event_filters": {
 				"target": "host"
 			},
@@ -4997,6 +5009,7 @@
 			]
 		},
 		"do_discard": {
+			"display_section": "hero response",
 			"board": [
 				{
 					"name": "discard",
@@ -5429,6 +5442,7 @@
 	},
 	"Pestilence - B": {
 		"enemy_attack_happened": {
+			"display_section": "forced response",
 			"trigger": "self",
 			"condition_board": {
 				"func_name": "get_remaining_damage",
@@ -5450,6 +5464,7 @@
 			]
 		},
 		"post_attack": {
+			"display_section": "forced response",
 			"board": [
 				{
 					"name": "nop",
@@ -7068,6 +7083,7 @@
 	},
 	"Test the Defense": {
 		"card_played": {
+			"display_section": "response",
 			"filter_same_controller": true,
 			"filter_state_trigger": [
 				{
@@ -7090,6 +7106,7 @@
 			]
 		},
 		"card_token_modified": {
+			"display_section": "response",
 			"trigger": "self",
 			"filter_token_name": "test",
 			"condition_board": {
@@ -7529,6 +7546,7 @@
 	},
 	"The Rise of Apocalypse - 2B": {
 		"step_ended": {
+			"display_section": "forced response",
 			"event_filters": {
 				"step_name": "VILLAIN_THREAT"
 			},
@@ -7962,6 +7980,7 @@
 	},
 	"Trevor Fitzroy": {
 		"card_defeated": {
+			"display_section": "forced response",
 			"event_filters": {
 				"tags": [
 					"attack"
@@ -8379,6 +8398,7 @@
 	},
 	"War - B": {
 		"enemy_attack_happened": {
+			"display_section": "forced response",
 			"trigger": "self",
 			"condition_board": {
 				"func_name": "get_remaining_damage",
@@ -8400,6 +8420,7 @@
 			]
 		},
 		"post_attack": {
+			"display_section": "forced response",
 			"board": [
 				{
 					"name": "nop",
@@ -8545,6 +8566,7 @@
 	},
 	"Witchfire": {
 		"ally_died": {
+			"display_section": "forced response",
 			"filter_event_source": "self",
 			"board": [
 				{
@@ -8623,6 +8645,7 @@
 	},
 	"X-23 - Laura Kinney": {
 		"enemy_died": {
+			"display_section": "response",
 			"event_filters": {
 				"source": "self",
 				"tags": [

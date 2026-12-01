@@ -407,6 +407,7 @@
 	},
 	"Avian Anatomy": {
 		"card_played": {
+			"display_section": "response",
 			"filter_state_trigger": [
 				"event",
 				"trait_aerial"

@@ -516,6 +516,7 @@
 	},
 	"Scarlet Witch - Wanda Maximoff": {
 		"card_played": {
+			"display_section": "forced response",
 			"trigger": "self",
 			"board": [
 				{

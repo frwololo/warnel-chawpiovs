@@ -275,6 +275,7 @@
 	},
 	"Determination": {
 		"paid_as_resource": {
+			"display_section": "hero response",
 			"trigger": "self",
 			"is_optional_all": true,
 			"all": [
@@ -323,6 +324,7 @@
 	},
 	"Eros": {
 		"card_played": {
+			"display_section": "response",
 			"trigger": "self",
 			"event_filters": {
 				"from": "hand_my_hero"
@@ -733,6 +735,7 @@
 	"Justice Served": {
 		"give_to_player_max1": {},
 		"last_threat_removed": {
+			"display_section": "hero response",
 			"event_filters": {
 				"source": "my_hero",
 				"tags": [
@@ -765,6 +768,7 @@
 			]
 		},
 		"card_played": {
+			"display_section": "response",
 			"filter_state_trigger": [
 				{
 					"filter_properties": {

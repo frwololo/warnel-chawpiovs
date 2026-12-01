@@ -41,6 +41,7 @@
 			]
 		},
 		"event_prevented": {
+			"display_section": "forced response",
 			"trigger": "self",
 			"event_filters": {
 				"amount_prevented": ">1",
@@ -549,6 +550,7 @@
 	},
 	"Audacity": {
 		"paid_as_resource": {
+			"display_section": "hero response",
 			"trigger": "self",
 			"is_optional_all": true,
 			"all": [
@@ -1838,6 +1840,7 @@
 	},
 	"Determination": {
 		"paid_as_resource": {
+			"display_section": "hero response",
 			"trigger": "self",
 			"is_optional_all": true,
 			"all": [
@@ -2423,6 +2426,7 @@
 			]
 		},
 		"card_token_modified": {
+			"display_section": "forced response",
 			"trigger": "self",
 			"filter_count": 0,
 			"filter_token_name": "invocation",
@@ -2971,6 +2975,7 @@
 			]
 		},
 		"card_defeated": {
+			"display_section": "forced response",
 			"filter_state_trigger": [
 				{
 					"filter_properties": {
@@ -2998,6 +3003,7 @@
 			]
 		},
 		"card_defeated": {
+			"display_section": "forced response",
 			"filter_state_trigger": [
 				{
 					"filter_properties": {
@@ -3325,6 +3331,7 @@
 	},
 	"Innovation": {
 		"paid_as_resource": {
+			"display_section": "hero response",
 			"trigger": "self",
 			"is_optional_all": true,
 			"all": [
@@ -3732,6 +3739,7 @@
 			]
 		},
 		"villain_swapped": {
+			"display_section": "forced response",
 			"board": [
 				{
 					"name": "mod_tokens",
@@ -3742,6 +3750,7 @@
 			]
 		},
 		"response_basic_attack_happened": {
+			"display_section": "hero response",
 			"event_filters": {
 				"target": "host"
 			},
@@ -4082,6 +4091,7 @@
 			]
 		},
 		"card_token_modified": {
+			"display_section": "forced response",
 			"trigger": "self",
 			"filter_count": 0,
 			"filter_token_name": "invocation",
@@ -4512,6 +4522,7 @@
 	},
 	"Mystic Senses": {
 		"script_executed": {
+			"display_section": "hero response",
 			"event_filters": {
 				"action_name_id": "battle_mage"
 			},
@@ -4893,6 +4904,7 @@
 			]
 		},
 		"card_token_modified": {
+			"display_section": "forced response",
 			"trigger": "self",
 			"filter_count": 0,
 			"filter_token_name": "invocation",
@@ -5166,6 +5178,7 @@
 	},
 	"Preservation": {
 		"paid_as_resource": {
+			"display_section": "hero response",
 			"trigger": "self",
 			"is_optional_all": true,
 			"all": [
@@ -5898,6 +5911,7 @@
 	"Ready to Rumble": {
 		"give_to_player_max1": {},
 		"identity_changed_form": {
+			"display_section": "hero response",
 			"trigger": "my_hero",
 			"is_optional_board": true,
 			"board": [
@@ -6142,6 +6156,7 @@
 			]
 		},
 		"card_token_modified": {
+			"display_section": "forced response",
 			"trigger": "self",
 			"filter_count": 0,
 			"filter_token_name": "invocation",
@@ -6252,6 +6267,7 @@
 			]
 		},
 		"phase_ended": {
+			"display_section": "forced response",
 			"event_filters": {
 				"phase": "player_phase"
 			},
@@ -6453,6 +6469,7 @@
 	},
 	"Soul World": {
 		"pile_emptied": {
+			"display_section": "response",
 			"event_filters": {
 				"pile_name": "deck_my_hero"
 			},
@@ -6727,6 +6744,7 @@
 			]
 		},
 		"response_basic_attack_happened": {
+			"display_section": "hero response",
 			"event_filters": {
 				"target": "host"
 			},
@@ -6783,6 +6801,7 @@
 			]
 		},
 		"basic_attack_happened": {
+			"display_section": "hero response",
 			"event_filters": {
 				"target": "host"
 			},
@@ -7429,6 +7448,7 @@
 	},
 	"Universal Church of Truth": {
 		"pile_emptied": {
+			"display_section": "forced response",
 			"event_filters": {
 				"pile_name": "deck_event_source_hero"
 			},
@@ -7559,6 +7579,7 @@
 	},
 	"Warlock's Cape": {
 		"script_executed": {
+			"display_section": "hero response",
 			"event_filters": {
 				"action_name_id": "battle_mage"
 			},
@@ -7585,6 +7606,7 @@
 	},
 	"White Tiger - Ava Ayala": {
 		"card_played": {
+			"display_section": "response",
 			"trigger": "self",
 			"is_optional_board": true,
 			"board": [

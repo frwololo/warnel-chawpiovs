@@ -2275,6 +2275,7 @@
 	},
 	"Consolidate Power": {
 		"card_defeated": {
+			"display_section": "forced response",
 			"filter_state_trigger": [
 				"minion"
 			],
@@ -2606,6 +2607,7 @@
 	},
 	"Damaged Spine": {
 		"enemy_scheme_happened": {
+			"display_section": "forced response",
 			"trigger": "host",
 			"board": [
 				{
@@ -2617,6 +2619,7 @@
 			]
 		},
 		"card_token_modified": {
+			"display_section": "forced response",
 			"trigger": "self",
 			"filter_token_name": "damage",
 			"filter_count": 0,
@@ -3669,6 +3672,7 @@
 			]
 		},
 		"attack_happened": {
+			"display_section": "forced response",
 			"trigger": "host",
 			"event_filters": {
 				"lethal": false
@@ -4694,6 +4698,7 @@
 	},
 	"Hit List": {
 		"step_started": {
+			"display_section": "forced response",
 			"event_filters": {
 				"step_name": "VILLAIN_THREAT"
 			},
@@ -4706,6 +4711,7 @@
 			]
 		},
 		"card_defeated": {
+			"display_section": "forced response",
 			"filter_state_trigger": "ally",
 			"event_filters": {
 				"source": "self"
@@ -4721,6 +4727,7 @@
 	},
 	"Hung Out to Dry - 1B": {
 		"card_moved_to_board": {
+			"display_section": "forced response",
 			"_comments": "excluding heroes and alter ego as they trigger a card_moved_to_board when changing identity",
 			"filter_state_trigger": [
 				"group_characters_my_hero",
@@ -4802,6 +4809,7 @@
 			}
 		},
 		"card_attached": {
+			"display_section": "forced response",
 			"trigger": "self",
 			"board": [
 				{
@@ -5623,6 +5631,7 @@
 			]
 		},
 		"card_damaged": {
+			"display_section": "forced response",
 			"filter_state_trigger": "hero",
 			"event_filters": {
 				"damage": ">0",
@@ -5667,6 +5676,7 @@
 			]
 		},
 		"do_discard": {
+			"display_section": "forced response",
 			"condition_board": {
 				"func_name": "count_tokens",
 				"func_params": {
@@ -5968,6 +5978,7 @@
 			]
 		},
 		"card_damaged": {
+			"display_section": "forced response",
 			"trigger": "villain",
 			"board": [
 				{
@@ -5981,6 +5992,7 @@
 			]
 		},
 		"round_ended": {
+			"display_section": "forced response",
 			"board": [
 				{
 					"name": "sequence",
@@ -5993,6 +6005,7 @@
 			]
 		},
 		"do_deal": {
+			"display_section": "forced response",
 			"all": {
 				"_rules": {
 					"forced": true,
@@ -6629,6 +6642,7 @@
 			"__name__": "__upgrade_cost_reduction"
 		},
 		"card_moved_to_board": {
+			"display_section": "forced response",
 			"filter_state_trigger": [
 				{
 					"filter_properties": {
@@ -6666,6 +6680,7 @@
 			]
 		},
 		"card_played": {
+			"display_section": "forced response",
 			"trigger": "another",
 			"filter_state_trigger": "upgrade",
 			"board": [
@@ -7360,6 +7375,7 @@
 			]
 		},
 		"attack_happened": {
+			"display_section": "response",
 			"trigger": "my_hero",
 			"event_filters": {
 				"target": "host"
@@ -7458,6 +7474,7 @@
 			]
 		},
 		"thwart_happened": {
+			"display_section": "response",
 			"trigger": "my_hero",
 			"is_optional_board": true,
 			"board": [
@@ -7469,6 +7486,7 @@
 			]
 		},
 		"card_token_modified": {
+			"display_section": "response",
 			"trigger": "self",
 			"filter_token_name": "threat",
 			"condition_board": {
@@ -7621,6 +7639,7 @@
 			}
 		},
 		"card_attached": {
+			"display_section": "forced response",
 			"trigger": "self",
 			"board": [
 				{
@@ -8042,6 +8061,7 @@
 			]
 		},
 		"recovery_happened": {
+			"display_section": "response",
 			"trigger": "my_identity",
 			"is_optional_board": true,
 			"board": {
@@ -8272,6 +8292,7 @@
 	"Stealth Training": {
 		"give_to_player_max1": {},
 		"last_threat_removed": {
+			"display_section": "response",
 			"filter_state_trigger": "side_scheme",
 			"event_filters": {
 				"excess": 0
@@ -8975,6 +8996,7 @@
 			}
 		},
 		"card_attached": {
+			"display_section": "forced response",
 			"trigger": "self",
 			"board": [
 				{
@@ -8995,6 +9017,7 @@
 			]
 		},
 		"thwart_happened": {
+			"display_section": "response",
 			"trigger": "my_hero",
 			"event_filters": {
 				"target": "host"

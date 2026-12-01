@@ -1158,6 +1158,7 @@
 	},
 	"Building Momentum": {
 		"defense_happened": {
+			"display_section": "hero response",
 			"event_filters": {
 				"attacker": "villain"
 			},
@@ -1290,6 +1291,7 @@
 			"__name__": "__side_defeat"
 		},
 		"card_defeated": {
+			"display_section": "response",
 			"filter_state_trigger": [
 				{
 					"filter_properties": {
@@ -1771,6 +1773,7 @@
 	},
 	"Digging Deep": {
 		"card_discarded_from_top_of_deck": {
+			"display_section": "response",
 			"trigger": "self",
 			"is_optional_all": true,
 			"all": [
@@ -2323,6 +2326,7 @@
 	},
 	"Extreme Measures": {
 		"card_moved_to_board": {
+			"display_section": "forced response",
 			"filter_state_trigger": [
 				{
 					"filter_properties": {
@@ -3021,6 +3025,7 @@
 	},
 	"Graymalkin": {
 		"card_defeated": {
+			"display_section": "response",
 			"filter_state_trigger": [
 				{
 					"filter_properties": {
@@ -3456,6 +3461,7 @@
 			]
 		},
 		"attack_happened": {
+			"display_section": "hero response",
 			"trigger": "Juggernaut",
 			"is_optional_board": true,
 			"board": [
@@ -3514,6 +3520,7 @@
 			]
 		},
 		"attack_happened": {
+			"display_section": "hero response",
 			"event_filters": {
 				"target": "host"
 			},
@@ -4098,6 +4105,7 @@
 	},
 	"Jackpot!": {
 		"card_discarded_from_top_of_deck": {
+			"display_section": "response",
 			"trigger": "self",
 			"is_optional_all": true,
 			"all": [
@@ -4288,6 +4296,7 @@
 			]
 		},
 		"enemy_scheme_happened": {
+			"display_section": "forced response",
 			"trigger": "Juggernaut",
 			"board": [
 				{
@@ -4469,6 +4478,7 @@
 			]
 		},
 		"step_ended": {
+			"display_section": "forced response",
 			"event_filters": {
 				"step_name": "VILLAIN_THREAT"
 			},
@@ -4537,6 +4547,7 @@
 			]
 		},
 		"do_give_tough": {
+			"display_section": "forced response",
 			"all": [
 				{
 					"name": "mod_tokens",
@@ -5083,6 +5094,7 @@
 			]
 		},
 		"card_damaged": {
+			"display_section": "forced response",
 			"trigger": "Stryfe",
 			"board": [
 				{
@@ -5108,6 +5120,7 @@
 			]
 		},
 		"card_played": {
+			"display_section": "forced response",
 			"filter_state_trigger": [
 				{
 					"filter_same_controller": true,
@@ -5131,6 +5144,7 @@
 			]
 		},
 		"recovery_happened": {
+			"display_section": "response",
 			"trigger": "host",
 			"is_optional_board": true,
 			"board": [
@@ -6678,6 +6692,7 @@
 	},
 	"Psimitar": {
 		"card_played": {
+			"display_section": "hero response",
 			"trigger": "another",
 			"filter_state_trigger": [
 				{
@@ -6743,6 +6758,7 @@
 			]
 		},
 		"card_played": {
+			"display_section": "response",
 			"filter_state_trigger": [
 				{
 					"filter_same_controller": true,
@@ -8416,6 +8432,7 @@
 			]
 		},
 		"last_threat_removed": {
+			"display_section": "forced response",
 			"trigger": "self",
 			"board": [
 				{
@@ -8429,6 +8446,7 @@
 			]
 		},
 		"card_defeated": {
+			"display_section": "forced response",
 			"trigger": "Stryfe",
 			"board": [
 				{
@@ -8458,6 +8476,7 @@
 	},
 	"Sunspot - Bobby Da Costa": {
 		"card_played": {
+			"display_section": "response",
 			"event_filters": {
 				"from": "hand_my_hero"
 			},
@@ -8549,6 +8568,7 @@
 			]
 		},
 		"script_executed": {
+			"display_section": "forced response",
 			"filter_same_controller": true,
 			"filter_state_trigger": [
 				{
@@ -9359,6 +9379,7 @@
 			]
 		},
 		"card_discarded_from_top_of_deck": {
+			"display_section": "response",
 			"filter_state_trigger": [
 				{
 					"filter_same_controller": true
@@ -9957,6 +9978,7 @@
 	},
 	"Uncontrollable Power - 1B": {
 		"step_ended": {
+			"display_section": "forced response",
 			"event_filters": {
 				"step_name": "VILLAIN_THREAT"
 			},
@@ -10164,6 +10186,7 @@
 	},
 	"White Fox - Ami Han": {
 		"card_discarded_from_top_of_deck": {
+			"display_section": "response",
 			"trigger": "self",
 			"is_optional_all": true,
 			"all": [

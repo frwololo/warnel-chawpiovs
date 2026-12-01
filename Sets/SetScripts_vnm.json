@@ -229,6 +229,7 @@
 	},
 	"Jack Flag - Jack Harrison": {
 		"thwart_happened": {
+			"display_section": "response",
 			"trigger": "self",
 			"is_optional_board": true,
 			"board": [

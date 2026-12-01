@@ -480,6 +480,7 @@
 	},
 	"Acquire Infinity Formula": {
 		"card_damaged": {
+			"display_section": "forced response",
 			"trigger": "Nick Fury",
 			"board": [
 				{
@@ -1412,6 +1413,7 @@
 			]
 		},
 		"card_token_modified": {
+			"display_section": "forced response",
 			"trigger": "host",
 			"filter_count_difference": "decreased",
 			"filter_count": 0,
@@ -4064,6 +4066,7 @@
 			]
 		},
 		"response_thwart_happened": {
+			"display_section": "response",
 			"trigger": "self",
 			"is_optional_board": true,
 			"board": [
@@ -4081,6 +4084,7 @@
 			]
 		},
 		"card_leaves_play": {
+			"display_section": "forced response",
 			"trigger": "self",
 			"all": [
 				{
@@ -4170,6 +4174,7 @@
 			]
 		},
 		"card_token_modified": {
+			"display_section": "forced response",
 			"trigger": "host",
 			"filter_count_difference": "decreased",
 			"filter_count": 0,
@@ -4497,6 +4502,7 @@
 			]
 		},
 		"reveal_encounter": {
+			"display_section": "forced response",
 			"board": {
 				"_rules": {
 					"forced": true
@@ -6282,6 +6288,7 @@
 			]
 		},
 		"card_token_added": {
+			"display_section": "forced response",
 			"trigger": "self",
 			"event_filters": {
 				"token_name": "secret"
@@ -6562,6 +6569,7 @@
 			]
 		},
 		"card_token_modified": {
+			"display_section": "forced response",
 			"trigger": "host",
 			"filter_count_difference": "decreased",
 			"filter_count": 0,
@@ -7048,6 +7056,7 @@
 			]
 		},
 		"card_damaged": {
+			"display_section": "forced response",
 			"trigger": "self",
 			"board": [
 				{
@@ -7156,6 +7165,7 @@
 			]
 		},
 		"card_moved_to_pile": {
+			"display_section": "response",
 			"filter_destination": "discard",
 			"event_filters": {
 				"source_grid": "upgrade_support_my_hero"
@@ -7195,6 +7205,7 @@
 			]
 		},
 		"phase_ended": {
+			"display_section": "forced response",
 			"event_filters": {
 				"phase": "player_phase"
 			},
@@ -7412,6 +7423,7 @@
 			]
 		},
 		"response_thwart_happened": {
+			"display_section": "response",
 			"trigger": "self",
 			"is_optional_board": true,
 			"board": [
@@ -7424,6 +7436,7 @@
 			]
 		},
 		"card_leaves_play": {
+			"display_section": "forced response",
 			"trigger": "self",
 			"all": [
 				{
@@ -7463,6 +7476,7 @@
 			]
 		},
 		"card_token_modified": {
+			"display_section": "forced response",
 			"trigger": "host",
 			"filter_count_difference": "decreased",
 			"filter_count": 0,
@@ -7569,6 +7583,7 @@
 	},
 	"Quake - Daisy Johnson": {
 		"enemy_scheme_happened": {
+			"display_section": "response",
 			"filter_state_trigger": [
 				{
 					"filter_properties": {
@@ -7622,6 +7637,7 @@
 			]
 		},
 		"recovery_happened": {
+			"display_section": "forced response",
 			"trigger": "host",
 			"board": [
 				{
@@ -7938,6 +7954,7 @@
 			]
 		},
 		"card_token_modified": {
+			"display_section": "forced response",
 			"trigger": "host",
 			"filter_count_difference": "decreased",
 			"filter_count": 0,
@@ -8006,6 +8023,7 @@
 	},
 	"Runaway Nuclear Reaction": {
 		"card_damaged": {
+			"display_section": "forced response",
 			"trigger": "Radioactive Man",
 			"board": [
 				{
@@ -8020,6 +8038,7 @@
 			]
 		},
 		"do_explode": {
+			"display_section": "forced response",
 			"condition_board": {
 				"func_name": "count_tokens>=10",
 				"func_params": {
@@ -8212,6 +8231,7 @@
 			]
 		},
 		"card_leaves_play": {
+			"display_section": "forced response",
 			"trigger": "self",
 			"all": [
 				{
@@ -8300,6 +8320,7 @@
 	},
 	"Secret Agent": {
 		"script_executed": {
+			"display_section": "hero response",
 			"event_filters": {
 				"is_interrupt_or_response": true,
 				"filter_state_event_source": [
@@ -8696,6 +8717,7 @@
 	},
 	"Special Funding": {
 		"card_moved_to_board": {
+			"display_section": "response",
 			"filter_state_trigger": [
 				{
 					"filter_properties": {
@@ -9155,6 +9177,7 @@
 			]
 		},
 		"card_token_added": {
+			"display_section": "forced response",
 			"trigger": "self",
 			"event_filters": {
 				"token_name": "secret"
@@ -9197,6 +9220,7 @@
 			]
 		},
 		"card_token_added": {
+			"display_section": "forced response",
 			"trigger": "self",
 			"event_filters": {
 				"token_name": "secret"

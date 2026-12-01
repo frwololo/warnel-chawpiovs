@@ -147,6 +147,7 @@
 	},
 	"Audacity": {
 		"paid_as_resource": {
+			"display_section": "hero response",
 			"trigger": "self",
 			"is_optional_all": true,
 			"all": [
@@ -582,6 +583,7 @@
 			]
 		},
 		"card_defeated": {
+			"display_section": "response",
 			"trigger": "death_glow_host",
 			"is_optional_board": true,
 			"board": [
@@ -649,6 +651,7 @@
 	},
 	"Hall of Heroes": {
 		"minion_died": {
+			"display_section": "response",
 			"filter_source_controlled_by": "my_hero",
 			"board": [
 				{

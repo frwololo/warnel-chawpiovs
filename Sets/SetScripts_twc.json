@@ -72,6 +72,7 @@
 			]
 		},
 		"do_move_active": {
+			"display_section": "forced response",
 			"all": [
 				{
 					"name": "nop",
@@ -3937,6 +3938,7 @@
 			]
 		},
 		"attack_happened": {
+			"display_section": "response",
 			"trigger": "my_hero",
 			"event_filters": {
 				"target": "host"

@@ -59,6 +59,7 @@
 	},
 	"MaGog - B": {
 		"attack_happened": {
+			"display_section": "forced response",
 			"trigger": "self",
 			"event_filters": {
 				"damage": ">0"
@@ -100,6 +101,7 @@
 			]
 		},
 		"do_deal": {
+			"display_section": "forced response",
 			"all": {
 				"_rules": {
 					"forced": true,
@@ -1824,6 +1826,7 @@
 			]
 		},
 		"card_defeated": {
+			"display_section": "forced response",
 			"filter_state_trigger": [
 				"side_scheme"
 			],
@@ -1837,6 +1840,7 @@
 			]
 		},
 		"card_token_modified": {
+			"display_section": "forced response",
 			"trigger": "self",
 			"filter_token_name": "clue",
 			"condition_board": {

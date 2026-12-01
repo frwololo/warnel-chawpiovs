@@ -153,6 +153,7 @@
 			"__tags__": "piercing"
 		},
 		"basic_attack_happened": {
+			"display_section": "forced response",
 			"trigger": "my_hero",
 			"board": [
 				{
@@ -370,6 +371,7 @@
 	},
 	"Friction Resistance": {
 		"card_readied": {
+			"display_section": "hero response",
 			"trigger": "Quicksilver",
 			"is_optional_board": true,
 			"condition_board": [

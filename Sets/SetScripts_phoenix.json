@@ -158,6 +158,7 @@
 			]
 		},
 		"card_token_modified": {
+			"display_section": "forced response",
 			"filter_count_difference": "increased",
 			"filter_token_name": "threat",
 			"trigger": "self",
@@ -321,6 +322,7 @@
 			]
 		},
 		"recovery_happened": {
+			"display_section": "response",
 			"trigger": "my_identity",
 			"is_optional_board": true,
 			"board": [
@@ -399,6 +401,7 @@
 			]
 		},
 		"identity_changed_form": {
+			"display_section": "forced response",
 			"trigger": "my_identity",
 			"event_filters": {
 				"after": "alter_ego"

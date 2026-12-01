@@ -534,6 +534,7 @@
 	},
 	"Avalanche - B": {
 		"enemy_attack_happened": {
+			"display_section": "forced response",
 			"trigger": "self",
 			"board": [
 				{
@@ -1890,6 +1891,7 @@
 			]
 		},
 		"card_token_modified": {
+			"display_section": "response",
 			"filter_count_difference": "decreased",
 			"filter_token_name": "tough",
 			"trigger": "Colossus",
@@ -2264,6 +2266,7 @@
 	},
 	"Magik - Illyana Rasputin": {
 		"card_played": {
+			"display_section": "response",
 			"trigger": "self",
 			"event_filters": {
 				"from": "hand_my_hero"
@@ -2610,6 +2613,7 @@
 			]
 		},
 		"minion_died": {
+			"display_section": "response",
 			"filter_state_trigger": [
 				{
 					"filter_properties": {
@@ -3717,6 +3721,7 @@
 			"__amount__": 2
 		},
 		"card_token_removed": {
+			"display_section": "hero response",
 			"filter_token_name": "tough",
 			"trigger": "Colossus",
 			"is_optional_board": true,
@@ -3923,6 +3928,7 @@
 			]
 		},
 		"attack_happened": {
+			"display_section": "forced response",
 			"trigger": "my_identity",
 			"board": [
 				{
@@ -3933,6 +3939,7 @@
 			]
 		},
 		"defense_happened": {
+			"display_section": "forced response",
 			"trigger": "my_identity",
 			"board": [
 				{
@@ -4028,6 +4035,7 @@
 			]
 		},
 		"identity_changed_form": {
+			"display_section": "response",
 			"trigger": "self",
 			"board": [
 				{
@@ -4367,6 +4375,7 @@
 	},
 	"Pyro - B": {
 		"enemy_attack_happened": {
+			"display_section": "forced response",
 			"trigger": "self",
 			"board": [
 				{
@@ -4526,6 +4535,7 @@
 	"Ready to Rumble": {
 		"give_to_player_max1": {},
 		"identity_changed_form": {
+			"display_section": "hero response",
 			"trigger": "my_hero",
 			"is_optional_board": true,
 			"board": [
@@ -5697,6 +5707,7 @@
 			]
 		},
 		"attack_happened": {
+			"display_section": "response",
 			"trigger": "my_identity",
 			"is_optional_board": true,
 			"board": [
@@ -5708,6 +5719,7 @@
 			]
 		},
 		"defense_happened": {
+			"display_section": "response",
 			"trigger": "my_identity",
 			"is_optional_board": true,
 			"board": [
@@ -5786,6 +5798,7 @@
 	},
 	"Stalked by Sabretooth - 1B": {
 		"step_ended": {
+			"display_section": "forced response",
 			"event_filters": {
 				"step_name": "VILLAIN_THREAT"
 			},
@@ -6934,6 +6947,7 @@
 	},
 	"Toad - B": {
 		"attack_happened": {
+			"display_section": "forced response",
 			"event_filters": {
 				"damage": ">0"
 			},
@@ -7338,6 +7352,7 @@
 			"__tags__": "piercing"
 		},
 		"step_started": {
+			"display_section": "response",
 			"event_filters": {
 				"step_name": "PLAYER_TURN"
 			},

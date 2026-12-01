@@ -341,6 +341,7 @@
 	},
 	"Dazzler - Alison Blaire": {
 		"card_moved_to_board": {
+			"display_section": "response",
 			"trigger": "self",
 			"board": [
 				{
@@ -1172,6 +1173,7 @@
 	},
 	"The Thieves Guild": {
 		"script_executed": {
+			"display_section": "alter-ego response",
 			"event_filters": {
 				"action_name_id": "thief_extraordinaire"
 			},

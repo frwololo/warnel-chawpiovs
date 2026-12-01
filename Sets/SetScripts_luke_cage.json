@@ -299,6 +299,7 @@
 	},
 	"Fogwell's Gym": {
 		"card_token_modified": {
+			"display_section": "response",
 			"filter_state_trigger": [
 				"group_characters",
 				"trait_defender"
@@ -389,6 +390,7 @@
 			]
 		},
 		"card_played": {
+			"display_section": "response",
 			"trigger": "self",
 			"is_optional_board": true,
 			"board": [
@@ -441,6 +443,7 @@
 	},
 	"Power Man": {
 		"card_token_modified": {
+			"display_section": "hero response",
 			"trigger": "Luke Cage",
 			"is_optional_board": true,
 			"board": [
@@ -754,6 +757,7 @@
 			]
 		},
 		"enemy_attack_happened": {
+			"display_section": "response",
 			"trigger": "villain",
 			"event_filters": {
 				"target": "my_hero"
@@ -902,6 +906,7 @@
 			]
 		},
 		"phase_ended": {
+			"display_section": "forced response",
 			"event_filters": {
 				"phase": "player_phase"
 			},
@@ -1184,6 +1189,7 @@
 	},
 	"Toughen Up": {
 		"recovery_happened": {
+			"display_section": "response",
 			"trigger": "my_identity",
 			"is_optional_board": true,
 			"condition_board": {

@@ -423,6 +423,7 @@
 	},
 	"Badoon Assassin": {
 		"card_moved_to_board": {
+			"display_section": "forced response",
 			"trigger": "self",
 			"condition_board": {
 				"func_name": "is_hero_form",
@@ -515,6 +516,7 @@
 	},
 	"Badoon Grunt": {
 		"card_moved_to_board": {
+			"display_section": "forced response",
 			"trigger": "self",
 			"condition_board": {
 				"func_name": "count_engaged_minions==0",
@@ -861,6 +863,7 @@
 	},
 	"Blazing Inferno": {
 		"step_started": {
+			"display_section": "forced response",
 			"event_filters": {
 				"step_name": "VILLAIN_THREAT"
 			},
@@ -916,6 +919,7 @@
 	},
 	"Bombardment": {
 		"step_ended": {
+			"display_section": "forced response",
 			"event_filters": {
 				"step_name": "VILLAIN_THREAT"
 			},
@@ -995,6 +999,7 @@
 	},
 	"Bug": {
 		"basic_attack_happened": {
+			"display_section": "hero response",
 			"event_filters": {
 				"attacker": "my_hero"
 			},
@@ -4360,6 +4365,7 @@
 	},
 	"Protect the Planet - 2B": {
 		"step_ended": {
+			"display_section": "forced response",
 			"event_filters": {
 				"step_name": "VILLAIN_THREAT"
 			},
@@ -5032,6 +5038,7 @@
 	},
 	"Salvage": {
 		"paid_as_resource": {
+			"display_section": "response",
 			"trigger": "self",
 			"is_optional_all": true,
 			"all": [

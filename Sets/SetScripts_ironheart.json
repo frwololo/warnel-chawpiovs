@@ -835,6 +835,7 @@
 			]
 		},
 		"phase_ended": {
+			"display_section": "forced response",
 			"event_filters": {
 				"phase": "villain_phase"
 			},
@@ -2132,6 +2133,7 @@
 	},
 	"Stroke of Genius": {
 		"paid_as_resource": {
+			"display_section": "response",
 			"trigger": "self",
 			"is_optional_all": true,
 			"all": [

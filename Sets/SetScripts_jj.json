@@ -91,6 +91,7 @@
 			]
 		},
 		"do_defeat": {
+			"display_section": "response",
 			"board": {
 				"Remove evidence equal to the villain's remaining hit points to defeat its stage": [
 					{
@@ -242,6 +243,7 @@
 	},
 	"Breakthrough": {
 		"card_token_added": {
+			"display_section": "response",
 			"event_filters": {
 				"token_name": "evidence"
 			},
@@ -742,6 +744,7 @@
 			]
 		},
 		"do_opt": {
+			"display_section": "response",
 			"board": {
 				"Discard to deal damage": [
 					{
@@ -776,6 +779,7 @@
 	},
 	"Squirrel Girl - Doreen Green": {
 		"card_played": {
+			"display_section": "response",
 			"trigger": "self",
 			"board": [
 				{
@@ -820,6 +824,7 @@
 	},
 	"Lay Down the Law": {
 		"identity_changed_form": {
+			"display_section": "hero response",
 			"trigger": "my_hero",
 			"event_filters": {
 				"after": "hero"
@@ -913,6 +918,7 @@
 	},
 	"Determination": {
 		"paid_as_resource": {
+			"display_section": "hero response",
 			"trigger": "self",
 			"is_optional_all": true,
 			"all": [

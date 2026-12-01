@@ -351,6 +351,7 @@
 	"Flow Like Water": {
 		"give_to_player_max1": {},
 		"card_played": {
+			"display_section": "response",
 			"filter_state_trigger": [
 				{
 					"filter_same_controller": true,
@@ -924,6 +925,7 @@
 	},
 	"Preservation": {
 		"paid_as_resource": {
+			"display_section": "hero response",
 			"trigger": "self",
 			"is_optional_all": true,
 			"all": [

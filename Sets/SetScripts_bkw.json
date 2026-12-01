@@ -501,6 +501,7 @@
 			]
 		},
 		"minion_died": {
+			"display_section": "response",
 			"filter_source_controlled_by": "my_hero",
 			"is_optional_board": true,
 			"board": [
@@ -623,6 +624,7 @@
 	},
 	"Quake - Daisy Johnson": {
 		"enemy_scheme_happened": {
+			"display_section": "response",
 			"filter_state_trigger": [
 				{
 					"filter_properties": {
@@ -874,6 +876,7 @@
 			]
 		},
 		"script_executed": {
+			"display_section": "hero response",
 			"event_filters": {
 				"is_interrupt_or_response": true,
 				"filter_state_event_source": [

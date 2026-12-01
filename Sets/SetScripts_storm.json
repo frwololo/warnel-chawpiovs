@@ -780,6 +780,7 @@
 	},
 	"Mirage - Dani Moonstar": {
 		"card_moved_to_board": {
+			"display_section": "response",
 			"trigger": "self",
 			"is_optional_board": true,
 			"board": [
@@ -871,6 +872,7 @@
 	},
 	"Pixie - Megan Gwynn": {
 		"card_played": {
+			"display_section": "response",
 			"event_filters": {
 				"from": "hand_my_hero"
 			},

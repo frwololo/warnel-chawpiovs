@@ -173,6 +173,7 @@
 			]
 		},
 		"card_damaged": {
+			"display_section": "forced response",
 			"trigger": "host",
 			"damage": ">=4",
 			"filter_state_attacker": [
@@ -223,6 +224,7 @@
 	},
 	"DWI Theet Mastery": {
 		"basic_attack_happened": {
+			"display_section": "hero response",
 			"event_filters": {
 				"attacker": "my_hero"
 			},
@@ -745,6 +747,7 @@
 			]
 		},
 		"receive_damage": {
+			"display_section": "response",
 			"condition_board": {
 				"func_name": "count_tokens",
 				"func_params": {
@@ -956,6 +959,7 @@
 	},
 	"Regroup": {
 		"interrupt_card_dies": {
+			"display_section": "interrupt",
 			"filter_state_trigger": [
 				{
 					"filter_properties": {

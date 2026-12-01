@@ -582,6 +582,7 @@
 	},
 	"Gamora's Sword": {
 		"card_played": {
+			"display_section": "response",
 			"filter_same_controller": true,
 			"filter_state_trigger": [
 				{

@@ -1067,6 +1067,7 @@
 			]
 		},
 		"phase_ended": {
+			"display_section": "forced response",
 			"event_filters": {
 				"phase": "villain_phase"
 			},

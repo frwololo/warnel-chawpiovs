@@ -1494,6 +1494,7 @@
 	},
 	"Elektra": {
 		"card_played": {
+			"display_section": "response",
 			"trigger": "self",
 			"is_optional_board": true,
 			"board": [
@@ -2505,6 +2506,7 @@
 	},
 	"Hunting Down Heroes - 1B": {
 		"step_ended": {
+			"display_section": "forced response",
 			"event_filters": {
 				"step_name": "VILLAIN_THREAT"
 			},
@@ -3076,6 +3078,7 @@
 	},
 	"Moon Knight - Marc Spector": {
 		"card_played": {
+			"display_section": "response",
 			"trigger": "self",
 			"is_optional_board": true,
 			"board": [
@@ -3211,6 +3214,7 @@
 	},
 	"None Shall Pass - 1B": {
 		"step_ended": {
+			"display_section": "forced response",
 			"event_filters": {
 				"step_name": "VILLAIN_THREAT"
 			},
@@ -4024,6 +4028,7 @@
 	"Skilled Investigator": {
 		"give_to_player_max1": {},
 		"card_defeated": {
+			"display_section": "hero response",
 			"filter_state_trigger": [
 				{
 					"filter_group": "group_side_schemes"
@@ -4214,6 +4219,7 @@
 	},
 	"Spider-Girl - Anya Corazon": {
 		"card_moved_to_board": {
+			"display_section": "response",
 			"trigger": "self",
 			"board": [
 				{
@@ -4241,6 +4247,7 @@
 	},
 	"Spider-Man - Peter Parker": {
 		"card_moved_to_board": {
+			"display_section": "response",
 			"trigger": "self",
 			"board": [
 				{
@@ -4968,6 +4975,7 @@
 	},
 	"Taskmaster's Training Camp": {
 		"card_moved_to_board": {
+			"display_section": "forced response",
 			"trigger": "another",
 			"filter_state_trigger": [
 				{
@@ -5143,6 +5151,7 @@
 	},
 	"The Island of Dr. Zola - 1B": {
 		"step_ended": {
+			"display_section": "forced response",
 			"event_filters": {
 				"step_name": "VILLAIN_THREAT"
 			},
@@ -5247,6 +5256,7 @@
 	},
 	"The Mad Doctor - 2B": {
 		"step_ended": {
+			"display_section": "forced response",
 			"event_filters": {
 				"step_name": "VILLAIN_THREAT"
 			},
@@ -5800,6 +5810,7 @@
 	},
 	"White Tiger - Angela Del Toro": {
 		"card_played": {
+			"display_section": "response",
 			"trigger": "self",
 			"is_optional_board": true,
 			"board": [

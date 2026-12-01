@@ -10,6 +10,7 @@
 			]
 		},
 		"card_moved_to_board": {
+			"display_section": "hero response",
 			"event_filters": {
 				"destination_grid": "enemies_my_hero"
 			},
@@ -196,6 +197,7 @@
 	},
 	"Black Widow - Natasha Romanoff": {
 		"card_played": {
+			"display_section": "response",
 			"trigger": "self",
 			"event_filters": {
 				"from": "hand_my_hero"
@@ -604,6 +606,7 @@
 			]
 		},
 		"card_attached": {
+			"display_section": "forced response",
 			"trigger": "self",
 			"board": [
 				{
@@ -1221,6 +1224,7 @@
 	},
 	"Slippery Conditions": {
 		"card_moved_to_board": {
+			"display_section": "forced response",
 			"filter_state_trigger": [
 				{
 					"filter_properties": {
@@ -1352,6 +1356,7 @@
 	},
 	"White Widow - Yelena Belova": {
 		"script_executed": {
+			"display_section": "response",
 			"event_filters": {
 				"is_interrupt_or_response": true,
 				"filter_state_event_source": [

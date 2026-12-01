@@ -2029,6 +2029,7 @@
 			]
 		},
 		"response_card_moved_to_pile": {
+			"display_section": "forced response",
 			"filter_state_trigger": [
 				"treachery"
 			],
@@ -2076,6 +2077,7 @@
 			]
 		},
 		"response_card_moved_to_pile": {
+			"display_section": "forced response",
 			"filter_state_trigger": [
 				"treachery"
 			],
@@ -2800,6 +2802,7 @@
 	},
 	"Laufey": {
 		"attack_happened": {
+			"display_section": "forced response",
 			"event_filters": {
 				"target": "self"
 			},

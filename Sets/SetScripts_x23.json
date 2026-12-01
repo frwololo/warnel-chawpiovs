@@ -887,6 +887,7 @@
 			]
 		},
 		"step_started": {
+			"display_section": "forced response",
 			"event_filters": {
 				"step_name": "PLAYER_TURN"
 			},
@@ -1125,6 +1126,7 @@
 			]
 		},
 		"recovery_happened": {
+			"display_section": "response",
 			"trigger": "host",
 			"board": [
 				{

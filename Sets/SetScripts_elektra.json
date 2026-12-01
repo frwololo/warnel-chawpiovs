@@ -234,6 +234,7 @@
 			]
 		},
 		"phase_ended": {
+			"display_section": "forced response (hero)",
 			"event_filters": {
 				"phase": "player_phase"
 			},
@@ -1374,6 +1375,7 @@
 			"_comments": "after Stone exactly defeats an enemy. TODO verify the excess_damage 0 filter"
 		},
 		"last_threat_removed": {
+			"display_section": "response",
 			"filter_state_trigger": "side_scheme",
 			"event_filters": {
 				"excess": 0,

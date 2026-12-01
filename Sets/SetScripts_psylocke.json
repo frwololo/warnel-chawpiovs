@@ -49,6 +49,7 @@
 	},
 	"Angel - Warren Worthington III": {
 		"card_played": {
+			"display_section": "response",
 			"trigger": "self",
 			"event_filters": {
 				"from": "hand_my_hero"
@@ -821,6 +822,7 @@
 	},
 	"Pete Wisdom": {
 		"encounter_complete": {
+			"display_section": "response",
 			"filter_state_trigger": [
 				{
 					"filter_same_controller": true,

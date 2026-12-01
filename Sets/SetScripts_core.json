@@ -456,6 +456,7 @@
 	},
 	"Assault on NORAD - 2B": {
 		"villain_step_one_threat_added": {
+			"display_section": "forced response",
 			"trigger": "self",
 			"board": {
 				"_rules": {
@@ -1165,6 +1166,7 @@
 	},
 	"Daredevil - Matt Murdock": {
 		"thwart_happened": {
+			"display_section": "response",
 			"trigger": "self",
 			"is_optional_board": true,
 			"board": [
@@ -2054,6 +2056,7 @@
 	},
 	"Hawkeye - Clint Barton": {
 		"card_moved_to_board": {
+			"display_section": "response",
 			"trigger": "self",
 			"board": [
 				{
@@ -2065,6 +2068,7 @@
 			]
 		},
 		"minion_moved_to_board": {
+			"display_section": "response",
 			"is_optional_board": true,
 			"board": [
 				{
@@ -2286,6 +2290,7 @@
 	},
 	"Hulk - Bruce Banner": {
 		"attack_happened": {
+			"display_section": "forced response",
 			"trigger": "self",
 			"board": [
 				{
@@ -2511,6 +2516,7 @@
 			]
 		},
 		"minion_died": {
+			"display_section": "response",
 			"filter_source_controlled_by": "my_hero",
 			"is_optional_board": true,
 			"board": [
@@ -3045,6 +3051,7 @@
 	},
 	"Maria Hill": {
 		"card_moved_to_board": {
+			"display_section": "response",
 			"trigger": "self",
 			"board": {
 				"Draw": [
@@ -3300,6 +3307,7 @@
 	},
 	"Mockingbird - Bobbi Morse": {
 		"card_moved_to_board": {
+			"display_section": "response",
 			"trigger": "self",
 			"board": [
 				{
@@ -4133,6 +4141,7 @@
 	},
 	"Shuri": {
 		"card_moved_to_board": {
+			"display_section": "response",
 			"trigger": "self",
 			"board": [
 				{
@@ -4395,6 +4404,7 @@
 	},
 	"Spider-Woman - Jessica Drew": {
 		"card_moved_to_board": {
+			"display_section": "response",
 			"trigger": "self",
 			"is_optional_board": true,
 			"board": {
@@ -4555,6 +4565,7 @@
 			]
 		},
 		"attack_happened": {
+			"display_section": "forced response",
 			"trigger": "my_hero",
 			"board": [
 				{
@@ -5695,6 +5706,7 @@
 			]
 		},
 		"card_damaged": {
+			"display_section": "forced response",
 			"trigger": "host",
 			"board": [
 				{

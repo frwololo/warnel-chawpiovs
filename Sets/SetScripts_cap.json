@@ -1,6 +1,7 @@
 {
 	"Agent 13 - Sharon Carter": {
 		"card_moved_to_board": {
+			"display_section": "response",
 			"trigger": "self",
 			"board": [
 				{
@@ -526,6 +527,7 @@
 	},
 	"Hawkeye - Clint Barton": {
 		"card_moved_to_board": {
+			"display_section": "response",
 			"trigger": "self",
 			"board": [
 				{
@@ -537,6 +539,7 @@
 			]
 		},
 		"minion_moved_to_board": {
+			"display_section": "response",
 			"is_optional_board": true,
 			"board": [
 				{
@@ -774,6 +777,7 @@
 	},
 	"Mockingbird - Bobbi Morse": {
 		"card_moved_to_board": {
+			"display_section": "response",
 			"trigger": "self",
 			"board": [
 				{
@@ -934,6 +938,7 @@
 	},
 	"Squirrel Girl - Doreen Green": {
 		"card_moved_to_board": {
+			"display_section": "response",
 			"trigger": "self",
 			"board": [
 				{

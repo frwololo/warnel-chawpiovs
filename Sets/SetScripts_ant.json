@@ -465,6 +465,7 @@
 			]
 		},
 		"identity_changed_form": {
+			"display_section": "hero response",
 			"condition_board": {
 				"func_name": "identity_has_trait",
 				"func_params": {
@@ -556,6 +557,7 @@
 	},
 	"Lay Down the Law": {
 		"identity_changed_form": {
+			"display_section": "hero response",
 			"trigger": "my_hero",
 			"event_filters": {
 				"after": "hero"
@@ -731,6 +733,7 @@
 			]
 		},
 		"attack_happened": {
+			"display_section": "response",
 			"trigger": "host",
 			"is_optional_board": true,
 			"board": [
@@ -747,6 +750,7 @@
 			]
 		},
 		"thwart_happened": {
+			"display_section": "response",
 			"trigger": "host",
 			"is_optional_board": true,
 			"board": [

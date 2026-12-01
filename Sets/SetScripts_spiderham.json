@@ -1854,6 +1854,7 @@
 			]
 		},
 		"card_leaves_play": {
+			"display_section": "response",
 			"filter_state_trigger": [
 				{
 					"filter_properties": {
@@ -1894,6 +1895,7 @@
 			]
 		},
 		"card_leaves_play": {
+			"display_section": "response",
 			"filter_state_trigger": [
 				{
 					"filter_properties": {

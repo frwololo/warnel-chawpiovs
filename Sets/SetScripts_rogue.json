@@ -518,6 +518,7 @@
 	},
 	"Karma - Xi'an Coy Manh": {
 		"card_played": {
+			"display_section": "response",
 			"trigger": "self",
 			"event_filters": {
 				"from": "hand_my_hero"
@@ -803,6 +804,7 @@
 			]
 		},
 		"card_moved_to_hand": {
+			"display_section": "forced response",
 			"trigger": "self",
 			"board": [
 				{
@@ -858,6 +860,7 @@
 			]
 		},
 		"identity_changed_form": {
+			"display_section": "response",
 			"board": [
 				{
 					"name": "mod_tokens",
@@ -1059,6 +1062,7 @@
 			}
 		},
 		"step_started": {
+			"display_section": "forced response",
 			"event_filters": {
 				"step_name": "PLAYER_TURN"
 			},

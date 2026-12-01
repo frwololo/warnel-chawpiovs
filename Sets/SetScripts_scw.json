@@ -1094,6 +1094,7 @@
 			"__name__": "__speed"
 		},
 		"thwart_happened": {
+			"display_section": "response",
 			"trigger": "self",
 			"is_optional_board": true,
 			"board": [
@@ -1313,6 +1314,7 @@
 	},
 	"Wiccan - William Kaplan": {
 		"thwart_happened": {
+			"display_section": "response",
 			"trigger": "self",
 			"is_optional_board": true,
 			"board": [
@@ -1345,6 +1347,7 @@
 			]
 		},
 		"do_damage": {
+			"display_section": "response",
 			"all": [
 				{
 					"name": "deal_damage",

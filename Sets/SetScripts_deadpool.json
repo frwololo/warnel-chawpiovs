@@ -411,6 +411,7 @@
 			]
 		},
 		"phase_ended": {
+			"display_section": "forced response",
 			"event_filters": {
 				"phase": "player_phase"
 			},
@@ -1100,6 +1101,7 @@
 	},
 	"Healing Factor": {
 		"step_started": {
+			"display_section": "response",
 			"event_filters": {
 				"step_name": "PLAYER_TURN"
 			},
@@ -1222,6 +1224,7 @@
 			]
 		},
 		"phase_ended": {
+			"display_section": "forced response",
 			"event_filters": {
 				"phase": "player_phase"
 			},
@@ -1276,6 +1279,7 @@
 			]
 		},
 		"card_token_modified": {
+			"display_section": "forced response",
 			"trigger": "self",
 			"filter_token_name": "threat",
 			"filter_count_difference": "increased",

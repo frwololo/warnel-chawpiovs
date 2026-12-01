@@ -554,6 +554,7 @@
 	},
 	"Draw Their Fire": {
 		"step_started": {
+			"display_section": "hero response",
 			"event_filters": {
 				"step_name": "VILLAIN_THREAT"
 			},
@@ -729,6 +730,7 @@
 			]
 		},
 		"choose_action": {
+			"display_section": "response",
 			"all": {
 				"Remove 3 Threat": [
 					{
@@ -1097,6 +1099,7 @@
 	},
 	"Serpent Solutions": {
 		"card_discarded_from_top_of_deck": {
+			"display_section": "forced response",
 			"filter_state_trigger": [
 				"minion",
 				"trait_serpent_society"

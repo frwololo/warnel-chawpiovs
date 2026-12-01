@@ -135,6 +135,7 @@
 			]
 		},
 		"choose_action": {
+			"display_section": "response",
 			"all": {
 				"Remove 3 Threat": [
 					{
@@ -399,6 +400,7 @@
 	},
 	"Beta Ray Bill": {
 		"minion_died": {
+			"display_section": "response",
 			"filter_event_source": "self",
 			"is_optional_board": true,
 			"board": [
@@ -862,6 +864,7 @@
 			]
 		},
 		"card_played": {
+			"display_section": "response",
 			"filter_state_trigger": [
 				{
 					"filter_properties": {
@@ -968,6 +971,7 @@
 	},
 	"Nova Prime - Richard Rider": {
 		"card_played": {
+			"display_section": "response",
 			"event_filters": {
 				"from": "hand_my_hero"
 			},

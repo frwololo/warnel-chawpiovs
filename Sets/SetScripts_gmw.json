@@ -424,6 +424,12 @@
 	"Badoon Assassin": {
 		"card_moved_to_board": {
 			"trigger": "self",
+			"condition_board": {
+				"func_name": "is_hero_form",
+				"func_params": {
+					"subject" :"my_identity"
+				}
+			},
 			"board": [
 				{
 					"name": "add_script",

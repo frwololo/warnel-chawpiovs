@@ -363,8 +363,6 @@ func _process(delta:float):
 #			viewboard.rect_position = Vector2(x,modal_menu.rect_position.y - 85)
 			viewboard.visible = true
 			viewboard.self_modulate = Color(1.0,1.0,1.0)
-			#the selection window is shown
-			_set_viewboard_text(viewboard, "BTN_VIEW_BOARD", "View Board")
 			need_lights_down = true
 
 		#wallpaper.self_modulate = Color(0.5,0.5,0.5)
@@ -2329,8 +2327,7 @@ func _on_ViewBoard_pressed():
 	if modal_menu.visible:
 		modal_menu.visible = false
 		gameData.theAnnouncer.hide_right_announces()
-		#the board is shown
-		_set_viewboard_text(viewboard, "BTN_VIEW_SELECTION", "View Selection")
+		viewboard.hint_tooltip = "View Action"
 		_backup_mouse_disabled = mouse_pointer.is_disabled
 		mouse_pointer.set_disabled(false)
 		enable_focus_mode()
@@ -2342,8 +2339,7 @@ func _on_ViewBoard_pressed():
 	else:
 		modal_menu.visible = true
 		gameData.theAnnouncer.show_right_announces()		
-		#the selection window is shown
-		_set_viewboard_text(viewboard, "BTN_VIEW_BOARD", "View Board")
+		viewboard.hint_tooltip = "View Board"
 		disable_focus_mode()
 		mouse_pointer.set_disabled(_backup_mouse_disabled)
 		$Tween.interpolate_property(
@@ -2354,17 +2350,6 @@ func _on_ViewBoard_pressed():
 	
 	pass # Replace with function body.
 
-
-#text (and tooltip) of the ViewBoard button: translation key, or the
-#english text if the key isn't translated (yet: the .translation files are
-#only rebuilt when the editor imports the csv)
-func _set_viewboard_text(viewboard, key: String, default_text: String):
-	var text = tr(key)
-	if text == key:
-		text = default_text
-	if viewboard.text != text:
-		viewboard.text = text
-		viewboard.hint_tooltip = text
 
 func _on_RollbackButton_pressed():
 	_pending_reload = 1

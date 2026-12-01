@@ -724,8 +724,8 @@ func _runtime_properties_setup():
 		properties["threat"] = threat		
 
 func get_display_name(force_canonical = false):
-	if is_faceup:
-		return 	get_translated_property("Name")
+#	if is_faceup:
+#		return 	get_translated_property("Name")
 	
 	var shortname =  get_translated_property("shortname")
 	if !shortname:

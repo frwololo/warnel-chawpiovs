@@ -3002,6 +3002,20 @@ func get_sequence_wait_reason() -> String:
 		return "player sequence: player not allowed to click"
 	return ""
 
+#a queued sequence step refuses player clicks (CardTemplate.attempt_to_play):
+#it is about to run automated actions. Not a villain step waiting for the
+#phase container while the stack has events: it can't start before the stack
+#resolves, and the stack may be waiting for that very click (an interrupt
+#window: The Raft after Rhino left play, killed by Vibranium Suit's Special
+#whose "do_discard_opt" step was queued: soft lock)
+func sequence_blocks_player_clicks() -> bool:
+	if !scripted_play_sequence:
+		return false
+	if !theStack.stack.empty() \
+			and get_sequence_wait_reason() == "villain sequence: phase container not allowed to next step":
+		return false
+	return true
+
 func sequence_queue_is_ready():
 	if !scripted_play_sequence and !scripted_play_sequence_low_priority:
 		return false

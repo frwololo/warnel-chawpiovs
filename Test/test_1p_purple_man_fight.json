@@ -158,13 +158,13 @@
 		},
 		{
 			"type": "select",
-			"value": "cancel",
-			"_comments": "don't discard"
-		},
-		{
-			"type": "select",
 			"value": "T'Challa #51002",
 			"_comment": "select Tchalla for the fight"
+		},		
+		{
+			"type": "select",
+			"value": "cancel",
+			"_comments": "don't discard"
 		},
 		{
 			"type": "select",

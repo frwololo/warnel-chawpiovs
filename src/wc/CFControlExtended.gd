@@ -1245,8 +1245,14 @@ func load_card_definitions() -> Dictionary:
 			var box_name = set_file.substr(prefix_length, extension_idx-prefix_length)
 			if !load_beta_cards and (box_name in CFConst.BETA_SETS):
 				continue
-							
-			var json_array = WCUtils.read_json_file_with_user_override	(set_file)
+			
+			#2026-12: I used to override hardcoded sets with usermade ones,
+			#but this has led to countless issues in multiplayer with
+			#sets that do not match
+			#I've reverted to: if a set exists in the app (i.e. in "res://"), 
+			#it takes precedence over "user://"
+			var json_array = WCUtils.read_json_file_with_res_priority(set_file)				
+			#var json_array = WCUtils.read_json_file_with_user_override	(set_file)
 			_total_cards += json_array.size() 
 			json_card_data[box_name] = {
 				"fanmade": fanmade,

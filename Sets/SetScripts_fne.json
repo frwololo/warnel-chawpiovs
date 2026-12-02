@@ -44,10 +44,10 @@
 				}
 			]
 		},
-		"phase_ended": {
+		"step_ended": {
 			"_comments": "forced action executed at end of phase",
 			"event_filters": {
-				"phase": "player_phase"
+				"step_name": "PLAYER_TURN"
 			},
 			"board": [
 				{
@@ -157,14 +157,15 @@
 					"name": "mod_tokens",
 					"token_name": "tough",
 					"modification": 1,
-					"subject": "villain"
+					"subject": "villain",
+					"is_cost": true,
 				}
 			]
 		},
-		"phase_ended": {
+		"step_ended": {
 			"_comments": "forced action executed at end of phase",
 			"event_filters": {
-				"phase": "player_phase"
+				"step_name": "PLAYER_TURN"
 			},
 			"board": [
 				{
@@ -221,10 +222,10 @@
 				}
 			]
 		},
-		"phase_ended": {
+		"step_ended": {
 			"_comments": "forced action executed at end of phase",
 			"event_filters": {
-				"phase": "player_phase"
+				"step_name": "PLAYER_TURN"
 			},
 			"board": [
 				{

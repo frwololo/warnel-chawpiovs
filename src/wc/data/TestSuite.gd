@@ -785,7 +785,7 @@ func should_wait(my_action, _delta, _ready_delta = -1.0):
 	#action would be lost (test_2p_on_the_run_sequencing_bug: "activate
 	#Storm" sent while a sequence step was still pending, no Weather Control
 	#menu, then every following action timed out)
-	if action_type in ["play", "activate"] and gameData.get_sequence_scripts():
+	if action_type in ["play", "activate"] and gameData.sequence_blocks_player_clicks():
 		count_delay("sequence")
 		return true
 	

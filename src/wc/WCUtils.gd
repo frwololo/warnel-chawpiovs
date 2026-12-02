@@ -29,6 +29,13 @@ static func read_json_file_with_user_override(file_path) -> Dictionary:
 		result[key] = user_data[key]
 	return result
 
+static func read_json_file_with_res_priority(file_path) -> Dictionary:
+	var result = read_json_file("res://" + file_path)
+	if result:
+		return result
+	return read_json_file("user://" + file_path)
+
+
 #Read json file into dictionary (or array!)
 static func read_json_file(file_path):
 	var content_as_text

@@ -1819,7 +1819,7 @@ func attempt_to_play(user_click:bool = false, origin_event = null):
 			return false
 		
 		#gamedata is running some automated clicks from a previous request	
-		if gameData.get_sequence_scripts():
+		if gameData.sequence_blocks_player_clicks():
 			return false
 
 		#step 4d: a death or stack_idle is the next pick but the flow is held

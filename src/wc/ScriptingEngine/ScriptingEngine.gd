@@ -3386,6 +3386,10 @@ func nested_script(script: ScriptTask) -> int:
 	}
 	var trigger_details = script.trigger_details.duplicate()
 	trigger_details.erase("network_prepaid")
+
+	if script.prev_subjects:
+		trigger_details["prev_subjects"] = script.prev_subjects
+
 	var card = script.owner
 	var sceng = card.execute_chosen_script(nested_task_list, script.trigger_object, trigger_details, CFInt.RunType.NORMAL, exec_config)
 	if sceng is GDScriptFunctionState && sceng.is_valid():		

@@ -4240,8 +4240,15 @@ func set_is_faceup(
 
 	if _before != _after and is_onboard() and !is_boost():
 		cfc.flush_cache()
-	
-	return retcode	
+		#the side icons are built from the type_code, and show the
+		#facedown name (Karma's "Controlled" ally) as their title: rebuild
+		#them from the properties of the new side. They were only rebuilt
+		#when the card moved to the board, not when it flipped there
+		if side_icons:
+			side_icons.reinit_children()
+			side_icons.update_state(true)
+
+	return retcode
 		
 
 

@@ -723,6 +723,12 @@
 					"grid_name": "enemies_my_hero"
 				},
 				{
+					"name": "flip_card",
+					"subject": "my_minion",
+					"set_faceup": true,
+					"_comments": "moving it back doesn't turn it faceup: its printed properties (minion) come back with it"
+				},
+				{
 					"name": "forget_variable",
 					"var_name": "my_minion"
 				}
@@ -751,6 +757,12 @@
 					"name": "move_card_to_board",
 					"subject": "my_minion",
 					"grid_name": "enemies_my_hero"
+				},
+				{
+					"name": "flip_card",
+					"subject": "my_minion",
+					"set_faceup": true,
+					"_comments": "moving it back doesn't turn it faceup: its printed properties (minion) come back with it"
 				},
 				{
 					"name": "forget_variable",

@@ -177,6 +177,13 @@ func modify(script, task_object = null):
 				return {}
 			else:
 				var prevented_amount = self.prevent_value("amount", amount, task_object)
+				#"all": the increases applied later to this event (attack
+				#increases added in pre_receive_damage) are prevented too
+				if str(script.get_property_raw("amount", "")) == SP.KEY_SUBJECT_COUNT_V_ALL:
+					for task in get_tasks():
+						if task_object and task != task_object:
+							continue
+						task.script_definition["amount_all_prevented"] = true
 				return {"amount_prevented" : prevented_amount}
 		_:
 			var replacements = script.get_property("replacements", {})

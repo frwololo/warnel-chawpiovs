@@ -1264,10 +1264,16 @@ func pre_receive_damage(script: ScriptTask) -> int:
 		if increase:
 			amount += increase
 		
-		#some "increases" can be negative	
+		#some "increases" can be negative
 		if amount < 0:
-			amount = 0	
-		
+			amount = 0
+
+		#an interrupt prevented all the damage (prevent "amount": "all",
+		#Bulletproof Belle): increases included, and the tough status is
+		#kept, as no damage would be dealt
+		if script.get_property("amount_all_prevented", false):
+			amount = 0
+
 		if card.get_property("invincible", 0):
 			continue
 

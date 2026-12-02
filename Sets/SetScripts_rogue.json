@@ -120,7 +120,8 @@
 					"end_condition": "enemy_activation_finished",
 					"subject": "self",
 					"script": {
-						"interrupt_receive_damage": {
+						"interrupt_pre_receive_damage": {
+							"_comments": "pre_receive_damage: before the tough status is used (the damage is prevented, the tough status gained here stays)",
 							"event_filters": {
 								"tags": [
 									"enemy_attack"

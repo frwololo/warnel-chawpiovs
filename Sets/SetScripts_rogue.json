@@ -340,8 +340,7 @@
 				{
 					"name": "deal_damage",
 					"amount": 2,
-					"subject": "my_touched_host",
-					"is_cost": true
+					"subject": "my_touched_host"
 				},
 				{
 					"name": "heal",
@@ -553,7 +552,8 @@
 					"name": "save_variable",
 					"var_name": "my_minion",
 					"var_type": "subject",
-					"value": "previous"
+					"value": "previous",
+					"force_run_at_prime": true,
 				},
 				{
 					"name": "move_card_to_board",

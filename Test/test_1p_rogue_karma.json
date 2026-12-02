@@ -1,0 +1,379 @@
+{
+	"_comments": "Test Rogue Karma play from hand ability",
+	"test_conditions": {
+		"bug_type": "card_json",
+		"_comments": "card_json bug indicates the issue was found to be in the card json, not in the engine"
+	},		
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Rogue #38001a"
+				}
+			}
+		],
+		"board": {
+			"discard_villain": [],
+			"deck_villain": [
+				{
+					"card": "Advance #01186",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Hit List #60199",
+					"owner_hero_id": 0
+				}
+			],
+			"villain": [
+				{
+					"card": "Bloody Mary - A #60110b",
+					"owner_hero_id": 0
+				}
+			],
+			"schemes": [
+				{
+					"card": "Stop the Presses! - 1B #60151b",
+					"owner_hero_id": 0,
+					"tokens": {
+						"threat": 1
+					}
+				},
+				{
+					"card": "Establish Trust #60113a",
+					"owner_hero_id": 0,
+					"tokens": {
+						"threat": 8
+					}
+				}
+			],
+			"villain_misc": [
+				{
+					"card": "Disturbed Psyche #60112",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Daily Bugle #60152",
+					"owner_hero_id": 0
+				}
+			],
+			"victory_display": [],
+			"set_aside": [
+				{
+					"card": "Rogue #38001a",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Mystique #38025",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Mystique's Manipulations #38026",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Misled #38027",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Misled #38027",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Misled #38027",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Typhoid Mary - A #60110a",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Mary Walker #60113b",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Betty Brant #60154",
+					"owner_hero_id": 0,
+					"script_variables": {
+						"my_all_purpose_token_name": "stamina"
+					}
+				},
+				{
+					"card": "Ben Urich #60153",
+					"owner_hero_id": 0,
+					"script_variables": {
+						"my_all_purpose_token_name": "stamina"
+					}
+				},
+				{
+					"card": "J. Jonah Jameson #60155",
+					"owner_hero_id": 0,
+					"script_variables": {
+						"my_all_purpose_token_name": "stamina"
+					}
+				},
+				{
+					"card": "Touched #38002",
+					"owner_hero_id": 1
+				}
+			],
+			"removed_from_game": [
+				{
+					"card": "Stop the Presses! - 1A #60151a",
+					"owner_hero_id": 0
+				}
+			],
+			"deck1": [
+				{
+					"card": "Energy #38021",
+					"owner_hero_id": 1
+				}
+			],
+			"discard1": [
+				{
+					"card": "Gambit - Remy LeBeau #38003",
+					"owner_hero_id": 1
+				}
+			],
+			"identity1": [
+				{
+					"card": "Rogue #38001a",
+					"owner_hero_id": 1,
+					"tokens": {
+						"_skin_contact": 1
+					}
+				}
+			],
+			"enemies1": [
+				{
+					"card": "Tracksuit Bro",
+					"owner_hero_id": 1
+				}
+			],
+			"upgrade_support1": [
+				{
+					"card": "Robbie Robertson #60156",
+					"owner_hero_id": 0,
+					"tokens": {
+						"stamina": 3
+					},
+					"script_variables": {
+						"my_all_purpose_token_name": "stamina"
+					}
+				}
+			],
+			"hand1": [
+				{
+					"card": "Karma #38011",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Genius",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Strength",
+					"owner_hero_id": 1
+				}
+			],
+			"others": []
+		}
+	},
+	"actions": [
+		{
+			"type": "play",
+			"value": "Karma #38011"
+		},
+		{
+			"type": "activate",
+			"value": "Tracksuit Bro"
+		},
+		{
+			"type": "choose",
+			"value": "attack"
+		},
+		{
+			"type": "target",
+			"value": "Bloody Mary - A #60110b"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Rogue #38001a"
+				}
+			}
+		],
+		"board": {
+			"discard_villain": [],
+			"deck_villain": [
+				{
+					"card": "Advance #01186",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Hit List #60199",
+					"owner_hero_id": 0
+				}
+			],
+			"villain": [
+				{
+					"card": "Bloody Mary - A #60110b",
+					"owner_hero_id": 0,
+					"tokens": {
+						"damage": 2
+					}
+				}
+			],
+			"schemes": [
+				{
+					"card": "Stop the Presses! - 1B #60151b",
+					"owner_hero_id": 0,
+					"tokens": {
+						"threat": 1
+					}
+				},
+				{
+					"card": "Establish Trust #60113a",
+					"owner_hero_id": 0,
+					"tokens": {
+						"threat": 8
+					}
+				}
+			],
+			"villain_misc": [
+				{
+					"card": "Disturbed Psyche #60112",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Daily Bugle #60152",
+					"owner_hero_id": 0
+				}
+			],
+			"victory_display": [],
+			"set_aside": [
+				{
+					"card": "Rogue #38001a",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Mystique #38025",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Mystique's Manipulations #38026",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Misled #38027",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Misled #38027",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Misled #38027",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Typhoid Mary - A #60110a",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Mary Walker #60113b",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Betty Brant #60154",
+					"owner_hero_id": 0,
+					"script_variables": {
+						"my_all_purpose_token_name": "stamina"
+					}
+				},
+				{
+					"card": "Ben Urich #60153",
+					"owner_hero_id": 0,
+					"script_variables": {
+						"my_all_purpose_token_name": "stamina"
+					}
+				},
+				{
+					"card": "J. Jonah Jameson #60155",
+					"owner_hero_id": 0,
+					"script_variables": {
+						"my_all_purpose_token_name": "stamina"
+					}
+				},
+				{
+					"card": "Touched #38002",
+					"owner_hero_id": 1
+				}
+			],
+			"removed_from_game": [
+				{
+					"card": "Stop the Presses! - 1A #60151a",
+					"owner_hero_id": 0
+				}
+			],
+			"deck1": [
+				{
+					"card": "Energy #38021",
+					"owner_hero_id": 1
+				}
+			],
+			"discard1": [
+				{
+					"card": "Gambit - Remy LeBeau #38003",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Strength",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Genius",
+					"owner_hero_id": 1
+				}
+			],
+			"identity1": [
+				{
+					"card": "Rogue #38001a",
+					"owner_hero_id": 1,
+					"tokens": {
+						"_skin_contact": 1
+					}
+				}
+			],
+			"allies1": [
+				{
+					"card": "Karma #38011",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Tracksuit Bro",
+					"owner_hero_id": 1,
+					"tokens": {
+						"damage": 2
+					}
+				}
+			],
+			"upgrade_support1": [
+				{
+					"card": "Robbie Robertson #60156",
+					"owner_hero_id": 0,
+					"tokens": {
+						"stamina": 3
+					},
+					"script_variables": {
+						"my_all_purpose_token_name": "stamina"
+					}
+				}
+			],
+			"hand1": []
+		}
+	}
+}

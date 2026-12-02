@@ -589,7 +589,7 @@
 					"var_name": "my_minion",
 					"var_type": "subject",
 					"value": "previous",
-					"force_run_at_prime": true,
+					"force_run_at_prime": true
 				},
 				{
 					"name": "move_card_to_board",
@@ -1030,9 +1030,9 @@
 							]
 						}
 					}
-				},				
+				}
 			]
-		},
+		}
 	},
 	"Preemptive Strike": {
 		"interrupt_boost_card_revealed": {
@@ -1651,9 +1651,9 @@
 			"event_filters": {
 				"tags": [
 					"attack"
-				]
+				],
+				"actual_source": "my_hero"
 			},
-			"trigger": "Rogue",
 			"condition_board": {
 				"func_name": "check_validity",
 				"func_params": {

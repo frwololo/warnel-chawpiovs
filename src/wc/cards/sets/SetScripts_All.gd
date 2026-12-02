@@ -208,34 +208,7 @@ static func get_scripts(scripts: Dictionary, card_id: String, _get_modified = tr
 			script = WCUtils.merge_dict(script,scheme_comes_to_play, true)
 	
 	if type_code == "ally" or type_code == "hero":
-		var actions = {}
-		for action in ["thwart", "attack"]:
-			if !card["can_" + action]:
-				continue
-			var target = "schemes" if action == "thwart" else "enemies"
-			var action_script = [
-				{	
-					"name": "constraints",
-					"is_cost": true,
-					"tags": ["as_action"]
-				},						
-				{
-					"name": "exhaust_card",
-					"subject": "self",
-					"is_cost" : true,
-				},						
-				{
-					"name": action,
-					"subject": "target",
-					"is_cost": true,
-					"needs_subject": true,
-					"tags": [action, "basic power"],
-					"filter_state_subject": [{
-						"filter_group": "group_" + target
-					},],						
-				},					
-			]
-			actions[action] = action_script
+		var actions = get_basic_power_actions(card["can_thwart"], card["can_attack"])
 		if actions:
 			var ally_actions: Dictionary = { 
 				"manual": {
@@ -455,6 +428,40 @@ static func get_scripts(scripts: Dictionary, card_id: String, _get_modified = tr
 #		var _tmp = 1
 	
 	return script
+
+#basic thwart / attack actions of allies and heroes ("manual" board scripts)
+#also given at runtime to cards that become allies (Black Cat minion)
+static func get_basic_power_actions(can_thwart, can_attack) -> Dictionary:
+	var actions = {}
+	for action in ["thwart", "attack"]:
+		var can_do = can_thwart if action == "thwart" else can_attack
+		if !can_do:
+			continue
+		var target = "schemes" if action == "thwart" else "enemies"
+		var action_script = [
+			{	
+				"name": "constraints",
+				"is_cost": true,
+				"tags": ["as_action"]
+			},						
+			{
+				"name": "exhaust_card",
+				"subject": "self",
+				"is_cost" : true,
+			},						
+			{
+				"name": action,
+				"subject": "target",
+				"is_cost": true,
+				"needs_subject": true,
+				"tags": [action, "basic power"],
+				"filter_state_subject": [{
+					"filter_group": "group_" + target
+				},],						
+			},					
+		]
+		actions[action] = action_script
+	return actions
 
 static func get_enemy_scripts():
 	var enemy_scripts: Dictionary = { 

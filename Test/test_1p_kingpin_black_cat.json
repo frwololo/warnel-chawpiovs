@@ -1,0 +1,352 @@
+{
+	"_comments": "Test Black Cat minion: take control, then attack minion: 1 damage + she takes 2 consequential damage",
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "47001a"
+				}
+			}
+		],
+		"board": {
+			"discard_villain": [],
+			"deck_villain": [
+				{
+					"card": "Hard as Marble #60196",
+					"owner_hero_id": 0
+				}
+			],
+			"villain": [
+				{
+					"card": "Kingpin - A1 #60159a",
+					"owner_hero_id": 0
+				}
+			],
+			"schemes": [
+				{
+					"card": "The King's Gambit - 1B #60161b",
+					"owner_hero_id": 0,
+					"tokens": {
+						"threat": 4
+					},
+					"script_variables": {
+						"my_stored_integer": 23
+					}
+				},
+				{
+					"card": "Shopping Spree #47003",
+					"owner_hero_id": 1,
+					"tokens": {
+						"threat": 2
+					}
+				},
+				{
+					"card": "Organized Crime #60174",
+					"owner_hero_id": 0,
+					"tokens": {
+						"threat": 3
+					}
+				}
+			],
+			"villain_misc": [
+				{
+					"card": "Public Support #60163a",
+					"owner_hero_id": 0,
+					"tokens": {
+						"support": 1
+					}
+				}
+			],
+			"victory_display": [],
+			"set_aside": [
+				{
+					"card": "Jubilee #47001a",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Naughty Children #47025",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "\"Lost\" Child #47027",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "\"Lost\" Child #47027",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Kingpin - B1 #60160a",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Endgame - 2A #60162a",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Endgame - 2B #60162b",
+					"owner_hero_id": 0
+				}
+			],
+			"removed_from_game": [
+				{
+					"card": "The King's Gambit - 1A #60161a",
+					"owner_hero_id": 0
+				}
+			],
+			"deck1": [
+				{
+					"card": "Generation X #47016",
+					"owner_hero_id": 1
+				}
+			],
+			"discard1": [
+				{
+					"card": "X-Gene #47020",
+					"owner_hero_id": 1
+				}
+			],
+			"enemies1": [
+				{
+					"card": "Black Cat #60169",
+					"owner_hero_id": 0,
+					"tokens": {
+						"threat": 3
+					}
+				},
+				{
+					"card": "The Clown",
+					"owner_hero_id": 0
+				}
+			],
+			"identity1": [
+				{
+					"card": "Jubilee #47001a",
+					"owner_hero_id": 1,
+					"exhausted": true,
+					"tokens": {
+						"__can_change_form": 1
+					}
+				}
+			],
+			"allies1": [],
+			"upgrade_support1": [
+				{
+					"card": "X-Gene #47020",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Jubilee's Coat #47004",
+					"owner_hero_id": 1
+				}
+			],
+			"hand1": [
+				{
+					"card": "Unlikely Duo #47022",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Multitalented #47021",
+					"owner_hero_id": 1
+				}
+			],
+			"others": [
+				{
+					"card": "James Wesley #60165",
+					"owner_hero_id": 0,
+					"host": "60159a"
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "activate",
+			"value": "Black Cat #60169",
+			"_comments": "activate Black Cat's ability to take control of her"
+		},
+		{
+			"type": "select",
+			"value": "Unlikely Duo #47022"
+		},
+		{
+			"type": "activate",
+			"value": "Black Cat #60169"
+		},
+		{
+			"type": "choose",
+			"value": "attack"
+		},
+		{
+			"type": "target",
+			"value": "The Clown"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "47001a"
+				}
+			}
+		],
+		"board": {
+			"discard_villain": [],
+			"deck_villain": [
+				{
+					"card": "Hard as Marble #60196",
+					"owner_hero_id": 0
+				}
+			],
+			"villain": [
+				{
+					"card": "Kingpin - A1 #60159a",
+					"owner_hero_id": 0
+				}
+			],
+			"schemes": [
+				{
+					"card": "The King's Gambit - 1B #60161b",
+					"owner_hero_id": 0,
+					"tokens": {
+						"threat": 4
+					},
+					"script_variables": {
+						"my_stored_integer": 23
+					}
+				},
+				{
+					"card": "Shopping Spree #47003",
+					"owner_hero_id": 1,
+					"tokens": {
+						"threat": 2
+					}
+				},
+				{
+					"card": "Organized Crime #60174",
+					"owner_hero_id": 0,
+					"tokens": {
+						"threat": 3
+					}
+				}
+			],
+			"villain_misc": [
+				{
+					"card": "Public Support #60163a",
+					"owner_hero_id": 0,
+					"tokens": {
+						"support": 1
+					}
+				}
+			],
+			"victory_display": [],
+			"set_aside": [
+				{
+					"card": "Jubilee #47001a",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Naughty Children #47025",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "\"Lost\" Child #47027",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "\"Lost\" Child #47027",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Kingpin - B1 #60160a",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Endgame - 2A #60162a",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Endgame - 2B #60162b",
+					"owner_hero_id": 0
+				}
+			],
+			"removed_from_game": [
+				{
+					"card": "The King's Gambit - 1A #60161a",
+					"owner_hero_id": 0
+				}
+			],
+			"deck1": [
+				{
+					"card": "Generation X #47016",
+					"owner_hero_id": 1
+				}
+			],
+			"discard1": [
+				{
+					"card": "X-Gene #47020",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Unlikely Duo #47022",
+					"owner_hero_id": 1
+				}
+			],
+			"enemies1": [
+				{
+					"card": "The Clown",
+					"owner_hero_id": 0,
+					"tokens": {
+						"damage": 1
+					}
+				}
+			],
+			"identity1": [
+				{
+					"card": "Jubilee #47001a",
+					"owner_hero_id": 1,
+					"exhausted": true,
+					"tokens": {
+						"__can_change_form": 1
+					}
+				}
+			],
+			"allies1": [
+				{
+					"card": "Black Cat #60169",
+					"owner_hero_id": 0,
+					"tokens": {
+						"threat": 4,
+						"damage": 2
+					},
+					"exhausted": true
+				}
+			],
+			"upgrade_support1": [
+				{
+					"card": "X-Gene #47020",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Jubilee's Coat #47004",
+					"owner_hero_id": 1
+				}
+			],
+			"hand1": [
+				{
+					"card": "Multitalented #47021",
+					"owner_hero_id": 1
+				}
+			],
+			"others": [
+				{
+					"card": "James Wesley #60165",
+					"owner_hero_id": 0,
+					"host": "60159a"
+				}
+			]
+		}
+	}
+}

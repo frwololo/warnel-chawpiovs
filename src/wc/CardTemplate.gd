@@ -127,6 +127,10 @@ func hint (text, color, details = {}):
 	_hint.z_as_relative = false
 	_hint.z_index = CFConst.Z_INDEX_HAND_CARDS_NORMAL
 	_hint_control.rect_position = Vector2(pos_x, pos_y)
+	#a card in a pile may not be processing (_process_card_state): the hint
+	#animates in _process, processing stops again once the hints are done
+	if CFConst.PERFORMANCE_HACKS and !is_processing():
+		set_process_recursive(true)
 
 func add_extra_script(script_definition, allowed_hero_id = 0):
 	extra_script_uid+= 1
@@ -2056,6 +2060,28 @@ func retrieve_altered_scripts(trigger: String, filters := {}):
 	_script_alter_cache[alterant_cache_key] = result
 	return 	_script_alter_cache[alterant_cache_key]
 
+#adds the basic thwart/attack actions to the "manual" scripts of a card
+#that is an ally at runtime only (facedown with set_properties)
+func _add_basic_power_actions(manual_scripts:Dictionary) -> Dictionary:
+	if properties.get("type_code", "") != "ally":
+		return manual_scripts
+	if _hidden_properties.get("type_code", "") in ["ally", "hero"]:
+		return manual_scripts
+	var board = manual_scripts.get("board", {})
+	if typeof(board) != TYPE_DICTIONARY:
+		#a single unnamed ability: leave it alone
+		return manual_scripts
+	var actions = SetScripts_All.get_basic_power_actions(get_can_action("thwart"), get_can_action("attack"))
+	if !actions:
+		return manual_scripts
+	var result = manual_scripts.duplicate(true)
+	var new_board = board.duplicate(true)
+	for action in actions:
+		if !new_board.has(action):
+			new_board[action] = actions[action]
+	result["board"] = new_board
+	return result
+
 func retrieve_engine_scripts(trigger, filter) -> Dictionary:
 	var result = {}	
 	match trigger:
@@ -2148,6 +2174,12 @@ func retrieve_scripts(trigger: String, filters := {}) -> Dictionary:
 	#"after enters play, stun an enemy" fired for the Enthralled minion)
 	if _hidden_properties and properties.get("type_code", ""):
 		result = get_instance_runtime_scripts(trigger, filters)
+		#a card that became an ally this way (Black Cat minion, "treat as
+		#an ally") gets the basic thwart/attack actions of allies, which
+		#are otherwise only added to printed allies. Actions it was given
+		#explicitly (Rogue's Karma "Controlled" minion) are kept
+		if trigger == "manual":
+			result = _add_basic_power_actions(result)
 
 	if script_overrides.has(trigger):
 		result = script_overrides[trigger].duplicate(true)
@@ -3440,7 +3472,10 @@ func _process_card_state() -> void:
 	#reduce calls to this function
 	if _cached_state == state:
 		if CFConst.PERFORMANCE_HACKS:
-			if state in [CardState.IN_PILE]:
+			#hints animate in this card's _process and delete themselves
+			#at the end of their animation: processing stops once they are
+			#done, or they stayed frozen on the card in its pile
+			if state in [CardState.IN_PILE] and !hints:
 				if _controller_hero_id: 
 					if _controller_hero_id != gameData.get_current_local_hero_id():
 						set_process_recursive(false)

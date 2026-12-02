@@ -759,7 +759,7 @@
 	},
 	"Jubilation Lee": {
 		"once_per_phase": {
-			"__name__": "_mall_rat"
+			"__name__": "__mall_rat"
 		},
 		"manual": {
 			"board": {
@@ -773,7 +773,7 @@
 					},
 					{
 						"name": "mod_tokens",
-						"token_name": "_mall_rat",
+						"token_name": "__mall_rat",
 						"modification": -1,
 						"subject": "self",
 						"is_cost": true
@@ -781,6 +781,7 @@
 					{
 						"name": "move_card_to_board",
 						"subject": "tutor",
+						"is_cost": true,
 						"src_container": "deck",
 						"filter_state_tutor": [
 							"Shopping Spree"

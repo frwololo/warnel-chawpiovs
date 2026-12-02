@@ -8772,7 +8772,8 @@
 		}
 	},
 	"Stop the Presses! - 1B": {
-		"card_leaves_play": {
+		"card_left_play": {
+			"_comments": "any way a Daily Bugle support leaves play (discarded by Caught Off Guard, returned to hand...): card_leaves_play is only sent when a character is defeated",
 			"filter_state_trigger": [
 				"support",
 				"trait_daily_bugle"

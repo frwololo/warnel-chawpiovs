@@ -2872,7 +2872,9 @@ func character_died(card:Card, script = null):
 	theStack.add_script(task_event)
 
 func defeat():
-	erase_pending_scripts()
+	#the test suite records the defeat and the game goes on: the encounter
+	#being resolved must finish (see erase_pending_scripts)
+	erase_pending_scripts(testSuite != null)
 
 	if testSuite:
 		_game_over = "testsuite_defeat"
@@ -2888,7 +2890,7 @@ func defeat():
 	theAnnouncer.simple_announce(announce_settings, true)	
 
 func victory():
-	erase_pending_scripts()
+	erase_pending_scripts(testSuite != null)
 	
 	if testSuite:
 		_game_over = "testsuite_victory"
@@ -3462,7 +3464,13 @@ func gui_activity_ongoing_no_cache()-> bool:
 	return false
 
 
-func erase_pending_scripts():
+#keep_current_encounter: the game goes on (test suite defeat/victory).
+#Resetting the encounter being resolved made reveal_encounter (driven by
+#PhaseContainer, which a test suite game over doesn't stop) pick it again
+#from the revealed encounters pile and reveal it a second time: Caught Off
+#Guard discarded a Daily Bugle support, Stop the Presses! defeated the
+#players, Caught Off Guard was revealed again and surged
+func erase_pending_scripts(keep_current_encounter := false):
 	attackers = []
 	
 	_current_priority_script = {}
@@ -3475,11 +3483,11 @@ func erase_pending_scripts():
 	_sequence_step_waiting = ""
 
 	_current_enemy_attack_step = EnemyAttackStatus.NONE
-	if _current_encounter and is_instance_valid(_current_encounter):
-		_current_encounter.encounter_status = EncounterStatus.NONE
-
-	_current_encounter = null
-	immediate_encounters = []
+	if !keep_current_encounter:
+		if _current_encounter and is_instance_valid(_current_encounter):
+			_current_encounter.encounter_status = EncounterStatus.NONE
+		_current_encounter = null
+		immediate_encounters = []
 	restart_point_pending = false
 	
 

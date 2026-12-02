@@ -941,7 +941,6 @@ func save_variable(script:ScriptTask) -> int:
 
 	var result = null 
 	var mode =  script.script_definition.get("mode", "replace")
-	var current_value = script.owner.script_variables.get(var_name, null)
 	match var_type:
 		"subject":
 			match typeof(value):
@@ -955,27 +954,36 @@ func save_variable(script:ScriptTask) -> int:
 			result = script._local_find_subjects(0, CFInt.RunType.NORMAL,value )
 			if !result:
 				return CFConst.ReturnCode.FAILED
-			if current_value == null:
-				current_value = []
 		"int":
 			result = script.retrieve_integer_property("value", 0)
-			if current_value == null:
-				current_value = 0		
 		"str":
 			result = str(value)
-			if current_value == null:
-				current_value = ""							
 		_:
 			return CFConst.ReturnCode.FAILED
 
 	match mode:
 		"add":
+			#each subject adds to its own value: the variable can be saved
+			#on another card than the owner (Energy Transfer saves the
+			#touched character on Rogue). The owner's value was used before,
+			#which is the same when no subject is given
+			var empty_value = []
+			match var_type:
+				"int":
+					empty_value = 0
+				"str":
+					empty_value = ""
 			for subject in subjects:
-				subject.script_variables[var_name] = current_value + result
+				var subject_value = subject.script_variables.get(var_name, null)
+				if subject_value == null:
+					subject_value = empty_value
+				subject.script_variables[var_name] = subject_value + result
 		_: #default is replace
 			for subject in subjects:
 				subject.script_variables[var_name] = result
-		
+	#alterants can read a variable (Rogue's traits): cached properties
+	#must be computed again
+	cfc.flush_cache()
 	return retcode
 
 
@@ -991,7 +999,7 @@ func forget_variable(script:ScriptTask) -> int:
 	
 
 	script.owner.script_variables.erase(var_name)
-		
+	cfc.flush_cache()
 	return retcode
 
 func deal_damage(script:ScriptTask) -> int:

@@ -39,6 +39,30 @@
 					]
 				}
 			]
+		},
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "trait_*",
+					"trigger": "self",
+					"per_boardseek": {
+						"subject": "rogue_touched_characters",
+						"filter_has_requested_property": true
+					},
+					"alteration": "per_boardseek",
+					"_comments": "Skin Contact and Energy Transfer: you gain each of the attached character's traits until the end of the round. The touched characters are saved in rogue_touched_characters (forgotten when the round ends). Same wildcard as Absorbing Man"
+				}
+			]
+		},
+		"round_ended": {
+			"_comments": "until the end of the round",
+			"all": [
+				{
+					"name": "forget_variable",
+					"var_name": "rogue_touched_characters"
+				}
+			]
 		}
 	},
 	"Beauty and the Thief": {
@@ -324,7 +348,9 @@
 					"name": "save_variable",
 					"var_name": "my_touched_host",
 					"var_type": "subject",
-					"value": "previous"
+					"value": "previous",
+					"force_run_at_prime": true,
+					"_comments": "saved when the script is primed: deal_damage finds its subject (my_touched_host) before the script executes (pattern from Karma)"
 				},
 				{
 					"name": "host_card",
@@ -337,6 +363,15 @@
 					"filter_state_tutor": [
 						"Touched"
 					]
+				},
+				{
+					"name": "save_variable",
+					"var_name": "rogue_touched_characters",
+					"var_type": "subject",
+					"value": "my_touched_host",
+					"mode": "add",
+					"_comments": "Rogue gains the traits of each character touched this round (her trait_* alterant), whatever happens to Touched or to that character afterwards",
+					"subject": "my_hero"
 				},
 				{
 					"name": "deal_damage",
@@ -1069,6 +1104,14 @@
 						"filter_state_tutor": [
 							"Touched"
 						]
+					},
+					{
+						"name": "save_variable",
+						"var_name": "rogue_touched_characters",
+						"var_type": "subject",
+						"value": "my_touched_host",
+						"mode": "add",
+						"_comments": "Rogue gains the traits of each character touched this round (her trait_* alterant), whatever happens to Touched or to that character afterwards"
 					}
 				]
 			}
@@ -1092,6 +1135,30 @@
 					"filter_state_tutor": [
 						"Touched"
 					]
+				}
+			]
+		},
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "trait_*",
+					"trigger": "self",
+					"per_boardseek": {
+						"subject": "rogue_touched_characters",
+						"filter_has_requested_property": true
+					},
+					"alteration": "per_boardseek",
+					"_comments": "Skin Contact and Energy Transfer: you gain each of the attached character's traits until the end of the round. The touched characters are saved in rogue_touched_characters (forgotten when the round ends). Same wildcard as Absorbing Man"
+				}
+			]
+		},
+		"round_ended": {
+			"_comments": "until the end of the round",
+			"all": [
+				{
+					"name": "forget_variable",
+					"var_name": "rogue_touched_characters"
 				}
 			]
 		}
@@ -1577,17 +1644,6 @@
 						"else": 0
 					},
 					"trigger": "Rogue"
-				},
-				{
-					"filter_task": "get_property",
-					"filter_property_name": "trait_*",
-					"trigger": "Rogue",
-					"per_boardseek": {
-						"subject": "host",
-						"filter_has_requested_property": true
-					},
-					"alteration": "per_boardseek",
-					"_comments": "Rogue's Skin Contact and Energy Transfer: you gain each of the attached character's traits until the end of the round. Touched is set aside when the player phase begins (Rogue's forced response), so the traits last while Touched stays attached (same wildcard as Absorbing Man)"
 				}
 			]
 		},

@@ -9822,7 +9822,7 @@
 			],
 			"_comments": "Vulnerable: discard if stunned or confused"
 		},
-		"interrupt_card_dies": {
+		"card_defeated": {
 			"trigger": "self",
 			"board": [
 				{

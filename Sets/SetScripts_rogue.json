@@ -57,7 +57,7 @@
 		},
 		"round_ended": {
 			"_comments": "until the end of the round",
-			"all": [
+			"board": [
 				{
 					"name": "forget_variable",
 					"var_name": "rogue_touched_characters"
@@ -1167,7 +1167,7 @@
 		},
 		"round_ended": {
 			"_comments": "until the end of the round",
-			"all": [
+			"board": [
 				{
 					"name": "forget_variable",
 					"var_name": "rogue_touched_characters"

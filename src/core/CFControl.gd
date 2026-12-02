@@ -46,6 +46,8 @@ var _perf_frame_start_usec := 0
 const FRAME_BUDGETS_USEC := {
 	"cost_checks": 8000,
 	"visual_alterants": 3000,
+	#SideIcons traits label, while a wildcard trait alterant is in play
+	"traits_label": 3000,
 }
 var _frame_budget_spent := {}
 #-----------------------------------------------------------------------------

@@ -66,6 +66,60 @@ var offsets_by_type_code : = {
 var cache_dynamic_font = null
 var icons = []
 var icons_initialized = false
+
+#Traits label: shown when the card's current traits (alterants, set
+#properties...) differ from its printed ones. It is drawn over the printed
+#traits line of the card picture, with a background hiding that line.
+#Positions are in pixels of a TRAITS_REFERENCE_SIZE card picture, scaled to
+#the card's size. x is the center of the label: the center of the card, plus
+#an offset by type_code. y is the vertical center of the label, by type_code
+const TRAITS_FONT := "res://fonts/yew/YEWBB___.ttf"
+#all DynamicFonts of a path share their size (cfc.get_font): always ask for
+#this size, the label is scaled
+const TRAITS_FONT_LOAD_SIZE := 16
+const TRAITS_REFERENCE_SIZE := Vector2(300, 419)
+#height of the text, in reference pixels
+var traits_font_height := 11.0
+#the label is scaled down to fit this width, in reference pixels
+var traits_max_width := 250.0
+var traits_default_y := 260.0
+var traits_y_by_type_code := {
+	"hero": 270.0,
+	"alter_ego": 270.0,
+}
+var traits_x_offset_by_type_code := {}
+var traits_text_color := Color(0, 0, 0)
+#spacing added to the font's own kerning, in pixels of the font at
+#TRAITS_FONT_LOAD_SIZE (negative: tighter). Between every two letters, and
+#on spaces (also the gap between two traits). Read once, when the first
+#traits label is created
+const TRAITS_LETTER_SPACING := -3
+const TRAITS_SPACE_SPACING := -6
+var traits_background_color := Color(0.9, 0.9, 0.9)
+#space between the text and the edges of its background, in reference pixels
+var traits_background_padding := Vector2(4, 1)
+var traits_label: Label
+var traits_background: ColorRect
+#the traits computation waits for the frame budget (wildcard trait alterant)
+var _traits_refresh_pending := false
+#current traits of the card, computed once per refresh (update_state(true)):
+#a forced refresh runs display_icons twice. null: to compute
+var _current_traits_cache = null
+#all the traits of a card altered by a wildcard alterant (Rogue): the
+#expensive case (every trait of the game, with alterants). Kept for
+#TRAITS_WILDCARD_CACHE_MS whatever the refreshes (cache flushes are frequent)
+const TRAITS_WILDCARD_CACHE_MS := 1000
+var _wildcard_traits_cache = null
+var _wildcard_traits_time := 0
+#the wildcard traits are computed a few at a time, within the frame budget:
+#the traits still to check (null: not started), and the ones found so far
+var _wildcard_candidates = null
+var _wildcard_partial := {}
+#a refresh used the kept wildcard traits: they are computed again once
+#TRAITS_WILDCARD_CACHE_MS has passed. Otherwise the label stayed on the
+#kept traits until the next refresh (Rogue's traits still shown after the
+#round ended, the refresh of the round end being within the delay)
+var _wildcard_recheck_pending := false
 var show_icons = false
 var _refresh_icon_passes = 0
 # Called when the node enters the scene tree for the first time.
@@ -97,6 +151,7 @@ func reinit_children():
 func set_icons():
 	reinit_children()
 	self.visible = false
+	_create_traits_label()
 	icons = icons_by_type_code.get(owner_card.get_property("type_code", ""), {})
 
 	if !icons:
@@ -175,6 +230,8 @@ func update_state(forced = false):
 		if !origin or !is_instance_valid(origin) or !origin.is_onboard():
 			show_icons = false
 
+	if forced:
+		_current_traits_cache = null
 	if forced or (show_icons != previous_show_icons):
 		#two iterations of _process are needed to take into account scale changes of some items...
 		_refresh_icon_passes = 2
@@ -182,7 +239,19 @@ func update_state(forced = false):
 func _process(_delta):
 	#nothing to refresh (the usual case): return before the other checks,
 	#this runs every frame for every card
+	if _wildcard_recheck_pending and !_refresh_icon_passes and !_traits_refresh_pending:
+		if OS.get_ticks_msec() - _wildcard_traits_time >= TRAITS_WILDCARD_CACHE_MS:
+			_wildcard_recheck_pending = false
+			_current_traits_cache = null
+			_traits_refresh_pending = true
+	if !_refresh_icon_passes and !_traits_refresh_pending:
+		return
 	if !_refresh_icon_passes:
+		#the traits label waits for the frame budget
+		if cfc.has_frame_budget("traits_label") and !gameData.auto_gui_activity_ongoing():
+			var shown = display_traits()
+			if !_traits_refresh_pending and !icons:
+				self.visible = shown and show_icons
 		return
 	if cfc.throttle_process_for_performance():
 		return
@@ -203,8 +272,11 @@ func display_icons():
 		return	
 	if !icons_initialized:
 		set_icons()
+	var traits_shown = display_traits()
 	if !icons:
-		self.visible = false
+		#no stat icons for this type (support, upgrade...): visible for
+		#the traits label only
+		self.visible = traits_shown
 		return
 
 	var data_source = owner_card 
@@ -302,3 +374,238 @@ func display_icons():
 		pass
 
 
+func _create_traits_label():
+	traits_background = ColorRect.new()
+	traits_background.name = "traits_background"
+	traits_background.color = traits_background_color
+	traits_background.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	traits_background.visible = false
+	add_child(traits_background)
+
+	traits_label = Label.new()
+	traits_label.name = "traits_label"
+	traits_label.add_font_override("font", get_traits_font())
+	traits_label.add_color_override("font_color", traits_text_color)
+	traits_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	traits_label.visible = false
+	add_child(traits_label)
+
+#the traits label's own copy of its font: cfc.get_font shares one
+#DynamicFont per file, its spacing would change for every other user.
+#Created once, shared by all the traits labels
+static func get_traits_font() -> DynamicFont:
+	var key = TRAITS_FONT + "|traits_label"
+	if cfc.fonts.has(key):
+		return cfc.fonts[key]
+	var font: DynamicFont = cfc.get_font(TRAITS_FONT, TRAITS_FONT_LOAD_SIZE).duplicate()
+	font.size = TRAITS_FONT_LOAD_SIZE
+	font.extra_spacing_char = TRAITS_LETTER_SPACING
+	font.extra_spacing_space = TRAITS_SPACE_SPACING
+	cfc.fonts[key] = font
+	return font
+
+#the traits with a non zero trait_ property, printed ones first (in their
+#printed order), then the others
+static func _ordered_traits(traits: Dictionary, printed_order: Array) -> Array:
+	var result = []
+	for trait in printed_order:
+		if traits.has(trait):
+			result.append(trait)
+	for trait in traits:
+		if !trait in result:
+			result.append(trait)
+	return result
+
+#"brotherhood_of_mutants" -> "BROTHERHOOD OF MUTANTS."
+static func trait_display_text(trait: String) -> String:
+	var text = trait.replace("_", " ").to_upper()
+	if !text.ends_with("."):
+		text += "."
+	return text
+
+#the printed traits of the card: {trait: true}, and their printed order
+#(cached for the card's code)
+var _printed_traits_code = null
+var _printed_traits_cache := []
+func _get_printed_traits(card) -> Array:
+	var code = card.get_property("_code", "")
+	if code == _printed_traits_code:
+		return _printed_traits_cache
+	var printed := {}
+	var order := []
+	_printed_traits_code = code
+	_printed_traits_cache = [printed, order]
+	var card_data = cfc.get_card_by_id(code)
+	if !card_data:
+		return _printed_traits_cache
+	for key in card_data:
+		if key.begins_with("trait_") and card_data[key]:
+			printed[key.trim_prefix("trait_")] = true
+	var printed_string = card_data.get("traits", "")
+	if typeof(printed_string) == TYPE_STRING and printed_string:
+		order += cfc._split_traits(printed_string)
+	return _printed_traits_cache
+
+#shows the traits label if the card's traits differ from its printed ones.
+#Returns true if it is shown
+#the card's own trait_ properties (no alterants): {trait: true}
+static func _own_traits(card) -> Dictionary:
+	var result := {}
+	for key in card.properties:
+		if key.begins_with("trait_") and card.properties[key]:
+			result[key.trim_prefix("trait_")] = true
+	return result
+
+#the card's current traits, computed as cheaply as possible: alterants are
+#only run for the traits something in the game can alter. With a wildcard
+#trait alterant (Rogue, Absorbing Man), all traits are checked, within the
+#frame budget: returns null when out of budget (retried next frame)
+func _get_current_traits(card, printed: Dictionary):
+	var own = _own_traits(card)
+	var altered = CFScriptUtils.altered_properties_with_prefix("trait_")
+	#wildcard alterants with "trigger": "self" (Rogue, Absorbing Man) only
+	#alter their own card
+	if altered["wildcard"] or altered["wildcard_cards"].has(card):
+		return _get_wildcard_traits(card, printed, own, altered["names"])
+	if !altered["names"]:
+		return own
+	var candidates = {}
+	for trait in own:
+		candidates[trait] = true
+	for trait in printed:
+		candidates[trait] = true
+	for property in altered["names"]:
+		candidates[property.trim_prefix("trait_")] = true
+	var result = {}
+	for trait in candidates:
+		if card.get_property("trait_" + trait, 0, true):
+			result[trait] = true
+	return result
+
+#the traits a wildcard alterant (Rogue, Absorbing Man, Hope Summers) can
+#give: the ones printed on the cards in play, and on the cards saved in the
+#card's variables (Rogue's touched characters, even after they left play),
+#plus the card's printed and own traits and the ones altered by name.
+#Checking every trait of the game took ~300 ms (each with its alterants)
+func _wildcard_candidate_traits(card, printed: Dictionary, own: Dictionary, names: Array) -> Array:
+	var candidates = {}
+	for trait in printed:
+		candidates[trait] = true
+	for trait in own:
+		candidates[trait] = true
+	for property in names:
+		candidates[property.trim_prefix("trait_")] = true
+	var sources = []
+	if cfc.NMAP.has("board") and is_instance_valid(cfc.NMAP.board):
+		sources += cfc.NMAP.board.get_all_cards()
+	for value in card.script_variables.values():
+		if typeof(value) == TYPE_ARRAY:
+			for item in value:
+				if typeof(item) == TYPE_OBJECT and is_instance_valid(item) and item.get("properties") != null:
+					sources.append(item)
+	for source in sources:
+		if source == card or !is_instance_valid(source):
+			continue
+		for trait in _own_traits(source):
+			candidates[trait] = true
+	return candidates.keys()
+
+#the current traits of a card altered by a wildcard alterant, checked a few
+#candidates at a time within the frame budget. null until complete (the
+#label keeps its previous state). Kept TRAITS_WILDCARD_CACHE_MS once complete
+func _get_wildcard_traits(card, printed: Dictionary, own: Dictionary, names: Array):
+	var now = OS.get_ticks_msec()
+	if _wildcard_candidates == null:
+		if _wildcard_traits_cache != null and now - _wildcard_traits_time < TRAITS_WILDCARD_CACHE_MS:
+			_wildcard_recheck_pending = true
+			return _wildcard_traits_cache
+		_wildcard_candidates = _wildcard_candidate_traits(card, printed, own, names)
+		_wildcard_partial = {}
+	while _wildcard_candidates:
+		if !cfc.has_frame_budget("traits_label"):
+			return null
+		var trait = _wildcard_candidates.pop_back()
+		var start_usec = OS.get_ticks_usec()
+		if card.get_property("trait_" + trait, 0, true):
+			_wildcard_partial[trait] = true
+		cfc.spend_frame_budget("traits_label", OS.get_ticks_usec() - start_usec)
+	_wildcard_candidates = null
+	_wildcard_traits_cache = _wildcard_partial
+	_wildcard_traits_time = now
+	return _wildcard_traits_cache
+
+func display_traits() -> bool:
+	_traits_refresh_pending = false
+	if !is_instance_valid(traits_label):
+		return false
+
+	#cards on the board only, and the duplicates (preview, zoom) of a card on
+	#the board: their traits are the original's. Not the hand or the piles.
+	#A facedown card has no traits to show (its properties are hidden)
+	var data_source = owner_card
+	if owner_card.is_duplicate_of:
+		data_source = owner_card.is_duplicate_of
+	if !data_source or !is_instance_valid(data_source) \
+			or !data_source.is_onboard() or !data_source.is_faceup \
+			or !data_source.has_method("get_all_traits"):
+		traits_label.visible = false
+		traits_background.visible = false
+		return false
+
+	var printed_data = _get_printed_traits(data_source)
+	var printed: Dictionary = printed_data[0]
+	var current = _current_traits_cache
+	#a duplicate reuses what the original's side icons computed
+	if current == null and data_source != owner_card:
+		var origin_icons = data_source.get("side_icons")
+		if origin_icons and is_instance_valid(origin_icons):
+			current = origin_icons._current_traits_cache
+	if current == null:
+		current = _get_current_traits(data_source, printed)
+		if current == null:
+			#out of frame budget: the label keeps its state until next frame
+			_traits_refresh_pending = true
+			return traits_label.visible
+		_current_traits_cache = current
+	traits_label.visible = false
+	traits_background.visible = false
+	if current.size() == printed.size():
+		var same = true
+		for trait in current:
+			if !printed.has(trait):
+				same = false
+				break
+		if same:
+			return false
+	#all printed traits lost: no text, the background still hides them
+
+	var texts = []
+	for trait in _ordered_traits(current, printed_data[1]):
+		texts.append(trait_display_text(trait))
+	var text = PoolStringArray(texts).join(" ")
+	traits_label.text = text
+
+	var type_code = data_source.get_property("type_code", "")
+	var card_scale = owner_card.card_size / TRAITS_REFERENCE_SIZE
+	var font = traits_label.get_font("font")
+	var text_size = font.get_string_size(text) if text else Vector2(0, font.get_height())
+	#scale of the label, in reference pixels
+	var ref_scale = traits_font_height / max(1.0, font.get_height())
+	if text_size.x * ref_scale > traits_max_width:
+		ref_scale = traits_max_width / text_size.x
+	var label_ref_size = text_size * ref_scale
+	var center_x = TRAITS_REFERENCE_SIZE.x / 2 + traits_x_offset_by_type_code.get(type_code, 0.0)
+	var center_y = traits_y_by_type_code.get(type_code, traits_default_y)
+	var label_ref_position = Vector2(center_x, center_y) - label_ref_size / 2
+
+	traits_label.rect_size = text_size
+	traits_label.rect_scale = Vector2.ONE * ref_scale * card_scale
+	traits_label.rect_position = label_ref_position * card_scale
+	traits_label.visible = true
+
+	var background_ref_size = Vector2(max(label_ref_size.x, traits_max_width), label_ref_size.y) \
+			+ traits_background_padding * 2
+	traits_background.rect_position = (Vector2(center_x, center_y) - background_ref_size / 2) * card_scale
+	traits_background.rect_size = background_ref_size * card_scale
+	traits_background.visible = true
+	return true

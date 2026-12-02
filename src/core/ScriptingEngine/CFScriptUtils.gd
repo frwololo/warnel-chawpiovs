@@ -10,6 +10,12 @@ extends Reference
 const _alteration_super_cache := {
 	"properties": {},
 	"wildcard_properties" : {},
+	#wildcard alterants with "trigger": "self": they only alter their own
+	#card. {property prefix: {obj: true}}
+	"wildcard_self_properties" : {},
+	#altered_properties_with_prefix results, for one frame
+	"prefix_results": {},
+	"prefix_results_frame": -1,
 	"container_names": [],
 	"script_alterants": {},
 	"initialized": false
@@ -37,6 +43,19 @@ static func find_all_values_by_key(container, target_key: String) -> Array:
 
 	return results
 
+#the dictionaries (at any depth) that have this key
+static func find_all_dicts_with_key(container, target_key: String) -> Array:
+	var results: Array = []
+	if typeof(container) == TYPE_DICTIONARY:
+		if container.has(target_key):
+			results.append(container)
+		for key in container.keys():
+			results += find_all_dicts_with_key(container[key], target_key)
+	elif typeof(container) == TYPE_ARRAY:
+		for item in container:
+			results += find_all_dicts_with_key(item, target_key)
+	return results
+
 static func game_has_script_alterants(trigger):
 	if !_alteration_super_cache["initialized"]:
 		return {}
@@ -48,9 +67,58 @@ static func game_has_alterants(trigger):
 	return _alteration_super_cache["properties"].get(trigger, {})
 
 
+#which properties starting with prefix can be altered by something in the
+#game: {"wildcard": true if an alterant alters all of them (trait_*),
+#"names": the ones altered by name}. Before the cache is initialized,
+#anything can be altered (wildcard)
+#"wildcard_cards": when every wildcard alterant has "trigger": "self", the
+#cards they can alter ({card: true}), wildcard is then false for the others.
+#"names" leaves out the names only expanded from those self wildcards
+static func altered_properties_with_prefix(prefix: String) -> Dictionary:
+	var frame = Engine.get_idle_frames()
+	if _alteration_super_cache["prefix_results_frame"] != frame:
+		_alteration_super_cache["prefix_results"] = {}
+		_alteration_super_cache["prefix_results_frame"] = frame
+	if _alteration_super_cache["prefix_results"].has(prefix):
+		return _alteration_super_cache["prefix_results"][prefix]
+	var result = _altered_properties_with_prefix(prefix)
+	_alteration_super_cache["prefix_results"][prefix] = result
+	return result
+
+static func _altered_properties_with_prefix(prefix: String) -> Dictionary:
+	var result = {"wildcard": false, "names": [], "wildcard_cards": {}}
+	if !_alteration_super_cache["initialized"]:
+		result["wildcard"] = true
+		return result
+	var self_sources = {}
+	for key in _alteration_super_cache["wildcard_properties"]:
+		if !_alteration_super_cache["wildcard_properties"][key]:
+			continue
+		if !(prefix.begins_with(key) or key.begins_with(prefix)):
+			continue
+		var self_objs = _alteration_super_cache["wildcard_self_properties"].get(key, {})
+		for obj in _alteration_super_cache["wildcard_properties"][key]:
+			if self_objs.has(obj):
+				self_sources[obj] = true
+			else:
+				#this wildcard can alter any card
+				result["wildcard"] = true
+				return result
+	result["wildcard_cards"] = self_sources
+	for key in _alteration_super_cache["properties"]:
+		if !key.begins_with(prefix):
+			continue
+		for obj in _alteration_super_cache["properties"][key]:
+			if !self_sources.has(obj):
+				result["names"].append(key)
+				break
+	return result
+
 static func reset_alterants_super_cache():
 	_alteration_super_cache["properties"] = {}
 	_alteration_super_cache["wildcard_properties"] = {}
+	_alteration_super_cache["wildcard_self_properties"] = {}
+	_alteration_super_cache["prefix_results"] = {}
 	_alteration_super_cache["container_names"] = []
 	_alteration_super_cache["script_alterants"] = {}
 	_alteration_super_cache["initialized"] = false
@@ -88,6 +156,7 @@ static func init_alterants_super_cache():
 	return
 
 static func add_update_alterant_super_cache_object(obj):
+	_alteration_super_cache["prefix_results"] = {}
 	var all_scripts = obj.retrieve_all_scripts()
 	if all_scripts.has("script_alterants"):
 		var data = all_scripts["script_alterants"]
@@ -100,6 +169,13 @@ static func add_update_alterant_super_cache_object(obj):
 						_alteration_super_cache["script_alterants"][trigger] = {}
 					_alteration_super_cache["script_alterants"][trigger][obj] = true
 		
+	for alterant in find_all_dicts_with_key(all_scripts, "filter_property_name"):
+		var wildcard_property = str(alterant["filter_property_name"])
+		if wildcard_property.ends_with("*") and alterant.get("trigger", "") == "self":
+			wildcard_property = wildcard_property.substr(0, wildcard_property.length() - 1)
+			if !_alteration_super_cache["wildcard_self_properties"].has(wildcard_property):
+				_alteration_super_cache["wildcard_self_properties"][wildcard_property] = {}
+			_alteration_super_cache["wildcard_self_properties"][wildcard_property][obj] = true
 	var altered_properties = find_all_values_by_key(all_scripts, "filter_property_name")
 	for property in altered_properties:
 		if property.ends_with("*"):

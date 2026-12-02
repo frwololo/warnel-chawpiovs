@@ -1,0 +1,126 @@
+{
+	"_comments": "Firecracker paid with 2 wild resources: that's 1 resource type, so no stun (summing paid_with_includes per type counted a wild as every type)",
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "47001a"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "01094"
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b",
+					"tokens": {
+						"threat": 6
+					}
+				}
+			],
+			"deck1": [
+				{
+					"card": "Backflip"
+				}
+			],
+			"identity1": [
+				{
+					"card": "47001a"
+				}
+			],
+			"hand1": [
+				{
+					"card": "Firecracker #47007a"
+				},
+				{
+					"card": "Jubilee's Coat"
+				},
+				{
+					"card": "Jubilee's Sunglasses"
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "play",
+			"value": "Firecracker #47007a"
+		},
+		{
+			"type": "select",
+			"value": [
+				"Jubilee's Coat",
+				"Jubilee's Sunglasses"
+			],
+			"_comments": "pay with 2 wild"
+		},
+		{
+			"type": "target",
+			"value": "01094"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "47001a"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "01094",
+					"tokens": {
+						"damage": 4,
+						"stunned": 0
+					}
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b",
+					"tokens": {
+						"threat": 6
+					}
+				}
+			],
+			"deck1": [
+				{
+					"card": "Backflip"
+				}
+			],
+			"identity1": [
+				{
+					"card": "47001a"
+				}
+			],
+			"discard1": [
+				{
+					"card": "Jubilee's Coat"
+				},
+				{
+					"card": "Jubilee's Sunglasses"
+				},
+				{
+					"card": "Firecracker #47007a"
+				}
+			],
+			"hand1": []
+		}
+	},
+	"additional_checks": [
+		{
+			"func_name": "!is_stunned",
+			"func_params": {
+				"subject": "villain"
+			}
+		}
+	]
+}

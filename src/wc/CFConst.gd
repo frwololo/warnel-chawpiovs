@@ -1248,7 +1248,6 @@ const BETA_SETS:= [
 	"hood",
 	"mojo",
 	"deadpool",
-	"jubilee",
 	"silk",
 	"falcon",
 	"tt",
@@ -1347,7 +1346,7 @@ const SCRIPT_BREAKPOINT_TRIGGER_NAME := "interrupt_thwart_started"
 
 
 const GAME_VERSION := "1.10.0"
-const BUILD_NUMBER := "20261202-0930"
+const BUILD_NUMBER := "20261203-0750"
 const VERSION_CHECK_URL := "https://api.github.com/repos/frwololo/warnel-chawpiovs/releases"
 const GITHUB_URL := "https://github.com/frwololo/warnel-chawpiovs/releases"
 

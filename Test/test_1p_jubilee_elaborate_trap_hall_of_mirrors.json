@@ -1,0 +1,94 @@
+{
+	"_comments": "Elaborate Trap: resolve the When Defeated ability of each Trap! side scheme as if you defeated it. Hall of Mirrors: the player who defeated it is confused. The side scheme stays in play",
+	"init": {
+		"phase": "VILLAIN_DEAL_ENCOUNTER",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "47001a"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "01094"
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b"
+				},
+				{
+					"card": "47033",
+					"tokens": {
+						"threat": 2
+					}
+				}
+			],
+			"deck1": [
+				{
+					"card": "Backflip"
+				}
+			],
+			"identity1": [
+				{
+					"card": "47001a"
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "47034"
+				}
+			]
+		}
+	},
+	"actions": [],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "47001a"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "01094"
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b"
+				},
+				{
+					"card": "47033",
+					"tokens": {
+						"threat": 2
+					}
+				}
+			],
+			"deck1": [
+				{
+					"card": "Backflip"
+				}
+			],
+			"identity1": [
+				{
+					"card": "47001a",
+					"tokens": {
+						"confused": 1
+					}
+				}
+			],
+			"discard_villain": [
+				{
+					"card": "47034"
+				}
+			],
+			"deck_villain": []
+		}
+	}
+}

@@ -1,0 +1,136 @@
+{
+	"_comments": "Firecracker paid with energy + mental (2 types): 4 damage and stun. Jubilee's Sunglasses response: 1 damage per resource type used to pay for that event (2)",
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "47001a"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "01094"
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b",
+					"tokens": {
+						"threat": 6
+					}
+				}
+			],
+			"deck1": [
+				{
+					"card": "Backflip"
+				}
+			],
+			"identity1": [
+				{
+					"card": "47001a"
+				}
+			],
+			"upgrade_support1": [
+				{
+					"card": "Jubilee's Sunglasses"
+				}
+			],
+			"hand1": [
+				{
+					"card": "Firecracker #47007a"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Genius"
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "play",
+			"value": "Firecracker #47007a"
+		},
+		{
+			"type": "select",
+			"value": [
+				"Energy",
+				"Genius"
+			]
+		},
+		{
+			"type": "target",
+			"value": "01094"
+		},
+		{
+			"type": "activate",
+			"value": "Jubilee's Sunglasses"
+		},
+		{
+			"type": "target",
+			"value": "01094"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "47001a"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "01094",
+					"tokens": {
+						"damage": 6,
+						"stunned": 1
+					}
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b",
+					"tokens": {
+						"threat": 6
+					}
+				}
+			],
+			"deck1": [
+				{
+					"card": "Backflip"
+				}
+			],
+			"identity1": [
+				{
+					"card": "47001a"
+				}
+			],
+			"upgrade_support1": [
+				{
+					"card": "Jubilee's Sunglasses",
+					"exhausted": true
+				}
+			],
+			"discard1": [
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Genius"
+				},
+				{
+					"card": "Firecracker #47007a"
+				}
+			],
+			"hand1": []
+		}
+	}
+}

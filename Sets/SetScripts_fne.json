@@ -7121,6 +7121,7 @@
 	},
 	"Public Support #60163a": {
 		"response_card_dies": {
+			"display_section": "forced response",
 			"filter_state_trigger": [
 				"minion"
 			],

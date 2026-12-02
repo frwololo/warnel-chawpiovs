@@ -5296,6 +5296,21 @@ func count_paid_resources(params:Dictionary, script:ScriptTask = null) -> int:
 	return paid_with.converted_mana_cost()
 	
 
+#number of different resource types (energy, mental, physical, wild)
+#used to pay for the subject (Jubilee). Wild counts as its own type.
+#Summing paid_with_includes per type doesn't work for this: a wild
+#resource "includes" every type, so a single wild would count as 4
+func count_paid_resource_types(params:Dictionary, script:ScriptTask = null) -> int:
+	var subject = get_param_subject(params, script)
+	if !subject:
+		return 0
+
+	var paid_with = ManaPool.new()
+	for data in subject._last_paid_with:
+		paid_with.add_manacost(data.get("resource", null))
+	paid_with.pool[ManaCost.ResourceMana.UNCOLOR] = 0
+	return paid_with.count_resource_types()
+
 func count_printed_resources(params:Dictionary, script) -> int:
 	var mana = ManaCost.new()
 	var subjects = get_param_subjects(params, script)

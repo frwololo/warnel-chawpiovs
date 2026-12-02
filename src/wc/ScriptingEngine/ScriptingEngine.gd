@@ -3662,17 +3662,22 @@ func execute_scripts(script: ScriptTask) -> int:
 		"additional_tags": script.get_property(SP.KEY_TAGS)
 	}
 	var delayed = script.get_property("delayed", false)
+	#"exec_as_self": each subject is its own trigger card, so its
+	#"trigger": "self" scripts run, e.g. Elaborate Trap resolving the
+	#When Defeated abilities of Trap! side schemes "as if you defeated it"
+	var exec_as_self = script.get_property("exec_as_self", false)
 	
 	for card in script.subjects:
+		var exec_trigger_card = card if exec_as_self else script.owner
 		var requested_exec_state = script.get_property(SP.KEY_REQUIRE_EXEC_STATE)
 		# If not specific exec_state has been requested
 		# we execute whatever scripts of the state the card is currently in.
 		if not requested_exec_state or requested_exec_state == card.get_state_exec():
 			if delayed:
-				gameData.add_script_to_execute(card, script.owner, script.get_property(SP.KEY_EXEC_TRIGGER), _trigger_details, run_type)
+				gameData.add_script_to_execute(card, exec_trigger_card, script.get_property(SP.KEY_EXEC_TRIGGER), _trigger_details, run_type)
 			else:
 				var sceng = card.execute_scripts(
-						script.owner,
+						exec_trigger_card,
 						script.get_property(SP.KEY_EXEC_TRIGGER),
 						_trigger_details, run_type)
 				# We make sure we wait until the execution is finished

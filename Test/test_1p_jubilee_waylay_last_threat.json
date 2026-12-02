@@ -1,0 +1,136 @@
+{
+	"_comments": "Waylay: after Jubilee's basic thwart removes the last threat from the main scheme, deal 7 damage instead of 4",
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "47001a"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "01094"
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b",
+					"tokens": {
+						"threat": 1
+					}
+				}
+			],
+			"deck1": [
+				{
+					"card": "Backflip"
+				}
+			],
+			"identity1": [
+				{
+					"card": "47001a"
+				}
+			],
+			"hand1": [
+				{
+					"card": "Waylay #47014"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Genius"
+				},
+				{
+					"card": "Strength"
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "activate",
+			"value": "47001a"
+		},
+		{
+			"type": "choose",
+			"value": "Thwart"
+		},
+		{
+			"type": "target",
+			"value": "01097b"
+		},
+		{
+			"type": "play",
+			"value": "Waylay #47014"
+		},
+		{
+			"type": "target",
+			"value": "01094"
+		},
+		{
+			"type": "select",
+			"value": [
+				"Energy",
+				"Genius",
+				"Strength"
+			]
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "47001a"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "01094",
+					"tokens": {
+						"damage": 7
+					}
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b",
+					"tokens": {
+						"threat": 0
+					}
+				}
+			],
+			"deck1": [
+				{
+					"card": "Backflip"
+				}
+			],
+			"identity1": [
+				{
+					"card": "47001a",
+					"exhausted": true
+				}
+			],
+			"discard1": [
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Genius"
+				},
+				{
+					"card": "Strength"
+				},
+				{
+					"card": "Waylay #47014"
+				}
+			],
+			"hand1": []
+		}
+	}
+}

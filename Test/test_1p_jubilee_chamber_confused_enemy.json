@@ -1,0 +1,125 @@
+{
+	"_comments": "Chamber (ATK 2, 1 consequential damage) attacks a confused enemy: -1 consequential damage, so he takes none",
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "47001a"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "01094",
+					"tokens": {
+						"confused": 1
+					}
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b",
+					"tokens": {
+						"threat": 6
+					}
+				}
+			],
+			"deck1": [
+				{
+					"card": "Backflip"
+				}
+			],
+			"identity1": [
+				{
+					"card": "47001a"
+				}
+			],
+			"allies1": [
+				{
+					"card": "47011"
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "activate",
+			"value": "47011"
+		},
+		{
+			"type": "choose",
+			"value": "Attack"
+		},
+		{
+			"type": "target",
+			"value": "01094"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "47001a"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "01094",
+					"tokens": {
+						"confused": 1,
+						"damage": 2
+					}
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b",
+					"tokens": {
+						"threat": 6
+					}
+				}
+			],
+			"deck1": [
+				{
+					"card": "Backflip"
+				}
+			],
+			"identity1": [
+				{
+					"card": "47001a"
+				}
+			],
+			"allies1": [
+				{
+					"card": "47011",
+					"exhausted": true,
+					"tokens": {
+						"damage": 0
+					}
+				}
+			]
+		}
+	},
+	"additional_checks": [
+		{
+			"func_name": "!count_tokens",
+			"func_params": {
+				"subject": "boardseek",
+				"subject_count": "all",
+				"token_name": "damage",
+				"filter_state_seek": [
+					{
+						"filter_properties": {
+							"type_code": "ally"
+						}
+					}
+				]
+			}
+		}
+	]
+}

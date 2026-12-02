@@ -1,216 +1,175 @@
 {
-	"Jubilee": {
-		"resource": {
-			"board": [
-				{
-					"name": "exhaust_card",
-					"subject": "self",
-					"is_cost": true
-				},
-				{
-					"name": "add_resource",
-					"amount": 1,
-					"resource_name": "wild"
-				}
-			]
-		}
-	},
-	"Jubilation Lee": {
-		"once_per_phase": {
-			"__name__": "_mall_rat"
-		},
-		"manual": {
-			"board": [
-				{
-					"name": "constraints",
-					"is_cost": true,
-					"tags": [
-						"action_ability"
-					]
-				},
-				{
-					"name": "mod_tokens",
-					"token_name": "_mall_rat",
-					"modification": -1,
-					"subject": "self",
-					"is_cost": true
-				},
-				{
-					"name": "move_card_to_board",
-					"subject": "tutor",
-					"src_container": "deck",
-					"filter_state_tutor": [
-						"Shopping Spree"
-					]
-				},
-				{
-					"name": "shuffle_container",
-					"dest_container": "deck"
-				}
-			]
-		}
-	},
-	"Wolverine - Logan": {
-		"attacks_gain": {
-			"__trigger__": "self",
-			"__tags__": "piercing"
-		},
-		"response": {
-			"event_name": "identity_changed_form",
-			"event_filters": {
-				"after": "alter_ego"
-			},
-			"trigger": "my_identity",
-			"is_optional_board": true,
-			"board": [
-				{
-					"name": "heal",
-					"amount": 3,
-					"subject": "self"
-				}
-			]
-		}
-	},
-	"Shopping Spree": {
-		"manual": {
-			"board": [
-				{
-					"name": "constraints",
-					"is_cost": true,
-					"tags": [
-						"alter_ego_action"
-					]
-				},
-				{
-					"name": "exhaust_card",
-					"subject": "my_identity",
-					"is_cost": true
-				},
-				{
-					"name": "remove_threat",
-					"amount": 1,
-					"subject": "self"
-				}
-			],
-			"_comments": "TODO any player may trigger this ability"
-		},
-		"card_defeated": {
+	"\"Lost\" Child": {
+		"card_moved_to_board": {
 			"trigger": "self",
-			"all": [
+			"board": [
 				{
-					"name": "move_card_to_board",
-					"subject": "tutor_and_choose",
-					"src_container": [
-						"deck_event_source_hero",
-						"discard_event_source_hero"
-					],
-					"filter_state_tutor": [
-						"trait_item"
+					"name": "attach_to_card",
+					"subject": "boardseek",
+					"sort_by": "property",
+					"sort_name": "cost",
+					"sort_descending": true,
+					"is_cost": true,
+					"filter_state_seek": [
+						{
+							"filter_properties": {
+								"type_code": "ally"
+							},
+							"filter_func": {
+								"func_name": "!count_attachments",
+								"func_params": {
+									"subject": "trigger",
+									"filter_state_attachment": [
+										"\"Lost\" Child"
+									]
+								}
+							}
+						}
 					]
+				},
+				{
+					"name": "surge",
+					"is_else": true
+				},
+				{
+					"name": "discard",
+					"subject": "self",
+					"is_else": true
 				}
 			]
 		},
-		"interrupt_remove_threat": {
+		"TODO": "Treat attached ally as a Regressed minion engaged with its controller, SCH = printed THW, blank text box"
+	},
+	"Arcade": {
+		"interrupt": {
+			"event_name": "receive_damage",
 			"event_filters": {
-				"subject": "self",
-				"filter_state_actual_source": [
-					{
-						"filter_group": "group_allies_and_heroes"
-					}
-				]
+				"target": "self"
+			},
+			"condition_board": {
+				"func_name": "count_cards",
+				"func_params": {
+					"subject": "boardseek",
+					"subject_count": "all",
+					"filter_state_seek": [
+						"side_scheme",
+						"trait_trap"
+					]
+				}
 			},
 			"board": [
 				{
 					"name": "prevent",
-					"amount": "all",
-					"subject": "interrupted_event"
-				}
-			],
-			"_comments": "Threat cannot be removed from this scheme by heroes or allies"
-		}
-	},
-	"Jubilee's Coat": {
-		"alterants": {
-			"board": [
-				{
-					"filter_task": "get_property",
-					"filter_property_name": "thwart",
-					"alteration": 1,
-					"trigger": "Jubilee"
+					"subject": "interrupted_event",
+					"amount": "all"
 				}
 			]
 		},
-		"response_card_played": {
-			"filter_state_trigger": [
-				"event",
-				"trait_thwart",
-				"filter_same_controller"
-			],
-			"is_optional_board": true,
-			"board": [
+		"reveal": {
+			"all": [
 				{
-					"name": "constraints",
-					"is_cost": true,
-					"tags": [
-						"hero_response"
+					"name": "discard",
+					"subject": "grab_until",
+					"src_container": "deck_villain",
+					"filter_state_grab_until": [
+						"side_scheme",
+						"trait_trap"
 					]
 				},
 				{
-					"name": "exhaust_card",
-					"subject": "self",
-					"is_cost": true
-				},
+					"name": "reveal_encounter",
+					"subject": "index",
+					"subject_count": 1,
+					"subject_index": "retrieve_integer",
+					"src_container": "deck_villain"
+				}
+			]
+		}
+	},
+	"Arcade's Funhouse": {
+		"card_defeated": {
+			"trigger": "self",
+			"all": [
 				{
-					"name": "remove_threat",
-					"subject": "a_scheme",
-					"amount": {
-						"func_name": "paid_with_includes",
-						"func_params": {
-							"energy": 1,
-							"subject": "trigger"
+					"name": "conditional_script",
+					"options": [
+						{
+							"condition": {
+								"func_name": "is_stunned",
+								"func_params": {
+									"subject": "event_source_hero"
+								}
+							},
+							"nested_tasks": [
+								{
+									"name": "discard",
+									"subject": "boardseek_and_choose",
+									"filter_state_seek": [
+										{
+											"filter_group": "group_allies_event_source_hero"
+										},
+										{
+											"filter_group": "group_upgrade_support_event_source_hero",
+											"filter_properties": {
+												"type_code": "upgrade"
+											}
+										}
+									]
+								}
+							]
 						}
-					},
-					"_comments": "TODO number of different resource types used to pay for the triggering event"
+					],
+					"else": [
+						{
+							"name": "mod_tokens",
+							"token_name": "stunned",
+							"modification": 1,
+							"subject": "event_source_hero"
+						}
+					]
 				}
 			]
 		}
 	},
-	"Jubilee's Sunglasses": {
+	"Battle Suit": {
+		"card_moved_to_board": {
+			"trigger": "self",
+			"board": [
+				{
+					"name": "attach_to_card",
+					"subject": "boardseek",
+					"subject_count": 1,
+					"sort_by": "function",
+					"sort_name": "get_remaining_damage",
+					"is_cost": true,
+					"filter_state_seek": [
+						"minion"
+					]
+				},
+				{
+					"name": "surge",
+					"is_else": true
+				},
+				{
+					"name": "discard",
+					"subject": "self",
+					"is_else": true
+				}
+			]
+		},
 		"alterants": {
 			"board": [
 				{
 					"filter_task": "get_property",
-					"filter_property_name": "attack",
+					"filter_property_name": "health",
+					"alteration": 3,
+					"trigger": "host"
+				},
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "trait_aerial",
 					"alteration": 1,
-					"trigger": "Jubilee"
-				}
-			]
-		},
-		"response_card_played": {
-			"filter_state_trigger": [
-				"event",
-				"trait_attack",
-				"filter_same_controller"
-			],
-			"is_optional_board": true,
-			"board": [
-				{
-					"name": "constraints",
-					"is_cost": true,
-					"tags": [
-						"hero_response"
-					]
-				},
-				{
-					"name": "exhaust_card",
-					"subject": "self",
-					"is_cost": true
-				},
-				{
-					"name": "deal_damage",
-					"subject": "an_enemy",
-					"amount": 1,
-					"_comments": "TODO number of different resource types used to pay for the triggering event"
+					"trigger": "host"
 				}
 			]
 		}
@@ -232,29 +191,9 @@
 					"needs_selection": true,
 					"selection_type": "equal",
 					"selection_count": {
-						"func_name": "paid_with_includes",
-						"func_params": {
-							"energy": 1,
-							"plus": {
-								"func_name": "paid_with_includes",
-								"func_params": {
-									"mental": 1,
-									"plus": {
-										"func_name": "paid_with_includes",
-										"func_params": {
-											"physical": 1,
-											"plus": {
-												"func_name": "paid_with_includes",
-												"func_params": {
-													"wild": 1
-												}
-											}
-										}
-									}
-								}
-							}
-						},
-						"_comments": "number of different resource types used to pay (sum of paid_with_includes per type)"
+						"func_name": "count_paid_resource_types",
+						"func_params": {},
+						"_comments": "number of different resource types used to pay (wild counts as its own type)"
 					},
 					"filter_state_seek": [
 						"group_enemies"
@@ -285,6 +224,138 @@
 			]
 		}
 	},
+	"Cell Phone": {
+		"uses": {
+			"__name__": "charge",
+			"__amount__": 3
+		},
+		"manual": {
+			"board": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"action_ability"
+					]
+				},
+				{
+					"name": "exhaust_card",
+					"subject": "self",
+					"is_cost": true
+				},
+				{
+					"name": "mod_tokens",
+					"token_name": "charge",
+					"modification": -1,
+					"subject": "self",
+					"is_cost": true
+				}
+			]
+		},
+		"TODO": "chosen player makes a basic attack or thwart with a character they control (+1 THW/+1 ATK)"
+	},
+	"Chamber - Jono Starsmore": {
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "attack_cost",
+					"trigger": "self",
+					"alteration": "my_consequential_damage_alteration"
+				}
+			]
+		},
+		"interrupt_attack_started": {
+			"_silent": true,
+			"trigger": "self",
+			"board": [
+				{
+					"name": "save_variable",
+					"var_name": "my_consequential_damage_alteration",
+					"var_type": "int",
+					"value": {
+						"if": {
+							"func_name": "is_confused",
+							"func_params": {
+								"subject": "trigger_details_target"
+							}
+						},
+						"then": -1,
+						"else": 0
+					}
+				}
+			],
+			"_comments": "takes -1 consequential damage after he attacks a confused enemy (consequential damage is computed at the end of the attack, while the target is still confused)"
+		}
+	},
+	"Disguise": {
+		"give_to_player_max1": {},
+		"manual": {
+			"board": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"action_ability"
+					]
+				},
+				{
+					"name": "exhaust_card",
+					"subject": "self",
+					"is_cost": true
+				},
+				{
+					"name": "exhaust_card",
+					"subject": "my_identity",
+					"is_cost": true
+				},
+				{
+					"name": "thwart",
+					"amount": 2,
+					"subject": "a_scheme"
+				}
+			]
+		}
+	},
+	"Elaborate Trap": {
+		"reveal": {
+			"all": [
+				{
+					"name": "execute_scripts",
+					"subject": "boardseek",
+					"subject_count": "all",
+					"exec_trigger": "card_defeated",
+					"is_cost": true,
+					"filter_state_seek": [
+						"side_scheme",
+						"trait_trap"
+					],
+					"delayed": true,
+					"exec_as_self": true,
+					"trigger_identity": "current_hero_target",
+					"_comments": "resolve as if you defeated it: each scheme is the trigger of its own card_defeated script (trigger: self), and you are the player who defeated it"
+				},
+				{
+					"name": "discard",
+					"subject": "grab_until",
+					"src_container": "deck_villain",
+					"filter_state_grab_until": [
+						"side_scheme",
+						"trait_trap"
+					],
+					"is_else": true
+				},
+				{
+					"name": "reveal_encounter",
+					"subject": "index",
+					"subject_count": 1,
+					"subject_index": "retrieve_integer",
+					"src_container": "deck_villain",
+					"is_else": true
+				}
+			]
+		}
+	},
 	"Firecracker #47007a": {
 		"manual": {
 			"hand": [
@@ -306,29 +377,9 @@
 					"subject": "previous",
 					"modification": {
 						"if": {
-							"func_name": "paid_with_includes>=2",
-							"func_params": {
-								"energy": 1,
-								"plus": {
-									"func_name": "paid_with_includes",
-									"func_params": {
-										"mental": 1,
-										"plus": {
-											"func_name": "paid_with_includes",
-											"func_params": {
-												"physical": 1,
-												"plus": {
-													"func_name": "paid_with_includes",
-													"func_params": {
-														"wild": 1
-													}
-												}
-											}
-										}
-									}
-								}
-							},
-							"_comments": "number of different resource types used to pay (sum of paid_with_includes per type)"
+							"func_name": "count_paid_resource_types>=2",
+							"func_params": {},
+							"_comments": "number of different resource types used to pay (wild counts as its own type)"
 						},
 						"then": 1,
 						"else": 0
@@ -358,29 +409,9 @@
 					"subject": "previous",
 					"modification": {
 						"if": {
-							"func_name": "paid_with_includes>=2",
-							"func_params": {
-								"energy": 1,
-								"plus": {
-									"func_name": "paid_with_includes",
-									"func_params": {
-										"mental": 1,
-										"plus": {
-											"func_name": "paid_with_includes",
-											"func_params": {
-												"physical": 1,
-												"plus": {
-													"func_name": "paid_with_includes",
-													"func_params": {
-														"wild": 1
-													}
-												}
-											}
-										}
-									}
-								}
-							},
-							"_comments": "number of different resource types used to pay (sum of paid_with_includes per type)"
+							"func_name": "count_paid_resource_types>=2",
+							"func_params": {},
+							"_comments": "number of different resource types used to pay (wild counts as its own type)"
 						},
 						"then": 1,
 						"else": 0
@@ -410,29 +441,9 @@
 					"subject": "previous",
 					"modification": {
 						"if": {
-							"func_name": "paid_with_includes>=2",
-							"func_params": {
-								"energy": 1,
-								"plus": {
-									"func_name": "paid_with_includes",
-									"func_params": {
-										"mental": 1,
-										"plus": {
-											"func_name": "paid_with_includes",
-											"func_params": {
-												"physical": 1,
-												"plus": {
-													"func_name": "paid_with_includes",
-													"func_params": {
-														"wild": 1
-													}
-												}
-											}
-										}
-									}
-								}
-							},
-							"_comments": "number of different resource types used to pay (sum of paid_with_includes per type)"
+							"func_name": "count_paid_resource_types>=2",
+							"func_params": {},
+							"_comments": "number of different resource types used to pay (wild counts as its own type)"
 						},
 						"then": 1,
 						"else": 0
@@ -461,29 +472,9 @@
 					"options": [
 						{
 							"condition": {
-								"func_name": "paid_with_includes>=2",
-								"func_params": {
-									"energy": 1,
-									"plus": {
-										"func_name": "paid_with_includes",
-										"func_params": {
-											"mental": 1,
-											"plus": {
-												"func_name": "paid_with_includes",
-												"func_params": {
-													"physical": 1,
-													"plus": {
-														"func_name": "paid_with_includes",
-														"func_params": {
-															"wild": 1
-														}
-													}
-												}
-											}
-										}
-									}
-								},
-								"_comments": "number of different resource types used to pay (sum of paid_with_includes per type)"
+								"func_name": "count_paid_resource_types>=2",
+								"func_params": {},
+								"_comments": "number of different resource types used to pay (wild counts as its own type)"
 							},
 							"nested_tasks": [
 								{
@@ -519,29 +510,9 @@
 					"options": [
 						{
 							"condition": {
-								"func_name": "paid_with_includes>=2",
-								"func_params": {
-									"energy": 1,
-									"plus": {
-										"func_name": "paid_with_includes",
-										"func_params": {
-											"mental": 1,
-											"plus": {
-												"func_name": "paid_with_includes",
-												"func_params": {
-													"physical": 1,
-													"plus": {
-														"func_name": "paid_with_includes",
-														"func_params": {
-															"wild": 1
-														}
-													}
-												}
-											}
-										}
-									}
-								},
-								"_comments": "number of different resource types used to pay (sum of paid_with_includes per type)"
+								"func_name": "count_paid_resource_types>=2",
+								"func_params": {},
+								"_comments": "number of different resource types used to pay (wild counts as its own type)"
 							},
 							"nested_tasks": [
 								{
@@ -577,29 +548,9 @@
 					"options": [
 						{
 							"condition": {
-								"func_name": "paid_with_includes>=2",
-								"func_params": {
-									"energy": 1,
-									"plus": {
-										"func_name": "paid_with_includes",
-										"func_params": {
-											"mental": 1,
-											"plus": {
-												"func_name": "paid_with_includes",
-												"func_params": {
-													"physical": 1,
-													"plus": {
-														"func_name": "paid_with_includes",
-														"func_params": {
-															"wild": 1
-														}
-													}
-												}
-											}
-										}
-									}
-								},
-								"_comments": "number of different resource types used to pay (sum of paid_with_includes per type)"
+								"func_name": "count_paid_resource_types>=2",
+								"func_params": {},
+								"_comments": "number of different resource types used to pay (wild counts as its own type)"
 							},
 							"nested_tasks": [
 								{
@@ -615,175 +566,26 @@
 			]
 		}
 	},
-	"Grande Finale": {
-		"manual": {
-			"hand": [
-				{
-					"name": "constraints",
-					"is_cost": true,
-					"tags": [
-						"hero_action"
-					]
-				},
-				{
-					"name": "attack",
-					"amount": 2,
-					"subject": "an_enemy"
-				},
-				{
-					"name": "sequence",
-					"sequence_ability": "do_extra",
-					"count": {
-						"func_name": "paid_with_includes",
-						"func_params": {
-							"energy": 1,
-							"plus": {
-								"func_name": "paid_with_includes",
-								"func_params": {
-									"mental": 1,
-									"plus": {
-										"func_name": "paid_with_includes",
-										"func_params": {
-											"physical": 1,
-											"plus": {
-												"func_name": "paid_with_includes",
-												"func_params": {
-													"wild": 1
-												}
-											},
-											"force_printed_cost": true
-										}
-									},
-									"force_printed_cost": true
-								}
-							},
-							"force_printed_cost": true
-						},
-						"_comments": "number of different resource types used to pay (sum of paid_with_includes per type)"
-					}
-				}
-			]
-		},
-		"do_extra": {
-			"all": [
-				{
-					"name": "deal_damage",
-					"amount": 2,
-					"subject": "an_enemy"
-				}
-			]
-		}
-	},
-	"Chamber - Jono Starsmore": {
-		"TODO": "takes -1 consequential damage after he attacks a confused enemy"
-	},
-	"Husk - Paige Guthrie": {
-		"TODO": "Interrupt when Husk uses a basic power: spend up to 3 resources for bonuses"
-	},
-	"Disguise": {
-		"give_to_player_max1": {},
-		"manual": {
+	"Generation X": {
+		"interrupt_thwart_started": {
+			"event_filters": {
+				"target": "self",
+				"tags": [
+					"basic power"
+				]
+			},
+			"filter_state_trigger": [
+				"trait_x-men"
+			],
 			"board": [
 				{
-					"name": "constraints",
-					"is_cost": true,
-					"tags": [
-						"action_ability"
-					]
-				},
-				{
-					"name": "exhaust_card",
-					"subject": "self",
-					"is_cost": true
-				},
-				{
-					"name": "exhaust_card",
-					"subject": "my_identity",
-					"is_cost": true
-				},
-				{
-					"name": "thwart",
-					"amount": 2,
-					"subject": "a_scheme"
+					"name": "increase",
+					"subject": "interrupted_event",
+					"amount": 1
 				}
-			]
-		}
-	},
-	"Waylay": {
-		"response": {
-			"event_name": "thwart_happened",
-			"trigger": "my_hero",
-			"is_optional_hand": true,
-			"hand": [
-				{
-					"name": "constraints",
-					"is_cost": true,
-					"tags": [
-						"hero_response"
-					]
-				},
-				{
-					"name": "attack",
-					"amount": 4,
-					"subject": "an_enemy",
-					"_comments": "TODO 7 damage if that thwart removed the last threat from a scheme"
-				}
-			]
-		}
-	},
-	"Three Steps Ahead": {
-		"manual": {
-			"hand": [
-				{
-					"name": "constraints",
-					"is_cost": true,
-					"tags": [
-						"hero_action"
-					]
-				},
-				{
-					"name": "sequence",
-					"sequence_ability": "do_thwart",
-					"count": {
-						"func_name": "paid_with_includes",
-						"func_params": {
-							"energy": 1,
-							"plus": {
-								"func_name": "paid_with_includes",
-								"func_params": {
-									"mental": 1,
-									"plus": {
-										"func_name": "paid_with_includes",
-										"func_params": {
-											"physical": 1,
-											"plus": {
-												"func_name": "paid_with_includes",
-												"func_params": {
-													"wild": 1
-												}
-											}
-										}
-									}
-								}
-							}
-						},
-						"_comments": "number of different resource types used to pay (sum of paid_with_includes per type)"
-					}
-				}
-			]
+			],
+			"_comments": "Each X-Men character gets +1 THW while making a basic thwart against this scheme"
 		},
-		"do_thwart": {
-			"all": [
-				{
-					"name": "thwart",
-					"amount": 2,
-					"subject": "a_scheme"
-				}
-			]
-		}
-	},
-	"Generation X": {
-		"TODO": "X-Men characters get +1 THW making a basic thwart against this scheme",
 		"card_defeated": {
 			"trigger": "self",
 			"all": [
@@ -829,138 +631,171 @@
 			}
 		}
 	},
-	"The Power of Justice": {
-		"resource": {
-			"hand": [
-				{
-					"name": "nop",
-					"fail_cost_on_skip": true,
-					"is_cost": true,
-					"filter_state_trigger": [
-						{
-							"filter_properties": {
-								"faction_code": "justice"
-							}
-						}
-					]
-				},
-				{
-					"name": "add_resource",
-					"amount": 2,
-					"resource_name": "wild"
-				}
-			]
-		}
-	},
-	"Synch - Everett Thomas": {
-		"interrupt_attack_started": {
-			"trigger": "my_hero",
-			"event_filters": {
-				"tags": [
-					"basic power"
-				]
-			},
-			"is_optional_board": true,
-			"board": [
-				{
-					"name": "exhaust_card",
-					"subject": "self",
-					"is_cost": true
-				},
-				{
-					"name": "add_script",
-					"end_condition": "basic_attack_happened",
-					"subject": "self",
-					"script": {
-						"alterants": {
-							"all": [
-								{
-									"filter_task": "get_property",
-									"filter_property_name": "attack",
-									"alteration": 1,
-									"trigger": "my_hero"
-								}
-							]
-						}
-					}
-				}
-			]
-		},
-		"interrupt_thwart_started": {
-			"trigger": "my_hero",
-			"event_filters": {
-				"tags": [
-					"basic power"
-				]
-			},
-			"is_optional_board": true,
-			"board": [
-				{
-					"name": "exhaust_card",
-					"subject": "self",
-					"is_cost": true
-				},
-				{
-					"name": "add_script",
-					"end_condition": "basic_thwart_happened",
-					"subject": "self",
-					"script": {
-						"alterants": {
-							"all": [
-								{
-									"filter_task": "get_property",
-									"filter_property_name": "thwart",
-									"alteration": 1,
-									"trigger": "my_hero"
-								}
-							]
-						}
-					}
-				}
-			]
-		},
-		"_comments": "TODO basic defense"
-	},
-	"Cell Phone": {
-		"uses": {
-			"__name__": "charge",
-			"__amount__": 3
-		},
+	"Grande Finale": {
 		"manual": {
-			"board": [
+			"hand": [
 				{
 					"name": "constraints",
 					"is_cost": true,
 					"tags": [
-						"action_ability"
+						"hero_action"
 					]
 				},
 				{
-					"name": "exhaust_card",
-					"subject": "self",
-					"is_cost": true
+					"name": "attack",
+					"amount": 2,
+					"subject": "an_enemy"
 				},
 				{
-					"name": "mod_tokens",
-					"token_name": "charge",
-					"modification": -1,
-					"subject": "self",
-					"is_cost": true
+					"name": "sequence",
+					"sequence_ability": "do_extra",
+					"count": {
+						"func_name": "count_paid_resource_types",
+						"func_params": {},
+						"_comments": "number of different resource types used to pay (wild counts as its own type)"
+					}
 				}
 			]
 		},
-		"TODO": "chosen player makes a basic attack or thwart with a character they control (+1 THW/+1 ATK)"
+		"do_extra": {
+			"all": [
+				{
+					"name": "deal_damage",
+					"amount": 2,
+					"subject": "an_enemy"
+				}
+			]
+		}
 	},
-	"X-Gene": {
-		"resource": {
+	"Grounded": {
+		"give_obligation": {
+			"__to__": "Jubilation Lee"
+		},
+		"card_moved_to_board": {
+			"trigger": "self",
+			"board": [
+				{
+					"name": "attach_to_card",
+					"subject": "my_identity"
+				},
+				{
+					"name": "sequence",
+					"sequence_ability": "do_change_to_alter_ego",
+					"count": {
+						"func_name": "is_hero_form",
+						"func_params": {
+							"subject": "my_identity"
+						}
+					},
+					"_comments": "Change to alter-ego form: only if in hero form"
+				}
+			]
+		},
+		"do_change_to_alter_ego": {
+			"all": [
+				{
+					"name": "change_form",
+					"subject": "my_identity"
+				}
+			]
+		},
+		"response_card_played": {
 			"filter_state_trigger": [
 				{
 					"filter_properties": {
 						"type_code": "event",
-						"faction_code": "hero"
-					}
+						"card_set_code": "jubilee"
+					},
+					"filter_same_controller": true
 				}
 			],
+			"board": [
+				{
+					"name": "move_card_to_container",
+					"dest_container": "removed_from_game",
+					"subject": "self"
+				}
+			]
+		},
+		"TODO": "As an additional cost to change to hero form during your turn, spend 2 resources of the same type"
+	},
+	"Hall of Mirrors": {
+		"card_defeated": {
+			"trigger": "self",
+			"all": [
+				{
+					"name": "conditional_script",
+					"options": [
+						{
+							"condition": {
+								"func_name": "is_confused",
+								"func_params": {
+									"subject": "event_source_hero"
+								}
+							},
+							"nested_tasks": [
+								{
+									"name": "add_threat",
+									"amount": 2,
+									"subject": "main_scheme"
+								}
+							]
+						}
+					],
+					"else": [
+						{
+							"name": "mod_tokens",
+							"token_name": "confused",
+							"modification": 1,
+							"subject": "event_source_hero"
+						}
+					]
+				}
+			]
+		}
+	},
+	"Husk - Paige Guthrie": {
+		"TODO": "Interrupt when Husk uses a basic power: spend up to 3 resources for bonuses"
+	},
+	"Jubilation Lee": {
+		"once_per_phase": {
+			"__name__": "_mall_rat"
+		},
+		"manual": {
+			"board": {
+				"Mall Rat": [
+					{
+						"name": "constraints",
+						"is_cost": true,
+						"tags": [
+							"action_ability"
+						]
+					},
+					{
+						"name": "mod_tokens",
+						"token_name": "_mall_rat",
+						"modification": -1,
+						"subject": "self",
+						"is_cost": true
+					},
+					{
+						"name": "move_card_to_board",
+						"subject": "tutor",
+						"src_container": "deck",
+						"filter_state_tutor": [
+							"Shopping Spree"
+						]
+					},
+					{
+						"name": "shuffle_container",
+						"dest_container": "deck"
+					}
+				]
+			}
+		}
+	},
+	"Jubilee": {
+		"resource": {
 			"board": [
 				{
 					"name": "exhaust_card",
@@ -971,6 +806,96 @@
 					"name": "add_resource",
 					"amount": 1,
 					"resource_name": "wild"
+				}
+			]
+		}
+	},
+	"Jubilee's Coat": {
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "thwart",
+					"alteration": 1,
+					"trigger": "Jubilee"
+				}
+			]
+		},
+		"response_card_played": {
+			"filter_state_trigger": [
+				"event",
+				"trait_thwart",
+				"filter_same_controller"
+			],
+			"is_optional_board": true,
+			"board": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"hero_response"
+					]
+				},
+				{
+					"name": "exhaust_card",
+					"subject": "self",
+					"is_cost": true
+				},
+				{
+					"name": "remove_threat",
+					"subject": "a_scheme",
+					"amount": {
+						"func_name": "count_paid_resource_types",
+						"func_params": {
+							"subject": "trigger"
+						}
+					},
+					"_comments": "1 for each different resource type used to pay for the triggering event"
+				}
+			]
+		}
+	},
+	"Jubilee's Sunglasses": {
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "attack",
+					"alteration": 1,
+					"trigger": "Jubilee"
+				}
+			]
+		},
+		"response_card_played": {
+			"filter_state_trigger": [
+				"event",
+				"trait_attack",
+				"filter_same_controller"
+			],
+			"is_optional_board": true,
+			"board": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"hero_response"
+					]
+				},
+				{
+					"name": "exhaust_card",
+					"subject": "self",
+					"is_cost": true
+				},
+				{
+					"name": "deal_damage",
+					"subject": "an_enemy",
+					"amount": {
+						"func_name": "count_paid_resource_types",
+						"func_params": {
+							"subject": "trigger"
+						}
+					},
+					"_comments": "1 for each different resource type used to pay for the triggering event"
 				}
 			]
 		}
@@ -1048,7 +973,7 @@
 			]
 		}
 	},
-	"Unlikely Duo": {
+	"Mutant Mayhem": {
 		"manual": {
 			"hand": [
 				{
@@ -1056,75 +981,87 @@
 					"is_cost": true,
 					"tags": [
 						"hero_action"
-					],
-					"team_up": [
-						"Jubilee",
-						"Wolverine"
 					]
 				},
 				{
-					"name": "mod_tokens",
-					"token_name": "confused",
-					"modification": 1,
-					"subject": "an_enemy"
-				},
-				{
-					"name": "attack",
-					"amount": 4,
-					"subject": "target",
-					"needs_subject": true,
-					"filter_state_subject": [
+					"name": "nop",
+					"is_cost": true,
+					"subject": "boardseek",
+					"subject_count": 1,
+					"filter_state_seek": [
 						{
-							"filter_group": "group_enemies",
-							"filter_func": {
-								"func_name": "is_confused",
-								"func_params": {
-									"subject": "trigger"
-								}
+							"filter_group": "group_allies",
+							"filter_properties": {
+								"trait_x-force": 1,
+								"comparison": "ge"
 							}
 						}
 					]
-				}
-			]
-		}
-	},
-	"Grounded": {
-		"give_obligation": {
-			"__to__": "Jubilation Lee"
-		},
-		"card_moved_to_board": {
-			"trigger": "self",
-			"board": [
-				{
-					"name": "attach_to_card",
-					"subject": "my_identity"
 				},
 				{
-					"name": "change_form",
-					"subject": "my_identity",
-					"_comments": "TODO only if in hero form"
-				}
-			]
-		},
-		"response_card_played": {
-			"filter_state_trigger": [
-				{
-					"filter_properties": {
-						"type_code": "event",
-						"card_set_code": "jubilee"
-					},
-					"filter_same_controller": true
-				}
-			],
-			"board": [
+					"name": "nop",
+					"is_cost": true,
+					"subject": "boardseek",
+					"subject_count": 1,
+					"filter_state_seek": [
+						{
+							"filter_group": "group_allies",
+							"filter_properties": {
+								"trait_x-men": 1,
+								"comparison": "ge"
+							}
+						}
+					]
+				},
 				{
 					"name": "move_card_to_container",
-					"dest_container": "removed_from_game",
-					"subject": "self"
+					"subject": "boardseek",
+					"subject_count": "all",
+					"needs_selection": true,
+					"selection_count": 1,
+					"selection_type": "equal",
+					"dest_container": "hand",
+					"filter_state_seek": [
+						{
+							"filter_group": "group_allies",
+							"filter_properties": {
+								"trait_x-force": 1,
+								"comparison": "ge"
+							}
+						}
+					]
+				},
+				{
+					"name": "force_play_card",
+					"subject": "previous",
+					"ignore_resource_cost": true
+				},
+				{
+					"name": "move_card_to_container",
+					"subject": "boardseek",
+					"subject_count": "all",
+					"needs_selection": true,
+					"selection_count": 1,
+					"selection_type": "equal",
+					"dest_container": "hand",
+					"filter_state_seek": [
+						{
+							"filter_group": "group_allies",
+							"filter_properties": {
+								"trait_x-men": 1,
+								"comparison": "ge"
+							}
+						}
+					]
+				},
+				{
+					"name": "force_play_card",
+					"subject": "previous",
+					"ignore_resource_cost": true
 				}
 			]
 		},
-		"TODO": "As an additional cost to change to hero form during your turn, spend 2 resources of the same type"
+		"_comments": "Choose an X-Force ally and an X-Men ally (cost: both must be in play), return them to hand and play them ignoring their resource costs. Each is returned then played before the next is chosen. TODO multiplayer: return to the owner's hand, and that player plays it"
 	},
 	"Nanny": {
 		"enemy_attack_happened": {
@@ -1161,112 +1098,18 @@
 				{
 					"name": "add_threat",
 					"amount": {
-						"func_name": "count_cards",
+						"func_name": "count_resource_types",
 						"func_params": {
 							"subject": "tutor",
-							"src_container": "hand_my_hero",
-							"filter_state_tutor": [
-								{
-									"filter_properties": {
-										"resource_energy": 1,
-										"comparison": "ge"
-									}
-								}
-							]
+							"subject_count": "all",
+							"src_container": "hand_my_hero"
 						},
-						"_comments": "TODO number of different resource types in hand"
+						"_comments": "1 for each different resource type (energy, mental, physical, wild) on cards in your hand"
 					},
 					"subject": "self"
 				}
 			]
 		}
-	},
-	"Battle Suit": {
-		"card_moved_to_board": {
-			"trigger": "self",
-			"board": [
-				{
-					"name": "attach_to_card",
-					"subject": "boardseek",
-					"subject_count": 1,
-					"sort_by": "function",
-					"sort_name": "get_remaining_damage",
-					"is_cost": true,
-					"filter_state_seek": [
-						"minion"
-					]
-				},
-				{
-					"name": "surge",
-					"is_else": true
-				},
-				{
-					"name": "discard",
-					"subject": "self",
-					"is_else": true
-				}
-			]
-		},
-		"alterants": {
-			"board": [
-				{
-					"filter_task": "get_property",
-					"filter_property_name": "health",
-					"alteration": 3,
-					"trigger": "host"
-				},
-				{
-					"filter_task": "get_property",
-					"filter_property_name": "trait_aerial",
-					"alteration": 1,
-					"trigger": "host"
-				}
-			]
-		}
-	},
-	"\"Lost\" Child": {
-		"card_moved_to_board": {
-			"trigger": "self",
-			"board": [
-				{
-					"name": "attach_to_card",
-					"subject": "boardseek",
-					"sort_by": "property",
-					"sort_name": "cost",
-					"sort_descending": true,
-					"is_cost": true,
-					"filter_state_seek": [
-						{
-							"filter_properties": {
-								"type_code": "ally"
-							},
-							"filter_func": {
-								"func_name": "!count_attachments",
-								"func_params": {
-									"subject": "trigger",
-									"filter_state_attachment": [
-										"\"Lost\" Child"
-									]
-								}
-							}
-						}
-					]
-				},
-				{
-					"name": "surge",
-					"is_else": true
-				},
-				{
-					"name": "discard",
-					"subject": "self",
-					"is_else": true
-				}
-			]
-		},
-		"TODO": "Treat attached ally as a Regressed minion engaged with its controller, SCH = printed THW, blank text box"
-	},
-	"Mutant Mayhem": {
-		"TODO": "return an X-Force and an X-Men ally to hand and play them for free"
 	},
 	"Serve and Protect": {
 		"interrupt_add_threat": {
@@ -1332,48 +1175,288 @@
 			]
 		}
 	},
-	"Arcade": {
-		"interrupt": {
-			"event_name": "receive_damage",
-			"event_filters": {
-				"target": "self"
-			},
-			"condition_board": {
-				"func_name": "count_cards",
-				"func_params": {
-					"subject": "boardseek",
-					"subject_count": "all",
-					"filter_state_seek": [
-						"side_scheme",
-						"trait_trap"
+	"Shopping Spree": {
+		"manual": {
+			"board": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"alter_ego_action"
+					]
+				},
+				{
+					"name": "exhaust_card",
+					"subject": "my_identity",
+					"is_cost": true
+				},
+				{
+					"name": "remove_threat",
+					"amount": 1,
+					"subject": "self"
+				}
+			],
+			"_comments": "TODO any player may trigger this ability"
+		},
+		"card_defeated": {
+			"trigger": "self",
+			"all": [
+				{
+					"name": "move_card_to_board",
+					"subject": "tutor_and_choose",
+					"src_container": [
+						"deck_event_source_hero",
+						"discard_event_source_hero"
+					],
+					"filter_state_tutor": [
+						"trait_item"
 					]
 				}
+			]
+		},
+		"interrupt_remove_threat": {
+			"event_filters": {
+				"subject": "self",
+				"filter_state_actual_source": [
+					{
+						"filter_group": "group_allies_and_heroes"
+					}
+				]
 			},
 			"board": [
 				{
 					"name": "prevent",
-					"subject": "interrupted_event",
-					"amount": "all"
+					"amount": "all",
+					"subject": "interrupted_event"
+				}
+			],
+			"_comments": "Threat cannot be removed from this scheme by heroes or allies"
+		}
+	},
+	"Synch - Everett Thomas": {
+		"interrupt_attack_started": {
+			"trigger": "my_hero",
+			"event_filters": {
+				"tags": [
+					"basic power"
+				]
+			},
+			"is_optional_board": true,
+			"board": [
+				{
+					"name": "exhaust_card",
+					"subject": "self",
+					"is_cost": true
+				},
+				{
+					"name": "add_script",
+					"end_condition": "basic_attack_happened",
+					"subject": "self",
+					"script": {
+						"alterants": {
+							"all": [
+								{
+									"filter_task": "get_property",
+									"filter_property_name": "attack",
+									"alteration": 1,
+									"trigger": "my_hero"
+								}
+							]
+						}
+					}
 				}
 			]
 		},
-		"reveal": {
-			"all": [
+		"interrupt_thwart_started": {
+			"trigger": "my_hero",
+			"event_filters": {
+				"tags": [
+					"basic power"
+				]
+			},
+			"is_optional_board": true,
+			"board": [
 				{
-					"name": "discard",
-					"subject": "grab_until",
-					"src_container": "deck_villain",
-					"filter_state_grab_until": [
-						"side_scheme",
-						"trait_trap"
+					"name": "exhaust_card",
+					"subject": "self",
+					"is_cost": true
+				},
+				{
+					"name": "add_script",
+					"end_condition": "basic_thwart_happened",
+					"subject": "self",
+					"script": {
+						"alterants": {
+							"all": [
+								{
+									"filter_task": "get_property",
+									"filter_property_name": "thwart",
+									"alteration": 1,
+									"trigger": "my_hero"
+								}
+							]
+						}
+					}
+				}
+			]
+		},
+		"interrupt_defender_chosen": {
+			"trigger": "my_hero",
+			"event_filters": {
+				"tags": [
+					"basic_defense"
+				]
+			},
+			"is_optional_board": true,
+			"board": [
+				{
+					"name": "exhaust_card",
+					"subject": "self",
+					"is_cost": true
+				},
+				{
+					"name": "add_script",
+					"end_condition": "basic_defense_happened",
+					"subject": "self",
+					"script": {
+						"alterants": {
+							"all": [
+								{
+									"filter_task": "get_property",
+									"filter_property_name": "defense",
+									"alteration": 1,
+									"trigger": "my_hero"
+								}
+							]
+						}
+					}
+				}
+			]
+		}
+	},
+	"The Power of Justice": {
+		"resource": {
+			"hand": [
+				{
+					"name": "nop",
+					"fail_cost_on_skip": true,
+					"is_cost": true,
+					"filter_state_trigger": [
+						{
+							"filter_properties": {
+								"faction_code": "justice"
+							}
+						}
 					]
 				},
 				{
-					"name": "reveal_encounter",
-					"subject": "index",
-					"subject_count": 1,
-					"subject_index": "retrieve_integer",
-					"src_container": "deck_villain"
+					"name": "add_resource",
+					"amount": 2,
+					"resource_name": "wild"
+				}
+			]
+		}
+	},
+	"Three Steps Ahead": {
+		"manual": {
+			"hand": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"hero_action"
+					]
+				},
+				{
+					"name": "sequence",
+					"sequence_ability": "do_thwart",
+					"count": {
+						"func_name": "count_paid_resource_types",
+						"func_params": {},
+						"_comments": "number of different resource types used to pay (wild counts as its own type)"
+					}
+				}
+			]
+		},
+		"do_thwart": {
+			"all": [
+				{
+					"name": "thwart",
+					"amount": 2,
+					"subject": "a_scheme"
+				}
+			]
+		}
+	},
+	"Unlikely Duo": {
+		"manual": {
+			"hand": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"hero_action"
+					],
+					"team_up": [
+						"Jubilee",
+						"Wolverine"
+					]
+				},
+				{
+					"name": "mod_tokens",
+					"token_name": "confused",
+					"modification": 1,
+					"subject": "an_enemy"
+				},
+				{
+					"name": "attack",
+					"amount": 4,
+					"subject": "target",
+					"needs_subject": true,
+					"filter_state_subject": [
+						{
+							"filter_group": "group_enemies",
+							"filter_func": {
+								"func_name": "is_confused",
+								"func_params": {
+									"subject": "trigger"
+								}
+							}
+						}
+					]
+				}
+			]
+		}
+	},
+	"Waylay": {
+		"response": {
+			"event_name": "thwart_happened",
+			"trigger": "my_hero",
+			"is_optional_hand": true,
+			"hand": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"hero_response"
+					]
+				},
+				{
+					"name": "attack",
+					"amount": {
+						"if": {
+							"func_name": "count_tokens==0&&get_trigger_details_property>=1",
+							"func_params": {
+								"subject": "trigger_details_target",
+								"token_name": "threat",
+								"property": "amount_removed"
+							}
+						},
+						"then": 7,
+						"else": 4
+					},
+					"subject": "an_enemy",
+					"_comments": "7 damage instead if that thwart removed the last threat from a scheme (the thwarted scheme has no threat left and the thwart removed some)"
 				}
 			]
 		}
@@ -1390,119 +1473,47 @@
 			]
 		}
 	},
-	"Arcade's Funhouse": {
-		"card_defeated": {
-			"trigger": "self",
-			"all": [
+	"Wolverine - Logan": {
+		"attacks_gain": {
+			"__trigger__": "self",
+			"__tags__": "piercing"
+		},
+		"response": {
+			"event_name": "identity_changed_form",
+			"event_filters": {
+				"after": "alter_ego"
+			},
+			"trigger": "my_identity",
+			"is_optional_board": true,
+			"board": [
 				{
-					"name": "conditional_script",
-					"options": [
-						{
-							"condition": {
-								"func_name": "is_stunned",
-								"func_params": {
-									"subject": "event_source_hero"
-								}
-							},
-							"nested_tasks": [
-								{
-									"name": "discard",
-									"subject": "boardseek_and_choose",
-									"filter_state_seek": [
-										{
-											"filter_group": "group_allies_event_source_hero"
-										},
-										{
-											"filter_group": "group_upgrade_support_event_source_hero",
-											"filter_properties": {
-												"type_code": "upgrade"
-											}
-										}
-									]
-								}
-							]
-						}
-					],
-					"else": [
-						{
-							"name": "mod_tokens",
-							"token_name": "stunned",
-							"modification": 1,
-							"subject": "event_source_hero"
-						}
-					]
+					"name": "heal",
+					"amount": 3,
+					"subject": "self"
 				}
 			]
 		}
 	},
-	"Hall of Mirrors": {
-		"card_defeated": {
-			"trigger": "self",
-			"all": [
+	"X-Gene": {
+		"resource": {
+			"filter_state_trigger": [
 				{
-					"name": "conditional_script",
-					"options": [
-						{
-							"condition": {
-								"func_name": "is_confused",
-								"func_params": {
-									"subject": "event_source_hero"
-								}
-							},
-							"nested_tasks": [
-								{
-									"name": "add_threat",
-									"amount": 2,
-									"subject": "main_scheme"
-								}
-							]
-						}
-					],
-					"else": [
-						{
-							"name": "mod_tokens",
-							"token_name": "confused",
-							"modification": 1,
-							"subject": "event_source_hero"
-						}
-					]
+					"filter_properties": {
+						"type_code": "event",
+						"faction_code": "hero"
+					}
 				}
-			]
-		}
-	},
-	"Elaborate Trap": {
-		"reveal": {
-			"all": [
+			],
+			"board": [
 				{
-					"name": "execute_scripts",
-					"subject": "boardseek",
-					"subject_count": "all",
-					"exec_trigger": "card_defeated",
-					"is_cost": true,
-					"filter_state_seek": [
-						"side_scheme",
-						"trait_trap"
-					],
-					"delayed": true,
-					"_comments": "TODO resolve as if you defeated it"
+					"name": "exhaust_card",
+					"subject": "self",
+					"is_cost": true
 				},
 				{
-					"name": "discard",
-					"subject": "grab_until",
-					"src_container": "deck_villain",
-					"filter_state_grab_until": [
-						"side_scheme",
-						"trait_trap"
-					],
-					"is_else": true
-				},
-				{
-					"name": "reveal_encounter",
-					"subject": "index",
-					"subject_count": 1,
-					"subject_index": "retrieve_integer",
-					"src_container": "deck_villain",
-					"is_else": true
+					"name": "add_resource",
+					"amount": 1,
+					"resource_name": "wild"
 				}
 			]
 		}

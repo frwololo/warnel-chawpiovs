@@ -1,0 +1,140 @@
+{
+	"_comments": "Flash of Light paid with energy + mental: remove 3 threat and confuse an enemy. Jubilee's Coat response: remove 1 threat per resource type used to pay for that event (2). 6 - 3 - 2 = 1",
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "47001a"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "01094"
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b",
+					"tokens": {
+						"threat": 6
+					}
+				}
+			],
+			"deck1": [
+				{
+					"card": "Backflip"
+				}
+			],
+			"identity1": [
+				{
+					"card": "47001a"
+				}
+			],
+			"upgrade_support1": [
+				{
+					"card": "Jubilee's Coat"
+				}
+			],
+			"hand1": [
+				{
+					"card": "Flash of Light #47008a"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Genius"
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "play",
+			"value": "Flash of Light #47008a"
+		},
+		{
+			"type": "select",
+			"value": [
+				"Energy",
+				"Genius"
+			]
+		},
+		{
+			"type": "target",
+			"value": "01097b"
+		},
+		{
+			"type": "target",
+			"value": "01094",
+			"_comments": "confuse"
+		},
+		{
+			"type": "activate",
+			"value": "Jubilee's Coat"
+		},
+		{
+			"type": "target",
+			"value": "01097b"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "47001a"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "01094",
+					"tokens": {
+						"confused": 1
+					}
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b",
+					"tokens": {
+						"threat": 1
+					}
+				}
+			],
+			"deck1": [
+				{
+					"card": "Backflip"
+				}
+			],
+			"identity1": [
+				{
+					"card": "47001a"
+				}
+			],
+			"upgrade_support1": [
+				{
+					"card": "Jubilee's Coat",
+					"exhausted": true
+				}
+			],
+			"discard1": [
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Genius"
+				},
+				{
+					"card": "Flash of Light #47008a"
+				}
+			],
+			"hand1": []
+		}
+	}
+}

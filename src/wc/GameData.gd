@@ -2802,6 +2802,8 @@ func terminate_current_boost(activity_script = null):
 	var script_definition = activity_script.script_definition
 	script_definition.erase("current_boost_card")
 	script_definition.erase("current_boost_step")
+	#prevent "boost_icons" only applies to the boost card it interrupted
+	script_definition.erase("cancel_current_boost_icons")
 	
 
 #Adds a "group_defenders" tag to all cards that can block an attack

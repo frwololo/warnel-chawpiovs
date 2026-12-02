@@ -945,11 +945,8 @@
 		}
 	},
 	"Not Today!": {
-		"interrupt": {
-			"event_name": "enemy_attack_damage",
-			"event_filters": {
-				"defender": "my_hero"
-			},
+		"interrupt_defender_chosen": {
+			"trigger": "my_hero",
 			"is_optional_hand": true,
 			"hand": [
 				{
@@ -958,11 +955,6 @@
 					"tags": [
 						"hero_interrupt"
 					]
-				},
-				{
-					"name": "set_defender",
-					"is_cost": true,
-					"subject": "my_hero"
 				},
 				{
 					"name": "temporary_effect",
@@ -982,39 +974,48 @@
 					}
 				},
 				{
-					"name": "replacement_effect",
-					"subject": "interrupted_event",
-					"replacements": {
-						"if_no_damage": [
-							{
-								"name": "remove_threat",
-								"amount": 2,
-								"subject": "a_scheme"
-							}
-						]
+					"name": "add_script",
+					"end_condition": "enemy_activation_finished",
+					"subject": "self",
+					"script": {
+						"interrupt_receive_damage": {
+							"event_filters": {
+								"tags": [
+									"enemy_attack"
+								],
+								"amount": 0
+							},
+							"all": [
+								{
+									"name": "remove_threat",
+									"amount": 2,
+									"subject": "a_scheme"
+								}
+							]
+						}
 					}
-				}
+				},				
 			]
 		},
-		"_comments": "pattern from Riposte"
 	},
 	"Preemptive Strike": {
-		"interrupt_boost_card_resolved": {
+		"interrupt_boost_card_revealed": {
+			"_comments": "Hero Interrupt (defense): when a boost card is turned face up while the villain attacks (attacker villain: not a minion with villainous), cancel all its boost icons (its boost ability still resolves), then deal 1 damage to the villain per cancelled icon",
 			"event_filters": {
 				"tags": [
 					"attack"
-				]
+				],
+				"attacker": "villain"
 			},
 			"is_optional_hand": true,
 			"hand": [
 				{
-					"name": "deal_damage",
-					"subject": "villain",
-					"amount": "trigger_details_boost_icons"
+					"name": "prevent",
+					"subject": "boost_icons"
 				},
 				{
-					"name": "prevent",
-					"subject": "current_activation",
+					"name": "deal_damage",
+					"subject": "villain",
 					"amount": "trigger_details_boost_icons"
 				}
 			]

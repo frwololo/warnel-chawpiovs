@@ -901,22 +901,23 @@
 		}
 	},
 	"Preemptive Strike": {
-		"interrupt_boost_card_resolved": {
+		"interrupt_boost_card_revealed": {
+			"_comments": "Hero Interrupt (defense): when a boost card is turned face up while the villain attacks (attacker villain: not a minion with villainous), cancel all its boost icons (its boost ability still resolves), then deal 1 damage to the villain per cancelled icon",
 			"event_filters": {
 				"tags": [
 					"attack"
-				]
+				],
+				"attacker": "villain"
 			},
 			"is_optional_hand": true,
 			"hand": [
 				{
-					"name": "deal_damage",
-					"subject": "villain",
-					"amount": "trigger_details_boost_icons"
+					"name": "prevent",
+					"subject": "boost_icons"
 				},
 				{
-					"name": "prevent",
-					"subject": "current_activation",
+					"name": "deal_damage",
+					"subject": "villain",
 					"amount": "trigger_details_boost_icons"
 				}
 			]

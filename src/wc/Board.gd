@@ -333,9 +333,14 @@ func _process(delta:float):
 
 	var viewboard = get_node("%ViewBoard")
 	var phasebar = get_node("%PhaseBar")
-	var last_index = get_child_count() - 1	
+	var last_index = get_child_count() - 1
+	#overlays (StackEventDisplay) after the cards, for the clicks
+	#(see CFConst.BOARD_OVERLAYS_GROUP), but before the top menu
+	for overlay in get_tree().get_nodes_in_group(CFConst.BOARD_OVERLAYS_GROUP):
+		if overlay.get_parent() == self and overlay.get_index() != last_index:
+			move_child(overlay, last_index)
 	#hack to ensure the top menu remains at the top
-	move_child(phasebar, last_index)	
+	move_child(phasebar, last_index)
 	move_child(get_node("%TopMenu"), last_index)
 	move_child(viewboard, last_index)
 		
@@ -1850,7 +1855,15 @@ func swap_card(card:WCCard, to_card_id):
 		var new_card = gameData.retrieve_from_side_or_instance(to_card_id,card.get_owner_hero_id())
 		var slot = card._placement_slot
 		var host = card.current_host_card
-		
+		#an attachment flipping to a card that isn't one (Mary Walker, attached
+		#to the villain, flipping back to the Establish Trust side scheme):
+		#the new side goes to its own grid instead of staying attached.
+		#Other attached cards (boosts, attachment<->attachment or upgrade flips)
+		#keep their host
+		if host and !slot and _flips_out_of_attachment(card, new_card):
+			host = null
+			slot = _get_grid_slot_for(new_card)
+
 		if new_card.get_parent():
 			if slot:
 				new_card.move_to(cfc.NMAP.board, -1, slot)
@@ -1893,6 +1906,27 @@ func swap_card(card:WCCard, to_card_id):
 		#new_card.reorganize_self()
 		return new_card
 
+
+const _ATTACHMENT_TYPES := ["attachment", "upgrade"]
+
+#true if card is a real attachment (not a boost) and new_card isn't one
+func _flips_out_of_attachment(card, new_card) -> bool:
+	if card.is_boost():
+		return false
+	if !(card.get_property("type_code", "") in _ATTACHMENT_TYPES):
+		return false
+	return !(new_card.get_property("type_code", "") in _ATTACHMENT_TYPES)
+
+#a free slot in the grid where a card of this type enters play
+#(side schemes: "schemes"), null if the type has no grid
+func _get_grid_slot_for(new_card):
+	var type_code = new_card.get_property("type_code", "")
+	if !CFConst.TYPECODE_TO_GRID.has(type_code):
+		return null
+	var grid = gameData.get_encounter_target_grid(new_card)
+	if !grid:
+		return null
+	return grid.find_available_slot()
 
 #A villain flipping to its other side (e.g. Green Goblin and Norman Osborn)
 #never leaves play: it stays the same card, like heroes changing form, so its

@@ -63,6 +63,9 @@ func _ready():
 	$ViewPopup.connect("popup_hide",self,'_on_ViewPopup_popup_hide')
 	# warning-ignore:return_value_discarded
 	$ViewPopup.connect("about_to_show",self,'_on_ViewPopup_about_to_show')
+	#the board cards under the popup can't take the mouse from the cards
+	#shown in it (see MousePointer.MOUSE_BLOCKERS_GROUP)
+	$ViewPopup.add_to_group(MousePointer.MOUSE_BLOCKERS_GROUP)
 	set_pile_name(pile_name)
 	# warning-ignore:return_value_discarded
 	if CFConst.FACEUP_PILE_VIEW_ON_CLICK:

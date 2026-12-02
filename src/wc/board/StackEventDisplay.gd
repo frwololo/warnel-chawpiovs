@@ -62,6 +62,12 @@ func _init():
 	self.visible = false
 # Called when the node enters the scene tree for the first time.
 func _ready():
+	#the board cards under this display can't take the mouse hover
+	#(MousePointer collides with every card, whatever is drawn above it)
+	control.add_to_group(MousePointer.MOUSE_BLOCKERS_GROUP)
+	#and stays after the board cards in the tree, for clicks (see
+	#CFConst.BOARD_OVERLAYS_GROUP)
+	add_to_group(CFConst.BOARD_OVERLAYS_GROUP)
 	load_text()
 	if show_ok and !text_loaded:
 		force_close()

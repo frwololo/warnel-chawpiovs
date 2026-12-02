@@ -3942,7 +3942,9 @@
 				}
 			]
 		},
-		"card_defeated": {
+		"last_threat_removed": {
+			"_comments": "When Defeated: a permanent scheme isn't defeated by player cards (CardTemplate.check_scheme_defeat, the other permanent schemes stay in play at 0 threat), so it reacts to its last threat being removed. Staying in play also lets it flip (a discarded card can't)",
+			"display_section": "when defeated",
 			"trigger": "self",
 			"all": [
 				{

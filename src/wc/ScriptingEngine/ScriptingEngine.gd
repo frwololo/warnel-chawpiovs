@@ -2072,6 +2072,15 @@ func prevent(script: ScriptTask) -> int:
 			return retcode			
 		"boost_icons_and_ability":
 			gameData.terminate_current_boost()
+		"boost_icons":
+			#cancels the boost icons of the boost card being resolved
+			#(its boost ability still resolves): Preemptive Strike
+			if (costs_dry_run()):
+				return retcode
+			var activity_script = gameData.get_latest_activity_script()
+			if !activity_script or !activity_script.script_definition.get("current_boost_card", null):
+				return CFConst.ReturnCode.FAILED
+			activity_script.script_definition["cancel_current_boost_icons"] = true
 		"current_activation":
 			if amount != null : #this is a partial prevention effect		
 				if (costs_dry_run()):
@@ -2723,7 +2732,11 @@ func enemy_boost_activity(boost_script: ScriptTask) -> int:
 		"boost_icons":
 			if script.has_tag("skip_boost_icons"):
 				pass
-			else:			
+			elif script_definition.get("cancel_current_boost_icons", false):
+				#prevent "boost_icons": all icons of this card are cancelled,
+				#including the ones amplify adds to it
+				pass
+			else:
 				boost_amount += cfc.NMAP.board.count_amplify_icons()
 				if script.has_tag("amplify"):
 					attacker.hint("Amplify", Color8(100,255,150))

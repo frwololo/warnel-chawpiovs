@@ -279,6 +279,11 @@ const TEAM_SELECTION_GUI:= {
 }
 
 const Z_INDEX_MOUSE_POINTER := 4050
+#Godot 3 picks the Control receiving a click by tree order, not by z_index:
+#a card moved to the board after an overlay (StackEventDisplay) got the clicks
+#made on it, though it is drawn behind it. The board's direct children in this
+#group are kept after the other children, below the top menus (Board._process)
+const BOARD_OVERLAYS_GROUP := "board_overlays"
 const Z_INDEX_TOP_MENU := 2000
 const Z_INDEX_BOARD_CARDS_ABOVE := 100
 const Z_INDEX_BOARD_CARDS_NORMAL := 0

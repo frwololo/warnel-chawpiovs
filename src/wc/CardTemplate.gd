@@ -2969,7 +2969,16 @@ func _on_Card_gui_input(event) -> void:
 	
 	if cfc.game_paused:
 		return
-		
+
+	#a click on an overlay (pile popup, StackEventDisplay) that reached this
+	#card drawn behind it: no card is focused there (MousePointer skips the
+	#cards hidden by an overlay), the click isn't for this card
+	if event is InputEventMouseButton:
+		var mouse_pointer = cfc.NMAP.board.mouse_pointer
+		if !mouse_pointer.current_focused_card \
+				and mouse_pointer.is_card_hidden_by_overlay(self):
+			return
+
 	cfc.add_ongoing_process(self, "_on_Card_gui_input_" + canonical_name)
 
 	if event is InputEventMouseButton:	

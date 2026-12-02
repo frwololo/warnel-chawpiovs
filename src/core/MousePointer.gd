@@ -28,6 +28,17 @@ var is_disabled := false setget set_disabled
 #CFUtils function to use to determine priority for card selection
 var priority_sort_function := "sort_index_ascending"
 
+#Controls drawn above the board cards (a pile's popup view, StackEventDisplay)
+#join this group. The mouse pointer collides with every card under it, whatever
+#is drawn on top: a card covered by one of these, under the mouse, can't be
+#focused (it took the hover, and the clicks forwarded to the focused card,
+#from the cards shown in a pile's popup)
+const MOUSE_BLOCKERS_GROUP := "mouse_blockers"
+#the blockers under the mouse during the last frame: when they change
+#(an overlay opens or closes, the mouse leaves one) the focus is discovered
+#again, even if no card area was entered or exited
+var _blockers_under_mouse := []
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	$CollisionShape2D.shape.radius = MOUSE_RADIUS
@@ -45,7 +56,12 @@ func _process(_delta: float) -> void:
 		return
 
 	global_position = determine_global_mouse_pos()
-		 
+
+	var blockers = get_blockers_under_mouse()
+	if blockers != _blockers_under_mouse:
+		_blockers_under_mouse = blockers
+		_discover_focus()
+
 	if current_focused_card:
 		# After a card has been dragged, it generally clears its
 		# focused state. This check ensures that if the mouse hovers over
@@ -213,9 +229,13 @@ func _discover_focus() -> void:
 	var potential_slots := []
 	var potential_containers := []
 	var potential_hosts := []
+	var blockers = get_blockers_under_mouse()
 	# We might overlap cards or their token drawers, but we hihglight
 	# only cards.
 	for area in overlaps:
+		if area as Card and area != cfc.card_drag_ongoing \
+				and _is_hidden_by_blockers(area, blockers):
+			continue
 		if area as Card:
 			potential_cards.append(area)
 			# To check for potential hosts, the card has to be dragged
@@ -362,3 +382,33 @@ func _is_placement_slot_valid(slot: BoardPlacementSlot, potential_cards := []) -
 				is_valid = false
 	return(is_valid)
 
+
+#the visible Controls of MOUSE_BLOCKERS_GROUP under the mouse
+func get_blockers_under_mouse() -> Array:
+	var result := []
+	if !is_inside_tree():
+		return result
+	for blocker in get_tree().get_nodes_in_group(MOUSE_BLOCKERS_GROUP):
+		if !(blocker is Control) or !blocker.is_visible_in_tree():
+			continue
+		#in the blocker's own coordinates: takes its rect_scale into account
+		#(get_global_rect doesn't). The mouse pointer and the blockers
+		#share the board's canvas, a popup set as toplevel too
+		var local_pos = blocker.get_global_transform().affine_inverse().xform(global_position)
+		if Rect2(Vector2.ZERO, blocker.rect_size).has_point(local_pos):
+			result.append(blocker)
+	return result
+
+#true if the card is under one of these blockers, and not shown inside it
+#(the cards of a pile's popup are inside its popup)
+func _is_hidden_by_blockers(card, blockers: Array) -> bool:
+	for blocker in blockers:
+		if !is_instance_valid(blocker):
+			continue
+		if !blocker.is_a_parent_of(card):
+			return true
+	return false
+
+#true if the card is under the mouse, but hidden by a blocker drawn above it
+func is_card_hidden_by_overlay(card) -> bool:
+	return _is_hidden_by_blockers(card, get_blockers_under_mouse())

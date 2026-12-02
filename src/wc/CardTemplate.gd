@@ -4707,7 +4707,10 @@ func get_subject_int_property(params, script:ScriptObject= null) -> int:
 			
 	var count = 0
 	for subject in subjects:
-		var value = subject.get_property(property, 0)
+		#force the alterant check: a property the card doesn't print
+		#(Rogue's trait_aerial/retaliate/stalwart from Touched) only exists
+		#through alterants
+		var value = subject.get_property(property, 0, true)
 		if expected_value:
 			if typeof(value) != typeof(expected_value):
 				value = 0

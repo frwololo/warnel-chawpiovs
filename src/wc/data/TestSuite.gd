@@ -59,6 +59,9 @@ const SETTLE_FRAMES_MULTIPLAYER := 20
 const REMOTE_FINALIZE_MAX_WAIT_MS := 5000
 #minimum delay between two test steps, even when the game is settled
 const MIN_STEP_TIME_IDLE := 0.05
+#longest wait for the game to be done after the last action, before
+#checking the end state anyway (seconds, multiplied by get_delay_multiplier)
+const FINALIZE_MAX_WAIT := 10.0
 var _settled_frames := 0
 #after an action, a client (master or remote) reports it complete once it is
 #done processing it locally (is_locally_done), instead of waiting until
@@ -932,6 +935,18 @@ func next_action():
 		if ((expected_phase != current_phase) && delta < long_wait_time * delay_multiplier):
 			count_delay("expected_phase")
 			return
+		#the last action can be reported complete by its timeout
+		#(should_wait_after_action) while its effects still resolve: with
+		#several test suites running in parallel, the end state was checked
+		#with the stack still busy (test_1p_black_widow_villain_preparation:
+		#Maria Hill's damage from the Grappling Hook not dealt yet). Wait for
+		#this client to be done, within a limit (a test can end on a game
+		#that never settles)
+		if _locally_done_frames < _settle_frames_needed():
+			if delta < FINALIZE_MAX_WAIT * delay_multiplier:
+				count_delay("finalize_not_locally_done")
+				return
+			trace("finalize: not locally done after " + str(delta) + "s (" + get_local_wait_reason() + ")")
 			
 		game_loaded = false
 		var func_return = finalize_test()

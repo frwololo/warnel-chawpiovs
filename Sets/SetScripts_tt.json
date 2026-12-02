@@ -330,13 +330,6 @@
 					"filter_property_name": "trait_enthralled",
 					"alteration": 1,
 					"trigger": "host"
-				},
-				{
-					"filter_task": "get_property",
-					"filter_property_name": "trait_defiant",
-					"alteration": -1,
-					"trigger": "host",
-					"_comments": "TODO verify trait removal on flip"
 				}
 			]
 		},
@@ -387,10 +380,25 @@
 					"name": "ready_card",
 					"subject": "my_identity"
 				}
-			],
-			"_comments": "TODO 'Forced Action': must be used each round"
+			]
 		},
-		"_comments": "TODO the When Revealed should resolve when Hypnotic Gaze flips to this side"
+		"step_ended": {
+			"_comments": "Forced Action: executed at the end of the player phase if it wasn't used (it exhausts this card)",
+			"event_filters": {
+				"step_name": "PLAYER_TURN"
+			},
+			"board": [
+				{
+					"name": "execute_scripts",
+					"exec_trigger": "manual",
+					"subject": "self",
+					"delayed": true,
+					"tags": [
+						"ignore_constraints"
+					]
+				}
+			]
+		}
 	},
 	"Hypnotic Gaze #55008a": {
 		"alterants": {
@@ -437,13 +445,6 @@
 					"filter_property_name": "trait_enthralled",
 					"alteration": 1,
 					"trigger": "host"
-				},
-				{
-					"filter_task": "get_property",
-					"filter_property_name": "trait_defiant",
-					"alteration": -1,
-					"trigger": "host",
-					"_comments": "TODO verify trait removal on flip"
 				}
 			]
 		},
@@ -495,10 +496,25 @@
 					"delayed": true,
 					"_comments": "TODO if you cannot play it, take 1 damage"
 				}
-			],
-			"_comments": "TODO 'Forced Action': must be used each round"
+			]
 		},
-		"_comments": "TODO the When Revealed should resolve when Hypnotic Gaze flips to this side"
+		"step_ended": {
+			"_comments": "Forced Action: executed at the end of the player phase if it wasn't used (it exhausts this card)",
+			"event_filters": {
+				"step_name": "PLAYER_TURN"
+			},
+			"board": [
+				{
+					"name": "execute_scripts",
+					"exec_trigger": "manual",
+					"subject": "self",
+					"delayed": true,
+					"tags": [
+						"ignore_constraints"
+					]
+				}
+			]
+		}
 	},
 	"Hypnotic Gaze #55009a": {
 		"alterants": {
@@ -545,13 +561,6 @@
 					"filter_property_name": "trait_enthralled",
 					"alteration": 1,
 					"trigger": "host"
-				},
-				{
-					"filter_task": "get_property",
-					"filter_property_name": "trait_defiant",
-					"alteration": -1,
-					"trigger": "host",
-					"_comments": "TODO verify trait removal on flip"
 				}
 			]
 		},
@@ -600,10 +609,25 @@
 						"side_scheme"
 					]
 				}
-			],
-			"_comments": "TODO 'Forced Action': must be used each round"
+			]
 		},
-		"_comments": "TODO the When Revealed should resolve when Hypnotic Gaze flips to this side"
+		"step_ended": {
+			"_comments": "Forced Action: executed at the end of the player phase if it wasn't used (it exhausts this card)",
+			"event_filters": {
+				"step_name": "PLAYER_TURN"
+			},
+			"board": [
+				{
+					"name": "execute_scripts",
+					"exec_trigger": "manual",
+					"subject": "self",
+					"delayed": true,
+					"tags": [
+						"ignore_constraints"
+					]
+				}
+			]
+		}
 	},
 	"Hypnotic Gaze #55010a": {
 		"alterants": {
@@ -650,13 +674,6 @@
 					"filter_property_name": "trait_enthralled",
 					"alteration": 1,
 					"trigger": "host"
-				},
-				{
-					"filter_task": "get_property",
-					"filter_property_name": "trait_defiant",
-					"alteration": -1,
-					"trigger": "host",
-					"_comments": "TODO verify trait removal on flip"
 				}
 			]
 		},
@@ -705,10 +722,25 @@
 					"subject": "tutor_and_choose",
 					"src_container": "hand"
 				}
-			],
-			"_comments": "TODO 'Forced Action': must be used each round"
+			]
 		},
-		"_comments": "TODO the When Revealed should resolve when Hypnotic Gaze flips to this side"
+		"step_ended": {
+			"_comments": "Forced Action: executed at the end of the player phase if it wasn't used (it exhausts this card)",
+			"event_filters": {
+				"step_name": "PLAYER_TURN"
+			},
+			"board": [
+				{
+					"name": "execute_scripts",
+					"exec_trigger": "manual",
+					"subject": "self",
+					"delayed": true,
+					"tags": [
+						"ignore_constraints"
+					]
+				}
+			]
+		}
 	},
 	"Hypnotic Gaze #55011a": {
 		"alterants": {
@@ -755,13 +787,6 @@
 					"filter_property_name": "trait_enthralled",
 					"alteration": 1,
 					"trigger": "host"
-				},
-				{
-					"filter_task": "get_property",
-					"filter_property_name": "trait_defiant",
-					"alteration": -1,
-					"trigger": "host",
-					"_comments": "TODO verify trait removal on flip"
 				}
 			]
 		},
@@ -812,10 +837,25 @@
 						"minion"
 					]
 				}
-			],
-			"_comments": "TODO 'Forced Action': must be used each round"
+			]
 		},
-		"_comments": "TODO the When Revealed should resolve when Hypnotic Gaze flips to this side"
+		"step_ended": {
+			"_comments": "Forced Action: executed at the end of the player phase if it wasn't used (it exhausts this card)",
+			"event_filters": {
+				"step_name": "PLAYER_TURN"
+			},
+			"board": [
+				{
+					"name": "execute_scripts",
+					"exec_trigger": "manual",
+					"subject": "self",
+					"delayed": true,
+					"tags": [
+						"ignore_constraints"
+					]
+				}
+			]
+		}
 	},
 	"Alluring Call": {
 		"card_moved_to_board": {
@@ -913,8 +953,83 @@
 						"subject": "self"
 					}
 				]
+			}
+		},
+		"forced_action": {
+			"_comments": "the Forced Action option of manual, without its constraints: run by step_ended (the manual script also has an Alter-Ego Action, execute_scripts manual would ask which one)",
+			"board": [
+				{
+					"name": "exhaust_card",
+					"subject": "self",
+					"is_cost": true
+				},
+				{
+					"name": "mod_tokens",
+					"token_name": "charm",
+					"modification": 1,
+					"subject": "boardseek",
+					"filter_state_seek": [
+						{
+							"filter_properties": {
+								"trait_enchantment": 1,
+								"comparison": "ge"
+							},
+							"filter_is_hosted_by": "my_identity"
+						}
+					]
+				},
+				{
+					"name": "add_script",
+					"end_condition": {
+						"event": "card_played",
+						"event_filters": {
+							"trigger": "self"
+						}
+					},
+					"subject": "tutor",
+					"subject_count": "all",
+					"src_container": "hand",
+					"needs_subject": true,
+					"needs_selection": true,
+					"selection_count": 1,
+					"selection_type": "max",
+					"script": {
+						"alterants": {
+							"all": [
+								{
+									"filter_task": "get_property",
+									"filter_property_name": "cost",
+									"alteration": -1,
+									"trigger": "self"
+								}
+							]
+						}
+					},
+					"display_title": "play a card, its resource cost is reduced by 1"
+				},
+				{
+					"name": "execute_scripts",
+					"subject": "previous",
+					"require_exec_state": "hand",
+					"exec_trigger": "manual",
+					"delayed": true,
+					"_comments": "Photographic Reflexes pattern"
+				}
+			]
+		},
+		"step_ended": {
+			"_comments": "Forced Action: executed at the end of the player phase if it wasn't used (it exhausts this card)",
+			"event_filters": {
+				"step_name": "PLAYER_TURN"
 			},
-			"_comments": "TODO 'Forced Action' must be used each round"
+			"board": [
+				{
+					"name": "execute_scripts",
+					"exec_trigger": "forced_action",
+					"subject": "self",
+					"delayed": true
+				}
+			]
 		},
 		"boost": {
 			"all": [
@@ -993,8 +1108,55 @@
 						"subject": "self"
 					}
 				]
+			}
+		},
+		"forced_action": {
+			"_comments": "the Forced Action option of manual, without its constraints: run by step_ended (the manual script also has an Alter-Ego Action, execute_scripts manual would ask which one)",
+			"board": [
+				{
+					"name": "exhaust_card",
+					"subject": "self",
+					"is_cost": true
+				},
+				{
+					"name": "mod_tokens",
+					"token_name": "charm",
+					"modification": 1,
+					"subject": "boardseek",
+					"filter_state_seek": [
+						{
+							"filter_properties": {
+								"trait_enchantment": 1,
+								"comparison": "ge"
+							},
+							"filter_is_hosted_by": "my_identity"
+						}
+					]
+				},
+				{
+					"name": "draw_cards",
+					"amount": 1
+				},
+				{
+					"name": "discard",
+					"subject": "tutor_and_choose",
+					"src_container": "hand"
+				}
+			]
+		},
+		"step_ended": {
+			"_comments": "Forced Action: executed at the end of the player phase if it wasn't used (it exhausts this card)",
+			"event_filters": {
+				"step_name": "PLAYER_TURN"
 			},
-			"_comments": "TODO 'Forced Action' must be used each round"
+			"board": [
+				{
+					"name": "execute_scripts",
+					"exec_trigger": "forced_action",
+					"subject": "self",
+					"delayed": true
+				}
+			]
 		},
 		"boost": {
 			"all": [
@@ -1068,8 +1230,50 @@
 						"subject": "self"
 					}
 				]
+			}
+		},
+		"forced_action": {
+			"_comments": "the Forced Action option of manual, without its constraints: run by step_ended (the manual script also has an Alter-Ego Action, execute_scripts manual would ask which one)",
+			"board": [
+				{
+					"name": "exhaust_card",
+					"subject": "self",
+					"is_cost": true
+				},
+				{
+					"name": "mod_tokens",
+					"token_name": "charm",
+					"modification": 1,
+					"subject": "boardseek",
+					"filter_state_seek": [
+						{
+							"filter_properties": {
+								"trait_enchantment": 1,
+								"comparison": "ge"
+							},
+							"filter_is_hosted_by": "my_identity"
+						}
+					]
+				},
+				{
+					"name": "ready_card",
+					"subject": "my_identity"
+				}
+			]
+		},
+		"step_ended": {
+			"_comments": "Forced Action: executed at the end of the player phase if it wasn't used (it exhausts this card)",
+			"event_filters": {
+				"step_name": "PLAYER_TURN"
 			},
-			"_comments": "TODO 'Forced Action' must be used each round"
+			"board": [
+				{
+					"name": "execute_scripts",
+					"exec_trigger": "forced_action",
+					"subject": "self",
+					"delayed": true
+				}
+			]
 		},
 		"boost": {
 			"all": [

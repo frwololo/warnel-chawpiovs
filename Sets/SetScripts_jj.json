@@ -1456,8 +1456,24 @@
 						"subject": "main_scheme"
 					}
 				]
+			}
+		},
+		"step_ended": {
+			"_comments": "Forced Action: executed at the end of the player phase if it wasn't used (it exhausts this card)",
+			"event_filters": {
+				"step_name": "PLAYER_TURN"
 			},
-			"_comments": "TODO Forced Action"
+			"board": [
+				{
+					"name": "execute_scripts",
+					"exec_trigger": "manual",
+					"subject": "self",
+					"delayed": true,
+					"tags": [
+						"ignore_constraints"
+					]
+				}
+			]
 		}
 	},
 	"Suggestion ([mental])": {
@@ -1542,8 +1558,24 @@
 						"subject": "main_scheme"
 					}
 				]
+			}
+		},
+		"step_ended": {
+			"_comments": "Forced Action: executed at the end of the player phase if it wasn't used (it exhausts this card)",
+			"event_filters": {
+				"step_name": "PLAYER_TURN"
 			},
-			"_comments": "TODO Forced Action"
+			"board": [
+				{
+					"name": "execute_scripts",
+					"exec_trigger": "manual",
+					"subject": "self",
+					"delayed": true,
+					"tags": [
+						"ignore_constraints"
+					]
+				}
+			]
 		}
 	},
 	"Suggestion ([physical])": {
@@ -1628,8 +1660,24 @@
 						"subject": "main_scheme"
 					}
 				]
+			}
+		},
+		"step_ended": {
+			"_comments": "Forced Action: executed at the end of the player phase if it wasn't used (it exhausts this card)",
+			"event_filters": {
+				"step_name": "PLAYER_TURN"
 			},
-			"_comments": "TODO Forced Action"
+			"board": [
+				{
+					"name": "execute_scripts",
+					"exec_trigger": "manual",
+					"subject": "self",
+					"delayed": true,
+					"tags": [
+						"ignore_constraints"
+					]
+				}
+			]
 		}
 	},
 	"Innate Aggression": {

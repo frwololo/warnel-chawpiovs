@@ -1140,15 +1140,19 @@
 				},
 				{
 					"name": "deal_encounter",
-					"subject": "tutor",
-					"subject_count": 1,
-					"src_container": "discard_villain",
-					"filter_state_tutor": [
+					"subject": "previous",
+					"subject_count": "all",
+					"filter_each_previous_subject": true,
+					"filter_state_subject": [
 						"minion"
 					],
+					"needs_selection": true,
+					"selection_count": 1,
+					"selection_type": "equal",
+					"selection_optional": false,
 					"target_identity": "current_hero_target",
 					"is_else": true,
-					"_comments": "TODO only among the 3 cards discarded this way, and let the player choose"
+					"_comments": "deal 1 minion discarded this way (previous: the 3 discarded cards)"
 				}
 			]
 		}
@@ -1461,15 +1465,19 @@
 				},
 				{
 					"name": "deal_encounter",
-					"subject": "tutor",
-					"subject_count": 1,
-					"src_container": "discard_villain",
-					"filter_state_tutor": [
+					"subject": "previous",
+					"subject_count": "all",
+					"filter_each_previous_subject": true,
+					"filter_state_subject": [
 						"minion"
 					],
+					"needs_selection": true,
+					"selection_count": 1,
+					"selection_type": "equal",
+					"selection_optional": false,
 					"target_identity": "current_hero_target",
 					"is_else": true,
-					"_comments": "TODO only among the 3 cards discarded this way, and let the player choose"
+					"_comments": "deal 1 minion discarded this way (previous: the 3 discarded cards)"
 				}
 			]
 		}
@@ -2171,24 +2179,74 @@
 					"name": "discard",
 					"subject": "index",
 					"subject_index": "top",
-					"subject_count": 2,
+					"subject_count": 1,
 					"src_container": "deck_villain"
 				},
 				{
-					"name": "reveal_encounter",
-					"subject": "tutor",
-					"subject_count": 1,
-					"src_container": "discard_villain",
-					"filter_state_tutor": [
+					"name": "conditional_script",
+					"options": [
 						{
-							"filter_properties": {
-								"teamwork_ninja": 1
-							}
+							"condition": {
+								"func_name": "check_validity",
+								"func_params": {
+									"subject": "previous",
+									"filter_state_trigger": [
+										{
+											"filter_properties": {
+												"type_code": "minion",
+												"teamwork": 1
+											}
+										}
+									]
+								}
+							},
+							"nested_tasks": [
+								{
+									"name": "reveal_encounter",
+									"subject": "previous"
+								}
+							]
 						}
 					],
-					"_comments": "TODO only among the 2 cards discarded this way (first one), any teamwork keyword"
+					"else": [
+						{
+							"name": "discard",
+							"subject": "index",
+							"subject_index": "top",
+							"subject_count": 1,
+							"src_container": "deck_villain"
+						},
+						{
+							"name": "conditional_script",
+							"options": [
+								{
+									"condition": {
+										"func_name": "check_validity",
+										"func_params": {
+											"subject": "previous",
+											"filter_state_trigger": [
+												{
+													"filter_properties": {
+														"type_code": "minion",
+														"teamwork": 1
+													}
+												}
+											]
+										}
+									},
+									"nested_tasks": [
+										{
+											"name": "reveal_encounter",
+											"subject": "previous"
+										}
+									]
+								}
+							]
+						}
+					]
 				}
-			]
+			],
+			"_comments": "discard the top card: reveal it if it is a minion with the teamwork keyword, otherwise discard the next one and reveal it if it is (the first such minion among the top 2)"
 		}
 	},
 	"Fukiya Ninja": {
@@ -2203,24 +2261,74 @@
 					"name": "discard",
 					"subject": "index",
 					"subject_index": "top",
-					"subject_count": 2,
+					"subject_count": 1,
 					"src_container": "deck_villain"
 				},
 				{
-					"name": "reveal_encounter",
-					"subject": "tutor",
-					"subject_count": 1,
-					"src_container": "discard_villain",
-					"filter_state_tutor": [
+					"name": "conditional_script",
+					"options": [
 						{
-							"filter_properties": {
-								"teamwork_ninja": 1
-							}
+							"condition": {
+								"func_name": "check_validity",
+								"func_params": {
+									"subject": "previous",
+									"filter_state_trigger": [
+										{
+											"filter_properties": {
+												"type_code": "minion",
+												"teamwork": 1
+											}
+										}
+									]
+								}
+							},
+							"nested_tasks": [
+								{
+									"name": "reveal_encounter",
+									"subject": "previous"
+								}
+							]
 						}
 					],
-					"_comments": "TODO only among the 2 cards discarded this way (first one), any teamwork keyword"
+					"else": [
+						{
+							"name": "discard",
+							"subject": "index",
+							"subject_index": "top",
+							"subject_count": 1,
+							"src_container": "deck_villain"
+						},
+						{
+							"name": "conditional_script",
+							"options": [
+								{
+									"condition": {
+										"func_name": "check_validity",
+										"func_params": {
+											"subject": "previous",
+											"filter_state_trigger": [
+												{
+													"filter_properties": {
+														"type_code": "minion",
+														"teamwork": 1
+													}
+												}
+											]
+										}
+									},
+									"nested_tasks": [
+										{
+											"name": "reveal_encounter",
+											"subject": "previous"
+										}
+									]
+								}
+							]
+						}
+					]
 				}
-			]
+			],
+			"_comments": "discard the top card: reveal it if it is a minion with the teamwork keyword, otherwise discard the next one and reveal it if it is (the first such minion among the top 2)"
 		}
 	},
 	"Katana Ninja": {
@@ -2231,24 +2339,74 @@
 					"name": "discard",
 					"subject": "index",
 					"subject_index": "top",
-					"subject_count": 2,
+					"subject_count": 1,
 					"src_container": "deck_villain"
 				},
 				{
-					"name": "reveal_encounter",
-					"subject": "tutor",
-					"subject_count": 1,
-					"src_container": "discard_villain",
-					"filter_state_tutor": [
+					"name": "conditional_script",
+					"options": [
 						{
-							"filter_properties": {
-								"teamwork_ninja": 1
-							}
+							"condition": {
+								"func_name": "check_validity",
+								"func_params": {
+									"subject": "previous",
+									"filter_state_trigger": [
+										{
+											"filter_properties": {
+												"type_code": "minion",
+												"teamwork": 1
+											}
+										}
+									]
+								}
+							},
+							"nested_tasks": [
+								{
+									"name": "reveal_encounter",
+									"subject": "previous"
+								}
+							]
 						}
 					],
-					"_comments": "TODO only among the 2 cards discarded this way (first one), any teamwork keyword"
+					"else": [
+						{
+							"name": "discard",
+							"subject": "index",
+							"subject_index": "top",
+							"subject_count": 1,
+							"src_container": "deck_villain"
+						},
+						{
+							"name": "conditional_script",
+							"options": [
+								{
+									"condition": {
+										"func_name": "check_validity",
+										"func_params": {
+											"subject": "previous",
+											"filter_state_trigger": [
+												{
+													"filter_properties": {
+														"type_code": "minion",
+														"teamwork": 1
+													}
+												}
+											]
+										}
+									},
+									"nested_tasks": [
+										{
+											"name": "reveal_encounter",
+											"subject": "previous"
+										}
+									]
+								}
+							]
+						}
+					]
 				}
-			]
+			],
+			"_comments": "discard the top card: reveal it if it is a minion with the teamwork keyword, otherwise discard the next one and reveal it if it is (the first such minion among the top 2)"
 		}
 	},
 	"Kusarigama Ninja": {
@@ -2259,24 +2417,74 @@
 					"name": "discard",
 					"subject": "index",
 					"subject_index": "top",
-					"subject_count": 2,
+					"subject_count": 1,
 					"src_container": "deck_villain"
 				},
 				{
-					"name": "reveal_encounter",
-					"subject": "tutor",
-					"subject_count": 1,
-					"src_container": "discard_villain",
-					"filter_state_tutor": [
+					"name": "conditional_script",
+					"options": [
 						{
-							"filter_properties": {
-								"teamwork_ninja": 1
-							}
+							"condition": {
+								"func_name": "check_validity",
+								"func_params": {
+									"subject": "previous",
+									"filter_state_trigger": [
+										{
+											"filter_properties": {
+												"type_code": "minion",
+												"teamwork": 1
+											}
+										}
+									]
+								}
+							},
+							"nested_tasks": [
+								{
+									"name": "reveal_encounter",
+									"subject": "previous"
+								}
+							]
 						}
 					],
-					"_comments": "TODO only among the 2 cards discarded this way (first one), any teamwork keyword"
+					"else": [
+						{
+							"name": "discard",
+							"subject": "index",
+							"subject_index": "top",
+							"subject_count": 1,
+							"src_container": "deck_villain"
+						},
+						{
+							"name": "conditional_script",
+							"options": [
+								{
+									"condition": {
+										"func_name": "check_validity",
+										"func_params": {
+											"subject": "previous",
+											"filter_state_trigger": [
+												{
+													"filter_properties": {
+														"type_code": "minion",
+														"teamwork": 1
+													}
+												}
+											]
+										}
+									},
+									"nested_tasks": [
+										{
+											"name": "reveal_encounter",
+											"subject": "previous"
+										}
+									]
+								}
+							]
+						}
+					]
 				}
-			]
+			],
+			"_comments": "discard the top card: reveal it if it is a minion with the teamwork keyword, otherwise discard the next one and reveal it if it is (the first such minion among the top 2)"
 		}
 	},
 	"Shuriken Ninja": {
@@ -2291,24 +2499,74 @@
 					"name": "discard",
 					"subject": "index",
 					"subject_index": "top",
-					"subject_count": 2,
+					"subject_count": 1,
 					"src_container": "deck_villain"
 				},
 				{
-					"name": "reveal_encounter",
-					"subject": "tutor",
-					"subject_count": 1,
-					"src_container": "discard_villain",
-					"filter_state_tutor": [
+					"name": "conditional_script",
+					"options": [
 						{
-							"filter_properties": {
-								"teamwork_ninja": 1
-							}
+							"condition": {
+								"func_name": "check_validity",
+								"func_params": {
+									"subject": "previous",
+									"filter_state_trigger": [
+										{
+											"filter_properties": {
+												"type_code": "minion",
+												"teamwork": 1
+											}
+										}
+									]
+								}
+							},
+							"nested_tasks": [
+								{
+									"name": "reveal_encounter",
+									"subject": "previous"
+								}
+							]
 						}
 					],
-					"_comments": "TODO only among the 2 cards discarded this way (first one), any teamwork keyword"
+					"else": [
+						{
+							"name": "discard",
+							"subject": "index",
+							"subject_index": "top",
+							"subject_count": 1,
+							"src_container": "deck_villain"
+						},
+						{
+							"name": "conditional_script",
+							"options": [
+								{
+									"condition": {
+										"func_name": "check_validity",
+										"func_params": {
+											"subject": "previous",
+											"filter_state_trigger": [
+												{
+													"filter_properties": {
+														"type_code": "minion",
+														"teamwork": 1
+													}
+												}
+											]
+										}
+									},
+									"nested_tasks": [
+										{
+											"name": "reveal_encounter",
+											"subject": "previous"
+										}
+									]
+								}
+							]
+						}
+					]
 				}
-			]
+			],
+			"_comments": "discard the top card: reveal it if it is a minion with the teamwork keyword, otherwise discard the next one and reveal it if it is (the first such minion among the top 2)"
 		}
 	},
 	"Dancing Shadows": {

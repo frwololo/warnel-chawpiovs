@@ -168,32 +168,37 @@ func _process(_delta):
 		ping.add_color_override("font_color", ping_color)
 
 	var show_player_hint = false
+	var hero_texture = grayscale_tex
+	var hint_texture = null
 
 	if gameData.phaseContainer.current_step == CFConst.PHASE_STEP.PLAYER_TURN:
 		match current_state:
 			State.ACTIVE:
-				heroNode.texture = color_tex
+				hero_texture = color_tex
 			State.FINISHED:		
-				heroNode.texture = grayscale_tex
 				show_player_hint = true	
-				player_hint.texture = get_texture("finished") 	
+				hint_texture = get_texture("finished") 	
 	else:			
 		if hero_index in gameData.get_currently_playing_hero_ids():
-			heroNode.texture = color_tex
-		else:
-			heroNode.texture = grayscale_tex
+			hero_texture = color_tex
 
 	#automated gui activity overrides previous decision
 	if gameData.auto_gui_activity_ongoing():
-		heroNode.texture = grayscale_tex
+		hero_texture = grayscale_tex
 
 
 	if gameData.is_multiplayer_game:
 		var remote_activity = gameData.theStack.get_lasting_remote_activity()
 		if hero_index in remote_activity:
-			player_hint.texture = get_texture("network_activity") 
+			hint_texture = get_texture("network_activity") 
 			show_player_hint = true
 
+	#setting a TextureRect's texture redraws it and lays out its container
+	#again, even with the same texture: only on changes
+	if heroNode.texture != hero_texture:
+		heroNode.texture = hero_texture
+	if hint_texture and player_hint.texture != hint_texture:
+		player_hint.texture = hint_texture
 	player_hint.visible = show_player_hint
 			
 

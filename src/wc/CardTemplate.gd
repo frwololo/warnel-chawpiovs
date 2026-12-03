@@ -19,6 +19,9 @@ var _owner_hero_id  := -1
 var _controller_hero_id  := -1 setget set_controller_hero_id, get_controller_hero_id
 
 var _check_play_costs_cache: Dictionary = {}
+#hero_id -> names of the "manual" actions that can be paid for, see
+#get_affordable_manual_actions. Refreshed with _check_play_costs_cache
+var _affordable_actions_cache: Dictionary = {}
 var cant_pay_cost_reasons:= {}
 var _cache_resource_value: = {}
 var _cache_refresh_needed:= false
@@ -3558,6 +3561,34 @@ func check_play_costs(params:Dictionary = {}, _debug = false) -> Color:
 	cfc.stop_performance_tick("costs: check_play_cost_refresh (cache miss)")
 	return result["status"]
 
+#names of the "manual" actions of this card that hero_id can pay for right
+#now (e.g. ["attack", "Change Form"] for an identity). A card with a single
+#unnamed action returns [""]. Empty if nothing can be played.
+#Only computed for a card whose check_play_costs is OK, and cached until
+#its cost cache is refreshed: each named action is a background cost check
+func get_affordable_manual_actions(hero_id) -> Array:
+	if _check_play_costs_cache.get(hero_id, CFConst.CostsState.CACHE_INVALID) != CFConst.CostsState.OK:
+		return []
+	if _affordable_actions_cache.has(hero_id):
+		return _affordable_actions_cache[hero_id]
+
+	var result = []
+	var trigger_details = {
+		"for_hero_id": hero_id,
+		"trigger_type": "manual",
+	}
+	var card_scripts = retrieve_filtered_scripts(self, "manual", trigger_details)
+	if card_scripts:
+		#get_state_scripts_dict removes the options that can't be paid for
+		var data = get_state_scripts_dict(card_scripts.duplicate(true), self, trigger_details, {})
+		var state_scripts = data["state_scripts"]
+		if typeof(state_scripts) == TYPE_DICTIONARY:
+			result = state_scripts.keys()
+		elif state_scripts:
+			result = [data["action_name"]]
+	_affordable_actions_cache[hero_id] = result
+	return result
+
 func cant_pay_cost_report(category, message):
 	if 	!cant_pay_cost_reasons.has(category):
 		cant_pay_cost_reasons[category] = []
@@ -3578,6 +3609,7 @@ func check_play_cost_refresh(hero_id, params:Dictionary = {}, _debug = false) ->
 	#init the result to "can't play" (IMPOSSIBLE) then move the status
 	#to "OK" only if all costs can be paid
 	_check_play_costs_cache[hero_id] = CFConst.CostsState.IMPOSSIBLE
+	_affordable_actions_cache.erase(hero_id)
 	cant_pay_cost_reasons = {}
 
 	#cards that can be played:

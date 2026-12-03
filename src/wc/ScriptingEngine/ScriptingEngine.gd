@@ -3823,9 +3823,18 @@ func recovery(script: ScriptTask) -> int:
 	if (costs_dry_run()):
 		if owner.get_property("cannot_recover", 0, true):
 			return CFConst.ReturnCode.FAILED 
-		return retcode		
 
-	
+		#if no damage, this action cannot be performed
+		var found = false		
+		for subject in script.subjects:
+			if subject.get_sustained_damage():
+				found = true
+				break
+		if !found:
+			return CFConst.ReturnCode.FAILED
+
+		return retcode	
+			
 	for subject in script.subjects: #should be really one subject only, generally
 		var hero = subject
 		

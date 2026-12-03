@@ -32,6 +32,21 @@ onready var first_player :=  get_node("%FirstPlayer")
 onready var control = get_node("%Control")
 var _ping_color = null
 
+#the highlight shader (selected) is only on when clicking the badge does
+#something worth attracting the eye to, see should_highlight()
+const HIGHLIGHT_REFRESH_DELAY := 0.2
+var _highlight_refresh_timer := 0.0
+var _highlight_on := false
+#last "nothing left to do" answer, kept while some cards' cost checks
+#are not known yet (they are refreshed over several frames)
+var _nothing_left_to_do := false
+#cards checked by is_nothing_left_to_do: rebuilt when cards move or are
+#attached/detached, and at least every CARDS_TO_CHECK_MAX_AGE seconds in
+#case a change happens without a signal (e.g. loading a game)
+const CARDS_TO_CHECK_MAX_AGE := 2.0
+var _cards_to_check_cache = null
+var _cards_to_check_age := 0.0
+
 # Declare member variables here. Examples:
 # var a = 2
 # var b = "text"
@@ -49,6 +64,8 @@ func _ready():
 	scripting_bus.connect("card_moved_to_hand", self, "_card_moved_zone")
 	scripting_bus.connect("card_moved_to_board", self, "_card_moved_zone")
 	scripting_bus.connect("card_moved_to_pile", self, "_card_moved_zone")		
+	for signal_name in ["card_moved_to_hand", "card_moved_to_board", "card_moved_to_pile", "card_attached", "card_unattached", "card_flipped"]:
+		scripting_bus.connect(signal_name, self, "_invalidate_cards_to_check")
 	_update_labels()
 
 	if hero_index == gameData.first_player_hero_id():
@@ -61,10 +78,12 @@ func _ready():
 	compute_focus_neighbors()
 
 func _process(_delta):
-	if (gameData.get_current_local_hero_id() == hero_index):
-		selected.visible = true
-	else:
-		selected.visible = false
+	_highlight_refresh_timer -= _delta
+	_cards_to_check_age += _delta
+	if _highlight_refresh_timer <= 0:
+		_highlight_refresh_timer = HIGHLIGHT_REFRESH_DELAY
+		_highlight_on = should_highlight()
+	selected.visible = _highlight_on
 	
 	var network_owner = gameData.get_network_id_by_hero_id(hero_index)
 	var ping_int = cfc.get_avg_ping(network_owner)
@@ -215,6 +234,129 @@ func can_hero_pass() -> bool:
 		can_hero_pass_warning_msg("can_hero_pass refused because theStack.is_player_allowed_to_pass")		
 		return false
 	
+	return true
+
+#true when clicking the badge does something the player should notice:
+#- passing an interrupt
+#- during the player turn, finishing the turn, but only once there is
+#  (almost) nothing left to do, see is_nothing_left_to_do()
+#- during the player turn, selecting another of my heroes who hasn't
+#  finished their turn, once the current hero has (almost) nothing left
+#  to do or has finished
+func should_highlight() -> bool:
+	if !gameData.is_game_started():
+		return false
+	if !gameData.can_i_play_this_hero(hero_index):
+		return false
+	if !can_hero_phase_action():
+		return false
+
+	if hero_index == gameData.get_current_local_hero_id():
+		if can_hero_pass():
+			return true
+		if gameData.is_interrupt_mode():
+			return false
+		if gameData.phaseContainer.current_step != CFConst.PHASE_STEP.PLAYER_TURN:
+			return false
+		if current_state != State.ACTIVE:
+			return false
+		return is_nothing_left_to_do()
+
+	#another of my heroes, who hasn't finished their turn, but only once the
+	#current hero has (almost) nothing left to do, or has finished
+	if gameData.is_interrupt_mode():
+		return false
+	if gameData.phaseContainer.current_step != CFConst.PHASE_STEP.PLAYER_TURN:
+		return false
+	if current_state != State.ACTIVE:
+		return false
+	var current_hero_phase = _get_hero_phase(gameData.get_current_local_hero_id())
+	if !current_hero_phase or current_hero_phase.current_state == State.FINISHED:
+		return true
+	return current_hero_phase.is_nothing_left_to_do()
+
+func _get_hero_phase(hero_id):
+	for hero_phase in gameData.phaseContainer.heroesStatus:
+		if hero_phase.hero_index == hero_id:
+			return hero_phase
+	return null
+
+#the encounter zones where the cards may have actions for the players
+const ENEMY_GRIDS := ["schemes", "villain", "villain_misc"]
+
+#true if none of my cards (hand, my zones on the board) and none of the
+#enemy cards (schemes, villain, villain_misc zones) can be played or
+#activated, other than my identity changing form. Cards in other heroes'
+#zones are ignored, including heroes I control.
+#Uses the cost checks that cards refresh for their play highlight: while
+#some of them are not known yet, the previous answer is kept
+func is_nothing_left_to_do() -> bool:
+	var cards = _get_cards_to_check()
+	var identity = gameData.get_identity_card(hero_index)
+
+	for card in cards:
+		if !is_instance_valid(card):
+			_cards_to_check_cache = null
+			continue
+		var state = card._check_play_costs_cache.get(hero_index, CFConst.CostsState.CACHE_INVALID)
+		if state == CFConst.CostsState.CACHE_INVALID:
+			if card.is_playable_card_state():
+				return _nothing_left_to_do
+			continue
+		if state != CFConst.CostsState.OK:
+			continue
+		if card == identity and _only_change_form(card):
+			continue
+		_nothing_left_to_do = false
+		return false
+
+	_nothing_left_to_do = true
+	return true
+
+func _invalidate_cards_to_check(_card = null, _details = {}):
+	_cards_to_check_cache = null
+
+func _get_cards_to_check() -> Array:
+	if _cards_to_check_cache != null and _cards_to_check_age < CARDS_TO_CHECK_MAX_AGE:
+		return _cards_to_check_cache
+	_cards_to_check_age = 0.0
+
+	var board = cfc.NMAP.board
+	var grid_names = ENEMY_GRIDS.duplicate()
+	var hero_grids = board.get_hero_grid_setup()
+	for grid_name in hero_grids:
+		if hero_grids[grid_name].get("type", "") != "pile":
+			grid_names.append(grid_name + str(hero_index))
+
+	var zone_cards := {}
+	for grid_name in grid_names:
+		var grid = board.get_grid(grid_name)
+		if grid:
+			for card in grid.get_all_cards():
+				zone_cards[card] = true
+
+	var result = zone_cards.keys()
+	#attachments are in no zone: they go with their host
+	for card in board.get_all_cards():
+		if zone_cards.has(card):
+			continue
+		var host = card.current_host_card
+		while host and is_instance_valid(host) and !zone_cards.has(host):
+			host = host.current_host_card
+		if host and is_instance_valid(host):
+			result.append(card)
+
+	var hand_name = "hand" + str(hero_index)
+	if cfc.NMAP.has(hand_name):
+		result += cfc.NMAP[hand_name].get_all_cards()
+	_cards_to_check_cache = result
+	return result
+
+func _only_change_form(identity) -> bool:
+	var actions = identity.get_affordable_manual_actions(hero_index)
+	for action in actions:
+		if !action.to_lower().begins_with("change form"):
+			return false
 	return true
 
 func heroPhase_action() -> bool:

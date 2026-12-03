@@ -265,29 +265,180 @@
 			"__amount__": 3
 		},
 		"manual": {
-			"board": [
-				{
-					"name": "constraints",
-					"is_cost": true,
-					"tags": [
-						"action_ability"
-					]
-				},
-				{
-					"name": "exhaust_card",
-					"subject": "self",
-					"is_cost": true
-				},
-				{
-					"name": "mod_tokens",
-					"token_name": "charge",
-					"modification": -1,
-					"subject": "self",
-					"is_cost": true
-				}
-			]
+			"board": {
+				"Basic attack": [
+					{
+						"name": "constraints",
+						"is_cost": true,
+						"tags": [
+							"action_ability"
+						]
+					},
+					{
+						"name": "exhaust_card",
+						"subject": "self",
+						"is_cost": true
+					},
+					{
+						"name": "mod_tokens",
+						"token_name": "charge",
+						"modification": -1,
+						"subject": "self",
+						"is_cost": true
+					},
+					{
+						"name": "nop",
+						"subject": "target",
+						"needs_subject": true,
+						"is_cost": true,
+						"filter_state_subject": [
+							{
+								"filter_group": "group_allies_and_heroes"
+							}
+						],
+						"_comments": "choose a friendly character (that player makes the basic power with it)"
+					},
+					{
+						"name": "add_script",
+						"subject": "previous",
+						"end_condition": [
+							"attack_happened",
+							"step_ended"
+						],
+						"_comments": "temporary basic attack script (without the exhaust cost) and +1 THW/+1 ATK for this use. step_ended: cleanup if the attack doesn't happen (stunned/confused character)",
+						"script": {
+							"cell_phone_attack": {
+								"board": [
+									{
+										"name": "attack",
+										"subject": "target",
+										"needs_subject": true,
+										"is_cost": true,
+										"tags": [
+											"attack",
+											"basic power"
+										],
+										"filter_state_subject": [
+											{
+												"filter_group": "group_enemies"
+											}
+										]
+									}
+								]
+							},
+							"alterants": {
+								"board": [
+									{
+										"filter_task": "get_property",
+										"filter_property_name": "thwart",
+										"trigger": "self",
+										"alteration": 1
+									},
+									{
+										"filter_task": "get_property",
+										"filter_property_name": "attack",
+										"trigger": "self",
+										"alteration": 1
+									}
+								]
+							}
+						}
+					},
+					{
+						"name": "execute_scripts",
+						"subject": "previous",
+						"exec_trigger": "cell_phone_attack",
+						"_comments": "the character owns the basic power: its own ATK/THW and consequential damage, no exhaust required"
+					}
+				],
+				"Basic thwart": [
+					{
+						"name": "constraints",
+						"is_cost": true,
+						"tags": [
+							"action_ability"
+						]
+					},
+					{
+						"name": "exhaust_card",
+						"subject": "self",
+						"is_cost": true
+					},
+					{
+						"name": "mod_tokens",
+						"token_name": "charge",
+						"modification": -1,
+						"subject": "self",
+						"is_cost": true
+					},
+					{
+						"name": "nop",
+						"subject": "target",
+						"needs_subject": true,
+						"is_cost": true,
+						"filter_state_subject": [
+							{
+								"filter_group": "group_allies_and_heroes"
+							}
+						],
+						"_comments": "choose a friendly character (that player makes the basic power with it)"
+					},
+					{
+						"name": "add_script",
+						"subject": "previous",
+						"end_condition": [
+							"thwart_happened",
+							"step_ended"
+						],
+						"_comments": "temporary basic thwart script (without the exhaust cost) and +1 THW/+1 ATK for this use. step_ended: cleanup if the thwart doesn't happen (stunned/confused character)",
+						"script": {
+							"cell_phone_thwart": {
+								"board": [
+									{
+										"name": "thwart",
+										"subject": "target",
+										"needs_subject": true,
+										"is_cost": true,
+										"tags": [
+											"thwart",
+											"basic power"
+										],
+										"filter_state_subject": [
+											{
+												"filter_group": "group_schemes"
+											}
+										]
+									}
+								]
+							},
+							"alterants": {
+								"board": [
+									{
+										"filter_task": "get_property",
+										"filter_property_name": "thwart",
+										"trigger": "self",
+										"alteration": 1
+									},
+									{
+										"filter_task": "get_property",
+										"filter_property_name": "attack",
+										"trigger": "self",
+										"alteration": 1
+									}
+								]
+							}
+						}
+					},
+					{
+						"name": "execute_scripts",
+						"subject": "previous",
+						"exec_trigger": "cell_phone_thwart",
+						"_comments": "the character owns the basic power: its own ATK/THW and consequential damage, no exhaust required"
+					}
+				]
+			}
 		},
-		"TODO": "chosen player makes a basic attack or thwart with a character they control (+1 THW/+1 ATK)"
+		"_comments": "Action: exhaust Cell Phone, remove 1 charge counter, choose a friendly character: it makes a basic attack or thwart (+1 THW and +1 ATK for this use). The basic power is run as the character's own script, so it uses its stats and consequential damage, and triggers basic power interrupts"
 	},
 	"Chamber - Jono Starsmore": {
 		"alterants": {

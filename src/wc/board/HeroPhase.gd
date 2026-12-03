@@ -32,6 +32,12 @@ onready var first_player :=  get_node("%FirstPlayer")
 onready var control = get_node("%Control")
 var _ping_color = null
 
+#information icons (see InfoIcon.gd), in the "icons" grid
+const InfoIcon = preload("res://src/wc/board/InfoIcon.gd")
+onready var icons_grid: GridContainer = get_node("HBoxContainer/LeftBoxContainer/icons")
+var health_icon
+var hand_icon
+
 #the highlight shader (selected) is only on when clicking the badge does
 #something worth attracting the eye to, see should_highlight()
 const HIGHLIGHT_REFRESH_DELAY := 0.2
@@ -67,6 +73,7 @@ func _ready():
 	for signal_name in ["card_moved_to_hand", "card_moved_to_board", "card_moved_to_pile", "card_attached", "card_unattached", "card_flipped"]:
 		scripting_bus.connect(signal_name, self, "_invalidate_cards_to_check")
 	_update_labels()
+	init_info_icons()
 
 	if hero_index == gameData.first_player_hero_id():
 		first_player.visible = true
@@ -83,6 +90,7 @@ func _process(_delta):
 	if _highlight_refresh_timer <= 0:
 		_highlight_refresh_timer = HIGHLIGHT_REFRESH_DELAY
 		_highlight_on = should_highlight()
+		update_info_icons()
 	selected.visible = _highlight_on
 	
 	var network_owner = gameData.get_network_id_by_hero_id(hero_index)
@@ -143,6 +151,23 @@ func _process(_delta):
 
 	player_hint.visible = show_player_hint
 			
+
+func init_info_icons():
+	health_icon = InfoIcon.new("res://assets/icons/heart.png", "Health")
+	icons_grid.add_child(health_icon)
+	hand_icon = InfoIcon.new("res://assets/icons/cards_hand.png", "Cards in hand")
+	icons_grid.add_child(hand_icon)
+
+#health left (hero or alter-ego) and cards in hand
+func update_info_icons():
+	var identity = gameData.get_identity_card(hero_index)
+	if identity and is_instance_valid(identity):
+		var health = identity.get_property("health", 0, true)
+		var damage = identity.tokens.get_token_count("damage")
+		health_icon.set_value(max(0, health - damage))
+	var hand_name = "hand" + str(hero_index)
+	if cfc.NMAP.has(hand_name):
+		hand_icon.set_value(cfc.NMAP[hand_name].get_card_count())
 
 func get_texture(texture_key):
 	if !textures.has(texture_key):

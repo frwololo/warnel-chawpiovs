@@ -220,7 +220,18 @@
 					]
 				},
 				{
-					"name": "nop",
+					"name": "sequence",
+					"sequence_ability": "do_blinding_flash",
+					"_comments": "the enemies are chosen in a sequence: its selection is primed when it runs, after the event has been paid for. Primed with the event, the number of resource types paid was not known yet (0: no selection window)"
+				}
+			]
+		},
+		"do_blinding_flash": {
+			"all": [
+				{
+					"name": "mod_tokens",
+					"token_name": "stunned",
+					"modification": 1,
 					"subject": "boardseek",
 					"subject_count": "all",
 					"needs_selection": true,
@@ -235,26 +246,10 @@
 					]
 				},
 				{
-					"name": "save_variable",
-					"var_name": "my_enemies",
-					"var_type": "subject",
-					"value": "previous"
-				},
-				{
-					"name": "mod_tokens",
-					"token_name": "stunned",
-					"modification": 1,
-					"subject": "my_enemies"
-				},
-				{
 					"name": "mod_tokens",
 					"token_name": "confused",
 					"modification": 1,
-					"subject": "my_enemies"
-				},
-				{
-					"name": "forget_variable",
-					"var_name": "my_enemies"
+					"subject": "previous"
 				}
 			]
 		}
@@ -1504,67 +1499,218 @@
 					]
 				},
 				{
-					"name": "conditional_script",
-					"options": [
-						{
-							"condition": {
-								"func_name": "paid_with_includes",
-								"func_params": {
-									"physical": 1
-								}
-							},
-							"nested_tasks": [
-								{
-									"name": "attack",
-									"amount": 2,
-									"subject": "an_enemy"
-								}
-							]
-						}
-					]
-				},
-				{
-					"name": "conditional_script",
-					"options": [
-						{
-							"condition": {
-								"func_name": "paid_with_includes",
-								"func_params": {
-									"mental": 1
-								}
-							},
-							"nested_tasks": [
-								{
-									"name": "thwart",
-									"amount": 2,
-									"subject": "a_scheme"
-								}
-							]
-						}
-					]
-				},
-				{
-					"name": "conditional_script",
-					"options": [
-						{
-							"condition": {
-								"func_name": "paid_with_includes",
-								"func_params": {
-									"energy": 1
-								}
-							},
-							"nested_tasks": [
-								{
-									"name": "heal",
-									"amount": 2,
-									"subject": "my_identity"
-								}
-							]
-						}
-					]
+					"name": "sequence",
+					"sequence_ability": "do_multitalented",
+					"_comments": "in a sequence: its options are checked when it runs, after the event has been paid for"
 				}
 			]
-		}
+		},
+		"do_multitalented": {
+			"all": {
+				"_rules": {
+					"forced": true
+				},
+				"2 damage, Remove 2 threat, Heal 2": [
+					{
+						"name": "nop",
+						"subject": "self",
+						"is_cost": true,
+						"filter_state_subject": [
+							{
+								"filter_func": {
+									"func_name": "paid_with_includes",
+									"func_params": {
+										"subject": "self",
+										"physical": 1,
+										"mental": 1,
+										"energy": 1
+									}
+								}
+							}
+						],
+						"_comments": "only offered if the payment covers 1 resource of each of these types (a wild covers one of them)"
+					},
+					{
+						"name": "attack",
+						"amount": 2,
+						"subject": "an_enemy"
+					},
+					{
+						"name": "thwart",
+						"amount": 2,
+						"subject": "a_scheme"
+					},
+					{
+						"name": "heal",
+						"amount": 2,
+						"subject": "my_identity"
+					}
+				],
+				"2 damage, Remove 2 threat": [
+					{
+						"name": "nop",
+						"subject": "self",
+						"is_cost": true,
+						"filter_state_subject": [
+							{
+								"filter_func": {
+									"func_name": "paid_with_includes",
+									"func_params": {
+										"subject": "self",
+										"physical": 1,
+										"mental": 1
+									}
+								}
+							}
+						],
+						"_comments": "only offered if the payment covers 1 resource of each of these types (a wild covers one of them)"
+					},
+					{
+						"name": "attack",
+						"amount": 2,
+						"subject": "an_enemy"
+					},
+					{
+						"name": "thwart",
+						"amount": 2,
+						"subject": "a_scheme"
+					}
+				],
+				"2 damage, Heal 2": [
+					{
+						"name": "nop",
+						"subject": "self",
+						"is_cost": true,
+						"filter_state_subject": [
+							{
+								"filter_func": {
+									"func_name": "paid_with_includes",
+									"func_params": {
+										"subject": "self",
+										"physical": 1,
+										"energy": 1
+									}
+								}
+							}
+						],
+						"_comments": "only offered if the payment covers 1 resource of each of these types (a wild covers one of them)"
+					},
+					{
+						"name": "attack",
+						"amount": 2,
+						"subject": "an_enemy"
+					},
+					{
+						"name": "heal",
+						"amount": 2,
+						"subject": "my_identity"
+					}
+				],
+				"Remove 2 threat, Heal 2": [
+					{
+						"name": "nop",
+						"subject": "self",
+						"is_cost": true,
+						"filter_state_subject": [
+							{
+								"filter_func": {
+									"func_name": "paid_with_includes",
+									"func_params": {
+										"subject": "self",
+										"mental": 1,
+										"energy": 1
+									}
+								}
+							}
+						],
+						"_comments": "only offered if the payment covers 1 resource of each of these types (a wild covers one of them)"
+					},
+					{
+						"name": "thwart",
+						"amount": 2,
+						"subject": "a_scheme"
+					},
+					{
+						"name": "heal",
+						"amount": 2,
+						"subject": "my_identity"
+					}
+				],
+				"2 damage": [
+					{
+						"name": "nop",
+						"subject": "self",
+						"is_cost": true,
+						"filter_state_subject": [
+							{
+								"filter_func": {
+									"func_name": "paid_with_includes",
+									"func_params": {
+										"subject": "self",
+										"physical": 1
+									}
+								}
+							}
+						],
+						"_comments": "only offered if the payment covers 1 resource of each of these types (a wild covers one of them)"
+					},
+					{
+						"name": "attack",
+						"amount": 2,
+						"subject": "an_enemy"
+					}
+				],
+				"Remove 2 threat": [
+					{
+						"name": "nop",
+						"subject": "self",
+						"is_cost": true,
+						"filter_state_subject": [
+							{
+								"filter_func": {
+									"func_name": "paid_with_includes",
+									"func_params": {
+										"subject": "self",
+										"mental": 1
+									}
+								}
+							}
+						],
+						"_comments": "only offered if the payment covers 1 resource of each of these types (a wild covers one of them)"
+					},
+					{
+						"name": "thwart",
+						"amount": 2,
+						"subject": "a_scheme"
+					}
+				],
+				"Heal 2": [
+					{
+						"name": "nop",
+						"subject": "self",
+						"is_cost": true,
+						"filter_state_subject": [
+							{
+								"filter_func": {
+									"func_name": "paid_with_includes",
+									"func_params": {
+										"subject": "self",
+										"energy": 1
+									}
+								}
+							}
+						],
+						"_comments": "only offered if the payment covers 1 resource of each of these types (a wild covers one of them)"
+					},
+					{
+						"name": "heal",
+						"amount": 2,
+						"subject": "my_identity"
+					}
+				]
+			}
+		},
+		"_comments": "If you paid using at least 1: physical: 2 damage to an enemy, mental: remove 2 threat, energy: heal 2. One option per combination of effects, offered only if the payment covers 1 resource of each matching type: a wild resource counts as one type of the player's choice"
 	},
 	"Mutant Mayhem": {
 		"manual": {

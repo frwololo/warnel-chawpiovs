@@ -1,0 +1,347 @@
+{
+	"_comments": "Test Jubilee Blinding Flash: paid with Plasmoid Energy #47010a (energy + mental) and Firecracker #47007c (physical), 3 resource types: stun and confuse 3 enemies",
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "47001a"
+				}
+			}
+		],
+		"board": {
+			"discard_villain": [],
+			"deck_villain": [
+				{
+					"card": "Hard as Marble #60196",
+					"owner_hero_id": 0
+				}
+			],
+			"villain": [
+				{
+					"card": "Kingpin - A1 #60159a",
+					"owner_hero_id": 0
+				}
+			],
+			"schemes": [
+				{
+					"card": "The King's Gambit - 1B #60161b",
+					"owner_hero_id": 0,
+					"tokens": {
+						"threat": 4
+					},
+					"script_variables": {
+						"my_stored_integer": 23
+					}
+				},
+				{
+					"card": "Shopping Spree #47003",
+					"owner_hero_id": 1,
+					"tokens": {
+						"threat": 2
+					}
+				},
+				{
+					"card": "Organized Crime #60174",
+					"owner_hero_id": 0,
+					"tokens": {
+						"threat": 3
+					}
+				}
+			],
+			"villain_misc": [
+				{
+					"card": "Public Support #60163a",
+					"owner_hero_id": 0,
+					"tokens": {
+						"support": 1
+					}
+				}
+			],
+			"victory_display": [],
+			"set_aside": [
+				{
+					"card": "Jubilee #47001a",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Naughty Children #47025",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "\"Lost\" Child #47027",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "\"Lost\" Child #47027",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Kingpin - B1 #60160a",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Endgame - 2A #60162a",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Endgame - 2B #60162b",
+					"owner_hero_id": 0
+				}
+			],
+			"removed_from_game": [
+				{
+					"card": "The King's Gambit - 1A #60161a",
+					"owner_hero_id": 0
+				}
+			],
+			"deck1": [
+				{
+					"card": "Generation X #47016",
+					"owner_hero_id": 1
+				}
+			],
+			"discard1": [
+				{
+					"card": "X-Gene #47020",
+					"owner_hero_id": 1
+				}
+			],
+			"enemies1": [
+				{
+					"card": "Black Cat #60169",
+					"owner_hero_id": 0,
+					"tokens": {
+						"threat": 3
+					}
+				},
+				{
+					"card": "The Clown",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Nanny",
+					"owner_hero_id": 0
+				}
+			],
+			"identity1": [
+				{
+					"card": "Jubilee #47001a",
+					"owner_hero_id": 1,
+					"exhausted": true,
+					"tokens": {
+						"__can_change_form": 1
+					}
+				}
+			],
+			"allies1": [],
+			"upgrade_support1": [],
+			"hand1": [
+				{
+					"card": "blinding Flash",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Plasmoid Energy",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Firecracker #47007c",
+					"owner_hero_id": 1
+				}
+			],
+			"others": [
+				{
+					"card": "James Wesley #60165",
+					"owner_hero_id": 0,
+					"host": "60159a"
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "play",
+			"value": "blinding Flash"
+		},
+		{
+			"type": "select",
+			"value": [
+				"Nanny",
+				"The Clown",
+				"Kingpin - A1 #60159a"
+			]
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "47001a"
+				}
+			}
+		],
+		"board": {
+			"discard_villain": [],
+			"deck_villain": [
+				{
+					"card": "Hard as Marble #60196",
+					"owner_hero_id": 0
+				}
+			],
+			"villain": [
+				{
+					"card": "Kingpin - A1 #60159a",
+					"owner_hero_id": 0,
+					"tokens": {
+						"stunned": 0,
+						"confused": 0
+					},
+					"_comments": "Kingpin has Stalwart"
+				}
+			],
+			"schemes": [
+				{
+					"card": "The King's Gambit - 1B #60161b",
+					"owner_hero_id": 0,
+					"tokens": {
+						"threat": 4
+					},
+					"script_variables": {
+						"my_stored_integer": 23
+					}
+				},
+				{
+					"card": "Shopping Spree #47003",
+					"owner_hero_id": 1,
+					"tokens": {
+						"threat": 2
+					}
+				},
+				{
+					"card": "Organized Crime #60174",
+					"owner_hero_id": 0,
+					"tokens": {
+						"threat": 3
+					}
+				}
+			],
+			"villain_misc": [
+				{
+					"card": "Public Support #60163a",
+					"owner_hero_id": 0,
+					"tokens": {
+						"support": 1
+					}
+				}
+			],
+			"victory_display": [],
+			"set_aside": [
+				{
+					"card": "Jubilee #47001a",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Naughty Children #47025",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "\"Lost\" Child #47027",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "\"Lost\" Child #47027",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Kingpin - B1 #60160a",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Endgame - 2A #60162a",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Endgame - 2B #60162b",
+					"owner_hero_id": 0
+				}
+			],
+			"removed_from_game": [
+				{
+					"card": "The King's Gambit - 1A #60161a",
+					"owner_hero_id": 0
+				}
+			],
+			"deck1": [
+				{
+					"card": "Generation X #47016",
+					"owner_hero_id": 1
+				}
+			],
+			"discard1": [
+				{
+					"card": "X-Gene #47020",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Firecracker #47007c",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Plasmoid Energy",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "blinding Flash",
+					"owner_hero_id": 1
+				}
+			],
+			"enemies1": [
+				{
+					"card": "Black Cat #60169",
+					"owner_hero_id": 0,
+					"tokens": {
+						"threat": 3
+					}
+				},
+				{
+					"card": "The Clown",
+					"owner_hero_id": 0,
+					"tokens": {
+						"stunned": 1,
+						"confused": 1
+					}
+				},
+				{
+					"card": "Nanny",
+					"owner_hero_id": 0,
+					"tokens": {
+						"stunned": 1,
+						"confused": 1
+					}
+				}
+			],
+			"identity1": [
+				{
+					"card": "Jubilee #47001a",
+					"owner_hero_id": 1,
+					"exhausted": true,
+					"tokens": {
+						"__can_change_form": 1
+					}
+				}
+			],
+			"allies1": [],
+			"upgrade_support1": [],
+			"hand1": [],
+			"others": [
+				{
+					"card": "James Wesley #60165",
+					"owner_hero_id": 0,
+					"host": "60159a"
+				}
+			]
+		}
+	}
+}

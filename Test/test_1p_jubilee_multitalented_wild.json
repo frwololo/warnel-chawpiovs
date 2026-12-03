@@ -1,0 +1,127 @@
+{
+	"_comments": "Multitalented paid with Strength (2 physical) and Jubilee's Coat (1 wild): the wild counts as one type only, so 2 effects (here 2 damage and heal 2), not all three",
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "47001a"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "01094"
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b",
+					"tokens": {
+						"threat": 3
+					}
+				}
+			],
+			"deck1": [
+				{
+					"card": "Backflip"
+				}
+			],
+			"identity1": [
+				{
+					"card": "47001a",
+					"tokens": {
+						"damage": 3
+					}
+				}
+			],
+			"hand1": [
+				{
+					"card": "Multitalented"
+				},
+				{
+					"card": "Strength"
+				},
+				{
+					"card": "Jubilee's Coat"
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "play",
+			"value": "Multitalented"
+		},
+		{
+			"type": "select",
+			"value": [
+				"Strength",
+				"Jubilee's Coat"
+			]
+		},
+		{
+			"type": "choose",
+			"value": "2 damage, Heal 2",
+			"_comments": "the wild counts as energy"
+		},
+		{
+			"type": "target",
+			"value": "01094"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "47001a"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "01094",
+					"tokens": {
+						"damage": 2
+					}
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b",
+					"tokens": {
+						"threat": 3
+					}
+				}
+			],
+			"deck1": [
+				{
+					"card": "Backflip"
+				}
+			],
+			"identity1": [
+				{
+					"card": "47001a",
+					"tokens": {
+						"damage": 1
+					}
+				}
+			],
+			"hand1": [],
+			"discard1": [
+				{
+					"card": "Strength"
+				},
+				{
+					"card": "Jubilee's Coat"
+				},
+				{
+					"card": "Multitalented"
+				}
+			]
+		}
+	}
+}

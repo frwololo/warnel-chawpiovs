@@ -1,0 +1,137 @@
+{
+	"_comments": "Husk (ATK 2, 1 damage) attacks and chooses +1 ATK, Heal 1: pays 1 energy (Firecracker) and 1 mental (Disguise). Rhino takes 3. Husk heals to 0 then takes 1 consequential damage",
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "47001a"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "01094"
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b",
+					"tokens": {
+						"threat": 3
+					}
+				}
+			],
+			"deck1": [
+				{
+					"card": "Backflip"
+				}
+			],
+			"identity1": [
+				{
+					"card": "47001a"
+				}
+			],
+			"allies1": [
+				{
+					"card": "47012",
+					"tokens": {
+						"damage": 1
+					}
+				}
+			],
+			"hand1": [
+				{
+					"card": "Firecracker #47007a"
+				},
+				{
+					"card": "Disguise"
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "activate",
+			"value": "47012"
+		},
+		{
+			"type": "choose",
+			"value": "Attack"
+		},
+		{
+			"type": "target",
+			"value": "01094"
+		},
+		{
+			"type": "choose",
+			"value": "+1 ATK, Heal 1",
+			"_comments": "Husk's interrupt"
+		},
+		{
+			"type": "select",
+			"value": [
+				"Firecracker #47007a",
+				"Disguise"
+			],
+			"_comments": "1 energy, 1 mental"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "47001a"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "01094",
+					"tokens": {
+						"damage": 3
+					}
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b",
+					"tokens": {
+						"threat": 3
+					}
+				}
+			],
+			"deck1": [
+				{
+					"card": "Backflip"
+				}
+			],
+			"identity1": [
+				{
+					"card": "47001a"
+				}
+			],
+			"allies1": [
+				{
+					"card": "47012",
+					"exhausted": true,
+					"tokens": {
+						"damage": 1
+					}
+				}
+			],
+			"hand1": [],
+			"discard1": [
+				{
+					"card": "Firecracker #47007a"
+				},
+				{
+					"card": "Disguise"
+				}
+			]
+		}
+	}
+}

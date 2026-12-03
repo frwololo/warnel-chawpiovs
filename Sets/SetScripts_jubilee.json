@@ -820,7 +820,383 @@
 		}
 	},
 	"Husk - Paige Guthrie": {
-		"TODO": "Interrupt when Husk uses a basic power: spend up to 3 resources for bonuses"
+		"interrupt_attack_started": {
+			"trigger": "self",
+			"event_filters": {
+				"tags": [
+					"basic power"
+				]
+			},
+			"board": {
+				"+1 ATK": [
+					{
+						"name": "pay_cost",
+						"cost": {
+							"energy": 1
+						},
+						"is_cost": true
+					},
+					{
+						"name": "add_script",
+						"subject": "self",
+						"end_condition": "attack_happened",
+						"script": {
+							"alterants": {
+								"board": [
+									{
+										"filter_task": "get_property",
+										"filter_property_name": "attack",
+										"trigger": "self",
+										"alteration": 1
+									}
+								]
+							}
+						}
+					}
+				],
+				"Heal 1": [
+					{
+						"name": "pay_cost",
+						"cost": {
+							"mental": 1
+						},
+						"is_cost": true
+					},
+					{
+						"name": "heal",
+						"amount": 1,
+						"subject": "self"
+					}
+				],
+				"Ready Husk": [
+					{
+						"name": "pay_cost",
+						"cost": {
+							"physical": 1
+						},
+						"is_cost": true
+					},
+					{
+						"name": "ready_card",
+						"subject": "self"
+					}
+				],
+				"+1 ATK, Heal 1": [
+					{
+						"name": "pay_cost",
+						"cost": {
+							"energy": 1,
+							"mental": 1
+						},
+						"is_cost": true
+					},
+					{
+						"name": "add_script",
+						"subject": "self",
+						"end_condition": "attack_happened",
+						"script": {
+							"alterants": {
+								"board": [
+									{
+										"filter_task": "get_property",
+										"filter_property_name": "attack",
+										"trigger": "self",
+										"alteration": 1
+									}
+								]
+							}
+						}
+					},
+					{
+						"name": "heal",
+						"amount": 1,
+						"subject": "self"
+					}
+				],
+				"+1 ATK, Ready Husk": [
+					{
+						"name": "pay_cost",
+						"cost": {
+							"energy": 1,
+							"physical": 1
+						},
+						"is_cost": true
+					},
+					{
+						"name": "add_script",
+						"subject": "self",
+						"end_condition": "attack_happened",
+						"script": {
+							"alterants": {
+								"board": [
+									{
+										"filter_task": "get_property",
+										"filter_property_name": "attack",
+										"trigger": "self",
+										"alteration": 1
+									}
+								]
+							}
+						}
+					},
+					{
+						"name": "ready_card",
+						"subject": "self"
+					}
+				],
+				"Heal 1, Ready Husk": [
+					{
+						"name": "pay_cost",
+						"cost": {
+							"mental": 1,
+							"physical": 1
+						},
+						"is_cost": true
+					},
+					{
+						"name": "heal",
+						"amount": 1,
+						"subject": "self"
+					},
+					{
+						"name": "ready_card",
+						"subject": "self"
+					}
+				],
+				"+1 ATK, Heal 1, Ready Husk": [
+					{
+						"name": "pay_cost",
+						"cost": {
+							"energy": 1,
+							"mental": 1,
+							"physical": 1
+						},
+						"is_cost": true
+					},
+					{
+						"name": "add_script",
+						"subject": "self",
+						"end_condition": "attack_happened",
+						"script": {
+							"alterants": {
+								"board": [
+									{
+										"filter_task": "get_property",
+										"filter_property_name": "attack",
+										"trigger": "self",
+										"alteration": 1
+									}
+								]
+							}
+						}
+					},
+					{
+						"name": "heal",
+						"amount": 1,
+						"subject": "self"
+					},
+					{
+						"name": "ready_card",
+						"subject": "self"
+					}
+				],
+				"Don't spend": [
+					{
+						"name": "nop",
+						"is_cost": true
+					}
+				]
+			}
+		},
+		"interrupt_thwart_started": {
+			"trigger": "self",
+			"event_filters": {
+				"tags": [
+					"basic power"
+				]
+			},
+			"board": {
+				"+1 THW": [
+					{
+						"name": "pay_cost",
+						"cost": {
+							"energy": 1
+						},
+						"is_cost": true
+					},
+					{
+						"name": "add_script",
+						"subject": "self",
+						"end_condition": "thwart_happened",
+						"script": {
+							"alterants": {
+								"board": [
+									{
+										"filter_task": "get_property",
+										"filter_property_name": "thwart",
+										"trigger": "self",
+										"alteration": 1
+									}
+								]
+							}
+						}
+					}
+				],
+				"Heal 1": [
+					{
+						"name": "pay_cost",
+						"cost": {
+							"mental": 1
+						},
+						"is_cost": true
+					},
+					{
+						"name": "heal",
+						"amount": 1,
+						"subject": "self"
+					}
+				],
+				"Ready Husk": [
+					{
+						"name": "pay_cost",
+						"cost": {
+							"physical": 1
+						},
+						"is_cost": true
+					},
+					{
+						"name": "ready_card",
+						"subject": "self"
+					}
+				],
+				"+1 THW, Heal 1": [
+					{
+						"name": "pay_cost",
+						"cost": {
+							"energy": 1,
+							"mental": 1
+						},
+						"is_cost": true
+					},
+					{
+						"name": "add_script",
+						"subject": "self",
+						"end_condition": "thwart_happened",
+						"script": {
+							"alterants": {
+								"board": [
+									{
+										"filter_task": "get_property",
+										"filter_property_name": "thwart",
+										"trigger": "self",
+										"alteration": 1
+									}
+								]
+							}
+						}
+					},
+					{
+						"name": "heal",
+						"amount": 1,
+						"subject": "self"
+					}
+				],
+				"+1 THW, Ready Husk": [
+					{
+						"name": "pay_cost",
+						"cost": {
+							"energy": 1,
+							"physical": 1
+						},
+						"is_cost": true
+					},
+					{
+						"name": "add_script",
+						"subject": "self",
+						"end_condition": "thwart_happened",
+						"script": {
+							"alterants": {
+								"board": [
+									{
+										"filter_task": "get_property",
+										"filter_property_name": "thwart",
+										"trigger": "self",
+										"alteration": 1
+									}
+								]
+							}
+						}
+					},
+					{
+						"name": "ready_card",
+						"subject": "self"
+					}
+				],
+				"Heal 1, Ready Husk": [
+					{
+						"name": "pay_cost",
+						"cost": {
+							"mental": 1,
+							"physical": 1
+						},
+						"is_cost": true
+					},
+					{
+						"name": "heal",
+						"amount": 1,
+						"subject": "self"
+					},
+					{
+						"name": "ready_card",
+						"subject": "self"
+					}
+				],
+				"+1 THW, Heal 1, Ready Husk": [
+					{
+						"name": "pay_cost",
+						"cost": {
+							"energy": 1,
+							"mental": 1,
+							"physical": 1
+						},
+						"is_cost": true
+					},
+					{
+						"name": "add_script",
+						"subject": "self",
+						"end_condition": "thwart_happened",
+						"script": {
+							"alterants": {
+								"board": [
+									{
+										"filter_task": "get_property",
+										"filter_property_name": "thwart",
+										"trigger": "self",
+										"alteration": 1
+									}
+								]
+							}
+						}
+					},
+					{
+						"name": "heal",
+						"amount": 1,
+						"subject": "self"
+					},
+					{
+						"name": "ready_card",
+						"subject": "self"
+					}
+				],
+				"Don't spend": [
+					{
+						"name": "nop",
+						"is_cost": true
+					}
+				]
+			}
+		},
+		"_comments": "Interrupt: when Husk uses a basic power (attack or thwart), spend up to 3 resources. One option per combination of effects, its cost being 1 resource of each matching type (energy: +1 to that power for this use, mental: heal 1, physical: ready Husk). Options that can't be paid are not offered; a wild resource pays for any type. Ready Husk resolves with the interrupt, after his exhaust cost"
 	},
 	"Jubilation Lee": {
 		"once_per_phase": {

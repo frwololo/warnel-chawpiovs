@@ -157,6 +157,7 @@ margin_top = 214.0
 margin_right = 100.0
 margin_bottom = 284.0
 rect_min_size = Vector2( 100, 70 )
+disabled = true
 texture_normal = ExtResource( 3 )
 texture_pressed = ExtResource( 6 )
 texture_hover = ExtResource( 6 )

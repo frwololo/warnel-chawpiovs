@@ -24,6 +24,8 @@ signal entry_added(entry)
 #"played", "cancelled")
 signal entry_updated(entry)
 signal group_closed(entry)
+#the log was emptied (a new game)
+signal log_reset()
 
 enum LEVEL {
 	MILESTONE = 0, #round start, villain or scheme stage, game over
@@ -65,6 +67,8 @@ var save_to_disk := true
 
 var entries := []
 var meta := {}
+#seq -> seqs of the entries whose parent it is
+var _children := {}
 var _seq := 0
 var _start_msec := 0
 var _file_name := ""
@@ -88,6 +92,7 @@ func setup(stack) -> void:
 
 func reset() -> void:
 	entries = []
+	_children = {}
 	_seq = 0
 	_start_msec = OS.get_ticks_msec()
 	_file_name = ""
@@ -98,6 +103,7 @@ func reset() -> void:
 		"started": _datetime_string(),
 		"multiplayer": gameData.is_multiplayer_game,
 	}
+	emit_signal("log_reset")
 
 func start_game() -> void:
 	reset()
@@ -447,6 +453,10 @@ func _add(entry: Dictionary) -> void:
 	_seq += 1
 	entry["seq"] = _seq
 	entries.append(entry)
+	if entry["parent"]:
+		if !_children.has(entry["parent"]):
+			_children[entry["parent"]] = []
+		_children[entry["parent"]].append(_seq)
 	emit_signal("entry_added", entry)
 
 func _set_source(entry: Dictionary, card) -> void:
@@ -455,6 +465,7 @@ func _set_source(entry: Dictionary, card) -> void:
 	entry["source"] = guidMaster.get_guid(card)
 	entry["source_id"] = card.canonical_id
 	entry["source_name"] = card.canonical_name
+	entry["source_type"] = card.get_property("type_code", "")
 	if !entry["hero"]:
 		entry["hero"] = card.get_controller_hero_id()
 	for tag in _card_tags(card):
@@ -523,6 +534,36 @@ func _get_step_name() -> String:
 	if step >= 0 and step < steps.size():
 		return steps[step]
 	return ""
+
+#
+# Reading
+#
+
+#null if there is no such entry
+func get_entry(seq: int):
+	if seq < 1 or seq > entries.size():
+		return null
+	return entries[seq - 1]
+
+#the entries directly under an entry, in order
+func get_children_of(seq: int) -> Array:
+	var result = []
+	for child_seq in _children.get(seq, []):
+		result.append(entries[child_seq - 1])
+	return result
+
+#the level 1 line an entry belongs to (itself for a line), null for none
+func get_line_of(entry: Dictionary):
+	var current = entry
+	var guard = 0
+	while guard < 100:
+		if current["level"] <= LEVEL.ACTION:
+			return current
+		if !current["parent"]:
+			return null
+		current = entries[current["parent"] - 1]
+		guard += 1
+	return null
 
 #
 # Saving

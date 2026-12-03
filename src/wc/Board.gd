@@ -10,6 +10,7 @@ const _OPTIONAL_CONFIRM_SCENE = preload(_OPTIONAL_CONFIRM_SCENE_FILE)
 
 var heroZone = preload("res://src/wc/board/WCHeroZone.tscn")
 const VisualCuesScript = preload("res://src/wc/visual_cues/VisualCues.gd")
+const LogDisplayScript = preload("res://src/wc/log/LogDisplay.gd")
 var basicGrid = preload("res://src/wc/grids/BasicGrid.tscn")
 var basicPile = preload("res://src/core/Pile.tscn")
 
@@ -107,6 +108,11 @@ func _ready() -> void:
 	var visual_cues = VisualCuesScript.new()
 	visual_cues.name = "VisualCues"
 	add_child(visual_cues)
+
+	#the live game log: last lines bottom right, full log on demand
+	var log_display = LogDisplayScript.new()
+	log_display.name = "GameLogDisplay"
+	add_child(log_display)
 		
 	board_ready()
 

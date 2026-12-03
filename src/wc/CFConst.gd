@@ -1138,6 +1138,12 @@ const DEFAULT_SETTINGS:= {
 	"proxy_url": "/wc/wc_proxy.php",
 	'dont_show_msg': {},
 	"phasebar_visible": true,
+	#game log (src/wc/log): the last lines bottom right of the board
+	"log_ticker": true,
+	"log_ticker_lines": 4,
+	"log_ticker_seconds": 6,
+	#game log: also keep every stack object (debug)
+	"log_stack_level": false,
 	'database': {
 #cycle 1	
 		"core": "https://marvelcdb.com/api/public/cards/core.json", #Core Box

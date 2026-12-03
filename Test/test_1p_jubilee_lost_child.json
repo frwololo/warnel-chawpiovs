@@ -1,0 +1,122 @@
+{
+	"_comments": "\"Lost\" Child: attaches to the ally with the highest cost (Chamber, 4, rather than Synch, 3), which becomes a facedown Regressed minion engaged with its controller",
+	"init": {
+		"phase": "VILLAIN_DEAL_ENCOUNTER",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "47001a"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "01094"
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b"
+				}
+			],
+			"deck1": [
+				{
+					"card": "Backflip"
+				}
+			],
+			"identity1": [
+				{
+					"card": "47001a"
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "47027"
+				}
+			],
+			"discard_villain": [],
+			"enemies1": [],
+			"allies1": [
+				{
+					"card": "47011"
+				},
+				{
+					"card": "47018"
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "other",
+			"value": "wait_for_player_turn"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "47001a"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "01094"
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b"
+				}
+			],
+			"deck1": [
+				{
+					"card": "Backflip"
+				}
+			],
+			"identity1": [
+				{
+					"card": "47001a"
+				}
+			],
+			"deck_villain": [],
+			"discard_villain": [],
+			"enemies1": [
+				{
+					"card": "47011"
+				}
+			],
+			"allies1": [
+				{
+					"card": "47018"
+				}
+			],
+			"others": [
+				{
+					"card": "47027",
+					"host": "47011"
+				}
+			]
+		}
+	},
+	"additional_checks": [
+		{
+			"func_name": "count_cards",
+			"func_params": {
+				"subject": "boardseek",
+				"filter_state_seek": [
+					{
+						"filter_properties": {
+							"type_code": "minion",
+							"trait_regressed": 1
+						}
+					}
+				]
+			}
+		}
+	]
+}

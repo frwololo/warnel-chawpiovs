@@ -1,13 +1,16 @@
 {
 	"\"Lost\" Child": {
-		"card_moved_to_board": {
-			"trigger": "self",
+		"self_moved_to_board": {
 			"board": [
 				{
 					"name": "attach_to_card",
 					"subject": "boardseek",
-					"sort_by": "property",
-					"sort_name": "cost",
+					"subject_count": 1,
+					"sort_by": "function",
+					"sort_name": "get_subject_int_printed_property",
+					"func_params": {
+						"property": "cost"
+					},
 					"sort_descending": true,
 					"is_cost": true,
 					"filter_state_seek": [
@@ -15,30 +18,62 @@
 							"filter_properties": {
 								"type_code": "ally"
 							},
-							"filter_func": {
-								"func_name": "!count_attachments",
-								"func_params": {
-									"subject": "trigger",
-									"filter_state_attachment": [
-										"\"Lost\" Child"
-									]
-								}
-							}
+							"filter_max_per_host": 1
 						}
 					]
 				},
 				{
-					"name": "surge",
+					"name": "move_card_to_container",
+					"subject": "self",
+					"dest_container": "discard_villain",
 					"is_else": true
 				},
 				{
-					"name": "discard",
-					"subject": "self",
+					"name": "surge",
 					"is_else": true
 				}
 			]
 		},
-		"TODO": "Treat attached ally as a Regressed minion engaged with its controller, SCH = printed THW, blank text box"
+		"card_attached": {
+			"trigger": "self",
+			"board": [
+				{
+					"name": "move_card_to_board",
+					"tags": [
+						"facedown",
+						"Init"
+					],
+					"set_properties": {
+						"type_code": "minion",
+						"shortname": "Regressed",
+						"trait_regressed": 1,
+						"attack": {
+							"func_name": "get_subject_int_printed_property",
+							"func_params": {
+								"property": "attack",
+								"subject": "host"
+							}
+						},
+						"scheme": {
+							"func_name": "get_subject_int_printed_property",
+							"func_params": {
+								"property": "thwart",
+								"subject": "host"
+							}
+						},
+						"health": {
+							"func_name": "get_subject_int_printed_property",
+							"func_params": {
+								"property": "health",
+								"subject": "host"
+							}
+						}
+					},
+					"subject": "host"
+				}
+			]
+		},
+		"_comments": "Same as Beguiled: the attached ally is turned facedown as a Regressed minion (blank text box, SCH = printed THW, no consequential damage) and engages its controller"
 	},
 	"Arcade": {
 		"interrupt": {

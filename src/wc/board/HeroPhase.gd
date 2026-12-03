@@ -85,6 +85,37 @@ func _ready():
 	compute_focus_neighbors()
 	
 	emphasize_label()
+	control.connect("mouse_entered", self, "_on_Control_mouse_entered")
+	control.connect("mouse_exited", self, "_on_Control_mouse_exited")
+
+#mouse over the badge: the label takes the hover colour of the game's
+#buttons (theme "font_color_hover" of Button, orange), if clicking does
+#something right now
+var _hovered := false
+var _label_hover_shown := false
+#the label's own colour, restored when the hover ends (Godot 3 has no way
+#to remove a colour override)
+var _label_default_color = null
+
+func _on_Control_mouse_entered():
+	_hovered = true
+	update_label_hover()
+
+func _on_Control_mouse_exited():
+	_hovered = false
+	update_label_hover()
+
+func update_label_hover():
+	var show = _hovered and can_hero_phase_action() and gameData.can_i_play_this_hero(hero_index)
+	if show == _label_hover_shown:
+		return
+	_label_hover_shown = show
+	if _label_default_color == null:
+		_label_default_color = label.get_color("font_color")
+	if show:
+		label.add_color_override("font_color", get_color("font_color_hover", "Button"))
+	else:
+		label.add_color_override("font_color", _label_default_color)
 	
 func emphasize_label():
 	label.add_color_override("font_color_shadow", Color(0, 0, 0, 0.8))
@@ -98,6 +129,7 @@ func _process(_delta):
 	if _highlight_refresh_timer <= 0:
 		_highlight_refresh_timer = HIGHLIGHT_REFRESH_DELAY
 		_highlight_on = should_highlight()
+		update_label_hover()
 		update_info_icons()
 	selected.visible = _highlight_on
 	

@@ -4,7 +4,7 @@
 class_name PhaseContainer
 extends Node2D
 
-var phaseLabel
+var phaseLabel:Label
 var heroesStatus = []
 var heroPhaseScene = preload("res://src/wc/board/HeroPhase.tscn")
 onready var container = $MarginContainer/VBoxContainer
@@ -144,7 +144,7 @@ func step_string_to_step_id(stepString:String) -> int:
 	return CFConst.PHASE_STEP.PLAYER_TURN #Default
 
 func update_text():
-	phaseLabel.text = StepStrings[current_step]
+	phaseLabel.text = StepStrings[current_step].capitalize()
 
 # Called when the node enters the scene tree for the first time.
 func _ready():

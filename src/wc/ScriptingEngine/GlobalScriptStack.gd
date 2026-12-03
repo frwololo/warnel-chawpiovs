@@ -8,6 +8,10 @@ signal script_added_to_stack(script)
 signal stack_interrupt(script, mode)
 signal script_executed_from_stack(script)
 signal manual_interaction_added_to_stack(details)
+#around each execute() of a stack object (a yielded execute ends when it
+#resumes and completes). Used by the game log to know what is running
+signal script_execution_started(stack_object)
+signal script_execution_ended(stack_object)
 
 #display
 #TODO something fancier
@@ -1527,6 +1531,7 @@ func flush_script(stack_object):
 
 	var execute_mode = stack_object.next_execute_mode()
 
+	emit_signal("script_execution_started", stack_object)
 	var func_return = stack_object.execute()	
 	if func_return is GDScriptFunctionState && func_return.is_valid():
 		var id = cfc.add_debug_yielded(func_return, "step 1")
@@ -1535,8 +1540,10 @@ func flush_script(stack_object):
 		
 		#script was removed under our feet at some point (e.g. game reset during tests)
 		if !is_pending_flush(uid):
+			emit_signal("script_execution_ended", stack_object)
 			var _error = 1
 			return
+	emit_signal("script_execution_ended", stack_object)
 
 	#attempt to fast track: if this was a cost and the stack hasn't changed + nothing to interrupt we run the second half (effects) of the script
 	if execute_mode == CFInt.RunMode.COST_SCRIPTS_ONLY:
@@ -1547,6 +1554,7 @@ func flush_script(stack_object):
 				execute_mode = stack_object.next_execute_mode()
 				if uid == 9:
 					var _tmp = 1				
+				emit_signal("script_execution_started", stack_object)
 				func_return = stack_object.execute()	
 				if func_return is GDScriptFunctionState && func_return.is_valid():
 					var id = cfc.add_debug_yielded(func_return, "step 2")
@@ -1555,8 +1563,10 @@ func flush_script(stack_object):
 					
 					#script was removed under our feet at some point (e.g. game reset during tests)
 					if !is_pending_flush(uid):
+						emit_signal("script_execution_ended", stack_object)
 						var _error = 1
 						return
+				emit_signal("script_execution_ended", stack_object)
 
 	#if either execute_both or non_costs part of the execution
 	if execute_mode != CFInt.RunMode.COST_SCRIPTS_ONLY:					

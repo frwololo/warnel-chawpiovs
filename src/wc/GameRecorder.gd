@@ -62,6 +62,8 @@ static func finalize_game():
 	dir.rename(tmp_filename, filename)	
 
 static func add_entry(action, values, comments = ""):
+	#the game log keeps the decisions too, even when recording is off
+	gameData.game_log.add_decision(actions_to_string[action], values, comments)
 	if !SETTINGS["active"]:
 		return	
 	var data = {

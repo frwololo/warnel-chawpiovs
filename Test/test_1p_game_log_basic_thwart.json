@@ -1,0 +1,137 @@
+{
+	"_comments": "Game log: Jubilee's basic thwart opens one group, with the thwart (2 removed) and the threat change on the side scheme inside it. Same game as test_1p_jubilee_generation_x_basic_thwart",
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "47001a"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "01094"
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b",
+					"tokens": {
+						"threat": 6
+					}
+				},
+				{
+					"card": "47016",
+					"owner_hero_id": 1,
+					"tokens": {
+						"threat": 3
+					}
+				}
+			],
+			"deck1": [
+				{
+					"card": "Backflip"
+				}
+			],
+			"identity1": [
+				{
+					"card": "47001a"
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "activate",
+			"value": "47001a"
+		},
+		{
+			"type": "choose",
+			"value": "Thwart"
+		},
+		{
+			"type": "target",
+			"value": "47016"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "47001a"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "01094"
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b",
+					"tokens": {
+						"threat": 6
+					}
+				},
+				{
+					"card": "47016",
+					"owner_hero_id": 1,
+					"tokens": {
+						"threat": 1
+					}
+				}
+			],
+			"deck1": [
+				{
+					"card": "Backflip"
+				}
+			],
+			"identity1": [
+				{
+					"card": "47001a",
+					"exhausted": true
+				}
+			]
+		}
+	},
+	"expected_log": [
+		{
+			"level": 1,
+			"kind": "action",
+			"source_id": "47001a",
+			"hero": 1,
+			"parent": 0,
+			"tags": [
+				"player"
+			]
+		},
+		{
+			"level": 2,
+			"kind": "thwart",
+			"target_ids": [
+				"47016"
+			],
+			"values": {
+				"amount_removed": 2
+			},
+			"_group": 0
+		},
+		{
+			"level": 2,
+			"kind": "threat",
+			"target_ids": [
+				"47016"
+			],
+			"values": {
+				"token": "threat",
+				"amount": -2
+			},
+			"_group": 0
+		}
+	]
+}

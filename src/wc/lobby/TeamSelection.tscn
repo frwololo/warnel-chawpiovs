@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=2]
+[gd_scene load_steps=11 format=2]
 
 [ext_resource path="res://src/wc/lobby/TeamSelection.gd" type="Script" id=1]
 [ext_resource path="res://themes/darktheme/darktheme.theme" type="Theme" id=2]
@@ -6,6 +6,7 @@
 [ext_resource path="res://fonts/Bangers-Regular.ttf" type="DynamicFontData" id=4]
 [ext_resource path="res://themes/darktheme/fonts/Reggae_One/ReggaeOne-Regular.ttf" type="DynamicFontData" id=5]
 [ext_resource path="res://assets/icons/back_hover.png" type="Texture" id=6]
+[ext_resource path="res://assets/icons/back_disabled.png" type="Texture" id=7]
 
 [sub_resource type="DynamicFont" id=4]
 size = 15
@@ -159,6 +160,7 @@ rect_min_size = Vector2( 100, 70 )
 texture_normal = ExtResource( 3 )
 texture_pressed = ExtResource( 6 )
 texture_hover = ExtResource( 6 )
+texture_disabled = ExtResource( 7 )
 texture_focused = ExtResource( 6 )
 expand = true
 stretch_mode = 5

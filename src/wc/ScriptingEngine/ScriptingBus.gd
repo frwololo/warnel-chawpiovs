@@ -273,6 +273,8 @@ func emit_signal_on_stack(signal_name, arg0 = null, arg1 = null):
 	elif signal_name in CFConst.OPTIONAL_SIGNALS:
 		signal_level = get_signal_registered(signal_name)
 		if signal_level == SignalLevel.NONE:
+			#the game log still records it
+			gameData.game_log.record_unemitted_event(signal_name, arg0, arg1)
 			return null
 			
 	var stackEvent:SignalStackScript

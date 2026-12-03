@@ -139,6 +139,8 @@ var forced_status: int = TestStatus.NONE
 var initial_state:Dictionary
 var end_state:Dictionary
 var additional_checks: Array
+#optional: entries the game log must contain (see GameLog.check_expected)
+var expected_log: Array
 var test_conditions: Dictionary
 var actions:Array
 var current_action:int = 0
@@ -459,6 +461,7 @@ func reset_between_tests():
 	initial_state = {}
 	end_state = {}
 	additional_checks = []
+	expected_log = []
 	test_conditions = {}
 	actions = []
 	current_action= 0
@@ -521,6 +524,7 @@ func reset():
 	gameData.theAnnouncer.skip_announcer()
 	Engine.set_target_fps(0)
 	GameRecorder.deactivate()
+	gameData.game_log.save_to_disk = false
 	gameData.disable_desync_recovery()
 		
 	if 1 != cfc.get_network_unique_id():
@@ -1544,6 +1548,12 @@ func check_test_passed(current_gamestate):
 		if !value:
 			failed_reason.append("failed additional check" + JSON.print(check))
 			return false
+
+	if expected_log:
+		var log_error = gameData.game_log.check_expected(expected_log)
+		if log_error:
+			failed_reason.append(log_error + "\n***Game log:\n" + gameData.game_log.dump_text())
+			return false
 	
 	return true
 
@@ -1787,6 +1797,9 @@ remote func initialize_clients_test(details:Dictionary):
 	current_test_file = details["current_test_file"]
 	test_conditions = details["test_conditions"]
 	additional_checks = details.get("additional_checks", [])
+	expected_log = details.get("expected_log", [])
+	if !cfc.is_game_master():
+		gameData.game_log.reset()
 	delta = 0
 	if test_conditions.has("setup"):
 		for card_id in test_conditions["setup"]:
@@ -1919,6 +1932,7 @@ func load_test(test_file)-> bool:
 			return false
 	
 	additional_checks = json_test_data.get("additional_checks", [])
+	expected_log = json_test_data.get("expected_log", [])
 	
 	announce("running test: " + test_file +"\n")	
 	initial_state = json_test_data["init"]
@@ -1937,11 +1951,13 @@ func load_test(test_file)-> bool:
 		"current_test_file" : current_test_file,
 		"test_conditions" : test_conditions,
 		"additional_checks" : additional_checks,
+		"expected_log" : expected_log,
 	}
 	_test_start_ms = OS.get_ticks_msec()
 	_test_start_file = current_test_file
 	_trace = []
 	start_timer("load_game (until all clients loaded)")
+	gameData.game_log.reset()
 	if initial_state.has("scenario"):
 		load_scenario(initial_state)
 	else:

@@ -96,9 +96,9 @@ func grab_scenario_focus():
 		child.grab_focus()	
 		return	
 
-func grab_default_focus():
+func grab_default_focus(skip_mouse = true):
 	#skip on mouse input
-	if gamepadHandler.is_mouse_input():	
+	if skip_mouse and gamepadHandler.is_mouse_input():	
 		return
 		
 	if modular_selection.visible:
@@ -269,6 +269,8 @@ func disable_button(button):
 		return
 		
 	button.disabled = true
+	if button.has_focus():
+		grab_default_focus(false)
 	button.disconnect("mouse_entered", button, "grab_focus")	
 
 func disable_launch_button():

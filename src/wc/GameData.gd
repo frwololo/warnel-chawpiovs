@@ -99,6 +99,9 @@ var current_round :int = 1
 var scenario:ScenarioDeckData
 var phaseContainer: PhaseContainer #reference link to the phaseContainer
 var theStack: GlobalScriptStack
+#what happens in the game, for the live log, the stats and the replay
+const GameLogScript = preload("res://src/wc/log/GameLog.gd")
+var game_log = null
 var testSuite: TestSuite = null
 var theAnnouncer: Announcer = null
 var theGameObserver = null
@@ -176,6 +179,7 @@ func start_game():
 	cfc.LOG("game starting")
 	emit_signal("game_started")
 	GameRecorder.init_game()
+	game_log.start_game()
 	theGameObserver.execute_scripts("setup")
 
 	var piles = cfc.get_tree().get_nodes_in_group("piles")
@@ -212,6 +216,7 @@ func should_hide_viewport_focus():
 func _init():
 	scenario = ScenarioDeckData.new()
 	theStack = GlobalScriptStack.new()
+	game_log = GameLogScript.new()
 	theAnnouncer = Announcer.new()
 	theGameObserver = GameObserver.new()
 	theAudioManager = AudioManager.new()
@@ -251,6 +256,8 @@ func _ready():
 	fileDownloader.connect("file_downloaded", self, "_file_downloaded")
 	
 	self.add_child(theStack) #Stack needs to be in the tree for rpc calls	
+	game_log.setup(theStack)
+	self.add_child(game_log)
 	self.add_child(theAnnouncer)
 	self.add_child(theGameObserver)
 	self.add_child(theAudioManager)
@@ -2876,6 +2883,7 @@ func defeat():
 	#being resolved must finish (see erase_pending_scripts)
 	erase_pending_scripts(testSuite != null)
 
+	game_log.end_game("defeat")
 	if testSuite:
 		_game_over = "testsuite_defeat"
 		get_first_player().tokens.mod_token("defeat",1)
@@ -2892,6 +2900,7 @@ func defeat():
 func victory():
 	erase_pending_scripts(testSuite != null)
 	
+	game_log.end_game("victory")
 	if testSuite:
 		_game_over = "testsuite_victory"
 		get_first_player().tokens.mod_token("victory",1)
@@ -3504,6 +3513,7 @@ func cleanup_post_game():
 	cfc.cancel_pending_stack_rpcs()
 	
 	GameRecorder.finalize_game()
+	game_log.save()
 	
 	if is_instance_valid(_targeting_ongoing):
 		_targeting_ongoing.cancel_targeting()

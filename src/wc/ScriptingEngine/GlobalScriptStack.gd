@@ -235,6 +235,15 @@ func serialize_sceng(sceng, trigger_details):
 	remote_trigger_details["network_prepaid"] =  prepaid_uids
 	remote_trigger_details["network_rng_state"] =  cfc.game_rng.state
 
+	#cards can't go through the network as objects (the other clients get an
+	#EncodedObjectAsID): prev_subjects, set by nested_script and
+	#execute_scripts, are sent as guids (ints, from ask_integer, pass through)
+	var prev_subjects = trigger_details.get("prev_subjects", null)
+	if prev_subjects:
+		remote_trigger_details["prev_subjects"] = guidMaster.array_of_objects_to_guid(prev_subjects, true)
+	#a script task (execute_scripts), useless on the other clients
+	remote_trigger_details.erase("parent_script")
+
 	#convert stack_object and event_object to integers for network
 	#TODO this should be encapsulated somewhere
 	var stack_object = trigger_details.get("stack_object", null)
@@ -985,6 +994,10 @@ func client_create_script(details):
 
 	var trigger_card = guidMaster.get_object_by_guid(trigger_card_uid)
 	var owner_card = guidMaster.get_object_by_guid(_owner_uid)
+
+	var prev_subjects_uids = remote_trigger_details.get("prev_subjects", null)
+	if prev_subjects_uids:
+		remote_trigger_details["prev_subjects"] = guidMaster.array_of_guid_to_objects(prev_subjects_uids, true)
 
 	#retrieve objects from network integers
 	#TODO this should be encapsulated somewhere

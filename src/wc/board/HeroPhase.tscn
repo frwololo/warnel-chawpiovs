@@ -56,7 +56,8 @@ margin_bottom = 40.0
 unique_name_in_owner = true
 margin_bottom = 14.0
 
-[node name="icons" type="GridContainer" parent="HBoxContainer/LeftBoxContainer"]
+[node name="Icons" type="GridContainer" parent="HBoxContainer/LeftBoxContainer"]
+unique_name_in_owner = true
 margin_top = 18.0
 margin_bottom = 18.0
 size_flags_horizontal = 4

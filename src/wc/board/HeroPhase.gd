@@ -34,7 +34,7 @@ var _ping_color = null
 
 #information icons (see InfoIcon.gd), in the "icons" grid
 const InfoIcon = preload("res://src/wc/board/InfoIcon.gd")
-onready var icons_grid: GridContainer = get_node("HBoxContainer/LeftBoxContainer/icons")
+onready var icons_grid: GridContainer = get_node("%Icons")
 var health_icon
 var hand_icon
 
@@ -74,6 +74,11 @@ func _ready():
 		scripting_bus.connect(signal_name, self, "_invalidate_cards_to_check")
 	_update_labels()
 	init_info_icons()
+
+	if gameData.get_team_size() == 1:
+		icons_grid.visible = false
+	else:
+		icons_grid.visible = true
 
 	if hero_index == gameData.first_player_hero_id():
 		first_player.visible = true

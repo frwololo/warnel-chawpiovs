@@ -256,6 +256,7 @@ func enable_button(button):
 		return
 			
 	button.disabled = false
+	button.focus_mode = Control.FOCUS_ALL	
 	button.connect("mouse_entered", button, "grab_focus")
 
 func enable_step2_button():
@@ -269,6 +270,7 @@ func disable_button(button):
 		return
 		
 	button.disabled = true
+	button.focus_mode = Control.FOCUS_NONE	
 	if button.has_focus():
 		grab_default_focus(false)
 	button.disconnect("mouse_entered", button, "grab_focus")	

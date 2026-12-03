@@ -1,0 +1,119 @@
+{
+	"_comments": "Grounded: as an additional cost to change to hero form, spend 2 resources of the same type (Energy + Energy, not Genius)",
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "47001a"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "01094"
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b"
+				}
+			],
+			"deck1": [
+				{
+					"card": "Backflip"
+				}
+			],
+			"identity1": [
+				{
+					"card": "47001b",
+					"tokens": {
+						"__can_change_form": 1
+					}
+				}
+			],
+			"hand1": [
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Genius"
+				},
+			],
+			"others": [
+				{
+					"card": "47023",
+					"owner_hero_id": 0,
+					"host": "47001b"
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "activate",
+			"value": "47001b"
+		},
+		{
+			"type": "choose",
+			"value": "Change Form"
+		},
+		{
+			"type": "select",
+			"value": [
+				"Energy",
+			],
+			"_comments": "Grounded: 2 resources of the same type"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "47001a"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "01094"
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b"
+				}
+			],
+			"deck1": [
+				{
+					"card": "Backflip"
+				}
+			],
+			"identity1": [
+				{
+					"card": "47001a"
+				}
+			],
+			"hand1": [
+				{
+					"card": "Genius"
+				}
+			],
+			"discard1": [
+				{
+					"card": "Energy"
+				},
+			],
+			"others": [
+				{
+					"card": "47023",
+					"owner_hero_id": 0,
+					"host": "47001a"
+				}
+			]
+		}
+	}
+}

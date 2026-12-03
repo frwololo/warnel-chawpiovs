@@ -752,7 +752,37 @@
 				}
 			]
 		},
-		"TODO": "As an additional cost to change to hero form during your turn, spend 2 resources of the same type"
+		"script_alterants": {
+			"board": [
+				{
+					"script": {
+						"manual": {
+							"board": {
+								"Change Form": [
+									{
+										"name": "pay_cost",
+										"cost": {
+											"unc": 2,
+											"type_constraint": "same"
+										},
+										"is_cost": true
+									}
+								]
+							}
+						}
+					},
+					"trigger": "host",
+					"filter_state_trigger": [
+						{
+							"filter_properties": {
+								"type_code": "alter_ego"
+							}
+						}
+					]
+				}
+			]
+		},
+		"_comments": "As an additional cost to change to hero form during your turn, spend 2 resources of the same type: added to the Change Form action of the alter-ego it is attached to (same pattern as Mother's Orders)"
 	},
 	"Hall of Mirrors": {
 		"card_defeated": {

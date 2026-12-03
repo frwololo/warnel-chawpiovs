@@ -1129,7 +1129,7 @@
 						"needs_selection": true,
 						"selection_count": 1,
 						"selection_type": "equal",
-						"selection_optional": true,
+						"selection_optional": false,
 						"src_container": "hand",
 						"dest_container": "discard"
 					}

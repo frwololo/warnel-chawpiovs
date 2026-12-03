@@ -97,7 +97,7 @@ stretch_mode = 7
 
 [node name="Label" type="Label" parent="HBoxContainer/Control"]
 unique_name_in_owner = true
-margin_left = 4.0
+margin_left = -1.0
 margin_top = 10.0
 margin_right = 104.0
 margin_bottom = 30.0

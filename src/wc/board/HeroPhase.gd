@@ -83,6 +83,14 @@ func _ready():
 	get_node("%VerticalHighlights").self_modulate = CFConst.FOCUS_COLOUR_ACTIVE
 	get_node("%HorizontalHighlights").self_modulate = CFConst.FOCUS_COLOUR_ACTIVE
 	compute_focus_neighbors()
+	
+	emphasize_label()
+	
+func emphasize_label():
+	label.add_color_override("font_color_shadow", Color(0, 0, 0, 0.8))
+	label.add_constant_override("shadow_offset_x", 1)
+	label.add_constant_override("shadow_offset_y", 1)
+	#label.add_constant_override("shadow_as_outline", 1)
 
 func _process(_delta):
 	_highlight_refresh_timer -= _delta
@@ -452,7 +460,7 @@ func _update_labels():
 			if (can_hero_pass()):
 				label.text = "PASS"
 			else:
-				label.text = "Finished?"
+				label.text = "End Turn"
 		else:
 			label.text = "Select"
 			if current_state == State.FINISHED:

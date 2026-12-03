@@ -21,6 +21,7 @@ const VisualCue = preload("res://src/wc/visual_cues/VisualCue.gd")
 const CursorCue = preload("res://src/wc/visual_cues/CursorCue.gd")
 const ClickCue = preload("res://src/wc/visual_cues/ClickCue.gd")
 const TargetingCue = preload("res://src/wc/visual_cues/TargetingCue.gd")
+const ChoiceCue = preload("res://src/wc/visual_cues/ChoiceCue.gd")
 
 const KEEPALIVE_MSEC := 1000
 
@@ -55,6 +56,8 @@ func _ready():
 	register_cue(CursorCue.new())
 	register_cue(ClickCue.new())
 	register_cue(TargetingCue.new())
+	if CFConst.SHOW_REMOTE_CHOICES:
+		register_cue(ChoiceCue.new())
 
 func register_cue(cue: VisualCue):
 	cues[cue.cue_type] = cue

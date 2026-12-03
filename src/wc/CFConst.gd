@@ -1285,6 +1285,11 @@ enum AUTO_EXECUTE_MENU {
 }
 
 #TODO other values than OFF break some tests and multiplayer interaction
+#multiplayer: show the other players' SelectionWindow / CardChoices as a
+#small read-only panel next to their hero zone, and mark the candidate cards
+#on the board (src/wc/visual_cues/ChoiceCue.gd)
+const SHOW_REMOTE_CHOICES := true
+
 const AUTO_EXECUTE_ONE_ENTRY_MENU = AUTO_EXECUTE_MENU.OFF # SCRIPTED_ONLY
 
 const ABORT_EARLY_ON_COST_FAILURE = true 

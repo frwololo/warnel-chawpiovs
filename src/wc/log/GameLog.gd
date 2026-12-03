@@ -188,6 +188,10 @@ func _script_execution_ended(stack_object) -> void:
 		var text = stack_object.get_display_text()
 		if text:
 			line["text"] = text
+			#the card's printed text, or the stack's generic
+			#"<shortname>-<script name>" (it starts with the display name)
+			var display_name = stack_object.get_display_name()
+			line["text_is_printed"] = !(display_name and text.begins_with(display_name))
 			changed = true
 	if !line.has("targets"):
 		var targets = []

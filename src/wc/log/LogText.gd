@@ -64,8 +64,8 @@ static func line_text(game_log, entry: Dictionary, options := {}) -> String:
 	if effects:
 		result = _t("{head}: {effects}").format({"head": head, "effects": PoolStringArray(effects).join(", ")})
 	elif entry.has("text") and !kinds.has("played"):
-		#no template: the stack's own text (already BBCode, e.g. [b])
-		result = entry["text"].replace("\n", " ")
+		#no template: the stack's own text
+		result = _stack_text_line(entry, links)
 	if entry["values"].get("cancelled", false):
 		result += " " + _t("(cancelled)")
 	if options.get("icon", false):
@@ -222,6 +222,27 @@ static func targets_name(entry: Dictionary, links := false) -> String:
 	if !parts:
 		return "?"
 	return PoolStringArray(parts).join(", ")
+
+#"{card}: {text} ({targets})". The card and its targets come from the
+#stack object (GameLog keeps them); the stack's text (the card's printed
+#text, already BBCode, e.g. [b]) is not searched for names
+static func _stack_text_line(entry: Dictionary, links: bool) -> String:
+	var card = card_name(entry, "source", links)
+	var text = ""
+	if entry.get("text_is_printed", true):
+		text = entry["text"].replace("\n", " ")
+	else:
+		#"<shortname>-<script name>": the ability's name reads better
+		text = str(entry["values"].get("ability", "")).replace("_", " ")
+	var result = card
+	if text:
+		result = _t("{card}: {text}").format({"card": card, "text": text})
+	#targets other than the card itself
+	var target_ids = entry.get("target_ids", [])
+	var target_guids = entry.get("targets", [])
+	if target_ids and !(target_guids.size() == 1 and target_guids[0] == entry.get("source", "")):
+		result += " (" + targets_name(entry, links) + ")"
+	return result
 
 static func _card_bbcode(name: String, card_id: String, color: String, links: bool) -> String:
 	var text = "[color=" + color + "]" + _escape(name) + "[/color]"

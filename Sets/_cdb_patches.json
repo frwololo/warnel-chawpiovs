@@ -494,10 +494,10 @@
 	},
 	"38013": {
 		"alternate_art": true
-	},		
+	},
 	"38015": {
 		"alternate_art": true
-	},	
+	},
 	"38019": {
 		"text": "Play only if your identity has the [[MUTANT]] trait. Max 1 per player.\n<b>Resource</b>: Exhaust X-Gene → generate a [wild] resource for an identity-specific event.",
 		"real_text": "Play only if your identity has the [[MUTANT]] trait. Max 1 per player.\n<b>Resource</b>: Exhaust X-Gene → generate a [wild] resource for an identity-specific event.",
@@ -679,7 +679,11 @@
 	},
 	"46023": {
 		"alternate_art": true
-	},	
+	},
+	"47009": {
+		"name": "Grand Finale",
+		"real_name": "Grand Finale"
+	},
 	"47020": {
 		"text": "Play only if your identity has the [[MUTANT]] trait. Max 1 per player.\n<b>Resource</b>: Exhaust X-Gene → generate a [wild] resource for an identity-specific event.",
 		"real_text": "Play only if your identity has the [[MUTANT]] trait. Max 1 per player.\n<b>Resource</b>: Exhaust X-Gene → generate a [wild] resource for an identity-specific event.",

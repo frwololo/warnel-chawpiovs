@@ -1,0 +1,133 @@
+{
+	"_comments": "Unlikely Duo with no confused enemy in play: confuse Rhino, then deal 4 damage to a confused enemy (Rhino, just confused). The second target used to be checked before the card was played, so it couldn't be played",
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "47001a"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "01094"
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b",
+					"tokens": {
+						"threat": 3
+					}
+				}
+			],
+			"deck1": [
+				{
+					"card": "Backflip"
+				}
+			],
+			"identity1": [
+				{
+					"card": "47001a"
+				}
+			],
+			"allies1": [
+				{
+					"card": "47002"
+				}
+			],
+			"hand1": [
+				{
+					"card": "Unlikely Duo"
+				},
+				{
+					"card": "Firecracker #47007a"
+				},
+				{
+					"card": "Disguise"
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "play",
+			"value": "Unlikely Duo"
+		},
+		{
+			"type": "select",
+			"value": [
+				"Firecracker #47007a",
+				"Disguise"
+			]
+		},
+		{
+			"type": "target",
+			"value": "01094",
+			"_comments": "confuse"
+		},
+		{
+			"type": "target",
+			"value": "01094",
+			"_comments": "4 damage to a confused enemy"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "47001a"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "01094",
+					"tokens": {
+						"confused": 1,
+						"damage": 4
+					}
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b",
+					"tokens": {
+						"threat": 3
+					}
+				}
+			],
+			"deck1": [
+				{
+					"card": "Backflip"
+				}
+			],
+			"identity1": [
+				{
+					"card": "47001a"
+				}
+			],
+			"allies1": [
+				{
+					"card": "47002"
+				}
+			],
+			"hand1": [],
+			"discard1": [
+				{
+					"card": "Firecracker #47007a"
+				},
+				{
+					"card": "Disguise"
+				},
+				{
+					"card": "Unlikely Duo"
+				}
+			]
+		}
+	}
+}

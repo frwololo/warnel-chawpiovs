@@ -4125,7 +4125,12 @@ func get_nemesis_data(script:ScriptTask):
 
 func reveal_nemesis (script:ScriptTask) -> int:
 	var retcode: int = CFConst.ReturnCode.CHANGED
-	if (costs_dry_run()): #Shouldn't be allowed as a cost?
+	if (costs_dry_run()):
+		#as a cost, it fails if the nemesis minion can't be found, so that
+		#an "is_else" alternative runs (Endgame, Unrelenting Hate: "if you
+		#cannot find it, find an Underling minion")
+		if script.is_cost and !get_nemesis_data(script)["nemesis"]:
+			return CFConst.ReturnCode.FAILED
 		return retcode
 
 	var do_surge = false

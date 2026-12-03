@@ -812,7 +812,7 @@
 			}
 		}
 	},
-	"Grande Finale": {
+	"Grand Finale": {
 		"manual": {
 			"hand": [
 				{
@@ -2147,6 +2147,15 @@
 					"modification": 1,
 					"subject": "an_enemy"
 				},
+				{
+					"name": "sequence",
+					"sequence_ability": "do_unlikely_duo_attack",
+					"_comments": "in a sequence: the confused enemy is chosen after the first effect, so it can be the one just confused"
+				}
+			]
+		},
+		"do_unlikely_duo_attack": {
+			"all": [
 				{
 					"name": "attack",
 					"amount": 4,

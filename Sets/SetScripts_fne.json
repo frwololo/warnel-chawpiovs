@@ -158,7 +158,7 @@
 					"token_name": "tough",
 					"modification": 1,
 					"subject": "villain",
-					"is_cost": true,
+					"is_cost": true
 				}
 			]
 		},
@@ -1113,8 +1113,8 @@
 		},
 		"interrupt": {
 			"event_name": [
-				"attack",
-				"thwart"
+				"attack_started",
+				"thwart_started"
 			],
 			"trigger": "host",
 			"board": [
@@ -1129,7 +1129,6 @@
 					"subject": "self"
 				}
 			],
-			"_comments": "pattern from Tangled Up"
 		}
 	},
 	"Beetle": {
@@ -3619,6 +3618,7 @@
 					{
 						"name": "reveal_nemesis",
 						"subject": "my_identity",
+						"src_container": "find",
 						"is_cost": true
 					},
 					{
@@ -7120,6 +7120,11 @@
 		}
 	},
 	"Public Support #60163a": {
+		"additional_cards_set_aside": [
+			{
+				"card": "Public Support #60163b"
+			},
+		],	
 		"response_card_dies": {
 			"display_section": "forced response",
 			"filter_state_trigger": [
@@ -7164,6 +7169,7 @@
 	},
 	"Public Support #60163b": {
 		"response_card_dies": {
+			"display_section": "forced response",
 			"filter_state_trigger": [
 				"minion"
 			],
@@ -7178,19 +7184,23 @@
 		},
 		"interrupt_draw_boost_card": {
 			"filter_state_trigger": "group_enemies",
+			"is_optional_board": true,
+			"display_section": "interrupt",
 			"board": [
-				{
-					"name": "prevent",
-					"subject": "interrupted_event"
-				},
 				{
 					"name": "mod_tokens",
 					"token_name": "support",
 					"modification": "1p",
 					"is_inverted": true,
-					"subject": "self"
+					"subject": "self",
+					"is_cost": true
+				},
+				{
+					"name": "prevent",
+					"subject": "interrupted_event"
 				}
-			]
+			],
+			"_comments": "Interrupt (optional): instead of an enemy being given a facedown boost card, remove 1 per hero support counters, as a cost (not offered without enough counters)"
 		}
 	},
 	"Purple Man - 1": {
@@ -10203,6 +10213,7 @@
 						{
 							"name": "reveal_nemesis",
 							"subject": "my_identity",
+							"src_container": "find",
 							"is_cost": true
 						},
 						{

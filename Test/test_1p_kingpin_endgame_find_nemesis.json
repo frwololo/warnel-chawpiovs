@@ -1,0 +1,238 @@
+{
+	"_comments": "Endgame 2A finds the nemesis minion anywhere (find)",
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "47001a"
+				}
+			}
+		],
+		"board": {
+			"discard_villain": [
+				{
+					"card": "Nanny #47024",
+					"owner_hero_id": 0
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Hard as Marble #60196",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Advance",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Hydra Mercenary",
+					"owner_hero_id": 0
+				}
+			],
+			"villain": [
+				{
+					"card": "Kingpin - A1 #60159a",
+					"owner_hero_id": 0
+				}
+			],
+			"schemes": [
+				{
+					"card": "The King's Gambit - 1B #60161b",
+					"owner_hero_id": 0,
+					"tokens": {
+						"threat": 4
+					},
+					"script_variables": {
+						"my_stored_integer": 23
+					}
+				}
+			],
+			"villain_misc": [
+				{
+					"card": "Public Support #60163a",
+					"owner_hero_id": 0,
+					"tokens": {
+						"support": 3
+					}
+				}
+			],
+			"victory_display": [],
+			"set_aside": [
+				{
+					"card": "Jubilee #47001a",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Naughty Children #47025",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "\"Lost\" Child #47027",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "\"Lost\" Child #47027",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Kingpin - B1 #60160a",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Endgame - 2A #60162a",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Endgame - 2B #60162b",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Public Support #60163b",
+						"owner_hero_id": 0
+				},				
+			],
+			"removed_from_game": [
+				{
+					"card": "The King's Gambit - 1A #60161a",
+					"owner_hero_id": 0
+				}
+			],
+			"deck1": [
+				{
+					"card": "Grand Finale",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Plasmoid Energy",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Flash of Light",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Firecracker",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Blinding Flash",
+					"owner_hero_id": 1
+				}
+			],
+			"discard1": [],
+			"enemies1": [
+				{
+					"card": "The Clown #60201",
+					"owner_hero_id": 0,
+					"tokens": {
+						"damage": 5
+					}
+				}
+			],
+			"identity1": [
+				{
+					"card": "Jubilee #47001a",
+					"owner_hero_id": 1,
+					"tokens": {
+						"__can_change_form": 1
+					}
+				}
+			],
+			"allies1": [],
+			"upgrade_support1": [],
+			"hand1": [
+				{
+					"card": "Disguise #47013",
+					"owner_hero_id": 1
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "activate",
+			"value": "Jubilee #47001a"
+		},
+		{
+			"type": "choose",
+			"value": "Attack"
+		},
+		{
+			"type": "target",
+			"value": "The Clown #60201",
+			"_comments": "defeated: Public Support gets its 4th support counter"
+		},
+		{
+			"type": "next_phase",
+			"value": 1
+		},
+		{
+			"type": "select",
+			"value": "cancel",
+			"_comments": "end of turn: don't discard"
+		},
+		{
+			"type": "select",
+			"value": "cancel",
+			"_comments": "undefended attack against kingpin"
+		},
+		{
+			"type": "activate",
+			"value": "Public Support #60163b",
+			"_comments": "prevent boost"
+		},
+		{
+			"type": "select",
+			"value": "cancel",
+			"_comments": "undefended attack against nanny"
+		},
+		{
+			"type": "other",
+			"value": "wait_for_player_turn"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "47001a"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Kingpin - A2 #60159b",
+					"owner_hero_id": 0
+				}
+			],
+			"schemes": [
+				{
+					"card": "Endgame - 2B #60162b",
+					"owner_hero_id": 0
+				}
+			],
+			"villain_misc": [
+				{
+					"card": "Public Support #60163b",
+					"owner_hero_id": 0,
+					"tokens": {"support": 3}
+				}
+			],
+			"enemies1": [
+				{
+					"card": "Nanny #47024",
+					"owner_hero_id": 0
+				}
+			],
+			"identity1": [
+				{
+					"card": "Jubilee #47001a",
+					"owner_hero_id": 1
+				}
+			],
+		}
+	}
+}

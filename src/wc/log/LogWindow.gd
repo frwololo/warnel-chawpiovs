@@ -27,7 +27,10 @@ var _rebuild_in := 0.0
 var _hover_meta := ""
 var _hover_origin := Vector2.ZERO
 var _hover_reach := Vector2.ZERO
-
+#seconds the mouse has been on the name: like elsewhere, the preview only
+#shows after WAIT_BEFORE_PREVIEW
+var _hover_time := 0.0
+var WAIT_BEFORE_PREVIEW = 0.0 
 func _ready():
 	rect_min_size = SIZE
 	rect_size = SIZE
@@ -79,7 +82,7 @@ func _on_log_changed(_entry):
 	_dirty = true
 
 func _process(delta: float):
-	_update_preview()
+	_update_preview(delta)
 	if !_dirty or !is_visible_in_tree():
 		return
 	_rebuild_in -= delta
@@ -166,19 +169,36 @@ func _on_meta_hover_started(meta):
 		_hover_meta = ""
 		return
 	_hover_meta = card_id
+	_hover_time = 0.0
 	_hover_origin = _label.get_local_mouse_position()
 	#the start point is somewhere on the name: the name is within its
 	#width left or right, and a line up or down
 	var font = _label.get_font("normal_font")
 	_hover_reach = Vector2(font.get_string_size(name).x,
 			max(font.get_height(), LogText.ICON_SIZE))
-	WCUtils.show_preview(card_id, preview)
+	_load_preview(card_id)
 	WCUtils.large_card_preview_offset(preview, self)
+
+#WCUtils.show_preview without its delayed "visible = true": that one would
+#show the preview again after the mouse left the name. Visibility is
+#_update_preview's job
+func _load_preview(card_id: String):
+	var image = WCUtils.load_img(cfc.get_img_filename(card_id))
+	if !image:
+		preview.texture = null
+		return
+	var texture = ImageTexture.new()
+	texture.create_from_image(image)
+	preview.texture = texture
+	preview.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	preview.self_modulate = Color(1, 1, 1)
+	preview.rect_rotation = 90 if cfc.get_card_by_id(card_id).get("_horizontal", false) else 0
+	preview.rect_size = WCUtils.PREVIEW_CARD_SIZE
 
 func _on_mouse_exited_log():
 	_hover_meta = ""
 
-func _update_preview():
+func _update_preview(delta: float):
 	if !is_instance_valid(preview):
 		return
 	var show = _hover_meta != "" and is_visible_in_tree()
@@ -190,4 +210,7 @@ func _update_preview():
 		if !show:
 			#off the name: a new hover is needed
 			_hover_meta = ""
+	if show:
+		_hover_time += delta
+		show = _hover_time >= WAIT_BEFORE_PREVIEW and preview.texture != null
 	preview.visible = show

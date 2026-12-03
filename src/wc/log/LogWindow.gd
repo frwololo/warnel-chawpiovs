@@ -18,10 +18,11 @@ var _label: RichTextLabel
 var _dirty := false
 var _rebuild_in := 0.0
 
-#the card name under the mouse, as the RichTextLabel reports it. Its
-#meta_hover_ended is not reliable (it misses some exits, and the space
-#after the last word of a line still counts as that word), so the preview
-#is also checked against where the hover started (see _process)
+#the card name under the mouse. The RichTextLabel's meta_hover_ended is
+#not reliable (it comes while the mouse is still on the name, and misses
+#some exits), so it is not used: the preview shows while the mouse stays
+#within a name's width and a line's height of where the hover started,
+#and inside the log
 var _hover_meta := ""
 var _hover_origin := Vector2.ZERO
 var _hover_reach := Vector2.ZERO
@@ -52,8 +53,7 @@ func _ready():
 	_label.selection_enabled = false
 	_label.size_flags_vertical = SIZE_EXPAND_FILL
 	_label.connect("meta_hover_started", self, "_on_meta_hover_started")
-	_label.connect("meta_hover_ended", self, "_on_meta_hover_ended")
-	_label.connect("mouse_exited", self, "_on_meta_hover_ended", [null])
+	_label.connect("mouse_exited", self, "_on_mouse_exited_log")
 	vbox.add_child(_label)
 
 	var game_log = gameData.game_log
@@ -136,22 +136,24 @@ func _on_meta_hover_started(meta):
 	if !text.begins_with("card:"):
 		_hover_meta = ""
 		return
-	var card_id = text.substr(5)
-	var card_data = cfc.get_card_by_id(card_id)
-	if !card_data or cfc.get_setting("disable_card_images"):
+	#"card:<id>|<name>"
+	var parts = text.substr(5).split("|", true, 1)
+	var card_id = parts[0]
+	var name = parts[1] if parts.size() > 1 else card_id
+	if !cfc.get_card_by_id(card_id) or cfc.get_setting("disable_card_images"):
 		_hover_meta = ""
 		return
 	_hover_meta = card_id
 	_hover_origin = _label.get_local_mouse_position()
-	#the mouse is somewhere on the name: it is off it once it went further
-	#than the name's width, or half a line up or down
+	#the start point is somewhere on the name: the name is within its
+	#width left or right, and a line up or down
 	var font = _label.get_font("normal_font")
-	var name = str(card_data.get("name", card_id))
-	_hover_reach = Vector2(font.get_string_size(name).x, font.get_height() * 0.6)
+	_hover_reach = Vector2(font.get_string_size(name).x,
+			max(font.get_height(), LogText.ICON_SIZE))
 	WCUtils.show_preview(card_id, preview)
 	WCUtils.large_card_preview_offset(preview, self)
 
-func _on_meta_hover_ended(_meta):
+func _on_mouse_exited_log():
 	_hover_meta = ""
 
 func _update_preview():
@@ -163,4 +165,7 @@ func _update_preview():
 		show = Rect2(Vector2.ZERO, _label.rect_size).has_point(mouse) \
 				and abs(mouse.x - _hover_origin.x) <= _hover_reach.x \
 				and abs(mouse.y - _hover_origin.y) <= _hover_reach.y
+		if !show:
+			#off the name: a new hover is needed
+			_hover_meta = ""
 	preview.visible = show

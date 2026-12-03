@@ -41,10 +41,20 @@ static func line_text(game_log, entry: Dictionary, options := {}) -> String:
 	var links = options.get("links", false)
 	var effects = []
 	var kinds = {}
-	for child in game_log.get_children_of(entry["seq"]):
+	var children = game_log.get_children_of(entry["seq"])
+	#a thwart says who removed the threat: the threat token change on the
+	#same scheme is not repeated
+	var thwarted = {}
+	for child in children:
+		if child["level"] == 2 and child["kind"] == "thwart":
+			thwarted[str(child.get("target_ids", []))] = true
+	for child in children:
 		if child["level"] != 2:
 			continue
 		kinds[child["kind"]] = true
+		if child["kind"] == "threat" and int(child["values"].get("amount", 0)) < 0 \
+				and thwarted.has(str(child.get("target_ids", []))):
+			continue
 		var text = effect_text(child, links)
 		if text and !(text in effects):
 			effects.append(text)
@@ -54,8 +64,8 @@ static func line_text(game_log, entry: Dictionary, options := {}) -> String:
 	if effects:
 		result = _t("{head}: {effects}").format({"head": head, "effects": PoolStringArray(effects).join(", ")})
 	elif entry.has("text") and !kinds.has("played"):
-		#no template: the stack's own text
-		result = _escape(entry["text"].replace("\n", " "))
+		#no template: the stack's own text (already BBCode, e.g. [b])
+		result = entry["text"].replace("\n", " ")
 	if entry["values"].get("cancelled", false):
 		result += " " + _t("(cancelled)")
 	if options.get("icon", false):
@@ -92,7 +102,19 @@ static func effect_text(entry: Dictionary, links := false) -> String:
 	var source = card_name(entry, "source", links)
 	match entry["kind"]:
 		"damage":
-			return _t("{amount} damage to {target}").format({"amount": values.get("amount", 0), "target": target})
+			var text = _t("{amount} damage to {target}").format({"amount": values.get("amount", 0), "target": target})
+			if values.get("basic_power", false):
+				text += " " + _t("(basic attack)")
+			if values.get("consequential", false):
+				text += " " + _t("(consequential damage)")
+			if values.get("retaliate", false):
+				text += " " + _t("(retaliate)")
+			return text
+		"thwart":
+			var text = _t("{amount} threat removed from {target}").format({"amount": values.get("amount_removed", 0), "target": target})
+			if values.get("basic_power", false):
+				text += " " + _t("(basic thwart)")
+			return text
 		"heal":
 			return _t("{target} healed {amount}").format({"amount": values.get("amount", 0), "target": target})
 		"threat":
@@ -115,7 +137,7 @@ static func effect_text(entry: Dictionary, links := false) -> String:
 			return _t("prevented by {card}").format({"card": source})
 		"revealed":
 			return _t("{card} revealed").format({"card": source})
-	#played, attack, thwart, enemy_attack, enemy_scheme: part of the head,
+	#played, attack, enemy_attack, enemy_scheme: part of the head,
 	#or the same as the damage / threat entries
 	return ""
 
@@ -204,7 +226,8 @@ static func targets_name(entry: Dictionary, links := false) -> String:
 static func _card_bbcode(name: String, card_id: String, color: String, links: bool) -> String:
 	var text = "[color=" + color + "]" + _escape(name) + "[/color]"
 	if links and card_id:
-		text = "[url=card:" + card_id + "]" + text + "[/url]"
+		#the name too: the log window measures it for the preview
+		text = "[url=card:" + card_id + "|" + name.replace("]", "") + "]" + text + "[/url]"
 	return text
 
 static func _escape(text: String) -> String:

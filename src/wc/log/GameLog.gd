@@ -81,6 +81,9 @@ var _line_opener_uid := {} #line seq -> stack_uid of the script that opened it
 var _line_cards := {} #line seq -> card of that line
 var _executing := [] #stack objects being executed, innermost last
 var _logged_signals := {} #SignalStackScripts already logged when added
+#basic_thwart_happened comes just before its thwart_happened:
+#"<thwarter guid>/<target guid>" of the basic thwarts not logged yet
+var _basic_thwarts := {}
 
 func setup(stack) -> void:
 	_stack = stack
@@ -301,12 +304,13 @@ func _clear_group() -> void:
 	_line_cards = {}
 	_executing = []
 	_logged_signals = {}
+	_basic_thwarts = {}
 
 #
 # Events
 #
 
-#returns true if the event made an entry
+#returns true if the event was handled (usually: it made an entry)
 func _record_event(trigger: String, card, details: Dictionary) -> bool:
 	var entry = null
 	match trigger:
@@ -319,8 +323,13 @@ func _record_event(trigger: String, card, details: Dictionary) -> bool:
 				entry["values"]["via_id"] = via.canonical_id
 			_set_targets(entry, [card])
 			entry["values"]["amount"] = int(details.get("amount", 0))
-			if "attack" in _string_tags(details):
+			var damage_tags = _string_tags(details)
+			if "attack" in damage_tags:
 				_add_tag(entry, "attack")
+			#what kind of damage, for the display
+			for flag in [["basic power", "basic_power"], ["consequential_damage", "consequential"], ["retaliate", "retaliate"]]:
+				if flag[0] in damage_tags:
+					entry["values"][flag[1]] = true
 		"card_token_modified":
 			var token = str(details.get(SP.TRIGGER_TOKEN_NAME, ""))
 			var amount = int(details.get("amount", 0))
@@ -337,12 +346,20 @@ func _record_event(trigger: String, card, details: Dictionary) -> bool:
 			else:
 				return false
 			_set_targets(entry, [card])
+		"basic_thwart_happened":
+			_basic_thwarts[_thwart_key(details.get("source", card), details.get("target"))] = true
+			#handled (no entry): not again when the stacked signal runs
+			return true
 		"thwart_happened":
 			entry = _new_effect("thwart", ["thwart"])
 			_set_source(entry, details.get("source", card))
 			_set_targets(entry, [details.get("target")])
 			entry["values"]["amount"] = int(details.get("amount", 0))
 			entry["values"]["amount_removed"] = int(details.get("amount_removed", 0))
+			var key = _thwart_key(details.get("source", card), details.get("target"))
+			if _basic_thwarts.has(key):
+				_basic_thwarts.erase(key)
+				entry["values"]["basic_power"] = true
 		"attack_happened":
 			entry = _new_effect("attack", ["attack"])
 			_set_source(entry, details.get("attacker", card))
@@ -484,6 +501,11 @@ func _set_targets(entry: Dictionary, cards: Array) -> void:
 	entry["targets"] = guids
 	entry["target_ids"] = ids
 	entry["target_names"] = names
+
+func _thwart_key(thwarter, target) -> String:
+	var thwarter_guid = guidMaster.get_guid(thwarter) if _is_card(thwarter) else ""
+	var target_guid = guidMaster.get_guid(target) if _is_card(target) else ""
+	return str(thwarter_guid) + "/" + str(target_guid)
 
 func _add_tag(entry: Dictionary, tag: String) -> void:
 	if !(tag in entry["tags"]):

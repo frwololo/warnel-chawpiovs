@@ -3,6 +3,7 @@
 #The live game log on the board (created by Board.gd):
 # - LogTicker: the last lines, right side of the screen. It stays behind
 #   the stack announces (StackEventDisplay) and the cards that pop up.
+#   Keep this node an early child of the board (see _ready).
 # - LogWindow: the whole log. A "LOG" tab on the right edge of the screen
 #   (or the L key) slides it in and out, like the PhaseBar's button.
 #Both only read gameData.game_log. Settings: "log_ticker" (on/off),
@@ -40,10 +41,12 @@ var is_open := false
 func _ready():
 	var theme = load(THEME_PATH)
 
-	#the ticker is below the stack announces (StackEventDisplay sets itself
-	#to Z_INDEX_BOARD_CARDS_ABOVE)
+	#the ticker is below the stack announces: a StackEventDisplay can go
+	#down to z 0 (when it waits for the OK button). At the same z, what
+	#is added to the board later is drawn on top, and the announces are
+	#added long after this node
 	var ticker_layer = Node2D.new()
-	ticker_layer.z_index = CFConst.Z_INDEX_BOARD_CARDS_ABOVE - 1
+	ticker_layer.z_index = 0
 	add_child(ticker_layer)
 	ticker = LogTicker.new()
 	ticker.theme = theme

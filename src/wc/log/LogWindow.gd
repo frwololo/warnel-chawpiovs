@@ -15,6 +15,7 @@ const REBUILD_DELAY := 0.3
 var preview: TextureRect = null
 
 var _label: RichTextLabel
+var _live_checkbox: CheckBox
 var _dirty := false
 var _rebuild_in := 0.0
 
@@ -43,9 +44,21 @@ func _ready():
 	var vbox = VBoxContainer.new()
 	add_child(vbox)
 
+	var header = HBoxContainer.new()
+	vbox.add_child(header)
+
 	var title = Label.new()
 	title.text = tr("Game log")
-	vbox.add_child(title)
+	title.size_flags_horizontal = SIZE_EXPAND_FILL
+	header.add_child(title)
+
+	#the "log_ticker" setting
+	_live_checkbox = CheckBox.new()
+	_live_checkbox.text = tr("Show live logs")
+	_live_checkbox.focus_mode = FOCUS_NONE
+	_live_checkbox.connect("toggled", self, "_on_live_toggled")
+	header.add_child(_live_checkbox)
+	_sync_live_checkbox()
 
 	_label = RichTextLabel.new()
 	_label.bbcode_enabled = true
@@ -73,7 +86,16 @@ func _process(delta: float):
 	if _rebuild_in <= 0:
 		rebuild()
 
+#the setting can also change in the options menu
+func _sync_live_checkbox():
+	var value = cfc.get_setting("log_ticker")
+	_live_checkbox.set_pressed_no_signal(!(typeof(value) == TYPE_BOOL and !value))
+
+func _on_live_toggled(pressed: bool):
+	cfc.set_setting("log_ticker", pressed)
+
 func rebuild():
+	_sync_live_checkbox()
 	_dirty = false
 	_rebuild_in = REBUILD_DELAY
 	var scrollbar = _label.get_v_scroll()

@@ -3246,8 +3246,11 @@ func remove_threat(modification: int, script = null) -> int:
 	
 	var bypass_crisis = action_owner.get_property("bypass_crisis", 0, true) if action_owner else 0
 	bypass_crisis = bypass_crisis or (script and script.has_tag("bypass_crisis"))
-	#Crisis special case: can't remove threat from main scheme
-	if "main_scheme" == properties.get("type_code", "false"):
+	#Crisis special case: player cards can't remove threat from main scheme.
+	#Abilities on encounter cards are not affected (The King's Gambit's own
+	#Hero Action removes threat from itself)
+	var from_encounter_card = script and is_instance_valid(script.owner) and !script.owner.is_player_card()
+	if "main_scheme" == properties.get("type_code", "false") and !from_encounter_card:
 		var all_cards:Array = cfc.NMAP.board.get_all_cards()
 		#some main schemes such as countdown to oblivion give themselves crisis,
 		#so it's ok to include the card itself in there

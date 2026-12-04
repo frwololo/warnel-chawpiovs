@@ -5294,7 +5294,8 @@
 						"subject_count": "all",
 						"dest_container": "hand",
 						"selection_count": 1,
-						"needs_selection": true
+						"needs_selection": true,
+						"selection_type": "equal",
 					}
 				]
 			}

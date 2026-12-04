@@ -132,8 +132,7 @@ func hint (text, color, details = {}):
 	_hint_control.rect_position = Vector2(pos_x, pos_y)
 	#a card in a pile may not be processing (_process_card_state): the hint
 	#animates in _process, processing stops again once the hints are done
-	if CFConst.PERFORMANCE_HACKS and !is_processing():
-		set_process_recursive(true)
+	wake_processing()
 
 func add_extra_script(script_definition, allowed_hero_id = 0):
 	extra_script_uid+= 1
@@ -1443,6 +1442,7 @@ func set_state(value: int) -> void:
 	
 	state = value
 	if prev_state != state:					
+		wake_processing()
 		emit_signal("state_changed", self, prev_state, state)
 		
 		#TODO hack refreshing cost if we hover the card, because sometimes cost gets incorrectly stuck
@@ -1710,6 +1710,26 @@ func reattach_removed_nodes():
 			self.add_child(node)
 
 	_unused_nodes_detached = false
+
+#Cards in a pile stop processing once their state and shadow are up to date
+#(PERFORMANCE_HACKS): with 4 heroes, decks and discard piles are most of
+#the cards, and each cost ~25 us per frame just to find out that nothing
+#changed. Not while a hint animates on it, nor a card that can be played
+#from its pile (ghost card).
+#They are woken up (wake_processing) when they move, change state, are
+#viewed or turned, get a ghost card, get a hint, and when the cards around
+#them in their pile change (Pile.check_top_card: the shadows of the top
+#and bottom cards depend on the pile)
+func _can_sleep_in_pile() -> bool:
+	if !CFConst.PERFORMANCE_HACKS:
+		return false
+	if state != CardState.IN_PILE or hints:
+		return false
+	return !is_playable_card_state()
+
+func wake_processing():
+	if CFConst.PERFORMANCE_HACKS and !is_processing():
+		set_process_recursive(true)
 
 func set_process_recursive(value, node = self):
 	if node.has_method("set_process"):
@@ -3477,21 +3497,6 @@ func _process_card_state() -> void:
 	#if state hasn't changed and we're on a low fps machine,
 	#reduce calls to this function
 	if _cached_state == state:
-		if CFConst.PERFORMANCE_HACKS:
-			#hints animate in this card's _process and delete themselves
-			#at the end of their animation: processing stops once they are
-			#done, or they stayed frozen on the card in its pile
-			if state in [CardState.IN_PILE] and !hints:
-				if _controller_hero_id: 
-					if _controller_hero_id != gameData.get_current_local_hero_id():
-						set_process_recursive(false)
-						_state_skipped_this_frame = true
-						return
-				else:
-					if get_parent().name.to_lower() in ["set_aside", "removed_from_game", "tmp_pile1", "tmp_pile2" , "tmp_pile3"  ]:
-						set_process_recursive(false)
-						_state_skipped_this_frame = true
-						return		
 		#low fps: the state (and the shadow, which depends on it) is
 		#processed one frame out of 10
 		if cfc.throttle_process_for_performance():
@@ -3501,6 +3506,10 @@ func _process_card_state() -> void:
 	var signature = _get_state_signature() if _cached_state == state else null
 	if signature != null and signature == _state_signature:
 		_state_skipped_this_frame = true
+		#a pile card whose state and shadow are up to date has nothing to
+		#do until something changes for it: wake_processing()
+		if _can_sleep_in_pile():
+			set_process_recursive(false)
 		return
 	_state_signature = signature
 
@@ -4260,6 +4269,8 @@ func set_is_faceup(
 	var _before = is_faceup			
 	var retcode = .set_is_faceup(value, instant, check, tags)
 	var _after = is_faceup
+	if _before != _after:
+		wake_processing()
 	
 #issues with facedown cards if I do this?	
 #	if _before == _after:
@@ -4429,6 +4440,14 @@ func get_instance_runtime_scripts(trigger:String = "", filters:={}) -> Dictionar
 
 func set_ghost_card(card):
 	_ghost_card = card
+	#playable from its pile now: its highlight has to be refreshed
+	wake_processing()
+
+#a viewed card in a pile is shown faceup (IN_PILE / VIEWED_IN_PILE)
+func set_is_viewed(value: bool) -> int:
+	var retcode = .set_is_viewed(value)
+	wake_processing()
+	return retcode
 
 func get_ghost_card():
 	if is_instance_valid(_ghost_card):

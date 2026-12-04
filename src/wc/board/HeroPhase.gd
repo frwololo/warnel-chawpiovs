@@ -43,6 +43,8 @@ var hand_icon
 const HIGHLIGHT_REFRESH_DELAY := 0.2
 var _highlight_refresh_timer := 0.0
 var _highlight_on := false
+#gameData.auto_gui_activity_ongoing(), refreshed with the highlight
+var _auto_gui_activity := false
 #last "nothing left to do" answer, kept while some cards' cost checks
 #are not known yet (they are refreshed over several frames)
 var _nothing_left_to_do := false
@@ -136,6 +138,11 @@ func _process(_delta):
 		_highlight_on = should_highlight()
 		update_label_hover()
 		update_info_icons()
+		#cards moving on the board grey the badge out. Checked here, not
+		#every frame: the check looks at every card in play, in the hands
+		#and in the piles (~0.6 ms), and HeroPhase was the one paying for
+		#it on most frames
+		_auto_gui_activity = gameData.auto_gui_activity_ongoing()
 	selected.visible = _highlight_on
 	
 	var network_owner = gameData.get_network_id_by_hero_id(hero_index)
@@ -183,7 +190,7 @@ func _process(_delta):
 			hero_texture = color_tex
 
 	#automated gui activity overrides previous decision
-	if gameData.auto_gui_activity_ongoing():
+	if _auto_gui_activity:
 		hero_texture = grayscale_tex
 
 

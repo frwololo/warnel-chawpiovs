@@ -268,11 +268,27 @@ func add_child(node, _legible_unique_name=false) -> void:
 		_slot_card_into_popup(node)
 
 func check_top_card(last_checked):
+	_wake_edge_cards()
 	var top_card = get_top_card()
 	if last_checked != top_card:
 		if emit_pile_activity:
 			scripting_bus.emit_signal_on_stack("pile_top_card_changed", top_card, {"pile_name" : self.name.to_lower(), "before": last_checked, "after": top_card} )
 	
+
+#Cards in a pile may stop processing (see wc CardTemplate.wake_processing).
+#The shadows of the top cards and of the bottom card depend on the pile's
+#content: they are woken up whenever it changes
+func _wake_edge_cards():
+	var cards = get_all_cards(false)
+	if !cards:
+		return
+	var edges = [cards[0], cards[-1]]
+	if cards.size() > 1:
+		edges.append(cards[1])
+		edges.append(cards[-2])
+	for card in edges:
+		if card.has_method("wake_processing"):
+			card.wake_processing()
 
 # Overrides the function which removed chilren nodes so that it detects
 # when a Card class is removed. In that case it also shows

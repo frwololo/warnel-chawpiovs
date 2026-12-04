@@ -19,6 +19,8 @@
 #closes once the stack is empty and idle.
 extends Node
 
+const GameSummary = preload("res://src/wc/log/GameSummary.gd")
+
 signal entry_added(entry)
 #a line got more information after it was added (its targets, its text,
 #"played", "cancelled")
@@ -67,6 +69,8 @@ var save_to_disk := true
 
 var entries := []
 var meta := {}
+#a rollback is reloading the game: start_game() keeps the log
+var _continuing := false
 #seq -> seqs of the entries whose parent it is
 var _children := {}
 var _seq := 0
@@ -94,6 +98,7 @@ func setup(stack) -> void:
 	scripting_bus.connect("stack_event_deleted", self, "_stack_event_deleted")
 
 func reset() -> void:
+	_continuing = false
 	entries = []
 	_children = {}
 	_seq = 0
@@ -109,6 +114,11 @@ func reset() -> void:
 	emit_signal("log_reset")
 
 func start_game() -> void:
+	#a rollback reloads the game (GameData.remote_load_gamedata), and the
+	#reload ends here: it is the same game, the log goes on
+	if _continuing:
+		_continuing = false
+		return
 	reset()
 	var heroes = []
 	for i in gameData.get_team_size():
@@ -121,26 +131,102 @@ func start_game() -> void:
 		meta["villain"] = villain.canonical_id
 	var entry = _new_entry(LEVEL.MILESTONE, "game_started")
 	entry["values"]["round"] = gameData.current_round
+	entry["values"]["snapshot"] = snapshot()
 	_add(entry)
 
-func end_game(result: String) -> void:
+#result: "victory" or "defeat". cause: why (CAUSES), and the card it came
+#from if any (a card effect)
+func end_game(result: String, cause := "", cause_card = null) -> void:
 	if meta.has("result"):
 		return
 	var entry = _new_entry(LEVEL.MILESTONE, "game_over")
 	entry["values"]["result"] = result
+	if cause:
+		entry["values"]["cause"] = cause
+	_set_source(entry, cause_card)
+	entry["values"]["snapshot"] = snapshot()
 	_add(entry)
 	meta["result"] = result
+	meta["cause"] = cause
 	meta["rounds"] = gameData.current_round
+	meta["duration_msec"] = OS.get_ticks_msec() - _start_msec
+	#the end of game summary goes with the log (and later the history)
+	meta["summary"] = GameSummary.build(self, _hero_info())
 	save()
+
+#why a game ended (end_game)
+const CAUSES := {
+	"villain_defeated": "the villain was defeated",
+	"scheme_completed": "the main scheme was completed",
+	"heroes_defeated": "a hero was defeated",
+	"card_effect": "a card effect",
+}
+
+#the state of the game, for the timeline of the end of game summary: kept
+#on the game_started, round_started and game_over milestones
+func snapshot() -> Dictionary:
+	var result = {"heroes": {}}
+	var villain = gameData.get_villain()
+	if _is_card(villain):
+		result["villain"] = {
+			"id": villain.canonical_id,
+			"name": villain.canonical_name,
+			"health": _health_left(villain),
+			"max_health": int(villain.get_property("health", 0, true)),
+		}
+	var threat = 0
+	var threshold = 0
+	var scheme_names = []
+	for scheme in gameData.find_main_schemes():
+		if !_is_card(scheme):
+			continue
+		threat += int(scheme.get_current_threat())
+		threshold += int(scheme.get_property("threat", 0, true))
+		scheme_names.append(scheme.canonical_name)
+	if scheme_names:
+		result["scheme"] = {"name": PoolStringArray(scheme_names).join(", "), "threat": threat, "threshold": threshold}
+	for i in gameData.get_team_size():
+		var hero_id = i + 1
+		var identity = gameData.get_identity_card(hero_id)
+		if !_is_card(identity):
+			continue
+		var hero = {
+			"health": _health_left(identity),
+			"max_health": int(identity.get_property("health", 0, true)),
+			"form": identity.get_property("type_code", ""),
+		}
+		var hand_name = "hand" + str(hero_id)
+		if cfc.NMAP.has(hand_name):
+			hero["hand"] = cfc.NMAP[hand_name].get_card_count()
+		#JSON keys are strings
+		result["heroes"][str(hero_id)] = hero
+	return result
+
+#{"<hero id>": {"name", "hero_code"}}: names and portraits for the summary
+func _hero_info() -> Dictionary:
+	var result = {}
+	for i in gameData.get_team_size():
+		var hero_id = i + 1
+		var info = {"name": gameData.get_hero_name(hero_id)}
+		var member = gameData.get_team_member(hero_id)
+		if typeof(member) == TYPE_DICTIONARY and member.get("hero_data"):
+			info["hero_code"] = member["hero_data"].get_hero_id()
+		result[str(hero_id)] = info
+	return result
+
+func _health_left(card) -> int:
+	var damage = card.tokens.get_token_count("damage") if card.tokens else 0
+	return int(max(0, int(card.get_property("health", 0, true)) - damage))
 
 #a player decision (GameRecorder): play, activate, select, target, choose,
 #pass, next_phase
-func add_decision(type: String, value, comment := "") -> void:
+#comment: any text, or null (a confirmation window without text)
+func add_decision(type: String, value, comment = "") -> void:
 	var entry = _new_entry(LEVEL.REPLAY, "decision")
 	entry["hero"] = gameData.get_current_local_hero_id()
 	entry["values"] = {"type": type, "value": value}
-	if comment:
-		entry["values"]["comment"] = comment
+	if typeof(comment) != TYPE_NIL and str(comment):
+		entry["values"]["comment"] = str(comment)
 	_add(entry)
 
 #
@@ -190,8 +276,9 @@ func _script_execution_ended(stack_object) -> void:
 			line["text"] = text
 			#the card's printed text, or the stack's generic
 			#"<shortname>-<script name>" (it starts with the display name)
-			var display_name = stack_object.get_display_name()
-			line["text_is_printed"] = !(display_name and text.begins_with(display_name))
+			#("exhaust_card" in the name, "exhaust card" in the text)
+			var display_name = str(stack_object.get_display_name()).replace("_", " ")
+			line["text_is_printed"] = !(display_name and text.replace("_", " ").begins_with(display_name))
 			changed = true
 	if !line.has("targets"):
 		var targets = []
@@ -290,6 +377,13 @@ func _open_line(stack_object, parent_line) -> Dictionary:
 	entry["values"]["ability"] = stack_object.get_first_task_name()
 	entry["values"]["trigger"] = trigger
 	entry["text_key"] = "log_" + entry["kind"]
+	#an encounter card's action that a player uses (Library Labyrinth, The
+	#Great Escape's "remove threat"): it is that player's action, the hero
+	#playing now (the same on every client)
+	if !entry["hero"] and trigger == "manual":
+		var playing = gameData.get_currently_playing_hero_ids()
+		if playing:
+			entry["hero"] = int(playing[0])
 	_add(entry)
 	_line_cards[entry["seq"]] = owner
 	_line_opener_uid[entry["seq"]] = stack_object.stack_uid
@@ -410,6 +504,7 @@ func _record_event(trigger: String, card, details: Dictionary) -> bool:
 			#end_round has already moved to the next round
 			entry = _new_entry(LEVEL.MILESTONE, "round_started")
 			entry["values"]["round"] = gameData.current_round
+			entry["values"]["snapshot"] = snapshot()
 			_add(entry)
 			save()
 			return true
@@ -496,15 +591,22 @@ func _set_targets(entry: Dictionary, cards: Array) -> void:
 	var guids = []
 	var ids = []
 	var names = []
+	var types = []
+	var heroes = []
 	for card in cards:
 		if !_is_card(card):
 			continue
 		guids.append(guidMaster.get_guid(card))
 		ids.append(card.canonical_id)
 		names.append(card.canonical_name)
+		types.append(card.get_property("type_code", ""))
+		#who controls it (0 for the encounter cards): for the stats
+		heroes.append(card.get_controller_hero_id())
 	entry["targets"] = guids
 	entry["target_ids"] = ids
 	entry["target_names"] = names
+	entry["target_types"] = types
+	entry["target_heroes"] = heroes
 
 func _thwart_key(thwarter, target) -> String:
 	var thwarter_guid = guidMaster.get_guid(thwarter) if _is_card(thwarter) else ""
@@ -577,6 +679,43 @@ func get_children_of(seq: int) -> Array:
 	for child_seq in _children.get(seq, []):
 		result.append(entries[child_seq - 1])
 	return result
+
+#Rollback (the board's undo button, a desync recovery): the game went back
+#to the start of a round. What happened after it is taken out of the log
+#(and so out of the stats): everything from that round on, but its
+#round_started (or game_started) milestone, which has the state at its
+#start. A "rewind" milestone tells it happened
+func rewind_to_round(round_id: int) -> void:
+	_continuing = true
+	var cut = entries.size()
+	for i in entries.size():
+		if entries[i]["round"] >= round_id:
+			cut = i
+			if entries[i]["kind"] in ["round_started", "game_started"] and entries[i]["round"] == round_id:
+				cut = i + 1
+			break
+	var removed = entries.size() - cut
+	if removed > 0:
+		entries.resize(cut)
+		_seq = cut
+		var children = {}
+		for parent in _children:
+			if parent > cut:
+				continue
+			var kept = []
+			for child in _children[parent]:
+				if child <= cut:
+					kept.append(child)
+			if kept:
+				children[parent] = kept
+		_children = children
+	_clear_group()
+	#the displays start again from what is left
+	emit_signal("log_reset")
+	var entry = _new_entry(LEVEL.MILESTONE, "rewind")
+	entry["values"]["round"] = round_id
+	entry["values"]["removed"] = removed
+	_add(entry)
 
 #the level 1 line an entry belongs to (itself for a line), null for none
 func get_line_of(entry: Dictionary):

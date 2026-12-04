@@ -88,6 +88,8 @@ static func milestone_text(entry: Dictionary, options := {}) -> String:
 			text = _t("{card}: stage completed").format({"card": card_name(entry, "source", links)})
 		"game_over":
 			text = _t("Victory!") if entry["values"].get("result", "") == "victory" else _t("Defeat")
+		"rewind":
+			text = _t("Rolled back to round {round}").format({"round": entry["values"].get("round", "")})
 		_:
 			text = entry["kind"]
 	text = "[color=" + MILESTONE_COLOR + "]" + text + "[/color]"

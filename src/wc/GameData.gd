@@ -360,7 +360,18 @@ func end_game(result:String):
 	if the_hand: 
 		the_hand.visible = false
 		
+	#the cards' play highlights and interrupt icons would show over the
+	#summary: the game is paused below, they would stay as they are
+	for card in get_tree().get_nodes_in_group("cards"):
+		if !is_instance_valid(card):
+			continue
+		card.clear_highlight()
+		if card.has_method("set_interrupt_icon"):
+			card.set_interrupt_icon(false)
+
 	var game_over_screen = _GAME_OVER_SCENE.instance()
+	#the end of game summary, from the game log (GameLog.end_game)
+	game_over_screen.set_summary(game_log.meta.get("summary", {}))
 	match _game_over:
 		"victory":
 			game_over_screen.victory()
@@ -860,7 +871,7 @@ func main_scheme_stage_completed(scheme):
 	var next_scheme = move_to_next_scheme(scheme)
 	
 	if (!next_scheme):		
-		defeat()	
+		defeat("scheme_completed", scheme)	
 	
 func game_state_changed(_trigger_object = null,
 		trigger: String = "manual",
@@ -2878,12 +2889,14 @@ func character_died(card:Card, script = null):
 	var task_event = SimplifiedStackScript.new(character_died_script)
 	theStack.add_script(task_event)
 
-func defeat():
+#cause: why (GameLog.CAUSES), for the end of game summary; cause_card: the
+#card whose effect ended the game, if any
+func defeat(cause := "", cause_card = null):
 	#the test suite records the defeat and the game goes on: the encounter
 	#being resolved must finish (see erase_pending_scripts)
 	erase_pending_scripts(testSuite != null)
 
-	game_log.end_game("defeat")
+	game_log.end_game("defeat", cause, cause_card)
 	if testSuite:
 		_game_over = "testsuite_defeat"
 		get_first_player().tokens.mod_token("defeat",1)
@@ -2897,10 +2910,10 @@ func defeat():
 	}
 	theAnnouncer.simple_announce(announce_settings, true)	
 
-func victory():
+func victory(cause := "", cause_card = null):
 	erase_pending_scripts(testSuite != null)
 	
-	game_log.end_game("victory")
+	game_log.end_game("victory", cause, cause_card)
 	if testSuite:
 		_game_over = "testsuite_victory"
 		get_first_player().tokens.mod_token("victory",1)
@@ -3182,10 +3195,10 @@ func hero_died(card:Card, script = null):
 	#TODO dead heroes can't play
 	dead_heroes.append(card.get_owner_hero_id())
 	if (dead_heroes.size() == team.size()):
-		defeat()
+		defeat("heroes_defeated", card)
 	else:
 		#for now if one hero dies, we lose. Will see what I do about this later
-		defeat()
+		defeat("heroes_defeated", card)
 
 func swap_villain(current_villain, next_villain_key, options = {}):
 
@@ -3293,7 +3306,7 @@ func move_to_next_villain(current_villain):
 func villain_died(card:Card, script = null):
 	var villain_died_data = move_to_next_villain(card)
 	if !villain_died_data or !villain_died_data.get("new", null):
-		victory()
+		victory("villain_defeated", card)
 	else:
 		scripting_bus.emit_signal_on_stack("enemy_died", villain_died_data["previous"], script.trigger_details)			
 		var villain = 	get_villain()
@@ -3696,6 +3709,12 @@ remotesync func remote_load_gamedata(json_data:Dictionary):
 	cleanup_post_game()
 	
 	current_round = json_data.get("round", 1)
+	#a rollback in a game in progress (undo, desync recovery): the log goes
+	#back to that round too, and goes on through the reload (which ends with
+	#start_game). A new game, a test, or "try again" after a game over start
+	#a new log
+	if is_game_started() and game_log.entries and !game_log.meta.has("result"):
+		game_log.rewind_to_round(current_round)
 
 	var hero_data:Array = json_data["heroes"]
 	

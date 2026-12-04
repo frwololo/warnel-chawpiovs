@@ -3849,14 +3849,14 @@ func victory(script: ScriptTask) -> int:
 	if (costs_dry_run()):
 		return CFConst.ReturnCode.CHANGED	
 	
-	gameData.victory()
+	gameData.victory("card_effect", script.owner)
 	return CFConst.ReturnCode.CHANGED
 
 func defeat(script: ScriptTask) -> int:
 	if (costs_dry_run()):
 		return CFConst.ReturnCode.CHANGED	
 	
-	gameData.defeat()
+	gameData.defeat("card_effect", script.owner)
 	return CFConst.ReturnCode.CHANGED	
 
 func flip_doublesided_card(script: ScriptTask) -> int:	

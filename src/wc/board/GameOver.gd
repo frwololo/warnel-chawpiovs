@@ -1,6 +1,14 @@
 class_name GameOver
 extends Control
 
+#"Show stats" opens the end of game summary (GameSummaryScreen)
+const GameSummaryScreen = preload("res://src/wc/board/GameSummaryScreen.gd")
+
+#"victory" or "defeat"
+var _result := ""
+#the end of game summary (GameSummary.build), from the game log
+var _summary := {}
+
 
 # Declare member variables here. Examples:
 # var a = 2
@@ -40,9 +48,11 @@ func init_game_settings(keys):
 			cfc.game_settings[key] = {}
 
 func defeat():
+	_result = "defeat"
 	get_node("%Title").text = "Game Over (Defeat)"
 
 func victory():
+	_result = "victory"
 	get_node("%Title").text = "Game Over (Victory)"
 	
 	if !cfc.is_adventure_mode():
@@ -132,8 +142,14 @@ func victory():
 	
 	cfc.save_settings()
 
+#called before the screen is added to the board
+func set_summary(summary: Dictionary):
+	_summary = summary
+
 # Called when the node enters the scene tree for the first time.
 func _ready():
+	#no summary (no game log): no stats to show
+	get_node("%StatsButton").visible = !_summary.empty()
 	if OS.get_name() == "HTML5":
 		get_node("%PromoLabel").visible = true
 	else:
@@ -173,3 +189,16 @@ func _on_RetryButton_pressed():
 
 func _on_NewGameButton_pressed():
 	cfc.NMAP.board._close_game(CFConst.PATH_CUSTOM + 'lobby/TeamSelection.tscn')
+
+
+func _on_StatsButton_pressed():
+	var screen = GameSummaryScreen.new()
+	screen.setup(_summary, _result)
+	screen.connect("closed", self, "_on_stats_closed")
+	get_parent().add_child(screen)
+	#the summary covers the screen: this one comes back when it closes
+	visible = false
+
+func _on_stats_closed():
+	visible = true
+	get_node("%StatsButton").grab_focus()

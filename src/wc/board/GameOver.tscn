@@ -105,6 +105,12 @@ margin_bottom = 363.0
 custom_constants/separation = 10
 alignment = 1
 
+[node name="StatsButton" type="Button" parent="CenterContainer/MarginContainer/VBoxContainer/HBoxContainer"]
+unique_name_in_owner = true
+margin_right = 500.0
+margin_bottom = 59.0
+text = "SHOW STATS"
+
 [node name="RetryButton" type="Button" parent="CenterContainer/MarginContainer/VBoxContainer/HBoxContainer"]
 unique_name_in_owner = true
 margin_right = 500.0
@@ -126,6 +132,7 @@ margin_bottom = 197.0
 text = "BACK TO MAIN MENU"
 
 [connection signal="pressed" from="CenterContainer/MarginContainer/VBoxContainer/PromoLabel/Link" to="." method="_on_Link_pressed"]
+[connection signal="pressed" from="CenterContainer/MarginContainer/VBoxContainer/HBoxContainer/StatsButton" to="." method="_on_StatsButton_pressed"]
 [connection signal="pressed" from="CenterContainer/MarginContainer/VBoxContainer/HBoxContainer/RetryButton" to="." method="_on_RetryButton_pressed"]
 [connection signal="pressed" from="CenterContainer/MarginContainer/VBoxContainer/HBoxContainer/NewGameButton" to="." method="_on_NewGameButton_pressed"]
 [connection signal="pressed" from="CenterContainer/MarginContainer/VBoxContainer/HBoxContainer/OKButton" to="." method="_on_Button_pressed"]

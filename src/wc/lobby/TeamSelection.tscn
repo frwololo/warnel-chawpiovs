@@ -253,11 +253,11 @@ margin_bottom = 34.0
 [node name="ButtonBackToHeroes" type="TextureButton" parent="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel/YourTeamContainer/Container"]
 anchor_top = 0.524
 anchor_bottom = 0.538
-margin_left = -35.0
+margin_left = -23.0
 margin_top = -7.816
-margin_right = 65.0
-margin_bottom = 61.708
-rect_min_size = Vector2( 100, 70 )
+margin_right = 37.0
+margin_bottom = 46.708
+rect_min_size = Vector2( 60, 55 )
 texture_normal = ExtResource( 3 )
 texture_pressed = ExtResource( 6 )
 texture_hover = ExtResource( 6 )

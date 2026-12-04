@@ -41,6 +41,11 @@ var hand_icon
 #the highlight shader (selected) is only on when clicking the badge does
 #something worth attracting the eye to, see should_highlight()
 const HIGHLIGHT_REFRESH_DELAY := 0.2
+#multiplayer: how long the mouse stays on another player's badge before
+#their board is shown (moving across the badges doesn't switch boards)
+const PEEK_DELAY := 0.5
+#counting down while waiting to show the board, -1 when not waiting
+var _peek_timer := -1.0
 var _highlight_refresh_timer := 0.0
 var _highlight_on := false
 #gameData.auto_gui_activity_ongoing(), refreshed with the highlight
@@ -107,10 +112,18 @@ var _label_default_color = null
 func _on_Control_mouse_entered():
 	_hovered = true
 	update_label_hover()
+	#multiplayer: another player's hero, their board and hand are shown
+	#while the mouse is over the badge
+	if gameData.is_multiplayer_game and gameData.is_game_started() \
+			and !gameData.can_i_play_this_hero(hero_index):
+		_peek_timer = PEEK_DELAY
 
 func _on_Control_mouse_exited():
 	_hovered = false
 	update_label_hover()
+	_peek_timer = -1.0
+	if cfc.NMAP.has("board") and is_instance_valid(cfc.NMAP.board):
+		cfc.NMAP.board.end_peek(hero_index)
 
 func update_label_hover():
 	var show = _hovered and can_hero_phase_action() and gameData.can_i_play_this_hero(hero_index)
@@ -131,6 +144,10 @@ func emphasize_label():
 	#label.add_constant_override("shadow_as_outline", 1)
 
 func _process(_delta):
+	if _peek_timer >= 0:
+		_peek_timer -= _delta
+		if _peek_timer < 0 and _hovered:
+			cfc.NMAP.board.peek_hero(hero_index)
 	_highlight_refresh_timer -= _delta
 	_cards_to_check_age += _delta
 	if _highlight_refresh_timer <= 0:

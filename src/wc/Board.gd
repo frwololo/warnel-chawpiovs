@@ -1649,10 +1649,48 @@ func _on_BackToMain_pressed() -> void:
 	cfc.quit_game()
 	get_tree().change_scene("res://src/wc/MainMenu.tscn")
 
+#the hero whose board layout and hand are shown: the current local hero,
+#or for a moment another player's hero whose HeroPhase badge is hovered
+#(peek_hero / end_peek)
+var _shown_hero_id := 0
+var _peeked_hero_id := 0
+
 func _current_playing_hero_changed (trigger_details: Dictionary = {}):
 	var previous_hero_id = trigger_details["before"]
-	var new_hero_id = trigger_details["after"]
+	#a peek may be showing another hero: that's the one to hide
+	if _shown_hero_id:
+		previous_hero_id = _shown_hero_id
+	#a real change of hero ends a peek
+	_peeked_hero_id = 0
+	show_hero_view(trigger_details["after"], previous_hero_id)
 
+#multiplayer: shows another player's hero board and hand while the mouse
+#is over their HeroPhase badge. end_peek() goes back to the local hero
+func peek_hero(hero_id: int):
+	if !_shown_hero_id:
+		_shown_hero_id = gameData.get_current_local_hero_id()
+	if !hero_id or !_shown_hero_id or hero_id == _shown_hero_id:
+		return
+	#not while a card is being targeted or dragged: the cards would move
+	#under the arrow
+	if gameData.is_targeting_ongoing() or cfc.card_drag_ongoing:
+		return
+	_peeked_hero_id = hero_id
+	show_hero_view(hero_id, _shown_hero_id)
+
+func end_peek(hero_id: int):
+	if !_peeked_hero_id or hero_id != _peeked_hero_id:
+		return
+	_peeked_hero_id = 0
+	show_hero_view(gameData.get_current_local_hero_id(), _shown_hero_id)
+
+func is_peeking() -> bool:
+	return _peeked_hero_id != 0
+
+#shows a hero's board layout (their zones in front, the others small) and
+#their hand
+func show_hero_view(new_hero_id, previous_hero_id):
+	_shown_hero_id = new_hero_id
 	for container in get_tree().get_nodes_in_group("hands"):
 		container.disable()
 	for v in ["GhostHand", "Hand"]:

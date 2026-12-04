@@ -1,0 +1,121 @@
+[gd_scene load_steps=8 format=2]
+
+[ext_resource path="res://src/wc/menus/saves/SinglePlayerMenu.gd" type="Script" id=1]
+[ext_resource path="res://themes/darktheme/fonts/Ubuntu-L.ttf" type="DynamicFontData" id=2]
+[ext_resource path="res://themes/darktheme/fonts/Bangers/Bangers-Regular.ttf" type="DynamicFontData" id=3]
+[ext_resource path="res://src/wc/menus/saves/SaveDetails.tscn" type="PackedScene" id=4]
+
+[sub_resource type="DynamicFont" id=1]
+size = 24
+font_data = ExtResource( 2 )
+
+[sub_resource type="DynamicFont" id=2]
+size = 66
+outline_size = 1
+outline_color = Color( 0, 0, 0, 1 )
+font_data = ExtResource( 3 )
+
+[node name="SinglePlayerMenu" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource( 1 )
+
+[node name="Dim" type="ColorRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color( 0, 0, 0, 0.75 )
+
+[node name="Center" type="CenterContainer" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Panel" type="PanelContainer" parent="Center"]
+margin_left = 215.0
+margin_top = 120.0
+margin_right = 1705.0
+margin_bottom = 960.0
+
+[node name="Margin" type="MarginContainer" parent="Center/Panel"]
+margin_left = 7.0
+margin_top = 7.0
+margin_right = 1483.0
+margin_bottom = 833.0
+custom_constants/margin_right = 40
+custom_constants/margin_top = 30
+custom_constants/margin_left = 40
+custom_constants/margin_bottom = 30
+
+[node name="VBox" type="VBoxContainer" parent="Center/Panel/Margin"]
+margin_left = 40.0
+margin_top = 30.0
+margin_right = 1436.0
+margin_bottom = 796.0
+custom_constants/separation = 20
+
+[node name="Title" type="Label" parent="Center/Panel/Margin/VBox"]
+margin_right = 1396.0
+margin_bottom = 78.0
+custom_colors/font_color = Color( 1, 0.831373, 0.47451, 1 )
+custom_fonts/font = SubResource( 2 )
+text = "SINGLE PLAYER"
+align = 1
+
+[node name="HBox" type="HBoxContainer" parent="Center/Panel/Margin/VBox"]
+margin_top = 98.0
+margin_right = 1396.0
+margin_bottom = 766.0
+custom_constants/separation = 60
+
+[node name="Buttons" type="VBoxContainer" parent="Center/Panel/Margin/VBox/HBox"]
+margin_right = 500.0
+margin_bottom = 668.0
+custom_constants/separation = 16
+alignment = 1
+
+[node name="NewButton" type="Button" parent="Center/Panel/Margin/VBox/HBox/Buttons"]
+unique_name_in_owner = true
+margin_top = 220.0
+margin_right = 500.0
+margin_bottom = 300.0
+rect_min_size = Vector2( 500, 80 )
+text = "NEW"
+
+[node name="ContinueButton" type="Button" parent="Center/Panel/Margin/VBox/HBox/Buttons"]
+unique_name_in_owner = true
+margin_top = 316.0
+margin_right = 500.0
+margin_bottom = 396.0
+rect_min_size = Vector2( 500, 80 )
+text = "CONTINUE"
+
+[node name="Summary" type="Label" parent="Center/Panel/Margin/VBox/HBox/Buttons"]
+unique_name_in_owner = true
+margin_top = 412.0
+margin_right = 500.0
+margin_bottom = 440.0
+custom_colors/font_color = Color( 1, 1, 1, 0.65 )
+custom_fonts/font = SubResource( 1 )
+text = "Spider-Man / Rocket Raccoon vs Rhino"
+align = 1
+autowrap = true
+
+[node name="Spacer" type="Control" parent="Center/Panel/Margin/VBox/HBox/Buttons"]
+margin_top = 456.0
+margin_right = 500.0
+margin_bottom = 496.0
+rect_min_size = Vector2( 0, 40 )
+
+[node name="BackButton" type="Button" parent="Center/Panel/Margin/VBox/HBox/Buttons"]
+unique_name_in_owner = true
+margin_top = 512.0
+margin_right = 500.0
+margin_bottom = 592.0
+rect_min_size = Vector2( 500, 80 )
+text = "BACK"
+
+[node name="Details" parent="Center/Panel/Margin/VBox/HBox" instance=ExtResource( 4 )]
+unique_name_in_owner = true
+margin_left = 560.0
+margin_right = 1396.0
+margin_bottom = 668.0
+rect_min_size = Vector2( 760, 0 )

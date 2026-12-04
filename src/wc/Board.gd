@@ -227,10 +227,21 @@ func load_next_step(next_step):
 			post_cards_moved_load()
 			#next step called from within function
 		LOADING_STEPS.READY_TO_START:
-			var can_load = offer_to_load_last_game()
-			if !can_load:
-				#cleanup previous save folder if there's no way to reload the previous game
-				gameData.init_save_folder()
+			if gameData.pending_continue:
+				#a continued game (GameData.continue_game): the board went through
+				#a new game's setup; the host now loads the save over it for
+				#everyone (as a test or an undo does), which goes on to
+				#CARDS_PRELOADED_SKIP_LOAD, then START_GAME. The current game's
+				#checkpoints are kept (a save from the save list replaces them)
+				if !gameData.continue_keeps_checkpoints:
+					gameData.start_current_game_saves()
+				if cfc.is_game_master():
+					gameData.load_gamedata(gameData.pending_continue)
+			else:
+				#a new game: the previous current game of this number of
+				#players is gone
+				gameData.start_current_game_saves()
+				cfc._rpc(self,"ready_for_step", LOADING_STEPS.SCENARIO_DESCRIPTION)
 			#need to move gamePadHandler below any potential dialog box to ensure it captures events beforehand
 			get_tree().root.move_child(gamepadHandler, get_tree().root.get_children().size()-1)
 		LOADING_STEPS.SCENARIO_DESCRIPTION:
@@ -249,7 +260,8 @@ func scenario_description():
 	var description = scenario.get_description()
 	var msg_id = "scenario_description_" + scenario.scheme_card_id
 	#we skip the whole thing if testsuite is running
-	if !gameData.testSuite:
+	#(and when continuing a game: it was shown when it started)
+	if !gameData.testSuite and !gameData.pending_continue:
 		if description and !cfc.get_setting("dont_show_msg/" + msg_id):
 			
 			description = cfc.convert_to_bbcode(description)
@@ -268,53 +280,6 @@ func scenario_description():
 	cfc._rpc(self,"ready_for_step", LOADING_STEPS.START_GAME)	
 
 			
-func _decline_offer_to_load_last_game():
-	gameData.init_save_folder()
-	cfc._rpc(self,"ready_for_step", LOADING_STEPS.SCENARIO_DESCRIPTION)
-	return	
-
-func _load_last_game():
-	var json_data = gameData.get_ongoing_game()
-	if !json_data:
-		cfc._rpc(self,"ready_for_step", LOADING_STEPS.SCENARIO_DESCRIPTION)
-		return
-	gameData.load_gamedata(json_data)
-
-func offer_to_load_last_game():
-	#TODO: force return for now because loading games is flaky
-	#we need to resolve https://github.com/frwololo/warnel-chawpiovs/issues/2
-	#before we enable this functionality again	
-	cfc._rpc(self,"ready_for_step", LOADING_STEPS.SCENARIO_DESCRIPTION)
-	return false
-	#/TODO
-	
-	# warning-ignore:UNREACHABLE_CODE
-	if !cfc.is_game_master():
-		cfc._rpc(self,"ready_for_step", LOADING_STEPS.SCENARIO_DESCRIPTION)
-		return false
-		
-	var json_data = gameData.get_ongoing_game()
-	if !json_data:
-		cfc._rpc(self,"ready_for_step", LOADING_STEPS.SCENARIO_DESCRIPTION)
-		return false
-
-	#only offer to load if the previous save game had the same number of heroes
-	var hero_data:Array = json_data.get("heroes", [])	
-	if hero_data.size() != gameData.get_team_size():
-		cfc._rpc(self,"ready_for_step", LOADING_STEPS.SCENARIO_DESCRIPTION)
-		return false
-
-		
-	var load_dialog:ConfirmationDialog = ConfirmationDialog.new()
-	load_dialog.window_title = "Load last game?"
-	load_dialog.connect("modal_closed", self, "_decline_offer_to_load_last_game")
-	load_dialog.get_close_button().connect("pressed", self, "_decline_offer_to_load_last_game")
-	load_dialog.get_cancel().connect("pressed", self, "_decline_offer_to_load_last_game")
-	load_dialog.connect("confirmed", self, "_load_last_game")
-	add_child(load_dialog)
-	load_dialog.popup_centered()
-	return true
-
 remotesync func set_random_seed(my_seed):
 	cfc.LOG("setting random seed to " + str(my_seed))
 	cfc.game_rng_seed = my_seed
@@ -922,7 +887,7 @@ func post_cards_moved_load():
 	if !_has_victory_cards:
 		cfc.NMAP["victory_display"].visible = false
 		
-	#the restart point (_restart.json) is saved once setup has fully
+	#the restart point (SaveManager.restart_path) is saved once setup has fully
 	#resolved, when the first step starts (see GameData.save_restart_point)
 	gameData.restart_point_pending = true
 

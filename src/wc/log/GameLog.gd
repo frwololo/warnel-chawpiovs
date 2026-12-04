@@ -680,6 +680,10 @@ func _is_silent(stack_object) -> bool:
 	return stack_object.is_silent()
 
 func _is_recording() -> bool:
+	#a continued game first goes through a new game's setup, then loads its
+	#save over it: that setup is not part of the game
+	if gameData.pending_continue:
+		return false
 	return gameData._is_engine_ready
 
 func _get_step_name() -> String:
@@ -713,9 +717,13 @@ func get_children_of(seq: int) -> Array:
 #to the start of a round. What happened after it is taken out of the log
 #(and so out of the stats): everything from that round on, but its
 #round_started (or game_started) milestone, which has the state at its
-#start. A "rewind" milestone tells it happened
-func rewind_to_round(round_id: int) -> void:
-	_continuing = true
+#start. A "rewind" milestone tells it happened ("game_continued" for a game
+#continued from a save)
+func rewind_to_round(round_id: int, kind := "rewind") -> void:
+	_cut_to(_round_cut(round_id), round_id, kind)
+
+#the number of entries kept when going back to the start of a round
+func _round_cut(round_id: int) -> int:
 	var cut = entries.size()
 	for i in entries.size():
 		if entries[i]["round"] >= round_id:
@@ -723,6 +731,12 @@ func rewind_to_round(round_id: int) -> void:
 			if entries[i]["kind"] in ["round_started", "game_started"] and entries[i]["round"] == round_id:
 				cut = i + 1
 			break
+	return cut
+
+#keeps the first cut entries, then a milestone (kind) says it happened
+func _cut_to(cut: int, round_id: int, kind: String) -> void:
+	_continuing = true
+	cut = int(clamp(cut, 0, entries.size()))
 	var removed = entries.size() - cut
 	if removed > 0:
 		entries.resize(cut)
@@ -741,7 +755,7 @@ func rewind_to_round(round_id: int) -> void:
 	_clear_group()
 	#the displays start again from what is left
 	emit_signal("log_reset")
-	var entry = _new_entry(LEVEL.MILESTONE, "rewind")
+	var entry = _new_entry(LEVEL.MILESTONE, kind)
 	entry["values"]["round"] = round_id
 	entry["values"]["removed"] = removed
 	_add(entry)
@@ -765,6 +779,59 @@ func get_line_of(entry: Dictionary):
 
 func to_dict() -> Dictionary:
 	return {"meta": meta, "entries": entries}
+
+#a continued game (GameData.continue_game): its log goes on from the file it
+#was saved to, back to where the save was made: its first seq entries
+#(save_meta.log_seq), or the start of its round for saves without one.
+#What came after in the file (another branch of the game) stays there: the
+#log goes on in a new file. false when the file is gone: start_game then
+#starts a new log
+func resume_from_file(path: String, round_id: int, seq := -1) -> bool:
+	if !path or !path.begins_with(LOG_FOLDER):
+		cfc.LOG("game log: the save names no log file (" + path + "), a new log starts")
+		return false
+	var file = File.new()
+	if !file.file_exists(path) or file.open(path, File.READ) != OK:
+		cfc.LOG("game log: " + path + " is gone, a new log starts")
+		return false
+	var parsed = JSON.parse(file.get_as_text())
+	file.close()
+	if parsed.error != OK or typeof(parsed.result) != TYPE_DICTIONARY:
+		cfc.LOG("game log: " + path + " cannot be read, a new log starts")
+		return false
+	#JSON numbers are floats: seqs and parents index entries
+	var data = WCUtils.replace_real_to_int(parsed.result)
+	var loaded = data.get("entries", [])
+	if typeof(loaded) != TYPE_ARRAY or loaded.empty():
+		cfc.LOG("game log: " + path + " has no entries, a new log starts")
+		return false
+	reset()
+	if typeof(data.get("meta")) == TYPE_DICTIONARY:
+		meta = data["meta"]
+	entries = loaded
+	_seq = entries.size()
+	for entry in entries:
+		if entry.get("parent"):
+			if !_children.has(entry["parent"]):
+				_children[entry["parent"]] = []
+			_children[entry["parent"]].append(entry["seq"])
+	var cut = seq if seq >= 0 else _round_cut(round_id)
+	cut = int(min(cut, entries.size()))
+	_file_name = path
+	if cut < entries.size():
+		_file_name = LOG_FOLDER + "game_" + str(meta.get("started", "")) + "_" + _datetime_string() + ".json"
+	#the duration goes on from the time played until then
+	var last_msec = 0
+	for i in cut:
+		last_msec = max(last_msec, int(entries[i].get("msec", 0)))
+	_start_msec = OS.get_ticks_msec() - last_msec
+	_cut_to(cut, round_id, "game_continued")
+	cfc.LOG("game log: " + path + " goes on after entry " + str(cut) + " (round " + str(round_id) + "), in " + _file_name)
+	return true
+
+#the file of this game's log ("" until first saved)
+func get_file_name() -> String:
+	return _file_name
 
 func save() -> void:
 	if !save_to_disk or entries.empty():

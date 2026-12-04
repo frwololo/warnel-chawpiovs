@@ -102,6 +102,14 @@ var theStack: GlobalScriptStack
 #what happens in the game, for the live log, the stats and the replay
 const GameLogScript = preload("res://src/wc/log/GameLog.gd")
 var game_log = null
+#every save file (SaveManager): manual saves, current game checkpoints
+const SaveManagerScript = preload("res://src/wc/data/SaveManager.gd")
+var saves = null
+#the save of a game being continued (continue_game), until it starts
+var pending_continue := {}
+#false: the continued save is not the current game (a save loaded from the
+#save list), whose checkpoints are of another game
+var continue_keeps_checkpoints := true
 var testSuite: TestSuite = null
 var theAnnouncer: Announcer = null
 var theGameObserver = null
@@ -173,10 +181,13 @@ func stop_game():
 func sanity_cleanup():
 	if is_instance_valid(theStack):
 		theStack.reset()
+	pending_continue = {}
 
 var _remote_load_requester = 0
 func start_game():
 	cfc.LOG("game starting")
+	#a continued game has loaded its save by now
+	pending_continue = {}
 	emit_signal("game_started")
 	GameRecorder.init_game()
 	game_log.start_game()
@@ -217,6 +228,7 @@ func _init():
 	scenario = ScenarioDeckData.new()
 	theStack = GlobalScriptStack.new()
 	game_log = GameLogScript.new()
+	saves = SaveManagerScript.new()
 	theAnnouncer = Announcer.new()
 	theGameObserver = GameObserver.new()
 	theAudioManager = AudioManager.new()
@@ -378,7 +390,8 @@ func end_game(result:String):
 		"defeat":
 			game_over_screen.defeat()
 			
-	init_save_folder()
+	#the game is over: nothing to continue
+	end_current_game_saves()
 	cleanup_post_game()	
 	cfc.set_game_paused(true)
 
@@ -454,6 +467,8 @@ func _process(_delta: float):
 	_gui_activity_ongoing = []
 	cfc.performance_checks()
 	
+	_update_pending_thumbnail(_delta)
+
 	if _game_started:
 		#mechanism to avoid processing
 		#a target click as an action click
@@ -942,69 +957,57 @@ func init_1player():
 func init_as_server(port = 0):
 	return networkManager.host_enet(port)
 
-func archive_save_folder(save_dir):
-	var dir:Directory = Directory.new()
-	var past_dir = "user://Saves/previous_game/"
-	dir.make_dir_recursive(past_dir)
-	if !dir.dir_exists(save_dir):
-		return
-	if !dir.dir_exists(past_dir):
-		return
-	
-	var files_in_save = CFUtils.list_files_in_directory(save_dir)
-	if !files_in_save:
-		return	
-	
-	var files_in_past = CFUtils.list_files_in_directory(past_dir)
-	for file in files_in_past:
-		if file.ends_with(".json"):
-			dir.remove(past_dir + file)		
-		
-	dir.rename(save_dir, past_dir )
+#number of players of this game, for its current game folder (SaveManager):
+#a single player game is 1 whatever its number of heroes
+func get_players_count() -> int:
+	return int(clamp(network_players.size(), 1, 4))
 
-#we delete all existing saves of a previous game
-func init_save_folder():
-	var dir:Directory = Directory.new()
-	var save_dir = "user://Saves/current_game/"
-	archive_save_folder(save_dir)
-	dir.make_dir_recursive(save_dir)
-	if !dir.dir_exists(save_dir):
-		#todo error handling
-		var _error = 1
-		return
-	var files_in_save = CFUtils.list_files_in_directory(save_dir)
-	for file in files_in_save:
-		if file.ends_with(".json"):
-			dir.remove(save_dir + file)
+#tests and parallel test workers leave the player's saves alone; in
+#multiplayer, only the host keeps the checkpoints
+func _keeps_current_game() -> bool:
+	if testSuite or run_auto_tests or cfc.is_test_worker():
+		return false
+	return cfc.is_game_master()
 
+#a new game starts: the previous current game of this number of players is
+#gone (it used to be archived in previous_game/)
+func start_current_game_saves():
+	if !_keeps_current_game():
+		return
+	saves.start_current_game(get_players_count())
+
+#the game is over (game over screen)
+func end_current_game_saves():
+	if !_keeps_current_game():
+		return
+	saves.clear_current_game(get_players_count())
+
+#the latest checkpoint of the current game of this number of players
 func get_ongoing_game():
-	var dir:Directory = Directory.new()
-	var save_dir = "user://Saves/current_game/"
-	if !dir.dir_exists(save_dir):
-		return {}
-	var files_in_save:Array = CFUtils.list_files_in_directory(save_dir, "", true)
-	if !files_in_save:
-		return {}
-	files_in_save.sort()
-	var latest = files_in_save.back()
-	var json = WCUtils.read_json_file(latest)
-	return json
-	
+	return saves.get_current_game(get_players_count())
 
 func save_round(round_id):
 	#don't save when test suite is running
 	if testSuite:
 		return
-	var save_dir = "user://Saves/current_game/"
-	var save_file = "round_" + str(round_id) + ".json"
-	save_gamedata_to_file(save_dir + save_file)
+	var data = save_gamedata()
+	if !data:
+		return
+	#the log goes with its checkpoint: written now, so that it has a file
+	#(save_meta.log_file) even before the first round ends
+	game_log.save()
+	var meta = build_save_meta(SaveManagerScript.CURRENT_NAME, data)
+	saves.save_round(get_players_count(), round_id, data, meta)
+	#a checkpoint is taken at systems check, or right after a load (continue,
+	#undo): the screen may still show the loading, shuffling piles or a
+	#"rollback" message. Its picture waits for a quiet board
+	_thumbnail_pending = _keeps_current_game()
+	_thumbnail_quiet_time = 0.0
 
 func reload_round_savegame(round_id):
 	if !cfc.is_game_master():
 		return
-	var save_dir = "user://Saves/current_game/"
-	var file_name = "round_" + str(round_id) + ".json"
-	var json = WCUtils.read_json_file(save_dir + file_name)
+	var json = saves.read_round(get_players_count(), round_id)
 	if round_id >1 and !json:
 		reload_round_savegame(round_id-1)
 		return
@@ -1012,6 +1015,153 @@ func reload_round_savegame(round_id):
 		display_debug("no game to load, sorry")
 		return
 	gameData.load_gamedata(json)
+
+#resumes a saved game (a current game, or a save): the team and scenario come
+#from the save, the board is built as for a new game (GetReady, Board), then
+#the Board loads the save instead of running setup (READY_TO_START). The game
+#log goes on from the save's round when its file is still there.
+#Called on every client (the lobby host sends it); network players are set.
+#keep_checkpoints: false when the save is not the current game (the current
+#game's checkpoints are then of another game, and go).
+#false if the save cannot be used
+func continue_game(save: Dictionary, keep_checkpoints := true) -> bool:
+	if !save or typeof(save.get("heroes")) != TYPE_ARRAY or typeof(save.get("scenario")) != TYPE_DICTIONARY:
+		return false
+	save = WCUtils.replace_real_to_int(save.duplicate(true))
+	var _team = {}
+	for i in save["heroes"].size():
+		var saved_item = save["heroes"][i]
+		if typeof(saved_item) != TYPE_DICTIONARY or typeof(saved_item.get("herodeckdata")) != TYPE_DICTIONARY:
+			return false
+		#single player plays every hero, whoever had them
+		if !is_multiplayer_game:
+			saved_item["herodeckdata"]["owner"] = 1
+		var hero_deck_data: HeroDeckData = HeroDeckData.new()
+		if !hero_deck_data.loadstate_from_json(saved_item):
+			return false
+		_team[i] = hero_deck_data
+	set_team_data(_team)
+	set_scenario_data(save["scenario"])
+	pending_continue = save
+	continue_keeps_checkpoints = keep_checkpoints
+	var meta = save.get("save_meta", {})
+	if typeof(meta) == TYPE_DICTIONARY:
+		game_log.resume_from_file(str(meta.get("log_file", "")), int(save.get("round", 1)),
+				int(meta.get("log_seq", -1)))
+	get_tree().change_scene(CFConst.PATH_CUSTOM + 'menus/GetReady.tscn')
+	return true
+
+#loads a save from the save list (SaveLoadScreen) in a game in progress.
+#Single player: a new board for the save's heroes (their number may differ),
+#as a continue. Multiplayer (host, same players and heroes): loaded over
+#everyone's game, as an undo. Either way the checkpoints of the game left go
+func load_save(save: Dictionary) -> bool:
+	if !save:
+		return false
+	if !is_multiplayer_game:
+		cfc.quit_game()
+		return continue_game(save, false)
+	start_current_game_saves()
+	load_gamedata(save)
+	return true
+
+#a manual save at the root of the saves folder: a new one, or over the save
+#overwrite_base (SaveManager.list_saves "base"). Returns its base name, ""
+#on failure
+func write_save(display_name: String, overwrite_base := "") -> String:
+	var data = save_gamedata()
+	if !data:
+		return ""
+	#the log on disk has everything up to this save (save_meta.log_seq)
+	game_log.save()
+	var meta = build_save_meta(display_name, data)
+	return saves.write_save(data, meta, overwrite_base, capture_thumbnail())
+
+#what the save lists and "continue" show about a save (SaveManager)
+func build_save_meta(display_name: String, data: Dictionary) -> Dictionary:
+	var heroes = []
+	for i in get_team_size():
+		var hero_id = i + 1
+		var hero_deck_data: HeroDeckData = get_team_member(hero_id)["hero_data"]
+		heroes.append({
+			"hero_id": hero_deck_data.get_hero_id(),
+			"name": get_hero_name(hero_id),
+			"owner": hero_deck_data.owner.get_id() if hero_deck_data.owner else 1,
+		})
+	var snapshot = game_log.snapshot()
+	var villain = snapshot.get("villain", {})
+	var scheme = snapshot.get("scheme", {})
+	return {
+		"version": SaveManagerScript.META_VERSION,
+		"name": display_name,
+		"created": OS.get_unix_time(),
+		"round": current_round,
+		"phase": data.get("phase", ""),
+		"players": get_players_count(),
+		"heroes": heroes,
+		"villain": {"card_id": villain.get("id", ""), "name": villain.get("name", "")},
+		"scheme": {"scheme_id": scenario.scheme_card_id, "name": scheme.get("name", "")},
+		"expert_mode": scenario.is_expert_mode,
+		"game_version": CFConst.GAME_VERSION,
+		"log_file": game_log.get_file_name(),
+		#where the game was in its log (GameLog.resume_from_file)
+		"log_seq": game_log.entries.size(),
+	}
+
+#the current game's picture (current.png) waits until the board has been
+#quiet for this long (seconds): game started, nothing loading, announced,
+#on the stack or shuffling, no menu in front
+const THUMBNAIL_QUIET_DELAY := 1.0
+var _thumbnail_pending := false
+var _thumbnail_quiet_time := 0.0
+
+func _update_pending_thumbnail(delta: float) -> void:
+	if !_thumbnail_pending:
+		return
+	if !_is_board_quiet():
+		_thumbnail_quiet_time = 0.0
+		return
+	_thumbnail_quiet_time += delta
+	if _thumbnail_quiet_time < THUMBNAIL_QUIET_DELAY:
+		return
+	_thumbnail_pending = false
+	var image = capture_thumbnail()
+	if image:
+		saves.save_current_thumbnail(get_players_count(), image)
+
+func _is_board_quiet() -> bool:
+	if !_game_started or _game_over or cfc.game_paused:
+		return false
+	if !cfc.NMAP.has("board") or !is_instance_valid(cfc.NMAP.board):
+		return false
+	var board = cfc.NMAP.board
+	if !board.visible or board._pending_reload or board.get_node("%Loading").visible:
+		return false
+	if is_announce_ongoing() or cfc.get_modal_menu() or cfc.is_process_ongoing():
+		return false
+	if !theStack.is_idle():
+		return false
+	for pile in get_tree().get_nodes_in_group("piles"):
+		if pile.get("is_shuffling"):
+			return false
+	return true
+
+#a small picture of the screen for the save lists, null when there is none
+#(no renderer: headless runs, tests)
+func capture_thumbnail() -> Image:
+	if testSuite or cfc.is_test_worker():
+		return null
+	var texture = get_viewport().get_texture() if get_viewport() else null
+	if !texture:
+		return null
+	var image: Image = texture.get_data()
+	if !image or image.is_empty():
+		return null
+	image.flip_y()
+	var width = SaveManagerScript.THUMBNAIL_WIDTH
+	var height = int(round(width * image.get_height() / float(max(1, image.get_width()))))
+	image.resize(width, max(1, height), Image.INTERPOLATE_BILINEAR)
+	return image
 			
 func get_team_size():
 	return team.size()
@@ -3521,6 +3671,8 @@ func get_current_status():
 	
 func cleanup_post_game():
 	cfc.LOG("\n###\ngameData cleanup_post_game")
+	#the game left keeps the picture it has
+	_thumbnail_pending = false
 	cfc.set_game_paused(true)
 	#stack messages still queued belong to the game being cleaned up
 	cfc.cancel_pending_stack_rpcs()
@@ -3641,26 +3793,19 @@ func save_restart_point(step_left:String):
 	if !restart_point_pending:
 		return
 	restart_point_pending = false
-	#not in parallel test workers: shared file
-	if cfc.is_test_worker():
+	#it belongs to the current game (SaveManager): only the host keeps one,
+	#tests leave it alone
+	if !_keeps_current_game():
 		return
 	var savedata = save_gamedata()
 	if !savedata:
 		return
 	savedata["phase"] = step_left
 	var file = File.new()
-	if file.open("user://Saves/_restart.json", File.WRITE) != OK:
+	if file.open(saves.restart_path(get_players_count()), File.WRITE) != OK:
 		cfc.LOG("{error} could not save the restart point", true)
 		return
 	file.store_string(JSON.print(savedata, "\t"))
-	file.close()
-
-func save_gamedata_to_file(path):
-	var savedata = save_gamedata()
-	var json = JSON.print(savedata, "\t")
-	var file = File.new()
-	file.open(path, File.WRITE)
-	file.store_string(json)
 	file.close()
 
 #loads current game data from a json structure (rpc call to all clients)

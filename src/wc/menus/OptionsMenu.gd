@@ -18,12 +18,15 @@ signal exit_options_menu
 
 var board_mode = true
 enum FILE_DIALOG_MODES {
-	SAVE_GAME,
-	LOAD_GAME,
 	IMPORT_CARD_BACK,
 	IMPORT_BATTLE_BG
 }
-var file_dialog_mode = FILE_DIALOG_MODES.SAVE_GAME
+var file_dialog_mode = FILE_DIALOG_MODES.IMPORT_BATTLE_BG
+
+#saving and loading games (the file dialog is for importing pictures)
+const SaveLoadScreen = preload("res://src/wc/menus/saves/SaveLoadScreen.gd")
+const SaveLoadScreenScene = preload("res://src/wc/menus/saves/SaveLoadScreen.tscn")
+var _save_screen = null
 
 func init_button_signals(node):
 	if node.has_signal('pressed'):			
@@ -376,6 +379,9 @@ func show_menu():
 func _input(event):
 	if !self.visible:
 		return
+	#the save/load screen handles its own keys
+	if is_instance_valid(_save_screen) and _save_screen.visible:
+		return
 	if event.is_pressed() and !event.is_echo():
 		if hide_controls():
 			return
@@ -419,6 +425,8 @@ func show_me(container_to_disable = null, subpage = ""):
 		
 	get_node("%Controls").visible = gamepadHandler.is_controller_input()
 	get_node("%ForceResyncButton").visible = gameData.is_multiplayer_game and cfc.is_game_master()
+	#loading replaces everyone's game, and only the host keeps checkpoints
+	get_node("%LoadSave").visible = !gameData.is_multiplayer_game or cfc.is_game_master()
 
 	if !cfc.NMAP.has("board"):
 		board_mode = false
@@ -468,7 +476,7 @@ func update_mods_button_text():
 		get_node("%EnableBetaButton").text = "Enable Beta Sets"
 	
 func restart_game():
-	var path = "user://Saves/_restart.json"
+	var path = gameData.saves.restart_path(gameData.get_players_count())
 	var json = WCUtils.read_json_file(path)
 	if (json):
 		gameData.load_gamedata(json)
@@ -479,22 +487,27 @@ func back_to_main_menu():
 	get_tree().change_scene(CFConst.PATH_CUSTOM + 'MainMenu.tscn')
 
 func save_game():
-	hide_menu()
-	file_dialog_mode = FILE_DIALOG_MODES.SAVE_GAME
-	file_dialog.set_filters(["*.json"])
-	file_dialog.set_current_path("user://Saves/")
-	file_dialog.mode = FileDialog.MODE_SAVE_FILE
-	file_dialog.popup_centered()
+	_open_save_screen(SaveLoadScreen.MODE.SAVE)
 	
 func load_game():
-	hide_menu()	
-#	file_dialog.set_access(FileDialog.ACCESS_FILESYSTEM)
-#	file_dialog.set_current_path(OS.get_system_dir(OS.SYSTEM_DIR_DOWNLOADS))
-	file_dialog_mode = FILE_DIALOG_MODES.LOAD_GAME
-	file_dialog.set_filters(["*.json"])
-	file_dialog.set_current_path("user://Saves/")
-	file_dialog.mode = FileDialog.MODE_OPEN_FILE
-	file_dialog.popup_centered()
+	_open_save_screen(SaveLoadScreen.MODE.LOAD)
+
+#the save/load screen (SaveLoadScreen.tscn), made the first time
+func _open_save_screen(mode):
+	hide_menu()
+	if !is_instance_valid(_save_screen):
+		_save_screen = SaveLoadScreenScene.instance()
+		add_child(_save_screen)
+		_save_screen.connect("closed", self, "_on_save_screen_closed")
+	#the options menu is hidden while a save takes its screenshot
+	_save_screen.capture_root = self
+	_save_screen.open(mode)
+
+func _on_save_screen_closed(loaded):
+	if loaded:
+		close_me()
+	else:
+		show_menu()
 
 func load_bg():
 	hide_menu()	
@@ -518,12 +531,6 @@ func _on_file_selected(path):
 	show_menu()	
 	print("Selected file: ", path)
 	match file_dialog_mode:
-		FILE_DIALOG_MODES.LOAD_GAME:
-			var json = WCUtils.read_json_file(path)
-			gameData.load_gamedata(json)
-			close_me()	
-		FILE_DIALOG_MODES.SAVE_GAME:
-			gameData.save_gamedata_to_file(path)
 		FILE_DIALOG_MODES.IMPORT_BATTLE_BG:
 			var result = WCUtils.import_battle_background(path)
 			var msg = "NOT OK - Couldn't import"

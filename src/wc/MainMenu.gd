@@ -90,6 +90,10 @@ func _ready() -> void:
 		get_node("%LinkButton").visible = false
 		
 	init_button_signals(v_buttons)
+	var single_player_menu = get_node("%SinglePlayerMenu")
+	single_player_menu.connect("new_pressed", self, "_on_single_player_new")
+	single_player_menu.connect("continue_pressed", self, "_on_single_player_continue")
+	single_player_menu.connect("closed", self, "_on_single_player_menu_closed")
 	# warning-ignore:return_value_discarded
 	resize()
 	_loading_text_prefix = "Loading Card Definitions - "
@@ -336,7 +340,7 @@ func message_newer_version_available(version):
 
 func create_default_folders():
 	var dir = Directory.new()
-	for folder in ["Sets", "Sets_fanmade", "Decks", "Saves", "Saves/current_game", "Music", "Sfx", "Gfx", "cache", "Mods"]:
+	for folder in ["Sets", "Sets_fanmade", "Decks", "Saves", "Music", "Sfx", "Gfx", "cache", "Mods"]:
 		dir.make_dir_recursive("user://" + folder + "/")
 
 func download_music():
@@ -448,8 +452,7 @@ func _one_download_completed():
 func on_button_pressed(_button_name : String) -> void:
 	match _button_name:
 		"SinglePlayer":
-			# warning-ignore:return_value_discarded
-			next_scene(CFConst.PATH_CUSTOM + 'lobby/TeamSelection.tscn')
+			_on_single_player()
 		"Multiplayer":		
 			get_tree().change_scene(CFConst.PATH_CUSTOM + 'menus/MultiplayerMenu1.tscn')
 		"DeckBuilder":		
@@ -466,6 +469,45 @@ func on_button_pressed(_button_name : String) -> void:
 				if _loading_error:
 					cfc.clear_cards_cache()				
 				exit()
+
+#
+# SINGLE PLAYER: a new game, or, when a 1-player current game exists, a popup
+# in front of the menu (SinglePlayerMenu.tscn) with NEW, CONTINUE and BACK
+#
+
+func _on_single_player():
+	var meta = gameData.saves.get_current_meta(1)
+	if !meta:
+		# warning-ignore:return_value_discarded
+		next_scene(CFConst.PATH_CUSTOM + 'lobby/TeamSelection.tscn')
+		return
+	#the menu behind does not take the focus while the popup is open
+	_menu_focus_modes = cfc.disable_focus_mode(v_buttons)
+	get_node("%SinglePlayerMenu").open(meta, gameData.saves.current_thumbnail_path(1))
+
+var _menu_focus_modes := {}
+
+func _on_single_player_menu_closed():
+	cfc.enable_focus_mode(_menu_focus_modes)
+	_menu_focus_modes = {}
+	get_node("%SinglePlayer").grab_focus()
+
+func _on_single_player_new():
+	cfc.enable_focus_mode(_menu_focus_modes)
+	_menu_focus_modes = {}
+	# warning-ignore:return_value_discarded
+	next_scene(CFConst.PATH_CUSTOM + 'lobby/TeamSelection.tscn')
+
+func _on_single_player_continue():
+	cfc.enable_focus_mode(_menu_focus_modes)
+	_menu_focus_modes = {}
+	_continue_single_player()
+
+#the 1-player current game (SaveManager), where it was left
+func _continue_single_player():
+	gameData.init_1player()
+	if !gameData.continue_game(gameData.saves.get_current_game(1)):
+		set_info_text("Could not continue the last game")
 
 func show_options(subpage = ""):
 	$OptionsMenu.show_me($CenterContainer, subpage)

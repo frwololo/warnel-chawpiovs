@@ -1,9 +1,11 @@
-[gd_scene load_steps=8 format=2]
+[gd_scene load_steps=11 format=2]
 
 [ext_resource path="res://src/wc/lobby/MultiplayerLobby.gd" type="Script" id=1]
 [ext_resource path="res://themes/darktheme/darktheme.theme" type="Theme" id=2]
 [ext_resource path="res://themes/darktheme/fonts/Bangers/Bangers-Regular.ttf" type="DynamicFontData" id=3]
 [ext_resource path="res://addons/Holepunch/holepunch_node.gd" type="Script" id=4]
+[ext_resource path="res://src/wc/menus/saves/SaveDetailsPanel.tscn" type="PackedScene" id=5]
+[ext_resource path="res://themes/darktheme/fonts/Ubuntu-L.ttf" type="DynamicFontData" id=6]
 
 [sub_resource type="DynamicFont" id=2]
 size = 200
@@ -16,6 +18,10 @@ font_data = ExtResource( 3 )
 [sub_resource type="DynamicFont" id=4]
 size = 80
 font_data = ExtResource( 3 )
+
+[sub_resource type="DynamicFont" id=5]
+size = 26
+font_data = ExtResource( 6 )
 
 [node name="Lobby" type="Panel"]
 margin_right = 1920.0
@@ -90,7 +96,29 @@ margin_right = 500.0
 margin_bottom = 90.0
 rect_min_size = Vector2( 500, 0 )
 custom_fonts/font = SubResource( 3 )
-text = "Launch"
+text = "New Game"
+
+[node name="Continue" type="Button" parent="MainMenu/HBox/VBox/Center/VButtons"]
+unique_name_in_owner = true
+visible = false
+margin_top = 100.0
+margin_right = 500.0
+margin_bottom = 190.0
+rect_min_size = Vector2( 500, 0 )
+custom_fonts/font = SubResource( 3 )
+text = "Continue"
+
+[node name="ContinueSummary" type="Label" parent="MainMenu/HBox/VBox/Center/VButtons"]
+unique_name_in_owner = true
+visible = false
+margin_top = 200.0
+margin_right = 500.0
+margin_bottom = 230.0
+custom_colors/font_color = Color( 1, 1, 1, 0.65 )
+custom_fonts/font = SubResource( 5 )
+text = "Spider-Man / She-Hulk vs Rhino"
+align = 1
+autowrap = true
 
 [node name="Cancel" type="Button" parent="MainMenu/HBox/VBox/Center/VButtons"]
 margin_top = 100.0
@@ -121,6 +149,14 @@ margin_right = 1920.0
 margin_bottom = 1080.0
 rect_min_size = Vector2( 500, 0 )
 fit_content_height = true
+
+[node name="ContinueDetails" parent="." instance=ExtResource( 5 )]
+unique_name_in_owner = true
+visible = false
+margin_left = 1000.0
+margin_top = 190.0
+margin_right = 1808.0
+margin_bottom = 890.0
 
 [node name="MenuTween" type="Tween" parent="."]
 

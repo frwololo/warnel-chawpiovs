@@ -35,6 +35,12 @@ var _kicked := false
 const KICK_DISCONNECT_DELAY := 1.0
 
 var person = preload("res://src/wc/lobby/Player.tscn")
+const SaveDetailsScript = preload("res://src/wc/menus/saves/SaveDetails.gd")
+
+#host: the number of players CONTINUE was last checked for, and that
+#current game's save_meta ({}: none, CONTINUE hidden)
+var _continue_players := -1
+var _continue_meta := {}
 
 var http_request: HTTPRequest = null
 var is_master = false
@@ -62,6 +68,12 @@ func _ready() -> void:
 		if option_button.has_signal('pressed'):
 			option_button.connect('pressed', self, 'on_button_pressed', [option_button.name])
 			option_button.connect('mouse_entered', option_button, 'grab_focus')			
+	#hovering or focusing CONTINUE shows the game's details
+	var continue_button = get_node("%Continue")
+	continue_button.connect("focus_entered", self, "_show_continue_details", [true])
+	continue_button.connect("mouse_entered", self, "_show_continue_details", [true])
+	continue_button.connect("focus_exited", self, "_show_continue_details", [false])
+	continue_button.connect("mouse_exited", self, "_show_continue_details", [false])
 	# warning-ignore:return_value_discarded
 	get_viewport().connect("size_changed", self, '_on_Menu_resized')
 	if cfc.game_settings.get("hide_folder_label", false):
@@ -223,6 +235,8 @@ func on_button_pressed(_button_name : String) -> void:
 	match _button_name:
 		"Launch":
 			_launch_server_game()
+		"Continue":
+			_continue_server_game()
 		"Cancel":
 			gameData.disconnect_from_network()
 			get_tree().change_scene(CFConst.PATH_CUSTOM + 'MainMenu.tscn')
@@ -272,9 +286,79 @@ func _process(delta:float):
 	
 #we still allow launching the game in case of database desync. Player responsibility	
 	if (_multiplayer_desync):
-		launch_button.text = "Launch ? (Cards Desync)"
+		launch_button.text = "New Game ? (Cards Desync)"
 	if players_container.get_children().size()<2:
 		launch_button.disabled = true
+	_update_continue_button()
+
+#
+# CONTINUE (host): the current game of the lobby's number of players
+# (SaveManager), loaded for everyone without the team selection. Players
+# get the heroes of their number (host 1, then the order they joined)
+#
+
+func _update_continue_button():
+	if !is_master or players.size() == _continue_players:
+		return
+	_continue_players = players.size()
+	_continue_meta = {}
+	if _continue_players >= 2:
+		_continue_meta = gameData.saves.get_current_meta(_continue_players)
+	var has_game = !_continue_meta.empty()
+	get_node("%Continue").visible = has_game
+	get_node("%ContinueSummary").visible = has_game
+	get_node("%ContinueSummary").text = SaveDetailsScript.summary_text(_continue_meta) if has_game else ""
+	if !has_game:
+		_show_continue_details(false)
+
+func _show_continue_details(value: bool):
+	var panel = get_node("%ContinueDetails")
+	if !value or _continue_meta.empty():
+		panel.visible = false
+		return
+	panel.show_save(_continue_meta, gameData.saves.current_thumbnail_path(_continue_players))
+	panel.visible = true
+
+func _continue_server_game():
+	var save = gameData.saves.get_current_game(players.size())
+	if !save:
+		return
+	_show_continue_details(false)
+	launch_button.disabled = true
+	get_node("%Continue").disabled = true
+	networkManager.set_room_joinable(false)
+	var i = 1
+	for player in players:
+		cfc._rpc(self,"set_network_player_index", player, i)
+		i+=1
+	#the other players only need the team and scenario: the host sends them
+	#the whole save when it loads it (Board, READY_TO_START). Their game log
+	#starts anew (the log file is the host's)
+	var meta = save.get("save_meta", {}).duplicate()
+	meta.erase("log_file")
+	meta.erase("log_seq")
+	var start = {
+		"save_meta": meta,
+		"heroes": save.get("heroes", []),
+		"scenario": save.get("scenario", {}),
+		"round": save.get("round", 1),
+	}
+	if !_continue_game(save):
+		launch_button.disabled = false
+		get_node("%Continue").disabled = false
+		return
+	cfc._rpc(self, "continue_client_game", start)
+
+remote func continue_client_game(start: Dictionary):
+	_continue_game(start)
+
+func _continue_game(save: Dictionary) -> bool:
+	_save_player_name()
+	gameData.init_network_players(players)
+	if !gameData.continue_game(save):
+		_set_status("Could not continue the game", false)
+		return false
+	return true
 	
 
 

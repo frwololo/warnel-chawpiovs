@@ -92,7 +92,6 @@ func _build_tab(theme):
 	style.border_color = Color(1, 1, 1, 0.15)
 	style.set_border_width_all(1)
 	_tab.add_stylebox_override("panel", style)
-	_tab.connect("gui_input", self, "_on_tab_input")
 	_tab.connect("mouse_entered", self, "_on_tab_hover", [true])
 	_tab.connect("mouse_exited", self, "_on_tab_hover", [false])
 
@@ -152,10 +151,22 @@ func _update_arrow():
 	#up_metal points up: left to open, right to close
 	_tab_arrow.rect_rotation = 90 if is_open else -90
 
-func _on_tab_input(event):
-	if event is InputEventMouseButton and event.pressed and event.button_index == BUTTON_LEFT:
-		toggle_window()
-		_tab.accept_event()
+#a click on the tab, before any other control can take it: the GUI picks
+#controls by tree order, not z_index, and this node is an early child of
+#the board, so a card under the tab (the window slides over the cards on
+#the right) got the clicks and the window could not be closed. _input comes
+#before the GUI. The tab is small: whatever it covers can still be clicked
+#around it
+func _input(event):
+	if !(event is InputEventMouseButton) or !event.pressed or event.button_index != BUTTON_LEFT:
+		return
+	if !_tab.is_visible_in_tree() or !is_enabled():
+		return
+	#in the tab's coordinates (it is in a scaled node)
+	if !Rect2(Vector2.ZERO, _tab.rect_size).has_point(_tab.make_input_local(event).position):
+		return
+	toggle_window()
+	get_tree().set_input_as_handled()
 
 func _on_tab_hover(hovered: bool):
 	if hovered:

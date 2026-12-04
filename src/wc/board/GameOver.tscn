@@ -41,6 +41,7 @@ align = 1
 margin_top = 33.0
 margin_right = 500.0
 margin_bottom = 33.0
+alignment = 1
 
 [node name="TextureRect" type="TextureRect" parent="CenterContainer/MarginContainer/VBoxContainer/HBoxContainer2"]
 unique_name_in_owner = true

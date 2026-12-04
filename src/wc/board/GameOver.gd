@@ -49,11 +49,11 @@ func init_game_settings(keys):
 
 func defeat():
 	_result = "defeat"
-	get_node("%Title").text = "Game Over (Defeat)"
+	_set_title()
 
 func victory():
 	_result = "victory"
-	get_node("%Title").text = "Game Over (Victory)"
+	_set_title()
 	
 	if !cfc.is_adventure_mode():
 		return
@@ -142,6 +142,19 @@ func victory():
 	
 	cfc.save_settings()
 
+#the same title as the stats (GameSummaryScreen): the result and its cause,
+#in the title font and the result's colour, a bit smaller
+const TITLE_FONT_SIZE := 44
+
+func _set_title():
+	var title: Label = get_node("%Title")
+	title.text = GameSummaryScreen.title_text(_summary, _result)
+	title.add_font_override("font", GameSummaryScreen.title_font(TITLE_FONT_SIZE))
+	title.add_color_override("font_color", GameSummaryScreen.title_color(_result))
+	#long causes wrap within the screen's width
+	title.autowrap = true
+	title.rect_min_size.x = 500
+
 #called before the screen is added to the board
 func set_summary(summary: Dictionary):
 	_summary = summary
@@ -155,6 +168,8 @@ func _ready():
 	else:
 		get_node("%PromoLabel").visible = false
 	resize()
+	#a wrapped title only knows its height once laid out
+	call_deferred("resize")
 	set_as_toplevel(true)
 	if cfc.NMAP.has("board"):
 		cfc.NMAP.board.disable_focus_mode()

@@ -124,10 +124,8 @@ func _build_title() -> Label:
 	var title = Label.new()
 	title.text = _title_text()
 	title.align = Label.ALIGN_CENTER
-	var font: DynamicFont = cfc.get_font(TITLE_FONT, 64).duplicate()
-	font.size = 64
-	title.add_font_override("font", font)
-	title.add_color_override("font_color", VICTORY_COLOR if _result == "victory" else DEFEAT_COLOR)
+	title.add_font_override("font", title_font(64))
+	title.add_color_override("font_color", title_color(_result))
 	return title
 
 #one column per hero: portrait, name, counters
@@ -182,25 +180,43 @@ func _label(text: String, color = null) -> Label:
 
 #"Victory!", "Defeat: the main scheme was completed"...
 func _title_text() -> String:
-	var cause = _summary.get("cause", "")
-	var card = _summary.get("cause_card", "")
+	return title_text(_summary, _result)
+
+#also the game over screen's title (GameOver)
+static func title_text(summary: Dictionary, result: String) -> String:
+	var cause = summary.get("cause", "")
+	var card = summary.get("cause_card", "")
 	var reason = ""
 	match cause:
 		"villain_defeated", "":
 			reason = ""
 		"heroes_defeated":
-			reason = tr("{name} was defeated").format({"name": card}) if card else tr("a hero was defeated")
+			reason = _t("{name} was defeated").format({"name": card}) if card else _t("a hero was defeated")
 		"scheme_completed":
-			reason = tr("the main scheme was completed")
+			reason = _t("the main scheme was completed")
 		"card_effect":
-			reason = card if card else tr("a card effect")
+			reason = card if card else _t("a card effect")
 		_:
 			reason = cause
-	if _result == "victory":
-		return tr("Victory: {reason}").format({"reason": reason}) if reason else tr("Victory!")
-	if _result == "defeat":
-		return tr("Defeat: {reason}").format({"reason": reason}) if reason else tr("Defeat")
-	return tr("Game Over")
+	if result == "victory":
+		return _t("Victory: {reason}").format({"reason": reason}) if reason else _t("Victory!")
+	if result == "defeat":
+		return _t("Defeat: {reason}").format({"reason": reason}) if reason else _t("Defeat")
+	return _t("Game Over")
+
+#the title's colour, for a result
+static func title_color(result: String) -> Color:
+	return VICTORY_COLOR if result == "victory" else DEFEAT_COLOR
+
+#the title's font, at a size
+static func title_font(size: int) -> DynamicFont:
+	var font: DynamicFont = cfc.get_font(TITLE_FONT, size).duplicate()
+	font.size = size
+	return font
+
+#tr() is not available in static functions
+static func _t(text: String) -> String:
+	return TranslationServer.translate(text)
 
 #"Rhino · The Break-In! · 6 rounds · 32 min"
 func _subtitle_text() -> String:

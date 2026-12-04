@@ -16,18 +16,18 @@ margin_bottom = 40.0
 
 [node name="ColorRect" type="ColorRect" parent="CenterContainer"]
 margin_left = 250.0
-margin_top = 181.0
+margin_top = 216.0
 margin_right = 250.0
-margin_bottom = 181.0
+margin_bottom = 216.0
 color = Color( 0, 0, 0, 0.784314 )
 
 [node name="MarginContainer" type="MarginContainer" parent="CenterContainer"]
 margin_right = 500.0
-margin_bottom = 363.0
+margin_bottom = 432.0
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/MarginContainer"]
 margin_right = 500.0
-margin_bottom = 363.0
+margin_bottom = 432.0
 alignment = 1
 
 [node name="Title" type="Label" parent="CenterContainer/MarginContainer/VBoxContainer"]
@@ -99,36 +99,39 @@ size_flags_horizontal = 4
 text = "https://github.com/frwololo/warnel-chawpiovs"
 
 [node name="HBoxContainer" type="VBoxContainer" parent="CenterContainer/MarginContainer/VBoxContainer"]
+margin_left = 79.0
 margin_top = 166.0
-margin_right = 500.0
-margin_bottom = 363.0
+margin_right = 421.0
+margin_bottom = 432.0
+size_flags_horizontal = 4
 custom_constants/separation = 10
 alignment = 1
 
 [node name="StatsButton" type="Button" parent="CenterContainer/MarginContainer/VBoxContainer/HBoxContainer"]
 unique_name_in_owner = true
-margin_right = 500.0
+margin_right = 342.0
 margin_bottom = 59.0
 text = "SHOW STATS"
 
 [node name="RetryButton" type="Button" parent="CenterContainer/MarginContainer/VBoxContainer/HBoxContainer"]
 unique_name_in_owner = true
-margin_right = 500.0
-margin_bottom = 59.0
+margin_top = 69.0
+margin_right = 342.0
+margin_bottom = 128.0
 text = "TRY AGAIN"
 
 [node name="NewGameButton" type="Button" parent="CenterContainer/MarginContainer/VBoxContainer/HBoxContainer"]
 unique_name_in_owner = true
-margin_top = 69.0
-margin_right = 500.0
-margin_bottom = 128.0
+margin_top = 138.0
+margin_right = 342.0
+margin_bottom = 197.0
 text = "New Game"
 
 [node name="OKButton" type="Button" parent="CenterContainer/MarginContainer/VBoxContainer/HBoxContainer"]
 unique_name_in_owner = true
-margin_top = 138.0
-margin_right = 500.0
-margin_bottom = 197.0
+margin_top = 207.0
+margin_right = 342.0
+margin_bottom = 266.0
 text = "BACK TO MAIN MENU"
 
 [connection signal="pressed" from="CenterContainer/MarginContainer/VBoxContainer/PromoLabel/Link" to="." method="_on_Link_pressed"]

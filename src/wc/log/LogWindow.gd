@@ -115,6 +115,8 @@ func rebuild():
 		#nested lines are written under their parent
 		if level == 1 and entry["parent"]:
 			continue
+		if entry["kind"] in game_log.QUIET_MILESTONES:
+			continue
 		if entry["values"].get("cancelled", false):
 			continue
 		var header = _section_header(entry)

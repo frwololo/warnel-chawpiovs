@@ -7,10 +7,18 @@
 #  rounds, duration_msec
 #  heroes: [{hero_id, name, hero_code, damage_dealt, threat_removed,
 #            minions_defeated, damage_taken}]
-#  timeline: [{round, villain_health, villain_max_health, villain_name,
+#  timeline: [{round, phase, villain_health, villain_max_health, villain_name,
 #              threat, threshold, scheme_name, heroes_health}]
 #  highlights: {biggest_hit: {amount, hero_id, card, target, round}}
 extends Reference
+
+#the phase each timeline point starts
+const PHASES := {
+	"game_started": "player",
+	"round_started": "player",
+	"phase_started": "villain",
+	"game_over": "end",
+}
 
 #cards whose damage counts as damage dealt by the heroes
 const ENEMY_TYPES := ["villain", "minion", "leader"]
@@ -59,7 +67,7 @@ static func build(game_log, hero_info := {}) -> Dictionary:
 				if hero_id > 0 and _first(entry, "target_types", "") == "minion":
 					var counters = _hero(heroes, hero_id)
 					counters["minions_defeated"] += 1
-			"game_started", "round_started", "game_over":
+			"game_started", "round_started", "phase_started", "game_over":
 				if values.has("snapshot"):
 					timeline.append(_timeline_point(entry))
 				if entry["kind"] == "game_over":
@@ -117,6 +125,9 @@ static func _timeline_point(entry: Dictionary) -> Dictionary:
 	return {
 		"round": entry.get("round", 0),
 		"kind": entry["kind"],
+		#player: start of the round (and of its player phase); villain: start
+		#of the villain phase; end: the end of the game
+		"phase": PHASES.get(entry["kind"], ""),
 		"villain_health": villain.get("health", 0),
 		"villain_max_health": villain.get("max_health", 0),
 		"villain_name": villain.get("name", ""),

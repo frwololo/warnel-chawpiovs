@@ -44,6 +44,10 @@ const TAGS := [
 	"interrupt", "response", "forced",
 ]
 
+#milestones kept for the stats only: the live log and the log window don't
+#show them
+const QUIET_MILESTONES := ["phase_started"]
+
 const LOG_FOLDER := "user://logs/"
 const MAX_LOG_FILES := 20
 const FILE_VERSION := 1
@@ -500,6 +504,18 @@ func _record_event(trigger: String, card, details: Dictionary) -> bool:
 		"stage_completed":
 			entry = _new_entry(LEVEL.MILESTONE, "scheme_stage", ["scheme"])
 			_set_source(entry, card)
+		"step_started":
+			#the villain phase starts: a snapshot for the summary's timeline
+			#(two points per round: player phase, villain phase)
+			if int(details.get("step", -1)) != CFConst.PHASE_STEP.VILLAIN_THREAT:
+				return false
+			#a reloaded game starts its current step again
+			if _villain_phase_logged(gameData.current_round):
+				return false
+			entry = _new_entry(LEVEL.MILESTONE, "phase_started")
+			entry["values"]["round"] = gameData.current_round
+			entry["values"]["phase"] = "villain"
+			entry["values"]["snapshot"] = snapshot()
 		"round_ended":
 			#end_round has already moved to the next round
 			entry = _new_entry(LEVEL.MILESTONE, "round_started")
@@ -517,6 +533,19 @@ func _record_event(trigger: String, card, details: Dictionary) -> bool:
 			entry["hero"] = line["hero"]
 	_add(entry)
 	return true
+
+#this round's villain phase already has its milestone
+func _villain_phase_logged(round_id: int) -> bool:
+	for i in range(entries.size() - 1, -1, -1):
+		var entry = entries[i]
+		if entry["level"] != LEVEL.MILESTONE:
+			continue
+		match entry["kind"]:
+			"phase_started":
+				return entry["round"] == round_id
+			"round_started", "game_started":
+				return false
+	return false
 
 #a card was played: its line (if it opened one) is a card play
 func _mark_line_played(card) -> void:

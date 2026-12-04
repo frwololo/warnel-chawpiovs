@@ -1,14 +1,16 @@
 # warning-ignore-all:RETURN_VALUE_DISCARDED
 
 #The timeline of the end of game summary (GameOver): the villain's health
-#and the main scheme's threat, one point per round (GameSummary timeline),
-#each as a part of its maximum. Dashed lines mark where the villain changed
+#and the main scheme's threat, two points per round (GameSummary timeline:
+#start of the player phase, start of the villain phase), each as a part of
+#its maximum. Villain phases are shaded. Dashed lines mark where the villain changed
 #(next stage, next villain; its name at the top) and where the main scheme
 #changed (next stage; its name at the bottom, in the threat's colour).
 extends Control
 
 const VILLAIN_COLOR := Color("#e05a5a")
 const THREAT_COLOR := Color("#f0b030")
+const VILLAIN_PHASE_COLOR := Color(1, 1, 1, 0.06)
 const GRID_COLOR := Color(1, 1, 1, 0.12)
 const TEXT_COLOR := Color(1, 1, 1, 0.7)
 const MARGIN_LEFT := 44.0
@@ -37,7 +39,8 @@ func _draw():
 
 	#legend
 	var legend_x = area.position.x
-	for item in [[VILLAIN_COLOR, tr("Villain health")], [THREAT_COLOR, tr("Main scheme threat")]]:
+	for item in [[VILLAIN_COLOR, tr("Villain health")], [THREAT_COLOR, tr("Main scheme threat")],
+			[Color(1, 1, 1, 0.18), tr("Villain phase")]]:
 		draw_rect(Rect2(legend_x, 8, 14, 14), item[0])
 		draw_string(font, Vector2(legend_x + 20, 8 + font.get_ascent() - 2), item[1], TEXT_COLOR)
 		legend_x += 40 + font.get_string_size(item[1]).x
@@ -54,6 +57,13 @@ func _draw():
 	var health_line = PoolVector2Array()
 	var threat_line = PoolVector2Array()
 	var step = area.size.x / max(1, points.size() - 1)
+	#villain phases: from their point to the next one
+	for i in points.size():
+		if points[i].get("phase", "") != "villain":
+			continue
+		var from_x = area.position.x + step * i
+		var to_x = area.position.x + step * (i + 1) if i < points.size() - 1 else area.end.x
+		draw_rect(Rect2(from_x, area.position.y, max(to_x - from_x, 2.0), area.size.y), VILLAIN_PHASE_COLOR)
 	var last_round = -1
 	var last_villain = null
 	var last_scheme = null

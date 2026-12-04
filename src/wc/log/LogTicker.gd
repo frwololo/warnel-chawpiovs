@@ -48,7 +48,8 @@ func line_seconds() -> float:
 func _on_entry_added(entry: Dictionary):
 	match entry["level"]:
 		0, 1:
-			_add_row(entry)
+			if !(entry["kind"] in gameData.game_log.QUIET_MILESTONES):
+				_add_row(entry)
 		2:
 			var line = gameData.game_log.get_line_of(entry)
 			if typeof(line) == TYPE_DICTIONARY:

@@ -6,6 +6,8 @@
 #its maximum. Villain phases are shaded. Dashed lines mark where the villain changed
 #(next stage, next villain; its name at the top) and where the main scheme
 #changed (next stage; its name at the bottom, in the threat's colour).
+#When the biggest hit of the game was on the villain, a burst with its
+#amount marks it on the villain's health line, where it happened.
 extends Control
 
 const VILLAIN_COLOR := Color("#e05a5a")
@@ -17,11 +19,16 @@ const MARGIN_LEFT := 44.0
 const MARGIN_RIGHT := 16.0
 const MARGIN_TOP := 34.0
 const MARGIN_BOTTOM := 30.0
+const HIT_ICON := preload("res://assets/icons/attack.png")
+const HIT_ICON_SIZE := Vector2(42, 28)
 
 var points := []
+#GameSummary's biggest_hit
+var biggest_hit := {}
 
-func set_points(value: Array):
+func set_points(value: Array, hit := {}):
 	points = value
+	biggest_hit = hit
 	update()
 
 func _draw():
@@ -99,6 +106,41 @@ func _draw():
 			draw_polyline(line[0], line[1], 3.0, true)
 		for position in line[0]:
 			draw_circle(position, 4.0, line[1])
+
+	_draw_biggest_hit(font, health_line)
+
+#the biggest hit, if it was on the villain: on the health line, between the
+#points it happened between (by log sequence; at the start of its round for
+#summaries without sequences)
+func _draw_biggest_hit(font: Font, health_line: PoolVector2Array):
+	if biggest_hit.get("target_type", "") != "villain" or health_line.empty():
+		return
+	var position = _hit_position(health_line)
+	if position == null:
+		return
+	draw_texture_rect(HIT_ICON, Rect2(position - HIT_ICON_SIZE / 2, HIT_ICON_SIZE), false)
+	var text = str(biggest_hit.get("amount", 0))
+	var text_size = font.get_string_size(text)
+	draw_string(font, position + Vector2(-text_size.x / 2, font.get_ascent() / 2 - 1), text, Color.white)
+
+func _hit_position(health_line: PoolVector2Array):
+	var seq = int(biggest_hit.get("seq", 0))
+	if seq > 0 and int(points[0].get("seq", 0)) > 0:
+		for i in points.size():
+			var point_seq = int(points[i].get("seq", 0))
+			if point_seq <= seq:
+				continue
+			if i == 0:
+				return health_line[0]
+			var previous_seq = int(points[i - 1].get("seq", 0))
+			var weight = float(seq - previous_seq) / max(1, point_seq - previous_seq)
+			return health_line[i - 1].linear_interpolate(health_line[i], weight)
+		return health_line[health_line.size() - 1]
+	var hit_round = int(biggest_hit.get("round", 0))
+	for i in points.size():
+		if int(points[i].get("round", 0)) == hit_round:
+			return health_line[i]
+	return null
 
 func _draw_dashed_line(from: Vector2, to: Vector2, color: Color, dash := 6.0):
 	var length = from.distance_to(to)

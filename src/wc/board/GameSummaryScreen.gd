@@ -101,7 +101,8 @@ func _build():
 	timeline.size_flags_horizontal = SIZE_EXPAND_FILL
 	timeline.size_flags_vertical = SIZE_EXPAND_FILL
 	timeline.rect_min_size = Vector2(400, 220)
-	timeline.set_points(_summary.get("timeline", []))
+	timeline.set_points(_summary.get("timeline", []),
+			_summary.get("highlights", {}).get("biggest_hit", {}))
 	middle.add_child(timeline)
 
 	var highlights = _highlights_text()

@@ -7,9 +7,10 @@
 #  rounds, duration_msec
 #  heroes: [{hero_id, name, hero_code, damage_dealt, threat_removed,
 #            minions_defeated, damage_taken}]
-#  timeline: [{round, phase, villain_health, villain_max_health, villain_name,
+#  timeline: [{seq, round, phase, villain_health, villain_max_health, villain_name,
 #              threat, threshold, scheme_name, heroes_health}]
-#  highlights: {biggest_hit: {amount, hero_id, card, target, round}}
+#  highlights: {biggest_hit: {amount, hero_id, card, target, target_type,
+#                round, seq}}
 extends Reference
 
 #the phase each timeline point starts
@@ -53,7 +54,10 @@ static func build(game_log, hero_info := {}) -> Dictionary:
 							"hero_id": hero_id,
 							"card": entry.get("source_name", ""),
 							"target": _first(entry, "target_names", ""),
+							"target_type": target_type,
 							"round": entry.get("round", 0),
+							#when it happened, between two timeline points
+							"seq": entry.get("seq", 0),
 						}
 				if target_hero > 0 and target_type in FRIENDLY_TYPES:
 					var counters = _hero(heroes, target_hero)
@@ -123,6 +127,7 @@ static func _timeline_point(entry: Dictionary) -> Dictionary:
 	for key in heroes:
 		heroes_health[key] = heroes[key].get("health", 0)
 	return {
+		"seq": entry.get("seq", 0),
 		"round": entry.get("round", 0),
 		"kind": entry["kind"],
 		#player: start of the round (and of its player phase); villain: start

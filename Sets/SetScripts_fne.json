@@ -3290,6 +3290,12 @@
 				{
 					"name": "host_card",
 					"subject": "trigger"
+				},
+				{
+					"name": "change_controller_hero",
+					"subject": "trigger",
+					"target_identity": "Echo",
+					"_comments": "an event another player played: tucked under Echo, it is Echo's player's (Photographic Reflexes plays it as if in their hand, paid by them)"
 				}
 			]
 		},

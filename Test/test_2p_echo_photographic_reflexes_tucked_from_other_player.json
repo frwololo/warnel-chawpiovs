@@ -1,0 +1,162 @@
+{
+	"_comments": "Bug: Daredevil plays Haymaker, Echo tucks it under her card. Echo's player has Photographic Reflexes in hand: Echo plays the tucked Haymaker (2 cheaper: free), discarding Photographic Reflexes. Rhino takes 3 + 3 damage",
+	"test_conditions": {
+		"bug_type": "card_json",
+		"_comments": "card_json bug indicates the issue was found to be in the card json, not in the engine"
+	},
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Daredevil"
+				}
+			},
+			{
+				"herodeckdata": {
+					"hero": "Echo"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Rhino - 1",
+					"owner_hero_id": 0
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Hydra Mercenary"
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b",
+					"tokens": {
+						"threat": 1
+					}
+				}
+			],
+			"identity1": [
+				{
+					"card": "Daredevil #60001a",
+					"owner_hero_id": 1,
+					"tokens": {
+						"__can_change_form": 1
+					}
+				}
+			],
+			"deck1": [
+				{
+					"card": "Living Lie Detector #60010",
+					"owner_hero_id": 1
+				}
+			],
+			"deck_sense1": [
+				{
+					"card": "Acute Tactility #60002",
+					"owner_hero_id": 1
+				}
+			],
+			"hand1": [
+				{
+					"card": "Haymaker #01087",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Strength #01090",
+					"owner_hero_id": 1
+				}
+			],
+			"identity2": [
+				{
+					"card": "Echo #60037a",
+					"owner_hero_id": 2
+				}
+			],
+			"deck2": [
+				{
+					"card": "Stand Alone #60054",
+					"owner_hero_id": 2
+				}
+			],
+			"hand2": [
+				{
+					"card": "Photographic Reflexes #60040a",
+					"owner_hero_id": 2
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "play",
+			"value": "Haymaker #01087",
+			"hero": 1
+		},
+		{
+			"type": "target",
+			"value": "Rhino - 1",
+			"hero": 1
+		},
+		{
+			"type": "activate",
+			"value": "Echo",
+			"hero": 2,
+			"_comments": "Watch and Learn: tuck Haymaker under Echo"
+		},
+		{
+			"type": "activate",
+			"value": "Haymaker #01087",
+			"hero": 2,
+			"_comments": "Photographic Reflexes: Echo's player plays the tucked Haymaker (cost 2 - 2)"
+		},
+		{
+			"type": "target",
+			"value": "Rhino - 1",
+			"hero": 2
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Daredevil"
+				}
+			},
+			{
+				"herodeckdata": {
+					"hero": "Echo"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Rhino - 1",
+					"tokens": {
+						"damage": 6
+					}
+				}
+			],
+			"discard1": [
+				{
+					"card": "Strength #01090"
+				},
+				{
+					"card": "Haymaker #01087"
+				}
+			],
+			"discard2": [
+				{
+					"card": "Photographic Reflexes #60040a"
+				}
+			]
+		}
+	}
+}

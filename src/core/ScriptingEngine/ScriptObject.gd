@@ -50,6 +50,24 @@ var alternate_cost_required = null
 
 var my_stored_integer = null
 
+#the definitions of the next tasks of the same script that act on this
+#task's subjects (subject "previous", in a row): what a target picked here
+#will undergo (targeting arrow colour)
+func _tasks_acting_on_my_subjects() -> Array:
+	var result = []
+	if !parent_sceng or !is_instance_valid(parent_sceng) or !"scripts_queue" in parent_sceng:
+		return result
+	var queue: Array = parent_sceng.scripts_queue
+	var index = queue.find(self)
+	if index < 0:
+		return result
+	for i in range(index + 1, queue.size()):
+		var definition = queue[i].script_definition
+		if typeof(definition) != TYPE_DICTIONARY or definition.get(SP.KEY_SUBJECT, "") != SP.KEY_SUBJECT_V_PREVIOUS:
+			break
+		result.append(definition)
+	return result
+
 func set_stored_integer(value:int):
 	my_stored_integer = int(value)
 	owner.script_variables["my_stored_integer"] = my_stored_integer
@@ -885,7 +903,8 @@ func _initiate_card_targeting(to_exclude = []) -> Card:
 		# the target completion
 		yield(owner.get_tree().create_timer(0.1), "timeout")
 				
-		owner.targeting_arrow.initiate_targeting(valid_targets, self.script_definition)
+		owner.targeting_arrow.initiate_targeting(valid_targets, self.script_definition, true,
+				_tasks_acting_on_my_subjects())
 		# We wait until the targetting has been completed to continue
 		yield(owner.targeting_arrow,"target_selected")
 		target = owner.targeting_arrow.target_object

@@ -1095,6 +1095,25 @@ const TARGET_ARROW_COLOR_BY_NAME: = {
 	"receive_damage" : Color(0.7, 0.1, 0.1)	
 }
 
+#A targeting arrow is an inner line (and its head) drawn over a wider outer
+#line (its "highlight"), both in the arrow's colour times these brightness
+#multipliers. Above 1 (red, green or blue past 1.3: MainWorld.tres
+#glow_hdr_threshold) the line glows; equal values make both lines the same
+#colour. The outer line's alpha lets the inner one show through it
+const TARGET_ARROW_INNER_BRIGHTNESS := 0.8
+const TARGET_ARROW_OUTER_BRIGHTNESS := 1.5
+const TARGET_ARROW_OUTER_ALPHA := 0.8
+
+#mod_tokens tasks: the arrow takes the colour of the token placed, as the
+#tokens look (TOKENS_MAP: stunned green.svg, confused purple.svg).
+#Brighter than 1 to glow, like TARGETTING_ARROW_COLOUR: the glow starts at
+#1.3 (MainWorld.tres glow_hdr_threshold), the arrow's highlight is 1.2
+#times brighter. Reduce the multiplier to reduce the glow
+const TARGET_ARROW_COLOR_BY_TOKEN: = {
+	"stunned" : Color(0.1, 0.8, 0.25) * 1.3,
+	"confused" : Color(0.6, 0.2, 0.8) * 1.6,
+}
+
 
 const DEACTIVATE_SLOTS_HIGHLIGHT := true
 const DISABLE_MANUAL_ATTACHMENTS : = true

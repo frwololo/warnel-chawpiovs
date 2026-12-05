@@ -67,8 +67,7 @@ func get_valid_targets():
 
 func _ready() -> void:
 	# We set the targetting arrow modulation to match our config specification
-	default_color = CFConst.TARGETTING_ARROW_COLOUR
-	$ArrowHead.color = CFConst.TARGETTING_ARROW_COLOUR
+	set_arrow_color(CFConst.TARGETTING_ARROW_COLOUR)
 	# warning-ignore:return_value_discarded
 	$ArrowHead/Area2D.connect("area_entered", self, "_on_ArrowHead_area_entered")
 	# warning-ignore:return_value_discarded
@@ -154,16 +153,31 @@ func _process(_delta: float) -> void:
 				if $HighlightArrowHead.modulate.a > 1:
 					$HighlightArrowHead.modulate.a = 1														
 
+#colours brighter than 1 glow (e.g. Color(0, 0.4, 1) * 1.3). Only the red,
+#green and blue go above 1: multiplying a Color also multiplies its alpha,
+#and an alpha above 1 blends "negatively", subtracting what is drawn under
+#(the highlight): a green arrow showed purple inside
+#Inner line and outer line (highlight): the colour times
+#CFConst.TARGET_ARROW_INNER_BRIGHTNESS / TARGET_ARROW_OUTER_BRIGHTNESS
 func set_arrow_color(_color):
-	default_color = _color
-	$ArrowHead.color = _color
-	$Line.default_color = _color
-	#$Line.modulate = _color
+	var inner_color = _opaque(_color * CFConst.TARGET_ARROW_INNER_BRIGHTNESS)
+	default_color = inner_color
+	$ArrowHead.color = inner_color
+	$Line.default_color = inner_color
 
-	$Highlight.default_color = _color * 1.2 #Color(0.1, 0.5, 0.5) * 1.3  -> debug
-	$Highlight.modulate = _color * 1.2
-	$HighlightArrowHead.color = _color * 1.2
-	$HighlightArrowHead.modulate = _color * 1.2
+	var outer_color = _opaque(_color * CFConst.TARGET_ARROW_OUTER_BRIGHTNESS)
+	outer_color.a = CFConst.TARGET_ARROW_OUTER_ALPHA
+	$Highlight.default_color = outer_color
+	$HighlightArrowHead.color = outer_color
+	#the shadow arrows pulse by changing these (see _process): white is
+	#"as is". (They used to be the colour too, which squared it)
+	$Highlight.modulate = Color.white
+	$HighlightArrowHead.modulate = Color.white
+
+#the colour, with its alpha back to at most 1
+static func _opaque(color: Color) -> Color:
+	color.a = min(color.a, 1.0)
+	return color
 	
 	
 func show_me():
@@ -192,30 +206,56 @@ func clear_points():
 	$Line.clear_points()
 	$Highlight.clear_points()
 	
-func set_color_from_script(script_definition):
-	set_arrow_color(CFConst.TARGETTING_ARROW_COLOUR)
-	
-	var s_name = script_definition.get("name", "")
-	if CFConst.TARGET_ARROW_COLOR_BY_NAME.has(s_name):
-		set_arrow_color(CFConst.TARGET_ARROW_COLOR_BY_NAME[s_name])
-		return
-		
-	var tags = script_definition.get("tags", [])
-	for tag in tags:
-		if CFConst.TARGET_ARROW_COLOR_BY_TAG.has(tag):
-			set_arrow_color(CFConst.TARGET_ARROW_COLOR_BY_TAG[tag])
-			return
+#The arrow's colour, from the task that picks the target and the tasks
+#that then act on that target (related_definitions: the next tasks of the
+#script whose subject is "previous", e.g. Sonic Rifle's "nop" picks an
+#enemy, then deal_damage and mod_tokens confused act on it). First match,
+#over all of these tasks, in this order:
+# 1. a mod_tokens placing a token of TARGET_ARROW_COLOR_BY_TOKEN (stunned
+#    green, confused purple): the rarest, most specific effect
+# 2. a task name of TARGET_ARROW_COLOR_BY_NAME (attack, damage: red)
+# 3. a tag of TARGET_ARROW_COLOR_BY_TAG (attack red, thwart blue)
+#Otherwise the default colour (blue)
+func set_color_from_script(script_definition, related_definitions := []):
+	set_arrow_color(_color_for_definitions([script_definition] + related_definitions))
+
+static func _color_for_definitions(definitions: Array) -> Color:
+	for definition in definitions:
+		if definition.get("name", "") != "mod_tokens":
+			continue
+		var token_name = definition.get("token_name", "")
+		if typeof(token_name) != TYPE_STRING or !CFConst.TARGET_ARROW_COLOR_BY_TOKEN.has(token_name):
+			continue
+		#removing a stun is not stunning
+		var modification = definition.get("modification", 1)
+		if typeof(modification) in [TYPE_INT, TYPE_REAL] and modification <= 0:
+			continue
+		return CFConst.TARGET_ARROW_COLOR_BY_TOKEN[token_name]
+	for definition in definitions:
+		var s_name = definition.get("name", "")
+		if CFConst.TARGET_ARROW_COLOR_BY_NAME.has(s_name):
+			return CFConst.TARGET_ARROW_COLOR_BY_NAME[s_name]
+	for definition in definitions:
+		var tags = definition.get("tags", [])
+		if typeof(tags) != TYPE_ARRAY:
+			continue
+		for tag in tags:
+			if CFConst.TARGET_ARROW_COLOR_BY_TAG.has(tag):
+				return CFConst.TARGET_ARROW_COLOR_BY_TAG[tag]
+	return CFConst.TARGETTING_ARROW_COLOUR
 
 
 # Will generate a targeting arrow on the card which will follow the mouse cursor.
 # The top card hovered over by the mouse cursor will be highlighted
 # and will become the target when complete_targeting() is called
-func initiate_targeting(_valid_targets, _script_definition:Dictionary = {}, emit_signal = true) -> void:
+#related_definitions: the tasks acting on the target afterwards (colour,
+#see set_color_from_script)
+func initiate_targeting(_valid_targets, _script_definition:Dictionary = {}, emit_signal = true, related_definitions := []) -> void:
 	#for performance reasons it is sometimes possible the owner has removed this arrow from its children list
 	if !owner_object.is_a_parent_of(self):
 		owner_object.add_child(self)
 	set_valid_targets(_valid_targets)
-	set_color_from_script(_script_definition)
+	set_color_from_script(_script_definition, related_definitions)
 	if !_script_definition.get("is_optional_target", true):
 		is_optional = false
 	is_targeting = true

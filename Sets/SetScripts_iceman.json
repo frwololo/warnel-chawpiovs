@@ -349,8 +349,8 @@
 		},
 		"interrupt": {
 			"event_name": [
-				"enemy_initiates_attack",
-				"enemy_initiates_scheme"
+				"enemy_would_attack",
+				"enemy_would_scheme"
 			],
 			"trigger": "host",
 			"board": [
@@ -359,25 +359,20 @@
 					"subject": "interrupted_event"
 				},
 				{
-					"name": "save_variable",
-					"var_name": "my_host",
-					"var_type": "subject",
-					"value": "host"
-				},
-				{
-					"name": "discard",
-					"subject": "self"
-				},
-				{
 					"name": "host_card",
-					"host": "my_host",
+					"host": "host",
 					"subject": "tutor",
 					"src_container": "set_aside",
 					"filter_state_tutor": [
 						"Frostbite"
 					],
 					"_comments": "attach a set-aside copy of Frostbite"
-				}
+				},
+				{
+					"name": "discard",
+					"subject": "self"
+				},
+
 			]
 		}
 	},

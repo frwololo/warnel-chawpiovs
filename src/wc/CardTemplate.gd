@@ -679,7 +679,10 @@ func check_death(script = null) -> bool:
 
 	scripting_bus.emit_signal_on_stack("character_dies", self, card_dies_definition)
 	#TODO this might need to move to another place, there are other ways a card could leave play than dying
-	scripting_bus.emit_signal_on_stack("card_leaves_play", self, {})
+	#a villain stage followed by a stage of the same villain does not leave
+	#play: its attachments stay (e.g. Iceman's Frostbite)
+	if !(is_card_type("villain") and gameData.villain_stage_continues(self)):
+		scripting_bus.emit_signal_on_stack("card_leaves_play", self, {})
 	
 	_died_signal_sent = true
 	return true

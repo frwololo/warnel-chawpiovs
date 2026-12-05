@@ -3434,24 +3434,42 @@ func move_to_next_villain(current_villain):
 		if !ckey:
 			return null	
 	else:
-		if current_villain.get_property("next_villain_on_death", ""):
-			ckey = current_villain.get_property("next_villain_on_death", "").replace("#", "")
-		else:			
-			var villains = scenario.get_villain_family(current_villain)
-			var new_villain_data = null
-			for i in range (villains.size() - 1): #-1 here because we want to get the +1 if we find it
-				if (villains[i]["Name"] == current_villain.get_property("Name", "")):
-					new_villain_data = villains[i+1]
-			
-			if !new_villain_data :
-				return null
-		
-			ckey = new_villain_data["_code"] 		
+		ckey = get_next_villain_key(current_villain)
+		if !ckey:
+			return null
 
 	var result = swap_villain(current_villain, ckey, {"died": true})
 		
 	cfc.remove_ongoing_process(self, "move_to_next_villain")
 	return result		
+
+#the card id of the villain stage that follows this one ("" if it is the
+#last stage). Not for scenarios that override how the next villain is found
+#(override_get_next_villain, see move_to_next_villain)
+func get_next_villain_key(current_villain) -> String:
+	if current_villain.get_property("next_villain_on_death", ""):
+		return current_villain.get_property("next_villain_on_death", "").replace("#", "")
+	var villains = scenario.get_villain_family(current_villain)
+	for i in range (villains.size() - 1): #-1 here because we want to get the +1 if we find it
+		if (villains[i]["Name"] == current_villain.get_property("Name", "")):
+			return str(villains[i+1]["_code"])
+	return ""
+
+#a defeated villain stage followed by a stage of the same villain (same
+#shortname): the same character goes on (swap_villain keeps the card), it
+#does not leave play. Attachments, status cards, counters and non-damage
+#tokens stay on it (Rules Reference, Villain). false when the next stage is
+#a different villain, the last stage, or unknown (scenario override)
+func villain_stage_continues(current_villain) -> bool:
+	if theGameObserver._get_script_sceng("override_get_next_villain"):
+		return false
+	var next_key = get_next_villain_key(current_villain)
+	if !next_key:
+		return false
+	var next_data = cfc.get_card_by_id(next_key)
+	if !next_data:
+		return false
+	return next_data.get("shortname") == current_villain.get_property("shortname")
 
 func villain_died(card:Card, script = null):
 	var villain_died_data = move_to_next_villain(card)

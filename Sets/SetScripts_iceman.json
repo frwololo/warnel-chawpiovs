@@ -607,6 +607,13 @@
 			"trigger": "self",
 			"board": [
 				{
+					"name": "save_variable",
+					"var_name": "my_attack_target",
+					"var_type": "subject",
+					"value": "trigger_details_target",
+					"_comments": "the alterant below has no access to the attack's details: it reads the target from here"
+				},
+				{
 					"name": "add_script",
 					"subject": "self",
 					"end_condition": "attack_happened",
@@ -619,9 +626,13 @@
 									"alteration": {
 										"func_name": "count_attachments",
 										"func_params": {
-											"subject": "trigger_details_target",
+											"subject": "my_attack_target",
 											"filter_state_attachment": [
-												"upgrade"
+												{
+													"filter_properties": {
+														"type_code": "upgrade"
+													}
+												}
 											]
 										}
 									},

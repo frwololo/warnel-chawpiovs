@@ -7062,7 +7062,7 @@
 		}
 	},
 	"Tempus - Eva Bell": {
-		"interrupt_enemy_initiates_scheme": {
+		"interrupt_enemy_would_scheme": {
 			"trigger": "villain",
 			"is_optional_board": true,
 			"board": [

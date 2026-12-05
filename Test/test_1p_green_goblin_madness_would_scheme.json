@@ -1,0 +1,106 @@
+{
+	"_comments": "Green Goblin - 1 (B side): when Green Goblin would scheme, remove 1 madness counter from State of Madness instead. No threat is added to the main scheme (the encounter deck only has minions)",
+	"test_conditions": {
+		"bug_type": "card_json"
+	},
+	"init": {
+		"phase": "VILLAIN_ACTIVATES",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Colossus"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Green Goblin - 1 #02001b"
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Hydra Mercenary"
+				}
+			],
+			"schemes": [
+				{
+					"card": "Hostile Takeover - 1B #02004b",
+					"tokens": {
+						"threat": 2
+					}
+				}
+			],
+			"villain_misc": [
+				{
+					"card": "State of Madness #02006b",
+					"tokens": {
+						"madness": 2
+					}
+				}
+			],
+			"removed_from_game": [
+				{
+					"card": "Hostile Takeover - 1A #02004a"
+				}
+			],
+			"deck1": [
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				}
+			],
+			"identity1": [
+				{
+					"card": "Piotr Rasputin",
+					"tokens": {
+						"damage": 1
+					}
+				}
+			],
+			"enemies1": [],
+			"allies1": [],
+			"hand1": []
+		}
+	},
+	"actions": [
+		{
+			"type": "other",
+			"value": "wait_for_player_turn"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"board": {
+			"villain": [
+				{
+					"card": "Green Goblin - 1 #02001b"
+				}
+			],
+			"schemes": [
+				{
+					"card": "Hostile Takeover - 1B #02004b",
+					"tokens": {
+						"threat": 2
+					}
+				}
+			],
+			"villain_misc": [
+				{
+					"card": "State of Madness #02006b",
+					"tokens": {
+						"madness": 1
+					}
+				}
+			]
+		}
+	}
+}

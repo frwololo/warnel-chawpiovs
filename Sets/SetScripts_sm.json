@@ -8337,7 +8337,7 @@
 				}
 			]
 		},
-		"interrupt_enemy_initiates_attack": {
+		"interrupt_enemy_would_attack": {
 			"is_optional_hand": true,
 			"hand": [
 				{
@@ -8375,7 +8375,7 @@
 				}
 			]
 		},
-		"interrupt_enemy_initiates_scheme": {
+		"interrupt_enemy_would_scheme": {
 			"is_optional_hand": true,
 			"hand": [
 				{

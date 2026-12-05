@@ -9201,7 +9201,7 @@
 				}
 			]
 		},
-		"interrupt_enemy_initiates_attack": {
+		"interrupt_enemy_would_attack": {
 			"trigger": "Mister Sinister",
 			"board": [
 				{

@@ -1,0 +1,100 @@
+{
+	"_comments": "Phased and Confused on Rhino: when Rhino would attack, Phased and Confused is discarded instead and Rhino is confused. Rhino never attacks (no damage on Colossus)",
+	"test_conditions": {
+		"bug_type": "card_json"
+	},
+	"init": {
+		"phase": "VILLAIN_ACTIVATES",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Colossus"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Rhino - 1"
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Hydra Mercenary"
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b",
+					"tokens": {
+						"threat": 1
+					}
+				}
+			],
+			"deck1": [
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				}
+			],
+			"identity1": [
+				{
+					"card": "Colossus",
+					"tokens": {
+						"damage": 1
+					}
+				}
+			],
+			"enemies1": [],
+			"allies1": [],
+			"hand1": [],
+			"others": [
+				{
+					"card": "Phased and Confused #32036",
+					"owner_hero_id": 1,
+					"host": "01094"
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "other",
+			"value": "wait_for_player_turn"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"board": {
+			"villain": [
+				{
+					"card": "Rhino - 1",
+					"tokens": {
+						"confused": 1
+					}
+				}
+			],
+			"identity1": [
+				{
+					"card": "Colossus",
+					"tokens": {
+						"damage": 1
+					}
+				}
+			],
+			"discard1": [
+				{
+					"card": "Phased and Confused #32036"
+				}
+			]
+		}
+	}
+}

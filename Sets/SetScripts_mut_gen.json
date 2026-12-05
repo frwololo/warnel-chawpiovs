@@ -375,8 +375,8 @@
 	"Armor Up": {
 		"interrupt": {
 			"event_name": [
-				"enemy_initiates_attack",
-				"enemy_initiates_scheme"
+				"enemy_would_attack",
+				"enemy_would_scheme"
 			],
 			"trigger": "villain",
 			"is_optional_hand": true,
@@ -3974,7 +3974,7 @@
 			]
 		},
 		"interrupt": {
-			"event_name": "enemy_initiates_attack",
+			"event_name": "enemy_would_attack",
 			"trigger": "host",
 			"board": [
 				{

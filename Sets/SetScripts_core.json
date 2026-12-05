@@ -5985,7 +5985,7 @@
 			]
 		},
 		"interrupt": {
-			"event_name": "enemy_initiates_attack",
+			"event_name": "enemy_would_attack",
 			"board": [
 				{
 					"name": "mod_tokens",

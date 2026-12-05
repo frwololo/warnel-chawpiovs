@@ -714,7 +714,7 @@
 				]
 			}
 		},
-		"interrupt_enemy_initiates_scheme": {
+		"interrupt_enemy_would_scheme": {
 			"trigger": "self",
 			"board": [
 				{
@@ -769,7 +769,7 @@
 				]
 			}
 		},
-		"interrupt_enemy_initiates_scheme": {
+		"interrupt_enemy_would_scheme": {
 			"trigger": "self",
 			"board": [
 				{
@@ -801,7 +801,7 @@
 				}
 			]
 		},
-		"interrupt_enemy_initiates_scheme": {
+		"interrupt_enemy_would_scheme": {
 			"trigger": "self",
 			"board": [
 				{

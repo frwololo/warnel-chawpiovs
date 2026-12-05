@@ -1468,7 +1468,7 @@
 					"name": "constraints",
 					"is_cost": true,
 					"tags": [
-						"interrupt"
+						"interrupt_ability"
 					]
 				},
 				{

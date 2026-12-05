@@ -3258,7 +3258,8 @@ func check_scheme_defeat(script):
 		var task_event = SimplifiedStackScript.new( card_dies_script)
 		gameData.theStack.add_script(task_event)
 
-
+#attempts to remove threat from a card (generally a scheme)
+#returns the amount that was actually removed
 func remove_threat(modification: int, script = null) -> int:	
 	var action_owner = null
 	if script:
@@ -3291,11 +3292,11 @@ func remove_threat(modification: int, script = null) -> int:
 				else:
 					card.hint("Crisis!", Color8(200, 50, 50))
 					self.hint("Crisis!", Color8(200, 50, 50))
-					return CFConst.ReturnCode.FAILED
+					return 0
 	
 	if get_property("cannot_remove_threat", 0, true):
 		self.hint("Protected!", Color8(200, 50, 50))
-		return CFConst.ReturnCode.FAILED
+		return 0
 					
 	var token_name = "threat"
 	

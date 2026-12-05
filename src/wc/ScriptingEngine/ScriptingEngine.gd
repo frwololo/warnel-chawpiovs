@@ -1963,7 +1963,7 @@ func move_token_to(script: ScriptTask) -> int:
 		var tokens_amount = source.tokens.get_token_count(token_name)
 		amount = min(tokens_amount, amount)
 		if token_name == "threat":
-			source.remove_threat(amount, script)
+			amount = source.remove_threat(amount, script)
 		else:		
 			source.tokens.mod_token(token_name, -amount)
 	

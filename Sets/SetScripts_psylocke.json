@@ -1243,7 +1243,7 @@
 					"name": "constraints",
 					"is_cost": true,
 					"tags": [
-						"hero_ego_action"
+						"hero_action"
 					],
 					"team_up": [
 						"Angel",

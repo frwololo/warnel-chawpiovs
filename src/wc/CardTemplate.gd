@@ -4429,13 +4429,53 @@ func _get_extra_scripts_no_cache(trigger, requesting_hero_id = 0, do_merge = fal
 		var controller_id = extra_scripts[key].get("controller_id", 0)
 		if requesting_hero_id and controller_id and (requesting_hero_id != controller_id):
 			continue
-		merged_scripts = WCUtils.merge_dict(merged_scripts, extra_script, true, true)
+		merged_scripts = _merge_extra_script(merged_scripts, extra_script)
 
 	match trigger:
 		"":
 			return merged_scripts
 		_:
 			return merged_scripts.get(trigger, {})
+
+#alterants a card is given (add_script) apply on top of the ones it already
+#has. retrieve_current_state_scripts takes the scripts of the card's state
+#("board") and only falls back to "all" when there are none: an "all"
+#alterant given to an enemy that has its own "board" alterants was ignored
+#(Heightened Hearing's -3 ATK on Maggia Enforcers, whose SCH is a board
+#alterant). Each side's "all" alterants are copied into the states only the
+#other side has, so the merge keeps both
+const _ALTERANT_TRIGGERS = ["alterants", "boost_alterants"]
+static func _is_script_state_key(key) -> bool:
+	key = str(key)
+	return key in ["board", "hand", "pile"] or key.begins_with("pile_")
+
+func _merge_extra_script(merged_scripts:Dictionary, extra_script:Dictionary) -> Dictionary:
+	var base = merged_scripts
+	var extra = extra_script
+	for trigger in _ALTERANT_TRIGGERS:
+		var base_trigger = base.get(trigger, null)
+		var extra_trigger = extra.get(trigger, null)
+		if typeof(base_trigger) != TYPE_DICTIONARY or typeof(extra_trigger) != TYPE_DICTIONARY:
+			continue
+		var base_all = base_trigger.get("all", null)
+		var extra_all = extra_trigger.get("all", null)
+		var new_base_trigger = base_trigger.duplicate(true)
+		var new_extra_trigger = extra_trigger.duplicate(true)
+		if typeof(extra_all) == TYPE_ARRAY:
+			for state in base_trigger:
+				if _is_script_state_key(state) and !extra_trigger.has(state):
+					new_extra_trigger[state] = extra_all.duplicate(true)
+		if typeof(base_all) == TYPE_ARRAY:
+			for state in extra_trigger:
+				if _is_script_state_key(state) and !base_trigger.has(state):
+					new_base_trigger[state] = base_all.duplicate(true)
+		if base == merged_scripts:
+			base = merged_scripts.duplicate()
+		if extra == extra_script:
+			extra = extra_script.duplicate()
+		base[trigger] = new_base_trigger
+		extra[trigger] = new_extra_trigger
+	return WCUtils.merge_dict(base, extra, true, true)
 
 #returns scripts specific to this instance
 func get_instance_runtime_scripts(trigger:String = "", filters:={}) -> Dictionary:

@@ -660,6 +660,10 @@ func play_card(script: ScriptTask) -> int:
 #				break
 		
 		
+	#the player who plays it: responses to "card_played" can run after its
+	#controller changed (Echo's Watch and Learn makes an event she tucks
+	#hers), "after you play an event" checks this one (SP.FILTER_SAME_CONTROLLER)
+	var played_by_hero_id = card_to_play.get_controller_hero_id()
 	var definition:Dictionary =  script.script_definition
 	if dest_container:
 		definition.name="move_card_to_container"
@@ -673,6 +677,7 @@ func play_card(script: ScriptTask) -> int:
 	var signal_details = {
 		"from": from,
 		"from_controller": from_controller,
+		"played_by_hero_id": played_by_hero_id,
 		"tags": script.get_property(SP.KEY_TAGS)
 	}		
 	scripting_bus.emit_signal_on_stack("card_played", card_to_play, signal_details)		

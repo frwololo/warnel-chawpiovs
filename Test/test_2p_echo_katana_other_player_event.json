@@ -1,0 +1,160 @@
+{
+	"_comments": "Bug: Echo's Katana ('After you play an event') was offered when Daredevil's player played Haymaker: Echo's Watch and Learn tucks it and makes it Echo's player's, Katana then checked the card's new controller. It checks the player who played it now: not offered, Haymaker only deals its 3 damage",
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Daredevil"
+				}
+			},
+			{
+				"herodeckdata": {
+					"hero": "Echo"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Rhino - 1",
+					"owner_hero_id": 0
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Hydra Mercenary"
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b",
+					"tokens": {
+						"threat": 1
+					}
+				}
+			],
+			"identity1": [
+				{
+					"card": "Daredevil #60001a",
+					"owner_hero_id": 1,
+					"tokens": {
+						"__can_change_form": 1
+					}
+				}
+			],
+			"deck1": [
+				{
+					"card": "Living Lie Detector #60010",
+					"owner_hero_id": 1
+				}
+			],
+			"deck_sense1": [
+				{
+					"card": "Acute Tactility #60002",
+					"owner_hero_id": 1
+				}
+			],
+			"hand1": [
+				{
+					"card": "Haymaker #01087",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Strength #01090",
+					"owner_hero_id": 1
+				}
+			],
+			"identity2": [
+				{
+					"card": "Echo #60037a",
+					"owner_hero_id": 2
+				}
+			],
+			"deck2": [
+				{
+					"card": "Stand Alone #60054",
+					"owner_hero_id": 2
+				}
+			],
+			"hand2": [],
+			"upgrade_support2": [
+				{
+					"card": "Echo's Katana #60045",
+					"owner_hero_id": 2
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "play",
+			"value": "Haymaker #01087",
+			"hero": 1
+		},
+		{
+			"type": "target",
+			"value": "Rhino - 1",
+			"hero": 1
+		},
+		{
+			"type": "activate",
+			"value": "Echo",
+			"hero": 2,
+			"_comments": "Watch and Learn: tuck Haymaker under Echo (Haymaker becomes Echo's player's)"
+		},
+		{
+			"type": "activate",
+			"value": "Echo's Katana #60045",
+			"hero": 2,
+			"expected_to_fail": true,
+			"_comments": "Daredevil's player played Haymaker: Katana doesn't respond"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Daredevil"
+				}
+			},
+			{
+				"herodeckdata": {
+					"hero": "Echo"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Rhino - 1",
+					"tokens": {
+						"damage": 3
+					}
+				}
+			],
+			"discard1": [
+				{
+					"card": "Strength #01090"
+				}
+			],
+			"upgrade_support2": [
+				{
+					"card": "Echo's Katana #60045",
+					"exhausted": false
+				}
+			],
+			"hand2": [],
+			"others": [
+				{
+					"card": "Haymaker #01087",
+					"host": "Echo #60037a"
+				}
+			]
+		}
+	}
+}

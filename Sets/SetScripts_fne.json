@@ -2376,6 +2376,10 @@
 										"attach to a scheme"
 									]
 								}
+							},
+							"filter_properties2": {
+								"shortname": "Contingency Planning",
+								"comparison": "ne"
 							}
 						}
 					]
@@ -7923,7 +7927,7 @@
 					"name": "discard",
 					"subject": "index",
 					"subject_index": "top",
-					"src_container": "deck_current_my_hero"
+					"src_container": "deck_my_hero"
 				},
 				{
 					"name": "if",
@@ -8304,7 +8308,8 @@
 				},
 				{
 					"name": "ready_card",
-					"subject": "my_hero"
+					"subject": "my_hero",
+					"is_cost": true
 				}
 			]
 		}
@@ -8315,7 +8320,8 @@
 			"display_section": "response",
 			"filter_state_trigger": "side_scheme",
 			"event_filters": {
-				"excess": 0
+				"excess": 0,
+				"actual_source": "my_hero"
 			},
 			"is_optional_board": true,
 			"board": [

@@ -106,7 +106,8 @@ static func filter_trigger(
 
 	# Same Controller filter check
 	if card_scripts.get(FILTER_SAME_CONTROLLER) \
-			and !check_same_controller_filter(trigger_card,owner_card,card_scripts.get(FILTER_SAME_CONTROLLER)):
+			and !check_same_controller_filter(trigger_card,owner_card,card_scripts.get(FILTER_SAME_CONTROLLER),
+				_played_by_hero_id(trigger_card, trigger_details)):
 		return false
 
 	# Player Card filter check
@@ -330,11 +331,26 @@ static func check_filter_event_source(_trigger_card, owner_card, trigger_details
 	return false	
 	
 # Returns true if the trigger and the owner belong to the same hero, false otherwise
-static func check_same_controller_filter(trigger_card, owner_card, true_false : bool) -> bool:
-	var same_controller: bool = (owner_card.get_controller_hero_id() == trigger_card.get_controller_hero_id())
+#trigger_controller_id: the controller to compare with instead of the
+#card's current one (0: the card's), see _played_by_hero_id
+static func check_same_controller_filter(trigger_card, owner_card, true_false : bool, trigger_controller_id := 0) -> bool:
+	if !trigger_controller_id:
+		trigger_controller_id = trigger_card.get_controller_hero_id()
+	var same_controller: bool = (owner_card.get_controller_hero_id() == trigger_controller_id)
 	if (same_controller and true_false): return true
 	if ((not same_controller) and (not true_false)): return true
 	return false
+
+#"card_played" (and "<type>_played") on this card: the player who played it.
+#A response can be offered after the card's controller changed (Echo's Watch
+#and Learn makes an event another player played hers when she tucks it):
+#"after you play an event" (Echo's Katana) is about the player who played it
+static func _played_by_hero_id(_trigger_card, trigger_details) -> int:
+	if typeof(trigger_details) != TYPE_DICTIONARY:
+		return 0
+	if !trigger_details.has("played_by_hero_id"):
+		return 0
+	return int(trigger_details.get("played_by_hero_id", 0))
 
 # Returns true if the trigger is a player card, flase otherwise
 static func check_player_card_filter(trigger_card, _owner_card, true_false : bool) -> bool:
@@ -694,7 +710,10 @@ static func check_validity(card, card_scripts, type := "trigger", owner_card = n
 					if (card == owner_card) != state_filter:
 						card_matches =  false	
 				elif filter == FILTER_SAME_CONTROLLER:
-					if !check_same_controller_filter(card,owner_card,state_filter):
+					var played_by = 0
+					if type == "trigger":
+						played_by = _played_by_hero_id(card, options.get("trigger_details", {}))
+					if !check_same_controller_filter(card,owner_card,state_filter, played_by):
 						card_matches = false	
 				elif filter == FILTER_PLAYER_CARD:
 					if !check_player_card_filter(card,owner_card,state_filter):

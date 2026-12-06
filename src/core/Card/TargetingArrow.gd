@@ -254,6 +254,12 @@ func initiate_targeting(_valid_targets, _script_definition:Dictionary = {}, emit
 	#for performance reasons it is sometimes possible the owner has removed this arrow from its children list
 	if !owner_object.is_a_parent_of(self):
 		owner_object.add_child(self)
+	#the owner may have stopped processing (a card asleep in a pile,
+	#CardTemplate._can_sleep_in_pile): the arrow follows the mouse in
+	#_process, without it, it stays frozen where it was last drawn
+	set_process(true)
+	if owner_object.has_method("wake_processing"):
+		owner_object.wake_processing()
 	set_valid_targets(_valid_targets)
 	set_color_from_script(_script_definition, related_definitions)
 	if !_script_definition.get("is_optional_target", true):

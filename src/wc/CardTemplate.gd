@@ -1728,6 +1728,12 @@ func _can_sleep_in_pile() -> bool:
 		return false
 	if state != CardState.IN_PILE or hints:
 		return false
+	#its targeting arrow (a child) follows the mouse in _process: an event
+	#played, then tucked or put in a pile while it still picks targets
+	#(See No Evil, Hear No Evil's second choice, after Echo's Watch and
+	#Learn tucked it), kept a frozen arrow
+	if is_instance_valid(targeting_arrow) and targeting_arrow.is_targeting:
+		return false
 	return !is_playable_card_state()
 
 func wake_processing():

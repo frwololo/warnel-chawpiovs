@@ -754,5 +754,8 @@
 	},
 	"60178": {
 		"scheme_crisis": 1
+	},
+	"60185": {
+		"base_threat_fixed": true
 	}
 }

@@ -451,11 +451,20 @@ static func get_schemes_from_villain(villain_id) -> Array:
 #scenarios, the scenario owning one of these cards as a scheme is picked
 #(e.g. a test with Electro and Hung Out to Dry in play is Protection Racket,
 #with its "main_scheme_per_player" setting)
-func load_from_villain(villain_id, board_card_ids:Array = []):
+#expert_mode: null to guess it (standard first), or true/false (a test's
+#save_meta.expert_mode, e.g. Zola - 2 is followed by Zola - 3 in expert only)
+func load_from_villain(villain_id, board_card_ids:Array = [], expert_mode = null):
 	var candidates = get_schemes_from_villain(villain_id)
 	if !candidates:
 		var _error = 1
 		return
+	if expert_mode != null:
+		var same_mode = []
+		for candidate in candidates:
+			if candidate["expert"] == bool(expert_mode):
+				same_mode.append(candidate)
+		if same_mode:
+			candidates = same_mode
 	var scheme_info = candidates[0]
 	if candidates.size() > 1 and board_card_ids:
 		for candidate in candidates:

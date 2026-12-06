@@ -2,6 +2,10 @@
 	"_comments": "Bug: 'each player' reveals (for_each_player + reveal_encounter / reveal_encounters) all went to the first player (The Raft Breakout setup, Zola - 3...): the task revealed to the card's controller instead of the player of the current pass. Zola - 2 is defeated, Zola - 3: each player searches for a minion and reveals it. Spider-Man's player picks Hydra Mercenary, Captain Marvel's player Hydra Soldier: one minion engaged with each",
 	"init": {
 		"phase": "PLAYER_TURN",
+		"save_meta": {
+			"expert_mode": true,
+			"_comments": "expert: Zola - 2 is followed by Zola - 3 (standard: Zola - 1, Zola - 2)"
+		},
 		"heroes": [
 			{
 				"herodeckdata": {
@@ -39,6 +43,9 @@
 				},
 				{
 					"card": "Hydra Soldier"
+				},
+				{
+					"card": "Hydra Regular"
 				}
 			],
 			"discard_villain": [],
@@ -122,6 +129,9 @@
 			"deck_villain": [
 				{
 					"card": "Advance"
+				},
+				{
+					"card": "Hydra Regular"
 				}
 			],
 			"enemies1": [

@@ -1883,6 +1883,12 @@ func attempt_to_play(user_click:bool = false, origin_event = null):
 	var details = {}
 	if origin_event:
 		details["origin_event"] = origin_event
+	#a hero's click only: forced interrupts of encounter cards also come here
+	#(GlobalScriptStack.force_play_card), and must keep their controller
+	#(Advanced Ultron Drone engaged with hero 1, defeated by hero 2's ally:
+	#the drone comes from hero 1's deck)
+	if user_click:
+		_add_encounter_action_hero(details, gameData.get_current_local_hero_id())
 	
 	if _get_extra_scripts("manual_override"):
 		return execute_scripts(self,"manual_override", details)
@@ -3584,6 +3590,17 @@ func check_play_costs(params:Dictionary = {}, _debug = false) -> Color:
 	cfc.stop_performance_tick("costs: check_play_cost_refresh (cache miss)")
 	return result["status"]
 
+#an action on an encounter card (Flight Serum: "Hero action: discard an
+#ATTACK event from your hand") can be used by any hero, and runs for that
+#hero: "hand", "discard"... are the acting hero's. Without this they were
+#the card's controller's, i.e. its host's (an attachment on the villain: 0,
+#no zone at all, the cost could never be paid; on a minion engaged with
+#another hero: that hero's)
+func _add_encounter_action_hero(trigger_details: Dictionary, hero_id: int):
+	if !hero_id or !is_encounter():
+		return
+	trigger_details["override_controller_id"] = hero_id
+
 #names of the "manual" actions of this card that hero_id can pay for right
 #now (e.g. ["attack", "Change Form"] for an identity). A card with a single
 #unnamed action returns [""]. Empty if nothing can be played.
@@ -3600,6 +3617,7 @@ func get_affordable_manual_actions(hero_id) -> Array:
 		"for_hero_id": hero_id,
 		"trigger_type": "manual",
 	}
+	_add_encounter_action_hero(trigger_details, hero_id)
 	var card_scripts = retrieve_filtered_scripts(self, "manual", trigger_details)
 	if card_scripts:
 		#get_state_scripts_dict removes the options that can't be paid for
@@ -3651,6 +3669,7 @@ func check_play_cost_refresh(hero_id, params:Dictionary = {}, _debug = false) ->
 		"for_hero_id": hero_id,
 		"_debug": _debug
 	}
+	_add_encounter_action_hero(trigger_details, hero_id)
 
 
 

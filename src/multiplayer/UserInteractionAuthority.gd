@@ -128,8 +128,11 @@ func compute_authority() -> Dictionary:
 	#check for authorised hero id to use enemy cards	
 	if is_enemy_card:
 		var can_i_play_enemy_card = false
-		if for_hero_id:
-			if for_hero_id in allowed_heroes:
+		#the hero using the action of an encounter card (override_controller_id,
+		#see WCCard._add_encounter_action_hero), else the requested one
+		var requested_hero_id = override_controller_id if override_controller_id else for_hero_id
+		if requested_hero_id:
+			if requested_hero_id in allowed_heroes:
 				can_i_play_enemy_card = true
 		else:	
 			for my_hero in (gameData.get_my_heroes()):

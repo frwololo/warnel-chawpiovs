@@ -1,0 +1,117 @@
+{
+	"_comments": "Bug: Flight Serum ('Hero Action: Discard an ATTACK event from your hand -> discard this card') attached to the villain could not be used: its 'hand' became the hand of its controller (its host's: the villain, 0), not the acting hero's. Echo (no attack in hand) can't use it, Daredevil discards Raising Hell to discard it",
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Echo"
+				}
+			},
+			{
+				"herodeckdata": {
+					"hero": "Daredevil"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "01094",
+					"owner_hero_id": 0
+				}
+			],
+			"others": [
+				{
+					"card": "Flight Serum",
+					"host": "01094"
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b",
+					"tokens": {
+						"threat": 1
+					}
+				}
+			],
+			"identity1": [
+				{
+					"card": "Echo #60037a",
+					"owner_hero_id": 1
+				}
+			],
+			"hand1": [
+				{
+					"card": "Strength #01090",
+					"owner_hero_id": 1
+				}
+			],
+			"identity2": [
+				{
+					"card": "Daredevil #60001a",
+					"owner_hero_id": 2
+				}
+			],
+			"hand2": [
+				{
+					"card": "Raising Hell #60011",
+					"owner_hero_id": 2
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "activate",
+			"value": "Flight Serum",
+			"hero": 1,
+			"expected_to_fail": true,
+			"_comments": "no attack event in Echo's hand"
+		},
+		{
+			"type": "activate",
+			"value": "Flight Serum",
+			"hero": 2
+		},
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Echo"
+				}
+			},
+			{
+				"herodeckdata": {
+					"hero": "Daredevil"
+				}
+			}
+		],
+		"board": {
+			"hand1": [
+				{
+					"card": "Strength #01090"
+				}
+			],
+			"hand2": [],
+			"discard2": [
+				{
+					"card": "Raising Hell #60011"
+				}
+			],
+			"discard_villain": [
+				{
+					"card": "Flight Serum"
+				}
+			],
+			"identity2": [
+				{
+					"card": "Daredevil #60001a",
+					"exhausted": false
+				}
+			]
+		}
+	}
+}

@@ -3917,7 +3917,11 @@ remotesync func remote_load_gamedata(json_data:Dictionary):
 			villain_def = villain_def[0].get("card", {})
 		if villain_def:
 			var villain_id = cfc.get_corrected_card_id(villain_def)
-			scenario.load_from_villain(villain_id, _get_board_card_ids(json_data))
+			#save_meta.expert_mode (build_save_meta; optional in tests): the
+			#villain's expert or standard stages
+			var save_meta = json_data.get("save_meta", {})
+			var expert_mode = save_meta.get("expert_mode", null) if typeof(save_meta) == TYPE_DICTIONARY else null
+			scenario.load_from_villain(villain_id, _get_board_card_ids(json_data), expert_mode)
 
 	#Board State ()
 	cfc.NMAP.board.loadstate_from_json(json_data)

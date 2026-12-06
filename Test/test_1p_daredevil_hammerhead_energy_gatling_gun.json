@@ -29,7 +29,10 @@
 				},
 				{
 					"card": "Hydra Mercenary"
-				}
+				},
+				{
+					"card": "Advance"
+				}				
 			],
 			"schemes": [
 				{
@@ -105,8 +108,8 @@
 					"card": "Energy Gatling Gun #60089"
 				},
 				{
-					"card": "Hydra Mercenary"
-				},
+					"card": "Advance"
+				},	
 				{
 					"card": "Hydra Mercenary"
 				}

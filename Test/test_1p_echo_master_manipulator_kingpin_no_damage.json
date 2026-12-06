@@ -1,0 +1,100 @@
+{
+	"_comments": "Bug: Echo could damage Kingpin while Master Manipulator ('Kingpin cannot take damage') was in play: its receive_damage interrupt didn't prevent it. Master Manipulator (and Kingpin's Henchman) now make Kingpin invincible. Echo (2 ATK) attacks Kingpin: no damage",
+	"test_conditions": {
+		"bug_type": "card_json",
+		"_comments": "card_json bug indicates the issue was found to be in the card json, not in the engine"
+	},
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Echo"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Rhino - 1",
+					"owner_hero_id": 0
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Hydra Mercenary"
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b",
+					"tokens": {
+						"threat": 1
+					}
+				},
+				{
+					"card": "Master Manipulator #60062",
+					"owner_hero_id": 0,
+					"tokens": {
+						"threat": 4
+					}
+				}
+			],
+			"identity1": [
+				{
+					"card": "Echo #60037a",
+					"owner_hero_id": 1
+				}
+			],
+			"deck1": [
+				{
+					"card": "Stand Alone #60054",
+					"owner_hero_id": 1
+				}
+			],
+			"enemies1": [
+				{
+					"card": "Kingpin #60061",
+					"owner_hero_id": 0
+				}
+			],
+			"hand1": []
+		}
+	},
+	"actions": [
+		{
+			"type": "activate",
+			"value": "Echo"
+		},
+		{
+			"type": "choose",
+			"value": "Attack"
+		},
+		{
+			"type": "target",
+			"value": "Kingpin #60061"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"board": {
+			"enemies1": [
+				{
+					"card": "Kingpin #60061",
+					"tokens": {
+						"damage": 0
+					}
+				}
+			],
+			"identity1": [
+				{
+					"card": "Echo #60037a",
+					"exhausted": true
+				}
+			]
+		}
+	}
+}

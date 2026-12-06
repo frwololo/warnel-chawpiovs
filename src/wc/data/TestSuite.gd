@@ -1530,7 +1530,11 @@ func check_test_passed(current_gamestate):
 	#multiplayer: a timeout or a desync means the clients took different
 	#paths, even when the end state comes out right
 	if FAIL_ON_SYNC_PROBLEMS and gameData.is_multiplayer_game and gameData.theStack.sync_problems:
-		failed_reason.append("sync problems: " + to_json(gameData.theStack.sync_problems))
+		var sync_reason = "sync problems: " + to_json(gameData.theStack.sync_problems)
+		#what the master found out about them (also in the log)
+		for detail in gameData.theStack.sync_problem_details:
+			sync_reason += "\n\t\t" + str(detail).replace("\n", "\n\t\t")
+		failed_reason.append(sync_reason)
 		return false
 
 	#opt-in per test: fail when the game started a piece of work that

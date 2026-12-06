@@ -3750,6 +3750,17 @@ func sequence(script: ScriptTask) -> int:
 	
 	return retcode	
 
+#the player an encounter card is revealed to: in an "each player" script
+#(_rules for_each_player), the player of the current pass
+#(trigger_details override_hero_id), otherwise the controller of the card
+#running the script. The Raft Breakout's setup (a main scheme, no
+#controller) and Zola - 3 revealed every minion to the first player
+static func _reveal_hero_id(script) -> int:
+	var hero_id = script.trigger_details.get("override_hero_id", 0)
+	if hero_id:
+		return int(hero_id)
+	return script.owner.get_controller_hero_id()
+
 func reveal_encounter(script: ScriptTask) -> int:
 	var retcode: int = CFConst.ReturnCode.CHANGED
 
@@ -3758,8 +3769,7 @@ func reveal_encounter(script: ScriptTask) -> int:
 
 	if (costs_dry_run()):
 		return retcode
-	var owner = script.owner
-	var hero_id = owner.get_controller_hero_id()
+	var hero_id = _reveal_hero_id(script)
 	
 	#If we passed a subject card, that's what we try to reveal
 
@@ -3791,8 +3801,7 @@ func reveal_encounters(script: ScriptTask) -> int:
 
 	if (costs_dry_run()): #not allowed ?
 		return retcode
-	var owner = script.owner
-	var hero_id = owner.get_controller_hero_id()
+	var hero_id = _reveal_hero_id(script)
 	
 	for subject in script.subjects:
 		gameData.deal_one_encounter_to(hero_id, true, subject)

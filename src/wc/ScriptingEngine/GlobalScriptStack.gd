@@ -815,6 +815,17 @@ var sync_problems := []
 func record_sync_problem(msg: String) -> void:
 	sync_problems.append(msg)
 
+#What the master found out about those problems (which fingerprint fields
+#differ, insert journal diff, token differences): the test suite writes them
+#in the test results, the log of a failed run is often gone by the time
+#someone looks at it. Capped, cleared with sync_problems
+const SYNC_PROBLEM_DETAILS_MAX := 10
+var sync_problem_details := []
+func record_sync_problem_detail(msg: String) -> void:
+	if sync_problem_details.size() >= SYNC_PROBLEM_DETAILS_MAX:
+		return
+	sync_problem_details.append(msg)
+
 func has_local_inbox_entries() -> bool:
 	return inbox.has(StackInbox.LOCAL)
 
@@ -2299,6 +2310,7 @@ func reset():
 			or (VERBOSE_SYNC_LOGS and inbox.slots_reserved):
 		cfc.LOG("{slots} end of game: " + to_json(slots_summary), true)
 	sync_problems = []
+	sync_problem_details = []
 	#how often the work started agreed with next_work() (FLOW_ORDER)
 	if gameData.next_work_stats["mismatch"] \
 			or (VERBOSE_SYNC_LOGS and gameData.next_work_stats["match"]):

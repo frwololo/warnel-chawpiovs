@@ -383,11 +383,29 @@ master func master_check_fingerprint(fingerprint):
 				cfc.LOG_DICT(my_status, true)
 				cfc.LOG("Their Status:{" +str(k) +"}", true)
 				cfc.LOG_DICT(other_status, true)
+				the_stack.record_sync_problem_detail(_fingerprint_diff(my_status, other_status, k))
 				cfc._rpc(self,"clients_schedule_resync")
 		_acks.erase(checksum)
 		if mismatch:
 			master_request_insert_journals(uid)
 
+
+#the fingerprint fields that differ between the master and client_id
+func _fingerprint_diff(my_status:Dictionary, other_status:Dictionary, client_id) -> String:
+	var lines = ["{desync} fingerprint uid " + str(my_status.get("uid", "?")) \
+		+ " (" + str(my_status.get("task_name", "")) + " of " + str(my_status.get("owner_name", "")) \
+		+ "), master vs client " + str(client_id) + ":"]
+	var keys = {}
+	for key in my_status:
+		keys[key] = true
+	for key in other_status:
+		keys[key] = true
+	for key in keys:
+		var mine = my_status.get(key, null)
+		var theirs = other_status.get(key, null)
+		if !WCUtils.json_equal(mine, theirs):
+			lines.append("   " + str(key) + ": " + to_json(mine) + " vs " + to_json(theirs))
+	return PoolStringArray(lines).join("\n")
 
 ###
 ### Resync
@@ -536,7 +554,10 @@ master func master_receive_insert_journal(fingerprint_uid, journal, tokens := {}
 	_token_snapshots_received = {}
 	var report = _diff_insert_journals(fingerprint_uid, journals)
 	cfc.LOG(report, true)
-	cfc.LOG(_diff_token_snapshots(fingerprint_uid, token_snapshots), true)
+	var tokens_report = _diff_token_snapshots(fingerprint_uid, token_snapshots)
+	cfc.LOG(tokens_report, true)
+	the_stack.record_sync_problem_detail(report)
+	the_stack.record_sync_problem_detail(tokens_report)
 
 #lists the cards whose tokens differ between clients after stack object uid
 func _diff_token_snapshots(uid, snapshots:Dictionary) -> String:

@@ -1,0 +1,139 @@
+{
+	"_comments": "Bug: 'each player' reveals (for_each_player + reveal_encounter / reveal_encounters) all went to the first player (The Raft Breakout setup, Zola - 3...): the task revealed to the card's controller instead of the player of the current pass. Zola - 2 is defeated, Zola - 3: each player searches for a minion and reveals it. Spider-Man's player picks Hydra Mercenary, Captain Marvel's player Hydra Soldier: one minion engaged with each",
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Spider-Man"
+				}
+			},
+			{
+				"herodeckdata": {
+					"hero": "Captain Marvel"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Zola - 2 #04110",
+					"owner_hero_id": 0,
+					"tokens": {
+						"damage": 26
+					}
+				}
+			],
+			"set_aside": [
+				{
+					"card": "Zola - 3 #04111",
+					"owner_hero_id": 0
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Advance"
+				},
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Hydra Soldier"
+				}
+			],
+			"discard_villain": [],
+			"schemes": [
+				{
+					"card": "01097b"
+				}
+			],
+			"deck1": [
+				{
+					"card": "Backflip"
+				},
+				{
+					"card": "Strength"
+				}
+			],
+			"identity1": [
+				{
+					"card": "Spider-Man"
+				}
+			],
+			"hand1": [],
+			"deck2": [
+				{
+					"card": "Maria Hill"
+				},
+				{
+					"card": "Make the call"
+				}
+			],
+			"identity2": [
+				{
+					"card": "Captain Marvel"
+				}
+			],
+			"hand2": []
+		}
+	},
+	"actions": [
+		{
+			"type": "activate",
+			"value": "Spider-Man",
+			"hero": 1
+		},
+		{
+			"type": "choose",
+			"value": "attack",
+			"hero": 1
+		},
+		{
+			"type": "target",
+			"value": "Zola - 2 #04110",
+			"hero": 1,
+			"_comments": "28 HP (14 per player), 26 damage: defeated, Zola - 3 is revealed"
+		},
+		{
+			"type": "select",
+			"value": "Hydra Mercenary",
+			"hero": 1,
+			"_comments": "Zola - 3, Spider-Man's player"
+		},
+		{
+			"type": "select",
+			"value": "Hydra Soldier",
+			"hero": 2,
+			"_comments": "Zola - 3, Captain Marvel's player"
+		},
+		{
+			"type": "other",
+			"value": "wait_a_bit"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"board": {
+			"villain": [
+				{
+					"card": "Zola - 3 #04111"
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Advance"
+				}
+			],
+			"enemies1": [
+				{
+					"card": "Hydra Mercenary"
+				}
+			],
+			"enemies2": [
+				{
+					"card": "Hydra Soldier"
+				}
+			]
+		}
+	}
+}

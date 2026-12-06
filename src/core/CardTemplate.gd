@@ -1980,11 +1980,23 @@ func reposition_as_attachment(do_rotation = true):
 	var offset_multiplier:float = ((1 + (0.3 * count_attachments))  / count_attachments) if count_attachments > 2 else 1.0 
 		
 	var attach_index = current_host_card.attachments.find(self)
+	#the offsets were made for cards at the default play area scale: a host
+	#shown smaller (another player's zone, a scaled down grid) gets its
+	#attachments closer, in proportion
+	var host_scale_ratio:float = 1.0
+	var host_scale = current_host_card.compute_expected_scale()
+	#a Vector2 for a flying card (WC override)
+	if typeof(host_scale) == TYPE_VECTOR2:
+		host_scale = host_scale.x
+	if host_scale and CFConst.PLAY_AREA_SCALE:
+		host_scale_ratio = float(host_scale) / CFConst.PLAY_AREA_SCALE
 	_set_target_position((current_host_card.global_position
 			+ Vector2(
 			(attach_index + 1) * card_size.x * offset_multiplier *  cfc.hardcoded_positions_modifier.x
+			* host_scale_ratio
 			* CFConst.ATTACHMENT_OFFSET[current_host_card.attachment_offset].x,
 			(attach_index + 1)* card_size.y * offset_multiplier * cfc.hardcoded_positions_modifier.y
+			* host_scale_ratio
 			* CFConst.ATTACHMENT_OFFSET[current_host_card.attachment_offset].y)))	
 
 	if do_rotation:

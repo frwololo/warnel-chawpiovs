@@ -3695,7 +3695,8 @@
 				},
 				{
 					"name": "i_attack",
-					"action_owner": "host",
+					"_comments": "the trigger is Hammerhead (trigger: host). Not 'host': this card was just discarded, it has no host any more",
+					"action_owner": "trigger",
 					"subject": "trigger_details_target"
 				}
 			]
@@ -5747,16 +5748,20 @@
 		}
 	},
 	"Kingpin's Henchman": {
-		"interrupt": {
-			"event_name": "receive_damage",
-			"event_filters": {
-				"target": "Kingpin"
-			},
+		"alterants": {
 			"board": [
 				{
-					"name": "prevent",
-					"subject": "interrupted_event",
-					"amount": "all"
+					"_comments": "Kingpin cannot take damage (invincible: deal_damage/receive_damage give 0)",
+					"filter_task": "get_property",
+					"filter_property_name": "invincible",
+					"filter_state_trigger": [
+						{
+							"filter_properties": {
+								"shortname": "Kingpin"
+							}
+						}
+					],
+					"alteration": 1
 				}
 			]
 		}
@@ -6057,16 +6062,20 @@
 		}
 	},
 	"Master Manipulator": {
-		"interrupt": {
-			"event_name": "receive_damage",
-			"event_filters": {
-				"target": "Kingpin"
-			},
+		"alterants": {
 			"board": [
 				{
-					"name": "prevent",
-					"subject": "interrupted_event",
-					"amount": "all"
+					"_comments": "Kingpin cannot take damage (invincible: deal_damage/receive_damage give 0)",
+					"filter_task": "get_property",
+					"filter_property_name": "invincible",
+					"filter_state_trigger": [
+						{
+							"filter_properties": {
+								"shortname": "Kingpin"
+							}
+						}
+					],
+					"alteration": 1
 				}
 			]
 		},
@@ -6100,6 +6109,11 @@
 	},
 	"Matt Murdock": {
 		"extra_player_decks": [
+			{
+				"name": "discard_sense",
+				"faceup": true,
+				"can_view": true
+			},		
 			{
 				"name": "deck_sense",
 				"faceup": true,
@@ -10045,7 +10059,7 @@
 				"_rules": {
 					"forced": true
 				},
-				"Spend [physical][physical][physical]: move an Art attachment from the villain to your identity": [
+				"Pay 3 Physical: move Art from villain to your identity": [
 					{
 						"name": "pay_cost",
 						"is_cost": true,
@@ -10067,7 +10081,7 @@
 						]
 					}
 				],
-				"Move an Art attachment from an identity to the villain (surge)": [
+				"Move Art from an identity to the villain (+surge)": [
 					{
 						"name": "host_card",
 						"host": "villain",

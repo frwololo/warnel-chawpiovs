@@ -1,0 +1,163 @@
+{
+	"_comments": "Bug: Echo's Watch and Learn ('After a player plays an aspect or basic event') tucked a Daredevil hero event (Deposition). Its filter has two 'or' elements (aspect event / basic event): the core filters (event) matched the first, the extra filters the second (no aspect check there), and any event passed. Daredevil's player plays Living Lie Detector (hero event): Echo can't respond, it goes to the discard pile",
+	"test_conditions": {
+		"ignore_order": [
+			"discard1"
+		]
+	},
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Daredevil"
+				}
+			},
+			{
+				"herodeckdata": {
+					"hero": "Echo"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Rhino - 1",
+					"owner_hero_id": 0
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Hydra Mercenary"
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b",
+					"tokens": {
+						"threat": 3
+					}
+				}
+			],
+			"identity1": [
+				{
+					"card": "Daredevil #60001a",
+					"owner_hero_id": 1,
+					"tokens": {
+						"__can_change_form": 1
+					}
+				}
+			],
+			"deck1": [
+				{
+					"card": "Cross-Examination #60008",
+					"owner_hero_id": 1
+				}
+			],
+			"deck_sense1": [
+				{
+					"card": "Acute Tactility #60002",
+					"owner_hero_id": 1
+				}
+			],
+			"hand1": [
+				{
+					"card": "Living Lie Detector #60010",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Foggy Nelson",
+					"owner_hero_id": 1
+				}
+			],
+			"identity2": [
+				{
+					"card": "Echo #60037a",
+					"owner_hero_id": 2
+				}
+			],
+			"deck2": [
+				{
+					"card": "Stand Alone #60054",
+					"owner_hero_id": 2
+				}
+			],
+			"hand2": []
+		}
+	},
+	"actions": [
+		{
+			"type": "play",
+			"value": "Living Lie Detector #60010",
+			"hero": 1
+		},
+		{
+			"type": "target",
+			"value": "01097b",
+			"hero": 1
+		},
+		{
+			"type": "activate",
+			"value": "Echo",
+			"hero": 2,
+			"_comments": "a hero event, neither aspect nor basic: Watch and Learn doesn't respond"
+		},
+		{
+			"type": "choose",
+			"value": "attack",
+			"hero": 2
+		},
+		{
+			"type": "target",
+			"value": "Rhino - 1",
+			"hero": 2
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Daredevil"
+				}
+			},
+			{
+				"herodeckdata": {
+					"hero": "Echo"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Rhino - 1",
+					"owner_hero_id": 0,
+					"tokens": {
+						"damage": 2
+					}
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b",
+					"tokens": {
+						"threat": 1
+					}
+				}
+			],
+			"hand1": [],
+			"discard1": [
+				{
+					"card": "Living Lie Detector #60010"
+				},
+				{
+					"card": "Foggy Nelson"
+				}
+			],
+			"hand2": []
+		}
+	}
+}

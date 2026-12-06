@@ -677,11 +677,25 @@ static func check_validity(card, card_scripts, type := "trigger", owner_card = n
 		# The filter will fail, only if ALL the or elements in this array
 		# fail to match.
 		var state_filters_array : Array = card_scripts.get(ScriptProperties.FILTER_STATE + type)
+		#with several "or" elements, the core filters (filter_properties...)
+		#checked by the parent must match the same element as the filters
+		#below: the parent found one element matching its filters, this loop
+		#another one matching its own, and the card passed with no element
+		#matching all of them (Echo's Watch and Learn, "an aspect event or a
+		#basic event": any event passed, Deposition got tucked)
+		var single_element_scripts = null
+		if state_filters_array.size() > 1:
+			single_element_scripts = card_scripts.duplicate()
 		# state_limits is the variable which will hold the dictionary
 		# detailing which card state which the subjects must match
 		# to satisfy this filter
 		for state_filters in state_filters_array:
 			card_matches = true
+			if single_element_scripts != null:
+				single_element_scripts[ScriptProperties.FILTER_STATE + type] = [state_filters]
+				if !.check_validity(card, single_element_scripts, type, owner_card):
+					card_matches = false
+					continue
 			for filter in state_filters:
 				var state_filter = preprocess_numbers(state_filters[filter], card, owner_card)
 

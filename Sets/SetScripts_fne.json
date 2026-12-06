@@ -3322,6 +3322,7 @@
 		},
 		"stack_idle": {
 			"_comments": "events another player played, tucked under Echo, become Echo's player's (Photographic Reflexes plays them as if in their hand, paid by them). Only once the stack is idle: their effects, still resolving when Watch and Learn tucks them, are their player's (Know Your Enemy on Focus the Senses)",
+			"_silent": true,
 			"condition_board": {
 				"func_name": "count_attachments",
 				"func_params": {

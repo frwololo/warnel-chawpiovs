@@ -1,0 +1,109 @@
+{
+	"_comments": "Bug: Mister Fish ('When Revealed: engages the player whose identity has the fewest remaining hit points') stayed with the player who revealed him: his target_identity (a boardseek sorted by remaining hit points) was wrapped as {subject: <that definition>} and found nothing. Daredevil (8 hit points left) reveals him, Echo has 7: he engages Echo",
+	"init": {
+		"phase": "VILLAIN_REVEAL_ENCOUNTER",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Daredevil"
+				}
+			},
+			{
+				"herodeckdata": {
+					"hero": "Echo"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Rhino - 1",
+					"owner_hero_id": 0
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Hydra Mercenary"
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b",
+					"tokens": {
+						"threat": 1
+					}
+				}
+			],
+			"encounters_facedown1": [
+				{
+					"card": "Mister Fish"
+				}
+			],
+			"identity1": [
+				{
+					"card": "Daredevil #60001a",
+					"owner_hero_id": 1,
+					"tokens": {
+						"damage": 2
+					}
+				}
+			],
+			"deck1": [
+				{
+					"card": "Living Lie Detector #60010",
+					"owner_hero_id": 1
+				}
+			],
+			"hand1": [],
+			"identity2": [
+				{
+					"card": "Echo #60037a",
+					"owner_hero_id": 2,
+					"tokens": {
+						"damage": 2
+					}
+				}
+			],
+			"deck2": [
+				{
+					"card": "Stand Alone #60054",
+					"owner_hero_id": 2
+				}
+			],
+			"hand2": []
+		}
+	},
+	"actions": [
+		{
+			"type": "other",
+			"value": "wait_for_player_turn"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Daredevil"
+				}
+			},
+			{
+				"herodeckdata": {
+					"hero": "Echo"
+				}
+			}
+		],
+		"board": {
+			"encounters_facedown1": [],
+			"enemies1": [],
+			"enemies2": [
+				{
+					"card": "Mister Fish"
+				}
+			]
+		}
+	}
+}

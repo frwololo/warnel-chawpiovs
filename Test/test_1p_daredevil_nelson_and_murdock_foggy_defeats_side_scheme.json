@@ -1,0 +1,144 @@
+{
+	"_comments": "Bug: Nelson and Murdock ('After an Attorney character or support defeats a side scheme, confuse an enemy') wasn't offered when Foggy Nelson (Attorney support, Alter-Ego Action: remove 2 threat from a scheme) defeated a side scheme: a threat removal that isn't a thwart gave the defeat no actual_source, and the filter had nothing to check. Matt Murdock exhausts Foggy, Breakin' & Takin' (2 threat) is defeated, Nelson and Murdock confuses Rhino",
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Daredevil"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Rhino - 1",
+					"owner_hero_id": 0
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Hydra Mercenary"
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b",
+					"tokens": {
+						"threat": 1
+					}
+				},
+				{
+					"card": "Breakin' & Takin'",
+					"owner_hero_id": 0,
+					"tokens": {
+						"threat": 2
+					}
+				}
+			],
+			"set_aside": [
+				{
+					"card": "Daredevil #60001a",
+					"owner_hero_id": 1
+				}
+			],
+			"identity1": [
+				{
+					"card": "Matt Murdock #60001b",
+					"owner_hero_id": 1,
+					"tokens": {
+						"__can_change_form": 1
+					}
+				}
+			],
+			"deck1": [
+				{
+					"card": "Living Lie Detector #60010",
+					"owner_hero_id": 1
+				}
+			],
+			"hand1": [],
+			"enemies1": [
+				{
+					"card": "Hydra Mercenary",
+					"_comments": "two enemies: 'an enemy' is a choice"
+				}
+			],
+			"upgrade_support1": [
+				{
+					"card": "Foggy Nelson #60013",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Nelson and Murdock #60015",
+					"owner_hero_id": 1
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "activate",
+			"value": "Foggy Nelson #60013"
+		},
+		{
+			"type": "target",
+			"value": "Breakin' & Takin'",
+			"_comments": "2 threat removed: defeated by Foggy Nelson"
+		},
+		{
+			"type": "activate",
+			"value": "Nelson and Murdock #60015",
+			"_comments": "an Attorney support defeated a side scheme"
+		},
+		{
+			"type": "target",
+			"value": "Rhino - 1"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Daredevil"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Rhino - 1",
+					"tokens": {
+						"confused": 1
+					}
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b",
+					"tokens": {
+						"threat": 1
+					}
+				}
+			],
+			"discard_villain": [
+				{
+					"card": "Breakin' & Takin'"
+				}
+			],
+			"upgrade_support1": [
+				{
+					"card": "Foggy Nelson #60013",
+					"exhausted": true
+				},
+				{
+					"card": "Nelson and Murdock #60015"
+				}
+			]
+		}
+	}
+}

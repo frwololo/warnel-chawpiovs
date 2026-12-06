@@ -2394,19 +2394,30 @@ func _get_formatted_text(value) -> String:
 func _organize_attachments() -> void:
 	# We only do this if the parent is still on the board
 	if get_parent() == cfc.NMAP.board:
+		var board = get_parent()
+		# Drawing order follows the attachments order: behind, the host is
+		# drawn above its first attachment, which is drawn above the second,
+		# etc. (the cards further along the offset are further back). In
+		# front, the other way round. Each card is only moved if it is on the
+		# wrong side of the previous one: moving it right next to it keeps the
+		# order of the cards already placed (it used to be moved to the host's
+		# index -/+ its own index, which other moves shifted: the order looked
+		# arbitrary)
+		var previous_behind = self
+		var previous_in_front = self
 		for card in attachments:
-			# We use the index of the attachment among other attachments
-			# to figure out its index and placement
-			var attach_index = attachments.find(card)
-
-			# offset the attachment's position in the boards hierarchy
-			# by the attachment offset
-			if (card.attachment_mode == AttachmentMode.ATTACH_BEHIND and
-				card.get_index() > (self.get_index()-attach_index)):
-				get_parent().move_child(card, self.get_index()-attach_index)
-			elif(card.attachment_mode == AttachmentMode.ATTACH_IN_FRONT and
-				card.get_index() < (self.get_index()+attach_index)):
-				get_parent().move_child(card, self.get_index()+attach_index)
+			if !is_instance_valid(card):
+				continue
+			if card.get_parent() == board:
+				match card.attachment_mode:
+					AttachmentMode.ATTACH_BEHIND:
+						if card.get_index() > previous_behind.get_index():
+							board.move_child(card, previous_behind.get_index())
+						previous_behind = card
+					AttachmentMode.ATTACH_IN_FRONT:
+						if card.get_index() < previous_in_front.get_index():
+							board.move_child(card, previous_in_front.get_index())
+						previous_in_front = card
 
 			# We don't want to try and move it if it's still tweening.
 			# But if it isn't, we make sure it always follows its parent

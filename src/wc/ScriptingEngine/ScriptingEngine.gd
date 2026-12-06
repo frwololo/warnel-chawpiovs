@@ -236,7 +236,7 @@ static func _compute_move_zones(subject, script):
 	#This ensures we use e.g. the correct discard pile, etc...
 	var owner_hero_id = script.trigger_details.get("override_controller_id")
 	if !owner_hero_id and script.get_property("target_identity"):
-		var target_identity = script._local_find_subjects(0, CFInt.RunType.NORMAL, {"subject" : script.get_property("target_identity")})
+		var target_identity = _find_target_identity(script)
 		target_identity = target_identity[0] if target_identity else null
 		owner_hero_id = target_identity.get_controller_hero_id() if target_identity else 0				
 	if !owner_hero_id:
@@ -3168,7 +3168,7 @@ func enemy_activates(script: ScriptTask) -> int:
 	var target_hero_id = script.retrieve_integer_property("target_hero_id")
 	if script.get_property("target_identity"):
 		script.script_definition["search_both_sides"] = script.script_definition.get("search_both_sides", true)
-		var target_identity = script._local_find_subjects(0, CFInt.RunType.NORMAL, {"subject" : script.get_property("target_identity")})
+		var target_identity = _find_target_identity(script)
 		target_identity = target_identity[0] if target_identity else null
 		target_hero_id = target_identity.get_controller_hero_id() if target_identity else 1				
 	
@@ -3575,7 +3575,7 @@ func deal_encounter(script: ScriptTask) -> int:
 			_: #other uses cases, we assume that's the card we want to reveal
 				var target_hero_id = script.get_property("target_hero_id", owner_hero_id)
 				if script.get_property("target_identity"):
-					var target_identity = script._local_find_subjects(0, CFInt.RunType.NORMAL, {"subject" : script.get_property("target_identity")})
+					var target_identity = _find_target_identity(script)
 					if target_identity:
 						target_identity = target_identity[0]
 						target_hero_id = target_identity.get_controller_hero_id() if target_identity else 1				
@@ -4565,6 +4565,21 @@ static func get_action_owner_from_script(script:ScriptTask):
 
 #returns thecurrent hero id based on a script.
 #typically that's the hero associated to the script owner
+#the cards matching the script's "target_identity": a subject name
+#("first_player", "previous"...) or a whole subject definition (Mister Fish:
+#{"subject": "boardseek", "sort_by": ..., "filter_state_seek": ...}). The
+#definition used to be wrapped as {"subject": <definition>}: nothing was
+#found, and Mister Fish stayed with the player who revealed him
+static func _find_target_identity(script) -> Array:
+	var target_identity = script.get_property("target_identity")
+	var overrides = {"subject": target_identity}
+	if typeof(target_identity) == TYPE_DICTIONARY and target_identity.has("subject"):
+		overrides = target_identity.duplicate()
+	var result = script._local_find_subjects(0, CFInt.RunType.NORMAL, overrides)
+	if typeof(result) != TYPE_ARRAY:
+		return [result] if result else []
+	return result
+
 static func get_hero_id_from_script(script):
 	var this_card = script.owner
 	var my_hero_id = this_card.get_controller_hero_id()

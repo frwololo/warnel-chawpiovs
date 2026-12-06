@@ -3261,6 +3261,15 @@ func check_scheme_defeat(script):
 			trigger_details["secondary_source"] = trigger_details["source"]
 			trigger_details["source"] = guidMaster.get_guid(owner)
 			trigger_details["actual_source"] = guidMaster.get_guid(owner)
+		#a player card removing threat without thwarting (Foggy Nelson's
+		#Alter-Ego Action): the actual source is still the character or
+		#identity behind it ("after an Attorney character or support defeats
+		#a side scheme", Nelson and Murdock: no actual_source, no response).
+		#Replaces one that came with the trigger (a response to an attack)
+		elif is_instance_valid(script.owner) and script.owner.is_player_card():
+			var owner = WCScriptingEngine.get_actual_action_source_from_script(script)
+			if owner:
+				trigger_details["actual_source"] = guidMaster.get_guid(owner)
 			
 		var card_dies_definition = {
 			"name": "card_dies",

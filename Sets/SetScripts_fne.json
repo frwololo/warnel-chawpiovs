@@ -1962,6 +1962,28 @@
 		"reveal": {
 			"all": [
 				{
+					"name": "save_variable",
+					"var_name": "do_scheme",
+					"var_type": "int",
+					"value": 1,
+					"_comments": "When Revealed: Chameleon schemes. He isn't in play yet (his scheme only exists on the board): he schemes once he gets there, see card_moved_to_board"
+				}
+			]
+		},
+		"card_moved_to_board": {
+			"trigger": "self",
+			"condition_board": {
+				"func_name": "get_subject_int_variable",
+				"func_params": {
+					"variable": "do_scheme"
+				}
+			},
+			"board": [
+				{
+					"name": "forget_variable",
+					"var_name": "do_scheme"
+				},
+				{
 					"name": "enemy_schemes",
 					"subject": "self"
 				}
@@ -7513,7 +7535,7 @@
 		},
 		"thwart_happened": {
 			"display_section": "response",
-			"trigger": "my_hero",
+			"trigger": "my_identity",
 			"is_optional_board": true,
 			"board": [
 				{
@@ -9059,7 +9081,7 @@
 		},
 		"thwart_happened": {
 			"display_section": "response",
-			"trigger": "my_hero",
+			"trigger": "my_identity",
 			"event_filters": {
 				"target": "host"
 			},

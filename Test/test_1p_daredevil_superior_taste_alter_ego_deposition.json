@@ -1,0 +1,171 @@
+{
+	"_comments": "Bug: Superior Taste ('After you thwart attached scheme, discard this card: remove 2 threat from that scheme') didn't respond when Matt Murdock thwarted with Deposition: its trigger was my_hero, which is the hero form only. Deposition: Radar Sense from the Sense deck onto Hammerhead, 2 threat removed from Focus the Senses, then Superior Taste removes 2 more (6 -> 2) and goes back to the bottom of the Sense deck",
+	"test_conditions": {
+		"bug_type": "card_json",
+		"_comments": "card_json bug indicates the issue was found to be in the card json, not in the engine",
+		"ignore_order": [
+			"discard1"
+		]
+	},
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Daredevil"
+				}
+			}
+		],
+		"board": {
+			"deck_villain": [
+				{
+					"card": "Advance #01186",
+					"owner_hero_id": 0
+				}
+			],
+			"villain": [
+				{
+					"card": "Hammerhead - 1 #60086",
+					"owner_hero_id": 0
+				}
+			],
+			"schemes": [
+				{
+					"card": "Art Museum Heist - 1B #60121b",
+					"owner_hero_id": 0,
+					"tokens": {
+						"threat": 1
+					}
+				},
+				{
+					"card": "Focus the Senses",
+					"owner_hero_id": 1,
+					"tokens": {
+						"threat": 6
+					}
+				}
+			],
+			"others": [
+				{
+					"card": "Superior Taste #60006",
+					"owner_hero_id": 1,
+					"host": "Focus the Senses"
+				}
+			],
+			"set_aside": [
+				{
+					"card": "Daredevil #60001a",
+					"owner_hero_id": 1
+				}
+			],
+			"deck1": [
+				{
+					"card": "Living Lie Detector #60010",
+					"owner_hero_id": 1
+				}
+			],
+			"identity1": [
+				{
+					"card": "Matt Murdock #60001b",
+					"owner_hero_id": 1,
+					"tokens": {
+						"__can_change_form": 1
+					}
+				}
+			],
+			"deck_sense1": [
+				{
+					"card": "Radar Sense #60005",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Enhanced Olfaction",
+					"owner_hero_id": 1
+				}
+			],
+			"hand1": [
+				{
+					"card": "Deposition #60009",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Cross-Examination",
+					"owner_hero_id": 1
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "play",
+			"value": "Deposition #60009"
+		},
+		{
+			"type": "target",
+			"value": "Focus the Senses",
+			"_comments": "remove 2 threat"
+		},		
+		{
+			"type": "select",
+			"value": "Radar Sense #60005",
+			"_comments": "upgrade from the Sense deck, played for free"
+		},
+		{
+			"type": "target",
+			"value": "Hammerhead - 1 #60086",
+			"_comments": "Radar Sense attaches to an enemy"
+		},
+
+		{
+			"type": "choose",
+			"value": "yes",
+			"_comments": "Matt Murdock thwarted the attached scheme, we activate Superior Taste #60006"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Daredevil"
+				}
+			}
+		],
+		"board": {
+			"schemes": [
+				{
+					"card": "Art Museum Heist - 1B #60121b",
+					"tokens": {
+						"threat": 1
+					}
+				},
+				{
+					"card": "Focus the Senses",
+					"tokens": {
+						"threat": 2
+					}
+				}
+			],
+			"others": [
+				{
+					"card": "Radar Sense #60005",
+					"host": "Hammerhead - 1 #60086"
+				}
+			],
+			"deck_sense1": [
+				{
+					"card": "Superior Taste #60006"
+				}
+			],
+			"hand1": [],
+			"discard1": [
+				{
+					"card": "Deposition #60009"
+				},
+				{
+					"card": "Cross-Examination"
+				}
+			]
+		}
+	}
+}

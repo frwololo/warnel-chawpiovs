@@ -3198,6 +3198,43 @@ func is_animating():
 		return true
 	return false
 
+#how long a card can animate without a break before
+#is_animating_with_watchdog ignores it
+const ANIMATION_WATCHDOG_MSEC := 3000
+#seen animating this long apart: a new animation, the watchdog starts over
+#(the checks stop at the first card animating, so a card further down the
+#list isn't looked at every frame)
+const ANIMATION_WATCHDOG_GAP_MSEC := 500
+var _animating_since_msec := 0
+var _animating_last_seen_msec := 0
+var _animating_watchdog_logged := false
+
+#is_animating, for the checks that hold the game until the cards are done
+#moving (are_cards_still_animating): a card that animates without a break
+#for more than ANIMATION_WATCHDOG_MSEC (a stuck tween, or one restarted
+#every frame) is ignored, so it can't hold the game forever
+func is_animating_with_watchdog() -> bool:
+	if !is_animating():
+		_animating_since_msec = 0
+		_animating_watchdog_logged = false
+		return false
+	var now = Time.get_ticks_msec()
+	if !_animating_since_msec or now - _animating_last_seen_msec > ANIMATION_WATCHDOG_GAP_MSEC:
+		_animating_since_msec = now
+		_animating_watchdog_logged = false
+	_animating_last_seen_msec = now
+	if now - _animating_since_msec < ANIMATION_WATCHDOG_MSEC:
+		return true
+	if !_animating_watchdog_logged:
+		_animating_watchdog_logged = true
+		var msg = "{flow} " + canonical_name + " still animating after " \
+				+ str(ANIMATION_WATCHDOG_MSEC / 1000.0) + "s, ignored (position " \
+				+ str(global_position) + ", target " + str(_target_position) \
+				+ ", scale " + str(scale) + ")"
+		print_debug(msg)
+		cfc.LOG(msg, true)
+	return false
+
 # Get the angle on the ellipse
 func _get_angle_by_index(index_diff = null) -> float:
 	var index = get_my_card_index()

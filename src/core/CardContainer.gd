@@ -159,7 +159,7 @@ func are_cards_still_animating() -> bool:
 	if  _are_cards_still_animating:
 		return _are_cards_still_animating[0]
 	for c in get_all_cards():
-		if c.is_animating():
+		if c.is_animating_with_watchdog():
 			_are_cards_still_animating.append(true)
 			return true
 	_are_cards_still_animating.append(false)

@@ -86,6 +86,7 @@ var traits_default_y := 260.0
 var traits_y_by_type_code := {
 	"hero": 270.0,
 	"alter_ego": 270.0,
+	"villain": 255.0
 }
 var traits_x_offset_by_type_code := {}
 var traits_text_color := Color(0, 0, 0)
@@ -96,8 +97,20 @@ var traits_text_color := Color(0, 0, 0)
 const TRAITS_LETTER_SPACING := -3
 const TRAITS_SPACE_SPACING := -6
 var traits_background_color := Color(0.9, 0.9, 0.9)
-#space between the text and the edges of its background, in reference pixels
-var traits_background_padding := Vector2(4, 1)
+#space between the text and the edges of its background (left/right,
+#top/bottom), in reference pixels: the background fits the text
+var traits_background_padding := Vector2(2, 2)
+#the background takes the dominant colour of the card picture around it
+#(shaders/average_color.gdshader). traits_background_color when off, or
+#without a picture
+var traits_background_average_color := true
+#how far outside the background the colour is sampled, in reference pixels
+var traits_background_sample_margin := 2.0
+#with the colour above: the edges of the background fade to transparent over
+#this distance (left/right, top/bottom), in reference pixels. Added outside
+#the padding, so the background stays opaque behind the text
+var traits_background_fade := Vector2(24, 6)
+const AVERAGE_COLOR_SHADER = preload("res://src/wc/shaders/average_color.gdshader")
 var traits_label: Label
 var traits_background: ColorRect
 #the traits computation waits for the frame budget (wildcard trait alterant)
@@ -603,9 +616,68 @@ func display_traits() -> bool:
 	traits_label.rect_position = label_ref_position * card_scale
 	traits_label.visible = true
 
-	var background_ref_size = Vector2(max(label_ref_size.x, traits_max_width), label_ref_size.y) \
-			+ traits_background_padding * 2
+	#the background fits the text. No text (all printed traits lost): it
+	#still hides the whole printed traits line
+	var background_ref_size = label_ref_size
+	if !text:
+		background_ref_size.x = traits_max_width
+	background_ref_size += traits_background_padding * 2
+	var fade = _traits_background_fade()
+	background_ref_size += fade * 2
 	traits_background.rect_position = (Vector2(center_x, center_y) - background_ref_size / 2) * card_scale
 	traits_background.rect_size = background_ref_size * card_scale
+	_update_traits_background_color()
 	traits_background.visible = true
 	return true
+
+#the fade of the background's edges, in reference pixels: only with the
+#colour from the picture (a flat traits_background_color has no shader)
+func _traits_background_fade() -> Vector2:
+	if !traits_background_average_color:
+		return Vector2.ZERO
+	return traits_background_fade
+
+#the background's colour: the dominant colour of the card picture around it
+#(a shader samples the picture's texture on a ring just outside the
+#background), or traits_background_color
+func _update_traits_background_color():
+	var art = null
+	if traits_background_average_color and is_instance_valid(owner_card.card_front):
+		art = owner_card.card_front.get("art")
+	var texture = art.texture if is_instance_valid(art) else null
+	if !texture:
+		if traits_background.material:
+			traits_background.material = null
+		traits_background.color = traits_background_color
+		return
+	var art_size = art.rect_size
+	if !art_size.x or !art_size.y:
+		art_size = owner_card.card_size
+	var texture_size = texture.get_size()
+	if !texture_size.x or !texture_size.y:
+		return
+	#the picture is shown STRETCH_KEEP_ASPECT_COVERED (CardFront.set_texture):
+	#scaled to cover the card, centred
+	var cover_scale = max(art_size.x / texture_size.x, art_size.y / texture_size.y)
+	var shown_size = texture_size * cover_scale
+	var shown_position = art.rect_position + (art_size - shown_size) / 2
+	var region_position = (traits_background.rect_position - shown_position) / shown_size
+	var region_size = traits_background.rect_size / shown_size
+	var card_scale = owner_card.card_size / TRAITS_REFERENCE_SIZE
+	var margin = traits_background_sample_margin * card_scale / shown_size
+
+	if !traits_background.material:
+		var material = ShaderMaterial.new()
+		material.shader = AVERAGE_COLOR_SHADER
+		traits_background.material = material
+	traits_background.material.set_shader_param("source", texture)
+	traits_background.material.set_shader_param("region",
+			Color(region_position.x, region_position.y, region_size.x, region_size.y))
+	traits_background.material.set_shader_param("margin", margin)
+	#the fade, in uv of the background
+	var fade = _traits_background_fade() * card_scale
+	var background_size = traits_background.rect_size
+	traits_background.material.set_shader_param("fade", Vector2(
+			fade.x / max(1.0, background_size.x), fade.y / max(1.0, background_size.y)))
+	#the shader multiplies its colour by the ColorRect's
+	traits_background.color = Color(1, 1, 1)

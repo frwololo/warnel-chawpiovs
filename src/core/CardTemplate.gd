@@ -1984,10 +1984,10 @@ func reposition_as_attachment(do_rotation = true):
 	#shown smaller (another player's zone, a scaled down grid) gets its
 	#attachments closer, in proportion
 	var host_scale_ratio:float = 1.0
-	var host_scale = current_host_card.compute_expected_scale()
-	#a Vector2 for a flying card (WC override)
-	if typeof(host_scale) == TYPE_VECTOR2:
-		host_scale = host_scale.x
+	#the host's resting scale: a scale that animates (e.g. a flying card in
+	#WC) would move the attachments' target every frame, and they would never
+	#stop animating
+	var host_scale = current_host_card.compute_base_expected_scale()
 	if host_scale and CFConst.PLAY_AREA_SCALE:
 		host_scale_ratio = float(host_scale) / CFConst.PLAY_AREA_SCALE
 	_set_target_position((current_host_card.global_position
@@ -2694,6 +2694,11 @@ func _add_tween_scale(
 			trans_type, ease_type)
 
 
+
+#the scale the card has when no extra animation (see stop_extra_animations)
+#plays on it. Games that animate the scale override it
+func compute_base_expected_scale():
+	return compute_expected_scale()
 
 func compute_expected_scale():
 	var target_scale = play_area_scale

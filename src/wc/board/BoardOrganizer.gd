@@ -137,8 +137,44 @@ func compute_grid_size(child_data):
 	var new_scale = my_scale * child_data["scale"] * CFConst.PLAY_AREA_SCALE
 	var x = new_scale * (_card_size.x * cards.size() + spacer.x)
 	var y = new_scale * (_card_size.y + spacer.y) 
+	#attachments stick out below their host: make room for them so that
+	#they don't cover what comes under the grid (e.g. the hero's deck and
+	#discard pile under the identity).
+	#reposition_as_attachment offsets them from the unscaled card size, times
+	#the host's scale relative to PLAY_AREA_SCALE: no PLAY_AREA_SCALE here
+	y += my_scale * child_data["scale"] * cfc.hardcoded_positions_modifier.y \
+			* compute_attachments_overhang(cards)
 		
 	return Vector2(x, y)
+
+#how far (in unscaled pixels) the attachments of these cards go below their
+#host, following CardTemplate.reposition_as_attachment
+func compute_attachments_overhang(cards:Array) -> float:
+	var result:float = 0.0
+	for card in cards:
+		if !is_instance_valid(card):
+			continue
+		var count_attachments = card.attachments.size()
+		if !count_attachments:
+			continue
+		var offset_y = CFConst.ATTACHMENT_OFFSET[card.attachment_offset].y
+		if offset_y <= 0:
+			continue
+		#reposition_as_attachment brings them closer past 2 attachments
+		var steps:float = count_attachments
+		if count_attachments > 2:
+			steps = 1 + 0.3 * count_attachments
+		var overhang = steps * card.card_size.y * offset_y
+		if overhang > result:
+			result = overhang
+	return result
+
+func _attachments_signature(cards:Array) -> Array:
+	var result = []
+	for card in cards:
+		if is_instance_valid(card):
+			result.append(card.attachments.size())
+	return result
 
 
 
@@ -350,7 +386,9 @@ func _layout_signature() -> Array:
 		if !is_instance_valid(child):
 			result.append(null)
 		elif child as BoardPlacementGrid:
-			result.append(child.get_all_cards())
+			var cards = child.get_all_cards()
+			result.append(cards)
+			result.append(_attachments_signature(cards))
 		elif child as Pile:
 			#where the pile is, not only what it is: anything else that moves
 			#it (e.g. during the board setup) gets corrected on the next pass

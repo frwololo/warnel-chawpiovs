@@ -478,6 +478,10 @@ func compute_expected_scale():
 			
 	return .compute_expected_scale()
 
+#the scale without the flying animation
+func compute_base_expected_scale():
+	return .compute_expected_scale()
+
 var _is_flying = 0
 func is_flying():
 	if !_is_flying:

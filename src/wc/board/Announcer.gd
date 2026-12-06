@@ -264,7 +264,45 @@ func cleanup(announce = null):
 	announcer_minimum_time = default_announcer_minimum_time
 	ongoing_announces.erase(announce)
 
+#At most one StackEventDisplay at a time (generic_stack and choices_menu
+#announces): the newest one replaces the others, except while an event is
+#being interrupted ("Interrupt!" display): that event stays shown. A newer
+#"Interrupt!" (an interrupt on the interrupting card) replaces it
+const _STACK_DISPLAY_ANNOUNCES = ["generic_stack", "choices_menu"]
+
+func _is_live_stack_display(announce) -> bool:
+	if !(announce["announce"] in _STACK_DISPLAY_ANNOUNCES):
+		return false
+	var scene = announce["storage"].get("scene", null)
+	if !is_instance_valid(scene) or scene.is_finished() \
+			or scene.status == StackEventDisplay.ANIMATION_STATUS.STOPPING:
+		return false
+	return true
+
+#the "Interrupt!" display currently shown, null if none
+func _get_interrupt_display():
+	for announce in ongoing_announces:
+		if announce["announce"] == "generic_stack" and !announce.get("show_ok", false) \
+				and _is_live_stack_display(announce):
+			return announce
+	return null
+
+#closes every StackEventDisplay but keep's
+func _close_stack_displays(keep = null):
+	var to_close = []
+	for announce in ongoing_announces:
+		if announce != keep and announce["announce"] in _STACK_DISPLAY_ANNOUNCES:
+			to_close.append(announce)
+	for announce in to_close:
+		var scene = announce["storage"].get("scene", null)
+		if is_instance_valid(scene) and !scene.is_finished():
+			scene.force_close()
+		cleanup(announce)
+
 func choices_menu(owner_card, trigger, origin_event, choices_menu, interacting_hero = 0):
+	#an event is being interrupted: it stays the one shown
+	if _get_interrupt_display():
+		return
 	var announce = {
 		"announce" :"choices_menu",
 		"object" : origin_event,
@@ -279,6 +317,7 @@ func choices_menu(owner_card, trigger, origin_event, choices_menu, interacting_h
 	}			
 	var func_return = init_choices_menu(origin_event, announce)
 	if (func_return):
+		_close_stack_displays()
 		ongoing_announces.append(announce)					
 		#set_announcer_minimum_time(3.0)
 	return #exit after the first one	
@@ -455,7 +494,41 @@ func _stack_interrupt(stack_object, mode = GlobalScriptStack.InterruptMode.NONE)
 		return	
 	init_generic_stack_display(stack_object, false )
 
+#the generic stack display already showing for this event (or, for an
+#"Interrupt!" display, showing the same text), null if none
+func _find_generic_stack_announce(stack_object, show_ok):
+	var text = ""
+	if !show_ok and is_instance_valid(stack_object) and stack_object.has_method("get_display_text"):
+		text = stack_object.get_display_text()
+	for announce in ongoing_announces:
+		if announce["announce"] != "generic_stack":
+			continue
+		var scene = announce["storage"].get("scene", null)
+		if !is_instance_valid(scene) or scene.is_finished() \
+				or scene.status == StackEventDisplay.ANIMATION_STATUS.STOPPING:
+			continue
+		if announce["object"] == stack_object:
+			return announce
+		if text and !announce.get("show_ok", false) and scene.text_loaded == text:
+			return announce
+	return null
+
 func init_generic_stack_display(stack_object, show_ok):
+	#the same event shows again (an interrupt window that opens again on
+	#it, e.g. after another card responded): there was a new display on top
+	#of the previous one, with the same text. An "Interrupt!" display is
+	#brought back instead; one of the other kind is replaced
+	var existing = _find_generic_stack_announce(stack_object, show_ok)
+	if existing and !show_ok and !existing.get("show_ok", false):
+		_close_stack_displays(existing)
+		existing["storage"]["scene"].remind()
+		return
+
+	#only one display: an event being interrupted stays shown
+	if show_ok and _get_interrupt_display():
+		return
+	_close_stack_displays()
+
 	var storage = {}
 	#while a player decides on an optional interrupt (no OK button) to an
 	#event that would not be shown (a player's own action, e.g. Bishop's
@@ -519,6 +592,9 @@ func init_generic_stack(script, announce):
 
 	if announce.get("show_ok", false):
 		announce_scene.show_ok_button()	
+	else:
+		#"Interrupt!": doesn't cover the cards that can interrupt
+		announce_scene.avoid_interrupting_cards = true
 			
 	add_child_to_board(announce_scene)
 

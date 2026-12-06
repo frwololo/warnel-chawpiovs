@@ -4,7 +4,7 @@ extends Node2D
 var phase_headers = [
 	"Player Turn",
 	"Threat",
-	"Vilain activates",
+	"Villain activates",
 	"Encounters"
 ]
 

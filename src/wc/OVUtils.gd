@@ -3,7 +3,7 @@ extends OVUtils
 func get_script_identity(script, trigger_details):
 	var hero_id = 0
 	
-	var override_hero_id = trigger_details.get("override_hero_id", 0)
+	var override_hero_id = script_override_hero_id(trigger_details)
 	if override_hero_id:
 		hero_id = override_hero_id
 	else:
@@ -15,6 +15,17 @@ func get_script_identity(script, trigger_details):
 		
 	return gameData.get_identity_card(hero_id)
 		
+#the hero a script runs for instead of its card's controller: the player of
+#the current pass of a for_each_player rule (override_hero_id), else the hero
+#using an action of an encounter card (override_controller_id, see
+#WCCard._add_encounter_action_hero: Impossible Object's "attach this card to
+#your hero" went to the currently acting hero, not the one paying), 0 if none
+static func script_override_hero_id(trigger_details) -> int:
+	var hero_id = trigger_details.get("override_hero_id", 0)
+	if !hero_id:
+		hero_id = trigger_details.get("override_controller_id", 0)
+	return int(hero_id) if hero_id else 0
+
 func preprocess_subject_definition(script: ScriptObject):
 #	var subject = overrides.get("subject", get_property(SP.KEY_SUBJECT))
 	var subject = script.get_property(SP.KEY_SUBJECT)
@@ -1015,7 +1026,9 @@ static func static_pre_task_prime(script_definition, owner, script = null, prev_
 	if script:
 		var trigger_details = script.trigger_details
 		event_source_hero_id = get_event_source_hero_id(trigger_details)
-		controller_hero_id = trigger_details.get("override_hero_id", controller_hero_id)
+		var override_hero_id = script_override_hero_id(trigger_details)
+		if override_hero_id:
+			controller_hero_id = override_hero_id
 	
 	var replacements = {}
 			

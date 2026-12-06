@@ -1128,7 +1128,7 @@
 					"modification": -1,
 					"subject": "self"
 				}
-			],
+			]
 		}
 	},
 	"Beetle": {
@@ -3315,13 +3315,42 @@
 			"board": [
 				{
 					"name": "host_card",
-					"subject": "trigger"
-				},
+					"subject": "trigger",
+					"_comments": "an event another player played becomes Echo's player's once its effects have resolved: see stack_idle"
+				}
+			]
+		},
+		"stack_idle": {
+			"_comments": "events another player played, tucked under Echo, become Echo's player's (Photographic Reflexes plays them as if in their hand, paid by them). Only once the stack is idle: their effects, still resolving when Watch and Learn tucks them, are their player's (Know Your Enemy on Focus the Senses)",
+			"condition_board": {
+				"func_name": "count_attachments",
+				"func_params": {
+					"subject": "self",
+					"filter_state_attachment": [
+						{
+							"filter_properties": {
+								"type_code": "event"
+							},
+							"filter_same_controller": false
+						}
+					]
+				}
+			},
+			"board": [
 				{
 					"name": "change_controller_hero",
-					"subject": "trigger",
-					"target_identity": "Echo",
-					"_comments": "an event another player played: tucked under Echo, it is Echo's player's (Photographic Reflexes plays it as if in their hand, paid by them)"
+					"subject": "attachments",
+					"attachments_host": "self",
+					"subject_count": "all",
+					"filter_state_attachment": [
+						{
+							"filter_properties": {
+								"type_code": "event"
+							},
+							"filter_same_controller": false
+						}
+					],
+					"target_identity": "Echo"
 				}
 			]
 		},
@@ -6135,7 +6164,7 @@
 				"name": "discard_sense",
 				"faceup": true,
 				"can_view": true
-			},		
+			},
 			{
 				"name": "deck_sense",
 				"faceup": true,
@@ -7169,8 +7198,8 @@
 		"additional_cards_set_aside": [
 			{
 				"card": "Public Support #60163b"
-			},
-		],	
+			}
+		],
 		"response_card_dies": {
 			"display_section": "forced response",
 			"filter_state_trigger": [
@@ -9081,9 +9110,9 @@
 		},
 		"thwart_happened": {
 			"display_section": "response",
-			"trigger": "my_identity",
 			"event_filters": {
-				"target": "host"
+				"target": "host",
+				"actual_source": "my_identity"
 			},
 			"is_optional_board": true,
 			"board": [

@@ -749,7 +749,6 @@
 	"60092": {
 		"scheme": 0,
 		"_comments": "engine considers that if those aren't defined, the character isn't able to attack/scheme"
-	
 	},
 	"60093": {
 		"boost": 1

@@ -1,0 +1,135 @@
+{
+	"_comments": "Dynamic Duo: 'Search your deck and discard pile for a Team-Up card and an ally named by that card's Team-Up keyword'. Power Man and Iron Fist (Team-Up: Iron Fist and Luke Cage), then the ally Iron Fist (Misty Knight isn't named by it)",
+	"test_conditions": {
+		"ignore_order": [
+			"hand1",
+			"discard1"
+		]
+	},
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Luke Cage"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Rhino - 1",
+					"owner_hero_id": 0
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Hydra Mercenary"
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b",
+					"tokens": {
+						"threat": 1
+					}
+				}
+			],
+			"identity1": [
+				{
+					"card": "Luke Cage",
+					"owner_hero_id": 1
+				}
+			],
+			"deck1": [
+				{
+					"card": "Misty Knight #62013",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Power Man and Iron Fist",
+					"owner_hero_id": 1
+				}
+			],
+			"discard1": [
+				{
+					"card": "Iron Fist #62012",
+					"owner_hero_id": 1
+				}
+			],
+			"hand1": [
+				{
+					"card": "Dynamic Duo",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Energy",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Strength",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Genius",
+					"owner_hero_id": 1
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "play",
+			"value": "Dynamic Duo"
+		},
+		{
+			"type": "select",
+			"value": "Energy",
+			"_comments": "pay for Dynamic Duo"
+		},
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Luke Cage"
+				}
+			}
+		],
+		"board": {
+			"hand1": [
+
+				{
+					"card": "Strength"
+				},			
+				{
+					"card": "Genius"
+				},
+				{
+					"card": "Power Man and Iron Fist"
+				},
+				{
+					"card": "Iron Fist #62012"
+				}
+			],
+			"deck1": [
+				{
+					"card": "Misty Knight #62013"
+				}
+			],
+			"discard1": [
+				{
+					"card": "Energy"
+				},			
+				{
+					"card": "Dynamic Duo"
+				},
+
+			]
+		}
+	}
+}

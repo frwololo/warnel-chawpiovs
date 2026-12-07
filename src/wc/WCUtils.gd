@@ -1217,9 +1217,14 @@ static func get_team_up_cards():
 			if path:
 				
 				var root = found_scripts
+				if !typeof(root) in [TYPE_DICTIONARY, TYPE_ARRAY]:
+					continue
 				for i in path.size():
 					var subkey = path[i]
 					root = root[subkey]
+
+				if typeof(root) != TYPE_DICTIONARY:
+					continue					
 				var team_members = root["team_up"]			
 				_all_team_up_cards[card_id] = [team_members[0].to_lower(), team_members[1].to_lower()]
 	return 	_all_team_up_cards

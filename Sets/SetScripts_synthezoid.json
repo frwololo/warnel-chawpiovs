@@ -645,7 +645,32 @@
 		}
 	},
 	"Homeland Security": {
-		"TODO": "The first minion revealed each round gains surge"
+		"_comments": "The first minion revealed each round gains surge (as Nebula's Technique attachments): a token, set back each round (once_per_round), spent by the first minion revealed",
+		"once_per_round": {
+			"__name__": "__first_minion"
+		},
+		"card_moved_to_pile": {
+			"filter_state_trigger": [
+				{
+					"filter_properties": {
+						"type_code": "minion"
+					}
+				}
+			],
+			"filter_destination": "encounters_reveal",
+			"board": [
+				{
+					"name": "mod_tokens",
+					"token_name": "__first_minion",
+					"modification": -1,
+					"is_cost": true,
+					"subject": "self"
+				},
+				{
+					"name": "surge"
+				}
+			]
+		}
 	},
 	"Atlas": {
 		"reveal": {
@@ -1226,13 +1251,13 @@
 		}
 	},
 	"She-Hulk Smash": {
-		"TODO": "PVP: your She-Hulk leader attacks the enemy leader"
+		"_comments": "TODO. PVP mode not supported (leader player card, set aside outside competitive mode)"
 	},
 	"Make Me Angry": {
-		"TODO": "PVP: attach to your She-Hulk leader"
+		"_comments": "TODO. PVP mode not supported (leader player card, set aside outside competitive mode)"
 	},
 	"Legal Counsel": {
-		"TODO": "PVP: move 1 threat to your leader's main scheme"
+		"_comments": "TODO. PVP mode not supported (leader player card, set aside outside competitive mode)"
 	},
 	"Righteous Cause #57036": {
 		"reveal": {
@@ -2194,7 +2219,32 @@
 		}
 	},
 	"Young Avengers": {
-		"TODO": "The first minion revealed each round gains surge"
+		"_comments": "The first minion revealed each round gains surge (as Nebula's Technique attachments): a token, set back each round (once_per_round), spent by the first minion revealed",
+		"once_per_round": {
+			"__name__": "__first_minion"
+		},
+		"card_moved_to_pile": {
+			"filter_state_trigger": [
+				{
+					"filter_properties": {
+						"type_code": "minion"
+					}
+				}
+			],
+			"filter_destination": "encounters_reveal",
+			"board": [
+				{
+					"name": "mod_tokens",
+					"token_name": "__first_minion",
+					"modification": -1,
+					"is_cost": true,
+					"subject": "self"
+				},
+				{
+					"name": "surge"
+				}
+			]
+		}
 	},
 	"Speed": {
 		"reveal": {
@@ -2599,16 +2649,16 @@
 		}
 	},
 	"Calculated Risk": {
-		"TODO": "PVP leader player card (competitive mode not supported)"
+		"_comments": "TODO. PVP mode not supported (leader player card, set aside outside competitive mode)"
 	},
 	"Synthezoid Strike": {
-		"TODO": "PVP leader player card (competitive mode not supported)"
+		"_comments": "TODO. PVP mode not supported (leader player card, set aside outside competitive mode)"
 	},
 	"Phased Out": {
-		"TODO": "PVP leader player card (competitive mode not supported)"
+		"_comments": "TODO. PVP mode not supported (leader player card, set aside outside competitive mode)"
 	},
 	"Android Assistance": {
-		"TODO": "PVP leader player card (competitive mode not supported)"
+		"_comments": "TODO. PVP mode not supported (leader player card, set aside outside competitive mode)"
 	},
 	"Righteous Cause #57078": {
 		"reveal": {

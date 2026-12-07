@@ -95,6 +95,10 @@ var dead_heroes := []
 
 var gamesave_load_status:= {}
 var current_round :int = 1
+#villain phases to skip ("Skip the next villain phase", Run Them to Ground):
+#the round goes from the end of the player phase to its end
+#(PhaseContainer.proceed_to_next_phase). Saved
+var skip_villain_phases :int = 0
 
 var scenario:ScenarioDeckData
 var phaseContainer: PhaseContainer #reference link to the phaseContainer
@@ -3714,6 +3718,7 @@ func cleanup_post_game():
 	_catch_up_timer = 0.0	
 	
 	current_round = 1
+	skip_villain_phases = 0
 	last_target = null
 	last_target_container = null
 	
@@ -3780,6 +3785,8 @@ func save_gamedata() -> Dictionary:
 	
 	#other stuff
 	json_data["round"] = current_round
+	if skip_villain_phases:
+		json_data["skip_villain_phases"] = skip_villain_phases
 	json_data["rng"] = cfc.game_rng_seed
 	json_data["rng_state"] = cfc.game_rng.state
 	
@@ -3872,6 +3879,7 @@ remotesync func remote_load_gamedata(json_data:Dictionary):
 	cleanup_post_game()
 	
 	current_round = json_data.get("round", 1)
+	skip_villain_phases = int(json_data.get("skip_villain_phases", 0))
 	#a rollback in a game in progress (undo, desync recovery): the log goes
 	#back to that round too, and goes on through the reload (which ends with
 	#start_game). A new game, a test, or "try again" after a game over start

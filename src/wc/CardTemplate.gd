@@ -4010,7 +4010,16 @@ func indirect_damage_replacement(script_definition: Dictionary, trigger_details)
 
 #TODO cleanup, probably doesn't need to be a replacement
 func pay_regular_cost_replacement(script, trigger_details) -> Dictionary:	
-	var owner_hero_id = trigger_details.get("override_controller_id", self.get_owner_hero_id())
+	#the hero paying: the one using the card (override_controller_id, e.g. an
+	#encounter card's action), else the player of the current pass of a
+	#for_each_player rule (override_hero_id: Mitigated Threat, "each player
+	#may spend 1 resource"; it was paid by the card's owner every time), else
+	#the card's owner
+	var owner_hero_id = trigger_details.get("override_controller_id", 0)
+	if !owner_hero_id:
+		owner_hero_id = trigger_details.get("override_hero_id", 0)
+	if !owner_hero_id:
+		owner_hero_id = self.get_owner_hero_id()
 	var script_definition = script.script_definition
 	# For cards owned by the Villain, owner_hero_id is zero.
 	# we set it to the current playing hero, meaning the currently active user
@@ -4780,6 +4789,45 @@ func script_constraints(params = {}, script:ScriptObject = null):
 	if result == CFConst.ReturnCode.CHANGED:
 		return true
 	return false
+
+#1 if a card has the Team-Up keyword, 0 otherwise (the "team-up" property
+#isn't set: the keyword is written "Team-Up (A and B)"). Uses the team_up
+#constraint of its scripts (WCUtils.get_team_up_cards). params:
+#- "subject": the card to check (default: the trigger, i.e. the card a
+#  filter_func checks)
+func is_team_up_card(params = {}, script:ScriptObject = null) -> int:
+	var subject = self
+	if script:
+		var subject_params = {"subject": "trigger"}
+		if typeof(params) == TYPE_DICTIONARY and params.get("subject", ""):
+			subject_params = {"subject": params["subject"]}
+		subject = get_param_subject(subject_params, script)
+	if !is_instance_valid(subject):
+		return 0
+	return 1 if WCUtils.get_team_up_cards().has(subject.canonical_id) else 0
+
+#1 if a card is named by the Team-Up keyword of another card, 0 otherwise
+#(Dynamic Duo: "a Team-Up card and an ally named by that card's Team-Up
+#keyword"). params:
+#- "subject": the card to check (default: the trigger, i.e. the card a
+#  filter_func checks)
+#- "team_up_card": a subject (e.g. a variable saved before) with the Team-Up
+#  keyword
+func is_named_in_team_up(params = {}, script:ScriptObject = null) -> int:
+	if typeof(params) != TYPE_DICTIONARY or !script:
+		return 0
+	var subject_params = {"subject": params.get("subject", "trigger")}
+	var subject = get_param_subject(subject_params, script)
+	var team_up_card = get_param_subject({"subject": params.get("team_up_card", "")}, script)
+	if !is_instance_valid(subject) or !is_instance_valid(team_up_card):
+		return 0
+	var team_members = WCUtils.get_team_up_cards().get(team_up_card.canonical_id, [])
+	if !team_members:
+		return 0
+	for name in [subject.get_property("shortname", ""), subject.canonical_name]:
+		if name and name.to_lower() in team_members:
+			return 1
+	return 0
 
 func is_first_player(params = {}, script:ScriptObject = null):
 	var subject = get_param_subject(params, script)

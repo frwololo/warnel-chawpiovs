@@ -5,7 +5,7 @@
 		"heroes": [
 			{
 				"herodeckdata": {
-					"hero": "Hawkeye"
+					"hero": "Hawkeye #04001a"
 				}
 			}
 		],
@@ -42,7 +42,7 @@
 			],
 			"identity1": [
 				{
-					"card": "Hawkeye"
+					"card": "Hawkeye #04001a"
 				}
 			],
 			"hand1": [
@@ -82,7 +82,7 @@
 		"heroes": [
 			{
 				"herodeckdata": {
-					"hero": "Hawkeye"
+					"hero": "Hawkeye #04001a"
 				}
 			}
 		],
@@ -121,7 +121,7 @@
 			],
 			"identity1": [
 				{
-					"card": "Hawkeye",
+					"card": "Hawkeye #04001a",
 					"tokens": {
 						"damage": 4
 					}

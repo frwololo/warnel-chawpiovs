@@ -807,19 +807,61 @@
 					"dest_container": "hand",
 					"filter_state_tutor": [
 						{
-							"filter_properties": {
-								"team-up": 1
+							"filter_func": {
+								"func_name": "is_team_up_card",
+								"func_params": {}
 							}
 						}
 					]
+				},
+				{
+					"name": "save_variable",
+					"var_name": "my_team_up",
+					"var_type": "subject",
+					"value": "previous"
+				},
+				{
+					"name": "sequence",
+					"sequence_ability": "fetch_team_up_ally",
+					"_comments": "a new script: its ally search runs after my_team_up is saved"
+				}
+			]
+		},
+		"fetch_team_up_ally": {
+			"all": [
+				{
+					"name": "move_card_to_container",
+					"subject": "tutor_and_choose",
+					"src_container": [
+						"deck",
+						"discard"
+					],
+					"dest_container": "hand",
+					"filter_state_tutor": [
+						{
+							"filter_properties": {
+								"type_code": "ally"
+							},
+							"filter_func": {
+								"func_name": "is_named_in_team_up",
+								"func_params": {
+									"team_up_card": "my_team_up"
+								}
+							}
+						}
+					],
+					"_comments": "an ally named by that card's Team-Up keyword"
+				},
+				{
+					"name": "forget_variable",
+					"var_name": "my_team_up"
 				},
 				{
 					"name": "shuffle_container",
 					"dest_container": "deck"
 				}
 			]
-		},
-		"TODO": "also an ally named by that card's Team-Up keyword"
+		}
 	},
 	"Power Man and Iron Fist": {
 		"manual": {
@@ -1216,6 +1258,33 @@
 		}
 	},
 	"Black Belt": {
+		"manual": {
+			"hand": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"_comments": "Play only if any player controls a Martial Artist card",
+					"constraints": [
+						{
+							"func_name": "has_trait",
+							"func_params": {
+								"subject": "boardseek",
+								"subject_count": "all",
+								"filter_state_seek": [
+									{
+										"filter_group": "group_friendly"
+									},
+									{
+										"filter_group": "group_upgrade_support"
+									}
+								],
+								"trait": "martial_artist"
+							}
+						}
+					]
+				}
+			]
+		},
 		"attach_upgrade_to_target": {
 			"__filter_state_subject__": [
 				{
@@ -1239,7 +1308,6 @@
 					"trigger": "host"
 				}
 			]
-		},
-		"TODO": "Play only if any player controls a Martial Artist card"
+		}
 	}
 }

@@ -902,7 +902,49 @@
 		}
 	},
 	"Run Them to Ground": {
-		"TODO": "When Defeated: skip the next villain phase; deal each player 1 facedown encounter card; villain cannot take damage until next villain phase"
+		"card_defeated": {
+			"trigger": "self",
+			"all": [
+				{
+					"name": "skip_villain_phase",
+					"_comments": "Skip the next villain phase"
+				},
+				{
+					"name": "deal_encounter",
+					"subject": "boardseek",
+					"subject_count": "all",
+					"filter_state_seek": [
+						{
+							"filter_group": "group_identities"
+						}
+					],
+					"_comments": "Deal each player 1 facedown encounter card"
+				},
+				{
+					"name": "add_script",
+					"subject": "villain",
+					"end_condition": {
+						"event": "step_started",
+						"event_filters": {
+							"step_name": "VILLAIN_THREAT"
+						}
+					},
+					"_comments": "The villain cannot take damage until the start of the next (unskipped) villain phase",
+					"script": {
+						"alterants": {
+							"all": [
+								{
+									"filter_task": "get_property",
+									"filter_property_name": "invincible",
+									"alteration": 1,
+									"trigger": "self"
+								}
+							]
+						}
+					}
+				}
+			]
+		}
 	},
 	"Lay the Trap": {
 		"card_defeated": {
@@ -1196,12 +1238,38 @@
 		}
 	},
 	"Defend Our City": {
+		"_comments": "Prerequisite (Defender): deck building",
 		"card_defeated": {
 			"trigger": "self",
 			"all": [
 				{
 					"name": "sequence",
 					"sequence_ability": "do_fetch"
+				},
+				{
+					"name": "add_script",
+					"subject": "villain",
+					"end_condition": "phase_ended",
+					"_comments": "Until the end of the phase, reduce the cost to play each Team-Up card by 1 (on the villain: this scheme left play, and one alterant for all players)",
+					"script": {
+						"alterants": {
+							"all": [
+								{
+									"filter_task": "get_property",
+									"filter_property_name": "cost",
+									"filter_state_trigger": [
+										{
+											"filter_func": {
+												"func_name": "is_team_up_card",
+												"func_params": {}
+											}
+										}
+									],
+									"alteration": -1
+								}
+							]
+						}
+					}
 				}
 			]
 		},
@@ -1221,8 +1289,9 @@
 						"dest_container": "hand_my_hero",
 						"filter_state_tutor": [
 							{
-								"filter_properties": {
-									"team-up": 1
+								"filter_func": {
+									"func_name": "is_team_up_card",
+									"func_params": {}
 								}
 							}
 						]
@@ -1238,8 +1307,7 @@
 					}
 				]
 			}
-		},
-		"TODO": "reduce Team-Up costs by 1 until end of phase; Prerequisite (Defender)"
+		}
 	},
 	"Work-Life Balance": {
 		"give_obligation": {
@@ -1300,7 +1368,28 @@
 				]
 			}
 		},
-		"TODO": "As an additional cost to change forms, discard 1 card from your hand"
+		"script_alterants": {
+			"board": [
+				{
+					"_comments": "As an additional cost to change forms, discard 1 card from your hand (as Mother's Orders adds a cost to attacks)",
+					"trigger": "host",
+					"script": {
+						"manual": {
+							"board": {
+								"Change Form": [
+									{
+										"name": "discard",
+										"subject": "tutor_and_choose",
+										"src_container": "hand",
+										"is_cost": true
+									}
+								]
+							}
+						}
+					}
+				}
+			]
+		}
 	},
 	"Purple Man": {
 		"alterants": {
@@ -1860,6 +1949,29 @@
 				}
 			]
 		},
-		"TODO": "end of round: each player may spend 1 resource; if any player does not, discard this card; verify icon properties"
+		"round_ended": {
+			"_comments": "Forced Response: at the end of the round, each player may spend 1 resource of any type. If any player does not, discard this card",
+			"board": {
+				"_rules": {
+					"forced": true,
+					"for_each_player": true
+				},
+				"Spend 1 resource": [
+					{
+						"name": "pay_cost",
+						"cost": {
+							"unc": 1
+						},
+						"is_cost": true
+					}
+				],
+				"Don't spend (discard Mitigated Threat)": [
+					{
+						"name": "discard",
+						"subject": "self"
+					}
+				]
+			}
+		}
 	}
 }

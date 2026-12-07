@@ -3807,6 +3807,21 @@ func reveal_encounters(script: ScriptTask) -> int:
 		gameData.deal_one_encounter_to(hero_id, true, subject)
 	return  CFConst.ReturnCode.CHANGED
 	
+#"Skip the next villain phase" (Run Them to Ground): the round goes from the
+#end of the player phase to its end. "amount": how many villain phases
+#(default 1)
+func skip_villain_phase(script: ScriptTask) -> int:
+	var retcode: int = CFConst.ReturnCode.CHANGED
+	if (costs_dry_run()):
+		return retcode
+	var amount = 1
+	if script.script_definition.has("amount"):
+		amount = script.retrieve_integer_property("amount")
+	if amount <= 0:
+		return CFConst.ReturnCode.FAILED
+	gameData.skip_villain_phases += amount
+	return retcode
+
 func surge(script: ScriptTask) -> int:
 
 	var retcode: int = CFConst.ReturnCode.CHANGED

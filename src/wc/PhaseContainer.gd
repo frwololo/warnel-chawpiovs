@@ -742,6 +742,10 @@ remotesync func proceed_to_next_phase(mode = 0):
 			gameData.save_restart_point(StepStrings[current_step])
 			if (current_step == CFConst.PHASE_STEP.SYSTEMS_CHECK):
 				current_step = CFConst.PHASE_STEP.PLAYER_TURN
+			elif current_step == CFConst.PHASE_STEP.PLAYER_END and gameData.skip_villain_phases > 0:
+				#"Skip the next villain phase": the round ends
+				gameData.skip_villain_phases -= 1
+				current_step = CFConst.PHASE_STEP.ROUND_END
 			elif ((current_step == CFConst.PHASE_STEP.VILLAIN_ACTIVATES) and gameData.villain_next_target(true, "proceed_to_next_phase")):
 				current_step = CFConst.PHASE_STEP.VILLAIN_ACTIVATES
 			elif ((current_step == CFConst.PHASE_STEP.VILLAIN_REVEAL_ENCOUNTER) and gameData.villain_next_target(true, "proceed_to_next_phase")):

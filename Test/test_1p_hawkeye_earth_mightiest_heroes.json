@@ -5,7 +5,7 @@
 		"heroes": [
 			{
 				"herodeckdata": {
-					"hero": "Hawkeye"
+					"hero": "Hawkeye #04001a"
 				}
 			}
 		],
@@ -38,7 +38,7 @@
 			],
 			"identity1": [
 				{
-					"card": "Hawkeye"
+					"card": "Hawkeye #04001a"
 				}
 			],
 			"allies1":[
@@ -64,7 +64,7 @@
 		},	
 		{
 			"type": "target",
-			"value": "Hawkeye",
+			"value": "Hawkeye #04001a",
 		},
 		{
 			"type": "target",
@@ -76,7 +76,7 @@
 		"heroes": [
 			{
 				"herodeckdata": {
-					"hero": "Hawkeye"
+					"hero": "Hawkeye #04001a"
 				}
 			}
 		],
@@ -109,7 +109,7 @@
 			],
 			"identity1": [
 				{
-					"card": "Hawkeye",
+					"card": "Hawkeye #04001a",
 					"exhausted": true,				
 				}
 			],

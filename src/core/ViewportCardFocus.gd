@@ -23,6 +23,12 @@ onready var right_container = $VBC/CardDisplay/Right
 #stage of a scheme...), shown in right_container. $VBC is rotated for
 #horizontal cards, so "right of the preview" is then "below it" on screen
 var _back_preview = null
+#the focused card has another side to show (_update_back_preview)
+var _back_preview_wanted := false
+#while a modal menu is visible, the back preview isn't shown: it doubles
+#the size of the preview, which then overlaps the menu (Android, where the
+#preview is big). The menu must stay fully visible
+var _modal_menu_was_visible := false
 
 onready var world_environemt : WorldEnvironment = $WorldEnvironment
 var viewport
@@ -34,8 +40,24 @@ var show_card_focus = true
 
 func _process(_delta:float):
 #	display_debug_info()
+	var modal_menu_visible = _is_modal_menu_visible()
+	if modal_menu_visible != _modal_menu_was_visible:
+		_modal_menu_was_visible = modal_menu_visible
+		reposition()
 	resize()
 	pass
+
+func _is_modal_menu_visible() -> bool:
+	var modal_menu = cfc.get_modal_menu()
+	return is_instance_valid(modal_menu) and modal_menu.visible
+
+#the back preview shows if the focused card has one, and no modal menu is
+#visible
+func _refresh_back_preview_visibility():
+	var show_back = _back_preview_wanted and !_is_modal_menu_visible()
+	right_container.visible = show_back
+	if is_instance_valid(_back_preview):
+		_back_preview.visible = show_back
 
 func resize():
 	if _current_focus_source and is_instance_valid(_current_focus_source):
@@ -195,6 +217,7 @@ func reposition_vbc():
 		
 		
 		$VBC.visible = true			
+		_refresh_back_preview_visibility()
 		#We're showing the preview! keep processing	
 		var multiplier =  preview_card.focused_scale #* cfc.curr_scale		
 		display_size = preview_card.canonical_size * multiplier
@@ -412,6 +435,7 @@ func _get_back_preview_code(card: Card) -> String:
 # Shows the other side of the focused card next to its preview, or hides it
 func _update_back_preview(card: Card, dupe_focus: Card) -> void:
 	var back_code = _get_back_preview_code(card)
+	_back_preview_wanted = back_code != ""
 	if !back_code:
 		right_container.visible = false
 		return
@@ -423,8 +447,7 @@ func _update_back_preview(card: Card, dupe_focus: Card) -> void:
 		_back_preview.focus_mode = Control.FOCUS_NONE
 		right_container.add_child(_back_preview)
 		_back_preview_z = [null, null]
-	right_container.visible = true
-	_back_preview.visible = true
+	_refresh_back_preview_visibility()
 	if _back_preview.card_id != back_code:
 		#don't show the previous card while this one's image downloads
 		_back_preview.texture_normal = null

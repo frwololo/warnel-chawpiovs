@@ -2352,6 +2352,9 @@ func resize():
 		rect_min_size = new_size
 		rect_size = new_size
 
+		if new_size.x < CFConst.LARGE_SCREEN_WIDTH:
+			get_node("%PhaseBar").visible = false
+			
 	
 	$PhaseContainer.resize()	
 #	get_node("%OptionsButton").rect_scale = cfc.screen_scale

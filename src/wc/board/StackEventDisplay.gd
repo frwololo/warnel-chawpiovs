@@ -57,37 +57,16 @@ onready var ok_button = get_node("%OKButton")
 var show_ok = false
 var ok_button_initialized = false
 
-#an "Interrupt!" display: placed where it doesn't cover the cards that can
-#interrupt (see pick_target_position). The position the Announcer gives
-#(set_target_position) is the default, and the fallback
-var avoid_interrupting_cards = false
-var default_target_position = Vector2(0, 0)
-#size of the display before its text is laid out (StackEventDisplay.tscn:
-#the Control and its content), in reference pixels, before SCALE
-const ESTIMATED_SIZE = Vector2(250, 260)
-#where to look for a free position, relative to the default, in reference
-#pixels: the default, then higher, then more and more to the left (and
-#higher). Never lower: the bottom right of the screen has the HeroPhase
-#buttons
-const CANDIDATE_OFFSETS = [
-	Vector2(0, 0),
-	Vector2(0, -130),
-	Vector2(-150, 0),
-	Vector2(-150, -130),
-	Vector2(-300, 0),
-	Vector2(-300, -130),
-	Vector2(-450, 0),
-	Vector2(-450, -130),
-	Vector2(-600, 0),
-	Vector2(-600, -130),
-	Vector2(-750, 0),
-	Vector2(-750, -130),
-	Vector2(-900, 0),
-	Vector2(-900, -130),
-]
-#an interrupting card covered up to this share of its area is still usable:
-#the position doesn't count as covering it
+#an "Interrupt!" display: semi-transparent while it covers a card that can
+#interrupt (more than MAX_COVERED_SHARE of it), so that card stays visible.
+#Set by the Announcer
+var fade_over_interrupting_cards = false
+#an interrupting card covered up to this share of its area is still visible
 const MAX_COVERED_SHARE = 0.2
+#alpha of the display while it covers an interrupting card
+const COVERING_ALPHA = 0.4
+#how fast the display fades out/in (alpha per second)
+const FADE_SPEED = 4.0
 
 
 func _init():
@@ -137,7 +116,8 @@ func handle_size_bug():
 			set_target_position(control.rect_position)	
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(_delta):
+func _process(delta):
+	_update_covering_transparency(delta)
 	if control:
 		handle_size_bug()
 		if shadow:
@@ -187,8 +167,6 @@ func init_display(forced = false):
 	
 	control.rect_position = owner_card.global_position
 
-	if avoid_interrupting_cards:
-		set_target_position(pick_target_position(), false)
 	move_to_target_position()	
 	display_text.bbcode_text = text_loaded
 	initialized = load_card_texture()
@@ -468,60 +446,41 @@ func set_rect_position(pos):
 func get_global_position():
 	return rect_position
 
-#keep_as_default: the position the Announcer gives, used when nothing better
-#is found (pick_target_position)
-func set_target_position(pos, keep_as_default := true):
+func set_target_position(pos):
 	target_position = pos
-	if keep_as_default:
-		default_target_position = pos
 
-#the default position if it doesn't cover any card that can interrupt (more
-#than MAX_COVERED_SHARE of it);
-#else, among CANDIDATE_OFFSETS that don't, the one covering the least of the
-#other cards (the first one on a tie: closest to the default); else the
-#default
-func pick_target_position() -> Vector2:
-	var interrupting_cards = []
-	for card in gameData.theStack.get_allowed_interrupting_cards():
-		if is_instance_valid(card) and card.is_visible_in_tree():
-			interrupting_cards.append(card)
-	if !interrupting_cards:
-		return default_target_position
-
-	var display_size = ESTIMATED_SIZE * SCALE * cfc.hardcoded_positions_modifier
-	if control:
-		var current_size = control.rect_size * control.rect_scale
-		display_size = Vector2(max(display_size.x, current_size.x), max(display_size.y, current_size.y))
-	var view_size = get_viewport().size / cfc.screen_scale
-
-	var other_cards = []
-	for card in get_tree().get_nodes_in_group("cards"):
-		if card in interrupting_cards or !is_instance_valid(card):
-			continue
-		if card.is_visible_in_tree() and card.get_parent() == cfc.NMAP.board:
-			other_cards.append(card)
-
-	var best_position = null
-	var best_overlap = -1.0
-	for offset in CANDIDATE_OFFSETS:
-		var candidate = default_target_position + offset * cfc.hardcoded_positions_modifier
-		#stay on screen
-		candidate.x = clamp(candidate.x, 0, max(0, view_size.x - display_size.x))
-		candidate.y = clamp(candidate.y, 0, max(0, view_size.y - display_size.y))
-		var rect = Rect2(candidate, display_size)
-		if _covers_a_card(rect, interrupting_cards):
-			continue
-		if offset == Vector2(0, 0):
-			return candidate
-		var overlap = _overlap_area(rect, other_cards)
-		if best_position == null or overlap < best_overlap:
-			best_position = candidate
-			best_overlap = overlap
-			if !overlap:
-				break
-	if best_position == null:
-		return default_target_position
-	return best_position
+#fades the display (and its shadow) to COVERING_ALPHA while it covers a card
+#that can interrupt, or one that is targeting (a card being used), back to
+#opaque otherwise
+func _update_covering_transparency(delta):
+	if !control:
+		return
+	var target_alpha = 1.0
+	if fade_over_interrupting_cards and initialized:
+		var interrupting_cards = []
+		for card in gameData.theStack.get_allowed_interrupting_cards():
+			if is_instance_valid(card) and card.is_visible_in_tree():
+				interrupting_cards.append(card)
+		#a card that can interrupt stops being one once it's used
+		#(Improvisation, clicked: its targeting arrow is out): the display
+		#stays transparent over the card targeting
+		var targeting_card = gameData.is_targeting_ongoing()
+		if is_instance_valid(targeting_card) and "card_size" in targeting_card \
+				and is_instance_valid(targeting_card.targeting_arrow) \
+				and targeting_card.targeting_arrow.is_targeting \
+				and targeting_card.is_visible_in_tree() \
+				and !targeting_card in interrupting_cards:
+			interrupting_cards.append(targeting_card)
+		if interrupting_cards:
+			var rect = Rect2(control.rect_global_position, control.rect_size * control.rect_scale)
+			if _covers_a_card(rect, interrupting_cards):
+				target_alpha = COVERING_ALPHA
+	var alpha = move_toward(control.modulate.a, target_alpha, FADE_SPEED * delta)
+	if alpha == control.modulate.a:
+		return
+	control.modulate.a = alpha
+	if shadow:
+		shadow.modulate.a = alpha
 
 #where a card is drawn: rotated around its center when exhausted (90/270)
 static func _card_rect(card) -> Rect2:
@@ -548,21 +507,11 @@ static func _covers_a_card(rect:Rect2, cards:Array) -> bool:
 			return true
 	return false
 
-#total area of rect covering these cards
-static func _overlap_area(rect:Rect2, cards:Array) -> float:
-	var result = 0.0
-	for card in cards:
-		result += _covered_area(rect, _card_rect(card))
-	return result
-
 #the same event is showing this again (another card can react to it):
-#bring it back into view, at a position that doesn't cover the cards that
-#can react now, and flash it
+#bring it back into view, and flash it
 func remind():
 	if status in [ANIMATION_STATUS.STOPPING, ANIMATION_STATUS.STOPPED]:
 		return
-	if avoid_interrupting_cards and initialized:
-		set_target_position(pick_target_position(), false)
 	if is_collapsed:
 		reveal()
 	elif initialized:

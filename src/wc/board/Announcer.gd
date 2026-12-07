@@ -593,8 +593,8 @@ func init_generic_stack(script, announce):
 	if announce.get("show_ok", false):
 		announce_scene.show_ok_button()	
 	else:
-		#"Interrupt!": doesn't cover the cards that can interrupt
-		announce_scene.avoid_interrupting_cards = true
+		#"Interrupt!": semi-transparent over the cards that can interrupt
+		announce_scene.fade_over_interrupting_cards = true
 			
 	add_child_to_board(announce_scene)
 

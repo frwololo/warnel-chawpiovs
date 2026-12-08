@@ -1044,12 +1044,11 @@
 		}
 	},
 	"Skilled Strike": {
-		"interrupt_receive_damage": {
+		"interrupt_attack_started": {
 			"trigger": "my_hero",
 			"event_filters": {
 				"tags": [
 					"basic power",
-					"attack"
 				]
 			},
 			"is_optional_hand": true,

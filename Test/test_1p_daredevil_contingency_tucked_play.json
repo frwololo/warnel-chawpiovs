@@ -1,0 +1,215 @@
+{
+	"_comments": [
+		"Contingency Planning: 'You may play the upgrade tucked here as if it were in your hand.' The tucked card is an inactive attachment (not in play), it can still be played from there: Dance with the Devil attaches to Hydra Mercenary",
+		"Bug: the play copy of its hand scripts was merged with its printed board scripts: its Hero Action ('deal 3 damage to attached enemy') ran too, on its host Contingency Planning. Contingency Planning and Hydra Mercenary end with no damage"
+	],
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Daredevil"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Rhino - 1"
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Advance #01186"
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b"
+				}
+			],
+			"identity1": [
+				{
+					"card": "Daredevil #60001a",
+					"owner_hero_id": 1,
+					"tokens": {
+						"__can_change_form": 1
+					}
+				}
+			],
+			"set_aside": [
+				{
+					"card": "Daredevil #60001a",
+					"owner_hero_id": 1
+				}
+			],
+			"deck_sense1": [
+				{
+					"card": "Acute Tactility #60002",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Superior Taste #60006",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Heightened Hearing #60004",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Radar Sense #60005",
+					"owner_hero_id": 1
+				}
+			],
+			"deck1": [
+				{
+					"card": "Energy",
+					"owner_hero_id": 1
+				}
+			],
+			"enemies1": [
+				{
+					"card": "Hydra Mercenary"
+				}
+			],
+			"upgrade_support1": [
+				{
+					"card": "Contingency Planning",
+					"owner_hero_id": 1
+				}
+			],
+			"hand1": [
+				{
+					"card": "Energy",
+					"owner_hero_id": 1
+				}
+			],
+			"allies1": [
+				{
+					"card": "Elektra #60007",
+					"owner_hero_id": 1
+				}
+			],
+			"others": [
+				{
+					"card": "Dance with the Devil",
+					"owner_hero_id": 1,
+					"host": "Contingency Planning",
+					"inactive_attachment": true
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "play",
+			"value": "Dance with the Devil"
+		},
+		{
+			"type": "target",
+			"value": "Hydra Mercenary"
+		},
+		{
+			"type": "activate",
+			"value": "Dance with the Devil"
+		},		
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Daredevil"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Rhino - 1"
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Advance #01186"
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b"
+				}
+			],
+			"identity1": [
+				{
+					"card": "Daredevil #60001a",
+					"owner_hero_id": 1,
+					"tokens": {
+						"__can_change_form": 1
+					}
+				}
+			],
+			"set_aside": [
+				{
+					"card": "Daredevil #60001a",
+					"owner_hero_id": 1
+				}
+			],
+			"deck_sense1": [
+				{
+					"card": "Acute Tactility #60002",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Superior Taste #60006",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Heightened Hearing #60004",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Radar Sense #60005",
+					"owner_hero_id": 1
+				}
+			],
+			"deck1": [
+				{
+					"card": "Energy",
+					"owner_hero_id": 1
+				}
+			],
+			"discard_villain": [
+				{
+					"card": "Hydra Mercenary",
+				}
+			],
+			"upgrade_support1": [
+				{
+					"card": "Contingency Planning",
+					"owner_hero_id": 1,
+					"tokens": {
+						"damage": 0
+					}
+				}
+			],
+			"hand1": [
+				{
+					"card": "Energy",
+					"owner_hero_id": 1
+				}
+			],
+			"discard1": [
+				{
+					"card": "Dance with the Devil",
+					"owner_hero_id": 1,
+				}
+			],
+			"allies1": [
+				{
+					"card": "Elektra #60007",
+					"owner_hero_id": 1
+				}
+			]
+		}
+	}
+}

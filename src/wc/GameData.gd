@@ -2215,7 +2215,8 @@ func villain_threat():
 					modifiers.append({"source": card, "name": "acceleration token (" +card.get_translated_property("shortname") +")", "amount": acceleration})
 				
 				#we also add acceleration icons from other schemes
-				var scheme_acceleration = card.get_property("scheme_acceleration", 0, true)
+				#(not from tucked cards: not in play)
+				var scheme_acceleration = 0 if card.is_inactive_attachment() else card.get_property("scheme_acceleration", 0, true)
 				if scheme_acceleration:
 					escalation_threat += scheme_acceleration
 					modifiers.append({"source": card, "name": "acceleration (" +card.get_translated_property("shortname") +")", "amount": scheme_acceleration})
@@ -2273,7 +2274,9 @@ func deal_encounters():
 	var hazard = 0		
 	var all_cards:Array = cfc.NMAP.board.get_all_cards()
 	for card in all_cards:
-		#we add all hazard icons	
+		#we add all hazard icons (not from tucked cards: not in play)
+		if card.is_inactive_attachment():
+			continue
 		hazard  += card.get_property("scheme_hazard", 0, true)
 	
 	while hazard:

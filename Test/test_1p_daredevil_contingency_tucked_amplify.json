@@ -1,0 +1,214 @@
+{
+	"_comments": [
+		"Bug: Dance with the Devil (scheme amplify icon) tucked under Contingency Planning amplified the villain's boost: a tucked card is not in play (rules), its icons do not count.",
+		"Daredevil tucks it, ends his turn, Rhino (ATK 2) attacks him undefended with Advance as a boost card (no boost icon): 2 damage. With the bug: 3 (+1 amplify)",
+		"Then Hydra Mercenary is revealed as the encounter card"
+	],
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Daredevil"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Rhino - 1"
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Advance #01186"
+				},
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Advance #01186"
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b"
+				}
+			],
+			"identity1": [
+				{
+					"card": "Daredevil #60001a",
+					"owner_hero_id": 1,
+					"tokens": {
+						"__can_change_form": 1
+					}
+				}
+			],
+			"set_aside": [
+				{
+					"card": "Daredevil #60001a",
+					"owner_hero_id": 1
+				}
+			],
+			"deck_sense1": [
+				{
+					"card": "Acute Tactility #60002",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Superior Taste #60006",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Heightened Hearing #60004",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Radar Sense #60005",
+					"owner_hero_id": 1
+				}
+			],
+			"deck1": [
+				{
+					"card": "Energy",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Energy",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Energy",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Energy",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Energy",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Energy",
+					"owner_hero_id": 1
+				}
+			],
+			"upgrade_support1": [
+				{
+					"card": "Contingency Planning",
+					"owner_hero_id": 1
+				}
+			],
+			"hand1": [
+				{
+					"card": "Dance with the Devil",
+					"owner_hero_id": 1
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "activate",
+			"value": "Contingency Planning",
+			"_comments": "tuck Dance with the Devil, the only upgrade in hand (auto selected)"
+		},
+		{
+			"type": "next_phase",
+			"value": "1",
+			"_comments": "end the player phase, draw up to 5"
+		},
+		{
+			"type": "select",
+			"value": "cancel",
+			"_comments": "Rhino attacks: undefended"
+		},
+		{
+			"type": "other",
+			"value": "wait_for_player_turn"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Daredevil"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Rhino - 1"
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Advance #01186"
+				}
+			],
+			"discard_villain": [
+				{
+					"card": "Advance #01186"
+				}
+			],
+			"enemies1": [
+				{
+					"card": "Hydra Mercenary"
+				}
+			],
+			"identity1": [
+				{
+					"card": "Daredevil #60001a",
+					"owner_hero_id": 1,
+					"tokens": {
+						"damage": 2
+					}
+				}
+			],
+			"upgrade_support1": [
+				{
+					"card": "Contingency Planning",
+					"owner_hero_id": 1
+				}
+			],
+			"hand1": [
+				{
+					"card": "Energy",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Energy",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Energy",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Energy",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Energy",
+					"owner_hero_id": 1
+				}
+			],
+			"deck1": [
+				{
+					"card": "Energy",
+					"owner_hero_id": 1
+				}
+			],
+			"others": [
+				{
+					"card": "Dance with the Devil",
+					"owner_hero_id": 1,
+					"host": "Contingency Planning"
+				}
+			]
+		}
+	}
+}

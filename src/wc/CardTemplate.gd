@@ -215,6 +215,21 @@ func is_inactive_attachment():
 		
 	return self._is_inactive_attachment
 
+#a tucked card (inactive attachment, not in play) that can be played as if
+#it were in hand (Contingency Planning). It stays out of play (no alterants,
+#no icons, no other scripts) but its properties can be read (cost, type,
+#targets) and its "play as if in hand" scripts run
+func is_playable_tucked_card() -> bool:
+	return is_inactive_attachment() and _dummy_alterants_cache.has("can_play_as_if_in_hand")
+
+#the copy of its hand scripts a card gets with can_play_as_if_in_hand
+#(see refresh_alterant_can_play_as_if_in_hand), {} if none
+func _play_as_if_in_hand_scripts() -> Dictionary:
+	var uid = _dummy_alterants_cache.get("can_play_as_if_in_hand", null)
+	if uid == null:
+		return {}
+	return extra_scripts.get(uid, {}).get("script_definition", {})
+
 #what to do when I'm an attachement and my host is removed from the table
 func host_is_gone(former_host):
 	# Attachments typically go to their discard
@@ -344,6 +359,8 @@ func _refresh_dummy_alterant(alterant):
 			_dummy_alterants_cache.erase(alterant)
 		else:
 			_dummy_alterants_cache[alterant] = result
+		#a tucked card's state depends on can_play_as_if_in_hand
+		_state_exec_cache = ""
 	
 #"play as if it were in your hand": the card gets a copy of its hand
 #scripts (all triggers: manual, interrupts, responses), moved to the state
@@ -367,6 +384,10 @@ func refresh_alterant_can_play_as_if_in_hand(before, after):
 		var seek_state = "hand"
 		var fetched_scripts = self.retrieve_scripts_by_state(seek_state)
 		var new_state = get_state_exec()
+		#a tucked card's state is "NONE" until it is playable (see
+		#get_state_exec_no_cache): its copy runs on the board
+		if is_inactive_attachment() and is_onboard():
+			new_state = "board"
 		if !(new_state in ["board", "pile"]):
 			new_state = "pile"
 		var rules = _play_as_if_in_hand_rules()
@@ -1489,7 +1510,7 @@ func get_state_exec_no_cache() -> String:
 				CardState.DROPPING_TO_BOARD:
 			# cards that have a type_code 'i.e faceup cards and facedown cards with modifiers)
 			#are allowed to run scripts
-			if get_property("type_code", "") and !is_inactive_attachment():
+			if get_property("type_code", "") and (!is_inactive_attachment() or is_playable_tucked_card()):
 				state_exec = "board"
 		CardState.IN_HAND,\
 				CardState.FOCUSED_IN_HAND,\
@@ -1575,6 +1596,13 @@ func attach_to_host(
 		alterants_cache_refresh_needed = true
 		set_is_inactive_attachment(true)
 		tags.append("disable_move_signals")
+	elif is_playable_tucked_card() and host != current_host_card:
+		#a tucked card playable as if in hand, attached somewhere else: it
+		#was played from under Contingency Planning, it is now in play.
+		#(Not any inactive attachment: loading a game attaches a tucked card
+		#to its host while it is not attached yet, a villain stage change
+		#moves the cards tucked under it to the new stage)
+		set_is_inactive_attachment(false)
 
 	if alterants_cache_refresh_needed:
 		cfc.flush_cache()
@@ -1766,7 +1794,10 @@ func get_property(property: String, default = null, force_alterant_check = false
 	
 	if self.is_inactive_attachment():
 		#there are a few exceptions we accept to return for inactive attachment cards
-		if !property in ["_code"]:
+		#a tucked card playable as if in hand (Contingency Planning) needs its
+		#properties to be played (cost, type...): it is still not in play,
+		#board-wide checks skip inactive attachments (icons, alterants)
+		if !property in ["_code", "can_play_as_if_in_hand"] and !is_playable_tucked_card():
 			return default
 
 	#a boost card is not in play: its keywords (guard, patrol, toughness...)
@@ -2211,6 +2242,17 @@ func retrieve_scripts(trigger: String, filters := {}) -> Dictionary:
 		return {}
 	
 	var result = .retrieve_scripts(trigger, filters)
+
+	#a tucked card playable as if in hand (Contingency Planning): for the
+	#triggers of the copy of its hand scripts, only that copy. Merged with
+	#its printed scripts, its board abilities came with it (Dance with the
+	#Devil's "deal 3 damage to attached enemy" ran on Contingency Planning,
+	#its host, when it was played). Other keys (attach_upgrade_to_target)
+	#are kept, its other triggers don't run (can_execute_scripts)
+	if is_playable_tucked_card():
+		var play_scripts = _play_as_if_in_hand_scripts()
+		if play_scripts.has(trigger):
+			result = play_scripts[trigger].duplicate(true)
 
 	#a facedown card on the board that has been given an identity
 	#(Beguiled's Enthralled minion: set_properties type_code "minion") has
@@ -3311,6 +3353,8 @@ func remove_threat(modification: int, script = null) -> int:
 		#some main schemes such as countdown to oblivion give themselves crisis,
 		#so it's ok to include the card itself in there
 		for card in all_cards:
+			if card.is_inactive_attachment(): #tucked cards are not in play
+				continue
 			#we add all crisis tokens	
 			var crisis = card.get_property("scheme_crisis", 0, true)
 			if crisis:
@@ -4422,6 +4466,10 @@ func can_execute_scripts():
 		return ['boost']
 	#if it's tucked under another card in most cases we don't want to execute, but there are execptions	
 	if self.is_inactive_attachment():
+		#tucked but playable as if in hand: only the copy of its hand
+		#scripts (see refresh_alterant_can_play_as_if_in_hand)
+		if is_playable_tucked_card():
+			return _play_as_if_in_hand_scripts().keys()
 		return false
 	return true
 

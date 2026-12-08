@@ -920,6 +920,8 @@ func count_amplify_icons(display_hint = true):
 	for card in get_all_cards():
 		if card.is_boost(): #skip boost cards
 			continue
+		if card.is_inactive_attachment(): #tucked cards are not in play
+			continue
 		var amplify = card.get_property("scheme_amplify", 0, true)
 		if amplify and display_hint:
 			card.hint("Amplify", Color8(100,255,150))

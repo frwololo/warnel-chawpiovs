@@ -608,7 +608,9 @@ static func check_validity(card, card_scripts, type := "trigger", owner_card = n
 	#be targeted by their set (like permanents)
 	#or the card that attached them,
 	#UNLESS were are explicitly counting/checking attachments
-	if card.is_inactive_attachment() and ! (type in ["attachment", "trigger"]):
+	#(a tucked card played as if in hand is its own subject)
+	if card.is_inactive_attachment() and ! (type in ["attachment", "trigger"])\
+			and !(card == owner_card and card.is_playable_tucked_card()):
 		var set_code = card.get_property("card_set_code", "")
 		var owner_set_code = owner_card.get_property("card_set_code", "")
 		var host_set_code = card.current_host_card.get_property("card_set_code", "") 

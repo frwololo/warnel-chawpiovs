@@ -2311,6 +2311,21 @@
 		}
 	},
 	"Contingency Planning": {
+		"_comments": "The upgrade is tucked (inactive attachment: not in play, its icons and abilities do not apply) and can be played as if it were in hand (see CardTemplate.is_playable_tucked_card)",
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "can_play_as_if_in_hand",
+					"alteration": 1,
+					"filter_state_trigger": [
+						{
+							"filter_is_hosted_by": "self"
+						}
+					]
+				}
+			]
+		},
 		"manual": {
 			"condition_board": {
 				"func_name": "!count_attachments",
@@ -2367,11 +2382,7 @@
 					]
 				},
 				{
-					"name": "host_card",
-					"tags": [
-						"skip_attach_rule"
-					],
-					"host": "self",
+					"name": "tuck_card_under_me",
 					"subject": "tutor_and_choose",
 					"src_container": "hand",
 					"filter_state_tutor": [
@@ -2405,20 +2416,6 @@
 							}
 						}
 					]
-				},
-				{
-					"name": "add_script",
-					"subject": "previous",
-					"fetch_script": {
-						"script_path": "*/hand",
-						"replace_to_state": "board"
-					},
-					"end_condition": {
-						"event": "card_played",
-						"event_filters": {
-							"trigger": "self"
-						}
-					}
 				}
 			]
 		}

@@ -94,15 +94,22 @@ func save_settings():
 func get_internal_setting(value):
 	return CFConst.PER_OS_INTERNAL_SETTINGS.get(OS.get_name(), {}).get(value, false)		
 
+var _display_size = null
+func get_display_size():
+	if !_display_size: 
+		var width = ProjectSettings.get("display/window/size/width")
+		var height = ProjectSettings.get("display/window/size/height")			
+		_display_size = Vector2(width, height)
+	return _display_size
+	
 func resize():
 	screen_resolution = get_viewport().size
-	var width = ProjectSettings.get("display/window/size/width")
-	var height = ProjectSettings.get("display/window/size/height")	
-	screen_scale = screen_resolution / Vector2(width, height)
+
+	screen_scale = screen_resolution / get_display_size()
 	
 	#some constants are defined with a 1920*1080 screen in mind. This accodmodates for this use case in case 
 	#the project is set to a different resolution
-	hardcoded_positions_modifier = 	Vector2(width, height) / Vector2(1920, 1080)	
+	hardcoded_positions_modifier = 	 get_display_size() / Vector2(1920, 1080)	
 	var _tmp = 1
 
 func _on_viewport_resized():

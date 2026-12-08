@@ -108,11 +108,6 @@ func _ready() -> void:
 	var visual_cues = VisualCuesScript.new()
 	visual_cues.name = "VisualCues"
 	add_child(visual_cues)
-
-	#the live game log: last lines bottom right, full log on demand
-	var log_display = LogDisplayScript.new()
-	log_display.name = "GameLogDisplay"
-	add_child(log_display)
 		
 	board_ready()
 
@@ -2345,19 +2340,26 @@ func ui_setup():
 		imgtex.create_from_image(new_img)	
 			
 		options_button.texture_normal = imgtex
-	
-	resize()
 
-func resize():
-	if is_instance_valid(get_viewport()):
-		var new_size = get_viewport().size / cfc.screen_scale
-		rect_min_size = new_size
-		rect_size = new_size
+	var new_size = cfc.get_display_size()
 
-		if new_size.x < CFConst.LARGE_SCREEN_WIDTH:
-			get_node("%PhaseBar").visible = false
-			
-	
+	#small screens and/or low power devices, some elements don't get shown
+	if new_size.x < CFConst.LARGE_SCREEN_WIDTH:
+		get_node("%PhaseBar").visible = false
+	else:
+		#the live game log: last lines bottom right, full log on demand
+		var log_display = LogDisplayScript.new()
+		log_display.name = "GameLogDisplay"
+		add_child(log_display)			
+		
+		
+	resize(new_size)
+
+func resize(new_size):
+
+	rect_min_size = new_size
+	rect_size = new_size
+
 	$PhaseContainer.resize()	
 #	get_node("%OptionsButton").rect_scale = cfc.screen_scale
 

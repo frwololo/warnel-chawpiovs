@@ -430,10 +430,9 @@
 		"TODO": "+1 THW per tucked card from the same encounter set as the thwarted scheme"
 	},
 	"Spider Claws": {
-		"interrupt_pre_receive_damage": {
+		"interrupt_attack_started": {
 			"event_filters": {
 				"tags": [
-					"attack",
 					"basic power"
 				]
 			},

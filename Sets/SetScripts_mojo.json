@@ -2453,10 +2453,9 @@
 				]
 			}
 		},
-		"interrupt_pre_receive_damage": {
+		"interrupt_attack_started": {
 			"event_filters": {
 				"tags": [
-					"attack",
 					"basic power"
 				]
 			},

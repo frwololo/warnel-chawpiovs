@@ -462,11 +462,13 @@
 				}
 			]
 		},
-		"interrupt_pre_receive_damage": {
+		"interrupt_attack_started": {
 			"trigger": "self",
 			"event_filters": {
-				"tags": [
-					"attack"
+				"filter_state_event_target": [
+					{
+						"filter_group": "group_enemies"
+					}
 				]
 			},
 			"is_optional_board": true,

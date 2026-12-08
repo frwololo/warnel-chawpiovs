@@ -2223,11 +2223,10 @@
 		}
 	},
 	"Made of Rage": {
-		"interrupt_pre_receive_damage": {
+		"interrupt_attack_started": {
 			"trigger": "my_hero",
 			"event_filters": {
 				"tags": [
-					"attack",
 					"basic power"
 				]
 			},

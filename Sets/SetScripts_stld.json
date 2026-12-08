@@ -1281,19 +1281,14 @@
 		}
 	},
 	"Target Practice": {
-		"interrupt_pre_receive_damage": {
-			"event_filters": {
-				"tags": [
-					"attack"
-				],
-				"filter_state_trigger": [
-					{
-						"filter_properties": {
-							"type_code": "ally"
-						}
+		"interrupt_attack_started": {
+			"filter_state_trigger": [
+				{
+					"filter_properties": {
+						"type_code": "ally"
 					}
-				]
-			},
+				}
+			],
 			"condition_board": {
 				"func_name": "count_attachments",
 				"func_params": {

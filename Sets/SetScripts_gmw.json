@@ -3332,7 +3332,7 @@
 					"is_else": true,
 					"name": "deal_damage",
 					"amount": 1,
-					"subject": "my_hero"
+					"subject": "my_identity"
 				}
 			]
 		}

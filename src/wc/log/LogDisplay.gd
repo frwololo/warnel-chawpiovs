@@ -19,8 +19,23 @@ const ARROW_TEXTURE := "res://assets/icons/up_metal.png"
 #cfc.hardcoded_positions_modifier
 const MARGIN := 12.0
 const TAB_SIZE := Vector2(30, 134)
-#where the bottom of the ticker sits, as a part of the screen height
-const TICKER_BOTTOM := 0.66
+#where the bottom of the ticker sits, as a part of the screen height:
+#low by default, high when cards (typically the upgrade/support grid) cover
+#it there and would not cover it up there
+const TICKER_BOTTOM_LOW := 0.66
+const TICKER_BOTTOM_HIGH := 0.33
+#Once up, it only comes back down when cards cover it up there.
+#The ticker's height for those checks: as many lines as it can show, about
+#this high each (design pixels). Not its actual height: that changes with
+#every line (a long line takes 2 rows), the ticker moved when it grew into
+#a card and back when it shrank
+const TICKER_LINE_HEIGHT := 36.0
+#how often the cards are checked, how many checks in a row must agree
+#before the ticker moves (cards moving across it for a moment, being
+#animated, don't move it), and how fast it moves (screen heights per second)
+const TICKER_CHECK_SECONDS := 0.25
+const TICKER_SETTLE_CHECKS := 6
+const TICKER_MOVE_SPEED := 1.5
 const SLIDE_SECONDS := 0.2
 const HOVER_COLOR := Color(1, 0.588, 0.467)
 
@@ -37,6 +52,13 @@ var _tween: Tween
 #0: closed (only the tab shows), 1: open. Tweened
 var open_amount := 0.0
 var is_open := false
+#the ticker's bottom (part of the screen height), moving towards
+#_ticker_target_bottom
+var ticker_bottom := TICKER_BOTTOM_LOW
+var _ticker_target_bottom := TICKER_BOTTOM_LOW
+var _ticker_check_left := 0.0
+#checks in a row that wanted the ticker at the other position
+var _ticker_move_votes := 0
 
 func _ready():
 	var theme = load(THEME_PATH)
@@ -186,7 +208,7 @@ func _unhandled_input(event):
 	toggle_window()
 	get_tree().set_input_as_handled()
 
-func _process(_delta):
+func _process(delta):
 	var enabled = is_enabled()
 	_slider.visible = enabled
 	if !enabled:
@@ -213,11 +235,58 @@ func _process(_delta):
 	ticker.rect_scale = ui_scale
 	#outside a container, a Control never shrinks back on its own
 	ticker.rect_size = Vector2(LogTicker.WIDTH, 0)
+	var ticker_x = screen.x - (LogTicker.WIDTH + TAB_SIZE.x + MARGIN) * ui_scale.x
+	if ticker.visible:
+		_ticker_check_left -= delta
+		if _ticker_check_left <= 0:
+			_ticker_check_left = TICKER_CHECK_SECONDS
+			var wanted = _best_ticker_bottom(ticker_x, screen, ui_scale)
+			if wanted == _ticker_target_bottom:
+				_ticker_move_votes = 0
+			else:
+				_ticker_move_votes += 1
+				if _ticker_move_votes >= TICKER_SETTLE_CHECKS:
+					_ticker_move_votes = 0
+					_ticker_target_bottom = wanted
+		ticker_bottom = move_toward(ticker_bottom, _ticker_target_bottom, TICKER_MOVE_SPEED * delta)
 	ticker.rect_position = Vector2(
-			screen.x - (LogTicker.WIDTH + TAB_SIZE.x + MARGIN) * ui_scale.x,
-			screen.y * TICKER_BOTTOM - ticker.rect_size.y * ui_scale.y)
+			ticker_x,
+			screen.y * ticker_bottom - ticker.rect_size.y * ui_scale.y)
 	#lines don't age while covered or being read
 	ticker.paused = gameData.theAnnouncer.is_right_side_announce_ongoing() or _mouse_over(ticker)
+
+#where the ticker should be, from where it is going:
+#- low: up if cards cover it there and none would up there
+#- high: stays up until cards cover it up there
+func _best_ticker_bottom(ticker_x: float, screen: Vector2, ui_scale: Vector2) -> float:
+	var height = ticker.max_lines() * TICKER_LINE_HEIGHT * ui_scale.y
+	var size = Vector2(LogTicker.WIDTH * ui_scale.x, height)
+	var cards = _visible_board_cards()
+	var covered_high = _covered_by_cards(Rect2(Vector2(ticker_x, screen.y * TICKER_BOTTOM_HIGH - height), size), cards)
+	if _ticker_target_bottom == TICKER_BOTTOM_HIGH:
+		return TICKER_BOTTOM_LOW if covered_high else TICKER_BOTTOM_HIGH
+	if covered_high:
+		return TICKER_BOTTOM_LOW
+	var covered_low = _covered_by_cards(Rect2(Vector2(ticker_x, screen.y * TICKER_BOTTOM_LOW - height), size), cards)
+	return TICKER_BOTTOM_HIGH if covered_low else TICKER_BOTTOM_LOW
+
+func _visible_board_cards() -> Array:
+	var result = []
+	var board = cfc.NMAP.get("board", null)
+	if !board:
+		return result
+	for card in board.get_all_cards():
+		if is_instance_valid(card) and card.is_visible_in_tree():
+			result.append(card)
+	return result
+
+#rect: in the ticker's parent coordinates (the screen)
+func _covered_by_cards(rect: Rect2, cards: Array) -> bool:
+	var global_rect = ticker.get_parent().get_global_transform().xform(rect)
+	for card in cards:
+		if global_rect.intersects(StackEventDisplay._card_rect(card)):
+			return true
+	return false
 
 func _mouse_over(control: Control) -> bool:
 	if !control.visible:

@@ -4986,10 +4986,12 @@
 		}
 	},
 	"Improvisation": {
+		"_comments": "The event's printed type and traits: Echo's Watch and Learn may have tucked it under her already (an inactive attachment hides its properties)",
 		"response_card_played": {
 			"filter_state_trigger": [
 				"event",
-				"filter_same_controller"
+				"filter_same_controller",
+				"use_printed_property"
 			],
 			"is_optional_board": true,
 			"board": [
@@ -5005,7 +5007,7 @@
 					"options": [
 						{
 							"condition": {
-								"func_name": "get_subject_int_property",
+								"func_name": "get_subject_int_printed_property",
 								"func_params": {
 									"subject": "trigger",
 									"property": "trait_attack"
@@ -5026,7 +5028,7 @@
 					"options": [
 						{
 							"condition": {
-								"func_name": "get_subject_int_property",
+								"func_name": "get_subject_int_printed_property",
 								"func_params": {
 									"subject": "trigger",
 									"property": "trait_defense"
@@ -5047,7 +5049,7 @@
 					"options": [
 						{
 							"condition": {
-								"func_name": "get_subject_int_property",
+								"func_name": "get_subject_int_printed_property",
 								"func_params": {
 									"subject": "trigger",
 									"property": "trait_thwart"

@@ -1911,13 +1911,22 @@ func conditional_script(script:ScriptTask) -> int:
 		if condition_met:
 			at_least_one_condition_met = true
 			script.script_definition["nested_tasks"] = subscript
-			nested_script(script)
+			#wait for the nested tasks (a target to pick): otherwise this
+			#task, and the script it belongs to, ended while they were still
+			#waiting (Improvisation's "deal 1 damage to an enemy" showed a
+			#targeting arrow, then picking an enemy did nothing), and the
+			#next option ran at the same time
+			var nested_return = nested_script(script)
+			if nested_return is GDScriptFunctionState and nested_return.is_valid():
+				yield(nested_return, "completed")
 	
 	if !at_least_one_condition_met:
 		var else_script = script.get_property("else")
 		if else_script:
 			script.script_definition["nested_tasks"] = else_script
-			nested_script(script)
+			var nested_return = nested_script(script)
+			if nested_return is GDScriptFunctionState and nested_return.is_valid():
+				yield(nested_return, "completed")
 			
 	script.trigger_details = backup
 	return retcode

@@ -1,0 +1,200 @@
+{
+	"_comments": "Echo plays In Harm's Way (Attack, Thwart: attack for her DEF 2, Rhino). Improvisation: Attack - heal 1 damage from Echo, Thwart - deal 1 damage to an enemy (Hydra Mercenary). Echo's Watch and Learn resolves first and tucks the event under her (an inactive attachment hides its properties): Improvisation reads its printed type and traits",
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Echo"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Rhino - 1"
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Advance #01186",
+					"owner_hero_id": 0
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b",
+					"tokens": {
+						"threat": 3
+					}
+				}
+			],
+			"identity1": [
+				{
+					"card": "Echo #60037a",
+					"owner_hero_id": 1,
+					"tokens": {
+						"damage": 2
+					}
+				}
+			],
+			"deck1": [
+				{
+					"card": "Stand Alone #60054",
+					"owner_hero_id": 1
+				}
+			],
+			"enemies1": [
+				{
+					"card": "Hydra Hunter"
+				}
+			],
+			"upgrade_support1": [
+				{
+					"card": "Improvisation #60046",
+					"owner_hero_id": 1
+				}
+			],
+			"hand1": [
+				{
+					"card": "In Harm's Way #60050",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Energy",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Genius",
+					"owner_hero_id": 1
+				}
+			],
+			"discard1": []
+		}
+	},
+	"actions": [
+		{
+			"type": "play",
+			"value": "In Harm's Way #60050"
+		},	
+		{
+			"type": "select",
+			"value": [
+				"Energy",
+				"Genius"
+			],
+			"_comments": "pay 3"
+		},		
+		{
+			"type": "target",
+			"value": "Rhino - 1",
+			"_comments": "attack for Echo's DEF (2)"
+		},
+		{
+			"type": "target",
+			"value": "01097b",
+			"_comments": "remove threat for Echo's DEF (2)"
+		},
+		
+		{
+			"type": "activate",
+			"value": "Echo",
+			"_comments": "Watch and Learn: tuck In Harm's Way"
+		},
+		{
+			"type": "activate",
+			"value": "Improvisation #60046",
+			"_comments": "heal Echo 1, then 1 damage to an enemy"
+		},
+		{
+			"type": "target",
+			"value": "Hydra Hunter"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Echo"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Rhino - 1",
+					"tokens": {
+						"damage": 2
+					}
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Advance #01186",
+					"owner_hero_id": 0
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b",
+					"tokens": {
+						"threat": 1
+					}
+				}
+			],
+			"identity1": [
+				{
+					"card": "Echo #60037a",
+					"owner_hero_id": 1,
+					"tokens": {
+						"damage": 1
+					}
+				}
+			],
+			"deck1": [
+				{
+					"card": "Stand Alone #60054",
+					"owner_hero_id": 1
+				}
+			],
+			"enemies1": [
+				{
+					"card": "Hydra Hunter",
+					"tokens": {
+						"damage": 1
+					}
+				}
+			],
+			"upgrade_support1": [
+				{
+					"card": "Improvisation #60046",
+					"owner_hero_id": 1
+				}
+			],
+			"hand1": [],
+			"discard1": [
+				{
+					"card": "Energy",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Genius",
+					"owner_hero_id": 1
+				}
+			],
+			"others": [
+				{
+					"card": "In Harm's Way #60050",
+					"owner_hero_id": 1,
+					"host": "Echo #60037a"
+				}
+			]
+		}
+	},
+	"test_conditions": {
+		"ignore_order": [
+			"discard1"
+		]
+	}
+}

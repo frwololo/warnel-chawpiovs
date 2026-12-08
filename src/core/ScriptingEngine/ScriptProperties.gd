@@ -873,7 +873,7 @@ const KEY_REPEAT := "repeat"
 #
 # If true, then the script will be considered to have failed if any of the
 # task filters fail. (Normally the task is merely skipped).
-# This will cause an [KEY_IS_COST](#LEY_IS_COST] to abort all effects.
+# This will cause an [KEY_IS_COST](#KEY_IS_COST] to abort all effects.
 const KEY_FAIL_COST_ON_SKIP = "fail_cost_on_skip"
 # Value Type: Bool.
 #

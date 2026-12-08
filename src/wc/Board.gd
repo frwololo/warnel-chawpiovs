@@ -2332,7 +2332,6 @@ func ui_setup():
 		var options_button = get_node("%OptionsButton")
 
 
-
 		var new_img = WCUtils.load_img("res://assets/icons/options_switch.png")
 		if not new_img:
 			return	
@@ -2341,10 +2340,10 @@ func ui_setup():
 			
 		options_button.texture_normal = imgtex
 
-	var new_size = cfc.get_display_size()
+	var display_size = cfc.get_display_size()
 
 	#small screens and/or low power devices, some elements don't get shown
-	if new_size.x < CFConst.LARGE_SCREEN_WIDTH:
+	if display_size.x < CFConst.LARGE_SCREEN_WIDTH:
 		get_node("%PhaseBar").visible = false
 	else:
 		#the live game log: last lines bottom right, full log on demand
@@ -2353,7 +2352,7 @@ func ui_setup():
 		add_child(log_display)			
 		
 		
-	resize(new_size)
+	resize(display_size)
 
 func resize(new_size):
 
@@ -2361,7 +2360,6 @@ func resize(new_size):
 	rect_size = new_size
 
 	$PhaseContainer.resize()	
-#	get_node("%OptionsButton").rect_scale = cfc.screen_scale
 
 
 var _backup_mouse_disabled = false

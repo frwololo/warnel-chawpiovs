@@ -9480,7 +9480,8 @@
 						"filter_state_tutor": [
 							"minion",
 							"trait_underling"
-						]
+						],
+						"abort_on_cost_failure": true
 					},
 					{
 						"is_else": true,

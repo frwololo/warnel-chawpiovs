@@ -1,0 +1,436 @@
+{
+	"_comments": "Scenario Start Test : Kingpin vs Echo. The King's Gambit: Echo's nemesis Kingpin shares a title with the villain, so it is removed from the game instead and an Underling minion (Stilt-Man) is revealed. Bug: Kingpin was revealed, cancelled by the unique rule (discarded) and a facedown encounter was dealt instead",
+	"test_conditions": {
+		"ignore_order": [
+			"deck_villain",
+			"set_aside",
+			"deck1",
+			"hand1",
+			"removed_from_game"
+		]
+	},
+	"init": {
+		"phase": "GAME_NOT_STARTED",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Echo #60037a",
+					"deck_id": 64515
+				}
+			}
+		],
+		"scenario": {
+			"name": "The King's Gambit"
+		}
+	},
+	"actions": [
+		{
+			"type": "other",
+			"value": "wait_a_lot"
+		},
+		{
+			"type": "select",
+			"value": "Stilt-Man #60172",
+			"_comments": "choose underling"
+		},
+		{
+			"type": "select",
+			"value": "cancel",
+			"_comments": "No mulligan"
+		},
+		{
+			"type": "other",
+			"value": "wait_a_lot"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Echo #60037a",
+					"deck_id": 64515
+				}
+			}
+		],
+		"board": {
+			"discard_villain": [],
+			"deck_villain": [
+				{
+					"card": "Unrelenting Hate #60176",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Tracksuit Mafia #60204",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Tracksuit Bro #60203",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Tracksuit Bro #60203",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Hard as Marble #60196",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Organized Crime #60174",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Mountain of Muscle #60167",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Unrelenting Hate #60176",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Tracksuit Mafioso #60202",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Bag of Tricks #60175",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Bag of Tricks #60175",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Kingpin's Influence #60173",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Vanessa Fisk #60168",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Unrelenting Hate #60176",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Spot #60171",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Bag of Tricks #60175",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Kingpin's Cane #60166",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Tombstone #60198",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Diamondback #60170",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Black Cat #60169",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Cold as Ice #60195",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "James Wesley #60165",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Hit List #60199",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "The Clown #60201",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Ivan Banionis #60200",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Beetle #60197",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Bear Hug #60164",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Tracksuit Bro #60203",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Raised by the Kingpin #60060",
+					"owner_hero_id": 0
+				}
+			],
+			"villain": [
+				{
+					"card": "Kingpin - A1 #60159a",
+					"owner_hero_id": 0
+				}
+			],
+			"schemes": [
+				{
+					"card": "The King's Gambit - 1B #60161b",
+					"owner_hero_id": 0,
+					"tokens": {
+						"threat": 3
+					}
+				}
+			],
+			"villain_misc": [
+				{
+					"card": "Public Support #60163a",
+					"owner_hero_id": 0
+				}
+			],
+			"victory_display": [],
+			"set_aside": [
+				{
+					"card": "Echo #60037a",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Master Manipulator #60062",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Kingpin's Henchman #60063",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Kingpin's Henchman #60063",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Pawn of the Kingpin #60064",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Kingpin - B1 #60160a",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Endgame - 2A #60162a",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Endgame - 2B #60162b",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Public Support #60163b",
+					"owner_hero_id": 0
+				}
+			],
+			"removed_from_game": [
+				{
+					"card": "The King's Gambit - 1A #60161a",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Kingpin #60061",
+					"owner_hero_id": 0
+				}
+			],
+			"tmp_pile1": [],
+			"tmp_pile2": [],
+			"tmp_pile3": [],
+			"encounters_facedown1": [],
+			"encounters_reveal1": [],
+			"deck1": [
+				{
+					"card": "See No Evil, Hear No Evil #60055",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Stand Alone #60054",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "In Harm's Way #60050",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Army of One #60048",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Powerful Punch #60051",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "The Best Offense... #60052",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Improvisation #60046",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Energy #60057",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Study the Tape #60041",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Get Their Attention #60049",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Photographic Reflexes #60040b",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Photographic Reflexes #60040a",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Choreography #60044",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "The Rez #60042",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Echo's Katana #60045",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Genius #60058",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "The Best Offense... #60052",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "American Sign Language #60043",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Study the Tape #60041",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Stand Alone #60054",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Army of One #60048",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Powerful Punch #60051",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Stand Alone #60054",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Powerful Punch #60051",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "In Harm's Way #60050",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Photographic Reflexes #60040b",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Photographic Reflexes #60040c",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "The Best Offense... #60052",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "In Harm's Way #60050",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Get Their Attention #60049",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Muscle Memory #60047",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Daredevil - Matt Murdock #60039",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Get Their Attention #60049",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Photographic Reflexes #60040c",
+					"owner_hero_id": 1
+				}
+			],
+			"discard1": [],
+			"enemies1": [
+				{
+					"card": "Stilt-Man #60172",
+					"owner_hero_id": 0
+				}
+			],
+			"misc_encounter1": [],
+			"identity1": [
+				{
+					"card": "Maya Lopez #60037b",
+					"owner_hero_id": 1,
+					"tokens": {
+						"__can_change_form": 1
+					}
+				}
+			],
+			"allies1": [],
+			"upgrade_support1": [],
+			"hand1": [
+				{
+					"card": "Innate Reflexes #60038",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Strength #01090",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Ronin #60053",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Photographic Reflexes #60040a",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Army of One #60048",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Superpower Training #60056",
+					"owner_hero_id": 1
+				}
+			]
+		}
+	}
+}

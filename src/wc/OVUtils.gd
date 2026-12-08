@@ -219,9 +219,27 @@ func get_subjects(script: ScriptObject, _subject_request, _stored_integer : int 
 		SP.KEY_SUBJECT_V_MY_NEMESIS:
 			var hero_card = get_script_identity(script, trigger_details)
 			if (hero_card): #At load time it is possible the hero isn't set yet			
-				var nemesis = hero_card.get_nemesis_minions()
-				if nemesis:
-					results += nemesis					
+				var src_containers = script.get_property(SP.KEY_SRC_CONTAINER, [])
+				if src_containers:
+					#nemesis minion(s) in the given containers, e.g. "set_aside"
+					#(The King's Gambit), only those matching filter_state_subject,
+					#so that a cost with no matching nemesis fails
+					if typeof(src_containers) == TYPE_STRING:
+						src_containers = [src_containers]
+					for nemesis in hero_card.get_nemesis_minions(false):
+						var in_containers = false
+						for src_container in src_containers:
+							var pile = cfc.NMAP.get(src_container, null)
+							if pile and pile.has_card(nemesis):
+								in_containers = true
+						if !in_containers:
+							continue
+						if SP.check_validity(nemesis, script.script_definition, "subject", owner):
+							results.append(nemesis)
+				else:
+					var nemesis = hero_card.get_nemesis_minions()
+					if nemesis:
+						results += nemesis					
 		SP.KEY_SUBJECT_V_MY_ALTER_EGO:
 			var hero_card = get_script_identity(script, trigger_details)
 			if (hero_card and hero_card.is_alter_ego_form()):

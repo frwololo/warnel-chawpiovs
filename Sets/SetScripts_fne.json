@@ -9458,6 +9458,33 @@
 				},
 				"Nemesis": [
 					{
+						"_comments": "a nemesis minion sharing a title with a character in play (Echo's Kingpin vs the Kingpin villain) is removed from the game instead, and an Underling minion is revealed. Otherwise (cost failed), the nemesis is revealed. Revealing it would otherwise cancel the reveal (unique rule) and deal a facedown encounter",
+						"name": "move_card_to_container",
+						"subject": "my_nemesis",
+						"src_container": "set_aside",
+						"filter_state_subject": [
+							{
+								"filter_shares_a_title_with_card_in_play": true
+							}
+						],
+						"dest_container": "removed_from_game",
+						"is_cost": true
+					},
+					{
+						"name": "reveal_encounter",
+						"subject": "tutor_and_choose",
+						"src_container": [
+							"set_aside",
+							"deck_villain",
+							"discard_villain"
+						],
+						"filter_state_tutor": [
+							"minion",
+							"trait_underling"
+						]
+					},
+					{
+						"is_else": true,
 						"name": "reveal_nemesis",
 						"subject": "my_identity"
 					}

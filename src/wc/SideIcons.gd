@@ -86,7 +86,8 @@ var traits_default_y := 260.0
 var traits_y_by_type_code := {
 	"hero": 270.0,
 	"alter_ego": 270.0,
-	"villain": 255.0
+	"villain": 255.0,
+	"minion": 255.0
 }
 var traits_x_offset_by_type_code := {}
 var traits_text_color := Color(0, 0, 0)
@@ -547,20 +548,39 @@ func _get_wildcard_traits(card, printed: Dictionary, own: Dictionary, names: Arr
 	_wildcard_traits_time = now
 	return _wildcard_traits_cache
 
+#returns true if this card should display traits override (when available)
+#cards on the board only
+#A facedown card has no traits to show (its properties are hidden)
+#Also don't display it for attachments, I've seen weird bugs with tucked cards, etc...
+func can_display_traits_override(data_source) -> bool:
+	if !data_source or !is_instance_valid(data_source):
+		return false
+		
+	if !data_source.is_onboard():
+		return false
+	if !data_source.is_faceup:
+		return false
+		
+	if !data_source.has_method("get_all_traits"):
+		return false	
+	
+	#skip attachments
+	if data_source.current_host_card:
+		return false
+	
+	return true
+
 func display_traits() -> bool:
 	_traits_refresh_pending = false
 	if !is_instance_valid(traits_label):
 		return false
 
 	#cards on the board only, and the duplicates (preview, zoom) of a card on
-	#the board: their traits are the original's. Not the hand or the piles.
-	#A facedown card has no traits to show (its properties are hidden)
+	#the board
 	var data_source = owner_card
 	if owner_card.is_duplicate_of:
 		data_source = owner_card.is_duplicate_of
-	if !data_source or !is_instance_valid(data_source) \
-			or !data_source.is_onboard() or !data_source.is_faceup \
-			or !data_source.has_method("get_all_traits"):
+	if !can_display_traits_override(data_source):
 		traits_label.visible = false
 		traits_background.visible = false
 		return false
@@ -638,8 +658,9 @@ func _traits_background_fade() -> Vector2:
 	return traits_background_fade
 
 #the background's colour: the dominant colour of the card picture around it
-#(a shader samples the picture's texture on a ring just outside the
-#background), or traits_background_color
+#(a shader samples the picture's texture just outside the background:
+#under it and on the lower part of its sides, i.e. the text box, not the
+#art), or traits_background_color
 func _update_traits_background_color():
 	var art = null
 	if traits_background_average_color and is_instance_valid(owner_card.card_front):

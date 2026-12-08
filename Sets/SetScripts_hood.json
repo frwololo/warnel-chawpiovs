@@ -1094,11 +1094,28 @@
 					"sort_name": "get_remaining_damage",
 					"filter_state_seek": [
 						"group_friendly"
+					],
+					"tags": [
+						"out_for_blood"
 					]
 				}
 			]
 		},
-		"TODO": "If that character is defeated this way, repeat this effect"
+		"card_defeated": {
+			"_comments": "If that character is defeated this way, repeat this effect (One by One pattern: the damage is tagged)",
+			"event_filters": {
+				"source": "self",
+				"tags": [
+					"out_for_blood"
+				]
+			},
+			"all": [
+				{
+					"name": "sequence",
+					"sequence_ability": "do_blood"
+				}
+			]
+		}
 	},
 	"Controller": {
 		"interrupt_receive_damage": {

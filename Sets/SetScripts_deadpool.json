@@ -1339,7 +1339,16 @@
 				}
 			]
 		},
-		"TODO": "Treat your identity's printed text box as blank"
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "blank_printed_text_box",
+					"trigger": "host",
+					"alteration": 1
+				}
+			]
+		}
 	},
 	"Mutated Soldier": {
 		"response": {
@@ -1509,7 +1518,53 @@
 				}
 			]
 		},
-		"TODO": "When attached character attacks a non-villain character, treat its text box as blank until the end of the attack"
+		"interrupt_attack_started": {
+			"_comments": "the attacked character's text box is blank until the end of the attack (as Coup de Grace / Blizzard, with attack_happened)",
+			"event_filters": {
+				"attacker": "host",
+				"filter_state_event_target": [
+					{
+						"filter_properties": {
+							"type_code": "minion"
+						}
+					},
+					{
+						"filter_properties": {
+							"type_code": "hero"
+						}
+					},
+					{
+						"filter_properties": {
+							"type_code": "alter_ego"
+						}
+					},
+					{
+						"filter_properties": {
+							"type_code": "ally"
+						}
+					}
+				]
+			},
+			"board": [
+				{
+					"name": "add_script",
+					"subject": "trigger_details_target",
+					"end_condition": "attack_happened",
+					"script": {
+						"alterants": {
+							"all": [
+								{
+									"filter_task": "get_property",
+									"filter_property_name": "blank_printed_text_box",
+									"trigger": "self",
+									"alteration": 1
+								}
+							]
+						}
+					}
+				}
+			]
+		}
 	},
 	"'Pool-ized": {
 		"card_moved_to_board": {
@@ -1550,7 +1605,17 @@
 				}
 			]
 		},
-		"TODO": "Treat attached ally as a 'Pool minion engaged with its controller, SCH = printed THW, blank text box"
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "blank_printed_text_box",
+					"trigger": "host",
+					"alteration": 1
+				}
+			]
+		},
+		"TODO": "Treat attached ally as a 'Pool minion engaged with its controller, SCH = printed THW, no consequential damage (its blank text box is done)"
 	},
 	"Metacidal Tendencies": {
 		"reveal": {

@@ -1270,9 +1270,7 @@ const EXCLUDED_SETS := [
 const BETA_SETS:= [
 	"twc",
 	"toafk",
-	"hood",
 	"mojo",
-	"deadpool",
 	"silk",
 	"falcon",
 	"tt",
@@ -1373,7 +1371,7 @@ const SCRIPT_BREAKPOINT_TRIGGER_NAME := "interrupt_thwart_started"
 
 
 const GAME_VERSION := "1.11.0"
-const BUILD_NUMBER := "20261208-1950"
+const BUILD_NUMBER := "20261209-0850"
 const VERSION_CHECK_URL := "https://api.github.com/repos/frwololo/warnel-chawpiovs/releases"
 const GITHUB_URL := "https://github.com/frwololo/warnel-chawpiovs/releases"
 

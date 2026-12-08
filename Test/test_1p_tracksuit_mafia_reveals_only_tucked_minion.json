@@ -1,0 +1,142 @@
+{
+	"_comments": "Bug: Tracksuit Mafia ('After a player reveals a Tracksuit minion from the encounter deck, that player reveals 1 minion tucked here') offered every attachment in play (e.g. Kingpin's Cane on Kingpin). Spider-Man reveals Tracksuit Bro: the only minion tucked under Tracksuit Mafia, Tracksuit Mafioso, is revealed without a choice (with the bug, the Cane was a second choice: a selection window). Kingpin keeps his Cane",
+	"test_conditions": {
+		"bug_type": "card_json",
+		"_comments": "card_json bug indicates the issue was found to be in the card json, not in the engine",
+		"ignore_order": [
+			"enemies1"
+		]
+	},
+	"init": {
+		"phase": "VILLAIN_REVEAL_ENCOUNTER",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Spider-Man"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Rhino - 1",
+					"owner_hero_id": 0
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Hydra Mercenary"
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b",
+					"tokens": {
+						"threat": 1
+					}
+				},
+				{
+					"card": "Tracksuit Mafia",
+					"owner_hero_id": 0,
+					"tokens": {
+						"threat": 3
+					}
+				}
+			],
+			"others": [
+				{
+					"card": "Tracksuit Mafioso",
+					"owner_hero_id": 0,
+					"host": "Tracksuit Mafia"
+				},
+				{
+					"card": "Kingpin's Cane",
+					"owner_hero_id": 0,
+					"host": "Kingpin #60061"
+				}
+			],
+			"enemies1": [
+				{
+					"card": "Kingpin #60061",
+					"owner_hero_id": 0
+				}
+			],
+			"encounters_facedown1": [
+				{
+					"card": "Tracksuit Bro",
+					"owner_hero_id": 0
+				}
+			],
+			"deck1": [
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				}
+			],
+			"identity1": [
+				{
+					"card": "Spider-Man"
+				}
+			],
+			"hand1": []
+		}
+	},
+	"actions": [
+		{
+			"type": "select",
+			"value": "cancel",
+			"_comments": "undefended tracksuit mafioso attack"
+		},
+		{
+			"type": "other",
+			"value": "wait_for_player_turn"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Spider-Man"
+				}
+			}
+		],
+		"board": {
+			"enemies1": [
+				{
+					"card": "Kingpin #60061"
+				},
+				{
+					"card": "Tracksuit Bro"
+				},
+				{
+					"card": "Tracksuit Mafioso"
+				}
+			],
+			"others": [
+				{
+					"card": "Kingpin's Cane",
+					"host": "Kingpin #60061"
+				}
+			],
+			"encounters_facedown1": []
+		}
+	}
+}

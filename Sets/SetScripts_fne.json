@@ -9965,6 +9965,17 @@
 				{
 					"name": "reveal_encounter",
 					"subject": "attachments",
+					"attachments_host": "self",
+					"filter_state_attachment": [
+						{
+							"filter_properties": {
+								"type_code": "minion",
+								"trait_tracksuit": 1,
+								"use_printed_property": true
+							}
+						}
+					],
+					"_comments": "a minion tucked here: without attachments_host, every attachment in play (e.g. Kingpin's Cane on Kingpin)",
 					"subject_count": "all",
 					"needs_selection": true,
 					"selection_count": 1,

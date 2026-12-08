@@ -8326,7 +8326,7 @@
 									"name": "replacement_effect",
 									"subject": "interrupted_event",
 									"replacements": {
-										"subject": "trigger_details_attacker"
+										"subject": "trigger_details_actual_source"
 									}
 								}
 							]

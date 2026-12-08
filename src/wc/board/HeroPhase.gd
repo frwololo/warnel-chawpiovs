@@ -196,12 +196,11 @@ func _process(_delta):
 	var hint_texture = null
 
 	if gameData.phaseContainer.current_step == CFConst.PHASE_STEP.PLAYER_TURN:
-		match current_state:
-			State.ACTIVE:
-				hero_texture = color_tex
-			State.FINISHED:		
-				show_player_hint = true	
-				hint_texture = get_texture("finished") 	
+		if current_state == State.ACTIVE:
+			hero_texture = color_tex
+		elif is_ready_for_villain():
+			show_player_hint = true	
+			hint_texture = get_texture("finished") 	
 	else:			
 		if hero_index in gameData.get_currently_playing_hero_ids():
 			hero_texture = color_tex
@@ -519,6 +518,13 @@ func _current_playing_hero_changed (trigger_details: Dictionary = {}):
 func get_label_text():
 	return label.text
 
+#the player finished their turn: their badge is FINISHED and they chose it.
+#The badge is also FINISHED while another hero handles an interrupt
+#(GlobalScriptStack.activate_exclusive_hero deactivates the others): that
+#isn't "Ready for Villain" (a player who hadn't played yet showed it)
+func is_ready_for_villain() -> bool:
+	return current_state == State.FINISHED and chosen_state == State.FINISHED
+
 func _update_labels():
 	var new_hero_index = gameData.get_current_local_hero_id()
 	if (gameData.can_i_play_this_hero(hero_index)):
@@ -529,11 +535,11 @@ func _update_labels():
 				label.text = "End Turn"
 		else:
 			label.text = "Select"
-			if current_state == State.FINISHED:
+			if is_ready_for_villain():
 				label.text = "Ready for Villain"
 	else:
 		label.text = "Your Friend"
-	if current_state == State.FINISHED:
+	if is_ready_for_villain():
 		label.text = "Ready for Villain"
 	
 	if label.text == "Ready for Villain" and gameData.phaseContainer.current_step != CFConst.PHASE_STEP.PLAYER_TURN:

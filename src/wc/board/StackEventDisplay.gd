@@ -245,8 +245,28 @@ func card_image_download_complete(card_id):
 	if owner_card.canonical_id != card_id:
 		return
 	
-	card_texture.texture =  owner_card.get_cropped_art_texture(false, true)
+	_set_card_texture(owner_card.get_full_art_texture(false, true))
 	card_texture.self_modulate = Color(1,1,1)
+
+#width of the card image in the display (reference pixels, before SCALE):
+#portrait cards, and horizontal ones (schemes...). The height follows the
+#image's proportions
+const CARD_IMAGE_WIDTH = 170
+const HORIZONTAL_CARD_IMAGE_WIDTH = 240
+
+#shows the whole card: sized to the image's proportions, nothing cropped
+func _set_card_texture(tex):
+	card_texture.texture = tex
+	if !tex:
+		return
+	var tex_size = tex.get_size()
+	if !tex_size.x or !tex_size.y:
+		return
+	var width = CARD_IMAGE_WIDTH
+	if tex_size.x > tex_size.y:
+		width = HORIZONTAL_CARD_IMAGE_WIDTH
+	card_texture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	card_texture.rect_min_size = Vector2(width, round(width * tex_size.y / tex_size.x))
 
 func load_card_texture() -> bool:
 	if !owner_card:
@@ -255,9 +275,9 @@ func load_card_texture() -> bool:
 	if !card_texture:
 		return false
 		
-	var tex = owner_card.get_cropped_art_texture(false)
+	var tex = owner_card.get_full_art_texture(false)
 	if tex:
-		card_texture.texture = tex
+		_set_card_texture(tex)
 	else:
 		gameData.urgent_image_download(owner_card.canonical_id, self)
 		

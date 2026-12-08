@@ -39,6 +39,7 @@ var card_translations = {}
 
 var _card_texture_cache:= {}
 var _cropped_texture_cache:= {}
+var _full_texture_cache:= {}
 var fonts = {}
 #var focused_shader = null
 
@@ -197,6 +198,25 @@ func get_cropped_card_texture_no_cache(card, filename):
 				region = Rect2(0, 0, height, height)
 	var texture = _get_cropped_texture(imgtex, region)	
 	return texture
+
+#the whole card image, landscape for a horizontal card (its image is stored
+#portrait: rotated as in get_cropped_card_texture_no_cache)
+func get_full_card_texture(card, force_if_facedown: = true, force_cache_reset = false):
+	var filename = card.get_art_filename(force_if_facedown)
+	var key = filename + ("|horizontal" if card._horizontal else "")
+	if force_cache_reset or !_full_texture_cache.has(key):
+		_full_texture_cache[key] = get_full_card_texture_no_cache(card, filename)
+	return _full_texture_cache[key]
+
+func get_full_card_texture_no_cache(card, filename):
+	var new_img = WCUtils.load_img(filename)
+	if not new_img:
+		return null
+	if card._horizontal:
+		new_img = WCUtils.rotate_90(new_img)
+	var imgtex = ImageTexture.new()
+	imgtex.create_from_image(new_img)
+	return imgtex
 
 func _get_cropped_texture(texture : Texture, region : Rect2) -> AtlasTexture:
 	var atlas_texture := AtlasTexture.new()
@@ -1952,6 +1972,7 @@ func change_locale(new_locale):
 	#clear image caches
 	_card_texture_cache = {}
 	_cropped_texture_cache = {}
+	_full_texture_cache = {}
 	_img_filename_cache = {}		
 	
 	emit_signal("locale_changed", new_locale)

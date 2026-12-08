@@ -265,6 +265,11 @@ func _hero_phase_status_changed(details: Dictionary):
 		
 	var hero_id = details["hero_id"]
 	var finished = (details["after"] == HeroPhase.State.FINISHED)
+	#finished by the player, not deactivated while another hero handles an
+	#interrupt (HeroPhase.is_ready_for_villain)
+	var heroes_status = gameData.phaseContainer.heroesStatus
+	if finished and hero_id >= 1 and hero_id <= heroes_status.size():
+		finished = heroes_status[hero_id - 1].is_ready_for_villain()
 
 	for icon in all_phase_icons:
 		if icon.mode != PhaseBarIcon.Mode.PLAYER_TURN:

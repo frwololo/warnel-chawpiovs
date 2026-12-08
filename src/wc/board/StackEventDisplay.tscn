@@ -20,57 +20,61 @@ margin_right = 40.0
 margin_bottom = 40.0
 theme = SubResource( 1 )
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Control"]
+[node name="VBoxContainer" type="VBoxContainer" parent="Control"]
 margin_left = 7.0
 margin_top = 7.0
 margin_right = 242.0
 margin_bottom = 250.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control/VBoxContainer"]
+margin_right = 235.0
+margin_bottom = 200.0
 custom_constants/separation = 15
 
-[node name="Button" type="Button" parent="Control/HBoxContainer"]
+[node name="Button" type="Button" parent="Control/VBoxContainer/HBoxContainer"]
 unique_name_in_owner = true
 margin_right = 20.0
-margin_bottom = 243.0
+margin_bottom = 200.0
 text = ">"
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Control/HBoxContainer"]
+[node name="Card" type="TextureRect" parent="Control/VBoxContainer/HBoxContainer"]
+unique_name_in_owner = true
 margin_left = 35.0
 margin_right = 235.0
-margin_bottom = 243.0
-
-[node name="Card" type="TextureRect" parent="Control/HBoxContainer/VBoxContainer"]
-unique_name_in_owner = true
-margin_right = 200.0
 margin_bottom = 200.0
 rect_min_size = Vector2( 200, 200 )
 texture = ExtResource( 2 )
 expand = true
 stretch_mode = 6
 
-[node name="MarginContainer" type="MarginContainer" parent="Control/HBoxContainer/VBoxContainer"]
-unique_name_in_owner = true
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/VBoxContainer"]
 margin_top = 204.0
-margin_right = 200.0
-margin_bottom = 219.0
+margin_right = 235.0
+margin_bottom = 243.0
+
+[node name="MarginContainer" type="MarginContainer" parent="Control/VBoxContainer/VBoxContainer"]
+unique_name_in_owner = true
+margin_right = 235.0
+margin_bottom = 15.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="Panel" type="Panel" parent="Control/HBoxContainer/VBoxContainer/MarginContainer"]
-margin_right = 200.0
+[node name="Panel" type="Panel" parent="Control/VBoxContainer/VBoxContainer/MarginContainer"]
+margin_right = 235.0
 margin_bottom = 15.0
 rect_min_size = Vector2( 40, 10 )
 size_flags_horizontal = 3
 
-[node name="DisplayText" type="RichTextLabel" parent="Control/HBoxContainer/VBoxContainer/MarginContainer"]
+[node name="DisplayText" type="RichTextLabel" parent="Control/VBoxContainer/VBoxContainer/MarginContainer"]
 unique_name_in_owner = true
-margin_right = 200.0
+margin_right = 235.0
 margin_bottom = 15.0
 rect_min_size = Vector2( 40, 10 )
 size_flags_horizontal = 3
 bbcode_enabled = true
 fit_content_height = true
 
-[node name="OKCheckBox" type="CheckBox" parent="Control/HBoxContainer/VBoxContainer"]
+[node name="OKCheckBox" type="CheckBox" parent="Control/VBoxContainer/VBoxContainer"]
 unique_name_in_owner = true
 visible = false
 margin_top = 223.0
@@ -78,16 +82,16 @@ margin_right = 200.0
 margin_bottom = 247.0
 text = "Don't show this tip again"
 
-[node name="OKButton" type="Button" parent="Control/HBoxContainer/VBoxContainer"]
+[node name="OKButton" type="Button" parent="Control/VBoxContainer/VBoxContainer"]
 unique_name_in_owner = true
-margin_top = 223.0
-margin_right = 200.0
-margin_bottom = 243.0
+margin_top = 19.0
+margin_right = 235.0
+margin_bottom = 39.0
 disabled = true
 text = "Think Fast!!"
 flat = true
 
 [node name="Tween" type="Tween" parent="."]
 
-[connection signal="pressed" from="Control/HBoxContainer/Button" to="." method="_on_Button_pressed"]
-[connection signal="pressed" from="Control/HBoxContainer/VBoxContainer/OKButton" to="." method="_on_OKButton_pressed"]
+[connection signal="pressed" from="Control/VBoxContainer/HBoxContainer/Button" to="." method="_on_Button_pressed"]
+[connection signal="pressed" from="Control/VBoxContainer/VBoxContainer/OKButton" to="." method="_on_OKButton_pressed"]

@@ -3754,11 +3754,14 @@ func sequence(script: ScriptTask) -> int:
 #(_rules for_each_player), the player of the current pass
 #(trigger_details override_hero_id), otherwise the controller of the card
 #running the script. The Raft Breakout's setup (a main scheme, no
-#controller) and Zola - 3 revealed every minion to the first player
+#controller) and Zola - 3 revealed every minion to the first player.
+#Then the hero using an action of an encounter card (override_controller_id):
+#The King's Gambit's Hero Action (a main scheme, no controller) revealed
+#its minion to the villain's current target, not to the hero using it
 static func _reveal_hero_id(script) -> int:
-	var hero_id = script.trigger_details.get("override_hero_id", 0)
+	var hero_id = cfc.ov_utils.script_override_hero_id(script.trigger_details)
 	if hero_id:
-		return int(hero_id)
+		return hero_id
 	return script.owner.get_controller_hero_id()
 
 func reveal_encounter(script: ScriptTask) -> int:

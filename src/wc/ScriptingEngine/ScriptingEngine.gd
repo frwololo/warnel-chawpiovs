@@ -2161,8 +2161,14 @@ func prevent(script: ScriptTask) -> int:
 			var task_object = script.trigger_details.get("event_object", null)
 
 			#var stack_object = gameData.theStack.find_last_event_before_me(script)
-			if (!stack_object):	
-				return CFConst.ReturnCode.FAILED			
+			if (!stack_object):
+				return CFConst.ReturnCode.FAILED
+			#unpreventable damage (Luke Cage's Unbreakable Skin, Internal
+			#Injury): no effect can prevent any of it. As a cost, the
+			#preventing card can't be played/triggered at all
+			if is_instance_valid(task_object) and task_object.has_method("has_tag") \
+					and task_object.has_tag("unpreventable"):
+				return CFConst.ReturnCode.FAILED
 			if amount != null: #this is a partial prevention effect
 
 				if (costs_dry_run()):

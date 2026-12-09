@@ -7,26 +7,13 @@
 					"filter_property_name": "max_tokens_tough",
 					"alteration": 99,
 					"trigger": "self"
-				}
-			]
-		},
-		"interrupt_pre_receive_damage": {
-			"event_filters": {
-				"tags": [
-					"piercing"
-				],
-				"target": "self"
-			},
-			"board": [
+				},
 				{
-					"name": "replacement_effect",
-					"subject": "interrupted_event",
-					"replacements": {
-						"remove_tags": [
-							"piercing"
-						]
-					},
-					"_comments": "TODO not supported: replacement_effect has no remove_tags (only additional_tags), so attacks against Luke Cage keep piercing"
+					"filter_task": "get_property",
+					"filter_property_name": "cannot_be_pierced",
+					"alteration": 1,
+					"trigger": "self",
+					"_comments": "attacks against Luke Cage lose piercing: his tough status cards are not discarded by piercing"
 				}
 			]
 		},
@@ -41,7 +28,7 @@
 						"unpreventable",
 						"ignore_tough"
 					],
-					"_comments": "TODO unpreventable damage ignoring tough"
+					"_comments": "unpreventable: prevent effects can't apply to it (engine), ignore_tough"
 				}
 			],
 			"filter_token_name": "tough",
@@ -56,26 +43,13 @@
 					"filter_property_name": "max_tokens_tough",
 					"alteration": 99,
 					"trigger": "self"
-				}
-			]
-		},
-		"interrupt_pre_receive_damage": {
-			"event_filters": {
-				"tags": [
-					"piercing"
-				],
-				"target": "self"
-			},
-			"board": [
+				},
 				{
-					"name": "replacement_effect",
-					"subject": "interrupted_event",
-					"replacements": {
-						"remove_tags": [
-							"piercing"
-						]
-					},
-					"_comments": "TODO not supported: replacement_effect has no remove_tags (only additional_tags), so attacks against Luke Cage keep piercing"
+					"filter_task": "get_property",
+					"filter_property_name": "cannot_be_pierced",
+					"alteration": 1,
+					"trigger": "self",
+					"_comments": "attacks against Luke Cage lose piercing: his tough status cards are not discarded by piercing"
 				}
 			]
 		},
@@ -186,31 +160,24 @@
 					"name": "attack",
 					"amount": 3,
 					"subject": "an_enemy"
-				},
-				{
-					"name": "sequence",
-					"sequence_ability": "do_opt"
 				}
 			]
 		},
-		"do_opt": {
+		"card_played": {
+			"trigger": "self",
 			"all": {
-				"_rules": {
-					"forced": true
-				},
 				"Discard a tough status card to return this event to your hand": [
 					{
 						"name": "mod_tokens",
 						"token_name": "tough",
 						"modification": -1,
-						"subject": "Luke Cage",
+						"subject": "my_identity",
 						"is_cost": true
 					},
 					{
 						"name": "move_card_to_container",
 						"subject": "self",
-						"dest_container": "hand",
-						"_comments": "TODO after resolution"
+						"dest_container": "hand"
 					}
 				],
 				"Keep the tough status card": [
@@ -219,7 +186,8 @@
 					}
 				]
 			}
-		}
+		},
+		"_comments": "after resolution (card_played on itself, as Godlike Stamina): the event is in the discard pile when it returns to hand"
 	},
 	"\"Stand with Me!\"": {
 		"manual": {
@@ -534,6 +502,7 @@
 	},
 	"Valkyrie - Brunnhilde": {
 		"interrupt_card_dies": {
+			"trigger": "another",
 			"filter_state_trigger": [
 				"ally"
 			],
@@ -562,8 +531,7 @@
 						}
 					}
 				}
-			],
-			"_comments": "TODO exclude Valkyrie herself"
+			]
 		}
 	},
 	"Take a Stand": {
@@ -584,7 +552,12 @@
 				{
 					"name": "add_script",
 					"subject": "self",
-					"end_condition": "phase_ended",
+					"end_condition": {
+						"event": "phase_ended",
+						"event_filters": {
+							"phase": "player_phase"
+						}
+					},
 					"script": {
 						"alterants": {
 							"all": [
@@ -607,7 +580,7 @@
 							]
 						}
 					},
-					"_comments": "TODO until the end of the player phase"
+					"_comments": "until the end of the player phase (played during the villain phase: the next player phase)"
 				}
 			]
 		}
@@ -760,7 +733,7 @@
 			"display_section": "response",
 			"trigger": "villain",
 			"event_filters": {
-				"target": "my_hero"
+				"target_identity": "my_identity"
 			},
 			"is_optional_board": true,
 			"board": [
@@ -771,7 +744,7 @@
 					"subject": "self"
 				}
 			],
-			"_comments": "TODO 'attacks you' (any of your characters)"
+			"_comments": "'attacks you': any of your characters (target_identity: the identity of the attacked character's controller)"
 		}
 	},
 	"She-Hulk - Jennifer Walters": {
@@ -896,43 +869,224 @@
 	},
 	"Unbreakable Bond": {
 		"manual": {
-			"hand": [
-				{
-					"name": "constraints",
-					"is_cost": true,
-					"tags": [
-						"hero_action"
-					],
-					"team_up": [
-						"Jessica Jones",
-						"Luke Cage"
-					]
-				},
-				{
-					"name": "thwart",
-					"amount": 3,
-					"subject": "a_scheme"
-				},
-				{
-					"name": "heal",
-					"amount": 3,
-					"subject": "boardseek_and_choose",
-					"filter_state_seek": [
-						{
-							"filter_properties": {
-								"shortname": "Jessica Jones"
+			"hand": {
+				"Heal 3 from Jessica Jones": [
+					{
+						"name": "constraints",
+						"is_cost": true,
+						"tags": [
+							"hero_action"
+						],
+						"team_up": [
+							"Jessica Jones",
+							"Luke Cage"
+						]
+					},
+					{
+						"name": "thwart",
+						"amount": 3,
+						"subject": "a_scheme"
+					},
+					{
+						"name": "heal",
+						"amount": 3,
+						"subject": "boardseek",
+						"filter_state_seek": [
+							{
+								"filter_properties": {
+									"shortname": "Jessica Jones"
+								},
+								"filter_group": "group_friendly"
 							}
-						},
-						{
-							"filter_properties": {
-								"shortname": "Luke Cage"
+						]
+					}
+				],
+				"Heal 2 from Jessica Jones, 1 from Luke Cage": [
+					{
+						"name": "constraints",
+						"is_cost": true,
+						"tags": [
+							"hero_action"
+						],
+						"team_up": [
+							"Jessica Jones",
+							"Luke Cage"
+						],
+						"constraints": [
+							{
+								"func_name": "count_tokens>=2",
+								"func_params": {
+									"token_name": "damage",
+									"subject": "boardseek",
+									"filter_state_seek": [
+										{
+											"filter_properties": {
+												"shortname": "Jessica Jones"
+											},
+											"filter_group": "group_friendly"
+										}
+									]
+								}
+							},
+							{
+								"func_name": "count_tokens>=1",
+								"func_params": {
+									"token_name": "damage",
+									"subject": "boardseek",
+									"filter_state_seek": [
+										{
+											"filter_properties": {
+												"shortname": "Luke Cage"
+											},
+											"filter_group": "group_friendly"
+										}
+									]
+								}
 							}
-						}
-					],
-					"_comments": "TODO split healing among both"
-				}
-			]
-		}
+						]
+					},
+					{
+						"name": "thwart",
+						"amount": 3,
+						"subject": "a_scheme"
+					},
+					{
+						"name": "heal",
+						"amount": 2,
+						"subject": "boardseek",
+						"filter_state_seek": [
+							{
+								"filter_properties": {
+									"shortname": "Jessica Jones"
+								},
+								"filter_group": "group_friendly"
+							}
+						]
+					},
+					{
+						"name": "heal",
+						"amount": 1,
+						"subject": "boardseek",
+						"filter_state_seek": [
+							{
+								"filter_properties": {
+									"shortname": "Luke Cage"
+								},
+								"filter_group": "group_friendly"
+							}
+						]
+					}
+				],
+				"Heal 1 from Jessica Jones, 2 from Luke Cage": [
+					{
+						"name": "constraints",
+						"is_cost": true,
+						"tags": [
+							"hero_action"
+						],
+						"team_up": [
+							"Jessica Jones",
+							"Luke Cage"
+						],
+						"constraints": [
+							{
+								"func_name": "count_tokens>=1",
+								"func_params": {
+									"token_name": "damage",
+									"subject": "boardseek",
+									"filter_state_seek": [
+										{
+											"filter_properties": {
+												"shortname": "Jessica Jones"
+											},
+											"filter_group": "group_friendly"
+										}
+									]
+								}
+							},
+							{
+								"func_name": "count_tokens>=2",
+								"func_params": {
+									"token_name": "damage",
+									"subject": "boardseek",
+									"filter_state_seek": [
+										{
+											"filter_properties": {
+												"shortname": "Luke Cage"
+											},
+											"filter_group": "group_friendly"
+										}
+									]
+								}
+							}
+						]
+					},
+					{
+						"name": "thwart",
+						"amount": 3,
+						"subject": "a_scheme"
+					},
+					{
+						"name": "heal",
+						"amount": 1,
+						"subject": "boardseek",
+						"filter_state_seek": [
+							{
+								"filter_properties": {
+									"shortname": "Jessica Jones"
+								},
+								"filter_group": "group_friendly"
+							}
+						]
+					},
+					{
+						"name": "heal",
+						"amount": 2,
+						"subject": "boardseek",
+						"filter_state_seek": [
+							{
+								"filter_properties": {
+									"shortname": "Luke Cage"
+								},
+								"filter_group": "group_friendly"
+							}
+						]
+					}
+				],
+				"Heal 3 from Luke Cage": [
+					{
+						"name": "constraints",
+						"is_cost": true,
+						"tags": [
+							"hero_action"
+						],
+						"team_up": [
+							"Jessica Jones",
+							"Luke Cage"
+						]
+					},
+					{
+						"name": "thwart",
+						"amount": 3,
+						"subject": "a_scheme"
+					},
+					{
+						"name": "heal",
+						"amount": 3,
+						"subject": "boardseek",
+						"filter_state_seek": [
+							{
+								"filter_properties": {
+									"shortname": "Luke Cage"
+								},
+								"filter_group": "group_friendly"
+							}
+						]
+					}
+				]
+			}
+		},
+		"_comments": "a total of 3 healing split among Jessica Jones and Luke Cage, as Regenerative Longevity. The splits are offered when both have enough damage"
 	},
 	"Internal Injury": {
 		"give_obligation": {
@@ -960,8 +1114,7 @@
 					"tags": [
 						"unpreventable",
 						"ignore_tough"
-					],
-					"_comments": "TODO unpreventable"
+					]
 				}
 			]
 		},
@@ -997,23 +1150,35 @@
 					"subject": "self"
 				},
 				{
-					"name": "enemy_attacks_you",
-					"subject": "self"
+					"name": "i_attack",
+					"action_owner": "self",
+					"subject": "trigger_details_defender"
 				},
 				{
-					"name": "enemy_attacks_you",
-					"subject": "self"
+					"name": "i_attack",
+					"action_owner": "self",
+					"subject": "trigger_details_defender"
 				}
 			],
-			"_comments": "TODO attack the same character"
+			"_comments": "the same character: the character that took the attack (defender, or the hero if undefended)"
 		},
 		"boost": {
 			"all": [
 				{
 					"name": "deal_encounter",
 					"subject": "self",
-					"target_identity": "Luke Cage",
-					"_comments": "TODO deal to the Luke Cage player"
+					"target_identity": {
+						"subject": "boardseek",
+						"filter_state_seek": [
+							{
+								"filter_group": "group_identities",
+								"filter_properties": {
+									"Name": "Luke Cage"
+								}
+							}
+						]
+					},
+					"_comments": "the Luke Cage player: his identity only (not the Luke Cage ally)"
 				}
 			]
 		}
@@ -1080,7 +1245,7 @@
 				}
 			]
 		},
-		"interrupt_enemy_attack": {
+		"interrupt_enemy_initiates_attack": {
 			"trigger": "host",
 			"board": [
 				{
@@ -1088,10 +1253,10 @@
 					"token_name": "tough",
 					"modification": 0,
 					"set_to_mod": true,
-					"subject": "current_hero_target",
-					"_comments": "TODO the attacked character"
+					"subject": "trigger_details_target"
 				}
-			]
+			],
+			"_comments": "the attacked character: target of the enemy_initiates_attack signal"
 		},
 		"manual": {
 			"board": [
@@ -1167,8 +1332,10 @@
 								{
 									"name": "deal_encounter",
 									"subject": "self",
-									"target_identity": "my_identity",
-									"_comments": "TODO the attacking player"
+									"target_identity": {
+										"subject": "trigger_details_attacker"
+									},
+									"_comments": "the attacking player: the controller of the attacker"
 								}
 							]
 						}
@@ -1192,16 +1359,22 @@
 					"subject": "an_enemy",
 					"amount": {
 						"if": {
-							"func_name": "get_subject_int_property",
+							"func_name": "get_subject_int_property||get_remaining_damage>enemy_hp",
 							"func_params": {
 								"subject": "my_hero",
-								"property": "trait_giant"
+								"property": "trait_giant",
+								"enemy_hp": {
+									"func_name": "get_remaining_damage",
+									"func_params": {
+										"subject": "current_subject"
+									}
+								}
 							}
 						},
 						"then": 6,
 						"else": 3
 					},
-					"_comments": "TODO 6 also if you have more remaining hit points than that enemy"
+					"_comments": "6 if Giant, or if your remaining hit points are greater than the target's (current_subject: the enemy attacked)"
 				}
 			]
 		}
@@ -1235,12 +1408,18 @@
 			"trigger": "my_identity",
 			"is_optional_board": true,
 			"condition_board": {
-				"func_name": "!count_tokens",
+				"func_name": "get_remaining_damage>=my_base_hp",
 				"func_params": {
 					"subject": "my_identity",
-					"token_name": "damage"
+					"my_base_hp": {
+						"func_name": "get_subject_int_property",
+						"func_params": {
+							"subject": "my_identity",
+							"property": "printed_health"
+						}
+					}
 				},
-				"_comments": "TODO remaining >= base hit points"
+				"_comments": "remaining hit points >= base (printed) hit points"
 			},
 			"board": [
 				{

@@ -1,0 +1,167 @@
+{
+	"_comments": "Luke Cage: 'Attacks against Luke Cage lose piercing. Forced Response: After a tough status card is discarded from Luke Cage, he takes 1 unpreventable damage.' Luke Cage has 2 tough status cards. Rhino attacks (undefended): 1 tough discarded, 1 damage.Proxima Midnight (ATK 3, piercing) attacks: piercing doesn't discard his tough status cards, the last one prevents the damage and is discarded: 1 damage. Before: piercing discarded it,3 + 1 damage",
+	"test_conditions": {
+		"bug_type": "card_json",
+		"_comments": "card_json bug indicates the issue was found to be in the card json, not in the engine",
+		"ignore_order": [
+			"enemies1"
+		]
+	},
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Luke Cage"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Rhino - 1"
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Advance #01186"
+				},
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Advance #01186"
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b"
+				}
+			],
+			"identity1": [
+				{
+					"card": "Luke Cage #62001a",
+					"tokens": {
+						"tough": 2
+					}
+				}
+			],
+			"deck1": [
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				}
+			],
+			"enemies1": [
+				{
+					"card": "Proxima Midnight #21126"
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "next_phase",
+			"value": "1"
+		},
+		{
+			"type": "select",
+			"value": "cancel",
+			"_comments": "Rhino attacks: undefended"
+		},
+		{
+			"type": "select",
+			"value": "cancel",
+			"_comments": "Proxima Midnight #21126 attacks: undefended"
+		},
+		{
+			"type": "other",
+			"value": "wait_for_player_turn"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Luke Cage"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Rhino - 1"
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Advance #01186"
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b"
+				}
+			],
+			"identity1": [
+				{
+					"card": "Luke Cage #62001a",
+					"tokens": {
+						"tough": 0,
+						"damage": 2
+					}
+				}
+			],
+			"deck1": [
+				{
+					"card": "Energy"
+				}
+			],
+			"enemies1": [
+				{
+					"card": "Proxima Midnight #21126"
+				},
+				{
+					"card": "Hydra Mercenary"
+				}
+			],
+			"hand1": [
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				}
+			],
+			"discard_villain": [
+				{
+					"card": "Advance #01186"
+				}
+			]
+		}
+	}
+}

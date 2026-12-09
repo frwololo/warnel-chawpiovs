@@ -438,6 +438,44 @@ func shuffle_card_into_owner_deck(script:ScriptTask) -> int:
 	
 	return CFConst.ReturnCode.CHANGED
 	
+#Choose "count" (default 1) set-aside modular encounter sets at random and
+#shuffle them into the encounter deck (The Hood). A modular set is set aside
+#when its cards are in "set_aside" (scenario option modular_set_aside)
+func shuffle_set_aside_modular(script:ScriptTask) -> int:
+	var set_aside = cfc.get_container("set_aside")
+	var deck = cfc.get_container("deck_villain")
+	if !set_aside or !deck:
+		return CFConst.ReturnCode.FAILED
+
+	#modular sets in the set aside pile, in the order their cards are found
+	var set_codes = []
+	var cards_per_set = {}
+	for card in set_aside.get_all_cards():
+		var set_code = str(card.get_property("card_set_code", "")).to_lower()
+		if !cfc.modular_encounters.has(set_code):
+			continue
+		if !cards_per_set.has(set_code):
+			cards_per_set[set_code] = []
+			set_codes.append(set_code)
+		cards_per_set[set_code].append(card)
+
+	if !set_codes:
+		return CFConst.ReturnCode.FAILED
+
+	if costs_dry_run():
+		return CFConst.ReturnCode.CHANGED
+
+	var count = int(script.get_property("count", 1))
+	for _i in range(min(count, set_codes.size())):
+		#game rng: the same set on every client
+		var index = cfc.game_rng.randi_range(0, set_codes.size() - 1)
+		for card in cards_per_set[set_codes[index]]:
+			card.move_to(deck)
+		set_codes.remove(index)
+
+	deck.shuffle_cards(script.get_property("animate", true), false)
+	return CFConst.ReturnCode.CHANGED
+
 func shuffle_card_into_container(script:ScriptTask) -> int:
 	var result = move_card_to_container(script)
 	shuffle_container(script)

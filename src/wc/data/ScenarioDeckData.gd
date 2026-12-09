@@ -876,7 +876,21 @@ func get_encounter_deck():
 			encounter_sets.append("modular")
 		encounter_sets.erase("modulars")
 
+	#modular sets set aside instead of shuffled into the encounter deck
+	#(The Hood: "Choose 7 modular encounter sets and set them aside"),
+	#scripts shuffle them in later (shuffle_set_aside_modular)
+	var set_aside_modulars = []
+	if scenario_data.get("modular_set_aside", false):
+		encounter_sets = encounter_sets.duplicate()
+		for encounter_set_code in encounter_sets.duplicate():
+			if encounter_set_code.to_lower() == "modular":
+				set_aside_modulars.append(encounter_set_code)
+				encounter_sets.erase(encounter_set_code)
+
 	encounter_deck = get_simple_encounter_deck(encounter_sets)
+	if set_aside_modulars:
+		for card_data in get_simple_encounter_deck(set_aside_modulars):
+			add_to_set_aside(card_data)
 				
 	#add hero obligations
 	#for all heroes in game data, add hero's obligation

@@ -1878,7 +1878,8 @@ func load_scenario(init_state):
 	var launch_data = {
 		"team": serialized_team,
 		"scheme_id" : ScenarioDeckData._get_corrected_scheme_card_id(scenario_data["code"]), 
-		"modular_encounters":scenario_data["modular_default"],
+		#a test can choose the modular sets (The Hood: 7 among 9 at random)
+		"modular_encounters":scenario_load_data.get("modular_encounters", scenario_data["modular_default"]),
 		"expert_mode": false,
 		"scenario_options": scenario_load_data.get("options", {})
 	}

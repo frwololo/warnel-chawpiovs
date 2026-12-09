@@ -120,19 +120,8 @@
 		"reveal": {
 			"all": [
 				{
-					"name": "shuffle_card_into_container",
-					"subject": "tutor",
-					"subject_count": "all",
-					"src_container": "set_aside",
-					"dest_container": "deck_villain",
-					"filter_state_tutor": [
-						{
-							"filter_properties": {
-								"card_set_code": "random_set_aside_modular"
-							}
-						}
-					],
-					"_comments": "TODO choose 1 set-aside modular encounter set at random and shuffle it into the encounter deck (no engine support found)"
+					"name": "shuffle_set_aside_modular",
+					"_comments": "Choose 1 set-aside modular encounter set at random and shuffle it into the encounter deck"
 				}
 			]
 		}
@@ -196,19 +185,8 @@
 		"reveal": {
 			"all": [
 				{
-					"name": "shuffle_card_into_container",
-					"subject": "tutor",
-					"subject_count": "all",
-					"src_container": "set_aside",
-					"dest_container": "deck_villain",
-					"filter_state_tutor": [
-						{
-							"filter_properties": {
-								"card_set_code": "random_set_aside_modular"
-							}
-						}
-					],
-					"_comments": "TODO choose 1 set-aside modular encounter set at random and shuffle it into the encounter deck (no engine support found)"
+					"name": "shuffle_set_aside_modular",
+					"_comments": "Choose 1 set-aside modular encounter set at random and shuffle it into the encounter deck"
 				}
 			]
 		}
@@ -217,16 +195,15 @@
 		"setup": {
 			"all": [
 				{
-					"name": "nop",
-					"_comments": "TODO Choose 7 modular encounter sets and set them aside; shuffle 1 random one in"
+					"name": "shuffle_set_aside_modular",
+					"_comments": "the 7 modular sets were set aside by the scenario (_scenarios.json: modular_set_aside): choose 1 of those sets at random, then shuffle it into the encounter deck"
 				},
 				{
 					"name": "flip_doublesided_card",
 					"subject": "self"
 				}
 			]
-		},
-		"TODO": "modular set-aside selection not supported"
+		}
 	},
 	"Making Connections - 1B": {
 		"reveal": {
@@ -250,19 +227,8 @@
 		"reveal": {
 			"all": [
 				{
-					"name": "shuffle_card_into_container",
-					"subject": "tutor",
-					"subject_count": "all",
-					"src_container": "set_aside",
-					"dest_container": "deck_villain",
-					"filter_state_tutor": [
-						{
-							"filter_properties": {
-								"card_set_code": "random_set_aside_modular"
-							}
-						}
-					],
-					"_comments": "TODO choose 1 set-aside modular encounter set at random and shuffle it into the encounter deck (no engine support found)"
+					"name": "shuffle_set_aside_modular",
+					"_comments": "Choose 1 set-aside modular encounter set at random and shuffle it into the encounter deck"
 				},
 				{
 					"name": "mod_tokens",
@@ -300,19 +266,8 @@
 		"reveal": {
 			"all": [
 				{
-					"name": "shuffle_card_into_container",
-					"subject": "tutor",
-					"subject_count": "all",
-					"src_container": "set_aside",
-					"dest_container": "deck_villain",
-					"filter_state_tutor": [
-						{
-							"filter_properties": {
-								"card_set_code": "random_set_aside_modular"
-							}
-						}
-					],
-					"_comments": "TODO choose 1 set-aside modular encounter set at random and shuffle it into the encounter deck (no engine support found)"
+					"name": "shuffle_set_aside_modular",
+					"_comments": "Choose 1 set-aside modular encounter set at random and shuffle it into the encounter deck"
 				},
 				{
 					"name": "mod_tokens",
@@ -592,19 +547,8 @@
 		"reveal": {
 			"all": [
 				{
-					"name": "shuffle_card_into_container",
-					"subject": "tutor",
-					"subject_count": "all",
-					"src_container": "set_aside",
-					"dest_container": "deck_villain",
-					"filter_state_tutor": [
-						{
-							"filter_properties": {
-								"card_set_code": "random_set_aside_modular"
-							}
-						}
-					],
-					"_comments": "TODO choose 1 set-aside modular encounter set at random and shuffle it into the encounter deck (no engine support found)"
+					"name": "shuffle_set_aside_modular",
+					"_comments": "Choose 1 set-aside modular encounter set at random and shuffle it into the encounter deck"
 				},
 				{
 					"name": "sequence",

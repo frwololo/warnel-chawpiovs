@@ -999,10 +999,26 @@
 	"24004": {
 		"code": "24004",
 		"name": "Making Connections",
-		"modular_default": [],
+		"modular_default": [
+			"beasty_boys",
+			"brothers_grimm",
+			"crossfire_crew",
+			"mister_hyde",
+			"ransacked_armory",
+			"sinister_syndicate",
+			"state_of_emergency",
+			"streets_of_mayhem",
+			"wrecking_crew_modular"
+		],
+		"modular_rules": {
+			"count": 7
+		},
+		"_comments": "Choose 7 modular encounter sets and set them aside (modular_set_aside). Choose 1 of those sets at random, then shuffle it into the encounter deck (Making Connections' setup)",
+		"modular_set_aside": true,
 		"encounter_sets": [
 			"hood",
-			"Standard"
+			"Standard",
+			"modulars"
 		],
 		"villains": [
 			"The Hood - 1",
@@ -1012,7 +1028,8 @@
 			"encounter_sets": [
 				"hood",
 				"Standard",
-				"expert"
+				"expert",
+				"modulars"
 			],
 			"villains": [
 				"The Hood - 2",

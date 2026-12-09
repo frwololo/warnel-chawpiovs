@@ -17,7 +17,8 @@ const ASPECT_TO_ICON = {
 	"aggression":"aspect_red.png",
 	"leadership": "aspect_blue.png",
 	"protection": "aspect_green.png",
-	"justice": "aspect_yellow.png"
+	"justice": "aspect_yellow.png",
+	"pool": "aspect_pink.png"	
 		
 }
 

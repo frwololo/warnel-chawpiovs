@@ -856,7 +856,7 @@ func hide_modular_preview(modular_id = ""):
 
 #in a top corner of the screen, away from the mouse pointer: top right when
 #the pointer is in the left half of the screen, top left otherwise
-const MODULAR_PREVIEW_SCREEN_RATIO := Vector2(0.4, 0.4)
+const MODULAR_PREVIEW_SCREEN_RATIO := Vector2(0.4, 0.5)
 #rows of cards in the preview (0: as many as gives the largest cards)
 const MODULAR_PREVIEW_MAX_ROWS := 1
 const MODULAR_PREVIEW_MARGIN := 10.0

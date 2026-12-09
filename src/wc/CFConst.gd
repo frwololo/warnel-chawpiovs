@@ -1271,6 +1271,7 @@ const DEFAULT_SETTINGS:= {
 const EXCLUDED_SETS := [
 	#campaign sets
 	"aoa_campaign",
+	"aoa_mission",
 	"bad_publicity",
 	"challenge",
 	#PvP exclusive sets
@@ -1384,7 +1385,7 @@ const SCRIPT_BREAKPOINT_TRIGGER_NAME := "interrupt_thwart_started"
 
 
 const GAME_VERSION := "1.11.0"
-const BUILD_NUMBER := "20261209-1925"
+const BUILD_NUMBER := "20261209-1948"
 const VERSION_CHECK_URL := "https://api.github.com/repos/frwololo/warnel-chawpiovs/releases"
 const GITHUB_URL := "https://github.com/frwololo/warnel-chawpiovs/releases"
 

@@ -60,6 +60,8 @@ onready var card_area: Control = get_node("%CardArea")
 onready var buttons_box: HBoxContainer = get_node("%Buttons")
 
 var _card_ids := []
+#per card: true for a horizontal card (schemes): shown turned by 90 degrees
+var _card_horizontal := []
 var _card_nodes := []
 var _rest_positions := {}
 var _style: StyleBoxFlat = null
@@ -87,10 +89,12 @@ func _ready():
 # cards: Array of card ids or card objects
 func setup(cards: Array, title := "", subtitle := "") -> void:
 	_card_ids = []
+	_card_horizontal = []
 	for card in cards:
 		var card_id = _to_card_id(card)
 		if card_id:
 			_card_ids.append(card_id)
+			_card_horizontal.append(_is_horizontal(card, card_id))
 	set_title(title)
 	set_subtitle(subtitle)
 	if is_inside_tree() and card_area:
@@ -185,6 +189,16 @@ func _update_buttons_visibility() -> void:
 # Cards
 #
 
+#horizontal cards (main and side schemes, CFConst.FORCE_HORIZONTAL_CARDS):
+#their picture is stored portrait, it is turned by 90 degrees to be read
+func _is_horizontal(card, card_id: String) -> bool:
+	if typeof(card) == TYPE_OBJECT and is_instance_valid(card) and "_horizontal" in card:
+		return bool(card._horizontal)
+	var card_data = cfc.get_card_by_id(card_id)
+	if card_data:
+		return bool(card_data.get("_horizontal", false))
+	return false
+
 func _to_card_id(card) -> String:
 	match typeof(card):
 		TYPE_STRING:
@@ -274,9 +288,13 @@ func _compute_targets(card_h: float, rows: int, per_row: int, avail_width: float
 		for i in in_row:
 			#-1 (left end) to 1 (right end)
 			var t = 0.0 if in_row == 1 else (float(i) / (in_row - 1)) * 2.0 - 1.0
+			var horizontal = index < _card_horizontal.size() and _card_horizontal[index]
 			targets.append({
 				"pos": Vector2(i * spacing, row * row_h + t * t * card_h * arc_height_ratio),
-				"rotation": t * step_deg * (in_row - 1) / 2.0,
+				#a horizontal card turns around its center, the others
+				#around their bottom center (the fan)
+				"rotation": t * step_deg * (in_row - 1) / 2.0 + (90.0 if horizontal else 0.0),
+				"pivot": Vector2(card_w / 2.0, card_h / 2.0 if horizontal else card_h),
 				"size": Vector2(card_w, card_h),
 			})
 			index += 1
@@ -288,7 +306,7 @@ func _targets_bounds(targets: Array) -> Rect2:
 	var bounds = null
 	for target in targets:
 		var size: Vector2 = target["size"]
-		var pivot: Vector2 = target["pos"] + Vector2(size.x / 2.0, size.y)
+		var pivot: Vector2 = target["pos"] + target["pivot"]
 		var angle = deg2rad(target["rotation"])
 		var rise = Vector2(0, -size.y * hover_rise_ratio)
 		for corner in [Vector2(0, 0), Vector2(size.x, 0), Vector2(0, size.y), size]:
@@ -353,7 +371,7 @@ func _apply_targets(targets: Array, area: Vector2) -> void:
 		var target = targets[i]
 		var size: Vector2 = target["size"]
 		card.set_card_size(size)
-		card.rect_pivot_offset = Vector2(size.x / 2.0, size.y)
+		card.rect_pivot_offset = target["pivot"]
 		_rest_positions[card] = target["pos"]
 		if animate:
 			#all the cards start in a pile in the middle, then fan out

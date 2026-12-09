@@ -1,0 +1,185 @@
+{
+	"_comments": "Purple Man: 'SCH is equal to the highest SCH or THW among characters in play.' Only the highest SCH was used. Jessica Jones in alter-ego form, Hellcat (THW 2) in play, Rhino (SCH 1): Purple Man's SCH is 2. Villain phase: +1 (acceleration), Rhino schemes 1 (Advance as boost, no icon), Purple Man schemes 2: 0 -> 4. Then Hydra Mercenary is revealed",
+	"test_conditions": {
+		"bug_type": "card_json",
+		"_comments": "card_json bug indicates the issue was found to be in the card json, not in the engine",
+		"ignore_order": [
+			"enemies1"
+		]
+	},
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Jessica Jones"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Rhino - 1"
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Advance #01186"
+				},				
+			],
+			"schemes": [
+				{
+					"card": "01097b",
+					"tokens": {
+						"threat": 0
+					}
+				}
+			],
+			"identity1": [
+				{
+					"card": "Jessica Jones #61001b",
+					"tokens": {
+						"__can_change_form": 1
+					}
+				}
+			],
+			"deck1": [
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				}
+			],
+			"upgrade_support1": [
+				{
+					"card": "Alias Investigations"
+				}
+			],
+			"enemies1": [
+				{
+					"card": "Purple Man #61031"
+				}
+			],
+			"allies1": [
+				{
+					"card": "01020"
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "next_phase",
+			"value": "1"
+		},
+		{
+			"type": "other",
+			"value": "wait_for_player_turn"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Jessica Jones"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Rhino - 1"
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Hydra Mercenary"
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b",
+					"tokens": {
+						"threat": 4
+					}
+				}
+			],
+			"identity1": [
+				{
+					"card": "Jessica Jones #61001b"
+				}
+			],
+			"deck1": [
+				{
+					"card": "Energy"
+				}
+			],
+			"upgrade_support1": [
+				{
+					"card": "Alias Investigations"
+				}
+			],
+			"discard_villain": [
+				{
+					"card": "Advance #01186"
+				}
+			],
+			"enemies1": [
+				{
+					"card": "Purple Man #61031"
+				},
+				{
+					"card": "Hydra Mercenary"
+				}
+			],
+			"allies1": [
+				{
+					"card": "01020"
+				}
+			],
+			"hand1": [
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				}
+			]
+		}
+	}
+}

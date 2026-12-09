@@ -85,6 +85,18 @@
 					"subject": "self"
 				},
 				{
+					"name": "save_variable",
+					"var_name": "my_villain_hp",
+					"var_type": "int",
+					"value": {
+						"func_name": "get_remaining_damage",
+						"func_params": {
+							"subject": "villain"
+						}
+					},
+					"_comments": "the villain's remaining hit points, compared to the evidence counters in do_defeat"
+				},
+				{
 					"name": "sequence",
 					"sequence_ability": "do_defeat"
 				}
@@ -112,12 +124,7 @@
 						"token_name": "evidence",
 						"is_inverted": true,
 						"subject": "self",
-						"modification": {
-							"func_name": "get_remaining_damage",
-							"func_params": {
-								"subject": "villain"
-							}
-						}
+						"modification": "my_villain_hp"
 					},
 					{
 						"name": "defeat_card",
@@ -129,8 +136,7 @@
 						"name": "nop"
 					}
 				]
-			},
-			"_comments": "TODO compute my_villain_hp (villain remaining hit points) before the constraint"
+			}
 		}
 	},
 	"Luke Cage": {
@@ -337,7 +343,16 @@
 				}
 			]
 		},
-		"_comments": "does not count against the player side scheme limit (TODO)"
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "exclude_from_player_side_scheme_limit",
+					"alteration": 1,
+					"trigger": "self"
+				}
+			]
+		}
 	},
 	"Calling in Favors": {
 		"manual": {
@@ -628,6 +643,11 @@
 		},
 		"last_threat_removed": {
 			"trigger": "host",
+			"event_filters": {
+				"tags": [
+					"thwart"
+				]
+			},
 			"board": [
 				{
 					"name": "mod_tokens",
@@ -636,7 +656,7 @@
 					"subject": "Alias Investigations"
 				}
 			],
-			"_comments": "TODO only if that thwart defeated it"
+			"_comments": "only when a thwart defeats it: the threat removal of a thwart is tagged 'thwart' (any thwart of attached scheme gets Stakeout's +2)"
 		}
 	},
 	"Captain Marvel - Carol Danvers": {
@@ -997,34 +1017,50 @@
 				{
 					"name": "add_script",
 					"subject": "my_hero",
-					"end_condition": "basic_thwart_happened",
+					"end_condition": [
+						"thwart_happened",
+						"step_ended"
+					],
+					"_comments": "temporary basic thwart script (without the exhaust cost) and +1 THW for this thwart, as Cell Phone. step_ended: cleanup if the thwart doesn't happen (confused hero)",
 					"script": {
+						"grapnel_launcher_thwart": {
+							"board": [
+								{
+									"name": "thwart",
+									"subject": "target",
+									"needs_subject": true,
+									"is_cost": true,
+									"tags": [
+										"thwart",
+										"basic power",
+										"bypass_patrol",
+										"bypass_crisis"
+									],
+									"filter_state_subject": [
+										{
+											"filter_group": "group_schemes"
+										}
+									]
+								}
+							]
+						},
 						"alterants": {
 							"board": [
 								{
 									"filter_task": "get_property",
 									"filter_property_name": "thwart",
-									"alteration": 1,
-									"trigger": "self"
+									"trigger": "self",
+									"alteration": 1
 								}
 							]
 						}
 					}
 				},
 				{
-					"name": "thwart",
-					"subject": "a_scheme",
-					"amount": {
-						"func_name": "get_subject_int_property",
-						"func_params": {
-							"subject": "my_hero",
-							"property": "thwart"
-						}
-					},
-					"tags": [
-						"basic power"
-					],
-					"_comments": "TODO basic thwart without exhausting, ignoring patrol and crisis"
+					"name": "execute_scripts",
+					"subject": "my_hero",
+					"exec_trigger": "grapnel_launcher_thwart",
+					"_comments": "the hero owns the basic thwart: its own THW and consequential damage, no exhaust required (even if exhausted). bypass_patrol/bypass_crisis: ignores patrol and crisis icons"
 				}
 			]
 		}
@@ -1052,52 +1088,67 @@
 					"name": "deal_damage",
 					"subject": "villain",
 					"amount": "trigger_details_amount",
-					"_comments": "TODO amount of threat placed by that activation"
+					"tags": [
+						"attack"
+					],
+					"_comments": "trigger_details amount: the threat placed by that scheme activation (enemy_scheme_happened)"
 				}
 			]
 		}
 	},
 	"Hellcat - Patsy Walker": {
 		"manual": {
-			"hand": [
-				{
-					"name": "constraints",
-					"is_cost": true,
-					"tags": [
-						"action_ability"
-					],
-					"constraints": [
-						{
-							"func_name": "get_subject_int_property",
-							"func_params": {
-								"subject": "my_identity",
-								"property": "trait_defender"
-							}
-						}
+			"hand": {
+				"_rules": {
+					"bypass_cost": [
+						"Put Hellcat into play (Defender)"
 					]
 				},
-				{
-					"name": "move_card_to_board",
-					"subject": "self"
-				},
-				{
-					"name": "add_script",
-					"subject": "self",
-					"end_condition": "phase_ended",
-					"script": {
-						"phase_ended": {
-							"board": [
-								{
-									"name": "discard",
-									"subject": "self"
+				"Put Hellcat into play (Defender)": [
+					{
+						"name": "constraints",
+						"is_cost": true,
+						"tags": [
+							"action_ability"
+						],
+						"constraints": [
+							{
+								"func_name": "get_subject_int_property",
+								"func_params": {
+									"subject": "my_identity",
+									"property": "trait_defender"
 								}
-							]
-						}
+							}
+						]
 					},
-					"_comments": "TODO discard at the end of the phase"
-				}
-			]
-		}
+					{
+						"name": "move_card_to_board",
+						"subject": "self"
+					},
+					{
+						"name": "add_script",
+						"subject": "self",
+						"end_condition": "phase_ended",
+						"script": {
+							"phase_ended": {
+								"board": [
+									{
+										"name": "discard",
+										"subject": "self"
+									}
+								]
+							}
+						}
+					}
+				],
+				"Normal": [
+					{
+						"name": "nop"
+					}
+				]
+			}
+		},
+		"_comments": "as Slingshot: the Defender action is free (bypass_cost), playing her normally is still possible without the Defender trait"
 	},
 	"Joys of Life": {
 		"manual": {
@@ -1160,43 +1211,224 @@
 	},
 	"Unbreakable Bond": {
 		"manual": {
-			"hand": [
-				{
-					"name": "constraints",
-					"is_cost": true,
-					"tags": [
-						"hero_action"
-					],
-					"team_up": [
-						"Jessica Jones",
-						"Luke Cage"
-					]
-				},
-				{
-					"name": "thwart",
-					"amount": 3,
-					"subject": "a_scheme"
-				},
-				{
-					"name": "heal",
-					"amount": 3,
-					"subject": "boardseek_and_choose",
-					"filter_state_seek": [
-						{
-							"filter_properties": {
-								"shortname": "Jessica Jones"
+			"hand": {
+				"Heal 3 from Jessica Jones": [
+					{
+						"name": "constraints",
+						"is_cost": true,
+						"tags": [
+							"hero_action"
+						],
+						"team_up": [
+							"Jessica Jones",
+							"Luke Cage"
+						]
+					},
+					{
+						"name": "thwart",
+						"amount": 3,
+						"subject": "a_scheme"
+					},
+					{
+						"name": "heal",
+						"amount": 3,
+						"subject": "boardseek",
+						"filter_state_seek": [
+							{
+								"filter_properties": {
+									"shortname": "Jessica Jones"
+								},
+								"filter_group": "group_friendly"
 							}
-						},
-						{
-							"filter_properties": {
-								"shortname": "Luke Cage"
+						]
+					}
+				],
+				"Heal 2 from Jessica Jones, 1 from Luke Cage": [
+					{
+						"name": "constraints",
+						"is_cost": true,
+						"tags": [
+							"hero_action"
+						],
+						"team_up": [
+							"Jessica Jones",
+							"Luke Cage"
+						],
+						"constraints": [
+							{
+								"func_name": "count_tokens>=2",
+								"func_params": {
+									"token_name": "damage",
+									"subject": "boardseek",
+									"filter_state_seek": [
+										{
+											"filter_properties": {
+												"shortname": "Jessica Jones"
+											},
+											"filter_group": "group_friendly"
+										}
+									]
+								}
+							},
+							{
+								"func_name": "count_tokens>=1",
+								"func_params": {
+									"token_name": "damage",
+									"subject": "boardseek",
+									"filter_state_seek": [
+										{
+											"filter_properties": {
+												"shortname": "Luke Cage"
+											},
+											"filter_group": "group_friendly"
+										}
+									]
+								}
 							}
-						}
-					],
-					"_comments": "TODO split healing among both"
-				}
-			]
-		}
+						]
+					},
+					{
+						"name": "thwart",
+						"amount": 3,
+						"subject": "a_scheme"
+					},
+					{
+						"name": "heal",
+						"amount": 2,
+						"subject": "boardseek",
+						"filter_state_seek": [
+							{
+								"filter_properties": {
+									"shortname": "Jessica Jones"
+								},
+								"filter_group": "group_friendly"
+							}
+						]
+					},
+					{
+						"name": "heal",
+						"amount": 1,
+						"subject": "boardseek",
+						"filter_state_seek": [
+							{
+								"filter_properties": {
+									"shortname": "Luke Cage"
+								},
+								"filter_group": "group_friendly"
+							}
+						]
+					}
+				],
+				"Heal 1 from Jessica Jones, 2 from Luke Cage": [
+					{
+						"name": "constraints",
+						"is_cost": true,
+						"tags": [
+							"hero_action"
+						],
+						"team_up": [
+							"Jessica Jones",
+							"Luke Cage"
+						],
+						"constraints": [
+							{
+								"func_name": "count_tokens>=1",
+								"func_params": {
+									"token_name": "damage",
+									"subject": "boardseek",
+									"filter_state_seek": [
+										{
+											"filter_properties": {
+												"shortname": "Jessica Jones"
+											},
+											"filter_group": "group_friendly"
+										}
+									]
+								}
+							},
+							{
+								"func_name": "count_tokens>=2",
+								"func_params": {
+									"token_name": "damage",
+									"subject": "boardseek",
+									"filter_state_seek": [
+										{
+											"filter_properties": {
+												"shortname": "Luke Cage"
+											},
+											"filter_group": "group_friendly"
+										}
+									]
+								}
+							}
+						]
+					},
+					{
+						"name": "thwart",
+						"amount": 3,
+						"subject": "a_scheme"
+					},
+					{
+						"name": "heal",
+						"amount": 1,
+						"subject": "boardseek",
+						"filter_state_seek": [
+							{
+								"filter_properties": {
+									"shortname": "Jessica Jones"
+								},
+								"filter_group": "group_friendly"
+							}
+						]
+					},
+					{
+						"name": "heal",
+						"amount": 2,
+						"subject": "boardseek",
+						"filter_state_seek": [
+							{
+								"filter_properties": {
+									"shortname": "Luke Cage"
+								},
+								"filter_group": "group_friendly"
+							}
+						]
+					}
+				],
+				"Heal 3 from Luke Cage": [
+					{
+						"name": "constraints",
+						"is_cost": true,
+						"tags": [
+							"hero_action"
+						],
+						"team_up": [
+							"Jessica Jones",
+							"Luke Cage"
+						]
+					},
+					{
+						"name": "thwart",
+						"amount": 3,
+						"subject": "a_scheme"
+					},
+					{
+						"name": "heal",
+						"amount": 3,
+						"subject": "boardseek",
+						"filter_state_seek": [
+							{
+								"filter_properties": {
+									"shortname": "Luke Cage"
+								},
+								"filter_group": "group_friendly"
+							}
+						]
+					}
+				]
+			}
+		},
+		"_comments": "a total of 3 healing split among Jessica Jones and Luke Cage, as Regenerative Longevity. The splits are offered when both have enough damage"
 	},
 	"Second Chance": {
 		"card_defeated": {
@@ -1407,10 +1639,47 @@
 							"filter_state_seek": [
 								"group_characters"
 							],
-							"property": "scheme"
+							"property": "scheme",
+							"subject_exclude": "self"
 						}
 					},
 					"trigger": "self"
+				},
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "scheme",
+					"alteration": {
+						"func_name": "get_subject_int_property",
+						"func_params": {
+							"subject": "boardseek",
+							"sort_by": "property",
+							"sort_name": "thwart",
+							"sort_descending": true,
+							"filter_state_seek": [
+								"group_characters"
+							],
+							"property": "thwart",
+							"plus": {
+								"func_name": "get_subject_int_property",
+								"func_params": {
+									"subject": "boardseek",
+									"sort_by": "property",
+									"sort_name": "scheme",
+									"sort_descending": true,
+									"filter_state_seek": [
+										"group_characters"
+									],
+									"property": "scheme",
+									"multiplier": -1,
+									"subject_exclude": "self"
+								}
+							},
+							"min": 0,
+							"subject_exclude": "self"
+						}
+					},
+					"trigger": "self",
+					"_comments": "highest SCH or THW: + (highest THW - highest SCH) when that is positive"
 				},
 				{
 					"filter_task": "get_property",
@@ -1425,14 +1694,15 @@
 							"filter_state_seek": [
 								"group_characters"
 							],
-							"property": "attack"
+							"property": "attack",
+							"subject_exclude": "self"
 						}
 					},
 					"trigger": "self"
 				}
 			]
 		},
-		"_comments": "TODO SCH = highest SCH or THW; printed values are 0"
+		"_comments": "printed SCH/ATK are 0: SCH = highest SCH + max(0, highest THW - highest SCH), ATK = highest ATK, among the other characters (his own values would loop)"
 	},
 	"Indomitable Will": {
 		"reveal": {

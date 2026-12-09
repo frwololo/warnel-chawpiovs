@@ -74,6 +74,9 @@ var hints:= []
 #activity script tied to a villain/minion attacking or scheming
 #might be used for other stuff eventually
 var activity_script
+#threat placed by this enemy's current scheme activation (enemy_scheme_threat),
+#sent as "amount" with enemy_scheme_happened (Entrapment)
+var scheme_threat_placed := 0
 #status of this card as an encounter (see GameData)
 var encounter_status = gameData.EncounterStatus.NONE
 

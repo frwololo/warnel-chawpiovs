@@ -908,6 +908,7 @@ const AUTO_KEYWORDS := {
 
 	"excess_damage_boost": "int", #Rocket Raccoon's Follow Through card
 	"exclude_from_ally_limit": "int",
+	"exclude_from_player_side_scheme_limit": "int", #Piecing It All Together
 
 	"force_confused": "int",
 	"force_stunned": "int",

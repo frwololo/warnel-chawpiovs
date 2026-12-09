@@ -1,0 +1,189 @@
+{
+	"_comments": "Unbreakable Bond: 'Remove 3 threat from a scheme. Heal a total of 3 damage from among Jessica Jones and Luke Cage.' The healing could not be split. Jessica Jones (2 damage) and the Luke Cage ally (2 damage): heal 1 from Jessica Jones, 2 from Luke Cage",
+	"test_conditions": {
+		"bug_type": "card_json",
+		"_comments": "card_json bug indicates the issue was found to be in the card json, not in the engine",
+		"ignore_order": [
+			"discard1"
+		]
+	},
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Jessica Jones"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Rhino - 1"
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Hydra Mercenary"
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b",
+					"tokens": {
+						"threat": 5
+					}
+				}
+			],
+			"identity1": [
+				{
+					"card": "Jessica Jones #61001a",
+					"tokens": {
+						"damage": 2
+					}
+				}
+			],
+			"deck1": [
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				}
+			],
+			"upgrade_support1": [
+				{
+					"card": "Alias Investigations"
+				}
+			],
+			"allies1": [
+				{
+					"card": "Luke Cage #61003",
+					"tokens": {
+						"damage": 2
+					}
+				}
+			],
+			"hand1": [
+				{
+					"card": "Unbreakable Bond"
+				},
+				{
+					"card": "Stakeout"
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "play",
+			"value": "Unbreakable Bond"
+		},
+		{
+			"type": "choose",
+			"value": "Heal 1 from Jessica Jones, 2 from Luke Cage"
+		},
+		{
+			"type": "target",
+			"value": "01097b"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Jessica Jones"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Rhino - 1"
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Hydra Mercenary"
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b",
+					"tokens": {
+						"threat": 2
+					}
+				}
+			],
+			"identity1": [
+				{
+					"card": "Jessica Jones #61001a",
+					"tokens": {
+						"damage": 1
+					}
+				}
+			],
+			"deck1": [
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				}
+			],
+			"upgrade_support1": [
+				{
+					"card": "Alias Investigations"
+				}
+			],
+			"allies1": [
+				{
+					"card": "Luke Cage #61003",
+					"tokens": {
+						"damage": 0
+					}
+				}
+			],
+			"hand1": [],
+			"discard1": [
+				{
+					"card": "Stakeout"
+				},
+				{
+					"card": "Unbreakable Bond"
+				}
+			]
+		}
+	}
+}

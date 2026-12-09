@@ -818,9 +818,9 @@ func check_player_side_scheme_limit():
 	for card in my_cards:
 		if !card.is_card_type("player_side_scheme"):
 			continue		
-#TODO needed ?
-#		if card.get_property("exclude_from_playser_side_scheme_limit", 0, true):
-#			continue
+		#Piecing It All Together
+		if card.get_property("exclude_from_player_side_scheme_limit", 0, true):
+			continue
 
 		count += 1
 	if (count) > player_side_scheme_limit:
@@ -2034,6 +2034,12 @@ func enemy_activates(delta) :
 
 			#We're done, cleanup attacker script
 			enemy.set_activity_script(null)					
+
+			#the threat placed by this scheme activation (Entrapment). Its
+			#activity script was cleared by enemy_scheme_threat already
+			if action == "scheme":
+				signal_details["amount"] = enemy.scheme_threat_placed
+				enemy.scheme_threat_placed = 0
 									
 			scripting_bus.emit_signal_on_stack("enemy_" + action + "_happened", enemy,  signal_details)
 			#scripting_bus.emit_signal("enemy_" + action + "_happened", enemy, {})

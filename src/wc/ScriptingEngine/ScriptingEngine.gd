@@ -3182,6 +3182,8 @@ func enemy_scheme_threat(_script: ScriptTask) -> int:
 	
 	scheme_amount = 0 if scheme_amount <0 else scheme_amount
 	if !scheme_amount:
+		if !costs_dry_run():
+			attacker.scheme_threat_placed = 0
 		return CFConst.ReturnCode.OK
 	
 	#psychic manipulation converts a "add threat" into "remove threat"
@@ -3191,6 +3193,9 @@ func enemy_scheme_threat(_script: ScriptTask) -> int:
 		
 	if costs_dry_run():
 		return retcode
+
+	#"the amount of threat placed by that activation" (Entrapment)
+	attacker.scheme_threat_placed = max(scheme_amount, 0)
 		
 	var script_modifications = {
 		"additional_tags" : ["scheme", "Scripted"],

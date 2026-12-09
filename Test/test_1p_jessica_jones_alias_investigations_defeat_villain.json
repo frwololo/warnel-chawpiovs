@@ -1,0 +1,189 @@
+{
+	"_comments": "Alias Investigations: 'After a side scheme is defeated, exhaust this card -> place 2 evidence counters here. Then, you may remove evidence counters from here equal to the villain's remaining hit points to defeat the villain's current stage.' The villain's remaining hit points were never computed (my_villain_hp). Hellcat thwarts Bomb Scare (2 threat): 2 evidence, Rhino has 2 hit points left: remove 2 evidence, Rhino - 1 is defeated, Rhino - 2 reveals Breakin' & Takin'",
+	"test_conditions": {
+		"bug_type": "card_json",
+		"_comments": "card_json bug indicates the issue was found to be in the card json, not in the engine"
+	},
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Jessica Jones"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Rhino - 1",
+					"tokens": {
+						"damage": 12
+					}
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Hydra Mercenary"
+				},			
+				{
+					"card": "Breakin' & Takin'"
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b"
+				},
+				{
+					"card": "Bomb Scare",
+					"tokens": {
+						"threat": 2
+					}
+				}
+			],
+			"identity1": [
+				{
+					"card": "Jessica Jones #61001a"
+				}
+			],
+			"deck1": [
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				}
+			],
+			"upgrade_support1": [
+				{
+					"card": "Alias Investigations"
+				}
+			],
+			"allies1": [
+				{
+					"card": "01020"
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "activate",
+			"value": "Hellcat #01020"
+		},
+		{
+			"type": "choose",
+			"value": "thwart"
+		},
+		{
+			"type": "target",
+			"value": "Bomb Scare"
+		},
+		{
+			"type": "activate",
+			"value": "Alias Investigations",
+			"_comments": "response: side scheme defeated"
+		},
+		{
+			"type": "choose",
+			"value": "Remove evidence equal to the villain's remaining hit points to defeat its stage"
+		},
+		{
+			"type": "other",
+			"value": "wait_a_lot"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Jessica Jones"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Rhino - 2"
+				}
+			],
+			"deck_villain": [
+							{
+					"card": "Hydra Mercenary"
+				},	
+			],
+			"schemes": [
+				{
+					"card": "01097b"
+				},
+				{
+					"card": "Breakin' & Takin'",
+					"tokens": {
+						"threat": 3
+					}
+				}
+			],
+			"identity1": [
+				{
+					"card": "Jessica Jones #61001a"
+				}
+			],
+			"deck1": [
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				}
+			],
+			"upgrade_support1": [
+				{
+					"card": "Alias Investigations",
+					"exhausted": true,
+					"tokens": {
+						"evidence": 0
+					}
+				}
+			],
+			"discard_villain": [
+				{
+					"card": "Bomb Scare"
+				}
+			],
+			"allies1": [
+				{
+					"card": "01020",
+					"exhausted": true,
+					"tokens": {
+						"damage": 1
+					}
+				}
+			]
+		}
+	}
+}

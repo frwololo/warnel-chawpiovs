@@ -5,7 +5,7 @@
 
 ![Warnel Chawpiovs preview image](preview.png "Warnel Chawpiovs preview image")
 
-A digital card game based on the Marvel Champions board game, with full rules enforcement, ideal for true solo or two-handed (but also supports up to a full team of 4 heroes). Runs on Windows, Linux, Android, MacOS, and Nintendo Switch.
+A digital card game based on the Marvel Champions board game, with full rules enforcement, ideal for true solo or two-handed (but also supports up to a full team of 4 heroes and Multiplayer). Runs on Windows, Linux, Android, MacOS, and Nintendo Switch.
 
 <div align="center"><b>Try it here: https://wololo.net/wc</b></div>
 
@@ -30,15 +30,15 @@ Generally Speaking this tries to perfectly mimic the rules of the orginal board 
 
 * Unlike Marvel Champions, Warnel Chawpiovs allows heroes to play their turn in parallel. This is particularly obvious in Multiplayer mode. Because this is a video game, it felt important to me to minimize friction on that aspect, and allow clients to play simultaneously. If you'd rather follow the actual rules and play your turns in order, nothing prevents you from coordinating with your fellow players ;)
 * In Warnel Chawpiovs, minions attack in the order in which they appeared on the board, instead of letting the players choose the order. This is mostly a design decision for gameplay speed.
+* When asked to do something with the "lowest" or "highest" (e.g. discard the lowest cost upgrade you control), the game will generally arbitrarily choose for you if multiple cards match the definition
 
 Other than that, scroll below for known limitations of the game
 
 ## Current Status (General)
 ![Warnel Chawpiovs Supported Characters](doc/pictures/characters_and_scenarios.jpg "Warnel Chawpiovs Supported Characters")
 ![Warnel Chawpiovs Supported Scenarios](doc/pictures/scenarios.jpg "Warnel Chawpiovs SupportedScenarios")
-This section used to report what heroes/scenarios are supported by the engine, but it is now easier to list what the engine does *not* support yet. I add more cards with every release and the list of unsupported content is quickly shrinking, so if your favorite hero isn't supported yet, come back soon.
 
-As of November 2026, this simulator supports *all* official cards from the game, with the following exceptions:
+As of December 2026, this simulator supports *all* official cards from the game, with the following exceptions:
 
 ### Unsupported content
 * Campaign mode is not supported
@@ -52,14 +52,9 @@ As of November 2026, this simulator supports *all* official cards from the game,
     * The Hood
   * Cycle 6:
     * Mojo Mania
-    * Rogue
   * Cycle 7:
     * Deadpool
-  * Cycle 8:
-    * Iceman
-    * Jubilee
   * Cycle 9:
-    * Black Panther
     * Silk
     * Falcon
     * Trickster Takeover
@@ -68,16 +63,15 @@ As of November 2026, this simulator supports *all* official cards from the game,
     * Wonder Man
     * Hercules
   * Cycle 11:
-    * Fear No Evil
     * Jessica Jones
     * Luke Cage
     * Shadowland
     * Elektra
     * Iron Fist  
 
-The game currently support 56 heroes and 48 scenarios. This represents roughly 70% of all official cards (excluding campaigns) at the time of this writing.
+The game currently support 62 heroes and 55 scenarios. This represents roughly 80% of all official cards (excluding campaigns) at the time of this writing.
 
-There is no tutorial included, and, although the rules are automatically handled by the engine, it will quickly become confusing if you are not already familiar with the original game.
+There is no tutorial included, and, although the rules are automatically handled by the engine, it can be confusing if you are not familiar with the original game.
 
 Rules can be found [here](https://images-cdn.fantasyflightgames.com/filer_public/ab/be/abbef836-d5ef-4241-b2bd-1062df73f367/mvc01_learn_to_play_eng-compressed.pdf). (if broken link, go to [fantasy flight's official page](https://www.fantasyflightgames.com/en/products/marvel-champions-the-card-game/), scroll down to "support/rules" and select "Learn to play"
 
@@ -87,15 +81,16 @@ For all intents and purposes, Warnel Chawpiovs works for a single player using 1
   * 1 Player, 2 heroes: Generally works, with the occasional glitch or game-breaking bug
   * 1 Player, 3 or 4 heroes: Should work but is quite untested
 * Multiplayer Mode:
+  * 2 Players, 1 hero each: Generally works well 
   * The multiplayer mode occasionally runs into desync issues. Those are usually automatically corrected by the game, but if you run into an issue, the host can try and click on the "force sync" option button to force other clients to reload the host's current board state. ![force_resync_image](doc/pictures/resync.png "force resync")
 
  
 ### Current Status of the Nintendo Switch version
-The Switch version requires a hacked console, for example running [Atmosphere](https://github.com/Atmosphere-NX/Atmosphere). The switch port has the same features as the PC version, but it is significantly slower. Without overclocking it can get very slow, in particular if the console is in handheld mode. But because this is a board game, it remains somewhat ok if you don't mind the low FPS. In my opinion the game actually becomes fairly enjoyable if you overclock the console with the excellent [sys_clk](https://github.com/retronx-team/sys-clk)
+The Switch version requires a hacked console, for example running [Atmosphere](https://github.com/Atmosphere-NX/Atmosphere). Without overclocking it can get very slow, in particular if the console is in handheld mode. But because this is a board game, it remains somewhat ok if you don't mind the low FPS. In my opinion the game actually becomes fairly enjoyable if you overclock the console with the excellent [sys_clk](https://github.com/retronx-team/sys-clk)
 
-Playing with more than one hero adds to the CPU load...It works, it just gets significantly slower.
+Playing with more than one hero on Nintendo Switch is not recommended for performance reasons
 
-I have personally seen the multiplayer mode (between a PC - as the host of course - and a Nintendo Switch) working on my local network. So I know this works, but the console has to be overclocked, otherwise it loses its connection eventually. This might be fixable, but if you really wish to test multiplayer on a Switch (I don't currently recommend this, with both the Switch port AND multiplayer being quite rough around the edges), for now please overclock the console.
+Multiplayer between a Switch and PC might work (use Direct IP HOST instead of "Host Room"), but you will need to overclock the Switch to avoid issues. 
 
 ### Linux and Mac Ports
 I do distributes binaries for Mac and Linux, but those are mostly untested. On Linux I check that the game actually runs. I do not have a Mac so I cannot test the MacOS version myself abd it should be considered unsupported.
@@ -127,7 +122,9 @@ Quick Tutorial for the included deck editor:
 [https://www.youtube.com/watch?v=xo86uE3PY2k](https://www.youtube.com/watch?v=xo86uE3PY2k)
 
 ### Hosting a Multiplayer game
-THe host needs to **forward port 7777** on their computer/router. The rest should be semi automated. Make sure the host clicks on "host" before anybody else clicks on "Join", otherwise things start breaking.
+The Host only needs to click on "Host Room" to instantly create a room. Other players need to click on "Join", and should see the room appear in the list.
+
+If "Host Room" doe not work for some reason, you can try "direct IP" connection. The host needs to **forward port 7777** on their computer/router. Other players *should* be able to see a room at that point when clicking on "join", otherwoise they can try to enter the actual IP address of the host.
 
 ## Users: Folder Structure
 The user folder is based on Godot rules. On Windows, it lives in "user_folder"\AppData\Roaming\Godot\app_userdata\WC. On switch, this will most likely be switch/godot/app_userdata/WC/
@@ -146,8 +143,6 @@ Relevant files and subfolders of the user folder are:
 ## Users FAQ and Troubleshooting
 * What is Applet mode on Nintendo Switch and why is the game complaining about it?
   * Godot on the Nintendo Switch requires a lot of resources. The homebrew menu on the Nintendo Switch will run in a constrained environment called "applet mode" if you access it "normally" by pressing on the Album icon. In order to run the homebrew menu in the mode required for Godot games to run, you need to insert a game cartridge in the Switch, and press R while starting the game. This will start the Homebrew menu (instead of running the Switch cartridge) in the appropriate mode for Godot games.
-* Players can't connect to my multiplayer game
-  * Make sure you have forwarded port 7777 on your Router. That is the only strong requirement at the moment.
 * I don't see all Heroes and Scenarios
   * go to options > Gameplay and uncheck "Adventure Mode" if you want to play with all heroes/scenarios without having to unlock them (in Adventure mode you have to win games in order to unlcok more stuff)    
 
@@ -175,7 +170,7 @@ You can see an example of fanmade set and how it's created/activated here: [http
 * **Complete card rules enforcement** capacity, via provided Scripting Engine. (see [doc](doc/script_doc.html))
 * Deck Editor
 * Custom content (Homebrew cards) support
-* Multiplayer Support
+* Cross-platform Multiplayer Support
 
 ## Developers: Source code Structure
 * assets: icons, textures, and fonts for the game
@@ -248,16 +243,16 @@ TLDR: *If you want to help this project but plan on using Generative AI, please 
 
 It would be an understatement to say that I don't like generative AI.
 
-With this being said, I have been convinced to sporadically use AI in this project. This first commit involving AI (Anthropic's Claude) was [here](https://github.com/frwololo/warnel-chawpiovs/commit/ae438fb6debe8a15a054c06160d30fa596de3bd0). From version 1.9.0 onwards, the code for this project technically contains some code that was generated by AI. Specifically, AI has been used in the following areas: 
+With this being said, I have been convinced to start using AI in this project. This first commit involving AI (Anthropic's Claude) was [here](https://github.com/frwololo/warnel-chawpiovs/commit/ae438fb6debe8a15a054c06160d30fa596de3bd0). From version 1.9.0 onwards, the code for this project technically contains some code that was generated by AI. Specifically, AI has been used in the following areas: 
 * to fix bugs in the Multiplayer stack
 * Performance improvements for in-game rendering (caches, etc...)
 * To fix minor bugs (rendering in particular)
 * To generate card script drafts for sets added in version 1.9.0 and above. Specifically for card scripts, AI generates a first draft of the set's json file, which I then test and fix.
 
-As of 11/2026, I estimate that about 3% of the project's code is AI-generated.
+As of 11/2026, I estimate that about 8% of the project's code is AI-generated.
   
 ### What does *not* contain AI generated content in this project:
-Anything not mentioned above, in particular: graphics and sounds. Graphics and sounds in this project (except for the obvious use case of Card images) are either handmade by me, or acquired via royalty-free licenses notably through Humble Bundle. 
+Anything not mentioned above, in particular: graphics and sounds. Graphics and sounds in this project are either handmade by me, or acquired via royalty-free licenses notably through Humble Bundle. ( with the obvious exception case of Card images, which are downloaded automatically at runtime from 3rd party servers)
 
 ## Credits
 
@@ -279,4 +274,5 @@ This is a fan-created work and is not affiliated with, endorsed by, or sponsored
 
 ## License
 
-This software is licensed undel AGPL3.
+The code and card script data is licensed under AGPL3.
+Graphics and Sounds are copyrighted and cannot be distributed in a separate project without permissions from the original authors (which is not necessarily me).

@@ -104,6 +104,29 @@ func preprocess_subject_definition(script: ScriptObject):
 						
 	return script_definition 
 
+#"attachments" subject: keep at most subject_count cards, as boardseek does.
+#It used to return all matching attachments whatever subject_count said
+#(Davos shuffled every tucked Crane Daughter into the encounter deck, not 1).
+#Only when subject_count is written in the script (its default value would
+#limit scripts relying on getting all attachments), and not when the cards
+#are then selected: subject_count is the number of candidates there
+#(Plot Convenience, Jet Belt: subject_count 1 + needs_selection)
+func _limit_attachments_subject_count(script: ScriptObject, subjects: Array, stored_integer: int) -> Array:
+	if !script.script_definition.has(SP.KEY_SUBJECT_COUNT):
+		return subjects
+	if script.get_property(SP.KEY_NEEDS_SELECTION):
+		return subjects
+	var subject_count = script.script_definition[SP.KEY_SUBJECT_COUNT]
+	if str(subject_count) == SP.KEY_SUBJECT_COUNT_V_ALL:
+		return subjects
+	if str(subject_count) == SP.VALUE_RETRIEVE_INTEGER:
+		subject_count = stored_integer
+	else:
+		subject_count = script.retrieve_integer_property(SP.KEY_SUBJECT_COUNT)
+	if subject_count < 0 or subjects.size() <= subject_count:
+		return subjects
+	return subjects.slice(0, subject_count - 1) if subject_count > 0 else []
+
 func get_subjects(script: ScriptObject, _subject_request, _stored_integer : int = 0, run_type = CFInt.RunType.NORMAL, trigger_details :={}) -> Array:
 	var results = []
 	
@@ -197,7 +220,8 @@ func get_subjects(script: ScriptObject, _subject_request, _stored_integer : int 
 					var subjects_array = potential_host.attachments
 					for c in subjects_array:
 						if SP.check_validity(c, script.script_definition, "attachment", owner):
-							results.append(c)				 	
+							results.append(c)
+			results = _limit_attachments_subject_count(script, results, _stored_integer)
 		SP.KEY_SUBJECT_V_CARDS_PLAYED_THIS_PHASE:
 			var subjects_array = gameData.get_cards_played_this_phase()
 			for c in subjects_array:

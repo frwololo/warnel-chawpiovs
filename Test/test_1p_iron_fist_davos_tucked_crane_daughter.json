@@ -1,8 +1,6 @@
 {
 	"_comments": "Davos: 'When Davos would take any amount of damage, shuffle a tucked Crane Daughter from under Davos into the encounter deck instead.' The tucked Crane Daughters (inactive attachments) were not found by boardseek: now the attachments of Davos. Iron Fist attacks Davos: no damage, 1 Crane Daughter shuffled into the encounter deck, 1 left under him",
 	"test_conditions": {
-		"bug_type": "card_json",
-		"_comments": "card_json bug indicates the issue was found to be in the card json, not in the engine",
 		"ignore_order": [
 			"deck_villain"
 		]

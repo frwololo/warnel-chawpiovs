@@ -330,8 +330,12 @@ func _compute_targets(card_h: float, rows: int, per_row: int, avail_width: float
 			var t = 0.0 if in_row == 1 else (float(i) / (in_row - 1)) * 2.0 - 1.0
 			var horizontal = index < _card_horizontal.size() and _card_horizontal[index]
 			var fan_rotation = t * step_deg * (in_row - 1) / 2.0
+			#a horizontal card has its center where a card of the place
+			#would have its center (turned around its bottom center)
+			var shift = _horizontal_shift(card_h, fan_rotation) if horizontal else Vector2.ZERO
 			targets.append({
-				"pos": Vector2(i * spacing, row * row_h + t * t * card_h * arc_height_ratio),
+				"pos": Vector2(i * spacing, row * row_h + t * t * card_h * arc_height_ratio) + shift,
+				"shift": shift,
 				#a horizontal card turns around its center, the others
 				#around their bottom center (the fan)
 				"rotation": fan_rotation + (90.0 if horizontal else 0.0),
@@ -552,12 +556,23 @@ func _kiosk_slot(index: int, card) -> Dictionary:
 	var rotation = target["fan_rotation"] + (90.0 if horizontal else 0.0)
 	var pivot: Vector2 = center if horizontal else Vector2(size.x / 2.0, size.y)
 	var angle = deg2rad(rotation)
+	#the place as laid out for a card that is not horizontal
+	var place_pos: Vector2 = target["pos"] - target["shift"]
+	if horizontal:
+		place_pos += _horizontal_shift(size.y, target["fan_rotation"])
 	#same picture on screen with the center as pivot
 	return {
-		"pos": target["pos"] + (pivot - center) - (pivot - center).rotated(angle),
+		"pos": place_pos + (pivot - center) - (pivot - center).rotated(angle),
 		"rotation": rotation,
 		"size": size,
 	}
+
+#a horizontal card turns around its center, the others around their bottom
+#center: how much a horizontal card moves to have the center of a card of
+#its place, at the place's fan angle
+func _horizontal_shift(card_h: float, fan_rotation: float) -> Vector2:
+	var angle = deg2rad(fan_rotation)
+	return Vector2(card_h / 2.0 * sin(angle), card_h / 2.0 * (1.0 - cos(angle)))
 
 func _is_card_horizontal(card) -> bool:
 	var index = _card_nodes.find(card)

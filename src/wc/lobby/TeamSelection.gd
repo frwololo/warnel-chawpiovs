@@ -665,14 +665,16 @@ func _load_modulars(scenario_id):
 	if _modulars_init_done:
 		return
 	var grid:GridContainer = get_node("%ModularGrid")
-	var modular_sets = cfc.modular_encounters.keys()
+	#in adventure mode, only those of the boxes with an unlocked villain
+	var modular_sets = ScenarioDeckData.get_unlocked_modulars()
 	#in the order of their names, as the buttons show them
 	modular_sets.sort_custom(self, "_modular_name_sort")
 	var sets_per_column = 20
 	var columns = modular_sets.size()/sets_per_column
 	if modular_sets.size() % sets_per_column:
 		columns+=1
-	grid.columns = columns
+	#a grid has at least one column (no modular set unlocked yet)
+	grid.columns = max(columns, 1)
 	for modular_set in modular_sets:			
 		var new_modular = modularSelect.instance()		
 		grid.add_child(new_modular)	

@@ -946,6 +946,40 @@ static func get_unlocked_scenarios():
 	
 	return unlocked_scenarios_ids
 
+#modular sets that can be chosen: in adventure mode, the modular sets of the
+#boxes with at least one unlocked villain (the cards of a box are the cards
+#of a SetDefinition_<box>.json file: their box_name, which is also their
+#pack_code), and the modular sets recommended by the unlocked scenarios
+#(some come from another box: Legions of Hydra for Attack on Mount Athena)
+static func get_unlocked_modulars():
+	if !cfc.is_adventure_mode():
+		return cfc.modular_encounters.keys()
+
+	var unlocked_boxes = {}
+	var recommended = {}
+	for scenario_id in get_unlocked_scenarios():
+		for modular_id in get_array_data(scenario_id, "modular_default"):
+			recommended[str(modular_id).to_lower()] = true
+		var villain = get_first_villain_from_scheme(scenario_id)
+		if villain:
+			unlocked_boxes[villain.get("box_name", "")] = true
+		else:
+			#no villain found: the box of the scenario's main scheme
+			var scheme = cfc.get_card_by_id(scenario_id)
+			if scheme:
+				unlocked_boxes[scheme.get("box_name", "")] = true
+
+	var result = []
+	for modular_id in cfc.modular_encounters:
+		if recommended.has(modular_id):
+			result.append(modular_id)
+			continue
+		for card_data in cfc.modular_encounters[modular_id]:
+			if unlocked_boxes.has(card_data.get("box_name", "")):
+				result.append(modular_id)
+				break
+	return result
+
 static func get_locked_scenarios():
 	var unlocked_scenarios = get_unlocked_scenarios()
 

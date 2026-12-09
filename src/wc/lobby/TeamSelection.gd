@@ -834,6 +834,10 @@ var _modular_preview_id = ""
 func show_modular_preview(modular_id):
 	if !modular_selection.visible:
 		return
+	#already shown (e.g. the mouse is on the set and its button gets the
+	#focus): unchanged, a running showcase of its cards goes on
+	if _modular_preview and _modular_preview.visible and _modular_preview_id == modular_id:
+		return
 	var cards_data = cfc.modular_encounters.get(modular_id, [])
 	if !cards_data:
 		hide_modular_preview()
@@ -842,6 +846,8 @@ func show_modular_preview(modular_id):
 		_modular_preview = CARD_FAN_DISPLAY.instance()
 		_modular_preview.interactive = false
 		_modular_preview.max_rows = MODULAR_PREVIEW_MAX_ROWS
+		#the same set shown for a while: its cards are showcased one by one
+		_modular_preview.kiosk_delay = MODULAR_PREVIEW_KIOSK_DELAY
 		_modular_preview.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		#above the modular selection. Not in MainMenu: it is a
 		#MarginContainer, it would stretch the preview to the whole screen
@@ -876,6 +882,8 @@ func hide_modular_preview(modular_id = ""):
 const MODULAR_PREVIEW_SCREEN_RATIO := Vector2(0.4, 0.5)
 #rows of cards in the preview (0: as many as gives the largest cards)
 const MODULAR_PREVIEW_MAX_ROWS := 1
+#seconds on the same set before its cards are showcased one by one (0: never)
+const MODULAR_PREVIEW_KIOSK_DELAY := 2.0
 const MODULAR_PREVIEW_MARGIN := 10.0
 
 func _place_modular_preview():

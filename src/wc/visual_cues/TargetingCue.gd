@@ -121,7 +121,6 @@ func _new_arrow(card):
 	add_child(arrow)
 	#TargetingArrow draws from its owner_object (set to its parent in _ready)
 	arrow.owner_object = card
-	arrow.z_index_owner_object = card
 	#nothing to target here: no highlights, no area detection
 	arrow.set_valid_targets([])
 	arrow.is_targeting = true

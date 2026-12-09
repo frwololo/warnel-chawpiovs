@@ -1,7 +1,8 @@
-[gd_scene load_steps=4 format=2]
+[gd_scene load_steps=5 format=2]
 
 [ext_resource path="res://src/wc/board/StackEventDisplay.gd" type="Script" id=1]
 [ext_resource path="res://assets/card_backs/generic_back.png" type="Texture" id=2]
+[ext_resource path="res://src/wc/board/TooltipAboveOverlays.gd" type="Script" id=3]
 
 [sub_resource type="Theme" id=1]
 
@@ -81,6 +82,7 @@ margin_top = 223.0
 margin_right = 200.0
 margin_bottom = 247.0
 text = "Don't show this tip again"
+script = ExtResource( 3 )
 
 [node name="OKButton" type="Button" parent="Control/VBoxContainer/VBoxContainer"]
 unique_name_in_owner = true

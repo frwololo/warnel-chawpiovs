@@ -20,7 +20,6 @@ var is_targeting := false
 var target_object : Node = null
 # Stores a reference to the Card that is hosting this node
 onready var owner_object = get_parent()
-onready var z_index_owner_object = get_parent()
 onready var label = $PanelContainer/Label
 var is_optional = true
 
@@ -33,6 +32,11 @@ var display_mode = DISPLAY_MODE.NORMAL
 
 func set_display_mode(mode):
 	display_mode = mode
+	if display_mode == DISPLAY_MODE.SHADOW:
+		#the arrows of a stack display: above all the cards but the ones
+		#they point to (see CFConst.Z_INDEX_STACK_DISPLAY_ARROWS)
+		z_as_relative = false
+		z_index = CFConst.Z_INDEX_STACK_DISPLAY_ARROWS
 
 var valid_targets: Array = []
 var _stored_destination = null
@@ -113,27 +117,6 @@ func _process(_delta: float) -> void:
 					self.visible = false
 					return
 			
-			var min_z_index = CFConst.Z_INDEX_BOARD_CARDS_ABOVE
-			var owner_z_index = CFConst.Z_INDEX_ANNOUNCER
-			if z_index_owner_object and is_instance_valid(z_index_owner_object) and "z_index" in z_index_owner_object:
-				owner_z_index = z_index_owner_object.z_index
-			
-			var base_index = min(owner_z_index, min_z_index)
-				
-			self.z_as_relative = false
-			self.z_index = base_index - 1
-
-			if _stored_destination and is_instance_valid(_stored_destination):
-				if "z_index" in _stored_destination:
-					_stored_destination.z_as_relative = false
-					_stored_destination.z_index = base_index
-				else:
-					var parent = _stored_destination.get_parent()
-					if parent and  "z_index" in parent:
-						parent.z_index = base_index
-
-			$Highlight.z_as_relative = false
-			$Highlight.z_index = self.z_index -1
 			var modulate_modification = 1 + _delta * _modulate_direction
 			var the_max = $Highlight.modulate.r
 			if $Highlight.modulate.g > the_max:

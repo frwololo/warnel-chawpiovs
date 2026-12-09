@@ -3533,6 +3533,37 @@ func die(script):
 	#scripting_bus.emit_signal("card_defeated", self, trigger_details)			
 	return CFConst.ReturnCode.OK		
 
+#the objects (stack displays) that raised this card above their arrows:
+#see raise_above_overlays
+var _raised_above_overlays := {}
+
+#a stack display points to this card with an arrow: the card is drawn above
+#the arrows (CFConst.Z_INDEX_STACK_DISPLAY_SUBJECTS) until the display
+#lowers it (raised false), whatever its state
+func raise_above_overlays(requester, raised: bool) -> void:
+	if raised:
+		_raised_above_overlays[requester] = true
+	else:
+		# warning-ignore:return_value_discarded
+		_raised_above_overlays.erase(requester)
+	_apply_raised_above_overlays()
+	#a card sleeping in its pile: its state sets its z_index back
+	wake_processing()
+
+func _apply_raised_above_overlays() -> void:
+	for requester in _raised_above_overlays.keys():
+		if !is_instance_valid(requester):
+			# warning-ignore:return_value_discarded
+			_raised_above_overlays.erase(requester)
+	if _raised_above_overlays:
+		z_as_relative = false
+		z_index = CFConst.Z_INDEX_STACK_DISPLAY_SUBJECTS
+	elif !z_as_relative:
+		#back to its state's z_index (set again when the state is processed:
+		#the z_index is in the state signature)
+		z_as_relative = true
+		_state_signature = null
+
 var _cached_state = -1
 #The core state machine applies the whole state every frame. For cards in a
 #pile or idle on the board, it is skipped (with the shadow) while nothing it
@@ -3595,6 +3626,9 @@ func _process_card_state() -> void:
 
 	_cached_state = state	
 	._process_card_state()
+	#the states set the card's z_index: a raised card stays raised
+	if _raised_above_overlays:
+		_apply_raised_above_overlays()
 
 	#TODO bug?
 	#sometimes the card reports being "faceup" while actually showing the back

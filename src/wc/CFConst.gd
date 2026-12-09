@@ -292,6 +292,12 @@ const Z_INDEX_TOP_MENU := 2000
 const Z_INDEX_BOARD_CARDS_ABOVE := 100
 const Z_INDEX_BOARD_CARDS_NORMAL := 0
 const Z_INDEX_ANNOUNCER := 1000
+#a stack display (StackEventDisplay, at Z_INDEX_ANNOUNCER) draws its arrows
+#above all the cards, except their subjects: the cards they point to are
+#raised above the arrows while the display is up (raise_above_overlays).
+#Modal menus (in the top menu, Z_INDEX_TOP_MENU) are above them anyway
+const Z_INDEX_STACK_DISPLAY_ARROWS := Z_INDEX_ANNOUNCER - 1
+const Z_INDEX_STACK_DISPLAY_SUBJECTS := Z_INDEX_ANNOUNCER
 const Z_INDEX_HAND_CARDS_NORMAL :=200
 	
 #signals that will be sent only if cards register for them

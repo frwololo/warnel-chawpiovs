@@ -30,6 +30,8 @@ var initialized = false
 var text_loaded = ""
 var arrows_initialized = false
 var arrows := []
+#the cards the arrows point to, raised above them (raise_above_overlays)
+var _raised_subjects := []
 var rect_size = Vector2(200, 200)
 var rect_position = Vector2(0, 0)
 var target_position = Vector2(0,0)
@@ -153,6 +155,7 @@ func force_close():
 		container.remove_child(arrow)
 		arrow.queue_free()
 	arrows = []
+	_lower_arrow_subjects()
 	scripting_bus.emit_signal("stack_event_display_finished", {"object" : self, "event": stack_event})
 
 
@@ -203,7 +206,6 @@ func show_arrows():
 	rect_size = control.rect_size
 	rect_position = control.rect_position		
 	self.visible = true
-	self.z_index = CFConst.Z_INDEX_BOARD_CARDS_ABOVE
 	
 	arrows_initialized = true	
 
@@ -233,6 +235,21 @@ func init_one_arrow(object, color):
 	owner_arrow.set_destination(object)
 	owner_arrow.show_me()
 	arrows.append(owner_arrow)
+	#a card pointed to is drawn above the arrows (other subjects, modal
+	#menus, are in the top menu: above them already)
+	if is_instance_valid(object) and object.has_method("raise_above_overlays"):
+		object.raise_above_overlays(self, true)
+		_raised_subjects.append(object)
+
+#the cards raised above the arrows go back to their level
+func _lower_arrow_subjects():
+	for subject in _raised_subjects:
+		if is_instance_valid(subject):
+			subject.raise_above_overlays(self, false)
+	_raised_subjects = []
+
+func _exit_tree():
+	_lower_arrow_subjects()
 
 
 func card_image_download_complete(card_id):
@@ -624,7 +641,6 @@ func _display_ok_button():
 		separator = "/"
 	ok_checkbox.hint_tooltip = tooltip
 	
-	z_index = 0
 	ok_button.icon = gamepadHandler.get_icon_for_action("ui_cancel")
 	
 	ok_button.grab_focus()

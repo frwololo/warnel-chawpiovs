@@ -1,0 +1,159 @@
+{
+	"_comments": "Redirection Mastery: not an exact defense. Rhino (ATK 2, Hydra Mercenary as boost: +1) attacks with 3, Iron Fist (DEF 2) defends: 1 damage, no response",
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Iron Fist"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Rhino - 1"
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Advance #01186"
+				},			
+				{
+					"card": "Hydra Mercenary"
+				},
+
+				{
+					"card": "Hydra Mercenary"
+				},				
+			],
+			"schemes": [
+				{
+					"card": "01097b"
+				}
+			],
+			"identity1": [
+				{
+					"card": "Iron Fist #64001a"
+				}
+			],
+			"deck1": [
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				}
+			],
+			"upgrade_support1": [
+				{
+					"card": "Redirection Mastery"
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "next_phase",
+			"value": "1"
+		},
+		{
+			"type": "select",
+			"value": [
+				"Iron Fist #64001a"
+			],
+			"_comments": "Iron Fist defends"
+		},
+		{
+			"type": "other",
+			"value": "wait_for_player_turn"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Iron Fist"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Rhino - 1",
+					"tokens": {
+						"damage": 0
+					}
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Advance #01186"
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b"
+				}
+			],
+			"identity1": [
+				{
+					"card": "Iron Fist #64001a",
+					"tokens": {
+						"damage": 1
+					}
+				}
+			],
+			"deck1": [
+				{
+					"card": "Energy"
+				}
+			],
+			"discard_villain": [
+				{
+					"card": "Hydra Mercenary"
+				}
+			],
+			"enemies1": [
+				{
+					"card": "Hydra Mercenary"
+				}
+			],
+			"upgrade_support1": [
+				{
+					"card": "Redirection Mastery"
+				}
+			],
+			"hand1": [
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				}
+			]
+		}
+	}
+}

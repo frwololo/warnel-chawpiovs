@@ -3656,10 +3656,20 @@ func check_play_costs(params:Dictionary = {}, _debug = false) -> Color:
 #the card's controller's, i.e. its host's (an attachment on the villain: 0,
 #no zone at all, the cost could never be paid; on a minion engaged with
 #another hero: that hero's)
+#Same for a player card any player may use (_authority_override, Thunder
+#Dojo: "Any player may trigger this ability"): it runs for the hero using it
+#(its alter-ego form for the constraints, its discard pile and deck), not
+#for the card's controller
 func _add_encounter_action_hero(trigger_details: Dictionary, hero_id: int):
-	if !hero_id or !is_encounter():
+	if !hero_id:
 		return
-	trigger_details["override_controller_id"] = hero_id
+	if is_encounter():
+		trigger_details["override_controller_id"] = hero_id
+		return
+	var controller_id = get_controller_hero_id()
+	if controller_id > 0 and controller_id != hero_id \
+			and cfc.set_scripts.get(canonical_id, {}).has("_authority_override"):
+		trigger_details["override_controller_id"] = hero_id
 
 #names of the "manual" actions of this card that hero_id can pay for right
 #now (e.g. ["attack", "Change Form"] for an identity). A card with a single
@@ -4162,7 +4172,31 @@ func pay_regular_cost_replacement(script, trigger_details) -> Dictionary:
 	for v in resource_container_names:
 		for h in hero_ids:
 			resource_containers.append(v + str(h) )
-			
+
+	#cards in another player's hand that can be spent for this player (The
+	#Defenders: "can be spent for another player whose identity has the
+	#Defender trait"). Their "_spendable_for_other_players" func is checked
+	#against the paying identity. Their hand is added, but only those cards
+	#can be picked there (filter_state_index below)
+	var shared_resources_hands = []
+	var paying_identity = gameData.get_identity_card(owner_hero_id)
+	if paying_identity:
+		for i in gameData.get_team_size():
+			var other_id = i + 1
+			if other_id in hero_ids:
+				continue
+			var other_hand = cfc.NMAP.get("hand" + str(other_id), null)
+			if !other_hand:
+				continue
+			for card in other_hand.get_all_cards():
+				var shared = cfc.set_scripts.get(card.canonical_id, {}).get("_spendable_for_other_players", {})
+				if !shared:
+					continue
+				if cfc.ov_utils.dummy_func_name_run(paying_identity, card, shared.get("func_name", ""), shared.get("func_params", {})):
+					shared_resources_hands.append("hand" + str(other_id))
+					break
+	resource_containers += shared_resources_hands
+
 	var result  ={
 				"name": "pay_as_resource",
 				"is_cost": true,
@@ -4177,7 +4211,15 @@ func pay_regular_cost_replacement(script, trigger_details) -> Dictionary:
 				"selection_what_to_count": "get_resource_value_as_int",
 				"selection_additional_constraints": selection_additional_constraints,
 				"src_container": resource_containers
-			}		
+			}
+	if shared_resources_hands:
+		result["filter_state_index"] = [
+			{"filter_same_controller": true},
+			{"filter_func": {
+				"func_name": "has_printed_script",
+				"func_params": {"subject": "trigger", "trigger_name": "_spendable_for_other_players"}
+			}}
+		]
 
 	var alternative_payment = retrieve_scripts(script_definition["name"] + "_alternative")
 	if alternative_payment:
@@ -5150,7 +5192,10 @@ func get_trigger_details_property(params, script:ScriptObject= null) -> int:
 
 	var value = trigger_details.get(property, null)
 	if expected_value == null:
-		return value
+		#missing (total_attack of an attack that isn't an enemy attack): 0
+		if typeof(value) in [TYPE_INT, TYPE_REAL, TYPE_BOOL]:
+			return int(value)
+		return 0
 	
 	if value == expected_value:
 		return 1

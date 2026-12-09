@@ -1554,6 +1554,11 @@ func receive_damage(script: ScriptTask) -> int:
 		#enemy attacks do not use the context window (TODO can we migrate to it?), 
 		#so we have to call attack_finished here
 		if ("enemy_attack" in tags):
+			#the attack's value before the defense (Redirection Mastery:
+			#"exactly defend", the attack equals the defender's DEF)
+			var total_attack = null
+			if is_instance_valid(attacker) and attacker.activity_script:
+				total_attack = attacker.activity_script.get_property("attack_details", {}).get("total_attack", null)
 			var details = {
 				"attacks": [
 					{
@@ -1562,6 +1567,7 @@ func receive_damage(script: ScriptTask) -> int:
 						"damage": damage_happened,
 						"tags": tags,
 						"lethal": lethal,						
+						"total_attack": total_attack,
 					}
 				],
 				"script_history": [
@@ -1650,6 +1656,8 @@ func attack_finished( details)-> int:
 		var target_data = attacker_data[target]
 		for key in ["actual_source", "secondary_source"]:
 			target_data[key] = attack.get(key, "")				
+		if attack.get("total_attack", null) != null:
+			target_data["total_attack"] = attack["total_attack"]
 		target_data["damage"] += attack["damage"]
 		target_data["lethal"] = attack.get("lethal", false)
 		target_data["tags"] = WCUtils.merge_array(target_data["tags"], attack["tags"])
@@ -1669,6 +1677,8 @@ func attack_finished( details)-> int:
 			
 			for key in ["actual_source", "secondary_source"]:
 				signal_details[key] = attack_details[key]
+			if attack_details.has("total_attack"):
+				signal_details["total_attack"] = attack_details["total_attack"]
 			
 			scripting_bus.emit_signal_on_stack("attack_happened",  attacker,  signal_details)			
 				
@@ -4338,6 +4348,12 @@ static func script_constraints(subject, params, script = null) -> int:
 
 	var this_card = subject
 	var my_hero_id = this_card.get_controller_hero_id()
+	#a card used by another hero than its controller (an encounter card's
+	#action, _authority_override): that hero's form, phase...
+	if script and typeof(script) == TYPE_OBJECT and "trigger_details" in script:
+		var override_hero_id = cfc.ov_utils.script_override_hero_id(script.trigger_details)
+		if override_hero_id:
+			my_hero_id = override_hero_id
 	if !my_hero_id:
 		#trying to activate on a villain card
 		my_hero_id = gameData.get_current_local_hero_id()

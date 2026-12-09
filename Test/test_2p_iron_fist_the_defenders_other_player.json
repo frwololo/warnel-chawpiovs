@@ -1,0 +1,215 @@
+{
+	"_comments": "The Defenders: '... and can be spent for another player whose identity has the Defender trait.' Iron Fist has it in hand with 3 Defender characters (Iron Fist, Luke Cage, Misty Knight): Luke Cage (Defender) spends it to play the Jessica Jones ally (cost 3)",
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Iron Fist"
+				}
+			},
+			{
+				"herodeckdata": {
+					"hero": "Luke Cage"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Rhino - 1"
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Hydra Mercenary"
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b"
+				}
+			],
+			"identity1": [
+				{
+					"card": "Iron Fist #64001a"
+				}
+			],
+			"deck1": [
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				}
+			],
+			"allies1": [
+				{
+					"card": "Luke Cage #64022"
+				},
+				{
+					"card": "Misty Knight #62013"
+				}
+			],
+			"hand1": [
+				{
+					"card": "The Defenders #64033"
+				},
+				{
+					"card": "Energy"
+				}
+			],
+			"identity2": [
+				{
+					"card": "Luke Cage #62001a"
+				}
+			],
+			"deck2": [
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				}
+			],
+			"hand2": [
+				{
+					"card": "Jessica Jones #62002"
+				},
+				{
+					"card": "Energy"
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "play",
+			"value": "Jessica Jones #62002",
+			"hero": 2
+		},
+		{
+			"type": "select",
+			"value": [
+				"The Defenders #64033"
+			],
+			"hero": 2
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Iron Fist"
+				}
+			},
+			{
+				"herodeckdata": {
+					"hero": "Luke Cage"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Rhino - 1"
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Hydra Mercenary"
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b"
+				}
+			],
+			"identity1": [
+				{
+					"card": "Iron Fist #64001a"
+				}
+			],
+			"deck1": [
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				}
+			],
+			"allies1": [
+				{
+					"card": "Luke Cage #64022"
+				},
+				{
+					"card": "Misty Knight #62013"
+				}
+			],
+			"hand1": [
+				{
+					"card": "Energy"
+				}
+			],
+			"discard1": [
+				{
+					"card": "The Defenders #64033"
+				}
+			],
+			"identity2": [
+				{
+					"card": "Luke Cage #62001a"
+				}
+			],
+			"deck2": [
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				}
+			],
+			"hand2": [
+				{
+					"card": "Energy"
+				}
+			],
+			"allies2": [
+				{
+					"card": "Jessica Jones #62002"
+				}
+			]
+		}
+	}
+}

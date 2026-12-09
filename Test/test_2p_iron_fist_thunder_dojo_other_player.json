@@ -1,0 +1,208 @@
+{
+	"_comments": "Thunder Dojo: 'Alter-Ego Action: Exhaust this card -> shuffle up to 2 Attack events from your discard pile into your deck. Any player may trigger this ability.' Iron Fist (hero form) controls it, Luke Cage (alter-ego) triggers it: his 2 Attack events go from his discard pile into his deck",
+	"test_conditions": {
+		"ignore_order": [
+			"deck2"
+		]
+	},
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Iron Fist"
+				}
+			},
+			{
+				"herodeckdata": {
+					"hero": "Luke Cage"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Rhino - 1"
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Hydra Mercenary"
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b"
+				}
+			],
+			"identity1": [
+				{
+					"card": "Iron Fist #64001a"
+				}
+			],
+			"deck1": [
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				}
+			],
+			"upgrade_support1": [
+				{
+					"card": "Thunder Dojo"
+				}
+			],
+			"identity2": [
+				{
+					"card": "Luke Cage #62001b"
+				}
+			],
+			"deck2": [
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				}
+			],
+			"discard2": [
+				{
+					"card": "Knuckle Sandwich"
+				},
+				{
+					"card": "Size Advantage"
+				},
+				{
+					"card": "Energy"
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "activate",
+			"value": "Thunder Dojo",
+			"hero": 2
+		},
+		{
+			"type": "select",
+			"value": [
+				"Knuckle Sandwich",
+				"Size Advantage"
+			],
+			"hero": 2
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Iron Fist"
+				}
+			},
+			{
+				"herodeckdata": {
+					"hero": "Luke Cage"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Rhino - 1"
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Hydra Mercenary"
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b"
+				}
+			],
+			"identity1": [
+				{
+					"card": "Iron Fist #64001a"
+				}
+			],
+			"deck1": [
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				}
+			],
+			"upgrade_support1": [
+				{
+					"card": "Thunder Dojo",
+					"exhausted": true
+				}
+			],
+			"identity2": [
+				{
+					"card": "Luke Cage #62001b"
+				}
+			],
+			"deck2": [
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Knuckle Sandwich"
+				},
+				{
+					"card": "Size Advantage"
+				}
+			],
+			"discard2": [
+				{
+					"card": "Energy"
+				}
+			]
+		}
+	}
+}

@@ -2455,13 +2455,52 @@
 		"do_crisis": {
 			"all": [
 				{
+					"name": "constraints",
+					"is_cost": true,
+					"constraints": [
+						{
+							"func_name": "count_cards",
+							"func_params": {
+								"subject": "boardseek",
+								"subject_count": "all",
+								"filter_state_seek": [
+									{
+										"filter_properties": {
+											"type_code": "side_scheme"
+										},
+										"filter_func": {
+											"func_name": "has_printed_script",
+											"func_params": {
+												"subject": "trigger",
+												"trigger_name": "reveal"
+											}
+										}
+									}
+								]
+							}
+						}
+					],
+					"_comments": "at least one side scheme in play has a When Revealed ability, otherwise the else: 2 threat on each scheme"
+				},
+				{
 					"name": "execute_scripts",
 					"subject": "boardseek",
 					"subject_count": "all",
 					"exec_trigger": "reveal",
 					"is_cost": true,
 					"filter_state_seek": [
-						"side_scheme"
+						{
+							"filter_properties": {
+								"type_code": "side_scheme"
+							},
+							"filter_func": {
+								"func_name": "has_printed_script",
+								"func_params": {
+									"subject": "trigger",
+									"trigger_name": "reveal"
+								}
+							}
+						}
 					],
 					"delayed": true
 				},
@@ -2477,7 +2516,7 @@
 				}
 			]
 		},
-		"_comments": "TODO execute_scripts on side schemes without When Revealed should count as not resolved"
+		"_comments": "side schemes without a When Revealed ability (has_printed_script reveal) are left out: none left counts as no When Revealed resolved"
 	},
 	"Back-Alley Enclave": {
 		"_surge": {},

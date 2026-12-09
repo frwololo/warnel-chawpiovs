@@ -2250,21 +2250,60 @@
 		"reveal": {
 			"all": [
 				{
+					"name": "save_variable",
+					"var_name": "my_was_stunned",
+					"var_type": "int",
+					"value": {
+						"func_name": "is_stunned",
+						"func_params": {
+							"subject": "my_identity"
+						}
+					}
+				},
+				{
 					"name": "mod_tokens",
 					"token_name": "stunned",
 					"modification": 1,
-					"subject": "my_identity",
-					"is_cost": true
+					"subject": "my_identity"
 				},
 				{
-					"name": "deal_damage",
-					"amount": 2,
-					"subject": "my_identity",
-					"is_else": true
+					"name": "if",
+					"func_name": "get_subject_int_variable",
+					"func_params": {
+						"subject": "self",
+						"variable": "my_was_stunned"
+					},
+					"then": [
+						{
+							"name": "deal_damage",
+							"amount": 2,
+							"subject": "my_identity"
+						}
+					],
+					"else": [
+						{
+							"name": "if",
+							"func_name": "!is_stunned",
+							"func_params": {
+								"subject": "my_identity"
+							},
+							"then": [
+								{
+									"name": "deal_damage",
+									"amount": 2,
+									"subject": "my_identity"
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "forget_variable",
+					"var_name": "my_was_stunned"
 				}
 			]
 		},
-		"_comments": "TODO 'Otherwise' should apply when stun is prevented (steady/stalwart); is_cost approximation"
+		"_comments": "Otherwise: the stun didn't make you stunned (already stunned, stalwart, or steady with no stunned status card yet): 2 damage"
 	},
 	"Wiccan": {
 		"incite": {

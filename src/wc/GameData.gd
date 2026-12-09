@@ -3548,10 +3548,16 @@ func can_hero_play_this_ability(hero_index, card, trigger := "") -> bool:
 		return true
 
 	#more complex handling of authority for some cards that define additional filters
-	var authority_scripts = card.get_potential_scripts("_authority_override") 
-	if authority_scripts:
+	#written as {"func_name", "func_params"} (Support Staff, Danger Room,
+	#Thunder Dojo...): get_potential_scripts looks for state keys ("board",
+	#"all") in it, found none, and the override never applied
+	var authority_scripts = card.retrieve_scripts("_authority_override")
+	if authority_scripts and !authority_scripts.has("func_name"):
+		authority_scripts = card.get_potential_scripts("_authority_override")
+	if authority_scripts and typeof(authority_scripts) == TYPE_DICTIONARY \
+			and authority_scripts.has("func_name"):
 		var func_name = authority_scripts["func_name"]
-		var func_params = authority_scripts["func_params"]
+		var func_params = authority_scripts.get("func_params", {})
 				
 		var check = cfc.ov_utils.dummy_func_name_run(hero_card, card, func_name, func_params)
 		return check

@@ -1881,7 +1881,227 @@
 		}
 	},
 	"Blackout": {
-		"TODO": "metagame card (spaces printed on the card)"
+		"card_moved_to_board": {
+			"trigger": "self",
+			"board": [
+				{
+					"name": "mod_tokens",
+					"token_name": "energy",
+					"modification": 2,
+					"set_to_mod": true,
+					"subject": "self"
+				},
+				{
+					"name": "mod_tokens",
+					"token_name": "mental",
+					"modification": 2,
+					"set_to_mod": true,
+					"subject": "self"
+				},
+				{
+					"name": "mod_tokens",
+					"token_name": "physical",
+					"modification": 2,
+					"set_to_mod": true,
+					"subject": "self"
+				}
+			],
+			"_comments": "the spaces printed on the card: one token per resource type"
+		},
+		"manual": {
+			"board": {
+				"Spend a [energy] resource": [
+					{
+						"name": "constraints",
+						"is_cost": true,
+						"tags": [
+							"hero_action"
+						]
+					},
+					{
+						"name": "pay_cost",
+						"cost": {
+							"energy": 1
+						},
+						"is_cost": true
+					},
+					{
+						"name": "mod_tokens",
+						"token_name": "energy",
+						"modification": -1,
+						"subject": "self",
+						"is_cost": true
+					},
+					{
+						"name": "remove_threat",
+						"amount": 1,
+						"subject": "a_scheme",
+						"_comments": "move 1 threat from a scheme to the space (not a thwart)"
+					},
+					{
+						"name": "if",
+						"func_name": "count_tokens==0",
+						"func_params": {
+							"subject": "self",
+							"token_name": "energy",
+							"plus": {
+								"func_name": "count_tokens",
+								"func_params": {
+									"subject": "self",
+									"token_name": "mental",
+									"plus": {
+										"func_name": "count_tokens",
+										"func_params": {
+											"subject": "self",
+											"token_name": "physical"
+										}
+									}
+								}
+							}
+						},
+						"then": [
+							{
+								"name": "mod_tokens",
+								"token_name": "confused",
+								"modification": 1,
+								"subject": "villain"
+							},
+							{
+								"name": "discard",
+								"subject": "self"
+							}
+						]
+					}
+				],
+				"Spend a [mental] resource": [
+					{
+						"name": "constraints",
+						"is_cost": true,
+						"tags": [
+							"hero_action"
+						]
+					},
+					{
+						"name": "pay_cost",
+						"cost": {
+							"mental": 1
+						},
+						"is_cost": true
+					},
+					{
+						"name": "mod_tokens",
+						"token_name": "mental",
+						"modification": -1,
+						"subject": "self",
+						"is_cost": true
+					},
+					{
+						"name": "remove_threat",
+						"amount": 1,
+						"subject": "a_scheme",
+						"_comments": "move 1 threat from a scheme to the space (not a thwart)"
+					},
+					{
+						"name": "if",
+						"func_name": "count_tokens==0",
+						"func_params": {
+							"subject": "self",
+							"token_name": "energy",
+							"plus": {
+								"func_name": "count_tokens",
+								"func_params": {
+									"subject": "self",
+									"token_name": "mental",
+									"plus": {
+										"func_name": "count_tokens",
+										"func_params": {
+											"subject": "self",
+											"token_name": "physical"
+										}
+									}
+								}
+							}
+						},
+						"then": [
+							{
+								"name": "mod_tokens",
+								"token_name": "confused",
+								"modification": 1,
+								"subject": "villain"
+							},
+							{
+								"name": "discard",
+								"subject": "self"
+							}
+						]
+					}
+				],
+				"Spend a [physical] resource": [
+					{
+						"name": "constraints",
+						"is_cost": true,
+						"tags": [
+							"hero_action"
+						]
+					},
+					{
+						"name": "pay_cost",
+						"cost": {
+							"physical": 1
+						},
+						"is_cost": true
+					},
+					{
+						"name": "mod_tokens",
+						"token_name": "physical",
+						"modification": -1,
+						"subject": "self",
+						"is_cost": true
+					},
+					{
+						"name": "remove_threat",
+						"amount": 1,
+						"subject": "a_scheme",
+						"_comments": "move 1 threat from a scheme to the space (not a thwart)"
+					},
+					{
+						"name": "if",
+						"func_name": "count_tokens==0",
+						"func_params": {
+							"subject": "self",
+							"token_name": "energy",
+							"plus": {
+								"func_name": "count_tokens",
+								"func_params": {
+									"subject": "self",
+									"token_name": "mental",
+									"plus": {
+										"func_name": "count_tokens",
+										"func_params": {
+											"subject": "self",
+											"token_name": "physical"
+										}
+									}
+								}
+							}
+						},
+						"then": [
+							{
+								"name": "mod_tokens",
+								"token_name": "confused",
+								"modification": 1,
+								"subject": "villain"
+							},
+							{
+								"name": "discard",
+								"subject": "self"
+							}
+						]
+					}
+				]
+			}
+		},
+		"_comments": "6 spaces: 2 energy, 2 mental, 2 physical tokens. Spending a resource removes a token of its type (a wild resource can pay for any). No token left: discard, confuse the villain"
 	},
 	"Distraction": {
 		"attach_upgrade_to_target": {
@@ -1926,10 +2146,570 @@
 		}
 	},
 	"Rock, Paper, Scissors": {
-		"TODO": "metagame card (resource diagram)"
+		"manual": {
+			"board": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"hero_action"
+					]
+				},
+				{
+					"name": "exhaust_card",
+					"subject": "self",
+					"is_cost": true
+				},
+				{
+					"name": "nop",
+					"subject": "tutor_and_choose",
+					"src_container": "hand",
+					"is_cost": true,
+					"_comments": "choose 1 card in your hand"
+				},
+				{
+					"name": "save_variable",
+					"var_name": "my_chosen",
+					"var_type": "subject",
+					"value": "previous"
+				},
+				{
+					"name": "discard",
+					"subject": "index",
+					"subject_index": "top",
+					"subject_count": 1,
+					"src_container": "deck"
+				},
+				{
+					"name": "save_variable",
+					"var_name": "my_discarded",
+					"var_type": "subject",
+					"value": "previous"
+				},
+				{
+					"name": "save_variable",
+					"var_name": "my_beats",
+					"var_type": "int",
+					"value": 0
+				},
+				{
+					"name": "if",
+					"func_name": "count_printed_resources",
+					"func_params": {
+						"func_name": "count_printed_resources",
+						"func_params": {
+							"subject": "my_chosen",
+							"resource_type": "mental"
+						}
+					},
+					"then": [
+						{
+							"name": "if",
+							"func_name": "count_printed_resources",
+							"func_params": {
+								"func_name": "count_printed_resources",
+								"func_params": {
+									"subject": "my_discarded",
+									"resource_type": [
+										"physical"
+									]
+								}
+							},
+							"then": [
+								{
+									"name": "save_variable",
+									"var_name": "my_beats",
+									"var_type": "int",
+									"value": 1,
+									"mode": "add"
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "if",
+					"func_name": "count_printed_resources",
+					"func_params": {
+						"func_name": "count_printed_resources",
+						"func_params": {
+							"subject": "my_chosen",
+							"resource_type": "physical"
+						}
+					},
+					"then": [
+						{
+							"name": "if",
+							"func_name": "count_printed_resources",
+							"func_params": {
+								"func_name": "count_printed_resources",
+								"func_params": {
+									"subject": "my_discarded",
+									"resource_type": [
+										"energy"
+									]
+								}
+							},
+							"then": [
+								{
+									"name": "save_variable",
+									"var_name": "my_beats",
+									"var_type": "int",
+									"value": 1,
+									"mode": "add"
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "if",
+					"func_name": "count_printed_resources",
+					"func_params": {
+						"func_name": "count_printed_resources",
+						"func_params": {
+							"subject": "my_chosen",
+							"resource_type": "energy"
+						}
+					},
+					"then": [
+						{
+							"name": "if",
+							"func_name": "count_printed_resources",
+							"func_params": {
+								"func_name": "count_printed_resources",
+								"func_params": {
+									"subject": "my_discarded",
+									"resource_type": [
+										"mental"
+									]
+								}
+							},
+							"then": [
+								{
+									"name": "save_variable",
+									"var_name": "my_beats",
+									"var_type": "int",
+									"value": 1,
+									"mode": "add"
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "if",
+					"func_name": "count_printed_resources",
+					"func_params": {
+						"func_name": "count_printed_resources",
+						"func_params": {
+							"subject": "my_chosen",
+							"resource_type": "wild"
+						}
+					},
+					"then": [
+						{
+							"name": "if",
+							"func_name": "count_printed_resources",
+							"func_params": {
+								"func_name": "count_printed_resources",
+								"func_params": {
+									"subject": "my_discarded",
+									"resource_type": [
+										"energy",
+										"mental",
+										"physical"
+									]
+								}
+							},
+							"then": [
+								{
+									"name": "save_variable",
+									"var_name": "my_beats",
+									"var_type": "int",
+									"value": 1,
+									"mode": "add"
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "if",
+					"func_name": "get_subject_int_variable",
+					"func_params": {
+						"subject": "self",
+						"variable": "my_beats"
+					},
+					"then": [
+						{
+							"name": "move_card_to_container",
+							"subject": "my_discarded",
+							"dest_container": "hand"
+						}
+					]
+				},
+				{
+					"name": "forget_variable",
+					"var_name": "my_beats"
+				},
+				{
+					"name": "forget_variable",
+					"var_name": "my_chosen"
+				},
+				{
+					"name": "forget_variable",
+					"var_name": "my_discarded"
+				}
+			]
+		},
+		"_comments": "diagram: mental beats physical, physical beats energy, energy beats mental, wild beats the 3 others (not wild). my_beats counts the printed resource pairs where the chosen card beats the discarded card"
 	},
 	"Tic-Tac-Toe": {
-		"TODO": "metagame card (spaces printed on the card)"
+		"card_moved_to_board": {
+			"trigger": "self",
+			"board": [
+				{
+					"name": "mod_tokens",
+					"token_name": "energy",
+					"modification": 3,
+					"set_to_mod": true,
+					"subject": "self"
+				},
+				{
+					"name": "mod_tokens",
+					"token_name": "mental",
+					"modification": 3,
+					"set_to_mod": true,
+					"subject": "self"
+				},
+				{
+					"name": "mod_tokens",
+					"token_name": "physical",
+					"modification": 3,
+					"set_to_mod": true,
+					"subject": "self"
+				}
+			],
+			"_comments": "the spaces printed on the card: one token per resource type"
+		},
+		"manual": {
+			"board": {
+				"Spend a [energy] resource": [
+					{
+						"name": "constraints",
+						"is_cost": true,
+						"tags": [
+							"hero_action"
+						]
+					},
+					{
+						"name": "pay_cost",
+						"cost": {
+							"energy": 1
+						},
+						"is_cost": true
+					},
+					{
+						"name": "mod_tokens",
+						"token_name": "energy",
+						"modification": -1,
+						"subject": "self",
+						"is_cost": true
+					},
+					{
+						"name": "mod_tokens",
+						"token_name": "damage",
+						"modification": -1,
+						"is_cost": true,
+						"subject": "target",
+						"needs_subject": true,
+						"filter_state_subject": [
+							{
+								"filter_group": "group_characters",
+								"filter_tokens": [
+									{
+										"filter_token_name": "damage"
+									}
+								]
+							}
+						],
+						"_comments": "move 1 damage from a character..."
+					},
+					{
+						"name": "mod_tokens",
+						"token_name": "damage",
+						"modification": 1,
+						"subject": "self",
+						"_comments": "... to this card"
+					},
+					{
+						"name": "sequence",
+						"sequence_ability": "do_line"
+					}
+				],
+				"Spend a [mental] resource": [
+					{
+						"name": "constraints",
+						"is_cost": true,
+						"tags": [
+							"hero_action"
+						]
+					},
+					{
+						"name": "pay_cost",
+						"cost": {
+							"mental": 1
+						},
+						"is_cost": true
+					},
+					{
+						"name": "mod_tokens",
+						"token_name": "mental",
+						"modification": -1,
+						"subject": "self",
+						"is_cost": true
+					},
+					{
+						"name": "mod_tokens",
+						"token_name": "damage",
+						"modification": -1,
+						"is_cost": true,
+						"subject": "target",
+						"needs_subject": true,
+						"filter_state_subject": [
+							{
+								"filter_group": "group_characters",
+								"filter_tokens": [
+									{
+										"filter_token_name": "damage"
+									}
+								]
+							}
+						],
+						"_comments": "move 1 damage from a character..."
+					},
+					{
+						"name": "mod_tokens",
+						"token_name": "damage",
+						"modification": 1,
+						"subject": "self",
+						"_comments": "... to this card"
+					},
+					{
+						"name": "sequence",
+						"sequence_ability": "do_line"
+					}
+				],
+				"Spend a [physical] resource": [
+					{
+						"name": "constraints",
+						"is_cost": true,
+						"tags": [
+							"hero_action"
+						]
+					},
+					{
+						"name": "pay_cost",
+						"cost": {
+							"physical": 1
+						},
+						"is_cost": true
+					},
+					{
+						"name": "mod_tokens",
+						"token_name": "physical",
+						"modification": -1,
+						"subject": "self",
+						"is_cost": true
+					},
+					{
+						"name": "mod_tokens",
+						"token_name": "damage",
+						"modification": -1,
+						"is_cost": true,
+						"subject": "target",
+						"needs_subject": true,
+						"filter_state_subject": [
+							{
+								"filter_group": "group_characters",
+								"filter_tokens": [
+									{
+										"filter_token_name": "damage"
+									}
+								]
+							}
+						],
+						"_comments": "move 1 damage from a character..."
+					},
+					{
+						"name": "mod_tokens",
+						"token_name": "damage",
+						"modification": 1,
+						"subject": "self",
+						"_comments": "... to this card"
+					},
+					{
+						"name": "sequence",
+						"sequence_ability": "do_line"
+					}
+				]
+			}
+		},
+		"do_line": {
+			"all": [
+				{
+					"name": "save_variable",
+					"var_name": "my_line",
+					"var_type": "int",
+					"value": 0
+				},
+				{
+					"name": "if",
+					"func_name": "!count_tokens",
+					"func_params": {
+						"subject": "self",
+						"token_name": "energy"
+					},
+					"then": [
+						{
+							"name": "save_variable",
+							"var_name": "my_line",
+							"var_type": "int",
+							"value": 1,
+							"mode": "add"
+						}
+					]
+				},
+				{
+					"name": "if",
+					"func_name": "!count_tokens",
+					"func_params": {
+						"subject": "self",
+						"token_name": "mental"
+					},
+					"then": [
+						{
+							"name": "save_variable",
+							"var_name": "my_line",
+							"var_type": "int",
+							"value": 1,
+							"mode": "add"
+						}
+					]
+				},
+				{
+					"name": "if",
+					"func_name": "!count_tokens",
+					"func_params": {
+						"subject": "self",
+						"token_name": "physical"
+					},
+					"then": [
+						{
+							"name": "save_variable",
+							"var_name": "my_line",
+							"var_type": "int",
+							"value": 1,
+							"mode": "add"
+						}
+					]
+				},
+				{
+					"name": "if",
+					"func_name": "get_subject_int_variable",
+					"func_params": {
+						"subject": "self",
+						"variable": "my_line"
+					},
+					"then": [
+						{
+							"name": "deal_damage",
+							"subject": "an_enemy",
+							"amount": {
+								"func_name": "count_tokens",
+								"func_params": {
+									"subject": "self",
+									"token_name": "damage"
+								}
+							}
+						},
+						{
+							"name": "discard",
+							"subject": "self"
+						}
+					],
+					"else": [
+						{
+							"name": "if",
+							"func_name": "count_tokens<=2",
+							"func_params": {
+								"subject": "self",
+								"token_name": "energy"
+							},
+							"then": [
+								{
+									"name": "if",
+									"func_name": "count_tokens<=2",
+									"func_params": {
+										"subject": "self",
+										"token_name": "mental"
+									},
+									"then": [
+										{
+											"name": "if",
+											"func_name": "count_tokens<=2",
+											"func_params": {
+												"subject": "self",
+												"token_name": "physical"
+											},
+											"then": [
+												{
+													"name": "sequence",
+													"sequence_ability": "do_may_win"
+												}
+											]
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "forget_variable",
+					"var_name": "my_line"
+				}
+			]
+		},
+		"do_may_win": {
+			"display_section": "hero action",
+			"all": {
+				"Deal the damage on Tic-Tac-Toe to an enemy and discard it": [
+					{
+						"name": "deal_damage",
+						"subject": "an_enemy",
+						"amount": {
+							"func_name": "count_tokens",
+							"func_params": {
+								"subject": "self",
+								"token_name": "damage"
+							}
+						}
+					},
+					{
+						"name": "discard",
+						"subject": "self"
+					}
+				],
+				"Keep playing": [
+					{
+						"name": "nop"
+					}
+				]
+			}
+		},
+		"_comments": "3x3 spaces: energy, mental, physical tokens (3 each). Spending a resource removes a token of its type and moves 1 damage from a character here. A type at 0: a line, deal the damage here to an enemy and discard. All types at 2 or less: a line can be made, the player may stop"
 	},
 	"War": {
 		"manual": {

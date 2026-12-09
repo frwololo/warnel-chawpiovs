@@ -1,0 +1,169 @@
+{
+	"_comments": "Sensei: 'Each Martial Artist ally you control takes -2 consequential damage after they exactly defeat an enemy or side scheme.' Misty Knight (Martial Artist, ATK 1, 1 consequential damage) attacks Hydra Mercenary (3 hit points, 2 damage): exactly defeated, no consequential damage",
+	"test_conditions": {
+		"bug_type": "card_json",
+		"_comments": "card_json bug indicates the issue was found to be in the card json, not in the engine"
+	},
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Iron Fist"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Rhino - 1"
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Hydra Mercenary"
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b"
+				}
+			],
+			"identity1": [
+				{
+					"card": "Iron Fist #64001a"
+				}
+			],
+			"deck1": [
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				}
+			],
+			"upgrade_support1": [
+				{
+					"card": "Sensei"
+				}
+			],
+			"allies1": [
+				{
+					"card": "Misty Knight #62013"
+				}
+			],
+			"enemies1": [
+				{
+					"card": "Hydra Mercenary",
+					"tokens": {
+						"damage": 2
+					}
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "activate",
+			"value": "Misty Knight #62013"
+		},
+		{
+			"type": "choose",
+			"value": "attack"
+		},
+		{
+			"type": "target",
+			"value": "Hydra Mercenary"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Iron Fist"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Rhino - 1"
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Hydra Mercenary"
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b"
+				}
+			],
+			"identity1": [
+				{
+					"card": "Iron Fist #64001a"
+				}
+			],
+			"deck1": [
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				}
+			],
+			"upgrade_support1": [
+				{
+					"card": "Sensei"
+				}
+			],
+			"allies1": [
+				{
+					"card": "Misty Knight #62013",
+					"exhausted": true,
+					"tokens": {
+						"damage": 0
+					}
+				}
+			],
+			"enemies1": [],
+			"discard_villain": [
+				{
+					"card": "Hydra Mercenary"
+				}
+			]
+		}
+	}
+}

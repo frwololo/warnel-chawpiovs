@@ -1743,11 +1743,17 @@
 				}
 			]
 		},
-		"attacks_gain": {
-			"__trigger__": "host",
-			"__tags__": "indirect"
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "attack_indirect_damage",
+					"alteration": 1,
+					"trigger": "host"
+				}
+			]
 		},
-		"_comments": "TODO indirect attacks are not supported by the engine (there is no 'indirect' tag)"
+		"_comments": "attached minion's attacks deal indirect damage (attack_indirect_damage)"
 	},
 	"Holoshield Generator": {
 		"card_moved_to_board": {
@@ -2402,7 +2408,7 @@
 							"filter_group": "group_allies_my_hero"
 						}
 					],
-					"_comments": "TODO ties: player chooses"
+					"_comments": "ties: the first one found (arbitrary, as other cards of this kind)"
 				}
 			]
 		}

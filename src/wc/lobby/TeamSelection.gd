@@ -440,7 +440,7 @@ func resize():
 		scenario_picture.rect_min_size = Vector2(400, 500)
 		scenario_picture.rect_size = scenario_picture.rect_min_size
 		get_node("%VBoxContainer").add_constant_override("separation", 20)	
-		get_node("%ModularColorRect").rect_min_size = Vector2(1600, 720)
+		get_node("%ModularColorRect").rect_min_size = Vector2(1900, 1000)
 		$MainMenu.rect_position.y = 5	
 		if gameData.is_multiplayer_game:
 			#squeezing as much space as we can because multiplayer has additional components
@@ -807,6 +807,72 @@ func _update_modular_data():
 func get_selected_modulars():
 	return selected_modulars
 	
+#
+# Preview of a modular set's cards, on the side of the modular selection
+#
+const CARD_FAN_DISPLAY = preload("res://src/wc/cards/CardFanDisplay.tscn")
+var _modular_preview = null
+var _modular_preview_id = ""
+
+func show_modular_preview(modular_id):
+	if !modular_selection.visible:
+		return
+	var cards_data = cfc.modular_encounters.get(modular_id, [])
+	if !cards_data:
+		hide_modular_preview()
+		return
+	if !_modular_preview:
+		_modular_preview = CARD_FAN_DISPLAY.instance()
+		_modular_preview.interactive = false
+		_modular_preview.max_rows = MODULAR_PREVIEW_MAX_ROWS
+		_modular_preview.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		#above the modular selection. Not in MainMenu: it is a
+		#MarginContainer, it would stretch the preview to the whole screen
+		main_menu.get_parent().add_child(_modular_preview)
+	_modular_preview_id = modular_id
+	var card_ids = []
+	var set_name = modular_id
+	var nb_cards = 0
+	for card_data in cards_data:
+		#the back of a double sided card is shown with its front
+		if card_data.get("hidden", false):
+			continue
+		card_ids.append(card_data["code"])
+		nb_cards += int(card_data.get("quantity", 1))
+		set_name = card_data.get("card_set_name", set_name)
+	var plural = "s" if nb_cards > 1 else ""
+	_modular_preview.setup(card_ids, set_name, str(nb_cards) + " card" + plural)
+	_place_modular_preview()
+	_modular_preview.visible = true
+
+func hide_modular_preview(modular_id = ""):
+	if !_modular_preview:
+		return
+	#leaving a set after entering another one: keep the new one
+	if modular_id and modular_id != _modular_preview_id:
+		return
+	_modular_preview.visible = false
+	_modular_preview_id = ""
+
+#in a top corner of the screen, away from the mouse pointer: top right when
+#the pointer is in the left half of the screen, top left otherwise
+const MODULAR_PREVIEW_SCREEN_RATIO := Vector2(0.4, 0.4)
+#rows of cards in the preview (0: as many as gives the largest cards)
+const MODULAR_PREVIEW_MAX_ROWS := 1
+const MODULAR_PREVIEW_MARGIN := 10.0
+
+func _place_modular_preview():
+	var root: Control = main_menu.get_parent()
+	var screen_size: Vector2 = root.rect_size
+	var mouse: Vector2 = root.get_local_mouse_position()
+	var size = screen_size * MODULAR_PREVIEW_SCREEN_RATIO
+	var margin = MODULAR_PREVIEW_MARGIN
+	var left = margin
+	if mouse.x < screen_size.x / 2.0:
+		left = screen_size.x - size.x - margin
+	_modular_preview.rect_position = Vector2(left, margin)
+	_modular_preview.rect_size = size
+
 func modular_select(modular_id):
 	if !modular_id in selected_modulars:
 		selected_modulars.append(modular_id)
@@ -824,6 +890,7 @@ func _on_ModularButton_pressed():
 func _on_ModularOK_pressed():	
 	cfc.enable_focus_mode(_mainmenu_focus_nodes)
 	modular_selection.visible = false
+	hide_modular_preview()
 	pass # Replace with function body.
 		
 func _create_team_container():

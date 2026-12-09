@@ -626,6 +626,10 @@ func dont_load_this_card(card_data:Dictionary):
 	if card_set_code in CFConst.EXCLUDED_SETS:
 		return true
 	
+	var faction_code = card_data.get("faction_code", "")
+	if faction_code in CFConst.EXCLUDED_FACTIONS:
+		return true
+	
 	return false
 
 func cleanup_bb_code(text):

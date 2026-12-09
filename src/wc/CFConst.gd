@@ -1269,7 +1269,16 @@ const DEFAULT_SETTINGS:= {
 
 #sets that are not supported by the code and should not be loaded
 const EXCLUDED_SETS := [
+	#campaign sets
+	"aoa_campaign",
+	"bad_publicity",
+	"challenge",
+	#PvP exclusive sets
 	"standard_pvp"
+]
+
+const EXCLUDED_FACTIONS := [
+	"campaign"
 ]
 
 const BETA_SETS:= [
@@ -1375,7 +1384,7 @@ const SCRIPT_BREAKPOINT_TRIGGER_NAME := "interrupt_thwart_started"
 
 
 const GAME_VERSION := "1.11.0"
-const BUILD_NUMBER := "20261209-1025"
+const BUILD_NUMBER := "20261209-1925"
 const VERSION_CHECK_URL := "https://api.github.com/repos/frwololo/warnel-chawpiovs/releases"
 const GITHUB_URL := "https://github.com/frwololo/warnel-chawpiovs/releases"
 

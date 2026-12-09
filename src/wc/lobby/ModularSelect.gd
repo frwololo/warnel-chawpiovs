@@ -30,7 +30,24 @@ func resize():
 func _ready():
 	# warning-ignore:return_value_discarded
 	get_viewport().connect("gui_focus_changed", self, "gui_focus_changed")
+	#preview of the set's cards while the mouse (or the gamepad focus) is on it
+	# warning-ignore:return_value_discarded
+	button.connect("mouse_entered", self, "_show_preview")
+	# warning-ignore:return_value_discarded
+	button.connect("mouse_exited", self, "_hide_preview")
+	# warning-ignore:return_value_discarded
+	button.connect("focus_entered", self, "_show_preview")
+	# warning-ignore:return_value_discarded
+	button.connect("focus_exited", self, "_hide_preview")
 	resize()
+
+func _show_preview():
+	if lobby and modular_id and lobby.has_method("show_modular_preview"):
+		lobby.show_modular_preview(modular_id)
+
+func _hide_preview():
+	if lobby and modular_id and lobby.has_method("hide_modular_preview"):
+		lobby.hide_modular_preview(modular_id)
 	
 func gui_focus_changed(_control):
 	pass

@@ -267,6 +267,10 @@ const TOKENS_MAP := {
 	'stunned': 'green.svg',
 #	'industry': 'grey.svg',
 	'confused': 'purple.svg',
+	'mental': 'blue.svg',
+	'physical': 'red.svg',
+	'energy': 'yellow.svg',
+	'wild': 'green.svg'
 }
 
 const TEAM_SELECTION_GUI:= {

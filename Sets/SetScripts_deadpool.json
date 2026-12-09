@@ -2187,159 +2187,27 @@
 					"value": "previous"
 				},
 				{
-					"name": "save_variable",
-					"var_name": "my_beats",
-					"var_type": "int",
-					"value": 0
-				},
-				{
 					"name": "if",
-					"func_name": "count_printed_resources",
+					"func_name": "printed_resources_beat",
 					"func_params": {
-						"func_name": "count_printed_resources",
-						"func_params": {
-							"subject": "my_chosen",
-							"resource_type": "mental"
-						}
-					},
-					"then": [
-						{
-							"name": "if",
-							"func_name": "count_printed_resources",
-							"func_params": {
-								"func_name": "count_printed_resources",
-								"func_params": {
-									"subject": "my_discarded",
-									"resource_type": [
-										"physical"
-									]
-								}
-							},
-							"then": [
-								{
-									"name": "save_variable",
-									"var_name": "my_beats",
-									"var_type": "int",
-									"value": 1,
-									"mode": "add"
-								}
+						"subject": "my_chosen",
+						"other": "my_discarded",
+						"beats": {
+							"mental": [
+								"physical"
+							],
+							"physical": [
+								"energy"
+							],
+							"energy": [
+								"mental"
+							],
+							"wild": [
+								"energy",
+								"mental",
+								"physical"
 							]
 						}
-					]
-				},
-				{
-					"name": "if",
-					"func_name": "count_printed_resources",
-					"func_params": {
-						"func_name": "count_printed_resources",
-						"func_params": {
-							"subject": "my_chosen",
-							"resource_type": "physical"
-						}
-					},
-					"then": [
-						{
-							"name": "if",
-							"func_name": "count_printed_resources",
-							"func_params": {
-								"func_name": "count_printed_resources",
-								"func_params": {
-									"subject": "my_discarded",
-									"resource_type": [
-										"energy"
-									]
-								}
-							},
-							"then": [
-								{
-									"name": "save_variable",
-									"var_name": "my_beats",
-									"var_type": "int",
-									"value": 1,
-									"mode": "add"
-								}
-							]
-						}
-					]
-				},
-				{
-					"name": "if",
-					"func_name": "count_printed_resources",
-					"func_params": {
-						"func_name": "count_printed_resources",
-						"func_params": {
-							"subject": "my_chosen",
-							"resource_type": "energy"
-						}
-					},
-					"then": [
-						{
-							"name": "if",
-							"func_name": "count_printed_resources",
-							"func_params": {
-								"func_name": "count_printed_resources",
-								"func_params": {
-									"subject": "my_discarded",
-									"resource_type": [
-										"mental"
-									]
-								}
-							},
-							"then": [
-								{
-									"name": "save_variable",
-									"var_name": "my_beats",
-									"var_type": "int",
-									"value": 1,
-									"mode": "add"
-								}
-							]
-						}
-					]
-				},
-				{
-					"name": "if",
-					"func_name": "count_printed_resources",
-					"func_params": {
-						"func_name": "count_printed_resources",
-						"func_params": {
-							"subject": "my_chosen",
-							"resource_type": "wild"
-						}
-					},
-					"then": [
-						{
-							"name": "if",
-							"func_name": "count_printed_resources",
-							"func_params": {
-								"func_name": "count_printed_resources",
-								"func_params": {
-									"subject": "my_discarded",
-									"resource_type": [
-										"energy",
-										"mental",
-										"physical"
-									]
-								}
-							},
-							"then": [
-								{
-									"name": "save_variable",
-									"var_name": "my_beats",
-									"var_type": "int",
-									"value": 1,
-									"mode": "add"
-								}
-							]
-						}
-					]
-				},
-				{
-					"name": "if",
-					"func_name": "get_subject_int_variable",
-					"func_params": {
-						"subject": "self",
-						"variable": "my_beats"
 					},
 					"then": [
 						{
@@ -2348,22 +2216,10 @@
 							"dest_container": "hand"
 						}
 					]
-				},
-				{
-					"name": "forget_variable",
-					"var_name": "my_beats"
-				},
-				{
-					"name": "forget_variable",
-					"var_name": "my_chosen"
-				},
-				{
-					"name": "forget_variable",
-					"var_name": "my_discarded"
 				}
 			]
 		},
-		"_comments": "diagram: mental beats physical, physical beats energy, energy beats mental, wild beats the 3 others (not wild). my_beats counts the printed resource pairs where the chosen card beats the discarded card"
+		"_comments": "diagram: mental beats physical, physical beats energy, energy beats mental, wild beats the 3 others (not wild). One function (printed_resources_beat): nested 'if' tasks resolve later on the stack, a variable they add to was read before"
 	},
 	"Tic-Tac-Toe": {
 		"card_moved_to_board": {
@@ -2559,68 +2415,15 @@
 		"do_line": {
 			"all": [
 				{
-					"name": "save_variable",
-					"var_name": "my_line",
-					"var_type": "int",
-					"value": 0
-				},
-				{
 					"name": "if",
-					"func_name": "!count_tokens",
+					"func_name": "min_token_count==0",
 					"func_params": {
 						"subject": "self",
-						"token_name": "energy"
-					},
-					"then": [
-						{
-							"name": "save_variable",
-							"var_name": "my_line",
-							"var_type": "int",
-							"value": 1,
-							"mode": "add"
-						}
-					]
-				},
-				{
-					"name": "if",
-					"func_name": "!count_tokens",
-					"func_params": {
-						"subject": "self",
-						"token_name": "mental"
-					},
-					"then": [
-						{
-							"name": "save_variable",
-							"var_name": "my_line",
-							"var_type": "int",
-							"value": 1,
-							"mode": "add"
-						}
-					]
-				},
-				{
-					"name": "if",
-					"func_name": "!count_tokens",
-					"func_params": {
-						"subject": "self",
-						"token_name": "physical"
-					},
-					"then": [
-						{
-							"name": "save_variable",
-							"var_name": "my_line",
-							"var_type": "int",
-							"value": 1,
-							"mode": "add"
-						}
-					]
-				},
-				{
-					"name": "if",
-					"func_name": "get_subject_int_variable",
-					"func_params": {
-						"subject": "self",
-						"variable": "my_line"
+						"token_names": [
+							"energy",
+							"mental",
+							"physical"
+						]
 					},
 					"then": [
 						{
@@ -2642,45 +2445,26 @@
 					"else": [
 						{
 							"name": "if",
-							"func_name": "count_tokens<=2",
+							"func_name": "max_token_count<=2",
 							"func_params": {
 								"subject": "self",
-								"token_name": "energy"
+								"token_names": [
+									"energy",
+									"mental",
+									"physical"
+								]
 							},
 							"then": [
 								{
-									"name": "if",
-									"func_name": "count_tokens<=2",
-									"func_params": {
-										"subject": "self",
-										"token_name": "mental"
-									},
-									"then": [
-										{
-											"name": "if",
-											"func_name": "count_tokens<=2",
-											"func_params": {
-												"subject": "self",
-												"token_name": "physical"
-											},
-											"then": [
-												{
-													"name": "sequence",
-													"sequence_ability": "do_may_win"
-												}
-											]
-										}
-									]
+									"name": "sequence",
+									"sequence_ability": "do_may_win"
 								}
 							]
 						}
 					]
-				},
-				{
-					"name": "forget_variable",
-					"var_name": "my_line"
 				}
-			]
+			],
+			"_comments": "a resource type with no space left: a line, forced. All types at 2 or less: a line can be made, the player may stop. One function each (min/max_token_count): nested 'if' tasks resolve later on the stack"
 		},
 		"do_may_win": {
 			"display_section": "hero action",

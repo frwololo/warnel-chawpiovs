@@ -1,8 +1,6 @@
 {
 	"_comments": "Rock, Paper, Scissors: mental beats physical. Deadpool chooses Genius (mental) in hand, discards Strength (physical) from his deck: it is added to his hand",
 	"test_conditions": {
-		"bug_type": "card_json",
-		"_comments": "card_json bug indicates the issue was found to be in the card json, not in the engine",
 		"ignore_order": [
 			"hand1"
 		]

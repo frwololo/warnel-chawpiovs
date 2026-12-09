@@ -5650,6 +5650,56 @@ func count_printed_resources(params:Dictionary, script) -> int:
 		count = mana.converted_mana_cost()
 	return count
 	
+#1 if a printed resource of the subject card beats a printed resource of the
+#"other" card. "beats": {winner type: [types it beats]}
+#(Rock, Paper, Scissors: mental beats physical, physical beats energy,
+#energy beats mental, wild beats the three others)
+#A single function: conditions spread over nested "if" tasks can't add up
+#to a variable, the nested tasks resolve later on the stack
+func printed_resources_beat(params:Dictionary, script = null) -> int:
+	var subjects = get_param_subjects(params, script)
+	var others = get_param_subjects({"subject": params.get("other", "")}, script)
+	if !subjects or !others:
+		return 0
+	var beats = params.get("beats", {})
+	for subject in subjects:
+		if !(is_instance_valid(subject) and typeof(subject) == TYPE_OBJECT and subject.has_method("get_printed_resource_value_as_mana")):
+			continue
+		var mana = subject.get_printed_resource_value_as_mana()
+		for other in others:
+			if !(is_instance_valid(other) and typeof(other) == TYPE_OBJECT and other.has_method("get_printed_resource_value_as_mana")):
+				continue
+			var other_mana = other.get_printed_resource_value_as_mana()
+			for winner in beats:
+				if !mana.get_resource(winner):
+					continue
+				var losers = beats[winner]
+				if typeof(losers) == TYPE_STRING:
+					losers = [losers]
+				for loser in losers:
+					if other_mana.get_resource(loser):
+						return 1
+	return 0
+
+#lowest / highest count among several tokens of the subject ("token_names")
+#(Tic-Tac-Toe: a resource type with no space left, all types with 2 or less)
+func min_token_count(params:Dictionary, script = null) -> int:
+	return _token_count_extreme(params, script, true)
+
+func max_token_count(params:Dictionary, script = null) -> int:
+	return _token_count_extreme(params, script, false)
+
+func _token_count_extreme(params:Dictionary, script, lowest:bool) -> int:
+	var subject = get_param_subject(params, script)
+	if !is_instance_valid(subject) or !subject.tokens:
+		return 0
+	var result = null
+	for token_name in params.get("token_names", []):
+		var count = subject.tokens.get_token_count(token_name)
+		if result == null or (lowest and count < result) or (!lowest and count > result):
+			result = count
+	return result if result != null else 0
+
 func count_boost_icons(params:Dictionary, script) -> int:
 	var subjects = get_param_subjects(params, script)
 	if !subjects:

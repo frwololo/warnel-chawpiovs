@@ -1,0 +1,169 @@
+{
+	"_comments": "Davos: 'When Davos would take any amount of damage, shuffle a tucked Crane Daughter from under Davos into the encounter deck instead.' The tucked Crane Daughters (inactive attachments) were not found by boardseek: now the attachments of Davos. Iron Fist attacks Davos: no damage, 1 Crane Daughter shuffled into the encounter deck, 1 left under him",
+	"test_conditions": {
+		"bug_type": "card_json",
+		"_comments": "card_json bug indicates the issue was found to be in the card json, not in the engine",
+		"ignore_order": [
+			"deck_villain"
+		]
+	},
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Iron Fist"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Rhino - 1"
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Hydra Mercenary"
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b"
+				}
+			],
+			"identity1": [
+				{
+					"card": "Iron Fist #64001a"
+				}
+			],
+			"deck1": [
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				}
+			],
+			"enemies1": [
+				{
+					"card": "Davos"
+				}
+			],
+			"others": [
+				{
+					"card": "Crane Daughter",
+					"host": "Davos",
+					"inactive_attachment": true
+				},
+				{
+					"card": "Crane Daughter",
+					"host": "Davos",
+					"inactive_attachment": true
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "activate",
+			"value": "Iron Fist #64001a"
+		},
+		{
+			"type": "choose",
+			"value": "Attack"
+		},
+		{
+			"type": "target",
+			"value": "Davos"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Iron Fist"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Rhino - 1"
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Crane Daughter"
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b"
+				}
+			],
+			"identity1": [
+				{
+					"card": "Iron Fist #64001a",
+					"exhausted": true
+				}
+			],
+			"deck1": [
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				}
+			],
+			"enemies1": [
+				{
+					"card": "Davos",
+					"tokens": {
+						"damage": 0
+					}
+				}
+			],
+			"others": [
+				{
+					"card": "Crane Daughter",
+					"host": "Davos"
+				}
+			]
+		}
+	}
+}

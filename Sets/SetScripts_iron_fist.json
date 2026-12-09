@@ -96,7 +96,38 @@
 			],
 			"_comments": "basic attack: +2 damage (as Godslayer, gam)"
 		},
-		"TODO": "other attacks: remove 1 chi counter -> increase the damage that attack deals by 1"
+		"interrupt": {
+			"event_name": "attack_started",
+			"_comments": "other attacks: +1 damage (a second interrupt_attack_started, as 'interrupt' + event_name). The attack of an event (Haymaker) is owned by the event, not by Iron Fist: filter on the attacker",
+			"event_filters": {
+				"tags": [
+					"!basic power"
+				],
+				"attacker": "my_hero"
+			},
+			"is_optional_board": true,
+			"board": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"hero_interrupt"
+					]
+				},
+				{
+					"name": "mod_tokens",
+					"is_cost": true,
+					"modification": -1,
+					"token_name": "chi",
+					"subject": "my_identity"
+				},
+				{
+					"name": "increase",
+					"amount": 1,
+					"subject": "interrupted_event"
+				}
+			]
+		}
 	},
 	"Colleen Wing": {
 		"TODO": "Colleen Wing takes -1 consequential damage after she attacks an enemy who has been attacked by another Martial Artist character this phase"
@@ -215,7 +246,8 @@
 				"func_params": {
 					"subject": "self",
 					"filter_state_attachment": [
-						"Crane Daughter"
+						"Crane Daughter",
+						"use_printed_property"
 					]
 				}
 			},
@@ -227,20 +259,21 @@
 				},
 				{
 					"name": "shuffle_card_into_container",
-					"subject": "boardseek",
+					"subject": "attachments",
+					"attachments_host": "self",
 					"subject_count": 1,
-					"filter_state_seek": [
+					"filter_state_attachment": [
 						{
-							"filter_is_hosted_by": "Davos",
 							"filter_properties": {
-								"shortname": "Crane Daughter"
+								"Name": "Crane Daughter",
+								"use_printed_property": true
 							}
 						}
 					],
 					"dest_container": "deck_villain"
 				}
 			],
-			"_comments": "TODO verify tucked cards are found by boardseek"
+			"_comments": "tucked cards (inactive attachments) are not found by boardseek: attachments of Davos (as Tracksuit Mafia). Name: a tucked card's other properties are hidden"
 		}
 	},
 	"Death by a Thousand Cuts": {
@@ -595,30 +628,20 @@
 			},
 			"board": [
 				{
-					"name": "set_defender",
+					"name": "i_attack",
+					"action_owner": "trigger",
 					"subject": "self",
-					"_comments": "it attacks Helpful Bystander instead"
+					"tags": [
+						"overkill"
+					],
+					"is_cost": true
 				},
 				{
-					"name": "add_script",
-					"end_condition": "enemy_activation_finished",
-					"subject": "trigger",
-					"_comments": "this attack gains overkill",
-					"script": {
-						"alterants": {
-							"all": [
-								{
-									"filter_task": "get_property",
-									"filter_property_name": "overkill",
-									"trigger": "self",
-									"alteration": 1
-								}
-							]
-						}
-					}
+					"name": "prevent",
+					"subject": "interrupted_event"
 				}
 			],
-			"_comments": "TODO verify the defender stays Helpful Bystander when defenders are chosen"
+			"_comments": "it attacks Helpful Bystander instead, with overkill (Morlock pattern: i_attack, then prevent; the new attack targets Helpful Bystander, not your hero, so it isn't redirected again)"
 		}
 	},
 	"Iron Fist": {
@@ -996,13 +1019,13 @@
 					{
 						"name": "discard",
 						"is_cost": true,
-						"subject": "boardseek",
+						"subject": "attachments",
+						"attachments_host": "Davos",
 						"subject_count": 1,
-						"filter_state_seek": [
+						"filter_state_attachment": [
 							{
-								"filter_is_hosted_by": "Davos",
 								"filter_properties": {
-									"shortname": "Crane Daughter"
+									"Name": "Crane Daughter"
 								}
 							}
 						]
@@ -1055,7 +1078,7 @@
 				]
 			}
 		},
-		"_comments": "TODO verify tucked cards are found by boardseek"
+		"_comments": "the tucked Crane Daughters are attachments of Davos (boardseek doesn't find tucked cards)"
 	},
 	"The Defenders": {
 		"TODO": "generates a [physical] resource for each Defender character you control (max 4); can be spent for another player whose identity has the Defender trait"
@@ -1492,9 +1515,16 @@
 							"amount": 1,
 							"subject": "boardseek_and_choose",
 							"filter_state_seek": [
-								"group_friendly"
+								{
+									"filter_group": "group_friendly",
+									"filter_tokens": [
+										{
+											"filter_token_name": "damage"
+										}
+									]
+								}
 							],
-							"_comments": "TODO another character"
+							"_comments": "another character: the first one has no damage left, so a damaged character is another one"
 						}
 					]
 				},

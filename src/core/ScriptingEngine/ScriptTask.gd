@@ -110,7 +110,9 @@ func prime_integer_from_network_prepaid():
 	if typeof(prepayment) == TYPE_DICTIONARY:
 		prepayment = prepayment["subjects"]
 		
-	if typeof(prepayment) == TYPE_ARRAY:
+	#the number may be missing (empty subjects: a task that wasn't primed
+	#when the costs were paid): no prepaid number then
+	if typeof(prepayment) == TYPE_ARRAY and !prepayment.empty():
 		var number = prepayment[0]
 		if typeof(number) == TYPE_INT:
 			subjects = [number]
@@ -129,14 +131,32 @@ func prime_ask_integer(_run_type: int) -> int:
 		#on the other client: desync, test_2p_nick_fury_s_watch_double_use)
 		set_stored_integer(prepaid["result"])
 		_set_primed()
-		return prepaid["result"]		
-			
+		return prepaid["result"]
+
+	# AskInteger tasks have to always provide a min and max value.
+	# They can be computed (Dragon Punch: up to the chi counters on Iron Fist)
+	var minimum = _ask_integer_bound(SP.KEY_ASK_INTEGER_MIN)
+	var maximum = _ask_integer_bound(SP.KEY_ASK_INTEGER_MAX)
+	if maximum < minimum:
+		#no number can be chosen: as a cost, it can't be paid
+		is_valid = false
+		subjects = [minimum]
+		_set_primed()
+		return minimum
+
+	#a background cost check ("can this card be played?", run all the time)
+	#must not ask the player: the dialog kept popping up for a card with an
+	#is_cost ask_integer that the player wasn't playing (Dragon Punch).
+	#Any number in range will do, the smallest is used. Nothing is stored
+	#(the card's my_stored_integer is game state)
+	if _run_type == CFInt.RunType.BACKGROUND_COST_CHECK:
+		subjects = [minimum]
+		_set_primed()
+		return minimum
+
 	cfc.add_ongoing_process(self)
 	var integer_dialog = _ASK_INTEGER_SCENE.instance()
 	cfc.add_modal_menu(integer_dialog)
-	# AskInteger tasks have to always provide a min and max value
-	var minimum = self.get_property(SP.KEY_ASK_INTEGER_MIN)
-	var maximum = self.get_property(SP.KEY_ASK_INTEGER_MAX)
 	integer_dialog.prep(self.owner.canonical_name, minimum, maximum)
 	# We have to wait until the player has finished selecting an option
 	
@@ -153,6 +173,16 @@ func prime_ask_integer(_run_type: int) -> int:
 	return number
 
 
+
+#min/max of an ask_integer: a number, or anything retrieve_integer_property
+#understands (a func_name dictionary, a script variable)
+func _ask_integer_bound(property: String) -> int:
+	var value = self.get_property(property)
+	if typeof(value) == TYPE_INT:
+		return value
+	if typeof(value) == TYPE_REAL:
+		return int(value)
+	return retrieve_integer_property(property)
 
 func _set_primed():
 	is_primed = true

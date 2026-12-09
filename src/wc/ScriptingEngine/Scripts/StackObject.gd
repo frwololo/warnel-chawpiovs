@@ -309,6 +309,8 @@ func _get_display_text_nocache():
 		var separator = ""
 		if "subjects" in task:
 			for subject in task.subjects:
+				if typeof(subject) != TYPE_OBJECT:
+					continue
 				var shortname = subject.get_property("shortname","") if subject.is_faceup else "facedown card"
 				subjects += separator + shortname
 				separator = ", "

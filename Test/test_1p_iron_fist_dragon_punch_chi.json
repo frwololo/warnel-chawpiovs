@@ -1,0 +1,166 @@
+{
+	"_comments": "Dragon Punch: 'Deal 2 damage to an enemy. You may remove up to 5 chi counters from your identity to deal 2 additional damage for each chi counter removed this way. If you removed at least 3 counters, also stun that enemy.' The number (an is_cost ask_integer) was asked all the time by the background cost checks, and wasn't limited to the chi counters on Iron Fist (now 0 to 2 here). Iron Fist (2 chi) removes 2: 6 damage, no stun. Then Martial Arts Master (after you play a card): 1 chi",
+	"test_conditions": {
+		"ignore_order": [
+			"discard1"
+		]
+	},
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Iron Fist"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Rhino - 1"
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Hydra Mercenary"
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b"
+				}
+			],
+			"identity1": [
+				{
+					"card": "Iron Fist #64001a",
+					"tokens": {
+						"chi": 2
+					}
+				}
+			],
+			"deck1": [
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				}
+			],
+			"hand1": [
+				{
+					"card": "Dragon Punch"
+				},
+				{
+					"card": "Energy"
+				},
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "play",
+			"value": "Dragon Punch"
+		},
+		{
+			"type": "target",
+			"value": "Rhino - 1"
+		},
+		{
+			"type": "choose",
+			"value": "2",
+			"_comments": "chi counters to remove (0 to 2), asked after the target: an_enemy is a needs_subject target, primed with the costs"
+		},
+		{
+			"type": "activate",
+			"value": "Iron Fist #64001a",
+			"_comments": "Martial Arts Master: after you play a card, place 1 chi counter here"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Iron Fist"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Rhino - 1",
+					"tokens": {
+						"damage": 6,
+						"stunned": 0
+					}
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Hydra Mercenary"
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b"
+				}
+			],
+			"identity1": [
+				{
+					"card": "Iron Fist #64001a",
+					"tokens": {
+						"chi": 1
+					}
+				}
+			],
+			"deck1": [
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				}
+			],
+			"hand1": [],
+			"discard1": [
+				{
+					"card": "Energy"
+				},			
+				{
+					"card": "Dragon Punch"
+				},
+
+			]
+		}
+	}
+}

@@ -429,28 +429,29 @@
 					"name": "save_variable",
 					"var_name": "my_enemy",
 					"var_type": "subject",
-					"value": "previous"
+					"value": "previous",
+					"force_run_at_prime": true
 				},
 				{
 					"name": "ask_integer",
 					"is_cost": true,
 					"ask_int_min": 0,
-					"ask_int_max": 5,
-					"_comments": "chi counters to remove (up to 5)"
-				},
-				{
-					"name": "save_variable",
-					"var_name": "my_chi",
-					"var_type": "int",
-					"value": "retrieve_integer"
+					"ask_int_max": {
+						"func_name": "count_tokens",
+						"func_params": {
+							"subject": "my_identity",
+							"token_name": "chi",
+							"max": 5
+						}
+					},
+					"_comments": "chi counters to remove: up to 5, and no more than Iron Fist has"
 				},
 				{
 					"name": "mod_tokens",
-					"modification": "my_chi",
+					"modification": "my_stored_integer",
 					"is_inverted": true,
 					"token_name": "chi",
-					"subject": "my_identity",
-					"_comments": "TODO the number chosen should not exceed the chi counters on Iron Fist"
+					"subject": "my_identity"
 				},
 				{
 					"name": "attack",
@@ -459,7 +460,7 @@
 						"func_name": "get_subject_int_variable",
 						"func_params": {
 							"subject": "self",
-							"variable": "my_chi",
+							"variable": "my_stored_integer",
 							"plus": 1,
 							"multiplier": 2
 						}
@@ -471,7 +472,7 @@
 					"func_name": "get_subject_int_variable>=3",
 					"func_params": {
 						"subject": "self",
-						"variable": "my_chi"
+						"variable": "my_stored_integer"
 					},
 					"then": [
 						{
@@ -482,12 +483,8 @@
 						}
 					]
 				},
-				{
-					"name": "forget_variable",
-					"var_name": "my_chi"
-				}
 			]
-		}
+		},
 	},
 	"Embody the Dragon": {
 		"alterants": {

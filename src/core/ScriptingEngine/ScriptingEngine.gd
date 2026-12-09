@@ -489,7 +489,12 @@ func execute(_run_type, execute_mode = CFInt.RunMode.BOTH) -> void:
 					and (not costs_dry_run()
 						or (costs_dry_run() and script.is_cost)):
 				#print(script.is_valid,':',costs_dry_run())
-				for card in script.subjects:
+				for card in script.subjects.duplicate():
+					#ask_integer keeps its number as its subject: not a card,
+					#but it must stay. Erased, the number paid as a cost was
+					#lost (empty network_prepaid) and asked again (Dragon Punch)
+					if typeof(card) == TYPE_INT:
+						continue
 					if not is_instance_valid(card):
 						script.subjects.erase(card)
 						continue

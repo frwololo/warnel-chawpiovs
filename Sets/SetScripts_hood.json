@@ -346,6 +346,9 @@
 				"enemy_scheme_happened"
 			],
 			"trigger": "villain",
+			"event_filters": {
+				"target_identity": "my_hero"
+			},
 			"board": [
 				{
 					"name": "sequence",
@@ -354,7 +357,7 @@
 					"trigger_identity": "host"
 				}
 			],
-			"_comments": "TODO only when The Hood activates against the attached player"
+			"_comments": "only when The Hood activates against the attached player (target_identity, as Innocent Bystanders in aos)"
 		},
 		"manual": {
 			"board": [
@@ -1542,7 +1545,7 @@
 					]
 				}
 			],
-			"_comments": "TODO both effects should resolve if both are in play"
+			"_comments": "conditional_script resolves every option whose condition is met, in order: both effects resolve if both are in play"
 		}
 	},
 	"Flamethrower": {

@@ -1,0 +1,159 @@
+{
+	"_comments": "Mass Increase: 'When a character attacks Vision while the Dense attachment is in play, prevent all damage from that attack and stun the attacking character. Discard this card.' Iron Fist attacks Vision: no damage, Iron Fist is stunned (the attacker, not the card owning the attack), Mass Increase is discarded",
+	"test_conditions": {
+		"bug_type": "card_json",
+		"_comments": "card_json bug indicates the issue was found to be in the card json, not in the engine"
+	},
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Iron Fist"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Vision - 1"
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Hydra Mercenary"
+				}
+			],
+			"schemes": [
+				{
+					"card": "57044b"
+				}
+			],
+			"identity1": [
+				{
+					"card": "Iron Fist #64001a"
+				}
+			],
+			"deck1": [
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				}
+			],
+			"others": [
+				{
+					"card": "Dense",
+					"host": "Vision - 1"
+				},
+				{
+					"card": "Mass Increase",
+					"host": "Vision - 1"
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "activate",
+			"value": "Iron Fist #64001a"
+		},
+		{
+			"type": "choose",
+			"value": "attack"
+		},
+		{
+			"type": "target",
+			"value": "Vision - 1"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Iron Fist"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Vision - 1",
+					"tokens": {
+						"damage": 0
+					}
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Hydra Mercenary"
+				}
+			],
+			"schemes": [
+				{
+					"card": "57044b"
+				}
+			],
+			"identity1": [
+				{
+					"card": "Iron Fist #64001a",
+					"exhausted": true,
+					"tokens": {
+						"stunned": 1
+					}
+				}
+			],
+			"deck1": [
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				}
+			],
+			"others": [
+				{
+					"card": "Dense",
+					"host": "Vision - 1"
+				}
+			],
+			"discard_villain": [
+				{
+					"card": "Mass Increase"
+				}
+			]
+		}
+	}
+}

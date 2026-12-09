@@ -1,0 +1,442 @@
+{
+	"_comments": "Vision setup: 'The enemy team finds Vision's mass form attachment and attaches it to Vision, Dense side faceup.' The mass form attachment is permanent: set aside at setup, the setup looked for it in the encounter deck only and Vision started without it",
+	"test_conditions": {
+		"bug_type": "card_json",
+		"_comments": "card_json bug indicates the issue was found to be in the card json, not in the engine"
+	},
+	"init": {
+		"phase": "GAME_NOT_STARTED",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Iron Fist"
+				}
+			}
+		],
+		"scenario": {
+			"code": "57044"
+		}
+	},
+	"actions": [
+		{
+			"type": "other",
+			"value": "wait_a_lot"
+		},
+		{
+			"type": "select",
+			"value": "cancel",
+			"_comments": "No mulligan"
+		},
+		{
+			"type": "other",
+			"value": "wait_a_lot"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Iron Fist"
+				}
+			}
+		],
+		"board": {
+			"discard_villain": [],
+			"deck_villain": [
+				{
+					"card": "Crescent Dart #57066",
+					"owner_hero_id": 0,
+					
+				},
+				{
+					"card": "Solar Beam #57051",
+					"owner_hero_id": 0,
+					
+				},
+				{
+					"card": "Moon Knight #57065",
+					"owner_hero_id": 0,
+					
+				},
+				{
+					"card": "Fist of Khonshu #57067",
+					"owner_hero_id": 0,
+					
+				},
+				{
+					"card": "Young Avengers #57059",
+					"owner_hero_id": 0,
+					
+				},
+				{
+					"card": "Hawkeye #57056",
+					"owner_hero_id": 0,
+					
+				},
+				{
+					"card": "Teenage Superheroes #57058",
+					"owner_hero_id": 0,
+					
+				},
+				{
+					"card": "Khonshu's Avatar #57068",
+					"owner_hero_id": 0,
+					
+				},
+				{
+					"card": "Amir #57070",
+					"owner_hero_id": 0,
+					
+				},
+				{
+					"card": "Superspeed #57062",
+					"owner_hero_id": 0,
+					
+				},
+				{
+					"card": "Atlanteans #57071",
+					"owner_hero_id": 0,
+					
+				},
+				{
+					"card": "Spellcasting #57063",
+					"owner_hero_id": 0,
+					
+				},
+				{
+					"card": "Superpowered Siblings #57064",
+					"owner_hero_id": 0,
+					
+				},
+				{
+					"card": "Stature #57057",
+					"owner_hero_id": 0,
+					
+				},
+				{
+					"card": "Solar Beam #57051",
+					"owner_hero_id": 0,
+					
+				},
+				{
+					"card": "Vision's Cape #57048",
+					"owner_hero_id": 0,
+					
+				},
+				{
+					"card": "Solar Gem #57047",
+					"owner_hero_id": 0,
+					
+				},
+				{
+					"card": "Speed #57060",
+					"owner_hero_id": 0,
+					
+				},
+				{
+					"card": "Density Control #57050",
+					"owner_hero_id": 0,
+					
+				},
+				{
+					"card": "The Royal Guard #57073",
+					"owner_hero_id": 0,
+					
+				},
+				{
+					"card": "Phase Disruption #57053",
+					"owner_hero_id": 0,
+					
+				},
+				{
+					"card": "Assault #01187",
+					"owner_hero_id": 0,
+					
+				},
+				{
+					"card": "Crescent Dart #57066",
+					"owner_hero_id": 0,
+					
+				},
+				{
+					"card": "Janus #57069",
+					"owner_hero_id": 0,
+					
+				},
+				{
+					"card": "Superdense Strike #57052",
+					"owner_hero_id": 0,
+					
+				},
+				{
+					"card": "Advance #01186",
+					"owner_hero_id": 0,
+					
+				},
+				{
+					"card": "Shadow of the Past #01190",
+					"owner_hero_id": 0,
+					
+				},
+				{
+					"card": "Assault #01187",
+					"owner_hero_id": 0,
+					
+				},
+				{
+					"card": "Gang-Up #01189",
+					"owner_hero_id": 0,
+					
+				},
+				{
+					"card": "Caught Off Guard #01188",
+					"owner_hero_id": 0,
+					
+				},
+				{
+					"card": "Advance #01186",
+					"owner_hero_id": 0,
+					
+				},
+				{
+					"card": "Mass Increase #57049",
+					"owner_hero_id": 0,
+					
+				},
+				{
+					"card": "Lack of Chi #64026",
+					"owner_hero_id": 0,
+					
+				},
+				{
+					"card": "Wiccan #57061",
+					"owner_hero_id": 0,
+					
+				},
+				{
+					"card": "Blood Debt #57072",
+					"owner_hero_id": 0,
+					
+				},
+				{
+					"card": "Patriot #57055",
+					"owner_hero_id": 0,
+					
+				}
+			],
+			"villain": [
+				{
+					"card": "Vision - 1 #57040",
+					"owner_hero_id": 0,
+					
+				}
+			],
+			"schemes": [
+				{
+					"card": "Protect Secret Identities - 1B #57044b",
+					"owner_hero_id": 0,
+					
+				},
+				{
+					"card": "Just Passing Through #57054",
+					"owner_hero_id": 0,
+					
+					"tokens": {
+						"threat": 3
+					}
+				}
+			],
+			"villain_misc": [],
+			"victory_display": [],
+			"set_aside": [
+				{
+					"card": "Iron Fist #64001a",
+					"owner_hero_id": 1,
+					
+				},
+				{
+					"card": "Davos #64027",
+					"owner_hero_id": 0,
+					
+				},
+				{
+					"card": "Crane Daughter #64028",
+					"owner_hero_id": 0,
+					
+				},
+				{
+					"card": "Crane Daughter #64028",
+					"owner_hero_id": 0,
+					
+				},
+				{
+					"card": "Crane Daughter #64028",
+					"owner_hero_id": 0,
+					
+				},
+				{
+					"card": "Steel Serpent #64029",
+					"owner_hero_id": 0,
+					
+				},
+				{
+					"card": "Vision - 2 #57041",
+					"owner_hero_id": 0,
+					
+				},
+				{
+					"card": "Intangible #57046b",
+					"owner_hero_id": 0,
+					
+				},
+				{
+					"card": "Resistance Tactics - 2A #57045a",
+					"owner_hero_id": 0,
+					
+				},
+				{
+					"card": "Expose Overreach - 2B #57045b",
+					"owner_hero_id": 0,
+					
+				},
+				{
+					"card": "Phased Out #57076",
+					"owner_hero_id": 0,
+					
+				},
+				{
+					"card": "Synthezoid Strike #57075",
+					"owner_hero_id": 0,
+					
+				},
+				{
+					"card": "Calculated Risk #57074",
+					"owner_hero_id": 0,
+					
+				},
+				{
+					"card": "Android Assistance #57077",
+					"owner_hero_id": 0,
+					
+				}
+			],
+			"removed_from_game": [
+				{
+					"card": "Superhero Resistance - 1A #57044a",
+					"owner_hero_id": 0,
+					
+				}
+			],
+			"tmp_pile1": [],
+			"tmp_pile2": [],
+			"tmp_pile3": [],
+			"encounters_facedown1": [],
+			"encounters_reveal1": [],
+			"deck1": [
+				{
+					"card": "Lei Kung #64006",
+					"owner_hero_id": 1,
+					
+				},
+				{
+					"card": "The Way of Things #64005",
+					"owner_hero_id": 1,
+					
+				},
+				{
+					"card": "Dragon Punch #64003",
+					"owner_hero_id": 1,
+					
+				},
+				{
+					"card": "Redirect Chi #64012",
+					"owner_hero_id": 1,
+					
+				},
+				{
+					"card": "Deep Breathing #64002",
+					"owner_hero_id": 1,
+					
+				},
+				{
+					"card": "Feel the Flow #64010",
+					"owner_hero_id": 1,
+					
+				},
+				{
+					"card": "Fists of Fury #64004",
+					"owner_hero_id": 1,
+					
+				},
+				{
+					"card": "Embody the Dragon #64009",
+					"owner_hero_id": 1,
+					
+				},
+				{
+					"card": "Book of the Iron Fist #64007",
+					"owner_hero_id": 1,
+					
+				}
+			],
+			"discard1": [],
+			"enemies1": [],
+			"misc_encounter1": [],
+			"identity1": [
+				{
+					"card": "Danny Rand #64001b",
+					"owner_hero_id": 1,
+					
+					"tokens": {
+						"__meditation": 1,
+						"__can_change_form": 1
+					}
+				}
+			],
+			"allies1": [],
+			"upgrade_support1": [],
+			"hand1": [
+				{
+					"card": "Channel the Iron Fist #64008",
+					"owner_hero_id": 1,
+					
+				},
+				{
+					"card": "Deep Breathing #64002",
+					"owner_hero_id": 1,
+					
+				},
+				{
+					"card": "The Way of Things #64005",
+					"owner_hero_id": 1,
+					
+				},
+				{
+					"card": "Keep 'Em Coming #64011",
+					"owner_hero_id": 1,
+					
+				},
+				{
+					"card": "Fists of Fury #64004",
+					"owner_hero_id": 1,
+					
+				},
+				{
+					"card": "Deep Breathing #64002",
+					"owner_hero_id": 1,
+					
+				}
+			],
+			"others": [
+				{
+					"card": "Dense #57046a",
+					"owner_hero_id": 0,
+					
+					"host": "57040",
+					"host_guid": "guid_64"
+				}
+			]
+		}
+	}
+}

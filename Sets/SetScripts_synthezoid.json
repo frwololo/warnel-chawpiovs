@@ -1365,11 +1365,14 @@
 					"name": "host_card",
 					"host": "self",
 					"subject": "tutor",
-					"src_container": "deck_villain",
+					"src_container": [
+						"set_aside",
+						"deck_villain"
+					],
 					"filter_state_tutor": [
 						"Dense"
 					],
-					"_comments": "TODO Dense side faceup (double-sided attachment)"
+					"_comments": "the mass form attachment is permanent: set aside at setup (ScenarioDeckData), not in the encounter deck. Dense is its front side"
 				},
 				{
 					"name": "move_card_to_container",
@@ -1477,11 +1480,14 @@
 					"name": "host_card",
 					"host": "self",
 					"subject": "tutor",
-					"src_container": "deck_villain",
+					"src_container": [
+						"set_aside",
+						"deck_villain"
+					],
 					"filter_state_tutor": [
 						"Dense"
 					],
-					"_comments": "TODO Dense side faceup (double-sided attachment)"
+					"_comments": "the mass form attachment is permanent: set aside at setup (ScenarioDeckData), not in the encounter deck. Dense is its front side"
 				},
 				{
 					"name": "move_card_to_container",
@@ -1863,22 +1869,40 @@
 			},
 			"board": [
 				{
-					"name": "prevent",
-					"subject": "interrupted_event",
-					"amount": "all"
-				},
-				{
 					"name": "mod_tokens",
 					"token_name": "stunned",
 					"modification": 1,
-					"subject": "trigger"
+					"subject": "trigger_details_attacker",
+					"_comments": "the attacking character (the trigger is the card owning the attack, e.g. an event)"
+				},
+				{
+					"name": "add_script",
+					"subject": "host",
+					"end_condition": "attack_happened",
+					"script": {
+						"interrupt_pre_receive_damage": {
+							"event_filters": {
+								"target": "self",
+								"tags": [
+									"attack"
+								]
+							},
+							"board": [
+								{
+									"name": "prevent",
+									"subject": "interrupted_event",
+									"amount": "all"
+								}
+							]
+						}
+					},
+					"_comments": "prevent all damage from that attack (on its damage, as Bulletproof Belle's prevent all)"
 				},
 				{
 					"name": "discard",
 					"subject": "self"
 				}
-			],
-			"_comments": "TODO verify trigger is the attacker; prevent damage on attack_started"
+			]
 		}
 	},
 	"Density Control": {

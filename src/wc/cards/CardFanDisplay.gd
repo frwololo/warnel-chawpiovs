@@ -69,7 +69,7 @@ export var kiosk_zoom := 1.25
 export var kiosk_fade := 0.45
 #seconds: zoom in, showcased, tucked to the back, pause before the next one
 export var kiosk_zoom_duration := 0.45
-export var kiosk_hold := 1.4
+export var kiosk_hold := 4.0
 export var kiosk_to_back_duration := 0.6
 export var kiosk_pause := 0.15
 

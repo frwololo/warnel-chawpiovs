@@ -1,0 +1,156 @@
+{
+	"_comments": "Dreadful Deeds: 'When Revealed: Place 2 threat here for each player who controls 1 or more 'Pool (pink) cards.' Wade Wilson controls Laser Swords: +2 threat on top of its starting threat (2)",
+	"test_conditions": {
+		"bug_type": "card_json",
+		"_comments": "card_json bug indicates the issue was found to be in the card json, not in the engine"
+	},
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Deadpool"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Rhino - 1"
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Advance #01186"
+				},
+				{
+					"card": "Dreadful Deeds"
+				},
+				{
+					"card": "Advance #01186"
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b"
+				}
+			],
+			"identity1": [
+				{
+					"card": "Wade Wilson #44001b"
+				}
+			],
+			"deck1": [
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				}
+			],
+			"upgrade_support1": [
+				{
+					"card": "Laser Swords"
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "next_phase",
+			"value": "1"
+		},
+		{
+			"type": "other",
+			"value": "wait_for_player_turn"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Deadpool"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Rhino - 1"
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Advance #01186"
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b"
+				},
+				{
+					"card": "Dreadful Deeds",
+					"tokens": {
+						"threat": 4
+					}
+				}
+			],
+			"identity1": [
+				{
+					"card": "Wade Wilson #44001b"
+				}
+			],
+			"deck1": [
+				{
+					"card": "Energy"
+				}
+			],
+			"discard_villain": [
+				{
+					"card": "Advance #01186"
+				}
+			],
+			"upgrade_support1": [
+				{
+					"card": "Laser Swords"
+				}
+			],
+			"hand1": [
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				}
+			]
+		}
+	}
+}

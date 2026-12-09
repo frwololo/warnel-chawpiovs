@@ -1,0 +1,175 @@
+{
+	"_comments": "Mulligan: 'You cannot play this card if you have played another card this phase.' Deadpool plays It Ain't Over..., then can't play Mulligan: it stays in hand",
+	"test_conditions": {
+		"bug_type": "card_json",
+		"_comments": "card_json bug indicates the issue was found to be in the card json, not in the engine",
+		"ignore_order": [
+			"hand1"
+		]
+	},
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Deadpool"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Rhino - 1"
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Hydra Mercenary"
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b"
+				}
+			],
+			"identity1": [
+				{
+					"card": "Deadpool #44001a"
+				}
+			],
+			"deck1": [
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				}
+			],
+			"hand1": [
+				{
+					"card": "It Ain't Over..."
+				},
+				{
+					"card": "Mulligan"
+				},
+				{
+					"card": "This Card is Fire"
+				},
+				{
+					"card": "Armed To the Teeth"
+				},
+				{
+					"card": "Genius"
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "play",
+			"value": "It Ain't Over..."
+		},
+		{
+			"type": "select",
+			"value": [
+				"This Card is Fire"
+			]
+		},
+		{
+			"type": "play",
+			"value": "Mulligan"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Deadpool"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Rhino - 1"
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Hydra Mercenary"
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b"
+				}
+			],
+			"identity1": [
+				{
+					"card": "Deadpool #44001a"
+				}
+			],
+			"deck1": [
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				}
+			],
+			"hand1": [
+				{
+					"card": "Mulligan"
+				},
+				{
+					"card": "Armed To the Teeth"
+				},
+				{
+					"card": "Genius"
+				}
+			],
+			"discard1": [
+				{
+					"card": "This Card is Fire"
+				}
+			],
+			"others": [
+				{
+					"card": "It Ain't Over...",
+					"host": "01097b"
+				}
+			]
+		}
+	}
+}

@@ -1,0 +1,175 @@
+{
+	"_comments": "Get in Front of Me!: 'When a treachery card is revealed from the encounter deck, cancel its When Revealed effects. The villain attacks you instead. If an ally or another hero defends this attack, draw 1 card.' Advance is revealed: Rhino attacks Deadpool instead, the Luke Cage ally defends: draw 1 card",
+	"test_conditions": {
+		"bug_type": "card_json",
+		"_comments": "card_json bug indicates the issue was found to be in the card json, not in the engine",
+		"ignore_order": [
+			"discard_villain",
+			"discard1"
+		]
+	},
+	"init": {
+		"phase": "VILLAIN_ACTIVATES",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Deadpool"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Rhino - 1"
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Advance #01186"
+				},
+				{
+					"card": "Advance #01186"
+				},
+				{
+					"card": "Advance #01186"
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b"
+				}
+			],
+			"identity1": [
+				{
+					"card": "Deadpool #44001a"
+				}
+			],
+			"deck1": [
+				{
+					"card": "Genius"
+				},
+				{
+					"card": "Strength"
+				}
+			],
+			"hand1": [
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Get in Front of Me!"
+				}
+			],
+			"allies1": [
+				{
+					"card": "Luke Cage #64022"
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "select",
+			"value": "cancel",
+			"_comments": "undefended"
+		},
+		{
+			"type": "play",
+			"value": "Get in Front of Me!",
+			"_comments": "Advance is revealed"
+		},
+		{
+			"type": "select",
+			"value": [
+				"Energy"
+			]
+		},
+		{
+			"type": "select",
+			"value": [
+				"Luke Cage #64022"
+			],
+			"_comments": "Luke Cage defends"
+		},
+		{
+			"type": "other",
+			"value": "wait_for_player_turn"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Deadpool"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Rhino - 1"
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Hydra Mercenary"
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b"
+				}
+			],
+			"identity1": [
+				{
+					"card": "Deadpool #44001a",
+					"tokens": {
+						"damage": 2
+					}
+				}
+			],
+			"deck1": [
+				{
+					"card": "Genius"
+				}
+			],
+			"discard_villain": [
+				{
+					"card": "Advance #01186"
+				},
+				{
+					"card": "Advance #01186"
+				},
+				{
+					"card": "Advance #01186"
+				}
+			],
+			"allies1": [
+				{
+					"card": "Luke Cage #64022",
+					"exhausted": true,
+					"tokens": {
+						"damage": 2
+					}
+				}
+			],
+			"hand1": [
+				{
+					"card": "Strength"
+				}
+			],
+			"discard1": [
+				{
+					"card": "Get in Front of Me!"
+				},
+				{
+					"card": "Energy"
+				}
+			]
+		}
+	}
+}

@@ -442,7 +442,8 @@
 			"event_filters": {
 				"target": "self",
 				"tags": [
-					"attack"
+					"attack",
+					"enemy_attack"
 				],
 				"amount": ">0"
 			},
@@ -459,7 +460,7 @@
 					}
 				}
 			],
-			"_comments": "TODO only when Iron Fist defends"
+			"_comments": "when he defends: damage of an enemy attack on him (undefended attacks hit the hero)"
 		}
 	},
 	"Misty Knight": {

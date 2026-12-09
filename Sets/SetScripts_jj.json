@@ -433,12 +433,6 @@
 					]
 				},
 				{
-					"name": "save_variable",
-					"var_name": "my_minion",
-					"var_type": "subject",
-					"value": "previous"
-				},
-				{
 					"name": "mod_tokens",
 					"token_name": "evidence",
 					"subject": "Alias Investigations",
@@ -446,19 +440,20 @@
 					"modification": {
 						"func_name": "get_remaining_damage",
 						"func_params": {
-							"subject": "my_minion",
+							"subject": "previous",
 							"plus": -2,
 							"min": 0
 						}
 					},
-					"is_cost": true
+					"is_cost": true,
+					"protect_previous": true,
+					"_comments": "X from the chosen minion (previous, right after it is chosen: costs are checked before any variable is saved). Fails as a cost without enough evidence counters"
 				},
 				{
 					"name": "discard",
-					"subject": "my_minion"
+					"subject": "previous"
 				}
-			],
-			"_comments": "TODO verify cost fails if not enough evidence counters"
+			]
 		}
 	},
 	"Circumstantial Evidence": {
@@ -2154,11 +2149,22 @@
 				"_rules": {
 					"for_each_player": true
 				},
-				"Change to alter-ego and heal": [
+				"Change to alter-ego form": [
+					{
+						"name": "constraints",
+						"is_cost": true,
+						"constraints": [
+							{
+								"func_name": "is_hero_form",
+								"func_params": {
+									"subject": "my_identity"
+								}
+							}
+						]
+					},
 					{
 						"name": "change_form",
-						"subject": "my_identity",
-						"_comments": "TODO only if in hero form"
+						"subject": "my_identity"
 					},
 					{
 						"name": "heal",
@@ -2172,12 +2178,30 @@
 						"subject": "my_identity"
 					}
 				],
-				"Skip": [
+				"Stay in your current form": [
 					{
-						"name": "nop"
+						"name": "if",
+						"func_name": "is_alter_ego_form",
+						"func_params": {
+							"subject": "my_identity"
+						},
+						"then": [
+							{
+								"name": "heal",
+								"amount": {
+									"func_name": "get_subject_int_property",
+									"func_params": {
+										"subject": "my_identity",
+										"property": "recover"
+									}
+								},
+								"subject": "my_identity"
+							}
+						]
 					}
 				]
-			}
+			},
+			"_comments": "only a hero changes form; each alter-ego heals its REC (those already in alter-ego form too)"
 		}
 	},
 	"Mitigated Threat": {

@@ -5667,6 +5667,24 @@ func count_boost_icons(params:Dictionary, script) -> int:
 
 	return count	
 
+#the number of [crisis], [acceleration], [amplify] and [hazard] icons in play
+#(Deadpool: Barely a Scratch, Da Bomb, 'Pool Inspection, Bazooka, Laser
+#Swords). Each icon counts, not each card with an icon. Tucked cards and
+#boost cards are not in play. "icons": a subset of the icon properties
+func count_scheme_icons(params:Dictionary, script = null) -> int:
+	var icons = params.get("icons", ["scheme_crisis", "scheme_acceleration", "scheme_amplify", "scheme_hazard"])
+	if typeof(icons) == TYPE_STRING:
+		icons = [icons]
+	var total = 0
+	for card in cfc.NMAP.board.get_all_cards():
+		if card.is_boost() or card.is_inactive_attachment():
+			continue
+		for icon in icons:
+			var value = card.get_property(icon, 0, true)
+			if typeof(value) in [TYPE_INT, TYPE_REAL]:
+				total += int(value)
+	return total
+
 func count_resource_types(params:Dictionary, script) -> int:
 	var mana = ManaCost.new()
 	var subjects = script._local_find_subjects(0, CFInt.RunType.NORMAL, params)	

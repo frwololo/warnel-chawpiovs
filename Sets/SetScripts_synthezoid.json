@@ -2415,7 +2415,7 @@
 					"filter_state_tutor": [
 						"treachery"
 					],
-					"_comments": "TODO 'topmost' treachery in the encounter discard pile"
+					"_comments": "topmost: tutor sorted by node_index, descending (the last card put in the pile)"
 				}
 			]
 		}

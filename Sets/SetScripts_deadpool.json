@@ -237,17 +237,10 @@
 						"func_name": "count_boost_icons",
 						"func_params": {
 							"subject": "trigger",
-							"plus": {
-								"func_name": "get_subject_int_printed_property",
-								"func_params": {
-									"subject": "trigger",
-									"property": "boost_star"
-								}
-							}
+							"count_star_icons": true
 						}
 					},
-					"subject": "my_hero",
-					"_comments": "TODO count [star] icons (boost_star) + boost icons"
+					"subject": "my_hero"
 				}
 			]
 		}
@@ -382,7 +375,7 @@
 						}
 					},
 					"trigger": "host",
-					"_comments": "TODO verify 'threat' is the target threat property"
+					"_comments": "'threat' is the target threat (check_main_scheme_defeat, healthbar)"
 				}
 			]
 		}
@@ -422,7 +415,7 @@
 					"subject": "my_identity"
 				}
 			],
-			"_comments": "TODO verify triggers from hand use the 'hand' container and per-player turn end"
+			"_comments": "from the hand state; the player phase ends once for all players"
 		}
 	},
 	"Dogpool - Wilson": {
@@ -438,7 +431,36 @@
 		}
 	},
 	"Headpool - Wade \"Shorty\" Wilson": {
-		"TODO": "After Headpool attacks and damages a minion, that minion attacks another enemy of your choice"
+		"response": {
+			"event_name": "attack_happened",
+			"event_filters": {
+				"attacker": "self",
+				"damage": ">0",
+				"filter_state_event_target": [
+					{
+						"filter_properties": {
+							"type_code": "minion"
+						}
+					}
+				]
+			},
+			"is_optional_board": true,
+			"board": [
+				{
+					"name": "i_attack",
+					"action_owner": "trigger_details_target",
+					"subject": "target",
+					"needs_subject": true,
+					"subject_exclude": "trigger_details_target",
+					"filter_state_subject": [
+						{
+							"filter_group": "group_enemies"
+						}
+					]
+				}
+			],
+			"_comments": "the damaged minion attacks another enemy of your choice (Moondragon pattern)"
+		}
 	},
 	"Kidpool - Wade \"Tito\" Wilson": {
 		"attacks_gain": {
@@ -485,65 +507,8 @@
 					"name": "prevent",
 					"subject": "interrupted_event",
 					"amount": {
-						"func_name": "count_cards",
-						"func_params": {
-							"subject": "boardseek",
-							"subject_count": "all",
-							"filter_state_seek": [
-								{
-									"filter_properties": {
-										"scheme_crisis": 1,
-										"comparison": "ge"
-									}
-								}
-							],
-							"plus": {
-								"func_name": "count_cards",
-								"func_params": {
-									"subject": "boardseek",
-									"subject_count": "all",
-									"filter_state_seek": [
-										{
-											"filter_properties": {
-												"scheme_acceleration": 1,
-												"comparison": "ge"
-											}
-										}
-									],
-									"plus": {
-										"func_name": "count_cards",
-										"func_params": {
-											"subject": "boardseek",
-											"subject_count": "all",
-											"filter_state_seek": [
-												{
-													"filter_properties": {
-														"scheme_amplify": 1,
-														"comparison": "ge"
-													}
-												}
-											],
-											"plus": {
-												"func_name": "count_cards",
-												"func_params": {
-													"subject": "boardseek",
-													"subject_count": "all",
-													"filter_state_seek": [
-														{
-															"filter_properties": {
-																"scheme_hazard": 1,
-																"comparison": "ge"
-															}
-														}
-													]
-												}
-											}
-										}
-									}
-								}
-							}
-						},
-						"_comments": "TODO approximation: counts cards with each icon type, not total icons"
+						"func_name": "count_scheme_icons",
+						"func_params": {}
 					}
 				}
 			]
@@ -591,65 +556,8 @@
 				{
 					"name": "deal_damage",
 					"amount": {
-						"func_name": "count_cards",
-						"func_params": {
-							"subject": "boardseek",
-							"subject_count": "all",
-							"filter_state_seek": [
-								{
-									"filter_properties": {
-										"scheme_crisis": 1,
-										"comparison": "ge"
-									}
-								}
-							],
-							"plus": {
-								"func_name": "count_cards",
-								"func_params": {
-									"subject": "boardseek",
-									"subject_count": "all",
-									"filter_state_seek": [
-										{
-											"filter_properties": {
-												"scheme_acceleration": 1,
-												"comparison": "ge"
-											}
-										}
-									],
-									"plus": {
-										"func_name": "count_cards",
-										"func_params": {
-											"subject": "boardseek",
-											"subject_count": "all",
-											"filter_state_seek": [
-												{
-													"filter_properties": {
-														"scheme_amplify": 1,
-														"comparison": "ge"
-													}
-												}
-											],
-											"plus": {
-												"func_name": "count_cards",
-												"func_params": {
-													"subject": "boardseek",
-													"subject_count": "all",
-													"filter_state_seek": [
-														{
-															"filter_properties": {
-																"scheme_hazard": 1,
-																"comparison": "ge"
-															}
-														}
-													]
-												}
-											}
-										}
-									}
-								}
-							}
-						},
-						"_comments": "TODO approximation: counts cards with each icon type, not total icons"
+						"func_name": "count_scheme_icons",
+						"func_params": {}
 					},
 					"subject": "boardseek",
 					"subject_count": "all",
@@ -879,72 +787,15 @@
 					"amount": 5,
 					"subject": "main_scheme",
 					"tags": [
-						"ignore_crisis"
+						"bypass_crisis"
 					],
-					"_comments": "TODO ignoring crisis icon"
+					"_comments": "ignoring the crisis icon (bypass_crisis)"
 				},
 				{
 					"name": "remove_threat",
 					"amount": {
-						"func_name": "count_cards",
-						"func_params": {
-							"subject": "boardseek",
-							"subject_count": "all",
-							"filter_state_seek": [
-								{
-									"filter_properties": {
-										"scheme_crisis": 1,
-										"comparison": "ge"
-									}
-								}
-							],
-							"plus": {
-								"func_name": "count_cards",
-								"func_params": {
-									"subject": "boardseek",
-									"subject_count": "all",
-									"filter_state_seek": [
-										{
-											"filter_properties": {
-												"scheme_acceleration": 1,
-												"comparison": "ge"
-											}
-										}
-									],
-									"plus": {
-										"func_name": "count_cards",
-										"func_params": {
-											"subject": "boardseek",
-											"subject_count": "all",
-											"filter_state_seek": [
-												{
-													"filter_properties": {
-														"scheme_amplify": 1,
-														"comparison": "ge"
-													}
-												}
-											],
-											"plus": {
-												"func_name": "count_cards",
-												"func_params": {
-													"subject": "boardseek",
-													"subject_count": "all",
-													"filter_state_seek": [
-														{
-															"filter_properties": {
-																"scheme_hazard": 1,
-																"comparison": "ge"
-															}
-														}
-													]
-												}
-											}
-										}
-									}
-								}
-							}
-						},
-						"_comments": "TODO approximation: counts cards with each icon type, not total icons"
+						"func_name": "count_scheme_icons",
+						"func_params": {}
 					},
 					"subject": "boardseek",
 					"subject_count": "all",
@@ -1437,39 +1288,44 @@
 		"reveal": {
 			"all": [
 				{
-					"name": "add_threat",
-					"amount": {
-						"func_name": "count_cards",
+					"name": "sequence",
+					"sequence_ability": "do_each"
+				}
+			]
+		},
+		"do_each": {
+			"all": {
+				"_rules": {
+					"for_each_player": true
+				},
+				"Dreadful Deeds": [
+					{
+						"name": "if",
+						"func_name": "count_cards>0",
 						"func_params": {
 							"subject": "boardseek",
 							"subject_count": "all",
 							"filter_state_seek": [
 								{
-									"filter_group": "group_identities",
-									"filter_func": {
-										"func_name": "count_cards",
-										"func_params": {
-											"subject": "boardseek",
-											"filter_state_seek": [
-												{
-													"filter_properties": {
-														"faction_code": "pool"
-													},
-													"filter_same_controller": true
-												}
-											]
-										}
+									"filter_group": "play_area_my_hero",
+									"filter_properties": {
+										"faction_code": "pool"
 									}
 								}
-							],
-							"multiplier": 2
+							]
 						},
-						"_comments": "TODO verify nested filter_func with filter_same_controller"
-					},
-					"subject": "self"
-				}
-			]
-		}
+						"then": [
+							{
+								"name": "add_threat",
+								"amount": 2,
+								"subject": "self"
+							}
+						]
+					}
+				]
+			}
+		},
+		"_comments": "2 threat for each player who controls a 'Pool card: per player (for_each_player), play_area_my_hero"
 	},
 	"Anti-Regeneration Ray": {
 		"card_moved_to_board": {
@@ -1605,17 +1461,46 @@
 				}
 			]
 		},
-		"alterants": {
+		"card_attached": {
+			"trigger": "self",
 			"board": [
 				{
-					"filter_task": "get_property",
-					"filter_property_name": "blank_printed_text_box",
-					"trigger": "host",
-					"alteration": 1
+					"name": "move_card_to_board",
+					"tags": [
+						"facedown",
+						"Init"
+					],
+					"set_properties": {
+						"type_code": "minion",
+						"shortname": "'Pool-ized",
+						"attack": {
+							"func_name": "get_subject_int_printed_property",
+							"func_params": {
+								"property": "attack",
+								"subject": "host"
+							}
+						},
+						"scheme": {
+							"func_name": "get_subject_int_printed_property",
+							"func_params": {
+								"property": "thwart",
+								"subject": "host"
+							}
+						},
+						"health": {
+							"func_name": "get_subject_int_printed_property",
+							"func_params": {
+								"property": "health",
+								"subject": "host"
+							}
+						},
+						"trait_'pool": 1
+					},
+					"subject": "host"
 				}
 			]
 		},
-		"TODO": "Treat attached ally as a 'Pool minion engaged with its controller, SCH = printed THW, no consequential damage (its blank text box is done)"
+		"_comments": "as Beguiled: the attached ally is put into play facedown as a 'Pool minion (blank text box, SCH = printed THW, no consequential damage as a minion) engaged with its controller"
 	},
 	"Metacidal Tendencies": {
 		"reveal": {
@@ -1740,10 +1625,40 @@
 				},
 				{
 					"name": "villain_attacks_you"
+				},
+				{
+					"name": "add_script",
+					"subject": "my_hero",
+					"end_condition": "enemy_activation_finished",
+					"script": {
+						"enemy_attack_happened": {
+							"trigger": "villain",
+							"event_filters": {
+								"filter_state_defender": [
+									{
+										"filter_group": "group_allies"
+									},
+									{
+										"filter_properties": {
+											"type_code": "hero"
+										},
+										"filter_same_controller": false
+									}
+								]
+							},
+							"board": [
+								{
+									"name": "draw_cards",
+									"amount": 1,
+									"subject": "self"
+								}
+							]
+						}
+					},
+					"_comments": "if an ally or another hero defends this attack, draw 1 card"
 				}
 			]
-		},
-		"TODO": "If an ally or another hero defends this attack, draw 1 card"
+		}
 	},
 	"Mulligan": {
 		"manual": {
@@ -1753,6 +1668,20 @@
 					"is_cost": true,
 					"tags": [
 						"action_ability"
+					],
+					"constraints": [
+						{
+							"func_name": "!count_cards",
+							"func_params": {
+								"subject": "cards_played_this_phase",
+								"subject_count": "all",
+								"filter_state_card_played": [
+									{
+										"filter_same_controller": true
+									}
+								]
+							}
+						}
 					]
 				},
 				{
@@ -1767,7 +1696,7 @@
 				}
 			]
 		},
-		"TODO": "You cannot play this card if you have played another card this phase"
+		"_comments": "You cannot play this card if you have played another card this phase"
 	},
 	"Deadpool Corps Ship": {
 		"manual": {
@@ -1806,6 +1735,10 @@
 		}
 	},
 	"Plot Convenience": {
+		"_authority_override": {
+			"func_name": "get_team_size>=1",
+			"func_params": {}
+		},
 		"manual": {
 			"board": {
 				"Attach an aspect card facedown here": [
@@ -1814,6 +1747,14 @@
 						"is_cost": true,
 						"tags": [
 							"action_ability"
+						],
+						"constraints": [
+							{
+								"func_name": "count_attachments<3",
+								"func_params": {
+									"subject": "self"
+								}
+							}
 						]
 					},
 					{
@@ -1881,9 +1822,9 @@
 						"selection_type": "equal"
 					}
 				]
-			},
-			"_comments": "TODO max 3 attached; any player may trigger"
-		}
+			}
+		},
+		"_comments": "max 3 attached; any player may trigger (_authority_override)"
 	},
 	"Ambush": {
 		"attach_upgrade_to_target": {
@@ -1928,65 +1869,8 @@
 				{
 					"name": "attack",
 					"amount": {
-						"func_name": "count_cards",
-						"func_params": {
-							"subject": "boardseek",
-							"subject_count": "all",
-							"filter_state_seek": [
-								{
-									"filter_properties": {
-										"scheme_crisis": 1,
-										"comparison": "ge"
-									}
-								}
-							],
-							"plus": {
-								"func_name": "count_cards",
-								"func_params": {
-									"subject": "boardseek",
-									"subject_count": "all",
-									"filter_state_seek": [
-										{
-											"filter_properties": {
-												"scheme_acceleration": 1,
-												"comparison": "ge"
-											}
-										}
-									],
-									"plus": {
-										"func_name": "count_cards",
-										"func_params": {
-											"subject": "boardseek",
-											"subject_count": "all",
-											"filter_state_seek": [
-												{
-													"filter_properties": {
-														"scheme_amplify": 1,
-														"comparison": "ge"
-													}
-												}
-											],
-											"plus": {
-												"func_name": "count_cards",
-												"func_params": {
-													"subject": "boardseek",
-													"subject_count": "all",
-													"filter_state_seek": [
-														{
-															"filter_properties": {
-																"scheme_hazard": 1,
-																"comparison": "ge"
-															}
-														}
-													]
-												}
-											}
-										}
-									}
-								}
-							}
-						},
-						"_comments": "TODO approximation: counts cards with each icon type, not total icons"
+						"func_name": "count_scheme_icons",
+						"func_params": {}
 					},
 					"subject": "an_enemy",
 					"tags": [
@@ -2031,66 +1915,10 @@
 					"filter_task": "get_property",
 					"filter_property_name": "attack",
 					"alteration": {
-						"func_name": "count_cards",
+						"func_name": "count_scheme_icons",
 						"func_params": {
-							"subject": "boardseek",
-							"subject_count": "all",
-							"filter_state_seek": [
-								{
-									"filter_properties": {
-										"scheme_crisis": 1,
-										"comparison": "ge"
-									}
-								}
-							],
-							"plus": {
-								"func_name": "count_cards",
-								"func_params": {
-									"subject": "boardseek",
-									"subject_count": "all",
-									"filter_state_seek": [
-										{
-											"filter_properties": {
-												"scheme_acceleration": 1,
-												"comparison": "ge"
-											}
-										}
-									],
-									"plus": {
-										"func_name": "count_cards",
-										"func_params": {
-											"subject": "boardseek",
-											"subject_count": "all",
-											"filter_state_seek": [
-												{
-													"filter_properties": {
-														"scheme_amplify": 1,
-														"comparison": "ge"
-													}
-												}
-											],
-											"plus": {
-												"func_name": "count_cards",
-												"func_params": {
-													"subject": "boardseek",
-													"subject_count": "all",
-													"filter_state_seek": [
-														{
-															"filter_properties": {
-																"scheme_hazard": 1,
-																"comparison": "ge"
-															}
-														}
-													]
-												}
-											}
-										}
-									}
-								}
-							},
 							"max": 4
-						},
-						"_comments": "TODO approximation: counts cards with each icon type, not total icons"
+						}
 					},
 					"trigger": "my_hero"
 				}
@@ -2130,11 +1958,11 @@
 					"amount": {
 						"func_name": "count_boost_icons",
 						"func_params": {
-							"subject": "previous"
+							"subject": "previous",
+							"count_star_icons": true
 						}
 					},
-					"subject": "my_hero",
-					"_comments": "TODO also count [star] icons"
+					"subject": "my_hero"
 				},
 				{
 					"name": "discard",

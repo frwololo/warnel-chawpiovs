@@ -4646,6 +4646,10 @@ static func get_action_owner_from_script(script:ScriptTask):
 	if !action_owner_desc:
 		return script.owner
 
+	if typeof(action_owner_desc) == TYPE_OBJECT:
+		#calculated in another cycle already
+		return action_owner_desc
+
 	if typeof(action_owner_desc) == TYPE_STRING:
 		action_owner_desc = { "subject" : action_owner_desc }
 

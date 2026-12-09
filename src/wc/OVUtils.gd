@@ -866,7 +866,9 @@ func matches_filters(_filters:Dictionary, owner_card, _trigger_details):
 			return false
 		filters.erase("filter_state_event_source")
 
-	for filter_state_name in ["actual_source", "secondary_source", "attacker"]:
+	#defender: the character that took an enemy attack (enemy_attack_happened,
+	#Get in Front of Me!)
+	for filter_state_name in ["actual_source", "secondary_source", "attacker", "defender"]:
 		if filters.has("filter_state_" + filter_state_name):
 			var to_validate = trigger_details.get(filter_state_name, null)
 			if !to_validate:

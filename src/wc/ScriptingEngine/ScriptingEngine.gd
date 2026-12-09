@@ -4637,6 +4637,9 @@ static func get_action_owner_from_script(script:ScriptTask):
 #found, and Mister Fish stayed with the player who revealed him
 static func _find_target_identity(script) -> Array:
 	var target_identity = script.get_property("target_identity")
+	if typeof(target_identity) == TYPE_ARRAY:
+		#already computed in a previous cycle?
+		return target_identity
 	var overrides = {"subject": target_identity}
 	if typeof(target_identity) == TYPE_DICTIONARY and target_identity.has("subject"):
 		overrides = target_identity.duplicate()

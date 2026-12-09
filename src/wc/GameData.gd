@@ -1924,6 +1924,9 @@ func enemy_activates(delta) :
 		"target_identity": target_identity
 	}
 	
+	if script and script.get_property(SP.KEY_TAGS, []):
+		signal_details["tags"] = script.get_property(SP.KEY_TAGS, [])
+	
 	match _current_enemy_attack_step:
 		EnemyAttackStatus.NONE:	
 				#check for stun/confused

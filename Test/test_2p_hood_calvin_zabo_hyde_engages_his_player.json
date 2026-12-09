@@ -1,0 +1,192 @@
+{
+	"_comments": [
+		"Calvin Zabo: 'When Defeated: Search the encounter deck and discard pile for Mister Hyde and put him into play engaged with the player who was engaged with Calvin Zabo.'",
+		"Calvin Zabo is revealed to player 2 (Mister Hyde is not in play: nothing else). Next round, player 2 (first player) attacks him with She-Hulk (3 damage), then player 1 defeats him with Captain Marvel (2): Mister Hyde engages player 2. Bug: he engaged the active player (player 1)",
+		"Calvin Zabo saves the player he is engaged with when he enters play (my_engaged)"
+	],
+	"test_conditions": {
+		"bug_type": "card_json",
+		"_comments": "card_json bug indicates the issue was found to be in the card json, not in the engine"
+	},
+	"init": {
+		"phase": "VILLAIN_REVEAL_ENCOUNTER",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Captain Marvel"
+				}
+			},
+			{
+				"herodeckdata": {
+					"hero": "She-Hulk"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Rhino - 1"
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Mister Hyde"
+				},
+				{
+					"card": "Hydra Mercenary"
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b"
+				}
+			],
+			"identity1": [
+				{
+					"card": "Captain Marvel"
+				}
+			],
+			"identity2": [
+				{
+					"card": "She-Hulk"
+				}
+			],
+			"encounters_facedown2": [
+				{
+					"card": "Calvin Zabo"
+				}
+			],
+			"deck1": [
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				}
+			],
+			"deck2": [
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "other",
+			"value": "wait_for_player_turn"
+		},
+		{
+			"type": "activate",
+			"value": "She-Hulk",
+			"hero": 2
+		},
+		{
+			"type": "choose",
+			"value": "Attack",
+			"hero": 2
+		},
+		{
+			"type": "target",
+			"value": "Calvin Zabo",
+			"hero": 2
+		},
+		{
+			"type": "next_phase",
+			"value": "2",
+			"hero": 2
+		},
+		{
+			"type": "activate",
+			"value": "Captain Marvel",
+			"hero": 1
+		},
+		{
+			"type": "choose",
+			"value": "Attack",
+			"hero": 1
+		},
+		{
+			"type": "target",
+			"value": "Calvin Zabo",
+			"hero": 1
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Captain Marvel"
+				}
+			},
+			{
+				"herodeckdata": {
+					"hero": "She-Hulk"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Rhino - 1"
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Hydra Mercenary"
+				}
+			],
+			"enemies1": [],
+			"enemies2": [
+				{
+					"card": "Mister Hyde"
+				}
+			],
+			"discard_villain": [
+				{
+					"card": "Calvin Zabo"
+				}
+			],
+			"identity1": [
+				{
+					"card": "Captain Marvel",
+					"exhausted": true
+				}
+			],
+			"identity2": [
+				{
+					"card": "She-Hulk",
+					"exhausted": true
+				}
+			]
+		}
+	}
+}

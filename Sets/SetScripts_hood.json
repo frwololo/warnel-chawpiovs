@@ -1,7 +1,12 @@
 {
 	"The Hood - 1": {
 		"special": {
+			"_comments": "One script, in order (no sequences): each player's Foul Play resolves before the next one. my_dealt (on The Hood): a card was dealt to this player (Hood II: only the first one; Promised Prosperity)",
 			"all": [
+				{
+					"name": "forget_variable",
+					"var_name": "my_dealt"
+				},
 				{
 					"name": "discard",
 					"subject": "index",
@@ -31,6 +36,12 @@
 									"name": "deal_encounter",
 									"subject": "previous",
 									"target_identity": "my_identity"
+								},
+								{
+									"name": "save_variable",
+									"var_name": "my_dealt",
+									"var_type": "int",
+									"value": 1
 								}
 							]
 						}
@@ -41,23 +52,52 @@
 	},
 	"The Hood - 2": {
 		"special": {
+			"_comments": "One script, in order (no sequences): each player's Foul Play resolves before the next one. my_dealt (on The Hood): a card was dealt to this player (Hood II: only the first one; Promised Prosperity)",
 			"all": [
 				{
 					"name": "forget_variable",
 					"var_name": "my_dealt"
 				},
 				{
-					"name": "sequence",
-					"sequence_ability": "foul_play_one",
-					"subject": "self",
-					"count": 2,
-					"delay_until_no_activity": true
-				}
-			]
-		},
-		"foul_play_one": {
-			"_silent": true,
-			"all": [
+					"name": "discard",
+					"subject": "index",
+					"subject_index": "top",
+					"subject_count": 1,
+					"src_container": "deck_villain"
+				},
+				{
+					"name": "conditional_script",
+					"options": [
+						{
+							"condition": {
+								"func_name": "!check_validity",
+								"func_params": {
+									"subject": "previous",
+									"filter_state_trigger": [
+										{
+											"filter_properties": {
+												"card_set_code": "the_hood"
+											}
+										}
+									]
+								}
+							},
+							"nested_tasks": [
+								{
+									"name": "deal_encounter",
+									"subject": "previous",
+									"target_identity": "my_identity"
+								},
+								{
+									"name": "save_variable",
+									"var_name": "my_dealt",
+									"var_type": "int",
+									"value": 1
+								}
+							]
+						}
+					]
+				},
 				{
 					"name": "discard",
 					"subject": "index",
@@ -116,7 +156,6 @@
 				}
 			]
 		},
-		"_comments": "TODO verify trigger_identity propagates into the repeated sequence",
 		"reveal": {
 			"all": [
 				{
@@ -128,23 +167,12 @@
 	},
 	"The Hood - 3": {
 		"special": {
+			"_comments": "One script, in order (no sequences): each player's Foul Play resolves before the next one. my_dealt (on The Hood): a card was dealt to this player (Hood II: only the first one; Promised Prosperity)",
 			"all": [
 				{
 					"name": "forget_variable",
 					"var_name": "my_dealt"
 				},
-				{
-					"name": "sequence",
-					"sequence_ability": "foul_play_one",
-					"subject": "self",
-					"count": 2,
-					"delay_until_no_activity": true
-				}
-			]
-		},
-		"foul_play_one": {
-			"_silent": true,
-			"all": [
 				{
 					"name": "discard",
 					"subject": "index",
@@ -174,6 +202,52 @@
 									"name": "deal_encounter",
 									"subject": "previous",
 									"target_identity": "my_identity"
+								},
+								{
+									"name": "save_variable",
+									"var_name": "my_dealt",
+									"var_type": "int",
+									"value": 1
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "discard",
+					"subject": "index",
+					"subject_index": "top",
+					"subject_count": 1,
+					"src_container": "deck_villain"
+				},
+				{
+					"name": "conditional_script",
+					"options": [
+						{
+							"condition": {
+								"func_name": "!check_validity",
+								"func_params": {
+									"subject": "previous",
+									"filter_state_trigger": [
+										{
+											"filter_properties": {
+												"card_set_code": "the_hood"
+											}
+										}
+									]
+								}
+							},
+							"nested_tasks": [
+								{
+									"name": "deal_encounter",
+									"subject": "previous",
+									"target_identity": "my_identity"
+								},
+								{
+									"name": "save_variable",
+									"var_name": "my_dealt",
+									"var_type": "int",
+									"value": 1
 								}
 							]
 						}
@@ -181,7 +255,6 @@
 				}
 			]
 		},
-		"_comments": "TODO verify trigger_identity propagates into the repeated sequence",
 		"reveal": {
 			"all": [
 				{
@@ -256,11 +329,44 @@
 						"sequence_ability": "special",
 						"subject": "villain",
 						"trigger_identity": "my_identity"
+					},
+					{
+						"name": "sequence",
+						"sequence_ability": "check_dealt",
+						"subject": "self",
+						"_comments": "queued after this player's Foul Play (a sequence too)"
 					}
 				]
 			}
 		},
-		"TODO": "For each player who was not dealt at least 1 facedown encounter card this way, place 2 threat here"
+		"check_dealt": {
+			"_silent": true,
+			"all": [
+				{
+					"name": "conditional_script",
+					"options": [
+						{
+							"condition": {
+								"func_name": "!get_subject_int_variable",
+								"func_params": {
+									"subject": "villain",
+									"variable": "my_dealt"
+								}
+							},
+							"nested_tasks": [
+								{
+									"name": "mod_tokens",
+									"token_name": "threat",
+									"modification": 2,
+									"subject": "self"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		"_comments": "For each player who was not dealt at least 1 facedown encounter card this way, place 2 threat here (The Hood's my_dealt variable)"
 	},
 	"Crime State - 3A": {
 		"reveal": {
@@ -1131,7 +1237,35 @@
 			"__trigger__": "self",
 			"__tags__": "overkill\",\"ranged"
 		},
-		"TODO": "attacks the friendly character with the fewest remaining hit points"
+		"interrupt_enemy_initiates_attack": {
+			"_comments": "he attacks the friendly character with the fewest remaining hit points instead (Morlock pattern: i_attack, then prevent). The new attack is tagged crossfire_redirect and ignored here: otherwise it is redirected again, forever",
+			"trigger": "self",
+			"event_filters": {
+				"tags": [
+					"!crossfire_redirect"
+				]
+			},
+			"board": [
+				{
+					"name": "i_attack",
+					"action_owner": "self",
+					"subject": "boardseek",
+					"sort_by": "function",
+					"sort_name": "get_remaining_damage",
+					"subject_count": 1,
+					"filter_state_seek": [
+						"group_friendly"
+					],
+					"tags": [
+						"crossfire_redirect"
+					]
+				},
+				{
+					"name": "prevent",
+					"subject": "interrupted_event"
+				}
+			]
+		}
 	},
 	"Mister Fear": {
 		"boost": {
@@ -1426,11 +1560,25 @@
 						"deck_villain",
 						"discard_villain"
 					],
-					"grid_name": "enemies_active_player",
+					"grid_name": "enemies",
 					"filter_state_tutor": [
 						"Mister Hyde"
 					],
-					"_comments": "TODO engage the player who was engaged with Calvin Zabo"
+					"target_identity": "my_engaged",
+					"_comments": "engaged with the player who was engaged with Calvin Zabo (saved when he entered play)"
+				}
+			]
+		},
+		"card_moved_to_board": {
+			"trigger": "self",
+			"board": [
+				{
+					"name": "save_variable",
+					"var_name": "my_engaged",
+					"var_type": "subject",
+					"value": "my_identity",
+					"force_run_at_prime": true,
+					"_comments": "the player Calvin Zabo is engaged with, for his When Defeated"
 				}
 			]
 		}
@@ -1896,7 +2044,19 @@
 				}
 			]
 		},
-		"TODO": "When a character attacks Speed Demon, Speed Demon attacks that character first"
+		"interrupt_attack_started": {
+			"_comments": "When a character attacks Speed Demon, Speed Demon attacks that character (resolve Speed Demon's attack first)",
+			"event_filters": {
+				"target": "self"
+			},
+			"board": [
+				{
+					"name": "i_attack",
+					"action_owner": "self",
+					"subject": "trigger"
+				}
+			]
+		}
 	},
 	"White Rabbit": {
 		"interrupt_enemy_attack": {

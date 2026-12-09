@@ -1,0 +1,132 @@
+{
+	"_comments": "Crossfire: 'When Crossfire attacks, he attacks the friendly character with the fewest remaining hit points. That attack gains overkill and ranged.' (Morlock pattern: i_attack, prevent; the new attack is tagged so that it is not redirected again: it looped forever). Rhino is stunned. Crossfire (ATK 2, boost Hydra Mercenary: +1) attacks Hercules (ally, 1 hit point left) instead of Captain Marvel (12): Hercules is defeated, overkill: Captain Marvel takes the excess damage. Then Hydra Mercenary is revealed",
+	"init": {
+		"phase": "VILLAIN_ACTIVATES",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Captain Marvel"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Rhino - 1",
+					"tokens": {
+						"stunned": 1
+					}
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Advance"
+				},
+				{
+					"card": "Hydra Mercenary"
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b"
+				}
+			],
+			"identity1": [
+				{
+					"card": "Captain Marvel",
+					"exhausted": true,
+				}
+			],
+			"enemies1": [
+				{
+					"card": "Crossfire"
+				}
+			],
+			"allies1": [
+				{
+					"card": "Hercules #06011",
+					"tokens": {
+						"damage": 3
+					},
+					"exhausted": true,
+				}
+			],
+			"deck1": [
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "other",
+			"value": "wait_for_player_turn"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Captain Marvel"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Rhino - 1",
+					"tokens": {
+						"stunned": 0
+					}
+				}
+			],
+			"deck_villain": [
+							{
+					"card": "Advance"
+				}
+			],
+			"discard_villain": [
+
+			],
+			"identity1": [
+				{
+					"card": "Captain Marvel",
+					"tokens": {
+						"damage": 1
+					}
+				}
+			],
+			"enemies1": [
+				{
+					"card": "Crossfire"
+				},
+				{
+					"card": "Hydra Mercenary"
+				}
+			],
+			"allies1": [],
+			"discard1": [
+				{
+					"card": "Hercules #06011"
+				}
+			]
+		}
+	}
+}

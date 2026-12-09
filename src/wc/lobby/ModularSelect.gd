@@ -58,6 +58,8 @@ func grab_focus():
 func load_modular(modular_string) -> bool:
 	modular_id = modular_string
 	button.text = modular_string
+	if lobby and lobby.has_method("modular_set_name"):
+		button.text = lobby.modular_set_name(modular_string)
 	return true
 
 func get_modular_id():

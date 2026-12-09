@@ -19,6 +19,9 @@ var heroDeckSelect = preload("res://src/wc/lobby/HeroDeckSelect.tscn")
 var scenarioSelect = preload("res://src/wc/lobby/ScenarioSelect.tscn")
 
 var modularSelect = preload("res://src/wc/lobby/ModularSelect.tscn")
+#the modular selection's title: the font and colour of the game over title
+const GameSummaryScreen = preload("res://src/wc/board/GameSummaryScreen.gd")
+const MODULAR_TITLE_FONT_SIZE := 44
 
 
 #
@@ -636,6 +639,9 @@ func display_modular_selection():
 		villain_name = villain["shortname"]
 	
 	title.text = villain_name + " -  select " + str(nb_modulars) + " modular set" + plural 
+	title.align = Label.ALIGN_CENTER
+	title.add_font_override("font", GameSummaryScreen.title_font(MODULAR_TITLE_FONT_SIZE))
+	title.add_color_override("font_color", GameSummaryScreen.VICTORY_COLOR)
 	
 	var grid:GridContainer = get_node("%ModularGrid")
 	for child in grid.get_children():
@@ -660,7 +666,8 @@ func _load_modulars(scenario_id):
 		return
 	var grid:GridContainer = get_node("%ModularGrid")
 	var modular_sets = cfc.modular_encounters.keys()
-	modular_sets.sort()
+	#in the order of their names, as the buttons show them
+	modular_sets.sort_custom(self, "_modular_name_sort")
 	var sets_per_column = 20
 	var columns = modular_sets.size()/sets_per_column
 	if modular_sets.size() % sets_per_column:
@@ -676,6 +683,16 @@ func _load_modulars(scenario_id):
 		button.disabled = false	
 	_modulars_init_done = true
 
+
+#a modular set's name (its cards' card_set_name), its code when it has none
+static func modular_set_name(modular_id) -> String:
+	for card_data in cfc.modular_encounters.get(modular_id, []):
+		if card_data.get("card_set_name", ""):
+			return card_data["card_set_name"]
+	return modular_id
+
+func _modular_name_sort(a, b) -> bool:
+	return modular_set_name(a).to_lower() < modular_set_name(b).to_lower()
 
 func _update_modular_button():
 	var button:Button = get_node("%ModularButton")

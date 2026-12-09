@@ -263,11 +263,6 @@
 				{
 					"card": "Thunderbolt Backup #50131b",
 					"owner_hero_id": 0,
-					"script_variables": {
-						"my_minion": [
-							"guid_73"
-						]
-					}
 				}
 			],
 			"victory_display": [],
@@ -307,11 +302,6 @@
 				{
 					"card": "Justice, Like Lightning #50131a",
 					"owner_hero_id": 0,
-					"script_variables": {
-						"my_minion": [
-							"guid_73"
-						]
-					}
 				},
 				{
 					"card": "Lady Deathstrike #43029",
@@ -322,7 +312,7 @@
 					"owner_hero_id": 0
 				},
 				{
-					"card": "Moonstone #50139",
+					"card": "Radioactive Man #50152",
 					"owner_hero_id": 0
 				},
 				{
@@ -536,7 +526,7 @@
 			],
 			"others": [
 				{
-					"card": "Radioactive Man #50152",
+					"card": "Moonstone #50139",
 					"owner_hero_id": 0,
 					"host": "50131b"
 				}

@@ -132,7 +132,11 @@ static func get_dict_data(scheme_id, key):
 	return {}	
 	
 static func get_recommended_modular_encounters(scheme_id, context = {}):
-	var default_modulars = get_array_data(scheme_id,"modular_default")
+	#a copy: get_array_data returns the scenario's own array, and the
+	#shuffle below reordered "modular_default" for the rest of the session
+	#(the next game or test of that scenario built its encounter deck in
+	#another order: test_1p_scenario_citizenv_vs_x23)
+	var default_modulars = get_array_data(scheme_id,"modular_default").duplicate()
 	var rules = get_dict_data(scheme_id, "modular_rules")
 	var how_many = default_modulars.size()
 	var result = []

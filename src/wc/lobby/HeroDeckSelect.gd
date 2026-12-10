@@ -27,6 +27,11 @@ onready var playerName := get_node("%PlayerName")
 onready var deckSelect := get_node("%DeckSelect")
 onready var hero_picture := get_node("%HeroPicture")
 onready var hero_picture_12 := get_node("%HeroPictureMode12")
+#players_mode 1 and 2: the big hero card; in players_mode 1 its alter-ego
+#side to its right, and a stats icon (the hero's stats)
+onready var mode12_pictures := get_node("%Mode12Pictures")
+onready var alter_ego_picture_12 := get_node("%AlterEgoPictureMode12")
+onready var hero_stats_button := get_node("%HeroStats")
 onready var lobby = find_parent("TeamSelection")
 onready var h_highlights =  get_node("%HorizontalHighlights")
 onready var v_highlights =  get_node("%VerticalHighlights")
@@ -103,12 +108,13 @@ func set_players_mode(value = 0):
 
 	
 	if players_mode in [1, 2]:
-		hero_picture_12.visible = true
+		mode12_pictures.visible = true
 		hero_picture.visible = false
 	else:
-		hero_picture_12.visible = false
+		mode12_pictures.visible = false
 		hero_picture.visible = true	
 		resize_hero_picture()	
+	_update_mode1_extras()
 
 	if deck_id:
 		#Refresh everything
@@ -178,6 +184,8 @@ func resize():
 	
 	resize_hero_picture()
 	hero_picture_12.rect_size = hero_picture_12.rect_min_size	
+	alter_ego_picture_12.rect_min_size = hero_picture_12.rect_min_size
+	alter_ego_picture_12.rect_size = hero_picture_12.rect_min_size
 	h_highlights.rect_min_size = hero_picture.rect_min_size
 	v_highlights.rect_min_size = hero_picture.rect_min_size
 	h_highlights.rect_size = hero_picture.rect_size
@@ -427,11 +435,33 @@ func reload_texture(callback_owner = null):
 		else:
 			var fallback_texture = cfc.fallback_hero_card_texture(hero_id)
 			hero_picture_12.texture = fallback_texture
+		alter_ego_picture_12.texture = _alter_ego_texture()
 		
 		resize()
 	else:
 		hero_picture.texture = null	
 		hero_picture_12.texture = null	
+		alter_ego_picture_12.texture = null
+	_update_mode1_extras()
+
+#the hero card's other side (its alter-ego), the whole card as for the hero
+func _alter_ego_texture() -> Texture:
+	var card_data = cfc.get_card_by_id(hero_id) if hero_id else null
+	var alter_ego_id = str(card_data.get("linked_to_code", "")) if card_data else ""
+	if !alter_ego_id:
+		return null
+	var new_img = WCUtils.load_img(cfc.get_img_filename(alter_ego_id))
+	if !new_img:
+		return cfc.fallback_hero_card_texture(alter_ego_id)
+	var texture = ImageTexture.new()
+	texture.create_from_image(new_img)
+	return texture
+
+#players_mode 1 only: the alter-ego side and the hero's stats icon
+func _update_mode1_extras() -> void:
+	var mode1 = players_mode == 1 and hero_id
+	alter_ego_picture_12.visible = mode1 and alter_ego_picture_12.texture != null
+	hero_stats_button.visible = mode1
 		
 func load_hero(_hero_id, _decks_data = []):
 	hero_id = _hero_id
@@ -481,6 +511,8 @@ func load_hero(_hero_id, _decks_data = []):
 	else:
 		hero_picture.texture = null	
 		hero_picture_12.texture = null
+		alter_ego_picture_12.texture = null
+	_update_mode1_extras()
 
 
 func load_last_used_deck(my_hero_id):
@@ -548,4 +580,10 @@ func _on_Trash_pressed():
 
 func _on_Stats_pressed():
 	show_current_deck_stats()
+
+#the hero's stats (all its decks; a reprint's stats are its original's)
+func _on_HeroStats_pressed():
+	if !hero_id:
+		return
+	StatsScreen.open_over(self, "hero", DeckSignature.original_id(str(hero_id), cfc.duplicates))
 

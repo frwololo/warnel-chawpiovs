@@ -67,12 +67,40 @@ focus_mode = 2
 expand = true
 stretch_mode = 7
 
-[node name="HeroPictureMode12" type="TextureRect" parent="PanelContainer/Mode234/HeroContainer/Panel"]
+[node name="Mode12Pictures" type="HBoxContainer" parent="PanelContainer/Mode234/HeroContainer/Panel"]
 unique_name_in_owner = true
 margin_right = 140.0
 margin_bottom = 200.0
+custom_constants/separation = 10
+
+[node name="HeroPictureMode12" type="TextureRect" parent="PanelContainer/Mode234/HeroContainer/Panel/Mode12Pictures"]
+unique_name_in_owner = true
+margin_bottom = 200.0
 expand = true
 stretch_mode = 6
+
+[node name="AlterEgoPictureMode12" type="TextureRect" parent="PanelContainer/Mode234/HeroContainer/Panel/Mode12Pictures"]
+unique_name_in_owner = true
+visible = false
+margin_left = 150.0
+margin_right = 290.0
+margin_bottom = 200.0
+expand = true
+stretch_mode = 6
+
+[node name="HeroStats" type="TextureButton" parent="PanelContainer/Mode234/HeroContainer/Panel/Mode12Pictures"]
+unique_name_in_owner = true
+visible = false
+margin_left = 10.0
+margin_top = 84.0
+margin_right = 42.0
+margin_bottom = 116.0
+rect_min_size = Vector2( 32, 32 )
+size_flags_vertical = 4
+texture_normal = ExtResource( 4 )
+texture_hover = ExtResource( 6 )
+expand = true
+stretch_mode = 4
 
 [node name="HorizontalHighlights" type="Panel" parent="PanelContainer/Mode234/HeroContainer/Panel"]
 unique_name_in_owner = true
@@ -159,8 +187,9 @@ size_flags_horizontal = 4
 [connection signal="focus_entered" from="PanelContainer/Mode234/HeroContainer/Panel/HeroPicture" to="." method="_on_HeroPicture_focus_entered"]
 [connection signal="focus_exited" from="PanelContainer/Mode234/HeroContainer/Panel/HeroPicture" to="." method="_on_HeroPicture_focus_exited"]
 [connection signal="gui_input" from="PanelContainer/Mode234/HeroContainer/Panel/HeroPicture" to="." method="_on_HeroPicture_gui_input"]
-[connection signal="focus_entered" from="PanelContainer/Mode234/HeroContainer/Panel/HeroPictureMode12" to="." method="_on_HeroPictureMode12_focus_entered"]
-[connection signal="focus_exited" from="PanelContainer/Mode234/HeroContainer/Panel/HeroPictureMode12" to="." method="_on_HeroPictureMode12_focus_exited"]
-[connection signal="gui_input" from="PanelContainer/Mode234/HeroContainer/Panel/HeroPictureMode12" to="." method="_on_HeroPictureMode12_gui_input"]
+[connection signal="focus_entered" from="PanelContainer/Mode234/HeroContainer/Panel/Mode12Pictures/HeroPictureMode12" to="." method="_on_HeroPictureMode12_focus_entered"]
+[connection signal="focus_exited" from="PanelContainer/Mode234/HeroContainer/Panel/Mode12Pictures/HeroPictureMode12" to="." method="_on_HeroPictureMode12_focus_exited"]
+[connection signal="gui_input" from="PanelContainer/Mode234/HeroContainer/Panel/Mode12Pictures/HeroPictureMode12" to="." method="_on_HeroPictureMode12_gui_input"]
+[connection signal="pressed" from="PanelContainer/Mode234/HeroContainer/Panel/Mode12Pictures/HeroStats" to="." method="_on_HeroStats_pressed"]
 [connection signal="pressed" from="PanelContainer/Mode234/HeroContainer/DeckSelectContainer/Trash" to="." method="_on_Trash_pressed"]
 [connection signal="pressed" from="PanelContainer/Mode234/HeroContainer/DeckSelectContainer/Stats" to="." method="_on_Stats_pressed"]

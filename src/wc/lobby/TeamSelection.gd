@@ -1,6 +1,9 @@
 # warning-ignore-all:UNUSED_ARGUMENT
 # warning-ignore-all:RETURN_VALUE_DISCARDED
+
 extends Node
+
+const StatsScreen = preload("res://src/wc/menus/stats/StatsScreen.gd")
 
 #
 #constants
@@ -959,7 +962,12 @@ func _show_scenario(scenario_id):
 	
 		load_scenario_options(scenario_id)
 
+#the villain of the stats icon next to the scenario picture: the villain
+#shown, at its stage 1 (the stats' villain id), "" for none
+var _stats_villain_id := ""
+
 func display_scenario_picture(villain_key = "", is_expert_mode = false):
+	_update_villain_stats(villain_key)
 	var villain = ScenarioDeckData.get_first_villain_from_scheme(_scenario, is_expert_mode, villain_key)
 	if !villain:
 		var _error = 1
@@ -1040,6 +1048,20 @@ func load_scenario_options(_scenario_id):
 		if option_data.get("name") == "villain_key":
 			option_menu.connect("item_selected", self, "_scenario_villain_changed", [option_menu])
 	
+
+#the stats icon follows the villain shown (scenarios offering a choice of
+#villains: Art Museum Heist...); none for a random villain
+func _update_villain_stats(villain_key) -> void:
+	_stats_villain_id = ""
+	if _scenario and str(villain_key) != ScenarioDeckData.RANDOM_VILLAIN_KEY:
+		var stage_1 = ScenarioDeckData.get_first_villain_from_scheme(_scenario, false, villain_key)
+		if stage_1:
+			_stats_villain_id = str(stage_1.get("_code", stage_1.get("code", "")))
+	get_node("%VillainStats").visible = _stats_villain_id != ""
+
+func _on_VillainStats_pressed():
+	if _stats_villain_id:
+		StatsScreen.open_over(self, "villain", _stats_villain_id)
 
 func _scenario_villain_changed(index, option_button):
 	var villain_key = option_button.get_selected_metadata()

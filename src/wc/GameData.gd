@@ -112,6 +112,15 @@ var stats = null
 #every save file (SaveManager): manual saves, current game checkpoints
 const SaveManagerScript = preload("res://src/wc/data/SaveManager.gd")
 var saves = null
+#the running campaign (CampaignState), null outside campaign mode. A game of
+#the campaign has the scenario option "campaign": {"id", "node"}
+const CampaignStepsScript = preload("res://src/wc/campaign/CampaignSteps.gd")
+const CampaignStateScript = preload("res://src/wc/campaign/CampaignState.gd")
+var campaign = null
+#the scenario the campaign map launches (TeamSelection in campaign mode):
+#{"id", "node", "scheme_id", "heroes": [{"hero_id", "deck_data"}]}, empty
+#outside campaign mode
+var campaign_launch := {}
 #the save of a game being continued (continue_game), until it starts
 var pending_continue := {}
 #false: the continued save is not the current game (a save loaded from the
@@ -3062,6 +3071,8 @@ func defeat(cause := "", cause_card = null):
 	erase_pending_scripts(testSuite != null)
 
 	game_log.end_game("defeat", cause, cause_card)
+	if !testSuite:
+		_campaign_game_ended("defeat")
 	if testSuite:
 		_game_over = "testsuite_defeat"
 		get_first_player().tokens.mod_token("defeat",1)
@@ -3079,6 +3090,8 @@ func victory(cause := "", cause_card = null):
 	erase_pending_scripts(testSuite != null)
 	
 	game_log.end_game("victory", cause, cause_card)
+	if !testSuite:
+		_campaign_game_ended("victory")
 	if testSuite:
 		_game_over = "testsuite_victory"
 		get_first_player().tokens.mod_token("victory",1)
@@ -3096,6 +3109,29 @@ func victory(cause := "", cause_card = null):
 		announce_settings["top_color"] = meta_colors[0]
 		announce_settings["bottom_color"] = meta_colors[1]		
 	theAnnouncer.simple_announce(announce_settings, true )
+
+#a game of the campaign ended: its Victory or Defeat steps read the board as
+#the game left it, then the campaign moves on (CampaignSteps.game_ended).
+#Once per game: the campaign option is cleared
+func _campaign_game_ended(result: String):
+	if !is_campaign_game() or scenario.get_scenario_option("campaign_ended"):
+		return
+	var info = scenario.get_scenario_option("campaign")
+	var node_id = str(info.get("node", ""))
+	CampaignStepsScript.game_ended(campaign, node_id, result, game_log.get_file_name().get_file())
+	scenario.set_scenario_option("campaign_ended", result)
+
+#a game of the running campaign, still going or just finished. A campaign
+#game continued from the main menu loads its campaign
+func is_campaign_game() -> bool:
+	if !scenario:
+		return false
+	var info = scenario.get_scenario_option("campaign")
+	if typeof(info) != TYPE_DICTIONARY or !info:
+		return false
+	if !campaign:
+		campaign = CampaignStateScript.load_for(int(max(1, network_players.size())))
+	return campaign != null and str(info.get("id", "")) == campaign.campaign_id
 
 func get_hero_meta_colors(hero_index):
 	var hero_deck_data = get_team_member(hero_index)["hero_data"]

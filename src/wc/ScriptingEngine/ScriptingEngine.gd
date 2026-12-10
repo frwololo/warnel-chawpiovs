@@ -1030,6 +1030,71 @@ func save_variable(script:ScriptTask) -> int:
 	return retcode
 
 
+#
+# Campaign mode (gameData.campaign, see CampaignState)
+#
+
+#the player index (CampaignState) of a campaign task: the controller of the
+#card that runs it
+static func _campaign_player_index(script: ScriptTask) -> int:
+	if !script.owner or !is_instance_valid(script.owner):
+		return 0
+	var hero_id = script.owner.get_controller_hero_id()
+	if hero_id < 1:
+		hero_id = script.owner.get_owner_hero_id()
+	return int(max(hero_id, 1)) - 1
+
+#writes the campaign log ("remove it from the campaign log"):
+#  "key": a log entry, or "campaign_cards" (the cards the campaign added to
+#      the deck of the card's controller)
+#  "op": "set", "add", "remove", "increment" (CampaignState.apply)
+#  "value": a value, or "self" (this card's id)
+#Does nothing outside a campaign game
+func campaign_log(script: ScriptTask) -> int:
+	var retcode = CFConst.ReturnCode.CHANGED
+	if costs_dry_run():
+		return retcode
+	var state = gameData.campaign
+	if !state or !gameData.scenario.get_scenario_option("campaign"):
+		return retcode
+	var value = script.get_property("value", null)
+	if typeof(value) == TYPE_STRING and value == "self":
+		value = script.owner.canonical_id
+	elif typeof(value) == TYPE_DICTIONARY:
+		value = script.retrieve_integer_property("value", 0)
+	var change = {
+		"op": script.get_property("op", "set"),
+		"key": script.get_property("key", ""),
+		"value": value,
+		"player": _campaign_player_index(script),
+	}
+	if !state.apply(change):
+		return CFConst.ReturnCode.FAILED
+	state.save()
+	return retcode
+
+#puts the cards of a campaign log entry ("cards" type) into a container,
+#e.g. the Experimental attachments shuffled into the encounter deck at
+#setup: "key", "dest_container" (shuffle it with a shuffle_container task)
+func campaign_load_cards(script: ScriptTask) -> int:
+	var retcode = CFConst.ReturnCode.CHANGED
+	if costs_dry_run():
+		return retcode
+	var state = gameData.campaign
+	if !state or !gameData.scenario.get_scenario_option("campaign"):
+		return retcode
+	var cards = state.get_value(script.get_property("key", ""))
+	if typeof(cards) != TYPE_ARRAY or !cards:
+		return retcode
+	var dest = script.get_property(SP.KEY_DEST_CONTAINER, "")
+	if !dest or !cfc.NMAP.has(dest):
+		return CFConst.ReturnCode.FAILED
+	var card_data = []
+	for card_id in cards:
+		card_data.append({"card": str(card_id), "owner_hero_id": 0})
+	cfc.NMAP.board.load_cards_to_pile(card_data, dest)
+	return retcode
+
 func forget_variable(script:ScriptTask) -> int:
 	var retcode = CFConst.ReturnCode.CHANGED
 

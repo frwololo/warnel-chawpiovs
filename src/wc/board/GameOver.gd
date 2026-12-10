@@ -178,9 +178,20 @@ func _ready():
 	if gameData.is_multiplayer_game:
 		get_node("%RetryButton").visible = false
 		get_node("%NewGameButton").visible = false
+
+	#a campaign game: back to the campaign. A won scenario is not played
+	#again (the campaign has moved on), a lost one can be retried
+	if gameData.is_campaign_game():
+		get_node("%CampaignButton").visible = true
+		get_node("%NewGameButton").visible = false
+		if _result == "victory":
+			get_node("%RetryButton").visible = false
 	
 	cfc.buttons_grab_focus_on_mouse_entered(self)		
-	get_node("%OKButton").grab_focus()
+	if get_node("%CampaignButton").visible:
+		get_node("%CampaignButton").grab_focus()
+	else:
+		get_node("%OKButton").grab_focus()
 	pass
 
 
@@ -200,6 +211,10 @@ func _on_Link_pressed():
 
 func _on_RetryButton_pressed():
 	gameData.restart_game(self)
+
+
+func _on_CampaignButton_pressed():
+	cfc.NMAP.board._close_game(CFConst.PATH_CUSTOM + 'campaign/CampaignMenu.tscn')
 
 
 func _on_NewGameButton_pressed():

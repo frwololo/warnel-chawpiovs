@@ -1,0 +1,254 @@
+{
+	"code": "trors",
+	"name": "The Rise of Red Skull",
+	"box": "trors",
+	"campaign_sets": ["hydra_camp"],
+	"expert_sets": ["expcamp"],
+	"prohibited_cards": [],
+	"prohibited_modular_sets": [],
+	"log": {
+		"experimental_attachments": {
+			"scope": "group",
+			"type": "cards",
+			"label": "Experimental attachments"
+		},
+		"delay_counters": {
+			"scope": "group",
+			"type": "counter",
+			"label": "Delay counters"
+		},
+		"hydra_prison": {
+			"scope": "group",
+			"type": "cards",
+			"label": "Allies under Hydra Prison (removed from the campaign)",
+			"banned": true
+		},
+		"engaged": {
+			"scope": "player",
+			"type": "flag",
+			"label": "Engaged with an enemy (end of scenario 4)"
+		},
+		"hero_form": {
+			"scope": "player",
+			"type": "flag",
+			"label": "In hero form at the end of the last scenario",
+			"hidden": true
+		}
+	},
+	"map": {
+		"layout": "linear",
+		"start": "crossbones",
+		"nodes": {
+			"crossbones": {"next": "absorbing_man"},
+			"absorbing_man": {"next": "taskmaster"},
+			"taskmaster": {"next": "zola"},
+			"zola": {"next": "red_skull"},
+			"red_skull": {"final": true}
+		}
+	},
+	"scenarios": {
+		"crossbones": {
+			"scheme_id": "04061",
+			"setup": [],
+			"victory": [
+				{
+					"name": "campaign_log",
+					"op": "set",
+					"key": "experimental_attachments",
+					"collect": {
+						"from": "cards",
+						"filter_properties": {
+							"comparison": "gt",
+							"trait_experimental": 0
+						},
+						"exclude_containers": ["deck_experimental_weapons", "set_aside"],
+						"_comments": "the Experimental attachments that entered the game: not those left in the Experimental Weapons deck"
+					}
+				},
+				{
+					"name": "step",
+					"step": "tech_upgrade"
+				}
+			]
+		},
+		"absorbing_man": {
+			"scheme_id": "04079",
+			"setup": [
+				{
+					"name": "campaign_load_cards",
+					"key": "experimental_attachments",
+					"dest_container": "deck_villain"
+				},
+				{
+					"name": "shuffle_container",
+					"dest_container": "deck_villain"
+				}
+			],
+			"victory": [
+				{
+					"name": "campaign_log",
+					"op": "set",
+					"key": "delay_counters",
+					"collect": {
+						"from": "tokens",
+						"subject": "main_scheme",
+						"token_name": "delay"
+					}
+				},
+				{
+					"name": "step",
+					"step": "condition_upgrade"
+				}
+			]
+		},
+		"taskmaster": {
+			"scheme_id": "04096",
+			"setup": [
+				{
+					"name": "campaign_load_cards",
+					"key": "experimental_attachments",
+					"dest_container": "deck_villain"
+				},
+				{
+					"name": "shuffle_container",
+					"dest_container": "deck_villain"
+				}
+			],
+			"victory": [
+				{
+					"name": "add_campaign_cards",
+					"collect": {
+						"from": "cards",
+						"filter_properties": {
+							"comparison": "gt",
+							"trait_captive": 0
+						},
+						"filter_properties2": {
+							"type_code": "ally"
+						},
+						"exclude_containers": ["set_aside"],
+						"_comments": "the Captive allies each player rescued (controls)"
+					}
+				}
+			]
+		},
+		"zola": {
+			"scheme_id": "04112",
+			"setup": [
+				{
+					"name": "campaign_load_cards",
+					"key": "experimental_attachments",
+					"dest_container": "deck_villain"
+				},
+				{
+					"name": "shuffle_container",
+					"dest_container": "deck_villain"
+				}
+			],
+			"victory": [
+				{
+					"name": "campaign_log",
+					"op": "set",
+					"key": "engaged",
+					"collect": {
+						"from": "engaged",
+						"per_player": true
+					}
+				},
+				{
+					"name": "campaign_log",
+					"op": "set",
+					"key": "hero_form",
+					"collect": {
+						"from": "hero_form",
+						"per_player": true
+					}
+				},
+				{
+					"name": "if",
+					"condition": {
+						"card_in_play": "Hydra Prison"
+					},
+					"then": [
+						{
+							"name": "campaign_log",
+							"op": "set",
+							"key": "hydra_prison",
+							"collect": {
+								"from": "cards",
+								"hosted_by": "Hydra Prison"
+							}
+						}
+					],
+					"else": [
+						{
+							"name": "step",
+							"step": "improve_condition"
+						}
+					]
+				}
+			]
+		},
+		"red_skull": {
+			"scheme_id": "04128",
+			"setup": [
+				{
+					"name": "campaign_load_cards",
+					"key": "experimental_attachments",
+					"dest_container": "deck_villain"
+				},
+				{
+					"name": "shuffle_container",
+					"dest_container": "deck_villain"
+				},
+				{
+					"name": "mod_tokens",
+					"token_name": "threat",
+					"subject": "main_scheme",
+					"modification": {
+						"func_name": "get_campaign_value",
+						"func_params": {
+							"key": "delay_counters"
+						}
+					},
+					"_comments": "1 threat on the main scheme per delay counter recorded"
+				}
+			],
+			"victory": []
+		}
+	},
+	"steps": {
+		"tech_upgrade": {
+			"type": "choose_card",
+			"text": "Each player chooses 1 TECH upgrade from the Hydra Campaign set and adds it to their deck.",
+			"cards": ["04155", "04156", "04157", "04158"],
+			"keep": 1,
+			"unique": true
+		},
+		"condition_upgrade": {
+			"type": "choose_card",
+			"text": "Each player may choose 1 Basic Condition upgrade from the Hydra Campaign set and add it to their deck.",
+			"cards": ["04159a", "04160a", "04161a", "04162a"],
+			"keep": 1,
+			"unique": true,
+			"optional": true
+		},
+		"improve_condition": {
+			"type": "upgrade_card",
+			"text": "Hydra Prison was defeated: each player in hero form may flip their Basic Condition upgrade to its Improved side.",
+			"players_condition": {
+				"campaign_value": "hero_form",
+				"comparison": "ge",
+				"value": 1
+			},
+			"upgrades": {
+				"04159a": "04159b",
+				"04160a": "04160b",
+				"04161a": "04161b",
+				"04162a": "04162b"
+			},
+			"keep": 1,
+			"optional": true
+		}
+	}
+}

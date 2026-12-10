@@ -783,7 +783,8 @@ func post_cards_moved_load():
 	#scenario in its associated rulebook.
 	############
 	
-	#TODO
+	#campaign mode: after the scenario's own setup (the main scheme's "setup"
+	#script, below), see run_campaign_setup
 
 	############
 	#Setup Step 14: Draw Cards. Each player draws cards from their deck
@@ -824,6 +825,12 @@ func post_cards_moved_load():
 	var func_return = scheme.execute_scripts_no_stack(scheme, "setup")
 	if func_return is GDScriptFunctionState && func_return.is_valid():
 		yield(func_return, "completed")		
+
+	#Setup Step 13 (campaign mode), once the scenario is set up (its main
+	#scheme is on its playing side)
+	func_return = run_campaign_setup()
+	if func_return is GDScriptFunctionState && func_return.is_valid():
+		yield(func_return, "completed")
 		
 
 #	#test printed texts output
@@ -887,6 +894,17 @@ func post_cards_moved_load():
 	gameData.restart_point_pending = true
 
 	cfc._rpc(self,"ready_for_step", LOADING_STEPS.READY_TO_START)
+
+#the campaign's Setup steps: a "campaign_setup" rule of the game observer
+#(ScenarioDeckData._add_campaign_setup). The cards the campaign added to the
+#decks are already in play if they have the setup keyword (step 11)
+func run_campaign_setup():
+	for scriptable in gameData.theGameObserver.get_children():
+		if !scriptable.has_method("retrieve_scripts") or !scriptable.retrieve_scripts("campaign_setup"):
+			continue
+		var func_return = scriptable.execute_scripts_no_stack(scriptable, "campaign_setup")
+		if func_return is GDScriptFunctionState && func_return.is_valid():
+			yield(func_return, "completed")
 
 func remove_villain(card):
 	return villain.remove_villain(card)
@@ -1177,12 +1195,26 @@ func load_cards() -> void:
 		var hero_id = i+1
 		var hero_deck_data: HeroDeckData = gameData.get_team_member(hero_id)["hero_data"] 
 		var card_datas = hero_deck_data.get_deck_cards()
+
+		#campaign mode: the cards the campaign added to this deck, and the
+		#cards it banned (allies under Hydra Prison)
+		var campaign_banned = []
+		if gameData.is_campaign_game():
+			campaign_banned = gameData.CampaignStepsScript.get_banned_cards(gameData.campaign)
+			#the deck's own list is cached: not to be changed
+			card_datas = card_datas.duplicate()
+			for campaign_card_id in gameData.CampaignStepsScript.get_extra_deck_cards(gameData.campaign, hero_id):
+				var campaign_card_data = cfc.get_card_by_id(campaign_card_id)
+				if campaign_card_data:
+					card_datas.append(campaign_card_data)
 	
 		var card_info:Array = []
 		var set_aside_info: Array = []
 		for card_data in card_datas:
 			var card_id = card_data["code"]
 			var type_code = card_data["type_code"]
+			if card_id in campaign_banned:
+				continue
 			if type_code in ["hero", "alter_ego"]:
 				var _error = 1
 				continue

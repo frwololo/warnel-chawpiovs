@@ -5269,6 +5269,29 @@ func get_scenario_option_value(params, script:ScriptObject = null) -> int:
 	var result = gameData.scenario.get_scenario_option(params["option_name"])
 	return result
 
+#a value of the campaign log (CampaignState.get_int_value): counters,
+#flags (1/0), the number of cards of a card list. 0 outside a campaign game.
+#  "key": the log entry
+#  "player": for player entries, "my_hero" (default: this card's
+#      controller) or a player index (from 0)
+func get_campaign_value(params, script:ScriptObject = null) -> int:
+	var state = gameData.campaign
+	if !state or !gameData.scenario.get_scenario_option("campaign"):
+		return 0
+	var key = str(params.get("key", ""))
+	if !key:
+		return 0
+	var player = params.get("player", "my_hero")
+	var player_index = 0
+	if typeof(player) == TYPE_STRING:
+		var hero_id = get_controller_hero_id()
+		if hero_id < 1:
+			hero_id = get_owner_hero_id()
+		player_index = int(max(hero_id, 1)) - 1
+	else:
+		player_index = int(player)
+	return state.get_int_value(key, player_index)
+
 func count_cards(params, script:ScriptObject = null) -> int:
 	var subjects = get_param_subjects(params, script)
 	

@@ -1,0 +1,160 @@
+# The campaign definitions: one file per campaign box,
+# Sets/Campaign_<box>.json (Sets_fanmade too, when fanmade sets are enabled).
+# The scenarios themselves stay in _scenarios.json: a campaign file only
+# references them (scheme_id) and adds what the campaign changes: its log,
+# its map, the Setup and Victory steps of each scenario, its reward steps.
+# See "Campaign mode: design" for the format.
+extends Reference
+
+const FILE_PREFIX := "Campaign_"
+
+#campaign code -> definition (the file's content, with its "code")
+const _campaigns := {}
+#campaign codes, in the order of the boxes
+const _ordered := []
+
+static func _load():
+	if _campaigns:
+		return
+	var folders = ["Sets"]
+	if cfc.get_setting("enable_fanmade_sets"):
+		folders.append("Sets_fanmade")
+	for box_name in cfc.box_contents_by_name:
+		for folder in folders:
+			var filename = folder + "/" + FILE_PREFIX + box_name + ".json"
+			if !WCUtils.file_exists(filename):
+				continue
+			var data = WCUtils.read_json_file_with_user_override(filename)
+			if typeof(data) != TYPE_DICTIONARY or !data:
+				continue
+			var code = str(data.get("code", box_name))
+			data["code"] = code
+			if !data.has("box"):
+				data["box"] = box_name
+			if !_campaigns.has(code):
+				_ordered.append(code)
+			_campaigns[code] = data
+
+#for tests and after a change of the fanmade setting
+static func reload():
+	_campaigns.clear()
+	_ordered.clear()
+	_load()
+
+static func get_campaign_codes() -> Array:
+	_load()
+	return _ordered.duplicate()
+
+static func get_campaign(code) -> Dictionary:
+	_load()
+	return _campaigns.get(code, {})
+
+static func get_campaign_name(code) -> String:
+	return str(get_campaign(code).get("name", code))
+
+#the log schema: key -> {"scope": "player"|"group", "type": "flag"|"counter"
+#|"cards"|"choice"|"status", "label", "default", "hidden", "banned"}
+static func get_log_schema(code) -> Dictionary:
+	var result = get_campaign(code).get("log", {})
+	return result if typeof(result) == TYPE_DICTIONARY else {}
+
+static func get_map(code) -> Dictionary:
+	var result = get_campaign(code).get("map", {})
+	return result if typeof(result) == TYPE_DICTIONARY else {}
+
+static func get_start_node(code) -> String:
+	return str(get_map(code).get("start", ""))
+
+static func get_map_node(code, node_id) -> Dictionary:
+	var nodes = get_map(code).get("nodes", {})
+	if typeof(nodes) != TYPE_DICTIONARY:
+		return {}
+	var result = nodes.get(node_id, {})
+	return result if typeof(result) == TYPE_DICTIONARY else {}
+
+#the map nodes in the order a linear campaign plays them (start, then each
+#"next"), then any node not reached that way
+static func get_ordered_nodes(code) -> Array:
+	var nodes = get_map(code).get("nodes", {})
+	if typeof(nodes) != TYPE_DICTIONARY:
+		return []
+	var result = []
+	var node_id = get_start_node(code)
+	while node_id and nodes.has(node_id) and !(node_id in result):
+		result.append(node_id)
+		node_id = str(nodes[node_id].get("next", ""))
+	for key in nodes:
+		if !(key in result):
+			result.append(key)
+	return result
+
+static func get_next_node(code, node_id) -> String:
+	return str(get_map_node(code, node_id).get("next", ""))
+
+static func is_final_node(code, node_id) -> bool:
+	return bool(get_map_node(code, node_id).get("final", false))
+
+#the scenario of a map node: {"scheme_id", "setup", "victory", "defeat", ...}
+static func get_node_scenario(code, node_id) -> Dictionary:
+	var scenarios = get_campaign(code).get("scenarios", {})
+	if typeof(scenarios) != TYPE_DICTIONARY:
+		return {}
+	var result = scenarios.get(node_id, {})
+	return result if typeof(result) == TYPE_DICTIONARY else {}
+
+#the scheme id of a node's scenario, as the scenarios know it ("04061a")
+static func get_node_scheme_id(code, node_id) -> String:
+	var scheme_id = str(get_node_scenario(code, node_id).get("scheme_id", ""))
+	if !scheme_id:
+		return ""
+	return ScenarioDeckData._get_corrected_scheme_card_id(scheme_id)
+
+static func get_node_name(code, node_id) -> String:
+	var scenario = get_node_scenario(code, node_id)
+	if scenario.has("name"):
+		return str(scenario["name"])
+	var scheme_id = get_node_scheme_id(code, node_id)
+	if scheme_id:
+		#loads the scenarios (the villain lookup does not)
+		var _display_name = ScenarioDeckData.get_scenario_display_name(scheme_id)
+		var villain = ScenarioDeckData.get_first_villain_from_scheme(scheme_id)
+		if typeof(villain) == TYPE_DICTIONARY and villain.get("shortname"):
+			return str(villain["shortname"])
+		return cfc.get_card_name_by_id(scheme_id)
+	return node_id
+
+#the task list of one of a node's script ("setup", "victory", "defeat"),
+#with the expert campaign's "expert_<name>" tasks after it in an expert
+#campaign
+static func get_node_script(code, node_id, script_name, expert_campaign := false) -> Array:
+	var scenario = get_node_scenario(code, node_id)
+	var result = []
+	var tasks = scenario.get(script_name, [])
+	if typeof(tasks) == TYPE_ARRAY:
+		result += tasks
+	if expert_campaign:
+		tasks = scenario.get("expert_" + script_name, [])
+		if typeof(tasks) == TYPE_ARRAY:
+			result += tasks
+	return result.duplicate(true)
+
+#a between-scenario step (reward screen): {"type": "choose_card"|..., ...}
+static func get_step(code, step_id) -> Dictionary:
+	var steps = get_campaign(code).get("steps", {})
+	if typeof(steps) != TYPE_DICTIONARY:
+		return {}
+	var result = steps.get(step_id, {})
+	return result if typeof(result) == TYPE_DICTIONARY else {}
+
+#card ids, as the cards know them
+static func get_prohibited_cards(code) -> Array:
+	var result = []
+	for card in get_campaign(code).get("prohibited_cards", []):
+		var card_id = cfc.get_corrected_card_id(str(card))
+		if card_id:
+			result.append(card_id)
+	return result
+
+static func get_prohibited_modular_sets(code) -> Array:
+	var result = get_campaign(code).get("prohibited_modular_sets", [])
+	return result if typeof(result) == TYPE_ARRAY else []

@@ -208,7 +208,37 @@
 		}
 	},
 	"Adrenal Stims": {
-		"TODO": "campaign mode unsupported"
+		"manual": {
+			"board": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"hero_action"
+					]
+				},
+				{
+					"name": "ready_card",
+					"subject": "my_hero"
+				},
+				{
+					"name": "heal",
+					"amount": 5,
+					"subject": "my_hero"
+				},
+				{
+					"name": "campaign_log",
+					"op": "remove",
+					"key": "campaign_cards",
+					"value": "self",
+					"_comments": "remove it from the campaign log"
+				},
+				{
+					"name": "discard",
+					"subject": "self"
+				}
+			]
+		}
 	},
 	"Anti-Hero Propaganda": {
 		"TODO": "campaign mode unsupported"
@@ -407,16 +437,116 @@
 		}
 	},
 	"Basic Attack Upgrade": {
-		"TODO": "campaign mode unsupported"
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "health",
+					"alteration": 1,
+					"filter_same_controller": true,
+					"filter_state_trigger": [
+						{
+							"filter_group": "group_identities"
+						}
+					]
+				},
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "attack",
+					"alteration": 1,
+					"filter_same_controller": true,
+					"filter_state_trigger": [
+						{
+							"filter_group": "group_identities"
+						}
+					]
+				}
+			]
+		}
 	},
 	"Basic Defense Upgrade": {
-		"TODO": "campaign mode unsupported"
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "health",
+					"alteration": 3,
+					"filter_same_controller": true,
+					"filter_state_trigger": [
+						{
+							"filter_group": "group_identities"
+						}
+					]
+				},
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "defense",
+					"alteration": 1,
+					"filter_same_controller": true,
+					"filter_state_trigger": [
+						{
+							"filter_group": "group_identities"
+						}
+					]
+				}
+			]
+		}
 	},
 	"Basic Recovery Upgrade": {
-		"TODO": "campaign mode unsupported"
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "health",
+					"alteration": 4,
+					"filter_same_controller": true,
+					"filter_state_trigger": [
+						{
+							"filter_group": "group_identities"
+						}
+					]
+				},
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "recover",
+					"alteration": 1,
+					"filter_same_controller": true,
+					"filter_state_trigger": [
+						{
+							"filter_group": "group_identities"
+						}
+					]
+				}
+			]
+		}
 	},
 	"Basic Thwart Upgrade": {
-		"TODO": "campaign mode unsupported"
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "health",
+					"alteration": 2,
+					"filter_same_controller": true,
+					"filter_state_trigger": [
+						{
+							"filter_group": "group_identities"
+						}
+					]
+				},
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "thwart",
+					"alteration": 1,
+					"filter_same_controller": true,
+					"filter_state_trigger": [
+						{
+							"filter_group": "group_identities"
+						}
+					]
+				}
+			]
+		}
 	},
 	"Berserk Mutate": {
 		"boost": {
@@ -1520,7 +1650,53 @@
 		}
 	},
 	"Emergency Teleporter": {
-		"TODO": "campaign mode unsupported"
+		"manual": {
+			"board": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"hero_action"
+					]
+				},
+				{
+					"name": "move_card_to_board",
+					"src_container": [
+						"deck",
+						"discard"
+					],
+					"subject": "tutor",
+					"subject_count": "all",
+					"selection_count": 1,
+					"selection_type": "equal",
+					"needs_selection": true,
+					"filter_state_tutor": [
+						{
+							"filter_properties": {
+								"type_code": "ally"
+							}
+						}
+					]
+				},
+				{
+					"name": "mod_tokens",
+					"modification": 1,
+					"token_name": "tough",
+					"subject": "previous"
+				},
+				{
+					"name": "campaign_log",
+					"op": "remove",
+					"key": "campaign_cards",
+					"value": "self",
+					"_comments": "remove it from the campaign log"
+				},
+				{
+					"name": "discard",
+					"subject": "self"
+				}
+			]
+		}
 	},
 	"Energy Shield": {
 		"card_moved_to_board": {
@@ -2618,16 +2794,186 @@
 		}
 	},
 	"Improved Attack Upgrade": {
-		"TODO": "campaign mode unsupported"
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "health",
+					"alteration": 1,
+					"filter_same_controller": true,
+					"filter_state_trigger": [
+						{
+							"filter_group": "group_identities"
+						}
+					]
+				},
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "attack",
+					"alteration": 1,
+					"filter_same_controller": true,
+					"filter_state_trigger": [
+						{
+							"filter_group": "group_identities"
+						}
+					]
+				}
+			]
+		},
+		"response_card_dies": {
+			"event_filters": {
+				"source": "my_hero"
+			},
+			"filter_state_trigger": [
+				"minion"
+			],
+			"is_optional_board": true,
+			"board": [
+				{
+					"name": "exhaust_card",
+					"subject": "self",
+					"is_cost": true
+				},
+				{
+					"name": "draw_cards",
+					"amount": 1
+				}
+			]
+		}
 	},
 	"Improved Defense Upgrade": {
-		"TODO": "campaign mode unsupported"
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "health",
+					"alteration": 3,
+					"filter_same_controller": true,
+					"filter_state_trigger": [
+						{
+							"filter_group": "group_identities"
+						}
+					]
+				},
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "defense",
+					"alteration": 1,
+					"filter_same_controller": true,
+					"filter_state_trigger": [
+						{
+							"filter_group": "group_identities"
+						}
+					]
+				}
+			]
+		},
+		"response_defense_happened": {
+			"trigger": "my_identity",
+			"is_optional_board": true,
+			"board": [
+				{
+					"name": "exhaust_card",
+					"subject": "self",
+					"is_cost": true
+				},
+				{
+					"name": "draw_cards",
+					"amount": 1
+				}
+			]
+		}
 	},
 	"Improved Recovery Upgrade": {
-		"TODO": "campaign mode unsupported"
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "health",
+					"alteration": 4,
+					"filter_same_controller": true,
+					"filter_state_trigger": [
+						{
+							"filter_group": "group_identities"
+						}
+					]
+				},
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "recover",
+					"alteration": 1,
+					"filter_same_controller": true,
+					"filter_state_trigger": [
+						{
+							"filter_group": "group_identities"
+						}
+					]
+				}
+			]
+		},
+		"response_recovery_happened": {
+			"trigger": "my_identity",
+			"is_optional_board": true,
+			"board": [
+				{
+					"name": "exhaust_card",
+					"subject": "self",
+					"is_cost": true
+				},
+				{
+					"name": "draw_cards",
+					"amount": 1
+				}
+			]
+		}
 	},
 	"Improved Thwart Upgrade": {
-		"TODO": "campaign mode unsupported"
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "health",
+					"alteration": 2,
+					"filter_same_controller": true,
+					"filter_state_trigger": [
+						{
+							"filter_group": "group_identities"
+						}
+					]
+				},
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "thwart",
+					"alteration": 1,
+					"filter_same_controller": true,
+					"filter_state_trigger": [
+						{
+							"filter_group": "group_identities"
+						}
+					]
+				}
+			]
+		},
+		"last_threat_removed": {
+			"display_section": "response",
+			"filter_state_trigger": "side_scheme",
+			"event_filters": {
+				"excess": 0,
+				"actual_source": "my_hero"
+			},
+			"is_optional_board": true,
+			"board": [
+				{
+					"name": "exhaust_card",
+					"subject": "self",
+					"is_cost": true
+				},
+				{
+					"name": "draw_cards",
+					"amount": 1
+				}
+			]
+		}
 	},
 	"Inconspicuous": {
 		"manual": {
@@ -2760,7 +3106,47 @@
 		}
 	},
 	"Laser Cannon": {
-		"TODO": "campaign mode unsupported"
+		"manual": {
+			"board": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"hero_action"
+					]
+				},
+				{
+					"name": "deal_damage",
+					"amount": 5,
+					"subject": "villain"
+				},
+				{
+					"name": "deal_damage",
+					"amount": 5,
+					"subject": "boardseek",
+					"subject_count": "all",
+					"filter_state_seek": [
+						{
+							"filter_group": "group_enemies_my_hero",
+							"filter_properties": {
+								"type_code": "minion"
+							}
+						}
+					]
+				},
+				{
+					"name": "campaign_log",
+					"op": "remove",
+					"key": "campaign_cards",
+					"value": "self",
+					"_comments": "remove it from the campaign log"
+				},
+				{
+					"name": "discard",
+					"subject": "self"
+				}
+			]
+		}
 	},
 	"Laser Rifle": {
 		"card_moved_to_board": {
@@ -4755,7 +5141,32 @@
 		}
 	},
 	"Tactical Scanner": {
-		"TODO": "campaign mode unsupported"
+		"manual": {
+			"board": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"hero_action"
+					]
+				},
+				{
+					"name": "draw_cards",
+					"amount": 5
+				},
+				{
+					"name": "campaign_log",
+					"op": "remove",
+					"key": "campaign_cards",
+					"value": "self",
+					"_comments": "remove it from the campaign log"
+				},
+				{
+					"name": "discard",
+					"subject": "self"
+				}
+			]
+		}
 	},
 	"Taskmaster - 1": {
 		"response": {

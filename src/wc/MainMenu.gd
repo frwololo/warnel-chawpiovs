@@ -68,6 +68,8 @@ func _ready() -> void:
 		
 	gameData.disconnect_from_network()
 	gameData.sanity_cleanup()	
+	#back from the campaign screens: not launching a campaign scenario
+	gameData.campaign_launch = {}
 	create_default_folders()
 	#hide all buttons while we load, but keep the exit button
 	_hide_buttons()	
@@ -453,6 +455,9 @@ func on_button_pressed(_button_name : String) -> void:
 	match _button_name:
 		"SinglePlayer":
 			_on_single_player()
+		"Campaign":
+			# warning-ignore:return_value_discarded
+			next_scene(CFConst.PATH_CUSTOM + 'campaign/CampaignMenu.tscn')
 		"Multiplayer":		
 			get_tree().change_scene(CFConst.PATH_CUSTOM + 'menus/MultiplayerMenu1.tscn')
 		"DeckBuilder":		

@@ -962,9 +962,14 @@ func load_one_card_extra_data(card_data):
 			schemes[lc_set_code] = []
 		schemes[lc_set_code].push_back(card_data)	
 
+	#campaign cards (campaign mode only): in no modular set, no obligation
+	var is_campaign_card = (card_data.get("faction_code", "") == "campaign")
+
 	#modular encounters cache
 	var card_set_type_name_code = card_data.get("card_set_type_name_code", "")
-	if card_set_type_name_code == "modular":
+	if is_campaign_card:
+		pass
+	elif card_set_type_name_code == "modular":
 		if not modular_encounters.has(lc_set_code):
 			modular_encounters[lc_set_code] = []
 		modular_encounters[lc_set_code].append(card_data)
@@ -973,7 +978,7 @@ func load_one_card_extra_data(card_data):
 			standard_encounters[lc_set_code] = []
 		standard_encounters[lc_set_code].append(card_data)
 	#obligations cache
-	if (lc_card_type == "obligation"):
+	if (lc_card_type == "obligation") and !is_campaign_card:
 		obligations[lc_set_code] = card_data
 		obligations[lc_set_name] = card_data
 		

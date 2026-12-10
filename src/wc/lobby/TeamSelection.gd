@@ -94,6 +94,10 @@ onready var s_tab = get_node("%ScenarioSelectionTab")
 onready var team_panel = get_node("%TeamPanel")
 
 var focus_chosen = false
+#campaign mode (gameData.campaign_launch): the scenario is the campaign's,
+#and after the first scenario the heroes are the campaign's
+var _campaign_launch := {}
+var _campaign_scenario_selected := false
 var large_picture_id = ""
 var modular_one_or_more = 1
 
@@ -133,6 +137,7 @@ func _ready():
 	# If nothing's setup, start server for Single player mode
 	if (not get_tree().get_network_peer()):
 		gameData.init_1player()
+	_campaign_launch = gameData.campaign_launch
 
 	
 	var adventure_mode = cfc.is_adventure_mode()
@@ -219,6 +224,7 @@ func _ready():
 	if gameData.menu_command:
 		process_menu_command(gameData.menu_command)
 		gameData.menu_command = {}
+	_campaign_setup_team()
 
 func get_menu_command_callback_data():
 	var heroes = []
@@ -352,6 +358,7 @@ func process_loading_pipelines():
 		_update_taken_heroes()
 		if no_hero_loaded or no_scenario_loaded:
 			critical_error()
+		_campaign_select_scenario()
 		return
 		
 	if heroes_pipeline:
@@ -492,6 +499,8 @@ func _load_scenarios():
 
 	var ordered_scenarios = ScenarioDeckData.get_unlocked_scenarios() #names_to_id.keys()
 	ordered_scenarios.sort()
+	if is_campaign_mode():
+		ordered_scenarios = [_campaign_launch["scheme_id"]]
 
 	#to test rendering
 	#ordered_scenarios = ordered_scenarios.slice(1, 18)
@@ -1434,6 +1443,9 @@ func check_ready_to_launch() -> bool:
 
 	if selected_tab != "ScenarioSelectionTab":
 		return false
+
+	if !campaign_team_matches():
+		return false
 	
 	return true
 
@@ -1591,6 +1603,8 @@ func _launch_server_game():
 		scenario_options[key] = option_button.get_selected_metadata()
 	if scenario_options.has("villain_key"):
 		scenario_options["villain_key"] = ScenarioDeckData.resolve_random_villain_key(_scenario, scenario_options["villain_key"])
+	if is_campaign_mode():
+		scenario_options["campaign"] = _campaign_start_game()
 	launch_data = {
 		"team": serialized_team,
 		"scheme_id" : _scenario, 
@@ -1625,9 +1639,76 @@ func _launch_game():
 	gameData.set_team_data(team)
 	
 	gameData.set_scenario_data(launch_data)
+	gameData.campaign_launch = {}
 #	set_process(false) #prevents calling process on variables being deleted during scene change
 	get_tree().change_scene(CFConst.PATH_CUSTOM + 'menus/GetReady.tscn')
 	self.queue_free()
+
+#
+# Campaign mode
+#
+
+func is_campaign_mode() -> bool:
+	return !_campaign_launch.empty() and gameData.campaign != null
+
+#the heroes of the campaign, once it has some: they are set, the player
+#can change their deck
+func _campaign_setup_team():
+	if !is_campaign_mode() or !cfc.is_game_master():
+		return
+	var header = get_node("%ScenarioHeader")
+	header.text = "CAMPAIGN: " + gameData.campaign.get_name().to_upper()
+	var slot = 0
+	for hero in _campaign_launch.get("heroes", []):
+		var hero_id = hero.get("hero_id", "")
+		var deck_data = hero.get("deck_data", {})
+		if !_is_deck_for_hero(deck_data, hero_id):
+			deck_data = _default_deck_for_hero(hero_id)
+		host_set_slot(slot, hero_id, deck_data)
+		slot += 1
+
+#the campaign's scenario, selected when the scenarios are loaded
+func _campaign_select_scenario():
+	if !is_campaign_mode() or _campaign_scenario_selected:
+		return
+	_campaign_scenario_selected = true
+	scenario_select(_campaign_launch["scheme_id"])
+
+#after the first scenario, the heroes are the campaign's, in the same seats
+func campaign_team_matches() -> bool:
+	if !is_campaign_mode():
+		return true
+	var heroes = _campaign_launch.get("heroes", [])
+	if !heroes:
+		return true
+	if get_team_size() != heroes.size():
+		return false
+	for i in heroes.size():
+		var data: HeroDeckData = team[i]
+		if str(data.get_hero_id()) != str(heroes[i].get("hero_id", "")):
+			return false
+	return true
+
+#the campaign records the team (its heroes at the first scenario, the decks
+#chosen for this one) and the game gets the campaign option
+func _campaign_start_game() -> Dictionary:
+	var state = gameData.campaign
+	var heroes = []
+	for i in HERO_COUNT:
+		var data: HeroDeckData = team[i]
+		if data.get_hero_id():
+			heroes.append({"hero_id": data.get_hero_id(), "deck_data": data.deck_data})
+	if !state.has_players():
+		state.set_players(heroes)
+	else:
+		for i in heroes.size():
+			state.set_player_deck(i, heroes[i]["deck_data"])
+	state.save()
+	return {
+		"id": state.campaign_id,
+		"node": _campaign_launch.get("node", ""),
+		"expert_campaign": state.expert_campaign,
+	}
 
 func on_button_pressed(_button_name : String) -> void:
 	match _button_name:

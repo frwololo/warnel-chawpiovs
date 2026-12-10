@@ -1,0 +1,334 @@
+# The campaign screen (bare map): choose and start a campaign, see where the
+# running campaign is and its log, do the steps between two scenarios
+# (reward screens), launch the next scenario (TeamSelection in campaign
+# mode), abandon the campaign.
+extends Panel
+
+const CampaignData = preload("res://src/wc/campaign/CampaignData.gd")
+const CampaignState = preload("res://src/wc/campaign/CampaignState.gd")
+const CampaignSteps = preload("res://src/wc/campaign/CampaignSteps.gd")
+const GameSummaryScreen = preload("res://src/wc/board/GameSummaryScreen.gd")
+
+const TITLE_FONT_SIZE := 64
+const SUBTITLE_FONT_SIZE := 32
+#the cards of a reward step
+const STEP_CARD_SIZE := Vector2(150, 210)
+const SELECTED_MODULATE := Color(1, 1, 1, 1)
+const UNSELECTED_MODULATE := Color(0.55, 0.55, 0.55, 1)
+
+#the campaign chosen in the list, before it starts
+var _chosen_campaign := ""
+#the current reward step: {player index: [card ids picked]}
+var _step_choices := {}
+#{player index: {card id: TextureButton}}
+var _step_buttons := {}
+
+onready var title_label: Label = get_node("%Title")
+onready var subtitle_label: Label = get_node("%Subtitle")
+onready var nodes_container: VBoxContainer = get_node("%Nodes")
+onready var log_label: RichTextLabel = get_node("%Log")
+onready var step_panel: Control = get_node("%StepPanel")
+onready var play_button: Button = get_node("%Play")
+onready var abandon_button: Button = get_node("%Abandon")
+
+
+func _ready():
+	if not get_tree().get_network_peer():
+		gameData.init_1player()
+	gameData.campaign_launch = {}
+	title_label.add_font_override("font", GameSummaryScreen.title_font(TITLE_FONT_SIZE))
+	title_label.add_color_override("font_color", GameSummaryScreen.VICTORY_COLOR)
+	subtitle_label.add_font_override("font", GameSummaryScreen.title_font(SUBTITLE_FONT_SIZE))
+	var humans = _human_players()
+	if !gameData.campaign or gameData.campaign.get_save_player_count() != humans:
+		gameData.campaign = CampaignState.load_for(humans)
+	cfc.buttons_grab_focus_on_mouse_entered(self)
+	refresh()
+
+func _human_players() -> int:
+	return int(max(1, gameData.network_players.size()))
+
+func refresh():
+	_clear(nodes_container)
+	step_panel.visible = false
+	if !gameData.campaign:
+		_show_chooser()
+	else:
+		_show_campaign()
+
+static func _clear(container: Node):
+	for child in container.get_children():
+		container.remove_child(child)
+		child.queue_free()
+
+#
+# No campaign running: the list of campaigns
+#
+
+func _show_chooser():
+	title_label.text = "CAMPAIGN"
+	var codes = CampaignData.get_campaign_codes()
+	subtitle_label.text = "Choose a campaign" if codes else "No campaign available"
+	get_node("%NodesTitle").text = "CAMPAIGNS"
+	var group = ButtonGroup.new()
+	for code in codes:
+		var button = Button.new()
+		button.text = CampaignData.get_campaign_name(code)
+		button.toggle_mode = true
+		button.group = group
+		button.rect_min_size = Vector2(0, 60)
+		button.connect("pressed", self, "_choose_campaign", [code])
+		nodes_container.add_child(button)
+		if code == _chosen_campaign:
+			button.pressed = true
+	play_button.text = "START CAMPAIGN"
+	play_button.visible = true
+	play_button.disabled = !_chosen_campaign
+	abandon_button.visible = false
+	_show_campaign_description(_chosen_campaign)
+	cfc.default_button_focus(nodes_container)
+
+func _choose_campaign(code):
+	_chosen_campaign = code
+	play_button.disabled = false
+	_show_campaign_description(code)
+
+func _show_campaign_description(code):
+	if !code:
+		log_label.bbcode_text = ""
+		return
+	var lines = ["[b]" + CampaignData.get_campaign_name(code) + "[/b]", ""]
+	var index = 1
+	for node_id in CampaignData.get_ordered_nodes(code):
+		lines.append(str(index) + ". " + CampaignData.get_node_name(code, node_id))
+		index += 1
+	log_label.bbcode_text = PoolStringArray(lines).join("\n")
+
+func _start_campaign():
+	if !_chosen_campaign:
+		return
+	var state = CampaignState.new_campaign(_chosen_campaign, false, _human_players())
+	state.save()
+	gameData.campaign = state
+	refresh()
+
+#
+# A campaign running
+#
+
+func _show_campaign():
+	var state = gameData.campaign
+	var code = state.campaign_id
+	title_label.text = state.get_name().to_upper()
+	get_node("%NodesTitle").text = "SCENARIOS"
+	match state.phase:
+		CampaignState.PHASE_WON:
+			subtitle_label.text = "Campaign won!"
+		CampaignState.PHASE_LOST:
+			subtitle_label.text = "Campaign lost"
+		CampaignState.PHASE_STEPS:
+			subtitle_label.text = "Between two scenarios"
+		_:
+			subtitle_label.text = "Next: " + CampaignData.get_node_name(code, state.current_node)
+	var index = 1
+	for node_id in CampaignData.get_ordered_nodes(code):
+		var label = Label.new()
+		var text = str(index) + ". " + CampaignData.get_node_name(code, node_id)
+		var attempts = state.get_node_attempts(node_id)
+		if state.get_node_status(node_id) == CampaignState.STATUS_COMPLETED:
+			text = "[done] " + text
+		elif node_id == state.current_node and !state.is_over():
+			text = "> " + text
+			label.add_color_override("font_color", GameSummaryScreen.VICTORY_COLOR)
+		if attempts:
+			text += "  (" + str(attempts) + (" games" if attempts > 1 else " game") + ")"
+		label.text = text
+		nodes_container.add_child(label)
+		index += 1
+	log_label.bbcode_text = _log_text(state)
+
+	play_button.visible = state.phase == CampaignState.PHASE_MAP
+	play_button.disabled = false
+	if state.get_node_attempts(state.current_node):
+		play_button.text = "RETRY: " + CampaignData.get_node_name(code, state.current_node).to_upper()
+	else:
+		play_button.text = "PLAY: " + CampaignData.get_node_name(code, state.current_node).to_upper()
+	abandon_button.visible = true
+	abandon_button.text = "END CAMPAIGN" if state.is_over() else "ABANDON CAMPAIGN"
+	if state.phase == CampaignState.PHASE_STEPS:
+		_show_step()
+	if play_button.visible:
+		play_button.grab_focus()
+
+static func _card_names(card_ids) -> String:
+	if typeof(card_ids) != TYPE_ARRAY or !card_ids:
+		return "-"
+	var names = []
+	for card_id in card_ids:
+		names.append(cfc.get_card_name_by_id(str(card_id)))
+	return PoolStringArray(names).join(", ")
+
+static func _value_text(definition: Dictionary, value) -> String:
+	match definition.get("type", ""):
+		"cards":
+			return _card_names(value)
+		"flag":
+			return "yes" if value else "no"
+	return str(value)
+
+func _log_text(state) -> String:
+	var schema = CampaignData.get_log_schema(state.campaign_id)
+	var lines = []
+	if !state.has_players():
+		lines.append("The heroes chosen for the first scenario play the whole campaign.")
+	for i in state.get_player_count():
+		var player = state.players[i]
+		lines.append("[b]" + cfc.get_card_name_by_id(player["hero_id"]) + "[/b]")
+		lines.append("  Campaign cards: " + _card_names(player["campaign_cards"]))
+		for key in schema:
+			var definition = schema[key]
+			if definition.get("scope", "group") != "player" or definition.get("hidden", false):
+				continue
+			lines.append("  " + str(definition.get("label", key)) + ": " + _value_text(definition, state.get_value(key, i)))
+	var group_lines = []
+	for key in schema:
+		var definition = schema[key]
+		if definition.get("scope", "group") != "group" or definition.get("hidden", false):
+			continue
+		group_lines.append(str(definition.get("label", key)) + ": " + _value_text(definition, state.get_value(key)))
+	if group_lines:
+		lines.append("")
+		lines += group_lines
+	return PoolStringArray(lines).join("\n")
+
+#
+# Steps between two scenarios
+#
+
+func _current_step_definition() -> Dictionary:
+	var state = gameData.campaign
+	var current = state.get_current_step()
+	if !current:
+		return {}
+	return CampaignData.get_step(state.campaign_id, current.get("step", ""))
+
+func _show_step():
+	var state = gameData.campaign
+	var step = _current_step_definition()
+	_step_choices = {}
+	_step_buttons = {}
+	var players_container = get_node("%StepPlayers")
+	_clear(players_container)
+	var players = CampaignSteps.get_step_players(state, step) if step else []
+	var has_choices = false
+	for i in players:
+		var choices = CampaignSteps.get_step_choices(state, step, i)
+		if !choices:
+			continue
+		has_choices = true
+		_step_choices[i] = []
+		_step_buttons[i] = {}
+		var row = HBoxContainer.new()
+		row.add_constant_override("separation", 10)
+		var name_label = Label.new()
+		name_label.text = cfc.get_card_name_by_id(state.players[i]["hero_id"])
+		name_label.rect_min_size = Vector2(220, 0)
+		name_label.autowrap = true
+		row.add_child(name_label)
+		for card_id in choices:
+			var button = TextureButton.new()
+			button.toggle_mode = true
+			button.expand = true
+			button.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
+			button.rect_min_size = STEP_CARD_SIZE
+			button.texture_normal = cfc.get_external_texture(cfc.get_img_filename(card_id))
+			button.hint_tooltip = cfc.get_card_name_by_id(card_id)
+			button.modulate = UNSELECTED_MODULATE
+			button.connect("toggled", self, "_step_card_toggled", [i, card_id])
+			row.add_child(button)
+			_step_buttons[i][card_id] = button
+		players_container.add_child(row)
+	if !has_choices:
+		#nothing to choose (every card taken, no player concerned): done
+		CampaignSteps.apply_step(state, step, {})
+		refresh()
+		return
+	step_panel.visible = true
+	get_node("%StepText").text = str(step.get("text", ""))
+	get_node("%StepSkip").visible = step.get("optional", false)
+	_update_step_confirm()
+
+func _step_card_toggled(pressed: bool, player_index: int, card_id: String):
+	var step = _current_step_definition()
+	var keep = int(step.get("keep", 1))
+	var picked: Array = _step_choices[player_index]
+	if pressed:
+		if !(card_id in picked):
+			picked.append(card_id)
+		#one copy of each card: not for another player too
+		if step.get("unique", true):
+			for other in _step_buttons:
+				if other != player_index and _step_buttons[other].has(card_id):
+					_step_buttons[other][card_id].pressed = false
+		while picked.size() > keep:
+			var dropped = picked.pop_front()
+			_step_buttons[player_index][dropped].pressed = false
+	else:
+		picked.erase(card_id)
+	for one_id in _step_buttons[player_index]:
+		var button = _step_buttons[player_index][one_id]
+		button.modulate = SELECTED_MODULATE if one_id in picked else UNSELECTED_MODULATE
+	_update_step_confirm()
+
+func _update_step_confirm():
+	var step = _current_step_definition()
+	var keep = int(step.get("keep", 1))
+	var ready = true
+	if !step.get("optional", false):
+		for player_index in _step_choices:
+			var available = _step_buttons[player_index].size()
+			if _step_choices[player_index].size() < min(keep, available):
+				ready = false
+	get_node("%StepConfirm").disabled = !ready
+
+func _on_StepConfirm_pressed():
+	CampaignSteps.apply_step(gameData.campaign, _current_step_definition(), _step_choices)
+	refresh()
+
+func _on_StepSkip_pressed():
+	CampaignSteps.apply_step(gameData.campaign, _current_step_definition(), {})
+	refresh()
+
+#
+# Buttons
+#
+
+func _on_Play_pressed():
+	var state = gameData.campaign
+	if !state:
+		_start_campaign()
+		return
+	if state.phase != CampaignState.PHASE_MAP:
+		return
+	var scheme_id = CampaignData.get_node_scheme_id(state.campaign_id, state.current_node)
+	if !scheme_id:
+		subtitle_label.text = "This scenario could not be found"
+		return
+	gameData.campaign_launch = {
+		"id": state.campaign_id,
+		"node": state.current_node,
+		"scheme_id": scheme_id,
+		"heroes": state.get_team(),
+	}
+	get_tree().change_scene(CFConst.PATH_CUSTOM + "lobby/TeamSelection.tscn")
+
+func _on_Abandon_pressed():
+	get_node("%AbandonDialog").popup_centered()
+
+func _on_AbandonDialog_confirmed():
+	CampaignState.delete_for(_human_players())
+	gameData.campaign = null
+	refresh()
+
+func _on_Back_pressed():
+	get_tree().change_scene(CFConst.PATH_CUSTOM + "MainMenu.tscn")

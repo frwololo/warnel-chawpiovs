@@ -1284,9 +1284,11 @@ const EXCLUDED_SETS := [
 	"standard_pvp"
 ]
 
+#the campaign cards (faction "campaign") are loaded for campaign mode, but
+#are not part of the modular sets nor of the deck editor's cards
 const EXCLUDED_FACTIONS := [
-	"campaign"
 ]
+
 
 const BETA_SETS:= [
 	"twc",
@@ -1391,7 +1393,7 @@ const SCRIPT_BREAKPOINT_TRIGGER_NAME := "interrupt_thwart_started"
 
 
 const GAME_VERSION := "1.11.0"
-const BUILD_NUMBER := "20261209-1948"
+const BUILD_NUMBER := "20261210-1230"
 const VERSION_CHECK_URL := "https://api.github.com/repos/frwololo/warnel-chawpiovs/releases"
 const GITHUB_URL := "https://github.com/frwololo/warnel-chawpiovs/releases"
 

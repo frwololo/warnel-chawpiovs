@@ -1,0 +1,185 @@
+[gd_scene load_steps=3 format=2]
+
+[ext_resource path="res://themes/darktheme/darktheme.theme" type="Theme" id=1]
+[ext_resource path="res://src/wc/campaign/CampaignMenu.gd" type="Script" id=2]
+
+[node name="CampaignMenu" type="Panel"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource( 1 )
+script = ExtResource( 2 )
+
+[node name="Margin" type="MarginContainer" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+custom_constants/margin_right = 60
+custom_constants/margin_top = 40
+custom_constants/margin_left = 60
+custom_constants/margin_bottom = 40
+
+[node name="VBox" type="VBoxContainer" parent="Margin"]
+margin_left = 60.0
+margin_top = 40.0
+margin_right = 1860.0
+margin_bottom = 1040.0
+custom_constants/separation = 16
+
+[node name="Title" type="Label" parent="Margin/VBox"]
+unique_name_in_owner = true
+margin_right = 1800.0
+margin_bottom = 14.0
+text = "CAMPAIGN"
+align = 1
+
+[node name="Subtitle" type="Label" parent="Margin/VBox"]
+unique_name_in_owner = true
+margin_top = 30.0
+margin_right = 1800.0
+margin_bottom = 44.0
+align = 1
+autowrap = true
+
+[node name="Body" type="HBoxContainer" parent="Margin/VBox"]
+margin_top = 60.0
+margin_right = 1800.0
+margin_bottom = 924.0
+size_flags_vertical = 3
+custom_constants/separation = 40
+
+[node name="LeftColumn" type="VBoxContainer" parent="Margin/VBox/Body"]
+margin_right = 600.0
+margin_bottom = 864.0
+rect_min_size = Vector2( 600, 0 )
+custom_constants/separation = 10
+
+[node name="NodesTitle" type="Label" parent="Margin/VBox/Body/LeftColumn"]
+unique_name_in_owner = true
+margin_right = 600.0
+margin_bottom = 14.0
+text = "SCENARIOS"
+
+[node name="Nodes" type="VBoxContainer" parent="Margin/VBox/Body/LeftColumn"]
+unique_name_in_owner = true
+margin_top = 24.0
+margin_right = 600.0
+margin_bottom = 24.0
+custom_constants/separation = 8
+
+[node name="ExpertCampaign" type="CheckBox" parent="Margin/VBox/Body/LeftColumn"]
+unique_name_in_owner = true
+visible = false
+margin_top = 34.0
+margin_right = 600.0
+margin_bottom = 58.0
+text = "Expert campaign"
+
+[node name="RightColumn" type="VBoxContainer" parent="Margin/VBox/Body"]
+margin_left = 640.0
+margin_right = 1800.0
+margin_bottom = 864.0
+size_flags_horizontal = 3
+custom_constants/separation = 10
+
+[node name="LogTitle" type="Label" parent="Margin/VBox/Body/RightColumn"]
+unique_name_in_owner = true
+margin_right = 1160.0
+margin_bottom = 14.0
+text = "CAMPAIGN LOG"
+
+[node name="Log" type="RichTextLabel" parent="Margin/VBox/Body/RightColumn"]
+unique_name_in_owner = true
+margin_top = 24.0
+margin_right = 1160.0
+margin_bottom = 300.0
+rect_min_size = Vector2( 0, 200 )
+size_flags_vertical = 3
+bbcode_enabled = true
+
+[node name="StepPanel" type="VBoxContainer" parent="Margin/VBox/Body/RightColumn"]
+unique_name_in_owner = true
+visible = false
+margin_top = 310.0
+margin_right = 1160.0
+margin_bottom = 864.0
+size_flags_vertical = 3
+custom_constants/separation = 12
+
+[node name="StepText" type="Label" parent="Margin/VBox/Body/RightColumn/StepPanel"]
+unique_name_in_owner = true
+margin_right = 1160.0
+margin_bottom = 14.0
+autowrap = true
+
+[node name="StepPlayers" type="VBoxContainer" parent="Margin/VBox/Body/RightColumn/StepPanel"]
+unique_name_in_owner = true
+margin_top = 26.0
+margin_right = 1160.0
+margin_bottom = 26.0
+custom_constants/separation = 12
+
+[node name="StepButtons" type="HBoxContainer" parent="Margin/VBox/Body/RightColumn/StepPanel"]
+margin_top = 38.0
+margin_right = 1160.0
+margin_bottom = 58.0
+custom_constants/separation = 20
+
+[node name="StepConfirm" type="Button" parent="Margin/VBox/Body/RightColumn/StepPanel/StepButtons"]
+unique_name_in_owner = true
+margin_right = 200.0
+margin_bottom = 60.0
+rect_min_size = Vector2( 200, 60 )
+text = "CONFIRM"
+
+[node name="StepSkip" type="Button" parent="Margin/VBox/Body/RightColumn/StepPanel/StepButtons"]
+unique_name_in_owner = true
+margin_left = 220.0
+margin_right = 420.0
+margin_bottom = 60.0
+rect_min_size = Vector2( 200, 60 )
+text = "SKIP"
+
+[node name="Buttons" type="HBoxContainer" parent="Margin/VBox"]
+margin_top = 940.0
+margin_right = 1800.0
+margin_bottom = 1000.0
+custom_constants/separation = 30
+alignment = 1
+
+[node name="Play" type="Button" parent="Margin/VBox/Buttons"]
+unique_name_in_owner = true
+margin_right = 400.0
+margin_bottom = 70.0
+rect_min_size = Vector2( 400, 70 )
+text = "PLAY"
+
+[node name="Abandon" type="Button" parent="Margin/VBox/Buttons"]
+unique_name_in_owner = true
+margin_left = 430.0
+margin_right = 830.0
+margin_bottom = 70.0
+rect_min_size = Vector2( 400, 70 )
+text = "ABANDON CAMPAIGN"
+
+[node name="Back" type="Button" parent="Margin/VBox/Buttons"]
+unique_name_in_owner = true
+margin_left = 860.0
+margin_right = 1260.0
+margin_bottom = 70.0
+rect_min_size = Vector2( 400, 70 )
+text = "BACK"
+
+[node name="AbandonDialog" type="ConfirmationDialog" parent="."]
+unique_name_in_owner = true
+margin_right = 400.0
+margin_bottom = 140.0
+rect_min_size = Vector2( 400, 140 )
+window_title = "Abandon campaign"
+dialog_text = "Abandon this campaign? Its progress will be lost."
+dialog_autowrap = true
+
+[connection signal="pressed" from="Margin/VBox/Body/RightColumn/StepPanel/StepButtons/StepConfirm" to="." method="_on_StepConfirm_pressed"]
+[connection signal="pressed" from="Margin/VBox/Body/RightColumn/StepPanel/StepButtons/StepSkip" to="." method="_on_StepSkip_pressed"]
+[connection signal="pressed" from="Margin/VBox/Buttons/Play" to="." method="_on_Play_pressed"]
+[connection signal="pressed" from="Margin/VBox/Buttons/Abandon" to="." method="_on_Abandon_pressed"]
+[connection signal="pressed" from="Margin/VBox/Buttons/Back" to="." method="_on_Back_pressed"]
+[connection signal="confirmed" from="AbandonDialog" to="." method="_on_AbandonDialog_confirmed"]

@@ -521,6 +521,7 @@ func load_from_dict(_scenario:Dictionary):
 	var my_options = _scenario.get("scenario_options", {})
 	for key in my_options:
 		set_scenario_option(key,my_options[key])
+	_add_campaign_setup()
 	
 	#Preload
 	_villains = []
@@ -533,6 +534,21 @@ func load_from_dict(_scenario:Dictionary):
 	_load_extra_rules_from_encounters()
 	setup_grid()
 	gameData.theGameObserver.setup(self)	
+
+#a campaign game (scenario option "campaign": {"id", "node",
+#"expert_campaign"}): the campaign's Setup steps for this scenario run at
+#setup step 13 (Board), as a "campaign_setup" rule of the game observer
+func _add_campaign_setup():
+	var info = get_scenario_option("campaign")
+	if typeof(info) != TYPE_DICTIONARY or !info:
+		return
+	var campaign_data = load("res://src/wc/campaign/CampaignData.gd")
+	var tasks = campaign_data.get_node_script(str(info.get("id", "")), str(info.get("node", "")), "setup", bool(info.get("expert_campaign", false)))
+	if !tasks:
+		return
+	if !scenario_data.has("extra_rules"):
+		scenario_data["extra_rules"] = []
+	scenario_data["extra_rules"].append({"campaign_setup": {"all": tasks}})
 
 func set_scenario_option(key, value):
 	scenario_options[key] = value

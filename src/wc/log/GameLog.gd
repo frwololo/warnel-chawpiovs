@@ -236,6 +236,10 @@ func _add_scenario_meta() -> void:
 	meta["scheme_id"] = scheme_id
 	meta["villain_key"] = villain_key
 	meta["expert_mode"] = bool(scenario.is_expert_mode)
+	#a campaign game: {"id", "node", "expert_campaign"}
+	var campaign = scenario.get_scenario_option("campaign")
+	if typeof(campaign) == TYPE_DICTIONARY and campaign:
+		meta["campaign"] = campaign.duplicate()
 	var villain_id = ""
 	if scheme_id:
 		var first = ScenarioDeckDataScript.get_first_villain_from_scheme(scheme_id, false, villain_key)

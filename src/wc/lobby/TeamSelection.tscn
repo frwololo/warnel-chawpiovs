@@ -449,6 +449,15 @@ size_flags_horizontal = 9
 align = 1
 autowrap = true
 
+[node name="ExpertCampaign" type="CheckBox" parent="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel/ScenarioButtonPanel"]
+unique_name_in_owner = true
+visible = false
+margin_top = 382.0
+margin_right = 128.0
+margin_bottom = 406.0
+size_flags_horizontal = 9
+text = "Expert Campaign"
+
 [node name="Tween" type="Tween" parent="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab"]
 
 [node name="Margin2" type="MarginContainer" parent="MainMenu/Outercontainer"]

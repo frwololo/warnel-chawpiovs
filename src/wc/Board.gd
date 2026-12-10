@@ -899,6 +899,19 @@ func post_cards_moved_load():
 #(ScenarioDeckData._add_campaign_setup). The cards the campaign added to the
 #decks are already in play if they have the setup keyword (step 11)
 func run_campaign_setup():
+	#expert campaign: each hero starts with the hit points it had at the end
+	#of the last scenario won (CampaignState, -1: all)
+	if gameData.is_campaign_game() and gameData.campaign.expert_campaign:
+		for i in get_team_size():
+			var hit_points = gameData.campaign.get_hit_points(i)
+			if hit_points < 0:
+				continue
+			var identity = gameData.get_identity_card(i + 1)
+			if !identity:
+				continue
+			var damage = int(identity.get_property("health", 0)) - hit_points
+			if damage > 0:
+				identity.tokens.mod_token("damage", damage)
 	for scriptable in gameData.theGameObserver.get_children():
 		if !scriptable.has_method("retrieve_scripts") or !scriptable.retrieve_scripts("campaign_setup"):
 			continue

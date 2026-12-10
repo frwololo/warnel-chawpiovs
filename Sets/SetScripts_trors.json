@@ -241,7 +241,82 @@
 		}
 	},
 	"Anti-Hero Propaganda": {
-		"TODO": "campaign mode unsupported"
+		"card_moved_to_hand": {
+			"trigger": "self",
+			"display_section": "forced response",
+			"hand": [
+				{
+					"name": "move_card_to_board",
+					"subject": "self",
+					"grid_name": "upgrade_support",
+					"_comments": "an obligation drawn from a player deck (expert campaign) goes into play, no replacement draw"
+				}
+			]
+		},
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "thwart",
+					"alteration": -1,
+					"filter_same_controller": true,
+					"filter_state_trigger": [
+						{
+							"filter_group": "group_identities"
+						}
+					]
+				},
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "attack",
+					"alteration": -1,
+					"filter_same_controller": true,
+					"filter_state_trigger": [
+						{
+							"filter_group": "group_identities"
+						}
+					]
+				},
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "defense",
+					"alteration": -1,
+					"filter_same_controller": true,
+					"filter_state_trigger": [
+						{
+							"filter_group": "group_identities"
+						}
+					]
+				}
+			]
+		},
+		"manual": {
+			"board": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"alter_ego_action"
+					]
+				},
+				{
+					"name": "pay_cost",
+					"cost": {
+						"wild": 1
+					},
+					"is_cost": true
+				},
+				{
+					"name": "deal_damage",
+					"amount": 2,
+					"subject": "my_identity"
+				},
+				{
+					"name": "discard",
+					"subject": "self"
+				}
+			]
+		}
 	},
 	"Attack on Mount Athena - 1A": {
 		"setup": {
@@ -3257,7 +3332,54 @@
 		}
 	},
 	"Martial Law": {
-		"TODO": "campaign mode unsupported"
+		"card_moved_to_hand": {
+			"trigger": "self",
+			"display_section": "forced response",
+			"hand": [
+				{
+					"name": "move_card_to_board",
+					"subject": "self",
+					"grid_name": "upgrade_support",
+					"_comments": "an obligation drawn from a player deck (expert campaign) goes into play, no replacement draw"
+				}
+			]
+		},
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "hand_size",
+					"trigger": "my_identity",
+					"alteration": -1
+				}
+			]
+		},
+		"manual": {
+			"board": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"alter_ego_action"
+					]
+				},
+				{
+					"name": "pay_cost",
+					"cost": {
+						"energy": 1
+					},
+					"is_cost": true
+				},
+				{
+					"name": "deal_encounter",
+					"subject": "my_hero"
+				},
+				{
+					"name": "discard",
+					"subject": "self"
+				}
+			]
+		}
 	},
 	"Mass Chaos": {
 		"reveal": {
@@ -3332,7 +3454,68 @@
 		}
 	},
 	"Medical Emergency": {
-		"TODO": "campaign mode unsupported"
+		"card_moved_to_hand": {
+			"trigger": "self",
+			"display_section": "forced response",
+			"hand": [
+				{
+					"name": "move_card_to_board",
+					"subject": "self",
+					"grid_name": "upgrade_support",
+					"_comments": "an obligation drawn from a player deck (expert campaign) goes into play, no replacement draw"
+				}
+			]
+		},
+		"phase_ended": {
+			"display_section": "forced response",
+			"event_filters": {
+				"phase": "player_phase"
+			},
+			"condition_board": {
+				"func_name": "is_hero_form",
+				"func_params": {
+					"subject": "my_identity"
+				}
+			},
+			"board": [
+				{
+					"name": "deal_damage",
+					"amount": 1,
+					"subject": "my_identity"
+				}
+			]
+		},
+		"manual": {
+			"board": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"alter_ego_action"
+					]
+				},
+				{
+					"name": "pay_cost",
+					"cost": {
+						"physical": 1
+					},
+					"is_cost": true
+				},
+				{
+					"name": "move_card_to_container",
+					"subject": "tutor",
+					"sort_descending": true,
+					"up_to": true,
+					"subject_count": 5,
+					"src_container": "deck",
+					"dest_container": "discard"
+				},
+				{
+					"name": "discard",
+					"subject": "self"
+				}
+			]
+		}
 	},
 	"Mimicry": {
 		"reveal_alter_ego": {
@@ -6307,7 +6490,45 @@
 		}
 	},
 	"Zola's Algorithm": {
-		"TODO": "campaign mode unsupported"
+		"card_moved_to_hand": {
+			"trigger": "self",
+			"display_section": "forced response",
+			"hand": [
+				{
+					"name": "move_card_to_board",
+					"subject": "self",
+					"grid_name": "upgrade_support",
+					"_comments": "an obligation drawn from a player deck (expert campaign) goes into play, no replacement draw"
+				}
+			]
+		},
+		"manual": {
+			"board": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"alter_ego_action"
+					]
+				},
+				{
+					"name": "exhaust_card",
+					"subject": "my_identity",
+					"is_cost": true
+				},
+				{
+					"name": "pay_cost",
+					"cost": {
+						"mental": 1
+					},
+					"is_cost": true
+				},
+				{
+					"name": "discard",
+					"subject": "self"
+				}
+			]
+		}
 	},
 	"Zola's Experiments": {
 		"card_moved_to_board": {

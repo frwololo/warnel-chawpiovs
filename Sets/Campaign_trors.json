@@ -200,7 +200,9 @@
 				{
 					"name": "shuffle_container",
 					"dest_container": "deck_villain"
-				},
+				}
+			],
+			"standard_setup": [
 				{
 					"name": "mod_tokens",
 					"token_name": "threat",
@@ -212,6 +214,26 @@
 						}
 					},
 					"_comments": "1 threat on the main scheme per delay counter recorded"
+				}
+			],
+			"expert_setup": [
+				{
+					"name": "mod_tokens",
+					"token_name": "threat",
+					"subject": "main_scheme",
+					"modification": {
+						"func_name": "get_campaign_value",
+						"func_params": {
+							"key": "delay_counters"
+						}
+					},
+					"multiplier_modification": "count_players",
+					"_comments": "expert campaign: 1 threat on the main scheme per delay counter recorded, per player"
+				},
+				{
+					"name": "campaign_deal_encounter",
+					"key": "engaged",
+					"_comments": "expert campaign: each player engaged with an enemy at the end of Zola deals themselves an encounter card"
 				}
 			],
 			"victory": []
@@ -250,5 +272,12 @@
 			"keep": 1,
 			"optional": true
 		}
+	},
+	"expert": {
+		"heal": {
+			"cards": ["04163", "04164", "04165", "04166"],
+			"text": "Heal to full: shuffle a random obligation of your Expert Campaign set into your deck"
+		},
+		"lose_on_final_defeat": true
 	}
 }

@@ -40,15 +40,42 @@ static func get_banned_cards(state) -> Array:
 #
 
 #result: "victory" or "defeat". Runs the node's Victory or Defeat steps,
-#records the result, saves the campaign
-static func game_ended(state, node_id: String, result: String, log_file := ""):
+#records the result, saves the campaign. pending: the log changes made
+#during the game (campaign_log task), kept if the game is won
+static func game_ended(state, node_id: String, result: String, log_file := "", pending := []):
 	if !state:
 		return
+	if result == "victory":
+		for change in pending:
+			if typeof(change) == TYPE_DICTIONARY:
+				state.apply(change)
+		#expert campaign: hit points left, defeated heroes (they skip the
+		#Victory steps)
+		if state.expert_campaign:
+			_record_hit_points(state)
 	var script_name = "victory" if result == "victory" else "defeat"
 	var tasks = CampaignData.get_node_script(state.campaign_id, node_id, script_name, state.expert_campaign)
 	run_tasks(state, tasks, node_id)
 	state.record_result(node_id, result, log_file)
+	#expert campaign: losing its final scenario loses the campaign
+	if result != "victory" and state.expert_campaign and CampaignData.is_final_node(state.campaign_id, node_id):
+		if CampaignData.get_expert(state.campaign_id).get("lose_on_final_defeat", true):
+			state.lose_campaign()
 	state.save()
+
+static func _record_hit_points(state):
+	var hit_points = collect({"from": "hit_points", "per_player": true})
+	for i in state.get_player_count():
+		var defeated = (i + 1) in gameData.dead_heroes
+		var left = int(hit_points.get(i, -1))
+		if left < 0 and !defeated:
+			continue
+		state.record_hit_points(i, left, defeated)
+
+#expert campaign: a player defeated in the won scenario skips its Victory
+#steps
+static func _skips_victory(state, player_index) -> bool:
+	return state.expert_campaign and state.is_defeated(int(player_index))
 
 static func run_tasks(state, tasks: Array, node_id := ""):
 	for task in tasks:
@@ -81,6 +108,8 @@ static func _campaign_log(state, task: Dictionary):
 	var collected = collect(collect_def)
 	if collect_def.get("per_player", false):
 		for player_index in collected:
+			if _skips_victory(state, player_index):
+				continue
 			state.apply({"op": op, "key": key, "value": collected[player_index], "player": player_index})
 	else:
 		state.apply({"op": op, "key": key, "value": collected})
@@ -90,6 +119,8 @@ static func _add_campaign_cards(state, task: Dictionary):
 	collect_def["per_player"] = true
 	var collected = collect(collect_def)
 	for player_index in collected:
+		if _skips_victory(state, player_index):
+			continue
 		var cards = collected[player_index]
 		if typeof(cards) != TYPE_ARRAY:
 			cards = [cards]
@@ -201,8 +232,9 @@ static func collect(definition: Dictionary):
 						var identity = gameData.get_identity_card(hero_id)
 						value = bool(identity and identity.is_hero_form())
 					"hit_points":
+						#-1: no hero on the board
 						var identity = gameData.get_identity_card(hero_id)
-						value = 0
+						value = -1
 						if identity:
 							value = max(0, int(identity.get_property("health", 0, true)) - identity.tokens.get_token_count("damage"))
 				result[i] = value
@@ -268,6 +300,8 @@ static func _matches_filters(card, definition: Dictionary) -> bool:
 static func get_step_players(state, step: Dictionary) -> Array:
 	var result = []
 	for i in state.get_player_count():
+		if _skips_victory(state, i):
+			continue
 		var condition = step.get("players_condition", {})
 		if condition:
 			condition = condition.duplicate()

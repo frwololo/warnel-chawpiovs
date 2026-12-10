@@ -16,10 +16,15 @@
 #A game loaded to go on (get_current_game, read_save) comes with its log
 #under LOG_KEY; GameData.remote_load_gamedata gives it to the GameLog.
 #
+#A campaign game has its own current game (campaign := true), beside its
+#campaign (CampaignState): a single scenario game and a campaign game can
+#both be continued.
+#
 #  Saves/
 #    library_20261103-124312.json   .png   .log.json
 #    current/1p/round_0.json ... round_<r>.json   current.png   restart.json   log.json
 #    current/2p/ ...
+#    campaigns/1p/campaign.json   game/round_0.json ... (as current/1p/)
 extends Reference
 
 const SAVE_FOLDER := "user://Saves/"
@@ -186,71 +191,74 @@ static func slug(display_name: String) -> String:
 # Current game (one per number of players)
 #
 
-func current_folder(players: int) -> String:
-	return folder + "current/" + str(int(clamp(players, 1, 4))) + "p/"
+func current_folder(players: int, campaign := false) -> String:
+	var count = str(int(clamp(players, 1, 4))) + "p/"
+	if campaign:
+		return folder + "campaigns/" + count + "game/"
+	return folder + "current/" + count
 
-func round_path(players: int, round_id: int) -> String:
-	return current_folder(players) + "round_" + str(round_id) + ".json"
+func round_path(players: int, round_id: int, campaign := false) -> String:
+	return current_folder(players, campaign) + "round_" + str(round_id) + ".json"
 
 #"Restart" (GameData.save_restart_point, OptionsMenu.restart_game): the
 #state after setup of the current game, so a continued game restarts its
 #own game
-func restart_path(players: int) -> String:
-	return current_folder(players) + "restart.json"
+func restart_path(players: int, campaign := false) -> String:
+	return current_folder(players, campaign) + "restart.json"
 
-func current_thumbnail_path(players: int) -> String:
-	return current_folder(players) + "current.png"
+func current_thumbnail_path(players: int, campaign := false) -> String:
+	return current_folder(players, campaign) + "current.png"
 
-func current_log_path(players: int) -> String:
-	return current_folder(players) + "log.json"
+func current_log_path(players: int, campaign := false) -> String:
+	return current_folder(players, campaign) + "log.json"
 
 #a round checkpoint of the current game of that number of players (its
 #picture: save_current_thumbnail, once the board is quiet). game_log: the
 #game log (GameLog.to_dict()), shared by the checkpoints, optional
-func save_round(players: int, round_id: int, data: Dictionary, meta: Dictionary, thumbnail: Image = null, game_log := {}) -> void:
+func save_round(players: int, round_id: int, data: Dictionary, meta: Dictionary, thumbnail: Image = null, game_log := {}, campaign := false) -> void:
 	if !data:
 		return
 	meta = meta.duplicate(true)
 	meta["kind"] = KIND_CURRENT
 	if !meta.get("name", ""):
 		meta["name"] = CURRENT_NAME
-	_ensure_folder(current_folder(players))
-	_write_json(round_path(players, round_id), data, meta)
+	_ensure_folder(current_folder(players, campaign))
+	_write_json(round_path(players, round_id, campaign), data, meta)
 	if game_log:
-		_write_log(current_log_path(players), game_log)
+		_write_log(current_log_path(players, campaign), game_log)
 	if thumbnail:
-		thumbnail.save_png(current_thumbnail_path(players))
+		thumbnail.save_png(current_thumbnail_path(players, campaign))
 
-func save_current_thumbnail(players: int, thumbnail: Image) -> void:
+func save_current_thumbnail(players: int, thumbnail: Image, campaign := false) -> void:
 	if !thumbnail:
 		return
-	_ensure_folder(current_folder(players))
-	thumbnail.save_png(current_thumbnail_path(players))
+	_ensure_folder(current_folder(players, campaign))
+	thumbnail.save_png(current_thumbnail_path(players, campaign))
 
 #a round checkpoint, {} if there is none. Without its log: a checkpoint read
 #in a game (undo) goes back in the log the game has
-func read_round(players: int, round_id: int) -> Dictionary:
-	var data = read_json(round_path(players, round_id))
+func read_round(players: int, round_id: int, campaign := false) -> Dictionary:
+	var data = read_json(round_path(players, round_id, campaign))
 	return data if typeof(data) == TYPE_DICTIONARY else {}
 
 #the latest checkpoint of the current game of that number of players, with
 #its game log (LOG_KEY) to go on with, {} if there is none
-func get_current_game(players: int) -> Dictionary:
-	var latest = _latest_round(players)
+func get_current_game(players: int, campaign := false) -> Dictionary:
+	var latest = _latest_round(players, campaign)
 	if latest < 0:
 		return {}
-	var data = read_round(players, latest)
+	var data = read_round(players, latest, campaign)
 	if data:
-		_add_log(data, current_log_path(players))
+		_add_log(data, current_log_path(players, campaign))
 	return data
 
 #save_meta of the current game, as list_saves() gives them ("has_thumbnail",
 #no "base"), {} if there is none
-func get_current_meta(players: int) -> Dictionary:
-	var latest = _latest_round(players)
+func get_current_meta(players: int, campaign := false) -> Dictionary:
+	var latest = _latest_round(players, campaign)
 	if latest < 0:
 		return {}
-	var path = round_path(players, latest)
+	var path = round_path(players, latest, campaign)
 	var data = read_json(path)
 	if typeof(data) != TYPE_DICTIONARY or !data:
 		return {}
@@ -259,26 +267,26 @@ func get_current_meta(players: int) -> Dictionary:
 		meta = infer_meta(data, CURRENT_NAME, File.new().get_modified_time(path))
 		meta["kind"] = KIND_CURRENT
 	meta = meta.duplicate(true)
-	meta["has_thumbnail"] = File.new().file_exists(current_thumbnail_path(players))
+	meta["has_thumbnail"] = File.new().file_exists(current_thumbnail_path(players, campaign))
 	return meta
 
-func has_current_game(players: int) -> bool:
-	return _latest_round(players) >= 0
+func has_current_game(players: int, campaign := false) -> bool:
+	return _latest_round(players, campaign) >= 0
 
 #a new game of that number of players starts: the previous one is gone
-func start_current_game(players: int) -> void:
-	_empty_folder(current_folder(players))
+func start_current_game(players: int, campaign := false) -> void:
+	_empty_folder(current_folder(players, campaign))
 
 #the game reached its end
-func clear_current_game(players: int) -> void:
-	_empty_folder(current_folder(players))
+func clear_current_game(players: int, campaign := false) -> void:
+	_empty_folder(current_folder(players, campaign))
 
 #the highest round with a checkpoint, -1 if none (numbers, not names:
 #round_10 comes after round_9)
-func _latest_round(players: int) -> int:
+func _latest_round(players: int, campaign := false) -> int:
 	var result = -1
 	var dir = Directory.new()
-	if dir.open(current_folder(players)) != OK:
+	if dir.open(current_folder(players, campaign)) != OK:
 		return result
 	dir.list_dir_begin(true, true)
 	var file_name = dir.get_next()

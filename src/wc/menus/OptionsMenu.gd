@@ -476,7 +476,7 @@ func update_mods_button_text():
 		get_node("%EnableBetaButton").text = "Enable Beta Sets"
 	
 func restart_game():
-	var path = gameData.saves.restart_path(gameData.get_players_count())
+	var path = gameData.saves.restart_path(gameData.get_players_count(), gameData.is_campaign_game())
 	var json = WCUtils.read_json_file(path)
 	if (json):
 		gameData.load_gamedata(json)

@@ -1,0 +1,76 @@
+diff --git a/src/wc/CFConst.gd b/src/wc/CFConst.gd
+index 0d024c2..d6de6c1 100644
+--- a/src/wc/CFConst.gd
++++ b/src/wc/CFConst.gd
+@@ -277,7 +277,7 @@ const TEAM_SELECTION_GUI:= {
+ 	"HEROES_LARGE_GRID_WIDTH": 720,	
+ 	"HEROES_LARGE_GRID_HEIGHT": 920,
+ 	"HEROES_LARGE_GRID_NAME_HEIGHT": 15,		
+-	"SCENARIO_LARGE_GRID_WIDTH":1030,
++	"SCENARIO_LARGE_GRID_WIDTH":960,
+ 	"SCENARIO_LARGE_GRID_HEIGHT":930,
+ 	"SCENARIO_LARGE_GRID_NAME_HEIGHT": 15,
+ }
+diff --git a/src/wc/campaign/CampaignMenu.gd b/src/wc/campaign/CampaignMenu.gd
+index 54662ca..e9f377d 100644
+--- a/src/wc/campaign/CampaignMenu.gd
++++ b/src/wc/campaign/CampaignMenu.gd
+@@ -406,13 +406,10 @@ func _on_Abandon_pressed():
+ 		return
+ 	get_node("%AbandonDialog").popup_centered()
+ 
+-#a campaign over goes to the history, one abandoned is deleted. Its game in
+-#progress, if any, goes
++#the campaign and its game in progress, if any, are deleted (its games stay
++#in the game logs and the stats)
+ func _on_AbandonDialog_confirmed():
+-	if gameData.campaign and gameData.campaign.is_over():
+-		CampaignState.archive_for(_human_players())
+-	else:
+-		CampaignState.delete_for(_human_players())
++	CampaignState.delete_for(_human_players())
+ 	gameData.saves.clear_current_game(_human_players(), true)
+ 	gameData.campaign = null
+ 	refresh()
+diff --git a/src/wc/campaign/CampaignState.gd b/src/wc/campaign/CampaignState.gd
+index dcdcea9..ff3a7ce 100644
+--- a/src/wc/campaign/CampaignState.gd
++++ b/src/wc/campaign/CampaignState.gd
+@@ -537,24 +537,6 @@ static func load_for(player_count: int):
+ 		return null
+ 	return from_dict(content)
+ 
+-#a finished campaign goes to the history folder
+-#(campaigns/history/<campaign>_<started>.json)
+-static func archive_for(player_count: int):
+-	var state = load_for(player_count)
+-	if !state:
+-		return
+-	var dir = Directory.new()
+-	var history = SAVE_FOLDER + "history/"
+-	if !dir.dir_exists(history):
+-		dir.make_dir_recursive(history)
+-	var stamp = state.started.replace(":", "").replace("-", "").replace("T", "-")
+-	var path = history + state.campaign_id + "_" + stamp + ".json"
+-	var file = File.new()
+-	if file.open(path, File.WRITE) == OK:
+-		file.store_string(JSON.print(state.to_dict(), "\t"))
+-		file.close()
+-	delete_for(player_count)
+-
+ static func delete_for(player_count: int):
+ 	var dir = Directory.new()
+ 	var path = path_for(player_count)
+diff --git a/src/wc/lobby/TeamSelection.tscn b/src/wc/lobby/TeamSelection.tscn
+index 49d8804..7015453 100644
+--- a/src/wc/lobby/TeamSelection.tscn
++++ b/src/wc/lobby/TeamSelection.tscn
+@@ -456,7 +456,7 @@ margin_top = 382.0
+ margin_right = 128.0
+ margin_bottom = 406.0
+ size_flags_horizontal = 9
+-text = "Expert campaign"
++text = "Expert"
+ 
+ [node name="Tween" type="Tween" parent="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab"]
+ 

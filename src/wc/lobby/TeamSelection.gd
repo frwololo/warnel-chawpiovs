@@ -1684,6 +1684,7 @@ func _update_campaign_button(scenario_id):
 	var subtitle = get_node("%CampaignSubtitle")
 	button.visible = !_campaign_of_scenario.empty()
 	subtitle.visible = button.visible
+	get_node("%ExpertCampaign").visible = button.visible
 	subtitle.text = CampaignData.get_campaign_name(_campaign_of_scenario) if button.visible else ""
 
 #a new campaign of the scenario selected, with the team chosen: its first
@@ -1712,7 +1713,8 @@ func _start_new_campaign():
 		return
 	var players = int(max(1, gameData.network_players.size()))
 	CampaignStateScript.delete_for(players)
-	var state = CampaignStateScript.new_campaign(code, false, players)
+	gameData.saves.clear_current_game(players, true)
+	var state = CampaignStateScript.new_campaign(code, get_node("%ExpertCampaign").pressed, players)
 	var node_id = state.current_node
 	var scheme_id = CampaignData.get_node_scheme_id(code, node_id)
 	if !scheme_id:

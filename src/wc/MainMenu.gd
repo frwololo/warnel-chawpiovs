@@ -501,12 +501,23 @@ func _campaign_summary() -> String:
 	gameData.campaign = state
 	if state.is_over():
 		return state.get_name() + " - " + ("won" if state.phase == CampaignStateScript.PHASE_WON else "lost")
-	return state.get_name() + " - next: " + CampaignDataScript.get_node_name(state.campaign_id, state.current_node)
+	var node_name = CampaignDataScript.get_node_name(state.campaign_id, state.current_node)
+	#a game of the campaign in progress
+	var game_meta = gameData.saves.get_current_meta(1, true)
+	if game_meta:
+		return state.get_name() + " - " + node_name + ", round " + str(game_meta.get("round", 1))
+	return state.get_name() + " - next: " + node_name
 
+#CONTINUE CAMPAIGN: the campaign's game in progress, where it was left, or
+#the campaign screen
 func _on_single_player_continue_campaign():
 	cfc.enable_focus_mode(_menu_focus_modes)
 	_menu_focus_modes = {}
 	gameData.init_1player()
+	if gameData.saves.has_current_game(1, true):
+		if gameData.continue_game(gameData.saves.get_current_game(1, true)):
+			return
+		set_info_text("Could not continue the campaign's game")
 	# warning-ignore:return_value_discarded
 	next_scene(CFConst.PATH_CUSTOM + 'campaign/CampaignMenu.tscn')
 

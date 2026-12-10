@@ -1044,7 +1044,10 @@ static func _campaign_player_index(script: ScriptTask) -> int:
 		hero_id = script.owner.get_owner_hero_id()
 	return int(max(hero_id, 1)) - 1
 
-#writes the campaign log ("remove it from the campaign log"):
+#writes the campaign log ("remove it from the campaign log"). During a game
+#the change waits in the scenario option "campaign_pending" (saved with the
+#game): it is made if the game is won (CampaignSteps.game_ended), forgotten
+#if it is lost (the scenario is played again as it was):
 #  "key": a log entry, or "campaign_cards" (the cards the campaign added to
 #      the deck of the card's controller)
 #  "op": "set", "add", "remove", "increment" (CampaignState.apply)
@@ -1068,9 +1071,11 @@ func campaign_log(script: ScriptTask) -> int:
 		"value": value,
 		"player": _campaign_player_index(script),
 	}
-	if !state.apply(change):
-		return CFConst.ReturnCode.FAILED
-	state.save()
+	var pending = gameData.scenario.get_scenario_option("campaign_pending")
+	if typeof(pending) != TYPE_ARRAY:
+		pending = []
+	pending.append(change)
+	gameData.scenario.set_scenario_option("campaign_pending", pending)
 	return retcode
 
 #puts the cards of a campaign log entry ("cards" type) into a container,
@@ -1093,6 +1098,22 @@ func campaign_load_cards(script: ScriptTask) -> int:
 	for card_id in cards:
 		card_data.append({"card": str(card_id), "owner_hero_id": 0})
 	cfc.NMAP.board.load_cards_to_pile(card_data, dest)
+	return retcode
+
+#each player whose campaign log flag "key" is set is dealt an encounter card
+#(The Rise of Red Skull, expert: each player engaged with an enemy at the
+#end of Zola)
+func campaign_deal_encounter(script: ScriptTask) -> int:
+	var retcode = CFConst.ReturnCode.CHANGED
+	if costs_dry_run():
+		return retcode
+	var state = gameData.campaign
+	if !state or !gameData.scenario.get_scenario_option("campaign"):
+		return retcode
+	var key = script.get_property("key", "")
+	for i in gameData.get_team_size():
+		if state.get_int_value(key, i):
+			gameData.deal_one_encounter_to(i + 1, false)
 	return retcode
 
 func forget_variable(script:ScriptTask) -> int:

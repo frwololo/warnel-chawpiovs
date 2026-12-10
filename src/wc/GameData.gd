@@ -994,17 +994,17 @@ func _keeps_current_game() -> bool:
 func start_current_game_saves():
 	if !_keeps_current_game():
 		return
-	saves.start_current_game(get_players_count())
+	saves.start_current_game(get_players_count(), is_campaign_game())
 
 #the game is over (game over screen)
 func end_current_game_saves():
 	if !_keeps_current_game():
 		return
-	saves.clear_current_game(get_players_count())
+	saves.clear_current_game(get_players_count(), is_campaign_game())
 
 #the latest checkpoint of the current game of this number of players
 func get_ongoing_game():
-	return saves.get_current_game(get_players_count())
+	return saves.get_current_game(get_players_count(), is_campaign_game())
 
 func save_round(round_id):
 	#don't save when test suite is running
@@ -1016,7 +1016,7 @@ func save_round(round_id):
 	#the log goes with the checkpoints (the current game's log.json; each
 	#checkpoint knows its length, save_meta.log_seq)
 	var meta = build_save_meta(SaveManagerScript.CURRENT_NAME, data)
-	saves.save_round(get_players_count(), round_id, data, meta, null, game_log.to_dict())
+	saves.save_round(get_players_count(), round_id, data, meta, null, game_log.to_dict(), is_campaign_game())
 	#a checkpoint is taken at systems check, or right after a load (continue,
 	#undo): the screen may still show the loading, shuffling piles or a
 	#"rollback" message. Its picture waits for a quiet board
@@ -1026,7 +1026,7 @@ func save_round(round_id):
 func reload_round_savegame(round_id):
 	if !cfc.is_game_master():
 		return
-	var json = saves.read_round(get_players_count(), round_id)
+	var json = saves.read_round(get_players_count(), round_id, is_campaign_game())
 	if round_id >1 and !json:
 		reload_round_savegame(round_id-1)
 		return
@@ -1141,7 +1141,7 @@ func _update_pending_thumbnail(delta: float) -> void:
 	_thumbnail_pending = false
 	var image = capture_thumbnail()
 	if image:
-		saves.save_current_thumbnail(get_players_count(), image)
+		saves.save_current_thumbnail(get_players_count(), image, is_campaign_game())
 
 func _is_board_quiet() -> bool:
 	if !_game_started or _game_over or cfc.game_paused:
@@ -3120,7 +3120,8 @@ func _campaign_game_ended(result: String):
 		return
 	var info = scenario.get_scenario_option("campaign")
 	var node_id = str(info.get("node", ""))
-	CampaignStepsScript.game_ended(campaign, node_id, result, game_log.get_file_name().get_file())
+	var pending = scenario.get_scenario_option("campaign_pending")
+	CampaignStepsScript.game_ended(campaign, node_id, result, game_log.get_file_name().get_file(), pending if typeof(pending) == TYPE_ARRAY else [])
 	scenario.set_scenario_option("campaign_ended", result)
 
 #a game of the running campaign, still going or just finished. A campaign
@@ -3882,7 +3883,7 @@ func save_restart_point(step_left:String):
 		return
 	savedata["phase"] = step_left
 	var file = File.new()
-	if file.open(saves.restart_path(get_players_count()), File.WRITE) != OK:
+	if file.open(saves.restart_path(get_players_count(), is_campaign_game()), File.WRITE) != OK:
 		cfc.LOG("{error} could not save the restart point", true)
 		return
 	file.store_string(JSON.print(savedata, "\t"))

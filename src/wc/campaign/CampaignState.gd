@@ -198,6 +198,76 @@ func get_banned_cards() -> Array:
 	return result
 
 #
+# Expert campaign: hit points carried from one scenario to the next
+#
+
+#the hero's printed hit points
+func get_base_hit_points(player_index: int) -> int:
+	if player_index < 0 or player_index >= players.size():
+		return 0
+	var card = cfc.get_card_by_id(players[player_index]["hero_id"])
+	return int(card.get("health", 0)) if card else 0
+
+#the hit points the hero starts the next scenario with (-1: all of them)
+func get_hit_points(player_index: int) -> int:
+	if player_index < 0 or player_index >= players.size():
+		return -1
+	return int(players[player_index]["hit_points"])
+
+#the end of a won scenario: hit points left, at most the hero's printed
+#ones. A defeated hero skips the Victory steps and must heal to play again
+func record_hit_points(player_index: int, hit_points: int, defeated: bool):
+	if player_index < 0 or player_index >= players.size():
+		return
+	var player = players[player_index]
+	player["defeated_last"] = defeated
+	if !defeated:
+		player["hit_points"] = int(clamp(hit_points, 0, get_base_hit_points(player_index)))
+
+func is_defeated(player_index: int) -> bool:
+	if player_index < 0 or player_index >= players.size():
+		return false
+	return bool(players[player_index]["defeated_last"])
+
+#a defeated player cannot play the next scenario before healing
+func can_play() -> bool:
+	for i in players.size():
+		if is_defeated(i):
+			return false
+	return true
+
+func is_hurt(player_index: int) -> bool:
+	var hit_points = get_hit_points(player_index)
+	return hit_points >= 0 and hit_points < get_base_hit_points(player_index)
+
+#the cards a heal costs (the expert "heal" of the campaign file:
+#"cards": a random one is added to the player's deck): those the player does
+#not have yet (one copy each per player: their own Expert Campaign set)
+func get_heal_cards(player_index: int) -> Array:
+	var heal = CampaignData.get_expert(campaign_id).get("heal", {})
+	var owned = get_campaign_cards(player_index)
+	var result = []
+	for card in heal.get("cards", []):
+		var card_id = cfc.get_corrected_card_id(str(card))
+		if card_id and !(card_id in owned):
+			result.append(card_id)
+	return result
+
+#heals the hero to full for the next scenarios, at the campaign's price.
+#Returns the card added to the player's deck, "" if none
+func heal_player(player_index: int) -> String:
+	if player_index < 0 or player_index >= players.size():
+		return ""
+	var choices = get_heal_cards(player_index)
+	var card_id = ""
+	if choices:
+		card_id = choices[randi() % choices.size()]
+		add_campaign_card(player_index, card_id)
+	players[player_index]["hit_points"] = -1
+	players[player_index]["defeated_last"] = false
+	return card_id
+
+#
 # The log
 #
 

@@ -142,19 +142,24 @@ static func get_node_name(code, node_id) -> String:
 	return node_id
 
 #the task list of one of a node's script ("setup", "victory", "defeat"),
-#with the expert campaign's "expert_<name>" tasks after it in an expert
-#campaign
+#then the "expert_<name>" tasks in an expert campaign, or the
+#"standard_<name>" ones in a standard campaign
 static func get_node_script(code, node_id, script_name, expert_campaign := false) -> Array:
 	var scenario = get_node_scenario(code, node_id)
 	var result = []
 	var tasks = scenario.get(script_name, [])
 	if typeof(tasks) == TYPE_ARRAY:
 		result += tasks
-	if expert_campaign:
-		tasks = scenario.get("expert_" + script_name, [])
-		if typeof(tasks) == TYPE_ARRAY:
-			result += tasks
+	tasks = scenario.get(("expert_" if expert_campaign else "standard_") + script_name, [])
+	if typeof(tasks) == TYPE_ARRAY:
+		result += tasks
 	return result.duplicate(true)
+
+#the expert campaign rules: {"heal": {"cards": [...], "text"},
+#"lose_on_final_defeat": true}
+static func get_expert(code) -> Dictionary:
+	var result = get_campaign(code).get("expert", {})
+	return result if typeof(result) == TYPE_DICTIONARY else {}
 
 #a between-scenario step (reward screen): {"type": "choose_card"|..., ...}
 static func get_step(code, step_id) -> Dictionary:

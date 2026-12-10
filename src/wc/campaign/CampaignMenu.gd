@@ -50,7 +50,10 @@ func _human_players() -> int:
 
 func refresh():
 	_clear(nodes_container)
+	_clear(get_node("%HealPanel"))
 	step_panel.visible = false
+	get_node("%HealPanel").visible = false
+	get_node("%ExpertCampaign").visible = false
 	if !gameData.campaign:
 		_show_chooser()
 	else:
@@ -82,6 +85,7 @@ func _show_chooser():
 		if code == _chosen_campaign:
 			button.pressed = true
 	play_button.text = "START CAMPAIGN"
+	get_node("%ExpertCampaign").visible = true
 	play_button.visible = true
 	play_button.disabled = !_chosen_campaign
 	abandon_button.visible = false
@@ -107,7 +111,7 @@ func _show_campaign_description(code):
 func _start_campaign():
 	if !_chosen_campaign:
 		return
-	var state = CampaignState.new_campaign(_chosen_campaign, false, _human_players())
+	var state = CampaignState.new_campaign(_chosen_campaign, get_node("%ExpertCampaign").pressed, _human_players())
 	state.save()
 	gameData.campaign = state
 
@@ -150,11 +154,17 @@ func _show_campaign():
 	log_label.bbcode_text = _log_text(state)
 
 	play_button.visible = state.phase == CampaignState.PHASE_MAP
-	play_button.disabled = false
-	if state.get_node_attempts(state.current_node):
-		play_button.text = "RETRY: " + CampaignData.get_node_name(code, state.current_node).to_upper()
+	#a defeated hero (expert campaign) heals before the next scenario
+	play_button.disabled = !state.can_play()
+	var node_name = CampaignData.get_node_name(code, state.current_node).to_upper()
+	if _has_campaign_game():
+		play_button.text = "CONTINUE: " + node_name
+	elif state.get_node_attempts(state.current_node):
+		play_button.text = "RETRY: " + node_name
 	else:
-		play_button.text = "PLAY: " + CampaignData.get_node_name(code, state.current_node).to_upper()
+		play_button.text = "PLAY: " + node_name
+	if state.expert_campaign and state.phase == CampaignState.PHASE_MAP:
+		_show_heal(state)
 	abandon_button.visible = true
 	abandon_button.text = "END CAMPAIGN" if state.is_over() else "ABANDON CAMPAIGN"
 	if state.phase == CampaignState.PHASE_STEPS:
@@ -181,11 +191,15 @@ static func _value_text(definition: Dictionary, value) -> String:
 func _log_text(state) -> String:
 	var schema = CampaignData.get_log_schema(state.campaign_id)
 	var lines = []
+	if state.expert_campaign:
+		lines.append("[i]Expert campaign[/i]")
 	if !state.has_players():
 		lines.append("The heroes chosen for the first scenario play the whole campaign.")
 	for i in state.get_player_count():
 		var player = state.players[i]
 		lines.append("[b]" + cfc.get_card_name_by_id(player["hero_id"]) + "[/b]")
+		if state.expert_campaign:
+			lines.append("  Hit points: " + _hit_points_text(state, i))
 		lines.append("  Campaign cards: " + _card_names(player["campaign_cards"]))
 		for key in schema:
 			var definition = schema[key]
@@ -202,6 +216,60 @@ func _log_text(state) -> String:
 		lines.append("")
 		lines += group_lines
 	return PoolStringArray(lines).join("\n")
+
+static func _hit_points_text(state, player_index) -> String:
+	if state.is_defeated(player_index):
+		return "defeated (heal to play the next scenario)"
+	var hit_points = state.get_hit_points(player_index)
+	var base = state.get_base_hit_points(player_index)
+	if hit_points < 0:
+		return str(base) + " / " + str(base)
+	return str(hit_points) + " / " + str(base)
+
+#
+# Expert campaign: heal before the next scenario
+#
+
+func _show_heal(state):
+	var panel = get_node("%HealPanel")
+	var heal_text = str(CampaignData.get_expert(state.campaign_id).get("heal", {}).get("text", "Heal to full"))
+	var any = false
+	for i in state.get_player_count():
+		if !state.is_defeated(i) and !state.is_hurt(i):
+			continue
+		any = true
+		var row = HBoxContainer.new()
+		row.add_constant_override("separation", 20)
+		var label = Label.new()
+		label.text = cfc.get_card_name_by_id(state.players[i]["hero_id"]) + ": " + _hit_points_text(state, i)
+		label.rect_min_size = Vector2(500, 0)
+		label.autowrap = true
+		row.add_child(label)
+		var button = Button.new()
+		button.text = "HEAL TO FULL"
+		button.hint_tooltip = heal_text
+		button.rect_min_size = Vector2(250, 50)
+		button.connect("pressed", self, "_on_heal_pressed", [i])
+		row.add_child(button)
+		panel.add_child(row)
+	if any:
+		var hint = Label.new()
+		hint.text = heal_text
+		hint.autowrap = true
+		panel.add_child(hint)
+	panel.visible = any
+
+func _on_heal_pressed(player_index: int):
+	var state = gameData.campaign
+	var card_id = state.heal_player(player_index)
+	state.save()
+	refresh()
+	if card_id:
+		subtitle_label.text = cfc.get_card_name_by_id(state.players[player_index]["hero_id"]) + " healed: " + cfc.get_card_name_by_id(card_id) + " added to the deck"
+
+#a game of the campaign left in progress (its checkpoints)
+func _has_campaign_game() -> bool:
+	return gameData.saves.has_current_game(_human_players(), true)
 
 #
 # Steps between two scenarios
@@ -311,8 +379,12 @@ func _on_Play_pressed():
 		_start_campaign()
 		refresh()
 		return
-	if state.phase != CampaignState.PHASE_MAP:
+	if state.phase != CampaignState.PHASE_MAP or !state.can_play():
 		return
+	#the game in progress, where it was left
+	if _has_campaign_game():
+		if gameData.continue_game(gameData.saves.get_current_game(_human_players(), true)):
+			return
 	var scheme_id = CampaignData.get_node_scheme_id(state.campaign_id, state.current_node)
 	if !scheme_id:
 		subtitle_label.text = "This scenario could not be found"
@@ -334,8 +406,11 @@ func _on_Abandon_pressed():
 		return
 	get_node("%AbandonDialog").popup_centered()
 
+#the campaign and its game in progress, if any, are deleted (its games stay
+#in the game logs and the stats)
 func _on_AbandonDialog_confirmed():
 	CampaignState.delete_for(_human_players())
+	gameData.saves.clear_current_game(_human_players(), true)
 	gameData.campaign = null
 	refresh()
 

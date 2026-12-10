@@ -326,7 +326,12 @@ func _on_Play_pressed():
 	}
 	get_tree().change_scene(CFConst.PATH_CUSTOM + "lobby/TeamSelection.tscn")
 
+#a campaign still going asks first (its progress is lost); a campaign over
+#(won or lost) has nothing left to lose: END CAMPAIGN ends it right away
 func _on_Abandon_pressed():
+	if gameData.campaign and gameData.campaign.is_over():
+		_on_AbandonDialog_confirmed()
+		return
 	get_node("%AbandonDialog").popup_centered()
 
 func _on_AbandonDialog_confirmed():

@@ -71,6 +71,21 @@ static func get_scenario_display_name(scenario_id):
 	var display_name = scheme_primitive.get("scenario_display_name", "")
 	return display_name
 
+#the scenario's name for the player, in order of priority: its
+#"scenario_display_name", its "name" (_scenarios.json), the short name of
+#its scheme card ("Attack on Mount Athena", not "... - 1A")
+static func get_scenario_name(scenario_id) -> String:
+	if !scenario_id:
+		return ""
+	var display_name = str(get_scenario_display_name(scenario_id))
+	if display_name:
+		return display_name
+	var scenario_name = str(primitives.get(scenario_id, {}).get("name", ""))
+	if scenario_name:
+		return scenario_name
+	var card_data = cfc.card_definitions.get(scenario_id, {})
+	return str(card_data.get("shortname", card_data.get("Name", scenario_id))) if card_data else str(scenario_id)
+
 static func _load_card_scenarios():
 	var json_card_data : Dictionary
 	json_card_data = WCUtils.read_json_file_with_user_override("Sets/_scenarios.json")

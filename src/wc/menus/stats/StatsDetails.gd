@@ -85,10 +85,16 @@ static func item_name(kind: String, id: String) -> String:
 			var deck_name = str(deck.get("name", ""))
 			return deck_name if deck_name else _card_name(str(deck.get("hero_code", "")))
 		"scenario":
-			#its name in the scenario data, as the scenario selection shows it
-			var display_name = str(ScenarioDeckData.get_scenario_display_name(id)) if id else ""
-			if display_name:
-				return TranslationServer.translate(display_name)
+			#its name in the scenario data (scenario_display_name, then
+			#name), else its scheme's short name
+			var scenario_name = ScenarioDeckData.get_scenario_name(id) if id else ""
+			if scenario_name:
+				return TranslationServer.translate(scenario_name)
+		"villain":
+			#"Crossbones", not "Crossbones - 1"
+			var card_data = cfc.card_definitions.get(id, {})
+			if card_data and card_data.get("shortname"):
+				return str(card_data["shortname"])
 	return _card_name(id)
 
 static func portrait(kind: String, id: String) -> Texture:

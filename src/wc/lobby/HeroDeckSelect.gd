@@ -3,9 +3,8 @@
 class_name HeroDeckSelect
 extends MarginContainer
 
-#onready var lobby = find_parent("Lobby")
-#onready var playerName := $PlayerName
-#onready var kick := $Kick
+const StatsScreen = preload("res://src/wc/menus/stats/StatsScreen.gd")
+const DeckSignature = preload("res://src/wc/log/DeckSignature.gd")
 
 var my_owner = 0
 var my_index = 0
@@ -32,6 +31,9 @@ onready var h_highlights =  get_node("%HorizontalHighlights")
 onready var v_highlights =  get_node("%VerticalHighlights")
 onready var deck_container:DeckContainer = get_node("%DeckContainer")
 onready var deck_select: OptionButton = get_node("%DeckSelect")
+
+onready var trash_button = get_node("%Trash")
+onready var stats_button = get_node("%Stats")
 
 func _ready():
 	# Create a Panel and apply a StyleBoxFlat with rounded corners
@@ -208,6 +210,10 @@ func set_owner (id):
 func _on_deck_changed(index):
 	var my_owner_network_id = gameData.get_player_by_index(my_owner).network_id
 	var new_deck_id = item_id_to_deck_id.get(deckSelect.get_item_id(index))	
+	
+	trash_button.visible = false
+	stats_button.visible = false
+	
 	if typeof(new_deck_id) == TYPE_STRING:
 		match new_deck_id:
 			"__dl__":
@@ -250,6 +256,10 @@ func _on_deck_changed(index):
 	deck_id = new_deck_id
 	load_deck_contents(deck_data)
 
+	if is_mine():
+		trash_button.visible = true
+		stats_button.visible = true
+
 var _requests_disabled := 0
 func can_send_requests() -> bool:
 	if _requests_disabled:
@@ -261,6 +271,17 @@ func can_send_requests() -> bool:
 func is_mine() -> bool:
 	var owner_player = gameData.get_player_by_index(my_owner) if gameData.id_to_network_id.has(my_owner) else null
 	return owner_player != null and owner_player.network_id == cfc.get_network_unique_id()
+
+
+func delete_current_deck():
+	#TODO show a confirmation message, then delete deck
+	pass
+
+func show_current_deck_stats():
+	var deck_data = decks_index[deck_id]	
+	var signature = DeckSignature.compute(deck_data.slots, hero_id, cfc.duplicates)
+	StatsScreen.open_over(self, "deck", signature)   # or "hero", "villain", "scenario"
+	pass
 
 #displays a slot of the team state (TeamSelection.apply_team_state): its
 #hero, the decks listed (decks_list) and the chosen deck. Sends nothing
@@ -502,3 +523,10 @@ func _on_HeroPictureMode12_focus_exited():
 
 func _on_HeroPictureMode12_gui_input(event):
 	_on_HeroPicture_gui_input(event)
+
+func _on_Trash_pressed():
+	delete_current_deck()
+
+func _on_Stats_pressed():
+	show_current_deck_stats()
+

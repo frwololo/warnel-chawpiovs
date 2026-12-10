@@ -186,17 +186,23 @@ func _ready():
 		get_node("%RetryButton").visible = false
 		get_node("%NewGameButton").visible = false
 
-	#a campaign game: back to the campaign. A won scenario is not played
-	#again (the campaign has moved on), a lost one can be retried
+	#a campaign game: one way on. A won scenario is not played again (the
+	#campaign has moved on, rewards may wait): CONTINUE CAMPAIGN. A lost one
+	#is played again: TRY AGAIN (the campaign screen is still reachable from
+	#the main menu). A campaign over (an expert campaign's final scenario
+	#lost) has nothing to retry: CONTINUE CAMPAIGN
 	if _campaign_game:
-		get_node("%CampaignButton").visible = true
 		get_node("%NewGameButton").visible = false
-		if _result == "victory":
-			get_node("%RetryButton").visible = false
+		var campaign_over = gameData.campaign != null and gameData.campaign.is_over()
+		var retry = _result != "victory" and !campaign_over and get_node("%RetryButton").visible
+		get_node("%RetryButton").visible = retry
+		get_node("%CampaignButton").visible = !retry
 	
 	cfc.buttons_grab_focus_on_mouse_entered(self)		
 	if get_node("%CampaignButton").visible:
 		get_node("%CampaignButton").grab_focus()
+	elif _campaign_game and get_node("%RetryButton").visible:
+		get_node("%RetryButton").grab_focus()
 	else:
 		get_node("%OKButton").grab_focus()
 	pass

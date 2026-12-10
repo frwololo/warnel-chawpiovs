@@ -6,7 +6,8 @@ class_name WCUtils
 extends "res://src/core/CFUtils.gd"
 
 const PREVIEW_CARD_SIZE = Vector2(450, 630)
-const WAIT_BEFORE_PREVIEW = 0.7
+#WCUtils.show_preview: time for the preview to fade in
+const PREVIEW_FADE_IN = 0.5
 
 # Declare member variables here. Examples:
 # var a = 2
@@ -999,7 +1000,6 @@ static func show_preview(card_id, large_picture):
 	large_picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	# In case the generic art has been modulated, we switch it back to normal colour
 	large_picture.self_modulate = Color(1,1,1)
-	large_picture.visible = false
 
 	var _preview_rotation = 0
 	if horizontal:
@@ -1008,12 +1008,12 @@ static func show_preview(card_id, large_picture):
 	large_picture.rect_rotation = _preview_rotation	
 	large_picture.rect_size = PREVIEW_CARD_SIZE	
 	
-	yield(large_picture.get_tree().create_timer(WAIT_BEFORE_PREVIEW), "timeout")
-	if !is_instance_valid(large_picture):
-		return
-	if !large_picture.texture:
-		return
+	#fades in rather than popping up after a delay: a quick hover over the
+	#cards barely shows it
+	large_picture.modulate.a = 0.0
 	large_picture.visible = true
+	large_picture.create_tween().tween_property(large_picture, "modulate:a", 1.0, PREVIEW_FADE_IN) \
+			.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 
 
 #compares titles information for two unique cards, according to MC's rules

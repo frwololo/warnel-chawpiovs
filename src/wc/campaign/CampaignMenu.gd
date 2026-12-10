@@ -12,6 +12,8 @@ const CampaignCardChoiceScene = preload("res://src/wc/campaign/CampaignCardChoic
 
 const TITLE_FONT_SIZE := 64
 const SUBTITLE_FONT_SIZE := 32
+#the smallest height of a reward card, when the cards shrink to fit
+const STEP_CARD_MIN_HEIGHT := 80
 
 #the campaign chosen in the list, before it starts
 var _chosen_campaign := ""
@@ -40,6 +42,7 @@ func _ready():
 	if !gameData.campaign or gameData.campaign.get_save_player_count() != humans:
 		gameData.campaign = CampaignState.load_for(humans)
 	cfc.buttons_grab_focus_on_mouse_entered(self)
+	connect("resized", self, "_fit_step_cards")
 	refresh()
 
 func _human_players() -> int:
@@ -338,6 +341,28 @@ func _show_step():
 	get_node("%StepText").text = str(step.get("text", ""))
 	get_node("%StepSkip").visible = step.get("optional", false)
 	_update_step_confirm()
+	#once the rest of the screen is laid out
+	call_deferred("_fit_step_cards")
+
+#the reward cards shrink (all rows alike) until the screen holds them all
+func _fit_step_cards():
+	if !step_panel.visible or !_step_buttons:
+		return
+	var buttons = []
+	for player_index in _step_buttons:
+		for card_id in _step_buttons[player_index]:
+			buttons.append(_step_buttons[player_index][card_id])
+	var full_size: Vector2 = buttons[0].default_size
+	for button in buttons:
+		button.set_card_height(full_size.y)
+	#the screen's content is taller than the screen by this much
+	var overflow = get_node("Margin").get_combined_minimum_size().y - rect_size.y
+	if overflow <= 0:
+		return
+	var height = full_size.y - ceil(overflow / _step_buttons.size())
+	height = clamp(height, STEP_CARD_MIN_HEIGHT, full_size.y)
+	for button in buttons:
+		button.set_card_height(height)
 
 func _step_card_toggled(pressed: bool, player_index: int, card_id: String):
 	var step = _current_step_definition()

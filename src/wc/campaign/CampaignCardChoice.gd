@@ -8,6 +8,8 @@ const SELECTED_COLOUR = CFConst.HOST_HOVER_COLOUR
 const FOCUS_COLOUR = CFConst.FOCUS_COLOUR_ACTIVE
 
 var card_id := ""
+#the card's size as the scene sets it: its largest
+var default_size := Vector2.ZERO
 var _has_focus := false
 
 onready var highlight: Control = get_node("%Highlight")
@@ -16,8 +18,13 @@ onready var large_picture: TextureRect = get_node("%LargePicture")
 func _ready():
 	_update_highlight()
 
+#smaller cards when the screen is short of room, same proportions
+func set_card_height(height: float):
+	rect_min_size = Vector2(round(default_size.x * height / default_size.y), height)
+
 func setup(_card_id: String):
 	card_id = _card_id
+	default_size = rect_min_size
 	texture_normal = cfc.get_external_texture(cfc.get_img_filename(card_id))
 	hint_tooltip = cfc.get_card_name_by_id(card_id)
 

@@ -61,6 +61,37 @@ static func new_campaign(code: String, expert := false, human_players := 1):
 func get_name() -> String:
 	return CampaignData.get_campaign_name(campaign_id)
 
+#"CAMPAIGN: THE RISE OF RED SKULL", "EXPERT CAMPAIGN: ..." for the titles
+func get_title() -> String:
+	return ("EXPERT CAMPAIGN: " if expert_campaign else "CAMPAIGN: ") + get_name().to_upper()
+
+#the details of the campaign for the save lists (SaveDetails, as a
+#SaveManager save_meta): its heroes, the next scenario's villain
+func get_save_meta() -> Dictionary:
+	var heroes = []
+	for player in players:
+		heroes.append({"hero_id": player["hero_id"], "owner": 1})
+	var meta = {
+		"name": get_title(),
+		"heroes": heroes,
+		"players": human_players,
+		"expert_mode": expert_campaign,
+	}
+	var scheme_id = CampaignData.get_node_scheme_id(campaign_id, current_node)
+	if scheme_id and !is_over():
+		#loads the scenarios first (the villain lookup does not)
+		var scenario_name = ScenarioDeckData.get_scenario_display_name(scheme_id)
+		var villain = ScenarioDeckData.get_first_villain_from_scheme(scheme_id)
+		if typeof(villain) == TYPE_DICTIONARY:
+			meta["villain"] = {"card_id": str(villain.get("code", "")), "name": CampaignData.get_node_name(campaign_id, current_node)}
+		if !scenario_name:
+			scenario_name = cfc.get_card_name_by_id(scheme_id)
+		meta["scheme"] = {"scheme_id": scheme_id, "name": scenario_name}
+	var file = File.new()
+	if file.file_exists(path_for(get_save_player_count())):
+		meta["created"] = file.get_modified_time(path_for(get_save_player_count()))
+	return meta
+
 func _schema() -> Dictionary:
 	return CampaignData.get_log_schema(campaign_id)
 
@@ -537,11 +568,15 @@ static func load_for(player_count: int):
 		return null
 	return from_dict(content)
 
+#a picture of the campaign screen, for the save lists (between two scenarios)
+static func thumbnail_path_for(player_count: int) -> String:
+	return folder_for(player_count) + "campaign.png"
+
 static func delete_for(player_count: int):
 	var dir = Directory.new()
-	var path = path_for(player_count)
-	if dir.file_exists(path):
-		dir.remove(path)
+	for path in [path_for(player_count), thumbnail_path_for(player_count)]:
+		if dir.file_exists(path):
+			dir.remove(path)
 
 #the number of human players (network players): its save folder, <n>p.
 #One player can play several heroes

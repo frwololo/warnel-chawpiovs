@@ -122,7 +122,7 @@ func _start_campaign():
 func _show_campaign():
 	var state = gameData.campaign
 	var code = state.campaign_id
-	title_label.text = state.get_name().to_upper()
+	title_label.text = state.get_title()
 	get_node("%NodesTitle").text = "SCENARIOS"
 	var other_campaign = _chosen_campaign and _chosen_campaign != code
 	match state.phase:
@@ -171,6 +171,7 @@ func _show_campaign():
 		_show_step()
 	if play_button.visible:
 		play_button.grab_focus()
+	_save_thumbnail()
 
 static func _card_names(card_ids) -> String:
 	if typeof(card_ids) != TYPE_ARRAY or !card_ids:
@@ -225,6 +226,25 @@ static func _hit_points_text(state, player_index) -> String:
 	if hit_points < 0:
 		return str(base) + " / " + str(base)
 	return str(hit_points) + " / " + str(base)
+
+#a picture of this screen for the main menu's CONTINUE CAMPAIGN, once it is
+#drawn (a game in progress has its own, from the board)
+var _thumbnail_request := 0
+
+func _save_thumbnail():
+	_thumbnail_request += 1
+	var request = _thumbnail_request
+	yield(get_tree().create_timer(0.3), "timeout")
+	if request != _thumbnail_request or !is_inside_tree() or !gameData.campaign:
+		return
+	var image = gameData.capture_thumbnail()
+	if !image:
+		return
+	var count = gameData.campaign.get_save_player_count()
+	var dir = Directory.new()
+	if !dir.dir_exists(CampaignState.folder_for(count)):
+		dir.make_dir_recursive(CampaignState.folder_for(count))
+	image.save_png(CampaignState.thumbnail_path_for(count))
 
 #
 # Expert campaign: heal before the next scenario

@@ -490,7 +490,18 @@ func _on_single_player():
 		return
 	#the menu behind does not take the focus while the popup is open
 	_menu_focus_modes = cfc.disable_focus_mode(v_buttons)
-	get_node("%SinglePlayerMenu").open(meta if meta else {}, gameData.saves.current_thumbnail_path(1), campaign_summary)
+	var campaign_meta = {}
+	var campaign_thumbnail = ""
+	if campaign_summary:
+		#the campaign's game in progress, else the campaign itself
+		campaign_meta = gameData.saves.get_current_meta(1, true)
+		campaign_thumbnail = gameData.saves.current_thumbnail_path(1, true)
+		if campaign_meta:
+			campaign_meta["name"] = gameData.campaign.get_title()
+		else:
+			campaign_meta = gameData.campaign.get_save_meta()
+			campaign_thumbnail = CampaignStateScript.thumbnail_path_for(1)
+	get_node("%SinglePlayerMenu").open(meta if meta else {}, gameData.saves.current_thumbnail_path(1), campaign_summary, campaign_meta, campaign_thumbnail)
 
 #the 1-player campaign saved, for the single player popup: "The Rise of Red
 #Skull - next: Absorbing Man", "" if none

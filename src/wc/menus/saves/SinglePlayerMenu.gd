@@ -23,16 +23,27 @@ func _ready():
 		var button = get_node("%" + button_name)
 		button.connect("pressed", self, buttons[button_name])
 		button.connect("mouse_entered", button, "grab_focus")
-	var continue_button = get_node("%ContinueButton")
-	continue_button.connect("focus_entered", self, "_show_details", [true])
-	continue_button.connect("mouse_entered", self, "_show_details", [true])
-	continue_button.connect("focus_exited", self, "_show_details", [false])
-	continue_button.connect("mouse_exited", self, "_show_details", [false])
+	#the details of what each CONTINUE goes on with, while it is hovered or
+	#focused
+	for button_name in ["ContinueButton", "ContinueCampaignButton"]:
+		var button = get_node("%" + button_name)
+		button.connect("focus_entered", self, "_show_details_of", [button_name])
+		button.connect("mouse_entered", self, "_show_details_of", [button_name])
+		button.connect("focus_exited", self, "_show_details", [false])
+		button.connect("mouse_exited", self, "_show_details", [false])
+
+#the details shown for each CONTINUE: [meta, thumbnail path]
+var _details := {}
 
 #meta: the current game's save_meta (SaveManager.get_current_meta), empty if
 #none. campaign_summary: the saved campaign ("The Rise of Red Skull - next:
-#Absorbing Man"), "" if none
-func open(meta: Dictionary, thumbnail_path: String, campaign_summary := "") -> void:
+#Absorbing Man"), "" if none; campaign_meta / campaign_thumbnail: its details
+#(its game in progress, or the campaign screen)
+func open(meta: Dictionary, thumbnail_path: String, campaign_summary := "", campaign_meta := {}, campaign_thumbnail := "") -> void:
+	_details = {
+		"ContinueButton": [meta, thumbnail_path],
+		"ContinueCampaignButton": [campaign_meta, campaign_thumbnail],
+	}
 	var has_game = !meta.empty()
 	var has_campaign = campaign_summary != ""
 	var continue_button = get_node("%ContinueButton")
@@ -44,14 +55,21 @@ func open(meta: Dictionary, thumbnail_path: String, campaign_summary := "") -> v
 	get_node("%CampaignSummary").text = campaign_summary
 	if has_game:
 		get_node("%Summary").text = SaveDetailsScript.summary_text(meta)
-		get_node("%Details").show_save(meta, thumbnail_path)
 	visible = true
 	if has_campaign:
 		get_node("%ContinueCampaignButton").grab_focus()
-		_show_details(false)
+		_show_details_of("ContinueCampaignButton")
 	else:
 		continue_button.grab_focus()
-		_show_details(true)
+		_show_details_of("ContinueButton")
+
+func _show_details_of(button_name: String) -> void:
+	var details = _details.get(button_name, [])
+	if !details or !details[0]:
+		_show_details(false)
+		return
+	get_node("%Details").show_save(details[0], details[1])
+	_show_details(true)
 
 func close() -> void:
 	if !visible:

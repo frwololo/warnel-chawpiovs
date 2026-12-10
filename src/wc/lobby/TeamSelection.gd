@@ -1663,7 +1663,7 @@ func _campaign_setup_team():
 	if !is_campaign_mode() or !cfc.is_game_master():
 		return
 	var header = get_node("%ScenarioHeader")
-	header.text = "CAMPAIGN: " + gameData.campaign.get_name().to_upper()
+	header.text = gameData.campaign.get_title()
 	var slot = 0
 	for hero in _campaign_launch.get("heroes", []):
 		var hero_id = hero.get("hero_id", "")

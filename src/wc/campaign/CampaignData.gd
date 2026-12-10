@@ -27,6 +27,10 @@ static func _load():
 			var data = WCUtils.read_json_file_with_user_override(filename)
 			if typeof(data) != TYPE_DICTIONARY or !data:
 				continue
+			#JSON numbers are floats: the filters compare integers (a float
+			#is compared as a string: "trait_experimental": 0 with "gt"
+			#matched no card), as for the SetScripts
+			data = WCUtils.replace_real_to_int(data)
 			var code = str(data.get("code", box_name))
 			data["code"] = code
 			if !data.has("box"):

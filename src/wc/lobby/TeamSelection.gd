@@ -5,6 +5,7 @@ extends Node
 
 const StatsScreen = preload("res://src/wc/menus/stats/StatsScreen.gd")
 const CampaignData = preload("res://src/wc/campaign/CampaignData.gd")
+const CampaignStateScript = preload("res://src/wc/campaign/CampaignState.gd")
 
 #
 #constants
@@ -1395,6 +1396,7 @@ func verify_launch_button():
 		return
 	_launch_ready = ready
 			
+	get_node("%CampaignButton").disabled = !ready
 	if ready:
 		enable_launch_button()
 		launch_button.grab_focus()
@@ -1684,15 +1686,51 @@ func _update_campaign_button(scenario_id):
 	subtitle.visible = button.visible
 	subtitle.text = CampaignData.get_campaign_name(_campaign_of_scenario) if button.visible else ""
 
-#the campaign screen, for the campaign of the scenario selected. The team
-#chosen goes with it: the heroes of a new campaign, given back if the
-#player comes back here
+#a new campaign of the scenario selected, with the team chosen: its first
+#scenario starts right away. A campaign already saved is lost: the player
+#confirms first
 func _on_CampaignButton_pressed():
-	if !_campaign_of_scenario:
+	if !_campaign_of_scenario or !check_ready_to_launch():
 		return
-	gameData.campaign_request = _campaign_of_scenario
-	gameData.campaign_team_hint = get_menu_command_callback_data().get("heroes", [])
-	get_tree().change_scene(CFConst.PATH_CUSTOM + 'campaign/CampaignMenu.tscn')
+	var players = int(max(1, gameData.network_players.size()))
+	var existing = gameData.campaign
+	if !existing or existing.get_save_player_count() != players:
+		existing = CampaignStateScript.load_for(players)
+	if existing:
+		var dialog: ConfirmationDialog = get_node("%CampaignReplaceDialog")
+		dialog.dialog_text = "You already have an active campaign (" + existing.get_name() + "). You will lose progress. Continue?"
+		dialog.popup_centered()
+		return
+	_start_new_campaign()
+
+func _on_CampaignReplaceDialog_confirmed():
+	_start_new_campaign()
+
+func _start_new_campaign():
+	var code = _campaign_of_scenario
+	if !code:
+		return
+	var players = int(max(1, gameData.network_players.size()))
+	CampaignStateScript.delete_for(players)
+	var state = CampaignStateScript.new_campaign(code, false, players)
+	var node_id = state.current_node
+	var scheme_id = CampaignData.get_node_scheme_id(code, node_id)
+	if !scheme_id:
+		return
+	gameData.campaign = state
+	state.save()
+	_campaign_launch = {
+		"id": code,
+		"node": node_id,
+		"scheme_id": scheme_id,
+		"heroes": [],
+		"heroes_fixed": false,
+	}
+	#the first scenario of the campaign, with its own modular sets and
+	#options, if another of its scenarios is selected
+	if _scenario != scheme_id:
+		_show_scenario(scheme_id)
+	_launch_server_game()
 
 #the campaign's scenario, selected when the scenarios are loaded
 func _campaign_select_scenario():

@@ -623,6 +623,15 @@ text = "Close"
 
 [node name="MenuTween" type="Tween" parent="."]
 
+[node name="CampaignReplaceDialog" type="ConfirmationDialog" parent="."]
+unique_name_in_owner = true
+margin_right = 500.0
+margin_bottom = 160.0
+rect_min_size = Vector2( 500, 160 )
+window_title = "Campaign"
+dialog_text = "You already have an active campaign. You will lose progress. Continue?"
+dialog_autowrap = true
+
 [connection signal="pressed" from="MainMenu/Outercontainer/AdventureContainer/LinkButton" to="." method="_on_LinkButton_pressed"]
 [connection signal="pressed" from="MainMenu/Outercontainer/MainContainer/HeroSelectionTab/LeftRight/TeamButtonPanel/ButtonNext" to="." method="_on_ButtonNext_pressed"]
 [connection signal="pressed" from="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel/YourTeamContainer/Container/ButtonBackToHeroes" to="." method="_on_ButtonBackToHeroes_pressed"]
@@ -635,3 +644,4 @@ text = "Close"
 [connection signal="pressed" from="MainMenu/ModularSelection/MarginContainer/VBoxContainer/ModularOK" to="." method="_on_ModularOK_pressed"]
 [connection signal="pressed" from="MainMenu/DownloadMenu/DownloadDeckContainer/VBoxContainer/HBoxContainer/DownloadDeckButton" to="." method="_on_DownloadDeck_pressed"]
 [connection signal="pressed" from="MainMenu/DownloadMenu/DownloadDeckContainer/VBoxContainer/DLCancelButton" to="." method="_on_DLCancelButton_pressed"]
+[connection signal="confirmed" from="CampaignReplaceDialog" to="." method="_on_CampaignReplaceDialog_confirmed"]

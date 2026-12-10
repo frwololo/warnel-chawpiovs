@@ -42,11 +42,6 @@ func _ready():
 	var humans = _human_players()
 	if !gameData.campaign or gameData.campaign.get_save_player_count() != humans:
 		gameData.campaign = CampaignState.load_for(humans)
-	#opened from TeamSelection ("Play Campaign"): that campaign, started now
-	#if none is running
-	_chosen_campaign = gameData.campaign_request
-	if _chosen_campaign and !gameData.campaign:
-		_start_campaign()
 	cfc.buttons_grab_focus_on_mouse_entered(self)
 	refresh()
 
@@ -326,7 +321,7 @@ func _on_Play_pressed():
 		"id": state.campaign_id,
 		"node": state.current_node,
 		"scheme_id": scheme_id,
-		"heroes": state.get_team() if state.has_players() else gameData.campaign_team_hint,
+		"heroes": state.get_team(),
 		"heroes_fixed": state.has_players(),
 	}
 	get_tree().change_scene(CFConst.PATH_CUSTOM + "lobby/TeamSelection.tscn")
@@ -339,9 +334,5 @@ func _on_AbandonDialog_confirmed():
 	gameData.campaign = null
 	refresh()
 
-#back to TeamSelection, with the team chosen there
 func _on_Back_pressed():
-	if gameData.campaign_team_hint:
-		gameData.menu_command = {"heroes": gameData.campaign_team_hint}
-	gameData.campaign_request = ""
-	get_tree().change_scene(CFConst.PATH_CUSTOM + "lobby/TeamSelection.tscn")
+	get_tree().change_scene(CFConst.PATH_CUSTOM + "MainMenu.tscn")

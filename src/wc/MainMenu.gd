@@ -6,6 +6,9 @@ extends Panel
 # The time it takes to switch from one menu tab to another
 const menu_switch_time = 0.35
 
+const CampaignStateScript = preload("res://src/wc/campaign/CampaignState.gd")
+const CampaignDataScript = preload("res://src/wc/campaign/CampaignData.gd")
+
 onready var v_buttons := $CenterContainer/VBox/VButtons
 onready var exit_button := get_node("%Exit")
 onready var v_folder_label := get_node("%FolderLabel")
@@ -95,6 +98,7 @@ func _ready() -> void:
 	var single_player_menu = get_node("%SinglePlayerMenu")
 	single_player_menu.connect("new_pressed", self, "_on_single_player_new")
 	single_player_menu.connect("continue_pressed", self, "_on_single_player_continue")
+	single_player_menu.connect("continue_campaign_pressed", self, "_on_single_player_continue_campaign")
 	single_player_menu.connect("closed", self, "_on_single_player_menu_closed")
 	# warning-ignore:return_value_discarded
 	resize()
@@ -479,13 +483,32 @@ func on_button_pressed(_button_name : String) -> void:
 
 func _on_single_player():
 	var meta = gameData.saves.get_current_meta(1)
-	if !meta:
+	var campaign_summary = _campaign_summary()
+	if !meta and !campaign_summary:
 		# warning-ignore:return_value_discarded
 		next_scene(CFConst.PATH_CUSTOM + 'lobby/TeamSelection.tscn')
 		return
 	#the menu behind does not take the focus while the popup is open
 	_menu_focus_modes = cfc.disable_focus_mode(v_buttons)
-	get_node("%SinglePlayerMenu").open(meta, gameData.saves.current_thumbnail_path(1))
+	get_node("%SinglePlayerMenu").open(meta if meta else {}, gameData.saves.current_thumbnail_path(1), campaign_summary)
+
+#the 1-player campaign saved, for the single player popup: "The Rise of Red
+#Skull - next: Absorbing Man", "" if none
+func _campaign_summary() -> String:
+	var state = CampaignStateScript.load_for(1)
+	if !state:
+		return ""
+	gameData.campaign = state
+	if state.is_over():
+		return state.get_name() + " - " + ("won" if state.phase == CampaignStateScript.PHASE_WON else "lost")
+	return state.get_name() + " - next: " + CampaignDataScript.get_node_name(state.campaign_id, state.current_node)
+
+func _on_single_player_continue_campaign():
+	cfc.enable_focus_mode(_menu_focus_modes)
+	_menu_focus_modes = {}
+	gameData.init_1player()
+	# warning-ignore:return_value_discarded
+	next_scene(CFConst.PATH_CUSTOM + 'campaign/CampaignMenu.tscn')
 
 var _menu_focus_modes := {}
 

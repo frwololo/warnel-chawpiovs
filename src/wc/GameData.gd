@@ -121,11 +121,6 @@ var campaign = null
 #{"id", "node", "scheme_id", "heroes": [{"hero_id", "deck_data"}]}, empty
 #outside campaign mode
 var campaign_launch := {}
-#the campaign screen opened from TeamSelection ("Play Campaign"): the
-#campaign of the scenario selected, and the team chosen (the heroes of a new
-#campaign, the team given back to TeamSelection): [{"hero_id", "deck_data"}]
-var campaign_request := ""
-var campaign_team_hint := []
 #the save of a game being continued (continue_game), until it starts
 var pending_continue := {}
 #false: the continued save is not the current game (a save loaded from the

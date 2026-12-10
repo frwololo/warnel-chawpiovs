@@ -99,6 +99,27 @@ text = "Spider-Man / Rocket Raccoon vs Rhino"
 align = 1
 autowrap = true
 
+[node name="ContinueCampaignButton" type="Button" parent="Center/Panel/Margin/VBox/HBox/Buttons"]
+unique_name_in_owner = true
+visible = false
+margin_top = 456.0
+margin_right = 500.0
+margin_bottom = 536.0
+rect_min_size = Vector2( 500, 80 )
+text = "CONTINUE CAMPAIGN"
+
+[node name="CampaignSummary" type="Label" parent="Center/Panel/Margin/VBox/HBox/Buttons"]
+unique_name_in_owner = true
+visible = false
+margin_top = 552.0
+margin_right = 500.0
+margin_bottom = 580.0
+custom_colors/font_color = Color( 1, 1, 1, 0.65 )
+custom_fonts/font = SubResource( 1 )
+text = "The Rise of Red Skull - next: Absorbing Man"
+align = 1
+autowrap = true
+
 [node name="Spacer" type="Control" parent="Center/Panel/Margin/VBox/HBox/Buttons"]
 margin_top = 456.0
 margin_right = 500.0

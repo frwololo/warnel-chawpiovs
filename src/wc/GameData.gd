@@ -121,6 +121,11 @@ var campaign = null
 #{"id", "node", "scheme_id", "heroes": [{"hero_id", "deck_data"}]}, empty
 #outside campaign mode
 var campaign_launch := {}
+#the campaign screen opened from TeamSelection ("Play Campaign"): the
+#campaign of the scenario selected, and the team chosen (the heroes of a new
+#campaign, the team given back to TeamSelection): [{"hero_id", "deck_data"}]
+var campaign_request := ""
+var campaign_team_hint := []
 #the save of a game being continued (continue_game), until it starts
 var pending_continue := {}
 #false: the continued save is not the current game (a save loaded from the
@@ -402,6 +407,8 @@ func end_game(result:String):
 	var game_over_screen = _GAME_OVER_SCENE.instance()
 	#the end of game summary, from the game log (GameLog.end_game)
 	game_over_screen.set_summary(game_log.meta.get("summary", {}))
+	#before cleanup_post_game, which resets the scenario
+	game_over_screen.set_campaign_game(is_campaign_game())
 	match _game_over:
 		"victory":
 			game_over_screen.victory()

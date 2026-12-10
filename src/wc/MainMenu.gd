@@ -455,9 +455,6 @@ func on_button_pressed(_button_name : String) -> void:
 	match _button_name:
 		"SinglePlayer":
 			_on_single_player()
-		"Campaign":
-			# warning-ignore:return_value_discarded
-			next_scene(CFConst.PATH_CUSTOM + 'campaign/CampaignMenu.tscn')
 		"Multiplayer":		
 			get_tree().change_scene(CFConst.PATH_CUSTOM + 'menus/MultiplayerMenu1.tscn')
 		"DeckBuilder":		

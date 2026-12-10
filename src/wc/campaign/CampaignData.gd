@@ -49,6 +49,20 @@ static func get_campaign(code) -> Dictionary:
 	_load()
 	return _campaigns.get(code, {})
 
+#the campaigns a scenario is part of (scheme_id as the scenarios know it)
+static func get_campaigns_for_scheme(scheme_id) -> Array:
+	_load()
+	var result = []
+	for code in _ordered:
+		var scenarios = _campaigns[code].get("scenarios", {})
+		if typeof(scenarios) != TYPE_DICTIONARY:
+			continue
+		for node_id in scenarios:
+			if get_node_scheme_id(code, node_id) == str(scheme_id):
+				result.append(code)
+				break
+	return result
+
 static func get_campaign_name(code) -> String:
 	return str(get_campaign(code).get("name", code))
 

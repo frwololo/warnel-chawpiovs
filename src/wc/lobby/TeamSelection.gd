@@ -4,6 +4,7 @@
 extends Node
 
 const StatsScreen = preload("res://src/wc/menus/stats/StatsScreen.gd")
+const CampaignData = preload("res://src/wc/campaign/CampaignData.gd")
 
 #
 #constants
@@ -963,6 +964,7 @@ func _show_scenario(scenario_id):
 	_select_default_modular(scenario_id)
 
 	
+	_update_campaign_button(scenario_id)
 	var scenario_scene = all_scenarios_container.get_node("scenario_" + scenario_id)
 	if (scenario_scene):
 		display_scenario_picture()
@@ -1667,6 +1669,31 @@ func _campaign_setup_team():
 		host_set_slot(slot, hero_id, deck_data)
 		slot += 1
 
+#"Play Campaign", under the launch button, when the scenario selected is
+#part of a campaign (single player for now), with the campaign's name
+var _campaign_of_scenario := ""
+
+func _update_campaign_button(scenario_id):
+	var campaigns = []
+	if !is_campaign_mode() and !gameData.is_multiplayer_game and cfc.is_game_master():
+		campaigns = CampaignData.get_campaigns_for_scheme(scenario_id)
+	_campaign_of_scenario = campaigns[0] if campaigns else ""
+	var button = get_node("%CampaignButton")
+	var subtitle = get_node("%CampaignSubtitle")
+	button.visible = !_campaign_of_scenario.empty()
+	subtitle.visible = button.visible
+	subtitle.text = CampaignData.get_campaign_name(_campaign_of_scenario) if button.visible else ""
+
+#the campaign screen, for the campaign of the scenario selected. The team
+#chosen goes with it: the heroes of a new campaign, given back if the
+#player comes back here
+func _on_CampaignButton_pressed():
+	if !_campaign_of_scenario:
+		return
+	gameData.campaign_request = _campaign_of_scenario
+	gameData.campaign_team_hint = get_menu_command_callback_data().get("heroes", [])
+	get_tree().change_scene(CFConst.PATH_CUSTOM + 'campaign/CampaignMenu.tscn')
+
 #the campaign's scenario, selected when the scenarios are loaded
 func _campaign_select_scenario():
 	if !is_campaign_mode() or _campaign_scenario_selected:
@@ -1679,7 +1706,7 @@ func campaign_team_matches() -> bool:
 	if !is_campaign_mode():
 		return true
 	var heroes = _campaign_launch.get("heroes", [])
-	if !heroes:
+	if !heroes or !_campaign_launch.get("heroes_fixed", false):
 		return true
 	if get_team_size() != heroes.size():
 		return false
@@ -1857,6 +1884,11 @@ func hide_preview(card_id):
 
 
 func _on_CancelButton_pressed():
+	#campaign mode: back to the campaign
+	if is_campaign_mode():
+		gameData.campaign_launch = {}
+		get_tree().change_scene(CFConst.PATH_CUSTOM + 'campaign/CampaignMenu.tscn')
+		return
 	self.queue_free()
 	gameData.disconnect_from_network()
 	get_tree().change_scene(CFConst.PATH_CUSTOM + 'MainMenu.tscn')

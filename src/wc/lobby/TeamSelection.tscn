@@ -429,6 +429,26 @@ margin_bottom = 279.0
 size_flags_horizontal = 9
 text = "Launch"
 
+[node name="CampaignButton" type="Button" parent="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel/ScenarioButtonPanel"]
+unique_name_in_owner = true
+visible = false
+margin_top = 289.0
+margin_right = 128.0
+margin_bottom = 348.0
+size_flags_horizontal = 9
+text = "Campaign"
+
+[node name="CampaignSubtitle" type="Label" parent="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel/ScenarioButtonPanel"]
+unique_name_in_owner = true
+visible = false
+margin_top = 358.0
+margin_right = 128.0
+margin_bottom = 372.0
+rect_min_size = Vector2( 128, 0 )
+size_flags_horizontal = 9
+align = 1
+autowrap = true
+
 [node name="Tween" type="Tween" parent="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab"]
 
 [node name="Margin2" type="MarginContainer" parent="MainMenu/Outercontainer"]
@@ -609,6 +629,7 @@ text = "Close"
 [connection signal="pressed" from="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel/ScenarioOptionsVContainer/ScenarioOptionsContainer/VBoxContainer/ScenarioPictureContainer/VillainStats" to="." method="_on_VillainStats_pressed"]
 [connection signal="pressed" from="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel/ScenarioOptionsVContainer/ScenarioOptionsContainer/VBoxContainer/VBoxContainer/HBoxContainer/ModularButton" to="." method="_on_ModularButton_pressed"]
 [connection signal="toggled" from="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel/ScenarioOptionsVContainer/ScenarioOptionsContainer/VBoxContainer/VBoxContainer/HBoxContainer2/ExpertMode" to="." method="_on_ExpertMode_toggled"]
+[connection signal="pressed" from="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel/ScenarioButtonPanel/CampaignButton" to="." method="_on_CampaignButton_pressed"]
 [connection signal="pressed" from="MainMenu/Outercontainer/Margin2/HBoxContainer/CancelButton" to="." method="_on_CancelButton_pressed"]
 [connection signal="pressed" from="MainMenu/Outercontainer/Margin2/HBoxContainer/HBoxContainer/FolderLabel" to="." method="_on_FolderLabel_pressed"]
 [connection signal="pressed" from="MainMenu/ModularSelection/MarginContainer/VBoxContainer/ModularOK" to="." method="_on_ModularOK_pressed"]

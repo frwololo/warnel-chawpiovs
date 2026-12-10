@@ -42,6 +42,11 @@ func _ready():
 	var humans = _human_players()
 	if !gameData.campaign or gameData.campaign.get_save_player_count() != humans:
 		gameData.campaign = CampaignState.load_for(humans)
+	#opened from TeamSelection ("Play Campaign"): that campaign, started now
+	#if none is running
+	_chosen_campaign = gameData.campaign_request
+	if _chosen_campaign and !gameData.campaign:
+		_start_campaign()
 	cfc.buttons_grab_focus_on_mouse_entered(self)
 	refresh()
 
@@ -110,7 +115,6 @@ func _start_campaign():
 	var state = CampaignState.new_campaign(_chosen_campaign, false, _human_players())
 	state.save()
 	gameData.campaign = state
-	refresh()
 
 #
 # A campaign running
@@ -121,6 +125,7 @@ func _show_campaign():
 	var code = state.campaign_id
 	title_label.text = state.get_name().to_upper()
 	get_node("%NodesTitle").text = "SCENARIOS"
+	var other_campaign = _chosen_campaign and _chosen_campaign != code
 	match state.phase:
 		CampaignState.PHASE_WON:
 			subtitle_label.text = "Campaign won!"
@@ -130,6 +135,8 @@ func _show_campaign():
 			subtitle_label.text = "Between two scenarios"
 		_:
 			subtitle_label.text = "Next: " + CampaignData.get_node_name(code, state.current_node)
+	if other_campaign:
+		subtitle_label.text = "Another campaign is running: abandon it to start " + CampaignData.get_campaign_name(_chosen_campaign)
 	var index = 1
 	for node_id in CampaignData.get_ordered_nodes(code):
 		var label = Label.new()
@@ -307,6 +314,7 @@ func _on_Play_pressed():
 	var state = gameData.campaign
 	if !state:
 		_start_campaign()
+		refresh()
 		return
 	if state.phase != CampaignState.PHASE_MAP:
 		return
@@ -318,7 +326,8 @@ func _on_Play_pressed():
 		"id": state.campaign_id,
 		"node": state.current_node,
 		"scheme_id": scheme_id,
-		"heroes": state.get_team(),
+		"heroes": state.get_team() if state.has_players() else gameData.campaign_team_hint,
+		"heroes_fixed": state.has_players(),
 	}
 	get_tree().change_scene(CFConst.PATH_CUSTOM + "lobby/TeamSelection.tscn")
 
@@ -330,5 +339,9 @@ func _on_AbandonDialog_confirmed():
 	gameData.campaign = null
 	refresh()
 
+#back to TeamSelection, with the team chosen there
 func _on_Back_pressed():
-	get_tree().change_scene(CFConst.PATH_CUSTOM + "MainMenu.tscn")
+	if gameData.campaign_team_hint:
+		gameData.menu_command = {"heroes": gameData.campaign_team_hint}
+	gameData.campaign_request = ""
+	get_tree().change_scene(CFConst.PATH_CUSTOM + "lobby/TeamSelection.tscn")

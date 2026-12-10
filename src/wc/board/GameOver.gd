@@ -8,6 +8,9 @@ const GameSummaryScreen = preload("res://src/wc/board/GameSummaryScreen.gd")
 var _result := ""
 #the end of game summary (GameSummary.build), from the game log
 var _summary := {}
+#a game of the running campaign (the scenario is reset before this screen
+#shows: GameData.end_game tells)
+var _campaign_game := false
 
 
 # Declare member variables here. Examples:
@@ -156,6 +159,10 @@ func _set_title():
 	title.rect_min_size.x = 500
 
 #called before the screen is added to the board
+func set_campaign_game(value: bool):
+	_campaign_game = value
+
+#called before the screen is added to the board
 func set_summary(summary: Dictionary):
 	_summary = summary
 
@@ -181,7 +188,7 @@ func _ready():
 
 	#a campaign game: back to the campaign. A won scenario is not played
 	#again (the campaign has moved on), a lost one can be retried
-	if gameData.is_campaign_game():
+	if _campaign_game:
 		get_node("%CampaignButton").visible = true
 		get_node("%NewGameButton").visible = false
 		if _result == "victory":

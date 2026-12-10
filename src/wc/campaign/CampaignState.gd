@@ -585,7 +585,12 @@ var human_players := 1
 func get_save_player_count() -> int:
 	return int(clamp(human_players, 1, 4))
 
+#a test's campaign (CampaignTests): never written
+var in_memory := false
+
 func save() -> bool:
+	if in_memory:
+		return true
 	var count = get_save_player_count()
 	var dir = Directory.new()
 	var folder = folder_for(count)

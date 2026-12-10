@@ -5,6 +5,8 @@
 class_name TestSuite
 extends Node
 
+const CampaignTestsScript = preload("res://src/wc/campaign/CampaignTests.gd")
+
 #smaller numbers means the tests will run faster, but might lead to issues
 #to visually see what a test is doing, set this value to e.g. 1.0 or 1.5
 var min_time_between_steps: float = 2 #2
@@ -138,6 +140,9 @@ var forced_status: int = TestStatus.NONE
 #current tests
 var initial_state:Dictionary
 var end_state:Dictionary
+#campaign tests (CampaignTests): the campaign before and after the game
+var init_campaign:Dictionary
+var end_campaign:Dictionary
 var additional_checks: Array
 #optional: entries the game log must contain (see GameLog.check_expected)
 var expected_log: Array
@@ -460,6 +465,9 @@ func reset_between_tests():
 	#current tests
 	initial_state = {}
 	end_state = {}
+	init_campaign = {}
+	end_campaign = {}
+	gameData.campaign = null
 	additional_checks = []
 	expected_log = []
 	test_conditions = {}
@@ -905,8 +913,32 @@ func should_wait_after_action(my_action, _delta):
 
 #processes the next action for the current test
 #If no actions remaining, check final state and load the next test
+#the campaign of a campaign test (init_campaign), with the team of the game
+func _init_test_campaign():
+	var heroes = []
+	#the team, by hero id (from 1)
+	for hero_id in range(1, gameData.team.size() + 1):
+		var data: HeroDeckData = gameData.team[hero_id]["hero_data"]
+		heroes.append({"hero_id": data.get_hero_id(), "deck_data": data.deck_data})
+	gameData.campaign = CampaignTestsScript.build_state(init_campaign, heroes)
+	if !gameData.campaign:
+		force_fail_current_test("init_campaign: unknown campaign " + str(init_campaign.get("campaign_id", "")))
+
+#a campaign test starting mid-game (init with a board): the game gets the
+#campaign once it is loaded
+func _ensure_test_campaign():
+	if !init_campaign or !gameData.scenario:
+		return
+	if typeof(gameData.scenario.get_scenario_option("campaign")) == TYPE_DICTIONARY:
+		return
+	if !gameData.campaign:
+		_init_test_campaign()
+	if gameData.campaign:
+		gameData.scenario.set_scenario_option("campaign", CampaignTestsScript.campaign_option(gameData.campaign))
+
 func next_action():
 	#TODO need to ensure the previous action and its effects are completed before moving to the next
+	_ensure_test_campaign()
 
 	if cfc.NMAP.board.are_cards_still_animating():
 		return	
@@ -1527,6 +1559,17 @@ func check_test_passed(current_gamestate):
 	if !(is_element1_in_element2(end_state, current_gamestate)):
 		return false
 
+	#campaign tests: the campaign after the game (the master's)
+	if end_campaign and cfc.is_game_master():
+		if !gameData.campaign:
+			failed_reason.append("end_campaign: no campaign")
+			return false
+		var actual = CampaignTestsScript.state_dict(gameData.campaign)
+		var expected = CampaignTestsScript.normalize(end_campaign, gameData.campaign.campaign_id)
+		if !is_element1_in_element2(expected, actual, "campaign"):
+			failed_reason.append("campaign: " + JSON.print(actual, "\t"))
+			return false
+
 	#multiplayer: a timeout or a desync means the clients took different
 	#paths, even when the end state comes out right
 	if FAIL_ON_SYNC_PROBLEMS and gameData.is_multiplayer_game and gameData.theStack.sync_problems:
@@ -1874,6 +1917,13 @@ func load_scenario(init_state):
 	if !scenario_data:
 		return	
 	gameData.set_team_data(team)
+	#a campaign test: its campaign, before the setup (campaign cards, Setup
+	#steps)
+	var scenario_options = scenario_load_data.get("options", {}).duplicate()
+	if init_campaign:
+		_init_test_campaign()
+		if gameData.campaign:
+			scenario_options["campaign"] = CampaignTestsScript.campaign_option(gameData.campaign)
 
 	var launch_data = {
 		"team": serialized_team,
@@ -1881,7 +1931,7 @@ func load_scenario(init_state):
 		#a test can choose the modular sets (The Hood: 7 among 9 at random)
 		"modular_encounters":scenario_load_data.get("modular_encounters", scenario_data["modular_default"]).duplicate(),
 		"expert_mode": false,
-		"scenario_options": scenario_load_data.get("options", {})
+		"scenario_options": scenario_options
 	}
 		
 	gameData.set_scenario_data(launch_data)
@@ -1948,6 +1998,12 @@ func load_test(test_file)-> bool:
 		action["type"] = type
 		
 	end_state = json_test_data["end"]
+	init_campaign = json_test_data.get("init_campaign", {})
+	end_campaign = json_test_data.get("end_campaign", {})
+	#a campaign test starting a scenario: by default, the campaign's
+	#current one
+	if init_campaign and !initial_state.has("scenario") and !initial_state.has("board"):
+		initial_state["scenario"] = {"code": CampaignTestsScript.scheme_code(init_campaign)}
 
 	
 	#init remote clients

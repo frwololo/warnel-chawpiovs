@@ -3073,8 +3073,8 @@ func defeat(cause := "", cause_card = null):
 	erase_pending_scripts(testSuite != null)
 
 	game_log.end_game("defeat", cause, cause_card)
-	if !testSuite:
-		_campaign_game_ended("defeat")
+	#a test's campaign too (in memory): end_campaign checks it
+	_campaign_game_ended("defeat")
 	if testSuite:
 		_game_over = "testsuite_defeat"
 		get_first_player().tokens.mod_token("defeat",1)
@@ -3092,8 +3092,8 @@ func victory(cause := "", cause_card = null):
 	erase_pending_scripts(testSuite != null)
 	
 	game_log.end_game("victory", cause, cause_card)
-	if !testSuite:
-		_campaign_game_ended("victory")
+	#a test's campaign too (in memory): end_campaign checks it
+	_campaign_game_ended("victory")
 	if testSuite:
 		_game_over = "testsuite_victory"
 		get_first_player().tokens.mod_token("victory",1)
@@ -3132,7 +3132,8 @@ func is_campaign_game() -> bool:
 	var info = scenario.get_scenario_option("campaign")
 	if typeof(info) != TYPE_DICTIONARY or !info:
 		return false
-	if !campaign:
+	#a test's campaign is given by the test, never read from the saves
+	if !campaign and !testSuite:
 		campaign = CampaignStateScript.load_for(int(max(1, network_players.size())))
 	return campaign != null and str(info.get("id", "")) == campaign.campaign_id
 

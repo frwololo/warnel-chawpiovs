@@ -79,10 +79,16 @@ func _subtitle(kind: String, id: String) -> String:
 #kind: "deck" (id: its signature), "hero" (its hero code), "villain" (its
 #stage 1 id) or "scenario" (its scheme id)
 static func item_name(kind: String, id: String) -> String:
-	if kind == "deck":
-		var deck = _deck_info(id)
-		var deck_name = str(deck.get("name", ""))
-		return deck_name if deck_name else _card_name(str(deck.get("hero_code", "")))
+	match kind:
+		"deck":
+			var deck = _deck_info(id)
+			var deck_name = str(deck.get("name", ""))
+			return deck_name if deck_name else _card_name(str(deck.get("hero_code", "")))
+		"scenario":
+			#its name in the scenario data, as the scenario selection shows it
+			var display_name = str(ScenarioDeckData.get_scenario_display_name(id)) if id else ""
+			if display_name:
+				return TranslationServer.translate(display_name)
 	return _card_name(id)
 
 static func portrait(kind: String, id: String) -> Texture:
@@ -97,7 +103,8 @@ static func portrait(kind: String, id: String) -> Texture:
 		"villain":
 			return cfc.get_villain_portrait(id)
 		"scenario":
-			var texture = cfc.get_scheme_portrait(id)
+			#a scheme is a horizontal card: its portrait turned upright
+			var texture = cfc.get_upright_scheme_portrait(id)
 			return texture if texture else cfc.get_villain_portrait(id)
 	return null
 

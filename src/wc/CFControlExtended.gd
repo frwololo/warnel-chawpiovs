@@ -2034,6 +2034,32 @@ func get_scheme_portrait(card_id) -> Texture:
 	var real_id = card_id			
 	var area = 	Rect2 ( 55, 15, 200, 155 )
 	return get_sub_texture(real_id, area)
+
+#card id -> its scheme portrait the right way up
+var _upright_scheme_portraits := {}
+
+#a scheme's portrait the right way up. A horizontal card's image is stored
+#portrait (turned counterclockwise when downloaded, CardImageDownloader), and
+#get_scheme_portrait crops it as stored: ScenarioSelect turns its picture by
+#90 degrees. Here the crop itself is turned clockwise
+func get_upright_scheme_portrait(card_id) -> Texture:
+	if _upright_scheme_portraits.has(card_id):
+		return _upright_scheme_portraits[card_id]
+	var texture = get_scheme_portrait(card_id)
+	if !texture:
+		return null
+	var card_data = get_card_by_id(card_id)
+	if !card_data or !card_data.get("_horizontal", false) or !(texture is AtlasTexture):
+		return texture
+	var atlas = texture.get_atlas()
+	var image = atlas.get_data() if atlas else null
+	if !image:
+		return texture
+	image = WCUtils.rotate_90(image.get_rect(texture.get_region()))
+	var result = ImageTexture.new()
+	result.create_from_image(image)
+	_upright_scheme_portraits[card_id] = result
+	return result
 	
 func get_hero_portrait(card_id, callback_owner = null) -> Texture:
 	

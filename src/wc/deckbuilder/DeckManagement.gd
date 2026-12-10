@@ -3,6 +3,8 @@
 
 extends Node
 
+const DeckBuilder = preload("res://src/wc/deckbuilder/DeckBuilder.gd")
+
 #
 #constants
 #
@@ -498,47 +500,22 @@ func get_current_deck_name(full_name:= true):
 		
 	return current_deck.get_display_name()
 
-#deletes current selected deck
+#deletes current selected deck, once confirmed (DeckBuilder)
 func ask_delete_deck():
 	#exclude "create deck" option which is 0
 	if !current_selected_deck_id:
-		return	
-		
-	var dialog:ConfirmationDialog = ConfirmationDialog.new()
-	dialog.window_title = "Delete Deck?"
-	var text = "Delete Deck : " + get_current_deck_name() + "?"
-	
-	if cfc.res_deck_ids.has(current_selected_deck_id):
-		text+= "\n" + "Note that this is a Default deck: a clean copy will be recreated at startup"
-	else:
-		text += " This can't be undone."
-	dialog.set_text(text)
-	dialog.connect("confirmed", self, "delete_deck")
-	add_child(dialog)
-	dialog.popup_centered()		
+		return
+	var dialog = DeckBuilder.ask_delete_deck(self, current_selected_deck_id)
+	if dialog:
+		dialog.connect("deck_deleted", self, "_on_deck_deleted")
 
-func delete_deck():
-	#exclude "create deck" option which is 0
-	if !current_selected_deck_id:
-		return
-			
-	if !current_deck:
-		var _error = 1
-		return
-		
-	var filepath = current_deck.deck_data.get("filepath", "")
-	if !filepath:
-		var _error = 1
-		return
-	
-	var dir = Directory.new()
-	dir.remove(filepath)
-	all_decks.erase(current_selected_deck_id)
-	cfc.remove_one_deck(current_selected_deck_id)
-	current_deck.queue_free()
-	deck_selected(-1)
-	_filter_by_hero(heroes_filter.get_selected())	
-	pass
+#the deck is gone (DeckBuilder.delete_deck): the list without it
+func _on_deck_deleted(deck_id):
+	all_decks.erase(deck_id)
+	if current_deck and current_selected_deck_id == deck_id:
+		current_deck.queue_free()
+		deck_selected(-1)
+	_filter_by_hero(heroes_filter.get_selected())
 
 #clones current selected deck
 func export_current_deck():

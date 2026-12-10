@@ -5,6 +5,7 @@ extends MarginContainer
 
 const StatsScreen = preload("res://src/wc/menus/stats/StatsScreen.gd")
 const DeckSignature = preload("res://src/wc/log/DeckSignature.gd")
+const DeckBuilder = preload("res://src/wc/deckbuilder/DeckBuilder.gd")
 
 var my_owner = 0
 var my_index = 0
@@ -64,6 +65,7 @@ func set_players_mode(value = 0):
 		players_mode = value
 
 
+	display_additional_icons()
 		
 	if players_mode == 1:
 		var source_container = $PanelContainer/Mode234
@@ -256,9 +258,16 @@ func _on_deck_changed(index):
 	deck_id = new_deck_id
 	load_deck_contents(deck_data)
 
-	if is_mine():
+	display_additional_icons()
+
+func display_additional_icons():
+	#show additional managemet/stats icons when only one hero displayed
+	if is_mine() and (players_mode == 1) and deck_id:
 		trash_button.visible = true
 		stats_button.visible = true
+	else:
+		trash_button.visible = false
+		stats_button.visible = false		
 
 var _requests_disabled := 0
 func can_send_requests() -> bool:
@@ -273,9 +282,19 @@ func is_mine() -> bool:
 	return owner_player != null and owner_player.network_id == cfc.get_network_unique_id()
 
 
+#deletes the selected deck, once confirmed (DeckBuilder)
 func delete_current_deck():
-	#TODO show a confirmation message, then delete deck
-	pass
+	if !deck_id or !decks_index.has(deck_id):
+		return
+	var dialog = DeckBuilder.ask_delete_deck(self, deck_id)
+	if dialog:
+		dialog.connect("deck_deleted", self, "_on_deck_deleted")
+
+#the deck is gone: the hero's decks listed again, without it (the first one
+#is selected, and sent to the host as the player's choice)
+func _on_deck_deleted(_deleted_deck_id):
+	decks_data = []
+	load_hero(hero_id)
 
 func show_current_deck_stats():
 	var deck_data = decks_index[deck_id]	

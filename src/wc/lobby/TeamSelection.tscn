@@ -385,9 +385,9 @@ text = "Modular"
 [node name="ModularButton" type="Button" parent="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel/ScenarioOptionsVContainer/ScenarioOptionsContainer/VBoxContainer/VBoxContainer/HBoxContainer"]
 unique_name_in_owner = true
 margin_left = 94.0
-margin_right = 494.0
+margin_right = 464.0
 margin_bottom = 36.0
-rect_min_size = Vector2( 400, 0 )
+rect_min_size = Vector2( 370, 0 )
 custom_fonts/font = SubResource( 3 )
 text = "Modular encounter"
 clip_text = true
@@ -419,6 +419,7 @@ margin_bottom = 462.0
 margin_left = 1730.0
 margin_right = 1858.0
 margin_bottom = 499.0
+custom_constants/separation = 20
 alignment = 1
 
 [node name="LaunchButton" type="Button" parent="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel/ScenarioButtonPanel"]
@@ -429,33 +430,54 @@ margin_bottom = 279.0
 size_flags_horizontal = 9
 text = "Launch"
 
-[node name="CampaignButton" type="Button" parent="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel/ScenarioButtonPanel"]
+[node name="CampaignPanel" type="PanelContainer" parent="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel/ScenarioButtonPanel"]
 unique_name_in_owner = true
 visible = false
-margin_top = 289.0
-margin_right = 128.0
-margin_bottom = 348.0
-size_flags_horizontal = 9
+margin_left = 8.0
+margin_top = 211.0
+margin_right = 240.0
+margin_bottom = 366.0
+
+[node name="CampaignMargin" type="MarginContainer" parent="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel/ScenarioButtonPanel/CampaignPanel"]
+margin_left = 2.0
+margin_top = 2.0
+margin_right = 238.0
+margin_bottom = 153.0
+custom_constants/margin_right = 25
+custom_constants/margin_top = 10
+custom_constants/margin_left = 10
+custom_constants/margin_bottom = 10
+
+[node name="CampaignBox" type="VBoxContainer" parent="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel/ScenarioButtonPanel/CampaignPanel/CampaignMargin"]
+margin_left = 10.0
+margin_top = 10.0
+margin_right = 211.0
+margin_bottom = 141.0
+custom_constants/separation = 6
+
+[node name="CampaignButton" type="Button" parent="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel/ScenarioButtonPanel/CampaignPanel/CampaignMargin/CampaignBox"]
+unique_name_in_owner = true
+margin_right = 201.0
+margin_bottom = 59.0
+size_flags_horizontal = 3
 text = "Campaign"
 
-[node name="CampaignSubtitle" type="Label" parent="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel/ScenarioButtonPanel"]
+[node name="CampaignSubtitle" type="Label" parent="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel/ScenarioButtonPanel/CampaignPanel/CampaignMargin/CampaignBox"]
 unique_name_in_owner = true
-visible = false
-margin_top = 358.0
-margin_right = 128.0
-margin_bottom = 372.0
-rect_min_size = Vector2( 128, 0 )
-size_flags_horizontal = 9
+margin_top = 65.0
+margin_right = 201.0
+margin_bottom = 95.0
+rect_min_size = Vector2( 108, 0 )
+size_flags_horizontal = 3
 align = 1
 autowrap = true
 
-[node name="ExpertCampaign" type="CheckBox" parent="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel/ScenarioButtonPanel"]
+[node name="ExpertCampaign" type="CheckBox" parent="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel/ScenarioButtonPanel/CampaignPanel/CampaignMargin/CampaignBox"]
 unique_name_in_owner = true
-visible = false
-margin_top = 382.0
-margin_right = 128.0
-margin_bottom = 406.0
-size_flags_horizontal = 9
+margin_top = 101.0
+margin_right = 201.0
+margin_bottom = 131.0
+size_flags_horizontal = 4
 text = "Expert Campaign"
 
 [node name="Tween" type="Tween" parent="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab"]
@@ -647,7 +669,7 @@ dialog_autowrap = true
 [connection signal="pressed" from="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel/ScenarioOptionsVContainer/ScenarioOptionsContainer/VBoxContainer/ScenarioPictureContainer/VillainStats" to="." method="_on_VillainStats_pressed"]
 [connection signal="pressed" from="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel/ScenarioOptionsVContainer/ScenarioOptionsContainer/VBoxContainer/VBoxContainer/HBoxContainer/ModularButton" to="." method="_on_ModularButton_pressed"]
 [connection signal="toggled" from="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel/ScenarioOptionsVContainer/ScenarioOptionsContainer/VBoxContainer/VBoxContainer/HBoxContainer2/ExpertMode" to="." method="_on_ExpertMode_toggled"]
-[connection signal="pressed" from="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel/ScenarioButtonPanel/CampaignButton" to="." method="_on_CampaignButton_pressed"]
+[connection signal="pressed" from="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel/ScenarioButtonPanel/CampaignPanel/CampaignMargin/CampaignBox/CampaignButton" to="." method="_on_CampaignButton_pressed"]
 [connection signal="pressed" from="MainMenu/Outercontainer/Margin2/HBoxContainer/CancelButton" to="." method="_on_CancelButton_pressed"]
 [connection signal="pressed" from="MainMenu/Outercontainer/Margin2/HBoxContainer/HBoxContainer/FolderLabel" to="." method="_on_FolderLabel_pressed"]
 [connection signal="pressed" from="MainMenu/ModularSelection/MarginContainer/VBoxContainer/ModularOK" to="." method="_on_ModularOK_pressed"]

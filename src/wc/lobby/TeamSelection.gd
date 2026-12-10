@@ -192,6 +192,8 @@ func _ready():
 	var style_box = WCUtils.theme_flatbox_1()
 	get_node("%PanelContainerYourTeam").add_stylebox_override("panel", style_box)
 	get_node("%ScenarioOptionsContainer").add_stylebox_override("panel", style_box)
+	#the Campaign button, its campaign and the expert option, in their own box
+	get_node("%CampaignPanel").add_stylebox_override("panel", style_box)
 
 	var tween_h = h_tab.get_node("Tween")
 	var tween_s = s_tab.get_node("Tween")	
@@ -1680,12 +1682,9 @@ func _update_campaign_button(scenario_id):
 	if !is_campaign_mode() and !gameData.is_multiplayer_game and cfc.is_game_master():
 		campaigns = CampaignData.get_campaigns_for_scheme(scenario_id)
 	_campaign_of_scenario = campaigns[0] if campaigns else ""
-	var button = get_node("%CampaignButton")
-	var subtitle = get_node("%CampaignSubtitle")
-	button.visible = !_campaign_of_scenario.empty()
-	subtitle.visible = button.visible
-	get_node("%ExpertCampaign").visible = button.visible
-	subtitle.text = CampaignData.get_campaign_name(_campaign_of_scenario) if button.visible else ""
+	var panel = get_node("%CampaignPanel")
+	panel.visible = !_campaign_of_scenario.empty()
+	get_node("%CampaignSubtitle").text = CampaignData.get_campaign_name(_campaign_of_scenario) if panel.visible else ""
 
 #a new campaign of the scenario selected, with the team chosen: its first
 #scenario starts right away. A campaign already saved is lost: the player

@@ -8,7 +8,10 @@
 #
 #A game is recorded when it ends (GameLog.end_game -> record_game). At
 #startup, the logs of user://logs/ not read yet (a crash between the end of a
-#game and its record) are read in the background, one per frame.
+#game and its record) are read in the background, one per frame. A log that
+#cannot be recorded (from an earlier version, a game not finished, or
+#unreadable) is stale: user://logs/ only keeps finished games, and an
+#unfinished game's log belongs to its save. It is deleted.
 #
 #  {
 #    "version": 1,
@@ -22,7 +25,9 @@
 extends Node
 
 const STATS_FILE := "user://stats.json"
-const FILE_VERSION := 1
+#2: the logs read by version 1 are read again once, so that the stale ones
+#among them are deleted
+const FILE_VERSION := 2
 const LOG_FOLDER := "user://logs/"
 #logs older than this have no scenario or decks in their meta
 const MIN_LOG_VERSION := 2
@@ -70,6 +75,16 @@ func load_stats() -> void:
 	for key in ["processed_logs", "games", "decks"]:
 		if typeof(loaded.get(key)) == typeof(data[key]):
 			data[key] = loaded[key]
+	#version 1 marked the stale logs as read: only the logs of recorded games
+	#stay read, the others are read again (and deleted)
+	if int(loaded.get("version", 1)) < 2:
+		var recorded = []
+		for game_id in data["games"]:
+			var log_name = str(data["games"][game_id].get("log", ""))
+			if log_name and data["processed_logs"].has(log_name):
+				recorded.append(log_name)
+		data["processed_logs"] = recorded
+		_dirty = true
 
 func save_stats() -> void:
 	if !enabled:
@@ -226,20 +241,35 @@ func _process(_delta):
 		save_stats()
 	set_process(false)
 
-#a log not read yet: recorded if it is a finished game of version 2 or more,
-#marked as read either way
+#a log not read yet: a finished game of version 2 or more is recorded (or
+#kept as it is, when a later file of the same game is), and marked as read.
+#Any other log is stale (an earlier version, a game not finished, unreadable):
+#deleted
 func _read_log(log_name: String) -> void:
 	var file = File.new()
 	var path = LOG_FOLDER + log_name
+	var meta = {}
 	if file.open(path, File.READ) == OK:
 		var parsed = JSON.parse(file.get_as_text())
 		file.close()
-		if parsed.error == OK and typeof(parsed.result) == TYPE_DICTIONARY:
-			var meta = parsed.result.get("meta", {})
-			if typeof(meta) == TYPE_DICTIONARY:
-				if add_game(data, WCUtils.replace_real_to_int(meta), log_name):
-					_computed = {}
+		if parsed.error == OK and typeof(parsed.result) == TYPE_DICTIONARY \
+				and typeof(parsed.result.get("meta")) == TYPE_DICTIONARY:
+			meta = WCUtils.replace_real_to_int(parsed.result["meta"])
+	if !game_record(meta, log_name):
+		_delete_log(log_name)
+		return
+	if add_game(data, meta, log_name):
+		_computed = {}
 	_mark_processed(log_name)
+
+func _delete_log(log_name: String) -> void:
+	var dir = Directory.new()
+	if dir.file_exists(LOG_FOLDER + log_name):
+		dir.remove(LOG_FOLDER + log_name)
+		cfc.LOG("stats: stale game log deleted: " + log_name)
+	if data["processed_logs"].has(log_name):
+		data["processed_logs"].erase(log_name)
+		_dirty = true
 
 #
 # Stats

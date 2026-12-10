@@ -8,19 +8,16 @@ const CampaignData = preload("res://src/wc/campaign/CampaignData.gd")
 const CampaignState = preload("res://src/wc/campaign/CampaignState.gd")
 const CampaignSteps = preload("res://src/wc/campaign/CampaignSteps.gd")
 const GameSummaryScreen = preload("res://src/wc/board/GameSummaryScreen.gd")
+const CampaignCardChoiceScene = preload("res://src/wc/campaign/CampaignCardChoice.tscn")
 
 const TITLE_FONT_SIZE := 64
 const SUBTITLE_FONT_SIZE := 32
-#the cards of a reward step
-const STEP_CARD_SIZE := Vector2(150, 210)
-const SELECTED_MODULATE := Color(1, 1, 1, 1)
-const UNSELECTED_MODULATE := Color(0.55, 0.55, 0.55, 1)
 
 #the campaign chosen in the list, before it starts
 var _chosen_campaign := ""
 #the current reward step: {player index: [card ids picked]}
 var _step_choices := {}
-#{player index: {card id: TextureButton}}
+#{player index: {card id: CampaignCardChoice}}
 var _step_buttons := {}
 
 onready var title_label: Label = get_node("%Title")
@@ -326,14 +323,8 @@ func _show_step():
 		name_label.autowrap = true
 		row.add_child(name_label)
 		for card_id in choices:
-			var button = TextureButton.new()
-			button.toggle_mode = true
-			button.expand = true
-			button.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
-			button.rect_min_size = STEP_CARD_SIZE
-			button.texture_normal = cfc.get_external_texture(cfc.get_img_filename(card_id))
-			button.hint_tooltip = cfc.get_card_name_by_id(card_id)
-			button.modulate = UNSELECTED_MODULATE
+			var button = CampaignCardChoiceScene.instance()
+			button.setup(card_id)
 			button.connect("toggled", self, "_step_card_toggled", [i, card_id])
 			row.add_child(button)
 			_step_buttons[i][card_id] = button
@@ -365,9 +356,6 @@ func _step_card_toggled(pressed: bool, player_index: int, card_id: String):
 			_step_buttons[player_index][dropped].pressed = false
 	else:
 		picked.erase(card_id)
-	for one_id in _step_buttons[player_index]:
-		var button = _step_buttons[player_index][one_id]
-		button.modulate = SELECTED_MODULATE if one_id in picked else UNSELECTED_MODULATE
 	_update_step_confirm()
 
 func _update_step_confirm():

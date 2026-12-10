@@ -106,6 +106,9 @@ var theStack: GlobalScriptStack
 #what happens in the game, for the live log, the stats and the replay
 const GameLogScript = preload("res://src/wc/log/GameLog.gd")
 var game_log = null
+#the local stats (user://stats.json): every finished game
+const StatsManagerScript = preload("res://src/wc/log/StatsManager.gd")
+var stats = null
 #every save file (SaveManager): manual saves, current game checkpoints
 const SaveManagerScript = preload("res://src/wc/data/SaveManager.gd")
 var saves = null
@@ -232,6 +235,7 @@ func _init():
 	scenario = ScenarioDeckData.new()
 	theStack = GlobalScriptStack.new()
 	game_log = GameLogScript.new()
+	stats = StatsManagerScript.new()
 	saves = SaveManagerScript.new()
 	theAnnouncer = Announcer.new()
 	theGameObserver = GameObserver.new()
@@ -274,6 +278,7 @@ func _ready():
 	self.add_child(theStack) #Stack needs to be in the tree for rpc calls	
 	game_log.setup(theStack)
 	self.add_child(game_log)
+	self.add_child(stats)
 	self.add_child(theAnnouncer)
 	self.add_child(theGameObserver)
 	self.add_child(theAudioManager)
@@ -997,11 +1002,10 @@ func save_round(round_id):
 	var data = save_gamedata()
 	if !data:
 		return
-	#the log goes with its checkpoint: written now, so that it has a file
-	#(save_meta.log_file) even before the first round ends
-	game_log.save()
+	#the log goes with the checkpoints (the current game's log.json; each
+	#checkpoint knows its length, save_meta.log_seq)
 	var meta = build_save_meta(SaveManagerScript.CURRENT_NAME, data)
-	saves.save_round(get_players_count(), round_id, data, meta)
+	saves.save_round(get_players_count(), round_id, data, meta, null, game_log.to_dict())
 	#a checkpoint is taken at systems check, or right after a load (continue,
 	#undo): the screen may still show the loading, shuffling piles or a
 	#"rollback" message. Its picture waits for a quiet board
@@ -1023,7 +1027,8 @@ func reload_round_savegame(round_id):
 #resumes a saved game (a current game, or a save): the team and scenario come
 #from the save, the board is built as for a new game (GetReady, Board), then
 #the Board loads the save instead of running setup (READY_TO_START). The game
-#log goes on from the save's round when its file is still there.
+#log goes on from the save's own copy (SaveManager.LOG_KEY), when the host
+#loads it for everyone (remote_load_gamedata).
 #Called on every client (the lobby host sends it); network players are set.
 #keep_checkpoints: false when the save is not the current game (the current
 #game's checkpoints are then of another game, and go).
@@ -1048,10 +1053,6 @@ func continue_game(save: Dictionary, keep_checkpoints := true) -> bool:
 	set_scenario_data(save["scenario"])
 	pending_continue = save
 	continue_keeps_checkpoints = keep_checkpoints
-	var meta = save.get("save_meta", {})
-	if typeof(meta) == TYPE_DICTIONARY:
-		game_log.resume_from_file(str(meta.get("log_file", "")), int(save.get("round", 1)),
-				int(meta.get("log_seq", -1)))
 	get_tree().change_scene(CFConst.PATH_CUSTOM + 'menus/GetReady.tscn')
 	return true
 
@@ -1076,10 +1077,9 @@ func write_save(display_name: String, overwrite_base := "") -> String:
 	var data = save_gamedata()
 	if !data:
 		return ""
-	#the log on disk has everything up to this save (save_meta.log_seq)
-	game_log.save()
+	#the save keeps its own copy of the log (<base>.log.json)
 	var meta = build_save_meta(display_name, data)
-	return saves.write_save(data, meta, overwrite_base, capture_thumbnail())
+	return saves.write_save(data, meta, overwrite_base, capture_thumbnail(), game_log.to_dict())
 
 #what the save lists and "continue" show about a save (SaveManager)
 func build_save_meta(display_name: String, data: Dictionary) -> Dictionary:
@@ -1107,8 +1107,7 @@ func build_save_meta(display_name: String, data: Dictionary) -> Dictionary:
 		"scheme": {"scheme_id": scenario.scheme_card_id, "name": scheme.get("name", "")},
 		"expert_mode": scenario.is_expert_mode,
 		"game_version": CFConst.GAME_VERSION,
-		"log_file": game_log.get_file_name(),
-		#where the game was in its log (GameLog.resume_from_file)
+		#where the game was in its log (GameLog.resume_from_data)
 		"log_seq": game_log.entries.size(),
 	}
 
@@ -3898,11 +3897,18 @@ remotesync func remote_load_gamedata(json_data:Dictionary):
 	
 	current_round = json_data.get("round", 1)
 	skip_villain_phases = int(json_data.get("skip_villain_phases", 0))
-	#a rollback in a game in progress (undo, desync recovery): the log goes
-	#back to that round too, and goes on through the reload (which ends with
-	#start_game). A new game, a test, or "try again" after a game over start
-	#a new log
-	if is_game_started() and game_log.entries and !game_log.meta.has("result"):
+	#a save loaded to go on (continue, a save from the save list) comes with
+	#its own log (SaveManager.LOG_KEY; the host's, sent to every client): the
+	#log goes on from it. A rollback in a game in progress (undo, desync
+	#recovery): the log goes back to that round too. Either way it goes on
+	#through the reload (which ends with start_game). A new game, a test, or
+	#"try again" after a game over start a new log
+	var log_save_meta = json_data.get("save_meta", {})
+	var log_seq = int(log_save_meta.get("log_seq", -1)) if typeof(log_save_meta) == TYPE_DICTIONARY else -1
+	var resumed = false
+	if typeof(json_data.get(SaveManagerScript.LOG_KEY)) == TYPE_DICTIONARY:
+		resumed = game_log.resume_from_data(json_data[SaveManagerScript.LOG_KEY], current_round, log_seq)
+	if !resumed and is_game_started() and game_log.entries and !game_log.meta.has("result"):
 		game_log.rewind_to_round(current_round)
 
 	var hero_data:Array = json_data["heroes"]

@@ -332,11 +332,9 @@ func _continue_server_game():
 		cfc._rpc(self,"set_network_player_index", player, i)
 		i+=1
 	#the other players only need the team and scenario: the host sends them
-	#the whole save when it loads it (Board, READY_TO_START). Their game log
-	#starts anew (the log file is the host's)
+	#the whole save when it loads it (Board, READY_TO_START), with its game
+	#log (SaveManager.LOG_KEY): every client goes on with the host's log
 	var meta = save.get("save_meta", {}).duplicate()
-	meta.erase("log_file")
-	meta.erase("log_seq")
 	var start = {
 		"save_meta": meta,
 		"heroes": save.get("heroes", []),

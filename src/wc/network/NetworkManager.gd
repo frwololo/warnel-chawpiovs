@@ -14,10 +14,12 @@ extends Node
 # used unchanged. WebRTC players are connected in a full mesh, since Godot 3's
 # WebRTCMultiplayer does not relay client-to-client RPCs through peer 1.
 #
-# All game RPCs go through send_rpc() (cfc._rpc and cfc._rpc_id). With WebRTC,
-# a message bigger than MAX_MESSAGE_BYTES is split into chunks: larger messages
-# are silently dropped between desktop and browsers, and make browsers throw
-# out of the engine (see the WebRTC plan, step 1 results).
+# All game RPCs go through send_rpc() (cfc._rpc and cfc._rpc_id). A message
+# bigger than COMPRESS_MIN_BYTES (a save, its game log) is compressed (ZSTD),
+# with either transport. With WebRTC, a message still bigger than
+# MAX_MESSAGE_BYTES is split into chunks: larger messages are silently dropped
+# between desktop and browsers, and make browsers throw out of the engine
+# (see the WebRTC plan, step 1 results).
 
 signal room_hosted(code)        # WebRTC host: the room code to give other players
 signal room_joined(code)        # WebRTC client: joined, connections are being made
@@ -33,6 +35,9 @@ const ICE_SERVERS := [{"urls": ["stun:stun.l.google.com:19302"]}]
 # 32 KB is the largest message that reached every peer in every direction
 # during the step 1 tests; chunks stay well below, with room for the RPC header
 const MAX_MESSAGE_BYTES := 12 * 1024
+# messages larger than this are sent compressed
+const COMPRESS_MIN_BYTES := 4 * 1024
+const COMPRESSION_MODE := File.COMPRESSION_ZSTD
 const ENET_RETRIES := 10
 
 var transport: int = Transport.NONE
@@ -525,10 +530,14 @@ func _release_closed_peers() -> void:
 
 # target 0: every peer, like rpc(). Otherwise one peer, like rpc_id().
 func send_rpc(object: Node, target: int, func_name: String, params: Array) -> void:
-	if transport == Transport.WEBRTC:
+	if transport != Transport.NONE:
 		var payload := var2bytes([str(object.get_path()), func_name, params])
-		if payload.size() > MAX_MESSAGE_BYTES:
-			_send_chunked(object, target, func_name, params, payload)
+		if payload.size() > COMPRESS_MIN_BYTES:
+			var compressed := payload.compress(COMPRESSION_MODE)
+			_send_packed(object, target, func_name, params, compressed, payload.size())
+			return
+		if transport == Transport.WEBRTC and payload.size() > MAX_MESSAGE_BYTES:
+			_send_packed(object, target, func_name, params, payload, 0)
 			return
 	if target:
 		object.callv("rpc_id", [target, func_name] + params)
@@ -536,22 +545,30 @@ func send_rpc(object: Node, target: int, func_name: String, params: Array) -> vo
 		object.callv("rpc", [func_name] + params)
 
 
-func _send_chunked(object: Node, target: int, func_name: String, params: Array, payload: PoolByteArray) -> void:
+# a message sent as bytes: compressed (raw_size: its size before, 0 when not
+# compressed), and with WebRTC in chunks of MAX_MESSAGE_BYTES at most
+func _send_packed(object: Node, target: int, func_name: String, params: Array, payload: PoolByteArray, raw_size: int) -> void:
 	var my_id := get_tree().get_network_unique_id()
 	var targets := []
 	if target == 0:
 		targets = Array(get_tree().get_network_connected_peers())
 	elif target != my_id:
 		targets = [target]
-	var transfer_id := _next_transfer_id
-	_next_transfer_id += 1
-	var count := int(ceil(payload.size() / float(MAX_MESSAGE_BYTES)))
-	cfc.LOG("{network} %s: %d bytes sent in %d chunks" % [func_name, payload.size(), count], true)
-	for peer_id in targets:
-		for i in count:
-			var start: int = i * MAX_MESSAGE_BYTES
-			var end: int = int(min(start + MAX_MESSAGE_BYTES, payload.size())) - 1
-			rpc_id(peer_id, "_receive_chunk", transfer_id, i, count, payload.subarray(start, end))
+	var count := 1
+	if transport == Transport.WEBRTC:
+		count = int(ceil(payload.size() / float(MAX_MESSAGE_BYTES)))
+	cfc.LOG("{network} %s: %d bytes sent as %d (%d chunks)" % [func_name, raw_size if raw_size else payload.size(), payload.size(), count], true)
+	if count <= 1:
+		for peer_id in targets:
+			rpc_id(peer_id, "_receive_packed", raw_size, payload)
+	else:
+		var transfer_id := _next_transfer_id
+		_next_transfer_id += 1
+		for peer_id in targets:
+			for i in count:
+				var start: int = i * MAX_MESSAGE_BYTES
+				var end: int = int(min(start + MAX_MESSAGE_BYTES, payload.size())) - 1
+				rpc_id(peer_id, "_receive_chunk", transfer_id, i, count, raw_size, payload.subarray(start, end))
 	# local call, as rpc() and rpc_id() would do it: only for the sync modes
 	# (remotesync, mastersync, puppetsync). A "remote" method prints an error
 	# here and is not called, which is also what rpc() does locally.
@@ -559,7 +576,11 @@ func _send_chunked(object: Node, target: int, func_name: String, params: Array, 
 		object.callv("rpc_id", [my_id, func_name] + params)
 
 
-remote func _receive_chunk(transfer_id: int, index: int, count: int, data: PoolByteArray) -> void:
+remote func _receive_packed(raw_size: int, data: PoolByteArray) -> void:
+	_deliver_packed(get_tree().get_rpc_sender_id(), raw_size, data)
+
+
+remote func _receive_chunk(transfer_id: int, index: int, count: int, raw_size: int, data: PoolByteArray) -> void:
 	var sender := get_tree().get_rpc_sender_id()
 	var key: String = "%d:%d" % [sender, transfer_id]
 	if not _incoming_transfers.has(key):
@@ -575,14 +596,23 @@ remote func _receive_chunk(transfer_id: int, index: int, count: int, data: PoolB
 	var payload := PoolByteArray()
 	for part in transfer.parts:
 		payload.append_array(part)
+	_deliver_packed(sender, raw_size, payload)
+
+
+# called while the RPC that brought it is running: get_rpc_sender_id() still
+# returns the sender, as for a regular RPC
+func _deliver_packed(sender: int, raw_size: int, payload: PoolByteArray) -> void:
+	if raw_size > 0:
+		payload = payload.decompress(raw_size, COMPRESSION_MODE)
+		if payload.size() != raw_size:
+			cfc.LOG("{network} a compressed message from %d could not be read" % sender, true)
+			return
 	var message = bytes2var(payload, false)
 	if typeof(message) != TYPE_ARRAY or message.size() != 3:
-		cfc.LOG("{network} invalid chunked message from " + str(sender), true)
+		cfc.LOG("{network} invalid packed message from " + str(sender), true)
 		return
 	var node = get_node_or_null(NodePath(message[0]))
 	if not node or not node.has_method(message[1]):
-		cfc.LOG("{network} chunked message for a missing node or method: %s %s" % [message[0], message[1]], true)
+		cfc.LOG("{network} packed message for a missing node or method: %s %s" % [message[0], message[1]], true)
 		return
-	# called while this RPC is running: get_rpc_sender_id() still returns
-	# the sender, as for a regular RPC
 	node.callv(message[1], message[2])

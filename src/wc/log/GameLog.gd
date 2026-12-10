@@ -17,9 +17,16 @@
 #a boost card), and merges into that line otherwise. Effects (level 2) go
 #under the line whose script was running when they happened. The group
 #closes once the stack is empty and idle.
+#
+#Files: user://logs/ holds finished games only, written once at the end of
+#the game (save()). An unfinished game's log belongs to its save
+#(SaveManager: a manual save's <base>.log.json, the current game's log.json),
+#and a game loaded from a save goes on from that copy (resume_from_data).
 extends Node
 
 const GameSummary = preload("res://src/wc/log/GameSummary.gd")
+const DeckSignature = preload("res://src/wc/log/DeckSignature.gd")
+const ScenarioDeckDataScript = preload("res://src/wc/data/ScenarioDeckData.gd")
 
 signal entry_added(entry)
 #a line got more information after it was added (its targets, its text,
@@ -48,9 +55,12 @@ const TAGS := [
 #show them
 const QUIET_MILESTONES := ["phase_started"]
 
+#finished games only
 const LOG_FOLDER := "user://logs/"
 const MAX_LOG_FILES := 20
-const FILE_VERSION := 1
+#2: meta has the scenario (scheme_id, villain_key, villain_id, expert_mode)
+#and the decks, for the stats (StatsManager)
+const FILE_VERSION := 2
 
 #tokens whose changes are logged as effects (kind, tags)
 const TOKEN_EFFECTS := {
@@ -133,6 +143,8 @@ func start_game() -> void:
 	var villain = gameData.get_villain()
 	if _is_card(villain):
 		meta["villain"] = villain.canonical_id
+	_add_scenario_meta()
+	meta["decks"] = _decks_meta()
 	var entry = _new_entry(LEVEL.MILESTONE, "game_started")
 	entry["values"]["round"] = gameData.current_round
 	entry["values"]["snapshot"] = snapshot()
@@ -154,9 +166,12 @@ func end_game(result: String, cause := "", cause_card = null) -> void:
 	meta["cause"] = cause
 	meta["rounds"] = gameData.current_round
 	meta["duration_msec"] = OS.get_ticks_msec() - _start_msec
-	#the end of game summary goes with the log (and later the history)
+	#the end of game summary goes with the log, and the stats
 	meta["summary"] = GameSummary.build(self, _hero_info())
 	save()
+	#the stats (StatsManager) record the game from the log's meta
+	if save_to_disk and _file_name and gameData.stats:
+		gameData.stats.record_game(meta, _file_name.get_file())
 
 #why a game ended (end_game)
 const CAUSES := {
@@ -207,6 +222,54 @@ func snapshot() -> Dictionary:
 	return result
 
 #{"<hero id>": {"name", "hero_code"}}: names and portraits for the summary
+#the scenario, for the stats: its starting scheme, the villain chosen (for
+#scenarios offering a choice), the first villain's stage 1 (standard stages,
+#whatever the mode: an expert game starts at stage 2)
+func _add_scenario_meta() -> void:
+	var scenario = gameData.scenario
+	if !scenario:
+		return
+	var scheme_id = str(scenario.scheme_card_id)
+	var villain_key = scenario.get_scenario_option("villain_key")
+	if typeof(villain_key) != TYPE_STRING:
+		villain_key = ""
+	meta["scheme_id"] = scheme_id
+	meta["villain_key"] = villain_key
+	meta["expert_mode"] = bool(scenario.is_expert_mode)
+	var villain_id = ""
+	if scheme_id:
+		var first = ScenarioDeckDataScript.get_first_villain_from_scheme(scheme_id, false, villain_key)
+		if typeof(first) == TYPE_DICTIONARY:
+			villain_id = str(first.get("_code", ""))
+	#not in the scenario data: the villain on the board
+	meta["villain_id"] = villain_id if villain_id else str(meta.get("villain", ""))
+
+#one per hero: its deck (cards as their original printing, DeckSignature),
+#and whether it is played on this client
+func _decks_meta() -> Array:
+	var result = []
+	for i in gameData.get_team_size():
+		var hero_id = i + 1
+		var member = gameData.get_team_member(hero_id)
+		if typeof(member) != TYPE_DICTIONARY or !member.get("hero_data"):
+			continue
+		var hero_deck_data = member["hero_data"]
+		var deck_data = hero_deck_data.deck_data
+		var slots = deck_data.get("slots", {}) if typeof(deck_data) == TYPE_DICTIONARY else {}
+		if typeof(slots) != TYPE_DICTIONARY:
+			slots = {}
+		var hero_code = DeckSignature.original_id(str(hero_deck_data.get_hero_id()), cfc.duplicates)
+		result.append({
+			"hero_id": hero_id,
+			"hero_code": hero_code,
+			"deck_id": deck_data.get("id", 0) if typeof(deck_data) == TYPE_DICTIONARY else 0,
+			"name": str(deck_data.get("name", "")) if typeof(deck_data) == TYPE_DICTIONARY else "",
+			"cards": DeckSignature.original_slots(slots, cfc.duplicates),
+			"signature": DeckSignature.compute(slots, hero_code, cfc.duplicates),
+			"local": gameData.can_i_play_this_hero(hero_id),
+		})
+	return result
+
 func _hero_info() -> Dictionary:
 	var result = {}
 	for i in gameData.get_team_size():
@@ -780,30 +843,18 @@ func get_line_of(entry: Dictionary):
 func to_dict() -> Dictionary:
 	return {"meta": meta, "entries": entries}
 
-#a continued game (GameData.continue_game): its log goes on from the file it
-#was saved to, back to where the save was made: its first seq entries
-#(save_meta.log_seq), or the start of its round for saves without one.
-#What came after in the file (another branch of the game) stays there: the
-#log goes on in a new file. false when the file is gone: start_game then
-#starts a new log
-func resume_from_file(path: String, round_id: int, seq := -1) -> bool:
-	if !path or !path.begins_with(LOG_FOLDER):
-		cfc.LOG("game log: the save names no log file (" + path + "), a new log starts")
+#a game going on from a save (GameData.remote_load_gamedata: continue, a
+#save loaded): its log is the save's own copy (to_dict(), SaveManager), back
+#to where the save was made: its first seq entries (save_meta.log_seq), or
+#the start of its round for saves without one. Numbers are expected as ints
+#(GameData.load_gamedata converts the save). false when the copy has no
+#entries: start_game then starts a new log
+func resume_from_data(data, round_id: int, seq := -1) -> bool:
+	if typeof(data) != TYPE_DICTIONARY:
 		return false
-	var file = File.new()
-	if !file.file_exists(path) or file.open(path, File.READ) != OK:
-		cfc.LOG("game log: " + path + " is gone, a new log starts")
-		return false
-	var parsed = JSON.parse(file.get_as_text())
-	file.close()
-	if parsed.error != OK or typeof(parsed.result) != TYPE_DICTIONARY:
-		cfc.LOG("game log: " + path + " cannot be read, a new log starts")
-		return false
-	#JSON numbers are floats: seqs and parents index entries
-	var data = WCUtils.replace_real_to_int(parsed.result)
 	var loaded = data.get("entries", [])
 	if typeof(loaded) != TYPE_ARRAY or loaded.empty():
-		cfc.LOG("game log: " + path + " has no entries, a new log starts")
+		cfc.LOG("game log: the save's log has no entries, a new log starts")
 		return false
 	reset()
 	if typeof(data.get("meta")) == TYPE_DICTIONARY:
@@ -817,30 +868,32 @@ func resume_from_file(path: String, round_id: int, seq := -1) -> bool:
 			_children[entry["parent"]].append(entry["seq"])
 	var cut = seq if seq >= 0 else _round_cut(round_id)
 	cut = int(min(cut, entries.size()))
-	_file_name = path
-	if cut < entries.size():
-		_file_name = LOG_FOLDER + "game_" + str(meta.get("started", "")) + "_" + _datetime_string() + ".json"
 	#the duration goes on from the time played until then
 	var last_msec = 0
 	for i in cut:
 		last_msec = max(last_msec, int(entries[i].get("msec", 0)))
 	_start_msec = OS.get_ticks_msec() - last_msec
 	_cut_to(cut, round_id, "game_continued")
-	cfc.LOG("game log: " + path + " goes on after entry " + str(cut) + " (round " + str(round_id) + "), in " + _file_name)
+	cfc.LOG("game log: goes on from its save, after entry " + str(cut) + " (round " + str(round_id) + ")")
 	return true
 
-#the file of this game's log ("" until first saved)
+#the file of this game's log in user://logs/, "" until the game is over
 func get_file_name() -> String:
 	return _file_name
 
+#a finished game's log to user://logs/ (end_game); nothing for a game not
+#over (its log goes with its saves). A game continued from a save and
+#finished again goes to a file of its own, with the same meta.started
 func save() -> void:
-	if !save_to_disk or entries.empty():
+	if !save_to_disk or entries.empty() or !meta.has("result"):
 		return
 	var dir = Directory.new()
 	if !dir.dir_exists(LOG_FOLDER):
 		dir.make_dir_recursive(LOG_FOLDER)
 	if !_file_name:
-		_file_name = LOG_FOLDER + "game_" + meta.get("started", _datetime_string()) + ".json"
+		_file_name = LOG_FOLDER + "game_" + str(meta.get("started", _datetime_string())) + ".json"
+		if dir.file_exists(_file_name):
+			_file_name = LOG_FOLDER + "game_" + str(meta.get("started", "")) + "_" + _datetime_string() + ".json"
 		_prune_old_logs()
 	var file = File.new()
 	if file.open(_file_name, File.WRITE) != OK:

@@ -2,19 +2,23 @@
 
 #Every save file path. Nothing else builds one.
 #
-#Manual saves live at the root of the saves folder, as pairs with one base
-#name: <base>.json (the game data and a "save_meta" block) and <base>.png (a
-#screenshot). Their display name is in save_meta, so two saves can have the
+#Manual saves live at the root of the saves folder, with one base name:
+#<base>.json (the game data and a "save_meta" block), <base>.png (a
+#screenshot) and <base>.log.json (the game log up to the save: GameLog). Their display name is in save_meta, so two saves can have the
 #same name; the base name is "<slug>_<date>", unique.
 #
 #The "current game" of each number of players (1 to 4) lives in
 #current/<n>p/: the round checkpoints (round_<r>.json, used by undo, desync
-#recovery and "continue") and current.png. A new game with n players empties
-#it, the game over screen too; leaving a game keeps it.
+#recovery and "continue"), current.png, and log.json: the game log, shared
+#by the checkpoints (each knows its length, save_meta.log_seq). A new game
+#with n players empties it, the game over screen too; leaving a game keeps it.
+#
+#A game loaded to go on (get_current_game, read_save) comes with its log
+#under LOG_KEY; GameData.remote_load_gamedata gives it to the GameLog.
 #
 #  Saves/
-#    library_20261103-124312.json   .png
-#    current/1p/round_0.json ... round_<r>.json   current.png   restart.json
+#    library_20261103-124312.json   .png   .log.json
+#    current/1p/round_0.json ... round_<r>.json   current.png   restart.json   log.json
 #    current/2p/ ...
 extends Reference
 
@@ -25,6 +29,10 @@ const SLUG_MAX_LENGTH := 32
 const CURRENT_NAME := "Current game"
 const KIND_MANUAL := "manual"
 const KIND_CURRENT := "current"
+#the game log of a save, beside it
+const LOG_SUFFIX := ".log.json"
+#the key of the log in a save read to go on (not in the save file)
+const LOG_KEY := "_log"
 
 #the folder of all saves (tests use their own)
 var folder := SAVE_FOLDER
@@ -51,7 +59,7 @@ func list_saves() -> Array:
 	dir.list_dir_begin(true, true)
 	var file_name = dir.get_next()
 	while file_name != "":
-		if !dir.current_is_dir() and file_name.ends_with(".json") and !file_name.begins_with("_"):
+		if !dir.current_is_dir() and file_name.ends_with(".json") and !file_name.ends_with(LOG_SUFFIX) and !file_name.begins_with("_"):
 			var base = file_name.get_basename()
 			seen[base] = true
 			var meta = _cached_meta(base)
@@ -91,9 +99,9 @@ func _cached_meta(base: String) -> Dictionary:
 
 #writes a save at the root: a new one, or over overwrite_base (keeping its
 #name when name is empty). data: GameData.save_gamedata(); meta:
-#GameData.build_save_meta(); thumbnail: optional. Returns the base name, ""
-#on failure
-func write_save(data: Dictionary, meta: Dictionary, overwrite_base := "", thumbnail: Image = null) -> String:
+#GameData.build_save_meta(); thumbnail: optional; game_log: the game log
+#(GameLog.to_dict()), optional. Returns the base name, "" on failure
+func write_save(data: Dictionary, meta: Dictionary, overwrite_base := "", thumbnail: Image = null, game_log := {}) -> String:
 	if !data:
 		return ""
 	var base = overwrite_base
@@ -116,16 +124,25 @@ func write_save(data: Dictionary, meta: Dictionary, overwrite_base := "", thumbn
 	elif dir.file_exists(thumbnail_path(base)):
 		#an overwrite without a picture: the old one would be wrong
 		dir.remove(thumbnail_path(base))
+	if game_log:
+		_write_log(log_path(base), game_log)
+	elif dir.file_exists(log_path(base)):
+		#an overwrite without a log: the old one is of another game
+		dir.remove(log_path(base))
 	_list_cache.erase(base)
 	return base
 
+#a save, with its game log (LOG_KEY) to go on with
 func read_save(base: String) -> Dictionary:
 	var data = read_json(save_path(base))
-	return data if typeof(data) == TYPE_DICTIONARY else {}
+	if typeof(data) != TYPE_DICTIONARY or !data:
+		return {}
+	_add_log(data, log_path(base))
+	return data
 
 func delete_save(base: String) -> void:
 	var dir = Directory.new()
-	for path in [save_path(base), thumbnail_path(base)]:
+	for path in [save_path(base), thumbnail_path(base), log_path(base)]:
 		if dir.file_exists(path):
 			dir.remove(path)
 	_list_cache.erase(base)
@@ -135,6 +152,9 @@ func save_path(base: String) -> String:
 
 func thumbnail_path(base: String) -> String:
 	return folder + base + ".png"
+
+func log_path(base: String) -> String:
+	return folder + base + LOG_SUFFIX
 
 #"<slug>_<YYYYMMDD-HHMMSS>", with "-2", "-3"... if that file exists
 func new_base_name(display_name: String, unix_time: int) -> String:
@@ -181,9 +201,13 @@ func restart_path(players: int) -> String:
 func current_thumbnail_path(players: int) -> String:
 	return current_folder(players) + "current.png"
 
+func current_log_path(players: int) -> String:
+	return current_folder(players) + "log.json"
+
 #a round checkpoint of the current game of that number of players (its
-#picture: save_current_thumbnail, once the board is quiet)
-func save_round(players: int, round_id: int, data: Dictionary, meta: Dictionary, thumbnail: Image = null) -> void:
+#picture: save_current_thumbnail, once the board is quiet). game_log: the
+#game log (GameLog.to_dict()), shared by the checkpoints, optional
+func save_round(players: int, round_id: int, data: Dictionary, meta: Dictionary, thumbnail: Image = null, game_log := {}) -> void:
 	if !data:
 		return
 	meta = meta.duplicate(true)
@@ -192,6 +216,8 @@ func save_round(players: int, round_id: int, data: Dictionary, meta: Dictionary,
 		meta["name"] = CURRENT_NAME
 	_ensure_folder(current_folder(players))
 	_write_json(round_path(players, round_id), data, meta)
+	if game_log:
+		_write_log(current_log_path(players), game_log)
 	if thumbnail:
 		thumbnail.save_png(current_thumbnail_path(players))
 
@@ -201,18 +227,22 @@ func save_current_thumbnail(players: int, thumbnail: Image) -> void:
 	_ensure_folder(current_folder(players))
 	thumbnail.save_png(current_thumbnail_path(players))
 
-#a round checkpoint, {} if there is none
+#a round checkpoint, {} if there is none. Without its log: a checkpoint read
+#in a game (undo) goes back in the log the game has
 func read_round(players: int, round_id: int) -> Dictionary:
 	var data = read_json(round_path(players, round_id))
 	return data if typeof(data) == TYPE_DICTIONARY else {}
 
-#the latest checkpoint of the current game of that number of players, {} if
-#there is none
+#the latest checkpoint of the current game of that number of players, with
+#its game log (LOG_KEY) to go on with, {} if there is none
 func get_current_game(players: int) -> Dictionary:
 	var latest = _latest_round(players)
 	if latest < 0:
 		return {}
-	return read_round(players, latest)
+	var data = read_round(players, latest)
+	if data:
+		_add_log(data, current_log_path(players))
+	return data
 
 #save_meta of the current game, as list_saves() gives them ("has_thumbnail",
 #no "base"), {} if there is none
@@ -305,9 +335,34 @@ static func infer_meta(data: Dictionary, name: String, mtime: int) -> Dictionary
 		"scheme": scheme,
 		"expert_mode": bool(scenario.get("expert_mode", false)) if typeof(scenario) == TYPE_DICTIONARY else false,
 		"game_version": "",
-		"log_file": "",
 		"log_seq": -1,
 	}
+
+#
+# Game logs
+#
+
+#the save's game log under LOG_KEY. Saves of an earlier version have none
+#beside them: their save_meta.log_file names it, in the game logs folder
+func _add_log(data: Dictionary, path: String) -> void:
+	var game_log = read_json(path)
+	if typeof(game_log) != TYPE_DICTIONARY or !game_log:
+		var meta = data.get("save_meta", {})
+		var old_path = str(meta.get("log_file", "")) if typeof(meta) == TYPE_DICTIONARY else ""
+		if old_path.begins_with("user://logs/"):
+			game_log = read_json(old_path)
+	if typeof(game_log) == TYPE_DICTIONARY and game_log:
+		data[LOG_KEY] = game_log
+
+#no indentation: a log is large
+func _write_log(path: String, game_log: Dictionary) -> bool:
+	_ensure_folder(path.get_base_dir())
+	var file = File.new()
+	if file.open(path, File.WRITE) != OK:
+		return false
+	file.store_string(JSON.print(game_log))
+	file.close()
+	return true
 
 #
 # Files

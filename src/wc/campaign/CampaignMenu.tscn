@@ -153,6 +153,14 @@ margin_bottom = 70.0
 rect_min_size = Vector2( 400, 70 )
 text = "PLAY"
 
+[node name="Save" type="Button" parent="Margin/VBox/Buttons"]
+unique_name_in_owner = true
+visible = false
+margin_right = 400.0
+margin_bottom = 70.0
+rect_min_size = Vector2( 400, 70 )
+text = "SAVE CAMPAIGN"
+
 [node name="Abandon" type="Button" parent="Margin/VBox/Buttons"]
 unique_name_in_owner = true
 margin_left = 430.0
@@ -181,6 +189,7 @@ dialog_autowrap = true
 [connection signal="pressed" from="Margin/VBox/Body/RightColumn/StepPanel/StepButtons/StepConfirm" to="." method="_on_StepConfirm_pressed"]
 [connection signal="pressed" from="Margin/VBox/Body/RightColumn/StepPanel/StepButtons/StepSkip" to="." method="_on_StepSkip_pressed"]
 [connection signal="pressed" from="Margin/VBox/Buttons/Play" to="." method="_on_Play_pressed"]
+[connection signal="pressed" from="Margin/VBox/Buttons/Save" to="." method="_on_Save_pressed"]
 [connection signal="pressed" from="Margin/VBox/Buttons/Abandon" to="." method="_on_Abandon_pressed"]
 [connection signal="pressed" from="Margin/VBox/Buttons/Back" to="." method="_on_Back_pressed"]
 [connection signal="confirmed" from="AbandonDialog" to="." method="_on_AbandonDialog_confirmed"]

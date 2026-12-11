@@ -26,8 +26,14 @@ var capture_root: CanvasItem = null
 var from_main_menu := false
 #only the saves of this many players (0: all)
 var only_players := 0
-#not the saves of a campaign's game (they come back with their campaign)
-var hide_campaign_saves := false
+#the saves listed: "" all, KIND_SCENARIO single scenarios (not a campaign's
+#game), KIND_CAMPAIGN saves with their campaign (save meta "campaign_state")
+var saves_kind := ""
+const KIND_SCENARIO := "scenario"
+const KIND_CAMPAIGN := "campaign"
+#opened from the campaign screen: SAVE writes the campaign alone
+#(GameData.write_campaign_save)
+var campaign_screen := false
 
 var _saves := []
 var _selected := {}
@@ -47,6 +53,8 @@ func open(new_mode) -> void:
 	mode = new_mode
 	var saving = mode == MODE.SAVE
 	get_node("%Title").text = tr("SAVE GAME") if saving else tr("LOAD GAME")
+	if saves_kind == KIND_CAMPAIGN:
+		get_node("%Title").text = tr("SAVE CAMPAIGN") if saving else tr("LOAD CAMPAIGN")
 	get_node("%Subtitle").text = tr("Save your progress, as a new save or over an existing one.") if saving \
 			else tr("Load a save to continue where you left off.")
 	get_node("%ActionButton").text = tr("OVERWRITE") if saving else tr("LOAD")
@@ -58,7 +66,7 @@ func open(new_mode) -> void:
 
 #rebuilds the list; selects the save select_base, or the newest one
 func refresh(select_base := "") -> void:
-	_saves = filter_saves(gameData.saves.list_saves(), only_players, hide_campaign_saves)
+	_saves = filter_saves(gameData.saves.list_saves(), only_players, saves_kind)
 	var rows = get_node("%Rows")
 	for child in rows.get_children():
 		rows.remove_child(child)
@@ -85,14 +93,16 @@ func refresh(select_base := "") -> void:
 		_select({})
 		_default_focus()
 
-#the saves shown: of players players (0: all), not of a campaign's game
-#(save meta "campaign") with no_campaign
-static func filter_saves(saves: Array, players := 0, no_campaign := false) -> Array:
+#the saves shown: of players players (0: all), of the kind (saves_kind)
+static func filter_saves(saves: Array, players := 0, kind := "") -> Array:
 	var result = []
 	for meta in saves:
 		if players and int(meta.get("players", 1)) != players:
 			continue
-		if no_campaign and str(meta.get("campaign", "")):
+		#a campaign's game: not a single scenario
+		if kind == KIND_SCENARIO and str(meta.get("campaign", "")):
+			continue
+		if kind == KIND_CAMPAIGN and !meta.get("campaign_state", false):
 			continue
 		result.append(meta)
 	return result
@@ -137,6 +147,8 @@ func _cannot_load_reason(meta: Dictionary) -> String:
 	#the main menu loads for a single player (it plays every hero)
 	if from_main_menu or !gameData.is_multiplayer_game:
 		return ""
+	if meta.get("campaign_state", false):
+		return tr("A campaign save loads from the main menu (Single player)")
 	if !cfc.is_game_master():
 		return tr("Only the host can load a game")
 	var players = int(meta.get("players", 1))
@@ -182,6 +194,8 @@ func _on_name_cancelled() -> void:
 
 #"Rhino - round 3"
 func _default_save_name() -> String:
+	if campaign_screen and gameData.campaign:
+		return gameData.campaign.get_name()
 	var villain = gameData.get_villain()
 	var villain_name = villain.canonical_name if villain and is_instance_valid(villain) else tr("Game")
 	return tr("{villain} - round {round}").format({"villain": villain_name, "round": gameData.current_round})
@@ -197,6 +211,14 @@ func _load_selected() -> void:
 		return
 	visible = false
 	emit_signal("closed", true)
+	#with its campaign: the campaign comes back too
+	if save.has("campaign"):
+		if !from_main_menu:
+			cfc.quit_game()
+		if !gameData.load_campaign_save(save):
+			visible = true
+			_show_reason(tr("This save cannot be loaded"))
+		return
 	if from_main_menu:
 		gameData.init_1player()
 		if !gameData.continue_game(save, false):
@@ -220,7 +242,7 @@ func _write_save(display_name: String, base: String) -> void:
 		board.visible = true
 	yield(get_tree(), "idle_frame")
 	yield(get_tree(), "idle_frame")
-	var new_base = gameData.write_save(display_name, base)
+	var new_base = gameData.write_campaign_save(display_name, base) if campaign_screen else gameData.write_save(display_name, base)
 	if board and is_instance_valid(board):
 		board.visible = board_was_visible
 	if capture_root:

@@ -126,6 +126,7 @@ func _open_chooser():
 	get_node("%NodesTitle").text = ""
 	log_label.bbcode_text = ""
 	abandon_button.visible = false
+	get_node("%Save").visible = false
 	if _is_client():
 		subtitle_label.text = "The host is choosing a campaign"
 		play_button.visible = true
@@ -185,6 +186,9 @@ func _show_campaign():
 		_show_heal(state)
 	abandon_button.visible = true
 	abandon_button.text = "END CAMPAIGN" if state.is_over() else "ABANDON CAMPAIGN"
+	#a save of the campaign (single player: loaded from Single player >
+	#Campaign > LOAD)
+	get_node("%Save").visible = !gameData.is_multiplayer_game and !state.is_over()
 	if _is_client():
 		abandon_button.visible = false
 		if play_button.visible:
@@ -710,6 +714,32 @@ func _on_AbandonDialog_confirmed():
 	gameData.campaign = null
 	gameData.share_campaign()
 	refresh()
+
+#
+# SAVE CAMPAIGN: the save list (SaveLoadScreen) of campaign saves, a new save
+# or over one of them; the campaign's game in progress is saved with it
+#
+
+const SaveLoadScreenScene = preload("res://src/wc/menus/saves/SaveLoadScreen.tscn")
+const SaveLoadScreenScript = preload("res://src/wc/menus/saves/SaveLoadScreen.gd")
+var _save_screen = null
+
+func _on_Save_pressed():
+	if !gameData.campaign:
+		return
+	if !is_instance_valid(_save_screen):
+		_save_screen = SaveLoadScreenScene.instance()
+		add_child(_save_screen)
+		_save_screen.connect("closed", self, "_on_save_screen_closed")
+	_save_screen.campaign_screen = true
+	_save_screen.only_players = gameData.campaign.get_save_player_count()
+	_save_screen.saves_kind = SaveLoadScreenScript.KIND_CAMPAIGN
+	#the picture is of the campaign screen: the save list hides meanwhile
+	_save_screen.capture_root = _save_screen
+	_save_screen.open(SaveLoadScreenScript.MODE.SAVE)
+
+func _on_save_screen_closed(_loaded):
+	get_node("%Save").grab_focus()
 
 func _on_Back_pressed():
 	get_tree().change_scene(CFConst.PATH_CUSTOM + "MainMenu.tscn")

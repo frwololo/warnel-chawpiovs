@@ -1090,7 +1090,64 @@ func write_save(display_name: String, overwrite_base := "") -> String:
 		return ""
 	#the save keeps its own copy of the log (<base>.log.json)
 	var meta = build_save_meta(display_name, data)
+	#a campaign's game: its campaign too (load_campaign_save)
+	if is_campaign_game() and campaign:
+		data["campaign"] = campaign.to_dict()
+		meta["campaign_state"] = true
 	return saves.write_save(data, meta, overwrite_base, capture_thumbnail(), game_log.to_dict())
+
+#a manual save from the campaign screen: {"campaign":
+#CampaignState.to_dict()}, with the campaign's game in progress when there
+#is one (its latest checkpoint and log); its picture the campaign screen.
+#Returns its base name, "" on failure
+func write_campaign_save(display_name: String, overwrite_base := "") -> String:
+	if !campaign:
+		return ""
+	var players = campaign.get_save_player_count()
+	var data = saves.get_current_game(players, true)
+	var meta = {}
+	var saved_log = {}
+	if data:
+		data = data.duplicate()
+		meta = data.get("save_meta", {}).duplicate(true)
+		saved_log = data.get(SaveManagerScript.LOG_KEY, {})
+		data.erase(SaveManagerScript.LOG_KEY)
+		data.erase("save_meta")
+	else:
+		data = {}
+		meta = campaign.get_save_meta()
+	meta["version"] = SaveManagerScript.META_VERSION
+	meta["name"] = display_name
+	meta["created"] = OS.get_unix_time()
+	meta["players"] = players
+	meta["campaign"] = campaign.campaign_id
+	meta["campaign_state"] = true
+	meta["game_version"] = CFConst.GAME_VERSION
+	data["campaign"] = campaign.to_dict()
+	return saves.write_save(data, meta, overwrite_base, capture_thumbnail(), saved_log)
+
+#a save with its campaign (save meta "campaign_state"): the campaign
+#becomes the campaign of its number of players (replacing the one saved,
+#and its game in progress), then its game goes on, or its screen opens.
+#Single player. false if the save cannot be used
+func load_campaign_save(save: Dictionary) -> bool:
+	if typeof(save.get("campaign")) != TYPE_DICTIONARY:
+		return false
+	var state = CampaignStateScript.from_dict(WCUtils.replace_real_to_int(save["campaign"]))
+	if !state:
+		return false
+	init_1player()
+	var players = state.get_save_player_count()
+	CampaignStateScript.delete_for(players)
+	saves.clear_current_game(players, true)
+	campaign = state
+	state.save()
+	var game = save.duplicate()
+	game.erase("campaign")
+	if typeof(game.get("heroes")) == TYPE_ARRAY and typeof(game.get("scenario")) == TYPE_DICTIONARY:
+		return continue_game(game, false)
+	get_tree().change_scene(CFConst.PATH_CUSTOM + "campaign/CampaignMenu.tscn")
+	return true
 
 #what the save lists and "continue" show about a save (SaveManager)
 func build_save_meta(display_name: String, data: Dictionary) -> Dictionary:

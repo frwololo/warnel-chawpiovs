@@ -113,6 +113,23 @@ custom_constants/vseparation = 6
 custom_constants/hseparation = 40
 columns = 2
 
+[node name="TypeKey" type="Label" parent="Content/Info"]
+margin_right = 98.0
+margin_bottom = 30.0
+custom_colors/font_color = Color( 1, 1, 1, 0.65 )
+custom_fonts/font = SubResource( 2 )
+text = "Type"
+
+[node name="TypeValue" type="Label" parent="Content/Info"]
+unique_name_in_owner = true
+margin_left = 138.0
+margin_right = 760.0
+margin_bottom = 30.0
+size_flags_horizontal = 3
+custom_fonts/font = SubResource( 2 )
+align = 2
+clip_text = true
+
 [node name="VillainKey" type="Label" parent="Content/Info"]
 margin_right = 98.0
 margin_bottom = 30.0

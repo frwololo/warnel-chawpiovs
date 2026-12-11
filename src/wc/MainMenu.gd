@@ -509,7 +509,7 @@ func _on_single_player_menu_closed():
 
 func _on_single_player_scenario():
 	var meta = gameData.saves.get_current_meta(1)
-	var can_load = !_loadable_saves().empty()
+	var can_load = !_loadable_saves(SaveLoadScreenScript.KIND_SCENARIO).empty()
 	if !meta and !can_load:
 		_on_single_player_new("scenario")
 		return
@@ -517,18 +517,22 @@ func _on_single_player_scenario():
 
 func _on_single_player_campaign():
 	var campaign_summary = _campaign_summary()
-	if !campaign_summary:
+	var can_load = !_loadable_saves(SaveLoadScreenScript.KIND_CAMPAIGN).empty()
+	if !campaign_summary and !can_load:
 		_on_single_player_new("campaign")
 		return
 	#the campaign's game in progress, else the campaign itself
-	var campaign_meta = gameData.saves.get_current_meta(1, true)
-	var campaign_thumbnail = gameData.saves.current_thumbnail_path(1, true)
-	if campaign_meta:
-		campaign_meta["name"] = gameData.campaign.get_title()
-	else:
-		campaign_meta = gameData.campaign.get_save_meta()
-		campaign_thumbnail = CampaignStateScript.thumbnail_path_for(1)
-	get_node("%SinglePlayerMenu").open_kind("campaign", campaign_meta, campaign_thumbnail, campaign_summary, false)
+	var campaign_meta = {}
+	var campaign_thumbnail = ""
+	if campaign_summary:
+		campaign_meta = gameData.saves.get_current_meta(1, true)
+		campaign_thumbnail = gameData.saves.current_thumbnail_path(1, true)
+		if campaign_meta:
+			campaign_meta["name"] = gameData.campaign.get_title()
+		else:
+			campaign_meta = gameData.campaign.get_save_meta()
+			campaign_thumbnail = CampaignStateScript.thumbnail_path_for(1)
+	get_node("%SinglePlayerMenu").open_kind("campaign", campaign_meta, campaign_thumbnail, campaign_summary, can_load)
 
 func _on_single_player_draft():
 	_leave_single_player_menu()
@@ -590,29 +594,36 @@ func _continue_single_player():
 # options menu), loaded as CONTINUE does
 #
 
-#the saves the single player scenario page can load: 1 player, not of a
-#campaign's game
-func _loadable_saves() -> Array:
-	return SaveLoadScreenScript.filter_saves(gameData.saves.list_saves(), 1, true)
+#the saves the single player scenario / campaign page can load: 1 player,
+#single scenarios (not a campaign's game) or campaigns (with their campaign)
+func _loadable_saves(kind: String) -> Array:
+	return SaveLoadScreenScript.filter_saves(gameData.saves.list_saves(), 1, kind)
 
-func _on_single_player_load(_kind: String):
+#the page LOAD was opened from: back there when nothing is loaded
+var _load_kind := ""
+
+func _on_single_player_load(kind: String):
 	#a single player game (gameData starts as multiplayer until told)
 	gameData.init_1player()
+	_load_kind = kind
 	if !is_instance_valid(_save_screen):
 		_save_screen = SaveLoadScreenScene.instance()
 		add_child(_save_screen)
 		_save_screen.connect("closed", self, "_on_save_screen_closed")
 	_save_screen.from_main_menu = true
 	_save_screen.only_players = 1
-	_save_screen.hide_campaign_saves = true
+	_save_screen.saves_kind = SaveLoadScreenScript.KIND_CAMPAIGN if kind == "campaign" else SaveLoadScreenScript.KIND_SCENARIO
 	_save_screen.open(SaveLoadScreenScript.MODE.LOAD)
 
-#back from LOAD without loading: the scenario page again
+#back from LOAD without loading: the page it was opened from
 func _on_save_screen_closed(loaded):
 	if loaded:
 		_leave_single_player_menu()
 		return
-	_on_single_player_scenario()
+	if _load_kind == "campaign":
+		_on_single_player_campaign()
+	else:
+		_on_single_player_scenario()
 
 func show_options(subpage = ""):
 	$OptionsMenu.show_me($CenterContainer, subpage)

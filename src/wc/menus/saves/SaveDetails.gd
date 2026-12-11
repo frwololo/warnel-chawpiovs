@@ -7,6 +7,8 @@
 #The layout is in SaveDetails.tscn; heroes are copies of Portraits/HeroTemplate.
 extends VBoxContainer
 
+const CampaignData = preload("res://src/wc/campaign/CampaignData.gd")
+
 #shown when a save has no screenshot (older saves): the villain portrait
 func show_save(meta: Dictionary, thumbnail_path := "") -> void:
 	get_node("%Content").visible = true
@@ -27,7 +29,11 @@ func show_save(meta: Dictionary, thumbnail_path := "") -> void:
 	get_node("%VillainValue").text = _name_or_card(villain.get("name", ""), villain_id)
 	var scheme: Dictionary = _dict(meta.get("scheme"))
 	get_node("%ScenarioValue").text = _name_or_card(scheme.get("name", ""), str(scheme.get("scheme_id", "")))
+	get_node("%TypeValue").text = type_text(meta)
 	get_node("%RoundValue").text = str(meta.get("round", ""))
+	#a campaign saved between two scenarios: no game, no round
+	if !meta.has("round") and meta.get("campaign_state", false):
+		get_node("%RoundValue").text = tr("Between scenarios")
 	get_node("%PlayersValue").text = players_text(int(meta.get("players", 1)))
 	get_node("%CreatedValue").text = format_date(int(meta.get("created", 0)))
 
@@ -106,6 +112,20 @@ static func _hero_name(hero: Dictionary) -> String:
 		if card_name:
 			return str(card_name)
 	return str(hero.get("name", ""))
+
+#"Single scenario", "Campaign: The Rise of Red Skull" (a save with its
+#campaign), "Campaign game: ..." (a campaign's game saved without its
+#campaign: older saves)
+static func type_text(meta: Dictionary) -> String:
+	var code = str(meta.get("campaign", ""))
+	if !code:
+		return TranslationServer.translate("Single scenario")
+	var campaign_name = CampaignData.get_campaign_name(code)
+	if !campaign_name:
+		campaign_name = code
+	if meta.get("campaign_state", false):
+		return TranslationServer.translate("Campaign") + ": " + campaign_name
+	return TranslationServer.translate("Campaign game") + ": " + campaign_name
 
 static func players_text(players: int) -> String:
 	if players <= 1:

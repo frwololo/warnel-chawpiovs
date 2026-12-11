@@ -105,12 +105,14 @@ func _ready() -> void:
 	var params = cfc.get_next_scene_params()
 	if params.has("room_code"):
 		launch_button.hide()
+		get_node("%NewCampaign").hide()
 		is_master = false
 		online_room = true
 		room_code = params["room_code"]
 		add_log("joining room " + room_code)
 	elif params.has("host_ip"):
 		launch_button.hide()
+		get_node("%NewCampaign").hide()
 		is_master = false
 		master_ip = params["host_ip"]
 		add_log("joining as client. Server is:" + str(master_ip))
@@ -210,6 +212,8 @@ func on_button_pressed(_button_name : String) -> void:
 			_continue_server_game()
 		"ContinueCampaign":
 			_continue_server_campaign()
+		"NewCampaign":
+			_new_server_campaign()
 		"Cancel":
 			gameData.disconnect_from_network()
 			get_tree().change_scene(CFConst.PATH_CUSTOM + 'MainMenu.tscn')
@@ -262,6 +266,7 @@ func _process(delta:float):
 		launch_button.text = "New Game ? (Cards Desync)"
 	if players_container.get_children().size()<2:
 		launch_button.disabled = true
+	get_node("%NewCampaign").disabled = launch_button.disabled or _campaign_screen_opening
 	_update_continue_button()
 
 #
@@ -300,12 +305,26 @@ func _update_continue_button():
 #
 
 var _continue_campaign = null
+#a campaign screen is opening for everyone: the buttons stay off
+var _campaign_screen_opening := false
 
 func _continue_server_campaign():
 	if !_continue_campaign:
 		return
+	_open_server_campaign_screen(_continue_campaign, 'campaign/CampaignMenu.tscn')
+
+#NEW CAMPAIGN (host): the list of campaigns (CampaignChooser), for everyone.
+#Launching one there replaces the campaign of this number of players
+func _new_server_campaign():
+	_open_server_campaign_screen(null, 'campaign/CampaignChooser.tscn')
+
+#everyone goes to a campaign screen (the campaign: null for the list of
+#campaigns)
+func _open_server_campaign_screen(campaign, scene: String):
+	_campaign_screen_opening = true
 	launch_button.disabled = true
 	get_node("%ContinueCampaign").disabled = true
+	get_node("%NewCampaign").disabled = true
 	networkManager.set_room_joinable(false)
 	var i = 1
 	for player in players:
@@ -314,8 +333,8 @@ func _continue_server_campaign():
 	cfc._rpc(self, "continue_client_campaign")
 	_save_player_name()
 	gameData.init_network_players(players)
-	gameData.campaign = _continue_campaign
-	gameData.campaign_change_scene(CFConst.PATH_CUSTOM + 'campaign/CampaignMenu.tscn')
+	gameData.campaign = campaign
+	gameData.campaign_change_scene(CFConst.PATH_CUSTOM + scene)
 
 #remotesync (see GameData.receive_campaign): the host did it already
 remotesync func continue_client_campaign():

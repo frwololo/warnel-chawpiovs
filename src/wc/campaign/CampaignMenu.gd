@@ -1,4 +1,4 @@
-# The campaign screen (bare map): choose and start a campaign, see where the
+# The campaign screen (bare map): see where the
 # running campaign is and its log, do the steps between two scenarios
 # (reward screens), launch the next scenario (TeamSelection in campaign
 # mode), abandon the campaign.
@@ -16,8 +16,6 @@ const SUBTITLE_FONT_SIZE := 32
 #the cards can get small (the large preview shows them): a shop has many
 const STEP_CARD_MIN_HEIGHT := 40
 
-#the campaign chosen in the list, before it starts
-var _chosen_campaign := ""
 #the current reward step: {player index: [card ids picked]}
 var _step_choices := {}
 #{player index: {card id: CampaignCardChoice}}
@@ -105,9 +103,8 @@ func refresh():
 	step_panel.visible = false
 	_set_step_layout(false)
 	get_node("%HealPanel").visible = false
-	get_node("%ExpertCampaign").visible = false
 	if !gameData.campaign:
-		_show_chooser()
+		_open_chooser()
 	else:
 		_show_campaign()
 
@@ -117,64 +114,27 @@ static func _clear(container: Node):
 		child.queue_free()
 
 #
-# No campaign running: the list of campaigns
+# No campaign running: the list of campaigns (CampaignChooser)
 #
 
-func _show_chooser():
+const CHOOSER_SCENE := "campaign/CampaignChooser.tscn"
+
+#the host (or the single player) goes to the list of campaigns, everyone
+#with it
+func _open_chooser():
 	title_label.text = "CAMPAIGN"
+	get_node("%NodesTitle").text = ""
+	log_label.bbcode_text = ""
+	abandon_button.visible = false
 	if _is_client():
 		subtitle_label.text = "The host is choosing a campaign"
-		get_node("%NodesTitle").text = ""
-		log_label.bbcode_text = ""
 		play_button.visible = true
 		_waiting_button(play_button)
-		abandon_button.visible = false
 		return
-	var codes = CampaignData.get_campaign_codes()
-	subtitle_label.text = "Choose a campaign" if codes else "No campaign available"
-	get_node("%NodesTitle").text = "CAMPAIGNS"
-	var group = ButtonGroup.new()
-	for code in codes:
-		var button = Button.new()
-		button.text = CampaignData.get_campaign_name(code)
-		button.toggle_mode = true
-		button.group = group
-		button.rect_min_size = Vector2(0, 60)
-		button.connect("pressed", self, "_choose_campaign", [code])
-		nodes_container.add_child(button)
-		if code == _chosen_campaign:
-			button.pressed = true
-	play_button.text = "START CAMPAIGN"
-	get_node("%ExpertCampaign").visible = true
-	play_button.visible = true
-	play_button.disabled = !_chosen_campaign
-	abandon_button.visible = false
-	_show_campaign_description(_chosen_campaign)
-	cfc.default_button_focus(nodes_container)
-
-func _choose_campaign(code):
-	_chosen_campaign = code
-	play_button.disabled = false
-	_show_campaign_description(code)
-
-func _show_campaign_description(code):
-	if !code:
-		log_label.bbcode_text = ""
-		return
-	var lines = ["[b]" + CampaignData.get_campaign_name(code) + "[/b]", ""]
-	var index = 1
-	for node_id in CampaignData.get_ordered_nodes(code):
-		lines.append(str(index) + ". " + CampaignData.get_node_name(code, node_id))
-		index += 1
-	log_label.bbcode_text = PoolStringArray(lines).join("\n")
-
-func _start_campaign():
-	if !_chosen_campaign:
-		return
-	var state = CampaignState.new_campaign(_chosen_campaign, get_node("%ExpertCampaign").pressed, _human_players())
-	state.save()
-	gameData.campaign = state
-	gameData.share_campaign()
+	if gameData.is_multiplayer_game:
+		gameData.call_deferred("campaign_change_scene", CFConst.PATH_CUSTOM + CHOOSER_SCENE)
+	else:
+		get_tree().call_deferred("change_scene", CFConst.PATH_CUSTOM + CHOOSER_SCENE)
 
 #
 # A campaign running
@@ -185,7 +145,6 @@ func _show_campaign():
 	var code = state.campaign_id
 	title_label.text = state.get_title()
 	get_node("%NodesTitle").text = "SCENARIOS"
-	var other_campaign = _chosen_campaign and _chosen_campaign != code
 	match state.phase:
 		CampaignState.PHASE_WON:
 			subtitle_label.text = "Campaign won!"
@@ -195,8 +154,6 @@ func _show_campaign():
 			subtitle_label.text = "Between two scenarios"
 		_:
 			subtitle_label.text = "Next: " + CampaignData.get_node_name(code, state.current_node)
-	if other_campaign:
-		subtitle_label.text = "Another campaign is running: abandon it to start " + CampaignData.get_campaign_name(_chosen_campaign)
 	var index = 1
 	for node_id in CampaignData.get_ordered_nodes(code):
 		var label = Label.new()
@@ -706,8 +663,6 @@ func _on_Play_pressed():
 		return
 	var state = gameData.campaign
 	if !state:
-		_start_campaign()
-		refresh()
 		return
 	if state.phase != CampaignState.PHASE_MAP or !state.can_play():
 		return

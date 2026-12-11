@@ -53,6 +53,7 @@ margin_bottom = 796.0
 custom_constants/separation = 20
 
 [node name="Title" type="Label" parent="Center/Panel/Margin/VBox"]
+unique_name_in_owner = true
 margin_right = 1396.0
 margin_bottom = 78.0
 custom_colors/font_color = Color( 1, 0.831373, 0.47451, 1 )
@@ -72,65 +73,73 @@ margin_bottom = 668.0
 custom_constants/separation = 16
 alignment = 1
 
+[node name="ScenarioButton" type="Button" parent="Center/Panel/Margin/VBox/HBox/Buttons"]
+unique_name_in_owner = true
+margin_right = 500.0
+margin_bottom = 80.0
+rect_min_size = Vector2( 500, 80 )
+text = "SCENARIO"
+
+[node name="CampaignButton" type="Button" parent="Center/Panel/Margin/VBox/HBox/Buttons"]
+unique_name_in_owner = true
+margin_right = 500.0
+margin_bottom = 80.0
+rect_min_size = Vector2( 500, 80 )
+text = "CAMPAIGN"
+
+[node name="DraftButton" type="Button" parent="Center/Panel/Margin/VBox/HBox/Buttons"]
+unique_name_in_owner = true
+margin_right = 500.0
+margin_bottom = 80.0
+rect_min_size = Vector2( 500, 80 )
+hint_tooltip = "Coming soon: choosing the hero to draft for"
+disabled = true
+text = "DRAFT"
+
 [node name="NewButton" type="Button" parent="Center/Panel/Margin/VBox/HBox/Buttons"]
 unique_name_in_owner = true
-margin_top = 220.0
+visible = false
 margin_right = 500.0
-margin_bottom = 300.0
+margin_bottom = 80.0
 rect_min_size = Vector2( 500, 80 )
-text = "NEW"
+text = "NEW SCENARIO"
 
 [node name="ContinueButton" type="Button" parent="Center/Panel/Margin/VBox/HBox/Buttons"]
 unique_name_in_owner = true
-margin_top = 316.0
+visible = false
 margin_right = 500.0
-margin_bottom = 396.0
+margin_bottom = 80.0
 rect_min_size = Vector2( 500, 80 )
 text = "CONTINUE"
 
 [node name="Summary" type="Label" parent="Center/Panel/Margin/VBox/HBox/Buttons"]
 unique_name_in_owner = true
-margin_top = 412.0
+visible = false
 margin_right = 500.0
-margin_bottom = 440.0
+margin_bottom = 28.0
 custom_colors/font_color = Color( 1, 1, 1, 0.65 )
 custom_fonts/font = SubResource( 1 )
 text = "Spider-Man / Rocket Raccoon vs Rhino"
 align = 1
 autowrap = true
 
-[node name="ContinueCampaignButton" type="Button" parent="Center/Panel/Margin/VBox/HBox/Buttons"]
+[node name="LoadButton" type="Button" parent="Center/Panel/Margin/VBox/HBox/Buttons"]
 unique_name_in_owner = true
 visible = false
-margin_top = 456.0
 margin_right = 500.0
-margin_bottom = 536.0
+margin_bottom = 80.0
 rect_min_size = Vector2( 500, 80 )
-text = "CONTINUE CAMPAIGN"
-
-[node name="CampaignSummary" type="Label" parent="Center/Panel/Margin/VBox/HBox/Buttons"]
-unique_name_in_owner = true
-visible = false
-margin_top = 552.0
-margin_right = 500.0
-margin_bottom = 580.0
-custom_colors/font_color = Color( 1, 1, 1, 0.65 )
-custom_fonts/font = SubResource( 1 )
-text = "The Rise of Red Skull - next: Absorbing Man"
-align = 1
-autowrap = true
+text = "LOAD"
 
 [node name="Spacer" type="Control" parent="Center/Panel/Margin/VBox/HBox/Buttons"]
-margin_top = 456.0
 margin_right = 500.0
-margin_bottom = 496.0
+margin_bottom = 40.0
 rect_min_size = Vector2( 0, 40 )
 
 [node name="BackButton" type="Button" parent="Center/Panel/Margin/VBox/HBox/Buttons"]
 unique_name_in_owner = true
-margin_top = 512.0
 margin_right = 500.0
-margin_bottom = 592.0
+margin_bottom = 80.0
 rect_min_size = Vector2( 500, 80 )
 text = "BACK"
 

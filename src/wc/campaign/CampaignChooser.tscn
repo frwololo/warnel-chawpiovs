@@ -1,0 +1,165 @@
+[gd_scene load_steps=5 format=2]
+
+[ext_resource path="res://themes/darktheme/darktheme.theme" type="Theme" id=1]
+[ext_resource path="res://src/wc/campaign/CampaignChooser.gd" type="Script" id=2]
+[ext_resource path="res://src/wc/cards/CardFanDisplay.tscn" type="PackedScene" id=3]
+
+[sub_resource type="ButtonGroup" id=1]
+
+[node name="CampaignChooser" type="Panel"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource( 1 )
+script = ExtResource( 2 )
+campaign_group = SubResource( 1 )
+
+[node name="Margin" type="MarginContainer" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+custom_constants/margin_right = 60
+custom_constants/margin_top = 40
+custom_constants/margin_left = 60
+custom_constants/margin_bottom = 40
+
+[node name="VBox" type="VBoxContainer" parent="Margin"]
+margin_left = 60.0
+margin_top = 40.0
+margin_right = 1860.0
+margin_bottom = 1040.0
+custom_constants/separation = 16
+
+[node name="Title" type="Label" parent="Margin/VBox"]
+unique_name_in_owner = true
+margin_right = 1800.0
+margin_bottom = 14.0
+text = "NEW CAMPAIGN"
+align = 1
+
+[node name="Subtitle" type="Label" parent="Margin/VBox"]
+unique_name_in_owner = true
+margin_top = 30.0
+margin_right = 1800.0
+margin_bottom = 44.0
+text = "Choose a campaign"
+align = 1
+autowrap = true
+
+[node name="Body" type="HBoxContainer" parent="Margin/VBox"]
+margin_top = 60.0
+margin_right = 1800.0
+margin_bottom = 914.0
+size_flags_vertical = 3
+custom_constants/separation = 40
+
+[node name="LeftColumn" type="VBoxContainer" parent="Margin/VBox/Body"]
+margin_right = 520.0
+margin_bottom = 854.0
+rect_min_size = Vector2( 520, 0 )
+custom_constants/separation = 12
+
+[node name="CampaignsTitle" type="Label" parent="Margin/VBox/Body/LeftColumn"]
+margin_right = 520.0
+margin_bottom = 14.0
+text = "CAMPAIGNS"
+
+[node name="Scroll" type="ScrollContainer" parent="Margin/VBox/Body/LeftColumn"]
+margin_top = 26.0
+margin_right = 520.0
+margin_bottom = 854.0
+size_flags_vertical = 3
+scroll_horizontal_enabled = false
+
+[node name="CampaignsMargin" type="MarginContainer" parent="Margin/VBox/Body/LeftColumn/Scroll"]
+margin_right = 520.0
+size_flags_horizontal = 3
+custom_constants/margin_right = 16
+custom_constants/margin_top = 4
+custom_constants/margin_left = 4
+custom_constants/margin_bottom = 4
+
+[node name="Campaigns" type="VBoxContainer" parent="Margin/VBox/Body/LeftColumn/Scroll/CampaignsMargin"]
+unique_name_in_owner = true
+margin_left = 4.0
+margin_top = 4.0
+margin_right = 504.0
+size_flags_horizontal = 3
+custom_constants/separation = 10
+
+[node name="RightColumn" type="VBoxContainer" parent="Margin/VBox/Body"]
+margin_left = 560.0
+margin_right = 1800.0
+margin_bottom = 854.0
+size_flags_horizontal = 3
+custom_constants/separation = 16
+
+[node name="Villains" parent="Margin/VBox/Body/RightColumn" instance=ExtResource( 3 )]
+unique_name_in_owner = true
+margin_right = 1240.0
+margin_bottom = 740.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+interactive = false
+
+[node name="Options" type="VBoxContainer" parent="Margin/VBox/Body/RightColumn"]
+unique_name_in_owner = true
+margin_top = 756.0
+margin_right = 1240.0
+margin_bottom = 854.0
+custom_constants/separation = 8
+
+[node name="OptionsTitle" type="Label" parent="Margin/VBox/Body/RightColumn/Options"]
+margin_right = 1240.0
+margin_bottom = 14.0
+text = "OPTIONS"
+
+[node name="ExpertCampaign" type="CheckBox" parent="Margin/VBox/Body/RightColumn/Options"]
+unique_name_in_owner = true
+margin_top = 22.0
+margin_right = 1240.0
+margin_bottom = 46.0
+text = "Expert campaign"
+
+[node name="CampaignOptions" type="VBoxContainer" parent="Margin/VBox/Body/RightColumn/Options"]
+unique_name_in_owner = true
+margin_top = 54.0
+margin_right = 1240.0
+margin_bottom = 54.0
+custom_constants/separation = 8
+
+[node name="Buttons" type="HBoxContainer" parent="Margin/VBox"]
+margin_top = 930.0
+margin_right = 1800.0
+margin_bottom = 1000.0
+custom_constants/separation = 30
+alignment = 1
+
+[node name="Launch" type="Button" parent="Margin/VBox/Buttons"]
+unique_name_in_owner = true
+margin_left = 485.0
+margin_right = 885.0
+margin_bottom = 70.0
+rect_min_size = Vector2( 400, 70 )
+disabled = true
+text = "LAUNCH"
+
+[node name="Back" type="Button" parent="Margin/VBox/Buttons"]
+unique_name_in_owner = true
+margin_left = 915.0
+margin_right = 1315.0
+margin_bottom = 70.0
+rect_min_size = Vector2( 400, 70 )
+text = "BACK"
+
+[node name="ReplaceDialog" type="ConfirmationDialog" parent="."]
+unique_name_in_owner = true
+margin_right = 500.0
+margin_bottom = 160.0
+rect_min_size = Vector2( 500, 160 )
+window_title = "Campaign"
+dialog_text = "You already have an active campaign. You will lose progress. Continue?"
+dialog_autowrap = true
+
+[connection signal="pressed" from="Margin/VBox/Buttons/Launch" to="." method="_on_Launch_pressed"]
+[connection signal="pressed" from="Margin/VBox/Buttons/Back" to="." method="_on_Back_pressed"]
+[connection signal="toggled" from="Margin/VBox/Body/RightColumn/Options/ExpertCampaign" to="." method="_on_option_toggled"]
+[connection signal="confirmed" from="ReplaceDialog" to="." method="_on_ReplaceDialog_confirmed"]

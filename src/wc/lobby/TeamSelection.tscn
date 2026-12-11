@@ -430,62 +430,6 @@ margin_bottom = 269.0
 size_flags_horizontal = 9
 text = "Launch"
 
-[node name="CampaignOffset" type="MarginContainer" parent="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel/ScenarioButtonPanel"]
-margin_top = 289.0
-margin_right = 128.0
-margin_bottom = 289.0
-custom_constants/margin_right = -8
-custom_constants/margin_left = 8
-
-[node name="CampaignPanel" type="PanelContainer" parent="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel/ScenarioButtonPanel/CampaignOffset"]
-unique_name_in_owner = true
-visible = false
-margin_left = 8.0
-margin_right = 136.0
-margin_bottom = 4.0
-
-[node name="CampaignMargin" type="MarginContainer" parent="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel/ScenarioButtonPanel/CampaignOffset/CampaignPanel"]
-margin_left = 2.0
-margin_top = 2.0
-margin_right = 238.0
-margin_bottom = 153.0
-custom_constants/margin_right = 25
-custom_constants/margin_top = 10
-custom_constants/margin_left = 10
-custom_constants/margin_bottom = 10
-
-[node name="CampaignBox" type="VBoxContainer" parent="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel/ScenarioButtonPanel/CampaignOffset/CampaignPanel/CampaignMargin"]
-margin_left = 10.0
-margin_top = 10.0
-margin_right = 211.0
-margin_bottom = 141.0
-custom_constants/separation = 6
-
-[node name="CampaignButton" type="Button" parent="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel/ScenarioButtonPanel/CampaignOffset/CampaignPanel/CampaignMargin/CampaignBox"]
-unique_name_in_owner = true
-margin_right = 201.0
-margin_bottom = 59.0
-size_flags_horizontal = 3
-text = "Campaign"
-
-[node name="CampaignSubtitle" type="Label" parent="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel/ScenarioButtonPanel/CampaignOffset/CampaignPanel/CampaignMargin/CampaignBox"]
-unique_name_in_owner = true
-margin_top = 65.0
-margin_right = 201.0
-margin_bottom = 95.0
-rect_min_size = Vector2( 108, 0 )
-size_flags_horizontal = 3
-align = 1
-autowrap = true
-
-[node name="ExpertCampaign" type="CheckBox" parent="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel/ScenarioButtonPanel/CampaignOffset/CampaignPanel/CampaignMargin/CampaignBox"]
-unique_name_in_owner = true
-margin_top = 101.0
-margin_right = 201.0
-margin_bottom = 131.0
-size_flags_horizontal = 4
-text = "Expert Campaign"
-
 [node name="Tween" type="Tween" parent="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab"]
 
 [node name="Margin2" type="MarginContainer" parent="MainMenu/Outercontainer"]
@@ -660,15 +604,6 @@ text = "Close"
 
 [node name="MenuTween" type="Tween" parent="."]
 
-[node name="CampaignReplaceDialog" type="ConfirmationDialog" parent="."]
-unique_name_in_owner = true
-margin_right = 500.0
-margin_bottom = 160.0
-rect_min_size = Vector2( 500, 160 )
-window_title = "Campaign"
-dialog_text = "You already have an active campaign. You will lose progress. Continue?"
-dialog_autowrap = true
-
 [node name="CampaignProblemsDialog" type="AcceptDialog" parent="."]
 unique_name_in_owner = true
 margin_right = 600.0
@@ -683,10 +618,8 @@ dialog_autowrap = true
 [connection signal="pressed" from="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel/ScenarioOptionsVContainer/ScenarioOptionsContainer/VBoxContainer/ScenarioPictureContainer/VillainStats" to="." method="_on_VillainStats_pressed"]
 [connection signal="pressed" from="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel/ScenarioOptionsVContainer/ScenarioOptionsContainer/VBoxContainer/VBoxContainer/HBoxContainer/ModularButton" to="." method="_on_ModularButton_pressed"]
 [connection signal="toggled" from="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel/ScenarioOptionsVContainer/ScenarioOptionsContainer/VBoxContainer/VBoxContainer/HBoxContainer2/ExpertMode" to="." method="_on_ExpertMode_toggled"]
-[connection signal="pressed" from="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel/ScenarioButtonPanel/CampaignOffset/CampaignPanel/CampaignMargin/CampaignBox/CampaignButton" to="." method="_on_CampaignButton_pressed"]
 [connection signal="pressed" from="MainMenu/Outercontainer/Margin2/HBoxContainer/CancelButton" to="." method="_on_CancelButton_pressed"]
 [connection signal="pressed" from="MainMenu/Outercontainer/Margin2/HBoxContainer/HBoxContainer/FolderLabel" to="." method="_on_FolderLabel_pressed"]
 [connection signal="pressed" from="MainMenu/ModularSelection/MarginContainer/VBoxContainer/ModularOK" to="." method="_on_ModularOK_pressed"]
 [connection signal="pressed" from="MainMenu/DownloadMenu/DownloadDeckContainer/VBoxContainer/HBoxContainer/DownloadDeckButton" to="." method="_on_DownloadDeck_pressed"]
 [connection signal="pressed" from="MainMenu/DownloadMenu/DownloadDeckContainer/VBoxContainer/DLCancelButton" to="." method="_on_DLCancelButton_pressed"]
-[connection signal="confirmed" from="CampaignReplaceDialog" to="." method="_on_CampaignReplaceDialog_confirmed"]

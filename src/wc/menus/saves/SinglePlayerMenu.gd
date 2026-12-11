@@ -1,75 +1,102 @@
 # warning-ignore-all:RETURN_VALUE_DISCARDED
 
-#SINGLE PLAYER's popup in the main menu (MainMenu), shown when a 1-player
-#current game or campaign exists: in front of the menu (dimmed), NEW,
-#CONTINUE CAMPAIGN (with the campaign and its next scenario under it, when a
-#campaign is saved: CONTINUE then reads CONTINUE SINGLE SCENARIO), CONTINUE (with a
-#one-line summary of that game under it: "Spider-Man / Rocket Raccoon vs
-#Rhino") and BACK, and the game's details (SaveDetails) while CONTINUE is
-#hovered or focused. BACK, Esc / B close it.
+#SINGLE PLAYER's popup in the main menu (MainMenu), in front of the menu
+#(dimmed). Two pages:
+# - the single player menu: SCENARIO, CAMPAIGN, DRAFT, BACK (open_root)
+# - a scenario or campaign menu: NEW SCENARIO / NEW CAMPAIGN, CONTINUE (with
+#   a one-line summary of what it goes on with under it: "Spider-Man /
+#   Rocket Raccoon vs Rhino"), LOAD and BACK, and the details of what
+#   CONTINUE goes on with (SaveDetails) while it is hovered or focused
+#   (open_kind). MainMenu skips this page when it would only offer NEW.
+#BACK, Esc / B: from a scenario or campaign menu back to the single player
+#menu, from there the popup closes.
 #The layout is in SinglePlayerMenu.tscn.
 extends Control
 
-signal new_pressed()
-signal continue_pressed()
-signal continue_campaign_pressed()
+#the single player menu's buttons
+signal scenario_pressed()
+signal campaign_pressed()
+signal draft_pressed()
+#a scenario or campaign menu's buttons, kind: "scenario" or "campaign"
+signal new_pressed(kind)
+signal continue_pressed(kind)
+signal load_pressed(kind)
 signal closed()
 
 const SaveDetailsScript = preload("res://src/wc/menus/saves/SaveDetails.gd")
 
+const ROOT_BUTTONS := ["ScenarioButton", "CampaignButton", "DraftButton"]
+const KIND_BUTTONS := ["NewButton", "ContinueButton", "LoadButton"]
+
+#"" on the single player menu, else "scenario" or "campaign"
+var kind := ""
+#what CONTINUE goes on with: [meta, thumbnail path]
+var _details := []
+
 func _ready():
-	var buttons = {"NewButton": "_on_new", "ContinueButton": "_on_continue", "ContinueCampaignButton": "_on_continue_campaign", "BackButton": "close"}
+	var buttons = {
+		"ScenarioButton": "_on_scenario",
+		"CampaignButton": "_on_campaign",
+		"DraftButton": "_on_draft",
+		"NewButton": "_on_new",
+		"ContinueButton": "_on_continue",
+		"LoadButton": "_on_load",
+		"BackButton": "_on_back",
+	}
 	for button_name in buttons:
 		var button = get_node("%" + button_name)
 		button.connect("pressed", self, buttons[button_name])
 		button.connect("mouse_entered", button, "grab_focus")
-	#the details of what each CONTINUE goes on with, while it is hovered or
-	#focused
-	for button_name in ["ContinueButton", "ContinueCampaignButton"]:
-		var button = get_node("%" + button_name)
-		button.connect("focus_entered", self, "_show_details_of", [button_name])
-		button.connect("mouse_entered", self, "_show_details_of", [button_name])
-		button.connect("focus_exited", self, "_show_details", [false])
-		button.connect("mouse_exited", self, "_show_details", [false])
-
-#the details shown for each CONTINUE: [meta, thumbnail path]
-var _details := {}
-
-#meta: the current game's save_meta (SaveManager.get_current_meta), empty if
-#none. campaign_summary: the saved campaign ("The Rise of Red Skull - next:
-#Absorbing Man"), "" if none; campaign_meta / campaign_thumbnail: its details
-#(its game in progress, or the campaign screen)
-func open(meta: Dictionary, thumbnail_path: String, campaign_summary := "", campaign_meta := {}, campaign_thumbnail := "") -> void:
-	_details = {
-		"ContinueButton": [meta, thumbnail_path],
-		"ContinueCampaignButton": [campaign_meta, campaign_thumbnail],
-	}
-	var has_game = !meta.empty()
-	var has_campaign = campaign_summary != ""
+	#the details of what CONTINUE goes on with, while it is hovered or focused
 	var continue_button = get_node("%ContinueButton")
-	continue_button.visible = has_game
-	continue_button.text = "CONTINUE SINGLE SCENARIO" if has_campaign else "CONTINUE"
-	get_node("%Summary").visible = has_game
-	get_node("%ContinueCampaignButton").visible = has_campaign
-	get_node("%CampaignSummary").visible = has_campaign
-	get_node("%CampaignSummary").text = campaign_summary
-	if has_game:
-		get_node("%Summary").text = SaveDetailsScript.summary_text(meta)
-	visible = true
-	if has_campaign:
-		get_node("%ContinueCampaignButton").grab_focus()
-		_show_details_of("ContinueCampaignButton")
-	else:
-		continue_button.grab_focus()
-		_show_details_of("ContinueButton")
+	continue_button.connect("focus_entered", self, "_show_details", [true])
+	continue_button.connect("mouse_entered", self, "_show_details", [true])
+	continue_button.connect("focus_exited", self, "_show_details", [false])
+	continue_button.connect("mouse_exited", self, "_show_details", [false])
 
-func _show_details_of(button_name: String) -> void:
-	var details = _details.get(button_name, [])
-	if !details or !details[0]:
+#the single player menu
+func open_root() -> void:
+	kind = ""
+	_details = []
+	get_node("%Title").text = "SINGLE PLAYER"
+	_show_buttons(ROOT_BUTTONS)
+	_show_details(false)
+	visible = true
+	get_node("%ScenarioButton").grab_focus()
+
+#a scenario or campaign menu. meta / thumbnail_path: what CONTINUE goes on
+#with (empty: no CONTINUE), summary: the line under it (scenario: from the
+#meta when ""), can_load: LOAD shown
+func open_kind(new_kind: String, meta: Dictionary, thumbnail_path: String, summary := "", can_load := false) -> void:
+	kind = new_kind
+	var campaign = kind == "campaign"
+	get_node("%Title").text = "CAMPAIGN" if campaign else "SCENARIO"
+	get_node("%NewButton").text = "NEW CAMPAIGN" if campaign else "NEW SCENARIO"
+	var has_continue = !meta.empty() or summary != ""
+	var shown = ["NewButton"]
+	if has_continue:
+		shown.append("ContinueButton")
+	if can_load:
+		shown.append("LoadButton")
+	_show_buttons(shown)
+	if has_continue and !summary:
+		summary = SaveDetailsScript.summary_text(meta)
+	get_node("%Summary").visible = has_continue and summary != ""
+	get_node("%Summary").text = summary
+	_details = [meta, thumbnail_path] if !meta.empty() else []
+	visible = true
+	if has_continue:
+		get_node("%ContinueButton").grab_focus()
+		_show_details(true)
+	else:
 		_show_details(false)
-		return
-	get_node("%Details").show_save(details[0], details[1])
-	_show_details(true)
+		get_node("%NewButton").grab_focus()
+
+#only these buttons (and BACK) are shown
+func _show_buttons(shown: Array) -> void:
+	for button_name in ROOT_BUTTONS + KIND_BUTTONS:
+		get_node("%" + button_name).visible = button_name in shown
+	get_node("%Summary").visible = false
 
 func close() -> void:
 	if !visible:
@@ -79,21 +106,41 @@ func close() -> void:
 
 #the details keep their place when hidden: the popup does not change size
 func _show_details(value: bool) -> void:
-	get_node("%Details").modulate.a = 1.0 if value else 0.0
+	if value and _details:
+		get_node("%Details").show_save(_details[0], _details[1])
+	get_node("%Details").modulate.a = 1.0 if value and _details else 0.0
+
+func _on_scenario() -> void:
+	emit_signal("scenario_pressed")
+
+func _on_campaign() -> void:
+	emit_signal("campaign_pressed")
+
+func _on_draft() -> void:
+	visible = false
+	emit_signal("draft_pressed")
 
 func _on_new() -> void:
 	visible = false
-	emit_signal("new_pressed")
-
-func _on_continue_campaign() -> void:
-	visible = false
-	emit_signal("continue_campaign_pressed")
+	emit_signal("new_pressed", kind)
 
 func _on_continue() -> void:
 	visible = false
-	emit_signal("continue_pressed")
+	emit_signal("continue_pressed", kind)
+
+func _on_load() -> void:
+	visible = false
+	emit_signal("load_pressed", kind)
+
+func _on_back() -> void:
+	if kind:
+		var was_campaign = kind == "campaign"
+		open_root()
+		get_node("%CampaignButton" if was_campaign else "%ScenarioButton").grab_focus()
+	else:
+		close()
 
 func _input(event):
 	if visible and gamepadHandler.is_ui_cancel_pressed(event):
 		get_tree().set_input_as_handled()
-		close()
+		_on_back()

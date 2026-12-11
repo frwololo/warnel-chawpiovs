@@ -193,8 +193,6 @@ func _ready():
 	var style_box = WCUtils.theme_flatbox_1()
 	get_node("%PanelContainerYourTeam").add_stylebox_override("panel", style_box)
 	get_node("%ScenarioOptionsContainer").add_stylebox_override("panel", style_box)
-	#the Campaign button, its campaign and the expert option, in their own box
-	get_node("%CampaignPanel").add_stylebox_override("panel", style_box)
 
 	var tween_h = h_tab.get_node("Tween")
 	var tween_s = s_tab.get_node("Tween")	
@@ -968,7 +966,6 @@ func _show_scenario(scenario_id):
 	_select_default_modular(scenario_id)
 
 	
-	_update_campaign_button(scenario_id)
 	var scenario_scene = all_scenarios_container.get_node("scenario_" + scenario_id)
 	if (scenario_scene):
 		display_scenario_picture()
@@ -1418,7 +1415,6 @@ func verify_launch_button():
 		return
 	_launch_ready = ready
 			
-	get_node("%CampaignButton").disabled = !ready
 	if ready:
 		enable_launch_button()
 		launch_button.grab_focus()
@@ -1703,69 +1699,6 @@ func _campaign_setup_team():
 			team[slot].owner = gameData.get_player_by_index(owner_id)
 		host_set_slot(slot, hero_id, deck_data)
 		slot += 1
-
-#"Play Campaign", under the launch button, when the scenario selected is
-#part of a campaign (single player for now), with the campaign's name
-var _campaign_of_scenario := ""
-
-func _update_campaign_button(scenario_id):
-	var campaigns = []
-	if !is_campaign_mode() and cfc.is_game_master():
-		campaigns = CampaignData.get_campaigns_for_scheme(scenario_id)
-	_campaign_of_scenario = campaigns[0] if campaigns else ""
-	var panel = get_node("%CampaignPanel")
-	panel.visible = !_campaign_of_scenario.empty()
-	get_node("%CampaignSubtitle").text = CampaignData.get_campaign_name(_campaign_of_scenario) if panel.visible else ""
-
-#a new campaign of the scenario selected, with the team chosen: its first
-#scenario starts right away. A campaign already saved is lost: the player
-#confirms first
-func _on_CampaignButton_pressed():
-	if !_campaign_of_scenario or !check_ready_to_launch():
-		return
-	var players = int(max(1, gameData.network_players.size()))
-	var existing = gameData.campaign
-	if !existing or existing.get_save_player_count() != players:
-		existing = CampaignStateScript.load_for(players)
-	#the campaign's rules, before anything is lost
-	if _show_campaign_problems(CampaignStateScript.new_campaign(_campaign_of_scenario, false, players)):
-		return
-	if existing:
-		var dialog: ConfirmationDialog = get_node("%CampaignReplaceDialog")
-		dialog.dialog_text = "You already have an active campaign (" + existing.get_name() + "). You will lose progress. Continue?"
-		dialog.popup_centered()
-		return
-	_start_new_campaign()
-
-func _on_CampaignReplaceDialog_confirmed():
-	_start_new_campaign()
-
-func _start_new_campaign():
-	var code = _campaign_of_scenario
-	if !code:
-		return
-	var players = int(max(1, gameData.network_players.size()))
-	CampaignStateScript.delete_for(players)
-	gameData.saves.clear_current_game(players, true)
-	var state = CampaignStateScript.new_campaign(code, get_node("%ExpertCampaign").pressed, players)
-	var node_id = state.current_node
-	var scheme_id = CampaignData.get_node_scheme_id(code, node_id)
-	if !scheme_id:
-		return
-	gameData.campaign = state
-	state.save()
-	_campaign_launch = {
-		"id": code,
-		"node": node_id,
-		"scheme_id": scheme_id,
-		"heroes": [],
-		"heroes_fixed": false,
-	}
-	#the first scenario of the campaign, with its own modular sets and
-	#options, if another of its scenarios is selected
-	if _scenario != scheme_id:
-		_show_scenario(scheme_id)
-	_launch_server_game()
 
 #the campaign's scenario, selected when the scenarios are loaded
 func _campaign_select_scenario():

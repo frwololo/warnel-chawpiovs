@@ -21,6 +21,13 @@ const SaveDetailsText = preload("res://src/wc/menus/saves/SaveDetails.gd")
 var mode = MODE.LOAD
 #hidden while the screenshot of a save is taken (the options menu)
 var capture_root: CanvasItem = null
+#opened from the main menu (single player, LOAD): no game to replace, the
+#save is continued as CONTINUE does
+var from_main_menu := false
+#only the saves of this many players (0: all)
+var only_players := 0
+#not the saves of a campaign's game (they come back with their campaign)
+var hide_campaign_saves := false
 
 var _saves := []
 var _selected := {}
@@ -51,7 +58,7 @@ func open(new_mode) -> void:
 
 #rebuilds the list; selects the save select_base, or the newest one
 func refresh(select_base := "") -> void:
-	_saves = gameData.saves.list_saves()
+	_saves = filter_saves(gameData.saves.list_saves(), only_players, hide_campaign_saves)
 	var rows = get_node("%Rows")
 	for child in rows.get_children():
 		rows.remove_child(child)
@@ -77,6 +84,18 @@ func refresh(select_base := "") -> void:
 	else:
 		_select({})
 		_default_focus()
+
+#the saves shown: of players players (0: all), not of a campaign's game
+#(save meta "campaign") with no_campaign
+static func filter_saves(saves: Array, players := 0, no_campaign := false) -> Array:
+	var result = []
+	for meta in saves:
+		if players and int(meta.get("players", 1)) != players:
+			continue
+		if no_campaign and str(meta.get("campaign", "")):
+			continue
+		result.append(meta)
+	return result
 
 func _on_row_focused(row) -> void:
 	#the keyboard / gamepad selects as it moves
@@ -115,7 +134,8 @@ func _show_reason(text: String) -> void:
 #Single player loads any save (a new board for its heroes); multiplayer
 #replaces everyone's game: the host only, same players and heroes
 func _cannot_load_reason(meta: Dictionary) -> String:
-	if !gameData.is_multiplayer_game:
+	#the main menu loads for a single player (it plays every hero)
+	if from_main_menu or !gameData.is_multiplayer_game:
 		return ""
 	if !cfc.is_game_master():
 		return tr("Only the host can load a game")
@@ -177,6 +197,12 @@ func _load_selected() -> void:
 		return
 	visible = false
 	emit_signal("closed", true)
+	if from_main_menu:
+		gameData.init_1player()
+		if !gameData.continue_game(save, false):
+			visible = true
+			_show_reason(tr("This save cannot be loaded"))
+		return
 	gameData.load_save(save)
 
 func _delete_selected() -> void:

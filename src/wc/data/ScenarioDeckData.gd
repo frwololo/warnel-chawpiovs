@@ -981,6 +981,20 @@ static func get_unlocked_scenarios():
 	
 	return unlocked_scenarios_ids
 
+#the boxes (box_name) with at least one unlocked scenario: {box_name: true}
+#(the box of its first villain, else of its main scheme)
+static func get_unlocked_boxes() -> Dictionary:
+	var unlocked_boxes = {}
+	for scenario_id in get_unlocked_scenarios():
+		var villain = get_first_villain_from_scheme(scenario_id)
+		if villain:
+			unlocked_boxes[villain.get("box_name", "")] = true
+		else:
+			var scheme = cfc.get_card_by_id(scenario_id)
+			if scheme:
+				unlocked_boxes[scheme.get("box_name", "")] = true
+	return unlocked_boxes
+
 #modular sets that can be chosen: in adventure mode, the modular sets of the
 #boxes with at least one unlocked villain (the cards of a box are the cards
 #of a SetDefinition_<box>.json file: their box_name, which is also their
@@ -990,19 +1004,11 @@ static func get_unlocked_modulars():
 	if !cfc.is_adventure_mode():
 		return cfc.modular_encounters.keys()
 
-	var unlocked_boxes = {}
+	var unlocked_boxes = get_unlocked_boxes()
 	var recommended = {}
 	for scenario_id in get_unlocked_scenarios():
 		for modular_id in get_array_data(scenario_id, "modular_default"):
 			recommended[str(modular_id).to_lower()] = true
-		var villain = get_first_villain_from_scheme(scenario_id)
-		if villain:
-			unlocked_boxes[villain.get("box_name", "")] = true
-		else:
-			#no villain found: the box of the scenario's main scheme
-			var scheme = cfc.get_card_by_id(scenario_id)
-			if scheme:
-				unlocked_boxes[scheme.get("box_name", "")] = true
 
 	var result = []
 	for modular_id in cfc.modular_encounters:

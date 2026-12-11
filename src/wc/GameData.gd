@@ -1117,6 +1117,8 @@ func build_save_meta(display_name: String, data: Dictionary) -> Dictionary:
 		"villain": {"card_id": villain.get("id", ""), "name": villain.get("name", "")},
 		"scheme": {"scheme_id": scenario.scheme_card_id, "name": scheme.get("name", "")},
 		"expert_mode": scenario.is_expert_mode,
+		#a campaign's game: its campaign id (single scenario saves leave it out)
+		"campaign": str(scenario.get_scenario_option("campaign").get("id", "")) if scenario.get_scenario_option("campaign") else "",
 		"game_version": CFConst.GAME_VERSION,
 		#where the game was in its log (GameLog.resume_from_data)
 		"log_seq": game_log.entries.size(),

@@ -1181,5 +1181,12 @@
 			"currency_label": "units",
 			"unique": true
 		}
-	}
+	},
+	"options": [
+		{
+			"key": "kree_supremacy",
+			"label": "Reveal Kree Supremacy in Ronan the Accuser (optional)",
+			"default": false
+		}
+	]
 }

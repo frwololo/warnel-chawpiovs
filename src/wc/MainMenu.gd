@@ -96,9 +96,12 @@ func _ready() -> void:
 		
 	init_button_signals(v_buttons)
 	var single_player_menu = get_node("%SinglePlayerMenu")
+	single_player_menu.connect("scenario_pressed", self, "_on_single_player_scenario")
+	single_player_menu.connect("campaign_pressed", self, "_on_single_player_campaign")
+	single_player_menu.connect("draft_pressed", self, "_on_single_player_draft")
 	single_player_menu.connect("new_pressed", self, "_on_single_player_new")
 	single_player_menu.connect("continue_pressed", self, "_on_single_player_continue")
-	single_player_menu.connect("continue_campaign_pressed", self, "_on_single_player_continue_campaign")
+	single_player_menu.connect("load_pressed", self, "_on_single_player_load")
 	single_player_menu.connect("closed", self, "_on_single_player_menu_closed")
 	# warning-ignore:return_value_discarded
 	resize()
@@ -477,33 +480,62 @@ func on_button_pressed(_button_name : String) -> void:
 				exit()
 
 #
-# SINGLE PLAYER: a new game, or, when a 1-player current game exists, a popup
-# in front of the menu (SinglePlayerMenu.tscn) with NEW, CONTINUE and BACK
+# SINGLE PLAYER: a popup in front of the menu (SinglePlayerMenu.tscn):
+# SCENARIO, CAMPAIGN, DRAFT. SCENARIO and CAMPAIGN open their own page (NEW,
+# CONTINUE when the current save exists, LOAD when other saves can be
+# loaded), skipped for NEW when it would offer nothing else
 #
 
-func _on_single_player():
-	var meta = gameData.saves.get_current_meta(1)
-	var campaign_summary = _campaign_summary()
-	if !meta and !campaign_summary:
-		# warning-ignore:return_value_discarded
-		next_scene(CFConst.PATH_CUSTOM + 'lobby/TeamSelection.tscn')
-		return
-	#the menu behind does not take the focus while the popup is open
-	_menu_focus_modes = cfc.disable_focus_mode(v_buttons)
-	var campaign_meta = {}
-	var campaign_thumbnail = ""
-	if campaign_summary:
-		#the campaign's game in progress, else the campaign itself
-		campaign_meta = gameData.saves.get_current_meta(1, true)
-		campaign_thumbnail = gameData.saves.current_thumbnail_path(1, true)
-		if campaign_meta:
-			campaign_meta["name"] = gameData.campaign.get_title()
-		else:
-			campaign_meta = gameData.campaign.get_save_meta()
-			campaign_thumbnail = CampaignStateScript.thumbnail_path_for(1)
-	get_node("%SinglePlayerMenu").open(meta if meta else {}, gameData.saves.current_thumbnail_path(1), campaign_summary, campaign_meta, campaign_thumbnail)
+const SaveLoadScreenScene = preload("res://src/wc/menus/saves/SaveLoadScreen.tscn")
+const SaveLoadScreenScript = preload("res://src/wc/menus/saves/SaveLoadScreen.gd")
 
-#the 1-player campaign saved, for the single player popup: "The Rise of Red
+var _menu_focus_modes := {}
+var _save_screen = null
+
+func _on_single_player():
+	#the menu behind does not take the focus while the popup is open
+	if !_menu_focus_modes:
+		_menu_focus_modes = cfc.disable_focus_mode(v_buttons)
+	get_node("%SinglePlayerMenu").open_root()
+
+#leaving the popup for another screen (or the menu): the menu's focus back
+func _leave_single_player_menu():
+	cfc.enable_focus_mode(_menu_focus_modes)
+	_menu_focus_modes = {}
+
+func _on_single_player_menu_closed():
+	_leave_single_player_menu()
+	get_node("%SinglePlayer").grab_focus()
+
+func _on_single_player_scenario():
+	var meta = gameData.saves.get_current_meta(1)
+	var can_load = !_loadable_saves().empty()
+	if !meta and !can_load:
+		_on_single_player_new("scenario")
+		return
+	get_node("%SinglePlayerMenu").open_kind("scenario", meta if meta else {}, gameData.saves.current_thumbnail_path(1), "", can_load)
+
+func _on_single_player_campaign():
+	var campaign_summary = _campaign_summary()
+	if !campaign_summary:
+		_on_single_player_new("campaign")
+		return
+	#the campaign's game in progress, else the campaign itself
+	var campaign_meta = gameData.saves.get_current_meta(1, true)
+	var campaign_thumbnail = gameData.saves.current_thumbnail_path(1, true)
+	if campaign_meta:
+		campaign_meta["name"] = gameData.campaign.get_title()
+	else:
+		campaign_meta = gameData.campaign.get_save_meta()
+		campaign_thumbnail = CampaignStateScript.thumbnail_path_for(1)
+	get_node("%SinglePlayerMenu").open_kind("campaign", campaign_meta, campaign_thumbnail, campaign_summary, false)
+
+func _on_single_player_draft():
+	_leave_single_player_menu()
+	# warning-ignore:return_value_discarded
+	next_scene(CFConst.PATH_CUSTOM + 'deckbuilder/Drafter.tscn')
+
+#the 1-player campaign saved, for the campaign page: "The Rise of Red
 #Skull - next: Absorbing Man", "" if none
 func _campaign_summary() -> String:
 	var state = CampaignStateScript.load_for(1)
@@ -519,11 +551,26 @@ func _campaign_summary() -> String:
 		return state.get_name() + " - " + node_name + ", round " + str(game_meta.get("round", 1))
 	return state.get_name() + " - next: " + node_name
 
-#CONTINUE CAMPAIGN: the campaign's game in progress, where it was left, or
-#the campaign screen
-func _on_single_player_continue_campaign():
-	cfc.enable_focus_mode(_menu_focus_modes)
-	_menu_focus_modes = {}
+func _on_single_player_new(kind: String):
+	_leave_single_player_menu()
+	if kind == "campaign":
+		#the list of campaigns
+		gameData.campaign = null
+		# warning-ignore:return_value_discarded
+		next_scene(CFConst.PATH_CUSTOM + 'campaign/CampaignChooser.tscn')
+		return
+	# warning-ignore:return_value_discarded
+	next_scene(CFConst.PATH_CUSTOM + 'lobby/TeamSelection.tscn')
+
+func _on_single_player_continue(kind: String):
+	_leave_single_player_menu()
+	if kind == "campaign":
+		_continue_campaign()
+	else:
+		_continue_single_player()
+
+#the campaign's game in progress, where it was left, or the campaign screen
+func _continue_campaign():
 	gameData.init_1player()
 	if gameData.saves.has_current_game(1, true):
 		if gameData.continue_game(gameData.saves.get_current_game(1, true)):
@@ -532,29 +579,40 @@ func _on_single_player_continue_campaign():
 	# warning-ignore:return_value_discarded
 	next_scene(CFConst.PATH_CUSTOM + 'campaign/CampaignMenu.tscn')
 
-var _menu_focus_modes := {}
-
-func _on_single_player_menu_closed():
-	cfc.enable_focus_mode(_menu_focus_modes)
-	_menu_focus_modes = {}
-	get_node("%SinglePlayer").grab_focus()
-
-func _on_single_player_new():
-	cfc.enable_focus_mode(_menu_focus_modes)
-	_menu_focus_modes = {}
-	# warning-ignore:return_value_discarded
-	next_scene(CFConst.PATH_CUSTOM + 'lobby/TeamSelection.tscn')
-
-func _on_single_player_continue():
-	cfc.enable_focus_mode(_menu_focus_modes)
-	_menu_focus_modes = {}
-	_continue_single_player()
-
 #the 1-player current game (SaveManager), where it was left
 func _continue_single_player():
 	gameData.init_1player()
 	if !gameData.continue_game(gameData.saves.get_current_game(1)):
 		set_info_text("Could not continue the last game")
+
+#
+# LOAD: the saves of single scenarios (SaveLoadScreen.tscn, as in the
+# options menu), loaded as CONTINUE does
+#
+
+#the saves the single player scenario page can load: 1 player, not of a
+#campaign's game
+func _loadable_saves() -> Array:
+	return SaveLoadScreenScript.filter_saves(gameData.saves.list_saves(), 1, true)
+
+func _on_single_player_load(_kind: String):
+	#a single player game (gameData starts as multiplayer until told)
+	gameData.init_1player()
+	if !is_instance_valid(_save_screen):
+		_save_screen = SaveLoadScreenScene.instance()
+		add_child(_save_screen)
+		_save_screen.connect("closed", self, "_on_save_screen_closed")
+	_save_screen.from_main_menu = true
+	_save_screen.only_players = 1
+	_save_screen.hide_campaign_saves = true
+	_save_screen.open(SaveLoadScreenScript.MODE.LOAD)
+
+#back from LOAD without loading: the scenario page again
+func _on_save_screen_closed(loaded):
+	if loaded:
+		_leave_single_player_menu()
+		return
+	_on_single_player_scenario()
 
 func show_options(subpage = ""):
 	$OptionsMenu.show_me($CenterContainer, subpage)

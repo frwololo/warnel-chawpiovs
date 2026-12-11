@@ -3610,9 +3610,25 @@ func can_i_play_this_ability(card, trigger := "") -> int:
 			return hero_id
 	return 0
 	
+#Action abilities ("manual"): players trigger them on the cards they
+#control and on encounter cards, except the obligations of other players.
+#Some encounter cards have a hero as controller here (a minion engaged with
+#them...): that doesn't keep the other players from their actions
+const ACTION_TRIGGERS := ["manual", "manual_override"]
+
+func is_encounter_action_for_all(card, trigger) -> bool:
+	if !(trigger in ACTION_TRIGGERS):
+		return false
+	if !card.has_method("is_encounter") or !card.is_encounter() or card.is_card_type("obligation"):
+		return false
+	return true
+
 func can_hero_play_this_ability(hero_index, card, trigger := "") -> bool:
 	var card_controller_id = card.get_controller_hero_id()
 	var hero_card = get_identity_card(hero_index)
+
+	if is_encounter_action_for_all(card, trigger):
+		return true
 	
 	#TODO hack here where for an enemy attack trigger, we force 
 	#the allowed user id based on the attack target id

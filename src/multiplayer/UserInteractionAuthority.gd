@@ -75,6 +75,10 @@ func compute_authority() -> Dictionary:
 
 	#enemy cards, multiple players can react except when they're the specific target
 	var is_enemy_card = owner_card.get_controller_hero_id() <= 0
+	#the action abilities of an encounter card (not an obligation) are for
+	#every player, whoever controls the card (a minion engaged with a hero)
+	if gameData.is_encounter_action_for_all(owner_card, trigger):
+		is_enemy_card = true
 	var allowed_heroes = []
 	if is_enemy_card:
 		allowed_heroes = gameData.get_currently_playing_hero_ids()
@@ -110,11 +114,19 @@ func compute_authority() -> Dictionary:
 			if gameData.get_current_local_hero_id() != override_controller_id:
 				authority_cache["error"] = "Current Local hero id (" +  str(gameData.get_current_local_hero_id()) + ") not matching override " + str(override_controller_id)
 				return authority_cache
+			#an action on an obligation: only its hero (the acting hero is
+			#given for every encounter card, see WCCard._add_encounter_action_hero)
+			if trigger in gameData.ACTION_TRIGGERS and owner_card.has_method("is_encounter") and owner_card.is_encounter() \
+					and !gameData.can_hero_play_this_ability(override_controller_id, owner_card, trigger):
+				authority_cache["error"] = "Hero " + str(override_controller_id) + " cannot play " + owner_card.canonical_name + " (another player's)"
+				return authority_cache
 		else:
 		#can only trigger if I'm the controller of the ability or if enemy card (will send online to other clients)
 
 			if for_hero_id:
-				if !gameData.can_hero_play_this_ability(for_hero_id, owner_card):
+				#the trigger only for actions (enemy_attack has its own rule there)
+				var action_trigger = trigger if trigger in gameData.ACTION_TRIGGERS else ""
+				if !gameData.can_hero_play_this_ability(for_hero_id, owner_card, action_trigger):
 					authority_cache["error"] = "Requested for_hero_id (" +  str(for_hero_id) + ") cannot play this ability"
 					return authority_cache
 			else:

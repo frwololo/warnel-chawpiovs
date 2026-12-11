@@ -1,0 +1,98 @@
+{
+	"_comments": "Any player can trigger the action abilities of encounter cards, whoever they are engaged with: Spider-Man (hero 2) uses the Hero Action of Jolt, engaged with Iron Man (hero 1)",
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Iron Man"
+				}
+			},
+			{
+				"herodeckdata": {
+					"hero": "Spider-Man"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "01094"
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b",
+					"tokens": {"threat": 4}
+				}
+			],
+			"identity1": [
+				{
+					"card": "Iron Man"
+				}
+			],
+			"enemies1": [
+				{
+					"card": "Jolt #50133"
+				}
+			],
+			"deck1": [
+				{
+					"card": "Genius"
+				}
+			],
+			"identity2": [
+				{
+					"card": "Spider-Man"
+				}
+			],
+			"deck2": [
+				{
+					"card": "Backflip"
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "activate",
+			"value": "Jolt #50133",
+			"hero": 2
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Iron Man"
+				}
+			},
+			{
+				"herodeckdata": {
+					"hero": "Spider-Man"
+				}
+			}
+		],
+		"board": {
+			"identity1": [
+				{
+					"card": "Iron Man",
+					"exhausted": false
+				}
+			],
+			"enemies1": [
+				{
+					"card": "Jolt #50133",
+					"tokens": {"parley": 1}
+				}
+			],
+			"identity2": [
+				{
+					"card": "Spider-Man",
+					"exhausted": true
+				}
+			]
+		}
+	}
+}

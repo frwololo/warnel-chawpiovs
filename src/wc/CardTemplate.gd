@@ -1905,7 +1905,15 @@ func attempt_to_play(user_click:bool = false, origin_event = null):
 			return false
 		#we already sent a request and should be waiting for full resolution	
 
-		var interaction_authority:UserInteractionAuthority = UserInteractionAuthority.new(self)
+		#checked for the hero acting on an encounter card, as the action
+		#will run below (_add_encounter_action_hero) and as the highlight
+		#checks it (get_affordable_manual_actions). Without it, with several
+		#heroes on this client, another hero could pass the check (the
+		#obligation's own hero), and the action then ran for the acting
+		#hero, who isn't allowed: it waited for a decision from nobody
+		var authority_details = {}
+		_add_encounter_action_hero(authority_details, gameData.get_current_local_hero_id())
+		var interaction_authority:UserInteractionAuthority = UserInteractionAuthority.new(self, null, "manual", authority_details)
 		var interaction_authorized = interaction_authority.interaction_authorized()			
 		
 		if !interaction_authorized or !gameData.theStack.is_player_allowed_to_click(self):

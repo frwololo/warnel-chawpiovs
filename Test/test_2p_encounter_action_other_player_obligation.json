@@ -1,0 +1,120 @@
+{
+	"_comments": "Players cannot trigger the action abilities of obligations in other players' play areas: Peter Parker (hero 2) cannot use the Alter-Ego Action of Tony Stark's Zola's Algorithm, Tony Stark (hero 1) can",
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Iron Man"
+				}
+			},
+			{
+				"herodeckdata": {
+					"hero": "Spider-Man"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "01094"
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b",
+					"tokens": {
+						"threat": 4
+					}
+				}
+			],
+			"identity1": [
+				{
+					"card": "Tony Stark"
+				}
+			],
+			"upgrade_support1": [
+				{
+					"card": "Zola's Algorithm"
+				}
+			],
+			"hand1": [
+				{
+					"card": "Stark Tower"
+				}
+			],
+			"deck1": [
+				{
+					"card": "Backflip"
+				}
+			],
+			"identity2": [
+				{
+					"card": "Peter Parker"
+				}
+			],
+			"hand2": [
+				{
+					"card": "Enhanced Spider-Sense"
+				}
+			],
+			"deck2": [
+				{
+					"card": "Backflip"
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"_comments": "refused: another player's obligation",
+			"type": "activate",
+			"value": "Zola's Algorithm",
+			"hero": 2
+		},
+		{
+			"type": "activate",
+			"value": "Zola's Algorithm",
+			"hero": 1
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Iron Man"
+				}
+			},
+			{
+				"herodeckdata": {
+					"hero": "Spider-Man"
+				}
+			}
+		],
+		"board": {
+			"identity1": [
+				{
+					"card": "Tony Stark",
+					"exhausted": true
+				}
+			],
+			"discard1": [
+				{
+					"card": "Stark Tower"
+				}
+			],
+			"identity2": [
+				{
+					"card": "Peter Parker",
+					"exhausted": false
+				}
+			],
+			"hand2": [
+				{
+					"card": "Enhanced Spider-Sense"
+				}
+			]
+		}
+	}
+}

@@ -1901,7 +1901,11 @@ static func _compute_signal_registrations(tmp_scripts) -> Array:
 func attempt_to_play(user_click:bool = false, origin_event = null):
 	#don't try to activate the card if the click was the result of targeting
 	if user_click:
-		if gameData.is_targeting_ongoing() or gameData.manual_action_happened_too_recently():
+		if gameData.is_targeting_ongoing():
+			_log_click_refused("targeting ongoing")
+			return false
+		if gameData.manual_action_happened_too_recently():
+			_log_click_refused("another action happened too recently")
 			return false
 		#we already sent a request and should be waiting for full resolution	
 
@@ -1916,22 +1920,30 @@ func attempt_to_play(user_click:bool = false, origin_event = null):
 		var interaction_authority:UserInteractionAuthority = UserInteractionAuthority.new(self, null, "manual", authority_details)
 		var interaction_authorized = interaction_authority.interaction_authorized()			
 		
-		if !interaction_authorized or !gameData.theStack.is_player_allowed_to_click(self):
+		if !interaction_authorized:
+			_log_click_refused("not authorized: " + str(interaction_authority.compute_authority().get("error", "")))
+			network_request_rejected()
+			return false
+		if !gameData.theStack.is_player_allowed_to_click(self):
+			_log_click_refused("the stack doesn't allow clicks (run mode " + str(gameData.theStack.run_mode) + ")")
 			network_request_rejected()
 			return false
 		
 		#gamedata is running some automated clicks from a previous request	
 		if gameData.sequence_blocks_player_clicks():
+			_log_click_refused("a sequence of automated clicks is running")
 			return false
 
 		#step 4d: a death or stack_idle is the next pick but the flow is held
 		#(animation, announce): it goes first on every client
 		if gameData.flow_blocks_new_action():
+			_log_click_refused("the flow is held (death, stack idle)")
 			return false
 		
 	#for manual attempts to play we only allow board or hand
 	var state_exec = get_state_exec()
 	if user_click and !(state_exec in ["hand", "board"]):
+		_log_click_refused("card state " + state_exec + " (state " + str(state) + ")")
 		return false
 
 	if user_click:
@@ -1970,7 +1982,15 @@ func attempt_to_play(user_click:bool = false, origin_event = null):
 	gameData.restart_manual_action_stopwatch()
 	if user_click:
 		_resume_finished_hero()
+		_log_click("click accepted, running its manual scripts " + to_json(details))
 	return execute_scripts(self,"manual",details)
+
+#{click} log lines: a click on a card that does nothing says why
+func _log_click(message: String):
+	cfc.LOG("{click} " + canonical_name + " (" + str(get_state_exec()) + "): " + message, true)
+
+func _log_click_refused(reason: String):
+	_log_click("click refused: " + reason)
 
 #A player who clicked "finished" for this player turn and now chooses to
 #play or activate a card is playing again: their hero badge goes back to
@@ -2572,6 +2592,8 @@ func execute_scripts(
 	var can_i_run = can_execute_scripts()
 	if typeof(can_i_run) == TYPE_BOOL:
 		if !can_i_run:
+			if trigger == "manual" and run_type == CFInt.RunType.NORMAL:
+				_log_click("manual scripts can't run (inactive attachment)")
 			return null
 	else:
 		if !(trigger in (can_i_run)):
@@ -2662,6 +2684,8 @@ func execute_scripts(
 
 	
 	if ! get_potential_scripts(trigger):
+		if trigger == "manual" and run_type == CFInt.RunType.NORMAL:
+			_log_click("no manual script")
 		return null
 
 	#from this point we work on a copy of the passed trigger_details,
@@ -2819,6 +2843,8 @@ func choose_and_execute_scripts(state_scripts_dict, trigger_card, trigger, trigg
 			#to everyone, as if the player had picked it
 			force_user_interaction_required = true
 	if !state_scripts:
+		if trigger == "manual" and run_type == CFInt.RunType.NORMAL:
+			_log_click("no manual script for state " + get_state_exec() + " (filtered out)")
 		cfc.remove_ongoing_process(self, "core_execute_scripts")
 		return null
 	
@@ -3047,6 +3073,11 @@ func execute_chosen_script(state_scripts, trigger_card,  trigger_details, run_ty
 	# costs can be paid, then we proceed with the actual run
 	# we add the script to the server stack for execution
 	if (!is_network_call and not only_cost_check):
+		if trigger == "manual" and run_type == CFInt.RunType.NORMAL:
+			if sceng.user_interaction_status == CFConst.USER_INTERACTION_STATUS.NOK_UNAUTHORIZED_USER:
+				_log_click("not authorized to pay the cost")
+			elif !(sceng.can_all_costs_be_paid or sceng.has_else_condition()):
+				_log_click("costs can't be paid")
 		if sceng.user_interaction_status == CFConst.USER_INTERACTION_STATUS.NOK_UNAUTHORIZED_USER:
 			gameData.theStack.set_pending_network_interaction(interaction_authority,  checksum, "not authorized to pay cost")
 			cfc.remove_ongoing_process(self, "core_execute_scripts")
@@ -3115,6 +3146,8 @@ func _on_Card_gui_input(event) -> void:
 		return
 	
 	if cfc.game_paused:
+		if event is InputEventMouseButton and event.is_pressed():
+			_log_click_refused("game paused")
 		return
 
 	#a click on an overlay (pile popup, StackEventDisplay) that reached this
@@ -3124,6 +3157,8 @@ func _on_Card_gui_input(event) -> void:
 		var mouse_pointer = cfc.NMAP.board.mouse_pointer
 		if !mouse_pointer.current_focused_card \
 				and mouse_pointer.is_card_hidden_by_overlay(self):
+			if event.is_pressed():
+				_log_click_refused("hidden by an overlay")
 			return
 
 	cfc.add_ongoing_process(self, "_on_Card_gui_input_" + canonical_name)
@@ -3133,8 +3168,14 @@ func _on_Card_gui_input(event) -> void:
 		# we need to double check that the card which is receiving the
 		# gui input, is actually the one with the highest index.
 		# We use our mouse pointer which is tracking this info.
+		if event.is_pressed() and event.get_button_index() == 1 \
+				and self == cfc.NMAP.board.mouse_pointer.current_focused_card \
+				and (are_hovered_manipulation_buttons() or tokens.are_hovered()):
+			_log_click("click on the card's buttons or tokens, not on the card")
 		if cfc.NMAP.board.mouse_pointer.current_focused_card \
 				and self != cfc.NMAP.board.mouse_pointer.current_focused_card:
+			if event.is_pressed():
+				_log_click("click passed on to the focused card " + cfc.NMAP.board.mouse_pointer.current_focused_card.canonical_name)
 			cfc.NMAP.board.mouse_pointer.current_focused_card._on_Card_gui_input(event)
 		# If the player left clicks, we need to see if it's a double-click
 		# or a long click

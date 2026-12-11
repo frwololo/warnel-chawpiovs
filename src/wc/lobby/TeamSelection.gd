@@ -1311,7 +1311,8 @@ func _apply_slot_state(slot, slot_state:Dictionary):
 	#data
 	if gameData.id_to_network_id.has(owner_index):
 		data.owner = gameData.get_player_by_index(owner_index)
-	if data.get_hero_id() != hero_id or data.get_deck_id() != deck_id:
+	#deck ids are ints, or strings ("base_<hero>"): compared as strings
+	if data.get_hero_id() != hero_id or str(data.get_deck_id()) != str(deck_id):
 		data.set_hero_id(hero_id) #also clears the deck
 		if hero_id and deck_data:
 			data.set_deck_data(deck_data)
@@ -1331,7 +1332,7 @@ func _apply_slot_state(slot, slot_state:Dictionary):
 		else:
 			text_rect.texture = null
 			text_rect.visible = false
-	if hero_changed or previous["owner"] != owner_index or previous["deck_id"] != deck_id:
+	if hero_changed or previous["owner"] != owner_index or str(previous["deck_id"]) != str(deck_id):
 		hero_deck_select.show_hero_deck(hero_id, deck_data, _decks_to_list(slot, hero_id, deck_data))
 
 	_applied_slots[slot] = {"owner": owner_index, "hero": hero_id, "deck_id": deck_id}

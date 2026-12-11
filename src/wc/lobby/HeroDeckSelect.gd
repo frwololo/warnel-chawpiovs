@@ -225,7 +225,8 @@ func _on_deck_changed(index):
 	trash_button.visible = false
 	stats_button.visible = false
 	
-	if typeof(new_deck_id) == TYPE_STRING:
+	#the menu's commands (a deck id can be a string too: "base_<hero>")
+	if typeof(new_deck_id) == TYPE_STRING and !decks_index.has(new_deck_id):
 		match new_deck_id:
 			"__dl__":
 				lobby.display_download_menu()

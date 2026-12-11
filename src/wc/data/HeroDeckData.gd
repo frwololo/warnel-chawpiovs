@@ -152,7 +152,8 @@ func loadstate_from_json(json:Dictionary) -> bool:
 	var deck_id = json_data.get("deck_id", -1) 
 	deck_data = json_data.get("deck_data", {}) 
 	if !deck_data:
-		if deck_id > 0:
+		#local decks have int ids ("base_<hero>" ones are strings)
+		if typeof(deck_id) in [TYPE_INT, TYPE_REAL] and deck_id > 0:
 			load_deck_data_from_local_id(deck_id)
 		else:
 			#fallback

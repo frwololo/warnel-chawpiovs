@@ -10,13 +10,13 @@ var OK_COLOR := 	Color(0.1,11,0.1)
 # The time it takes to switch from one menu tab to another
 const menu_switch_time = 0.35
 
-onready var v_buttons := $MainMenu/HBox/VBox/Center/VButtons
+onready var v_buttons := get_node("%VButtons")
 onready var main_menu := $MainMenu
 onready var v_folder_label := $MainMenu/HBox/VBox/Margin2/Label
 onready var status_msg := $MainMenu/HBox/VBox/WaitingMsg
-onready var players_container := $MainMenu/HBox/VBox/Players
-onready var launch_button := $MainMenu/HBox/VBox/Center/VButtons/Launch
-onready var status := $MainMenu/HBox/StatusLabel
+onready var players_container := get_node("%Players")
+onready var launch_button := get_node("%Launch")
+onready var status := get_node("%StatusLabel")
 
 var peer = null
 # dictionary indexed by network_id for each player.

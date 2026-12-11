@@ -81,6 +81,7 @@ func set_mode(mode):
 			get_checkbox().visible = (_msg_id != "")				
 
 func simple_message(title, message, msg_id = ""):
+	_local_only = true
 	_msg_id = msg_id
 	get_node("%Title").text = title	
 	set_mode(MODES.MESSAGE)
@@ -118,11 +119,23 @@ func popup_centered():
 	call_deferred("init_default_focus")	
 
 
+#an optional confirmation is answered by its player for everyone (each
+#client has the same window). A message (simple_message) is only on this
+#client: answered here, nothing to send (sent, it reached no window on the
+#others: "Node not found: .../OptionalConfirmation")
+var _local_only := false
+
 func _on_OptionalConfirmation_confirmed() -> void:
+	if _local_only:
+		confirmed()
+		return
 	cfc._rpc(self,"confirmed")
 
 
 func _on_OptionalConfirmation_cancelled() -> void:
+	if _local_only:
+		cancelled()
+		return
 	cfc._rpc(self,"cancelled")		
 
 remotesync func confirmed() -> void:
@@ -151,8 +164,10 @@ func _mouse_entered(button):
 	button.grab_focus()
 
 func force_select_by_title(keyword: String):
+	#one answer: both were sent, the second one to a window already freed
 	if keyword in ["yes", "ok", "confirm"]:
 		_on_OptionalConfirmation_confirmed()
+		return
 	_on_OptionalConfirmation_cancelled()
 
 func init_default_focus():

@@ -1190,10 +1190,21 @@ func _host_state_changed():
 	_broadcast_pending = true
 	call_deferred("_broadcast_team_state")
 
+#the clients whose team selection is up (they asked for the state,
+#request_team_state): the others don't have this node yet, a message to them
+#is lost (a "Node not found: TeamSelection" error) and they ask for the
+#state anyway when ready
+var _clients_ready := {}
+
 func _broadcast_team_state():
 	_broadcast_pending = false
 	_state_version += 1
-	cfc._rpc(self, "apply_team_state", _build_team_state())
+	var state = _build_team_state()
+	apply_team_state(state)
+	var connected = Array(get_tree().get_network_connected_peers()) if get_tree().network_peer else []
+	for network_id in _clients_ready:
+		if network_id in connected:
+			cfc._rpc_id(self, network_id, "apply_team_state", state)
 
 func _build_team_state() -> Dictionary:
 	var slots = []
@@ -1222,6 +1233,7 @@ func _send_team_state_to(network_id):
 	cfc._rpc_id(self, network_id, "apply_team_state", _build_team_state())
 
 mastersync func request_team_state():
+	_clients_ready[cfc.get_rpc_sender_id()] = true
 	_send_team_state_to(cfc.get_rpc_sender_id())
 
 mastersync func master_state_applied(version):

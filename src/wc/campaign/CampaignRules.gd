@@ -1,6 +1,6 @@
 # The rules a team must follow to play the next scenario of a campaign, in
 # one place: TeamSelection checks them before launching, the multiplayer
-# host will too. Also the campaign's copy of a deck (strip_banned).
+# host will too. Also the campaign's copy of a deck (campaign_deck).
 extends Reference
 
 const CampaignData = preload("res://src/wc/campaign/CampaignData.gd")
@@ -26,7 +26,7 @@ static func check_team(state, heroes: Array) -> Array:
 				result.append({"player": i, "kind": PROBLEM_HERO, "card_id": hero_id})
 	#cards the campaign took away (a "banned" log entry: allies in Hydra
 	#Prison) are not a problem: the campaign's copy of a deck goes without
-	#them (strip_banned)
+	#them (campaign_deck)
 	var prohibited = CampaignData.get_prohibited_cards(state.campaign_id)
 	for i in heroes.size():
 		var deck_data = heroes[i].get("deck_data", {})
@@ -54,22 +54,27 @@ static func describe_problems(problems: Array, heroes: Array) -> String:
 				lines.append(card_name + " (in " + deck + ") can't be used in this campaign")
 	return PoolStringArray(lines).join("\n")
 
-#the campaign's copy of a deck: the deck without the cards the campaign
-#took away. The deck itself (its file) is left alone.
-#{"deck_data": the copy, "removed": [card ids taken out]}
-static func strip_banned(state, deck_data: Dictionary) -> Dictionary:
-	var result = {"deck_data": deck_data, "removed": []}
+#the campaign's copy of a player's deck (player: seat, 0 indexed): the deck
+#with the cards the campaign added (rewards), without the cards it took
+#away (allies in Hydra Prison), as the game will load it. The deck itself
+#(its file) is left alone.
+#{"deck_data": the copy, "added": [card ids], "removed": [card ids]}
+static func campaign_deck(state, player_index: int, deck_data: Dictionary) -> Dictionary:
+	var result = {"deck_data": deck_data, "added": [], "removed": []}
 	if !state or !deck_data.has("slots"):
 		return result
-	var banned = state.get_banned_cards()
-	if !banned:
-		return result
 	var copy = deck_data.duplicate(true)
-	for card_id in deck_data["slots"]:
+	var slots: Dictionary = copy["slots"]
+	for card_id in state.get_campaign_cards(player_index):
+		slots[card_id] = slots.get(card_id, 0) + 1
+		result["added"].append(card_id)
+	var banned = state.get_banned_cards()
+	for card_id in slots.keys():
 		if _contains_card(banned, card_id):
-			copy["slots"].erase(card_id)
+			slots.erase(card_id)
 			result["removed"].append(card_id)
-	if result["removed"]:
+			result["added"].erase(card_id)
+	if result["added"] or result["removed"]:
 		result["deck_data"] = copy
 	return result
 

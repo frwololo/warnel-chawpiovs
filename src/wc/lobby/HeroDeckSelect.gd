@@ -364,27 +364,36 @@ func load_deck_contents(deck_info):
 
 			
 	deck_container.setup(settings)
-	#campaign: the deck without the cards the campaign took away (allies
-	#in Hydra Prison). The deck itself is unchanged (edit, save)
+	#campaign: the deck with the cards the campaign added (rewards), without
+	#those it took away (allies in Hydra Prison). The deck itself is
+	#unchanged (edit, save)
 	var shown = _campaign_deck(deck_info)
 	if enable_deck_container:
 		deck_container.load_cards(shown)
 		deck_container.original_deck_data = deck_info
 
-#the campaign's copy of the deck, and a note saying what it lacks
+#the campaign's copy of the deck, and a note saying how it differs
 func _campaign_deck(deck_info):
 	campaign_note.visible = false
 	if typeof(deck_info) != TYPE_DICTIONARY or !lobby or !lobby.has_method("campaign_state_for_decks"):
 		return deck_info
-	var stripped = CampaignRules.strip_banned(lobby.campaign_state_for_decks(), deck_info)
-	if !stripped["removed"]:
+	var copy = CampaignRules.campaign_deck(lobby.campaign_state_for_decks(), my_index, deck_info)
+	var lines = []
+	if copy["added"]:
+		lines.append("Added by the campaign: " + _card_names(copy["added"]))
+	if copy["removed"]:
+		lines.append("Removed by the campaign: " + _card_names(copy["removed"]))
+	if !lines:
 		return deck_info
-	var names = []
-	for card_id in stripped["removed"]:
-		names.append(cfc.get_card_name_by_id(card_id))
-	campaign_note.text = "Removed by the campaign: " + PoolStringArray(names).join(", ")
+	campaign_note.text = PoolStringArray(lines).join("\n")
 	campaign_note.visible = true
-	return stripped["deck_data"]
+	return copy["deck_data"]
+
+static func _card_names(card_ids: Array) -> String:
+	var names = []
+	for card_id in card_ids:
+		names.append(cfc.get_card_name_by_id(card_id))
+	return PoolStringArray(names).join(", ")
 
 #deck change notification from a remote caller
 func set_deck (deck_data, caller_id):

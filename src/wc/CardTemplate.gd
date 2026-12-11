@@ -256,7 +256,23 @@ func lock_controller_hero_id():
 func unlock_controller_hero_id():
 	_controller_hero_is_locked = false		
 
+#an encounter card attached to a villain or a minion
+func is_attached_to_enemy_encounter() -> bool:
+	if !is_encounter():
+		return false
+	var host = current_host_card
+	if !host or !is_instance_valid(host):
+		return false
+	return host.is_card_type("villain") or host.is_card_type("minion")
+
 func set_controller_hero_id(hero_id:int, lock = false):
+	#an encounter card attached to an enemy (villain, minion) is the
+	#villain's, whoever it was revealed for (Experimental Weapons revealed in
+	#a hero's reveal zone, then attached to the villain): no player controls it
+	if is_attached_to_enemy_encounter():
+		hero_id = 0
+		_controller_hero_is_locked = false
+		lock = false
 	if _controller_hero_is_locked:
 		return
 	if lock:

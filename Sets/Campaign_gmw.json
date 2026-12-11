@@ -1,0 +1,151 @@
+{
+	"code": "gmw",
+	"name": "The Galaxy's Most Wanted",
+	"box": "gmw",
+	"prohibited_cards": [],
+	"prohibited_modular_sets": [],
+	"log": {
+		"units": {
+			"scope": "player",
+			"type": "counter",
+			"label": "Unspent units"
+		}
+	},
+	"map": {
+		"layout": "linear",
+		"start": "brotherhood_of_badoon",
+		"nodes": {
+			"brotherhood_of_badoon": {
+				"next": "infiltrate_the_museum"
+			},
+			"infiltrate_the_museum": {
+				"next": "escape_the_museum"
+			},
+			"escape_the_museum": {
+				"next": "nebula"
+			},
+			"nebula": {
+				"next": "ronan"
+			},
+			"ronan": {
+				"final": true
+			}
+		}
+	},
+	"scenarios": {
+		"brotherhood_of_badoon": {
+			"scheme_id": "16061",
+			"setup": [],
+			"victory": [
+				{
+					"name": "step",
+					"step": "market"
+				}
+			]
+		},
+		"infiltrate_the_museum": {
+			"scheme_id": "16073",
+			"setup": [],
+			"victory": [
+				{
+					"name": "step",
+					"step": "market"
+				}
+			]
+		},
+		"escape_the_museum": {
+			"scheme_id": "16082",
+			"setup": [],
+			"victory": [
+				{
+					"name": "step",
+					"step": "market"
+				}
+			]
+		},
+		"nebula": {
+			"scheme_id": "16091",
+			"setup": [],
+			"victory": [
+				{
+					"name": "step",
+					"step": "market"
+				}
+			]
+		},
+		"ronan": {
+			"scheme_id": "16106",
+			"setup": [],
+			"victory": []
+		}
+	},
+	"steps": {
+		"market": {
+			"type": "choose_card",
+			"text": "The Market: each player may spend their units on Market cards (each card once in the group). Bought cards stay in that player's deck for the rest of the campaign and don't count toward the deck size.",
+			"cards": [
+				"16150",
+				"16151",
+				"16152",
+				"16153",
+				"16154",
+				"16155",
+				"16156",
+				"16157",
+				"16158",
+				"16159",
+				"16160",
+				"16161",
+				"16162",
+				"16163",
+				"16164",
+				"16165",
+				"16166",
+				"16167",
+				"16168",
+				"16169",
+				"16170",
+				"16171",
+				"16172",
+				"16173",
+				"16174",
+				"16175",
+				"16176",
+				"16177"
+			],
+			"prices": {
+				"16150": 1,
+				"16151": 1,
+				"16152": 1,
+				"16153": 1,
+				"16154": 2,
+				"16155": 2,
+				"16156": 2,
+				"16157": 2,
+				"16158": 3,
+				"16159": 3,
+				"16160": 3,
+				"16161": 3,
+				"16162": 4,
+				"16163": 4,
+				"16164": 4,
+				"16165": 4,
+				"16166": 5,
+				"16167": 5,
+				"16168": 5,
+				"16169": 5,
+				"16170": 6,
+				"16171": 6,
+				"16172": 6,
+				"16173": 6,
+				"16174": 7,
+				"16175": 7,
+				"16176": 7,
+				"16177": 7
+			},
+			"currency": "units",
+			"currency_label": "units",
+			"unique": true
+		}
+	}
+}

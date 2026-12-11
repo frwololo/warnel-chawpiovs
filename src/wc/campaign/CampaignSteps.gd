@@ -12,6 +12,7 @@
 #   {"name": "add_campaign_cards", "collect"}: each player gets the cards
 #       collected for them (the Captive allies they rescued)
 #   {"name": "step", "step": step id}: a reward screen, done on the map
+#       (choose_card, upgrade_card)
 #   {"name": "if", "condition", "then": [...], "else": [...]}
 #   {"name": "lose_campaign"}
 # "collect" reads the board, see collect()
@@ -311,6 +312,35 @@ static func get_step_players(state, step: Dictionary) -> Array:
 		result.append(i)
 	return result
 
+#"choose_card" is a shop: each card has a price ("prices": {card: price},
+#1 when not given) and each player a budget:
+# - "currency": a player counter of the log ("units"), paid on confirm. The
+#   step is optional unless it says otherwise (buying nothing is fine)
+# - no currency: "keep" (1), nothing paid. Each player picks as many cards
+#   as they can, unless the step is "optional"
+#A pick that goes over the budget drops the oldest picks (keep 1: the new
+#pick replaces the old one)
+static func has_currency(step: Dictionary) -> bool:
+	return step.has("currency")
+
+static func get_price(step: Dictionary, card_id: String) -> int:
+	var prices = step.get("prices", {})
+	if prices.has(card_id):
+		return int(prices[card_id])
+	#the prices may name a card the way the file does (name, "name #id")
+	for key in prices:
+		if cfc.get_corrected_card_id(str(key)) == card_id:
+			return int(prices[key])
+	return 1
+
+static func get_budget(state, step: Dictionary, player_index: int) -> int:
+	if has_currency(step):
+		return int(state.get_value(str(step["currency"]), player_index))
+	return int(step.get("keep", 1))
+
+static func is_optional(step: Dictionary) -> bool:
+	return bool(step.get("optional", has_currency(step)))
+
 #"choose_card": the cards a player can pick: the step's cards, minus the
 #ones the group already has when they are unique (one copy in the box)
 static func get_step_choices(state, step: Dictionary, player_index: int) -> Array:
@@ -338,6 +368,10 @@ static func apply_step(state, step: Dictionary, choices: Dictionary):
 			for player_index in choices:
 				for card_id in choices[player_index]:
 					state.add_campaign_card(int(player_index), str(card_id))
+					#bought with the currency
+					if has_currency(step):
+						state.apply({"op": "remove", "key": str(step["currency"]),
+								"value": get_price(step, str(card_id)), "player": int(player_index)})
 		"upgrade_card":
 			var upgrades = step.get("upgrades", {})
 			for player_index in choices:

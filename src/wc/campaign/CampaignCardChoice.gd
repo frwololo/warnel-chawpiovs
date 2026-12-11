@@ -22,6 +22,13 @@ func _ready():
 func set_card_height(height: float):
 	rect_min_size = Vector2(round(default_size.x * height / default_size.y), height)
 
+#a card the player can't take (too expensive): dimmed, not clickable
+const UNAVAILABLE_MODULATE := Color(0.45, 0.45, 0.45, 1)
+
+func set_available(value: bool, clickable := true):
+	modulate = Color(1, 1, 1, 1) if value else UNAVAILABLE_MODULATE
+	disabled = !value or !clickable
+
 func setup(_card_id: String):
 	card_id = _card_id
 	default_size = rect_min_size

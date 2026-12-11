@@ -13,7 +13,8 @@ const CampaignCardChoiceScene = preload("res://src/wc/campaign/CampaignCardChoic
 const TITLE_FONT_SIZE := 64
 const SUBTITLE_FONT_SIZE := 32
 #the smallest height of a reward card, when the cards shrink to fit
-const STEP_CARD_MIN_HEIGHT := 80
+#the cards can get small (the large preview shows them): a shop has many
+const STEP_CARD_MIN_HEIGHT := 40
 
 #the campaign chosen in the list, before it starts
 var _chosen_campaign := ""
@@ -377,11 +378,26 @@ func _current_step_definition() -> Dictionary:
 		return {}
 	return CampaignData.get_step(state.campaign_id, current.get("step", ""))
 
+#a player's cards go on up to this many rows, whichever number of rows gives
+#the largest cards
+const STEP_MAX_ROWS := 4
+const STEP_CARD_SEPARATION := 6
+#{player index: GridContainer}
+var _step_grids := {}
+#{player index: Label}: the player's name (and what they can spend)
+var _step_labels := {}
+#{player index: rows of cards}
+var _step_rows := {}
+
 func _show_step():
 	var state = gameData.campaign
 	var step = _current_step_definition()
+	var currency = CampaignSteps.has_currency(step)
 	_step_choices = {}
 	_step_buttons = {}
+	_step_labels = {}
+	_step_rows = {}
+	_step_grids = {}
 	var players_container = get_node("%StepPlayers")
 	_clear(players_container)
 	var players = CampaignSteps.get_step_players(state, step) if step else []
@@ -400,15 +416,27 @@ func _show_step():
 		name_label.rect_min_size = Vector2(220, 0)
 		name_label.autowrap = true
 		row.add_child(name_label)
+		_step_labels[i] = name_label
+		#the cards: one row for now, _fit_step_cards picks the number of rows
+		var grid = GridContainer.new()
+		grid.columns = choices.size()
+		grid.add_constant_override("hseparation", STEP_CARD_SEPARATION)
+		grid.add_constant_override("vseparation", STEP_CARD_SEPARATION)
+		row.add_child(grid)
+		_step_grids[i] = grid
+		_step_rows[i] = 1
 		for card_id in choices:
 			var button = CampaignCardChoiceScene.instance()
 			button.setup(card_id)
+			if currency:
+				button.hint_tooltip += " (" + str(CampaignSteps.get_price(step, card_id)) + " " + _currency_name(step) + ")"
 			#multiplayer: the hero's player picks
 			button.disabled = !_is_mine(i)
 			button.connect("toggled", self, "_step_card_toggled", [i, card_id])
-			row.add_child(button)
+			grid.add_child(button)
 			_step_buttons[i][card_id] = button
 		players_container.add_child(row)
+		_update_step_row(i)
 	if !has_choices:
 		#nothing to choose (every card taken, no player concerned): done.
 		#The host moves on, and tells the clients
@@ -418,30 +446,119 @@ func _show_step():
 		return
 	step_panel.visible = true
 	get_node("%StepText").text = str(step.get("text", ""))
-	get_node("%StepSkip").visible = step.get("optional", false) and !_is_client()
+	get_node("%StepSkip").visible = CampaignSteps.is_optional(step) and !_is_client()
 	_update_step_confirm()
 	#once the rest of the screen is laid out
 	call_deferred("_fit_step_cards")
 
-#the reward cards shrink (all rows alike) until the screen holds them all
+#the reward cards shrink (all rows alike) until the screen holds them all,
+#in height (the rows of all players) and in width (the longest row)
 func _fit_step_cards():
 	if !step_panel.visible or !_step_buttons:
 		return
 	var buttons = []
+	var rows = 0
+	var columns = 1
 	for player_index in _step_buttons:
 		for card_id in _step_buttons[player_index]:
 			buttons.append(_step_buttons[player_index][card_id])
+		rows += _step_rows.get(player_index, 1)
+		columns = max(columns, ceil(_step_buttons[player_index].size() / float(_step_rows.get(player_index, 1))))
 	var full_size: Vector2 = buttons[0].default_size
 	for button in buttons:
 		button.set_card_height(full_size.y)
-	#the screen's content is taller than the screen by this much
-	var overflow = get_node("Margin").get_combined_minimum_size().y - rect_size.y
-	if overflow <= 0:
+	if _step_grids:
+		_fit_step_rows(full_size)
+		rows = 0
+		columns = 1
+		for player_index in _step_buttons:
+			rows += _step_rows.get(player_index, 1)
+			columns = max(columns, ceil(_step_buttons[player_index].size() / float(_step_rows.get(player_index, 1))))
+	#the screen's content is bigger than the screen by this much
+	var overflow: Vector2 = get_node("Margin").get_combined_minimum_size() - rect_size
+	if overflow.x <= 0 and overflow.y <= 0:
 		return
-	var height = full_size.y - ceil(overflow / _step_buttons.size())
-	height = clamp(height, STEP_CARD_MIN_HEIGHT, full_size.y)
+	var height = full_size.y
+	if overflow.y > 0:
+		height = min(height, full_size.y - ceil(overflow.y / rows))
+	if overflow.x > 0:
+		var width = full_size.x - ceil(overflow.x / columns)
+		height = min(height, floor(width * full_size.y / full_size.x))
+	var min_height = STEP_CARD_MIN_HEIGHT
+	height = clamp(height, min_height, full_size.y)
 	for button in buttons:
 		button.set_card_height(height)
+	#text wraps differently once the cards are smaller: shrink a bit more
+	#if needed, once the screen has been laid out again
+	_shrink_step_cards_more(buttons, height, rows, min_height)
+
+func _shrink_step_cards_more(buttons: Array, height: float, rows: int, min_height: float):
+	for _i in range(3):
+		yield(get_tree(), "idle_frame")
+		if !is_instance_valid(buttons[0]) or !buttons[0].is_inside_tree():
+			return
+		var still_over = get_node("Margin").get_combined_minimum_size().y - rect_size.y
+		if still_over <= 0 or height <= min_height:
+			return
+		height = max(min_height, height - ceil(still_over / rows))
+		for button in buttons:
+			button.set_card_height(height)
+
+#the number of rows (the same for all players) that gives the largest cards.
+#Cards are at full size: what isn't cards in the screen's size doesn't change
+func _fit_step_rows(full_size: Vector2):
+	var players_count = _step_grids.size()
+	var most_cards = 1
+	for player_index in _step_grids:
+		most_cards = max(most_cards, _step_buttons[player_index].size())
+	#what isn't cards, with all grids on 1 row
+	for player_index in _step_grids:
+		_step_grids[player_index].columns = max(1, _step_buttons[player_index].size())
+	var content: Vector2 = get_node("Margin").get_combined_minimum_size()
+	var fixed = Vector2(content.x - most_cards * full_size.x - (most_cards - 1) * STEP_CARD_SEPARATION,
+			content.y - players_count * full_size.y)
+	var space = rect_size - fixed
+	var best_rows = 1
+	var best_height = 0.0
+	for grid_rows in range(1, STEP_MAX_ROWS + 1):
+		var columns = ceil(most_cards / float(grid_rows))
+		var width = (space.x - (columns - 1) * STEP_CARD_SEPARATION) / columns
+		var height = (space.y - players_count * (grid_rows - 1) * STEP_CARD_SEPARATION) / (players_count * grid_rows)
+		height = min(min(height, width * full_size.y / full_size.x), full_size.y)
+		#more rows only for larger cards
+		if height > best_height + 0.5:
+			best_height = height
+			best_rows = grid_rows
+	for player_index in _step_grids:
+		var count = max(1, _step_buttons[player_index].size())
+		_step_grids[player_index].columns = int(ceil(count / float(best_rows)))
+		_step_rows[player_index] = int(ceil(count / float(_step_grids[player_index].columns)))
+
+static func _currency_name(step: Dictionary) -> String:
+	return str(step.get("currency_label", step.get("currency", "units")))
+
+#what a player has spent on the cards they picked
+func _step_spent(step: Dictionary, player_index: int) -> int:
+	var spent = 0
+	for card_id in _step_choices.get(player_index, []):
+		spent += CampaignSteps.get_price(step, card_id)
+	return spent
+
+#a player's row: what they have left to spend (with a currency), the cards
+#they can't afford even with nothing else picked dimmed
+func _update_step_row(player_index: int):
+	var step = _current_step_definition()
+	if !_step_buttons.has(player_index):
+		return
+	var state = gameData.campaign
+	var budget = CampaignSteps.get_budget(state, step, player_index)
+	if CampaignSteps.has_currency(step):
+		var left = budget - _step_spent(step, player_index)
+		_step_labels[player_index].text = cfc.get_card_name_by_id(state.players[player_index]["hero_id"]) \
+				+ "\n" + _currency_name(step).capitalize() + ": " + str(left) + " / " + str(budget)
+	for card_id in _step_buttons[player_index]:
+		var affordable = CampaignSteps.get_price(step, card_id) <= budget
+		_step_buttons[player_index][card_id].set_available(affordable, _is_mine(player_index))
 
 #the picks the host sent being shown: not picks of this player
 var _showing_host_picks := false
@@ -484,12 +601,17 @@ remotesync func receive_step_choices(choices: Dictionary):
 		for card_id in _step_buttons[player_index]:
 			_step_buttons[player_index][card_id].pressed = card_id in picked
 	_showing_host_picks = false
+	for player_index in _step_buttons:
+		_update_step_row(player_index)
 	_update_step_confirm()
 
 func _pick_step_card(pressed: bool, player_index: int, card_id: String):
 	var step = _current_step_definition()
-	var keep = int(step.get("keep", 1))
+	var budget = CampaignSteps.get_budget(gameData.campaign, step, player_index)
 	var picked: Array = _step_choices[player_index]
+	if pressed and CampaignSteps.get_price(step, card_id) > budget:
+		_step_buttons[player_index][card_id].pressed = false
+		return
 	if pressed:
 		if !(card_id in picked):
 			picked.append(card_id)
@@ -498,26 +620,44 @@ func _pick_step_card(pressed: bool, player_index: int, card_id: String):
 			for other in _step_buttons:
 				if other != player_index and _step_buttons[other].has(card_id):
 					_step_buttons[other][card_id].pressed = false
-		while picked.size() > keep:
+		#over the budget: the oldest picks go
+		while _step_spent(step, player_index) > budget and picked[0] != card_id:
 			var dropped = picked.pop_front()
 			_step_buttons[player_index][dropped].pressed = false
 	else:
 		picked.erase(card_id)
+	for one_player in _step_buttons:
+		_update_step_row(one_player)
 	_update_step_confirm()
 
 func _update_step_confirm():
 	var step = _current_step_definition()
-	var keep = int(step.get("keep", 1))
 	var ready = true
-	if !step.get("optional", false):
+	if !CampaignSteps.is_optional(step):
 		for player_index in _step_choices:
-			var available = _step_buttons[player_index].size()
-			if _step_choices[player_index].size() < min(keep, available):
+			if _can_pick_more(step, player_index):
 				ready = false
 	get_node("%StepConfirm").disabled = !ready
 	#multiplayer: the host confirms, once everyone picked
 	if _is_client():
 		_waiting_button(get_node("%StepConfirm"))
+
+#a card the player could still add to their picks (not another player's
+#when cards are unique)
+func _can_pick_more(step: Dictionary, player_index: int) -> bool:
+	var left = CampaignSteps.get_budget(gameData.campaign, step, player_index) - _step_spent(step, player_index)
+	var picked = _step_choices[player_index]
+	for card_id in _step_buttons[player_index]:
+		if card_id in picked or CampaignSteps.get_price(step, card_id) > left:
+			continue
+		var taken = false
+		if step.get("unique", true):
+			for other in _step_choices:
+				if other != player_index and card_id in _step_choices[other]:
+					taken = true
+		if !taken:
+			return true
+	return false
 
 func _on_StepConfirm_pressed():
 	if _is_client():

@@ -70,7 +70,7 @@ func get_title() -> String:
 func get_save_meta() -> Dictionary:
 	var heroes = []
 	for player in players:
-		heroes.append({"hero_id": player["hero_id"], "owner": 1})
+		heroes.append({"hero_id": player["hero_id"], "owner": int(player.get("owner", 1))})
 	var meta = {
 		"name": get_title(),
 		"heroes": heroes,

@@ -1623,6 +1623,8 @@ func _launch_server_game():
 		scenario_options["villain_key"] = ScenarioDeckData.resolve_random_villain_key(_scenario, scenario_options["villain_key"])
 	if is_campaign_mode():
 		scenario_options["campaign"] = _campaign_start_game()
+		#multiplayer: every player sets the game up with the campaign
+		gameData.share_campaign()
 	launch_data = {
 		"team": serialized_team,
 		"scheme_id" : _scenario, 
@@ -1672,16 +1674,21 @@ func is_campaign_mode() -> bool:
 #the heroes of the campaign, once it has some: they are set, the player
 #can change their deck
 func _campaign_setup_team():
-	if !is_campaign_mode() or !cfc.is_game_master():
+	if !is_campaign_mode():
 		return
-	var header = get_node("%ScenarioHeader")
-	header.text = gameData.campaign.get_title()
+	get_node("%ScenarioHeader").text = gameData.campaign.get_title()
+	if !cfc.is_game_master():
+		return
 	var slot = 0
 	for hero in _campaign_launch.get("heroes", []):
 		var hero_id = hero.get("hero_id", "")
 		var deck_data = hero.get("deck_data", {})
 		if !_is_deck_for_hero(deck_data, hero_id):
 			deck_data = _default_deck_for_hero(hero_id)
+		#multiplayer: each hero with the player who played it so far
+		var owner_id = int(hero.get("owner", 1))
+		if gameData.id_to_network_id.has(owner_id):
+			team[slot].owner = gameData.get_player_by_index(owner_id)
 		host_set_slot(slot, hero_id, deck_data)
 		slot += 1
 
@@ -1691,7 +1698,7 @@ var _campaign_of_scenario := ""
 
 func _update_campaign_button(scenario_id):
 	var campaigns = []
-	if !is_campaign_mode() and !gameData.is_multiplayer_game and cfc.is_game_master():
+	if !is_campaign_mode() and cfc.is_game_master():
 		campaigns = CampaignData.get_campaigns_for_scheme(scenario_id)
 	_campaign_of_scenario = campaigns[0] if campaigns else ""
 	var panel = get_node("%CampaignPanel")
@@ -1765,13 +1772,15 @@ func campaign_heroes_locked() -> bool:
 func campaign_state_for_decks():
 	return gameData.campaign if is_campaign_mode() else null
 
-#the team, as the campaign sees it: [{"hero_id", "deck_data"}], in seat order
+#the team, as the campaign sees it: [{"hero_id", "deck_data", "owner"}], in
+#seat order (owner: the player, 1 indexed)
 func _campaign_team() -> Array:
 	var heroes = []
 	for i in HERO_COUNT:
 		var data: HeroDeckData = team[i]
 		if data.get_hero_id():
-			heroes.append({"hero_id": data.get_hero_id(), "deck_data": data.deck_data})
+			var owner = data.owner.get_id() if data.owner else 1
+			heroes.append({"hero_id": data.get_hero_id(), "deck_data": data.deck_data, "owner": owner})
 	return heroes
 
 #the team breaks the campaign's rules: a dialog says how, true
@@ -1969,8 +1978,14 @@ func _on_CancelButton_pressed():
 	#campaign mode: back to the campaign
 	if is_campaign_mode():
 		gameData.campaign_launch = {}
-		get_tree().change_scene(CFConst.PATH_CUSTOM + 'campaign/CampaignMenu.tscn')
-		return
+		#multiplayer: the host takes everyone back, a client leaves
+		if gameData.is_multiplayer_game:
+			if cfc.is_game_master():
+				gameData.campaign_change_scene(CFConst.PATH_CUSTOM + 'campaign/CampaignMenu.tscn')
+				return
+		else:
+			get_tree().change_scene(CFConst.PATH_CUSTOM + 'campaign/CampaignMenu.tscn')
+			return
 	self.queue_free()
 	gameData.disconnect_from_network()
 	get_tree().change_scene(CFConst.PATH_CUSTOM + 'MainMenu.tscn')

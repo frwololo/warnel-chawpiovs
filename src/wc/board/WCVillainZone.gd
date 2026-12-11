@@ -106,7 +106,11 @@ func load_scenario():
 	var extra_decks = scenario_data.get_extra_decks()
 	for extra_deck in extra_decks:
 		load_deck(extra_deck["deck_contents"], extra_deck["name"])
-		shuffle_deck( extra_deck["name"])
+		#shuffled right away, before the setup goes on: shuffle_deck waits
+		#for the animations and shuffles after its own, so the game's rng
+		#was drawn from in a different order on each client (multiplayer
+		#desync: each client revealed a different card from the deck)
+		cfc.NMAP[extra_deck["name"]].shuffle_cards(!gameData.testSuite, false)
 
 	var scheme_data = scenario_data.schemes[0]
 	var scheme_ckey = scheme_data["_code"] 

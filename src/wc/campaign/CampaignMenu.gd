@@ -39,11 +39,53 @@ func _ready():
 	title_label.add_color_override("font_color", GameSummaryScreen.VICTORY_COLOR)
 	subtitle_label.add_font_override("font", GameSummaryScreen.title_font(SUBTITLE_FONT_SIZE))
 	var humans = _human_players()
-	if !gameData.campaign or gameData.campaign.get_save_player_count() != humans:
+	#multiplayer: a client's campaign is the host's (GameData.receive_campaign)
+	if !_is_client() and (!gameData.campaign or gameData.campaign.get_save_player_count() != humans):
 		gameData.campaign = CampaignState.load_for(humans)
+	gameData.connect("campaign_received", self, "refresh")
 	cfc.buttons_grab_focus_on_mouse_entered(self)
 	connect("resized", self, "_fit_step_cards")
 	refresh()
+	gameData.share_campaign()
+
+func _exit_tree():
+	if gameData.is_connected("campaign_received", self, "refresh"):
+		gameData.disconnect("campaign_received", self, "refresh")
+
+#
+# Multiplayer: the host owns the campaign and runs this screen (it starts the
+# scenarios, confirms the steps). Each player picks for their own heroes
+# (rewards, heal): a client's picks are requests to the host, the host
+# shares the result
+#
+
+#a multiplayer client
+static func _is_client() -> bool:
+	return gameData.is_multiplayer_game and !cfc.is_game_master()
+
+#this peer plays the hero (player_index: seat). Single player: every hero
+static func _is_mine(player_index: int) -> bool:
+	if !gameData.is_multiplayer_game or !gameData.campaign:
+		return true
+	return gameData.campaign.get_owner(player_index) == gameData.get_my_player_id()
+
+#host: the player who sent the request plays the hero
+static func _sender_owns(player_index: int) -> bool:
+	var sender = gameData.network_players.get(cfc.get_rpc_sender_id())
+	if !sender or !gameData.campaign:
+		return false
+	return gameData.campaign.get_owner(player_index) == sender.get_id()
+
+#host: the campaign changed (saved, shared), every screen shows it
+func _campaign_changed():
+	gameData.campaign.save()
+	gameData.share_campaign()
+	refresh()
+
+#a client waits for the host to do this
+func _waiting_button(button: Button):
+	button.text = "WAITING FOR THE HOST..."
+	button.disabled = true
 
 func _human_players() -> int:
 	return int(max(1, gameData.network_players.size()))
@@ -70,6 +112,14 @@ static func _clear(container: Node):
 
 func _show_chooser():
 	title_label.text = "CAMPAIGN"
+	if _is_client():
+		subtitle_label.text = "The host is choosing a campaign"
+		get_node("%NodesTitle").text = ""
+		log_label.bbcode_text = ""
+		play_button.visible = true
+		_waiting_button(play_button)
+		abandon_button.visible = false
+		return
 	var codes = CampaignData.get_campaign_codes()
 	subtitle_label.text = "Choose a campaign" if codes else "No campaign available"
 	get_node("%NodesTitle").text = "CAMPAIGNS"
@@ -114,6 +164,7 @@ func _start_campaign():
 	var state = CampaignState.new_campaign(_chosen_campaign, get_node("%ExpertCampaign").pressed, _human_players())
 	state.save()
 	gameData.campaign = state
+	gameData.share_campaign()
 
 #
 # A campaign running
@@ -167,6 +218,10 @@ func _show_campaign():
 		_show_heal(state)
 	abandon_button.visible = true
 	abandon_button.text = "END CAMPAIGN" if state.is_over() else "ABANDON CAMPAIGN"
+	if _is_client():
+		abandon_button.visible = false
+		if play_button.visible:
+			_waiting_button(play_button)
 	if state.phase == CampaignState.PHASE_STEPS:
 		_show_step()
 	if play_button.visible:
@@ -232,6 +287,9 @@ static func _hit_points_text(state, player_index) -> String:
 var _thumbnail_request := 0
 
 func _save_thumbnail():
+	#a client has no campaign files
+	if _is_client():
+		return
 	_thumbnail_request += 1
 	var request = _thumbnail_request
 	yield(get_tree().create_timer(0.3), "timeout")
@@ -270,6 +328,8 @@ func _show_heal(state):
 		button.hint_tooltip = heal_text
 		button.rect_min_size = Vector2(250, 50)
 		button.connect("pressed", self, "_on_heal_pressed", [i])
+		#multiplayer: the hero's player heals it
+		button.disabled = !_is_mine(i)
 		row.add_child(button)
 		panel.add_child(row)
 	if any:
@@ -280,15 +340,30 @@ func _show_heal(state):
 	panel.visible = any
 
 func _on_heal_pressed(player_index: int):
+	if _is_client():
+		cfc._rpc_id(self, 1, "request_heal", player_index)
+		return
+	_heal(player_index)
+
+mastersync func request_heal(player_index: int):
+	if !cfc.is_game_master() or !_sender_owns(player_index):
+		return
+	_heal(player_index)
+
+func _heal(player_index: int):
 	var state = gameData.campaign
+	if !state.is_defeated(player_index) and !state.is_hurt(player_index):
+		return
 	var card_id = state.heal_player(player_index)
-	state.save()
-	refresh()
+	_campaign_changed()
 	if card_id:
 		subtitle_label.text = cfc.get_card_name_by_id(state.players[player_index]["hero_id"]) + " healed: " + cfc.get_card_name_by_id(card_id) + " added to the deck"
 
-#a game of the campaign left in progress (its checkpoints)
+#a game of the campaign left in progress (its checkpoints). Not continued
+#in multiplayer (yet): the scenario starts again
 func _has_campaign_game() -> bool:
+	if gameData.is_multiplayer_game:
+		return false
 	return gameData.saves.has_current_game(_human_players(), true)
 
 #
@@ -328,18 +403,22 @@ func _show_step():
 		for card_id in choices:
 			var button = CampaignCardChoiceScene.instance()
 			button.setup(card_id)
+			#multiplayer: the hero's player picks
+			button.disabled = !_is_mine(i)
 			button.connect("toggled", self, "_step_card_toggled", [i, card_id])
 			row.add_child(button)
 			_step_buttons[i][card_id] = button
 		players_container.add_child(row)
 	if !has_choices:
-		#nothing to choose (every card taken, no player concerned): done
-		CampaignSteps.apply_step(state, step, {})
-		refresh()
+		#nothing to choose (every card taken, no player concerned): done.
+		#The host moves on, and tells the clients
+		if !_is_client():
+			CampaignSteps.apply_step(state, step, {})
+			_campaign_changed()
 		return
 	step_panel.visible = true
 	get_node("%StepText").text = str(step.get("text", ""))
-	get_node("%StepSkip").visible = step.get("optional", false)
+	get_node("%StepSkip").visible = step.get("optional", false) and !_is_client()
 	_update_step_confirm()
 	#once the rest of the screen is laid out
 	call_deferred("_fit_step_cards")
@@ -364,7 +443,50 @@ func _fit_step_cards():
 	for button in buttons:
 		button.set_card_height(height)
 
+#the picks the host sent being shown: not picks of this player
+var _showing_host_picks := false
+
 func _step_card_toggled(pressed: bool, player_index: int, card_id: String):
+	if _showing_host_picks:
+		return
+	#a client's pick is the host's to make: it shares the picks of everyone
+	if _is_client():
+		cfc._rpc_id(self, 1, "request_step_pick", player_index, card_id, pressed)
+		return
+	_pick_step_card(pressed, player_index, card_id)
+	_share_step_choices()
+
+mastersync func request_step_pick(player_index: int, card_id: String, pressed: bool):
+	if !cfc.is_game_master() or !_sender_owns(player_index):
+		return
+	if !_step_buttons.has(player_index) or !_step_buttons[player_index].has(card_id):
+		return
+	var button = _step_buttons[player_index][card_id]
+	if button.pressed != pressed:
+		#toggled: _step_card_toggled picks, and shares
+		button.pressed = pressed
+	else:
+		_share_step_choices()
+
+#host: the picks of everyone, to every client
+func _share_step_choices():
+	if gameData.is_multiplayer_game and cfc.is_game_master():
+		cfc._rpc(self, "receive_step_choices", _step_choices)
+
+#remotesync (see GameData.receive_campaign): the host has them already
+remotesync func receive_step_choices(choices: Dictionary):
+	if cfc.is_game_master():
+		return
+	_showing_host_picks = true
+	for player_index in _step_buttons:
+		var picked = choices.get(player_index, [])
+		_step_choices[player_index] = picked.duplicate()
+		for card_id in _step_buttons[player_index]:
+			_step_buttons[player_index][card_id].pressed = card_id in picked
+	_showing_host_picks = false
+	_update_step_confirm()
+
+func _pick_step_card(pressed: bool, player_index: int, card_id: String):
 	var step = _current_step_definition()
 	var keep = int(step.get("keep", 1))
 	var picked: Array = _step_choices[player_index]
@@ -393,20 +515,29 @@ func _update_step_confirm():
 			if _step_choices[player_index].size() < min(keep, available):
 				ready = false
 	get_node("%StepConfirm").disabled = !ready
+	#multiplayer: the host confirms, once everyone picked
+	if _is_client():
+		_waiting_button(get_node("%StepConfirm"))
 
 func _on_StepConfirm_pressed():
+	if _is_client():
+		return
 	CampaignSteps.apply_step(gameData.campaign, _current_step_definition(), _step_choices)
-	refresh()
+	_campaign_changed()
 
 func _on_StepSkip_pressed():
+	if _is_client():
+		return
 	CampaignSteps.apply_step(gameData.campaign, _current_step_definition(), {})
-	refresh()
+	_campaign_changed()
 
 #
 # Buttons
 #
 
 func _on_Play_pressed():
+	if _is_client():
+		return
 	var state = gameData.campaign
 	if !state:
 		_start_campaign()
@@ -422,13 +553,22 @@ func _on_Play_pressed():
 	if !scheme_id:
 		subtitle_label.text = "This scenario could not be found"
 		return
-	gameData.campaign_launch = {
+	var launch = {
 		"id": state.campaign_id,
 		"node": state.current_node,
 		"scheme_id": scheme_id,
 		"heroes": state.get_team(),
 		"heroes_fixed": state.has_players(),
 	}
+	#multiplayer: everyone goes to the team selection
+	if gameData.is_multiplayer_game:
+		gameData.share_campaign()
+		cfc._rpc(self, "open_team_selection", launch)
+		return
+	open_team_selection(launch)
+
+remotesync func open_team_selection(launch: Dictionary):
+	gameData.campaign_launch = launch
 	get_tree().change_scene(CFConst.PATH_CUSTOM + "lobby/TeamSelection.tscn")
 
 #a campaign still going asks first (its progress is lost); a campaign over
@@ -442,9 +582,12 @@ func _on_Abandon_pressed():
 #the campaign and its game in progress, if any, are deleted (its games stay
 #in the game logs and the stats)
 func _on_AbandonDialog_confirmed():
+	if _is_client():
+		return
 	CampaignState.delete_for(_human_players())
 	gameData.saves.clear_current_game(_human_players(), true)
 	gameData.campaign = null
+	gameData.share_campaign()
 	refresh()
 
 func _on_Back_pressed():

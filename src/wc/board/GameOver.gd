@@ -197,6 +197,10 @@ func _ready():
 		var retry = _result != "victory" and !campaign_over and get_node("%RetryButton").visible
 		get_node("%RetryButton").visible = retry
 		get_node("%CampaignButton").visible = !retry
+		#multiplayer: the host takes everyone on to the campaign screen
+		if gameData.is_multiplayer_game and !cfc.is_game_master():
+			get_node("%CampaignButton").text = "WAITING FOR THE HOST..."
+			get_node("%CampaignButton").disabled = true
 	
 	cfc.buttons_grab_focus_on_mouse_entered(self)		
 	if get_node("%CampaignButton").visible:
@@ -227,6 +231,9 @@ func _on_RetryButton_pressed():
 
 
 func _on_CampaignButton_pressed():
+	if gameData.is_multiplayer_game:
+		gameData.campaign_change_scene(CFConst.PATH_CUSTOM + 'campaign/CampaignMenu.tscn')
+		return
 	cfc.NMAP.board._close_game(CFConst.PATH_CUSTOM + 'campaign/CampaignMenu.tscn')
 
 

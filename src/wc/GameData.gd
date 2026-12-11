@@ -3123,6 +3123,8 @@ func _campaign_game_ended(result: String):
 	var pending = scenario.get_scenario_option("campaign_pending")
 	CampaignStepsScript.game_ended(campaign, node_id, result, game_log.get_file_name().get_file(), pending if typeof(pending) == TYPE_ARRAY else [])
 	scenario.set_scenario_option("campaign_ended", result)
+	#every peer ran the steps on the same board; the host's result is the one
+	share_campaign()
 
 #a game of the running campaign, still going or just finished. A campaign
 #game continued from the main menu loads its campaign
@@ -3132,10 +3134,55 @@ func is_campaign_game() -> bool:
 	var info = scenario.get_scenario_option("campaign")
 	if typeof(info) != TYPE_DICTIONARY or !info:
 		return false
-	#a test's campaign is given by the test, never read from the saves
-	if !campaign and !testSuite:
+	#a test's campaign is given by the test, never read from the saves. A
+	#multiplayer client's is the host's (receive_campaign)
+	if !campaign and !testSuite and cfc.is_game_master():
 		campaign = CampaignStateScript.load_for(int(max(1, network_players.size())))
 	return campaign != null and str(info.get("id", "")) == campaign.campaign_id
+
+#
+# Multiplayer campaigns: the host owns the campaign (the only one to save
+# it). The clients get a copy of it, whole, before each game and after each
+# change: every peer runs the game's setup (campaign cards, log values),
+# and the campaign screen shows it to everyone.
+#
+
+signal campaign_received()
+
+#host: the campaign as it is now, to every client (no campaign: none)
+func share_campaign():
+	if !is_multiplayer_game or !cfc.is_game_master():
+		return
+	cfc._rpc(self, "receive_campaign", campaign.to_dict() if campaign else {})
+
+#remotesync, not remote: NetworkManager calls a large (compressed) rpc on
+#the sender too, which a "remote" method refuses with an error
+remotesync func receive_campaign(data: Dictionary):
+	if cfc.is_game_master():
+		return
+	campaign = CampaignStateScript.from_dict(WCUtils.replace_real_to_int(data)) if data else null
+	if campaign:
+		campaign.in_memory = true
+	emit_signal("campaign_received")
+
+#host: everyone to a campaign screen (scene path), leaving the game if one
+#is on. The network stays: the campaign goes on with the same players
+func campaign_change_scene(scene_path: String):
+	if !cfc.is_game_master():
+		return
+	share_campaign()
+	cfc._rpc(self, "campaign_scene_changed", scene_path)
+
+remotesync func campaign_scene_changed(scene_path: String):
+	if cfc.NMAP.has("board") and is_instance_valid(cfc.NMAP.board):
+		cfc.NMAP.board._close_game(scene_path)
+	else:
+		get_tree().change_scene(scene_path)
+
+#the player (1 indexed, as in the lobby) this peer is
+func get_my_player_id() -> int:
+	var me = network_players.get(cfc.get_network_unique_id())
+	return me.get_id() if me else 1
 
 func get_hero_meta_colors(hero_index):
 	var hero_deck_data = get_team_member(hero_index)["hero_data"]
@@ -4061,6 +4108,9 @@ func _connected_fail():
 
 func disconnect_from_network():
 	#var network_id = cfc.get_network_unique_id()
+	#a client's copy of the host's campaign goes with the host
+	if campaign and campaign.in_memory and !testSuite:
+		campaign = null
 	networkManager.close()
 	network_players = {}
 	id_to_network_id = {}

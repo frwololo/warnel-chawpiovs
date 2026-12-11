@@ -36,6 +36,7 @@ const KICK_DISCONNECT_DELAY := 1.0
 
 var person = preload("res://src/wc/lobby/Player.tscn")
 const SaveDetailsScript = preload("res://src/wc/menus/saves/SaveDetails.gd")
+const CampaignStateScript = preload("res://src/wc/campaign/CampaignState.gd")
 
 #host: the number of players CONTINUE was last checked for, and that
 #current game's save_meta ({}: none, CONTINUE hidden)
@@ -237,6 +238,8 @@ func on_button_pressed(_button_name : String) -> void:
 			_launch_server_game()
 		"Continue":
 			_continue_server_game()
+		"ContinueCampaign":
+			_continue_server_campaign()
 		"Cancel":
 			gameData.disconnect_from_network()
 			get_tree().change_scene(CFConst.PATH_CUSTOM + 'MainMenu.tscn')
@@ -310,6 +313,44 @@ func _update_continue_button():
 	get_node("%ContinueSummary").text = SaveDetailsScript.summary_text(_continue_meta) if has_game else ""
 	if !has_game:
 		_show_continue_details(false)
+	#the campaign of this number of players
+	_continue_campaign = null
+	if _continue_players >= 2:
+		_continue_campaign = CampaignStateScript.load_for(_continue_players)
+	get_node("%ContinueCampaign").visible = _continue_campaign != null
+	get_node("%ContinueCampaignSummary").visible = _continue_campaign != null
+	get_node("%ContinueCampaignSummary").text = _continue_campaign.get_title() if _continue_campaign else ""
+
+#
+# CONTINUE CAMPAIGN (host): the campaign of the lobby's number of players,
+# on its campaign screen for everyone. Players keep the heroes of their
+# number (host 1, then the order they joined)
+#
+
+var _continue_campaign = null
+
+func _continue_server_campaign():
+	if !_continue_campaign:
+		return
+	launch_button.disabled = true
+	get_node("%ContinueCampaign").disabled = true
+	networkManager.set_room_joinable(false)
+	var i = 1
+	for player in players:
+		cfc._rpc(self,"set_network_player_index", player, i)
+		i+=1
+	cfc._rpc(self, "continue_client_campaign")
+	_save_player_name()
+	gameData.init_network_players(players)
+	gameData.campaign = _continue_campaign
+	gameData.campaign_change_scene(CFConst.PATH_CUSTOM + 'campaign/CampaignMenu.tscn')
+
+#remotesync (see GameData.receive_campaign): the host did it already
+remotesync func continue_client_campaign():
+	if cfc.is_game_master():
+		return
+	_save_player_name()
+	gameData.init_network_players(players)
 
 func _show_continue_details(value: bool):
 	var panel = get_node("%ContinueDetails")

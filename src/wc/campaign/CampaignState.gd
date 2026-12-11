@@ -136,12 +136,15 @@ func get_player_count() -> int:
 	return players.size()
 
 #the heroes of the first scenario: they stay for the whole campaign.
-#heroes: [{"hero_id", "deck_data"}], in seat order
+#heroes: [{"hero_id", "deck_data", "owner"}], in seat order. owner: the
+#player (1 indexed, as in the lobby) playing the hero, the same one for the
+#whole campaign
 func set_players(heroes: Array):
 	players = []
 	for hero in heroes:
 		var player = {
 			"hero_id": str(hero.get("hero_id", "")),
+			"owner": int(hero.get("owner", 1)),
 			"deck_data": hero.get("deck_data", {}),
 			"hit_points": -1,
 			"defeated_last": false,
@@ -163,12 +166,19 @@ func get_hero_ids() -> Array:
 		result.append(player["hero_id"])
 	return result
 
-#[{"hero_id", "deck_data"}]: the team to set up for the next scenario
+#[{"hero_id", "deck_data", "owner"}]: the team to set up for the next
+#scenario
 func get_team() -> Array:
 	var result = []
 	for player in players:
-		result.append({"hero_id": player["hero_id"], "deck_data": player["deck_data"]})
+		result.append({"hero_id": player["hero_id"], "deck_data": player["deck_data"], "owner": player.get("owner", 1)})
 	return result
+
+#the player (1 indexed) playing a hero
+func get_owner(player_index: int) -> int:
+	if player_index < 0 or player_index >= players.size():
+		return 0
+	return int(players[player_index].get("owner", 1))
 
 func get_campaign_cards(player_index: int) -> Array:
 	if player_index < 0 or player_index >= players.size():
@@ -506,6 +516,7 @@ static func from_dict(data: Dictionary):
 			cards.append(str(card_id))
 		var restored = {
 			"hero_id": str(player.get("hero_id", "")),
+			"owner": int(player.get("owner", 1)),
 			"deck_data": player.get("deck_data", {}),
 			"hit_points": int(player.get("hit_points", -1)),
 			"defeated_last": bool(player.get("defeated_last", false)),
@@ -585,7 +596,8 @@ var human_players := 1
 func get_save_player_count() -> int:
 	return int(clamp(human_players, 1, 4))
 
-#a test's campaign (CampaignTests): never written
+#never written: a test's campaign (CampaignTests), a multiplayer client's
+#copy of the host's campaign (GameData.receive_campaign)
 var in_memory := false
 
 func save() -> bool:

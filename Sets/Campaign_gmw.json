@@ -9,6 +9,40 @@
 			"scope": "player",
 			"type": "counter",
 			"label": "Unspent units"
+		},
+		"headhunter_marks": {
+			"scope": "group",
+			"type": "counter",
+			"label": "Badoon Headhunter defeated (scenarios)"
+		},
+		"the_collection": {
+			"scope": "group",
+			"type": "cards",
+			"label": "Cards in The Collection (removed from the decks for Escape the Museum)",
+			"removed_in": [
+				"escape_the_museum"
+			]
+		},
+		"galactic_artifacts": {
+			"scope": "group",
+			"type": "cards",
+			"label": "Galactic Artifacts side schemes in the victory display"
+		},
+		"power_stone": {
+			"scope": "player",
+			"type": "flag",
+			"label": "Power Stone control"
+		},
+		"evasion_counters": {
+			"scope": "group",
+			"type": "counter",
+			"label": "Evasion counters"
+		},
+		"kree_supremacy": {
+			"scope": "group",
+			"type": "flag",
+			"label": "Reveal Kree Supremacy in Ronan the Accuser (optional)",
+			"hidden": true
 		}
 	},
 	"map": {
@@ -35,8 +69,157 @@
 	"scenarios": {
 		"brotherhood_of_badoon": {
 			"scheme_id": "16061",
-			"setup": [],
+			"setup": [
+				{
+					"name": "if",
+					"condition": {
+						"expert_mode": false
+					},
+					"then": [
+						{
+							"name": "campaign_load_cards",
+							"cards": [
+								"16178a"
+							],
+							"dest_container": "set_aside"
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"expert_mode": true
+					},
+					"then": [
+						{
+							"name": "campaign_load_cards",
+							"cards": [
+								"16178b"
+							],
+							"dest_container": "set_aside"
+						}
+					]
+				},
+				{
+					"name": "deal_encounter",
+					"immediate_reveal": true,
+					"subject": "tutor",
+					"src_container": [
+						"set_aside"
+					],
+					"filter_state_tutor": [
+						{
+							"filter_properties": {
+								"Name": "Badoon Blitz"
+							}
+						}
+					],
+					"_comments": "the campaign side scheme (its expert side in expert mode)"
+				},
+				{
+					"name": "campaign_load_cards",
+					"cards": [
+						"16183"
+					],
+					"dest_container": "deck_villain",
+					"_comments": "Badoon Headhunter, shuffled into the encounter deck"
+				},
+				{
+					"name": "shuffle_container",
+					"dest_container": "deck_villain"
+				}
+			],
 			"victory": [
+				{
+					"name": "campaign_log",
+					"op": "add",
+					"key": "units",
+					"value": 1,
+					"all_players": true,
+					"_comments": "each player gains 1 unit"
+				},
+				{
+					"name": "campaign_log",
+					"op": "add",
+					"key": "units",
+					"collect": {
+						"from": "cards",
+						"containers": [
+							"victory_display"
+						],
+						"sum": "victory",
+						"max": 3
+					},
+					"all_players": true,
+					"_comments": "each player gains units equal to the victory value of the encounter cards in the victory display (up to 3)"
+				},
+				{
+					"name": "if",
+					"condition": {
+						"collect": {
+							"from": "cards",
+							"containers": [
+								"board"
+							],
+							"filter_properties": {
+								"type_code": "minion"
+							}
+						},
+						"comparison": "eq",
+						"value": 0
+					},
+					"then": [
+						{
+							"name": "campaign_log",
+							"op": "add",
+							"key": "units",
+							"value": 1,
+							"all_players": true
+						}
+					],
+					"_comments": "each player gains 1 unit if there are no minions in play"
+				},
+				{
+					"name": "if",
+					"condition": {
+						"main_scheme_stage": "1B"
+					},
+					"then": [
+						{
+							"name": "campaign_log",
+							"op": "add",
+							"key": "units",
+							"value": 1,
+							"all_players": true
+						}
+					],
+					"_comments": "each player gains 1 unit if the main scheme is on stage 1B"
+				},
+				{
+					"name": "if",
+					"condition": {
+						"collect": {
+							"from": "cards",
+							"containers": [
+								"victory_display"
+							],
+							"filter_properties": {
+								"Name": "Badoon Headhunter"
+							}
+						},
+						"comparison": "ge",
+						"value": 1
+					},
+					"then": [
+						{
+							"name": "campaign_log",
+							"op": "increment",
+							"key": "headhunter_marks",
+							"value": null
+						}
+					],
+					"_comments": "Badoon Headhunter in the victory display: mark the Headhunter Defeated? box"
+				},
 				{
 					"name": "step",
 					"step": "market"
@@ -45,8 +228,191 @@
 		},
 		"infiltrate_the_museum": {
 			"scheme_id": "16073",
-			"setup": [],
+			"setup": [
+				{
+					"name": "if",
+					"condition": {
+						"expert_mode": false
+					},
+					"then": [
+						{
+							"name": "campaign_load_cards",
+							"cards": [
+								"16179a"
+							],
+							"dest_container": "set_aside"
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"expert_mode": true
+					},
+					"then": [
+						{
+							"name": "campaign_load_cards",
+							"cards": [
+								"16179b"
+							],
+							"dest_container": "set_aside"
+						}
+					]
+				},
+				{
+					"name": "deal_encounter",
+					"immediate_reveal": true,
+					"subject": "tutor",
+					"src_container": [
+						"set_aside"
+					],
+					"filter_state_tutor": [
+						{
+							"filter_properties": {
+								"Name": "Gallery of Splendor"
+							}
+						}
+					],
+					"_comments": "the campaign side scheme (its expert side in expert mode)"
+				},
+				{
+					"name": "campaign_load_cards",
+					"cards": [
+						"16183"
+					],
+					"dest_container": "deck_villain",
+					"_comments": "Badoon Headhunter, shuffled into the encounter deck"
+				},
+				{
+					"name": "if",
+					"condition": {
+						"campaign_value": "headhunter_marks",
+						"comparison": "ge",
+						"value": 1
+					},
+					"then": [
+						{
+							"name": "campaign_load_cards",
+							"cards": [
+								"16184"
+							],
+							"dest_container": "deck_villain"
+						}
+					],
+					"_comments": "1 Headhunter mark(s) or more"
+				},
+				{
+					"name": "shuffle_container",
+					"dest_container": "deck_villain"
+				}
+			],
 			"victory": [
+				{
+					"name": "campaign_log",
+					"op": "add",
+					"key": "units",
+					"value": 1,
+					"all_players": true,
+					"_comments": "each player gains 1 unit"
+				},
+				{
+					"name": "campaign_log",
+					"op": "add",
+					"key": "units",
+					"collect": {
+						"from": "cards",
+						"containers": [
+							"victory_display"
+						],
+						"sum": "victory",
+						"max": 3
+					},
+					"all_players": true,
+					"_comments": "each player gains units equal to the victory value of the encounter cards in the victory display (up to 3)"
+				},
+				{
+					"name": "if",
+					"condition": {
+						"collect": {
+							"from": "cards",
+							"containers": [
+								"the_collection"
+							]
+						},
+						"comparison": "le",
+						"value": 1
+					},
+					"then": [
+						{
+							"name": "campaign_log",
+							"op": "add",
+							"key": "units",
+							"value": 1,
+							"all_players": true
+						}
+					],
+					"_comments": "each player gains 1 unit if The Collection has 1 card or fewer"
+				},
+				{
+					"name": "if",
+					"condition": {
+						"collect": {
+							"from": "tokens",
+							"subject": "main_scheme",
+							"token_name": "threat"
+						},
+						"comparison": "eq",
+						"value": 0
+					},
+					"then": [
+						{
+							"name": "campaign_log",
+							"op": "add",
+							"key": "units",
+							"value": 1,
+							"all_players": true
+						}
+					],
+					"_comments": "each player gains 1 unit if the main scheme has no threat"
+				},
+				{
+					"name": "campaign_log",
+					"op": "set",
+					"key": "the_collection",
+					"collect": {
+						"from": "cards",
+						"containers": [
+							"the_collection"
+						],
+						"player_cards": true
+					},
+					"_comments": "the player cards in The Collection"
+				},
+				{
+					"name": "if",
+					"condition": {
+						"collect": {
+							"from": "cards",
+							"containers": [
+								"victory_display"
+							],
+							"filter_properties": {
+								"Name": "Badoon Headhunter"
+							}
+						},
+						"comparison": "ge",
+						"value": 1
+					},
+					"then": [
+						{
+							"name": "campaign_log",
+							"op": "increment",
+							"key": "headhunter_marks",
+							"value": null
+						}
+					],
+					"_comments": "Badoon Headhunter in the victory display: mark the Headhunter Defeated? box"
+				},
 				{
 					"name": "step",
 					"step": "market"
@@ -55,8 +421,188 @@
 		},
 		"escape_the_museum": {
 			"scheme_id": "16082",
-			"setup": [],
+			"setup": [
+				{
+					"name": "if",
+					"condition": {
+						"expert_mode": false
+					},
+					"then": [
+						{
+							"name": "campaign_load_cards",
+							"cards": [
+								"16180a"
+							],
+							"dest_container": "set_aside"
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"expert_mode": true
+					},
+					"then": [
+						{
+							"name": "campaign_load_cards",
+							"cards": [
+								"16180b"
+							],
+							"dest_container": "set_aside"
+						}
+					]
+				},
+				{
+					"name": "deal_encounter",
+					"immediate_reveal": true,
+					"subject": "tutor",
+					"src_container": [
+						"set_aside"
+					],
+					"filter_state_tutor": [
+						{
+							"filter_properties": {
+								"Name": "\"There is No Escape\""
+							}
+						}
+					],
+					"_comments": "the campaign side scheme (its expert side in expert mode)"
+				},
+				{
+					"name": "campaign_load_cards",
+					"cards": [
+						"16183"
+					],
+					"dest_container": "deck_villain",
+					"_comments": "Badoon Headhunter, shuffled into the encounter deck"
+				},
+				{
+					"name": "if",
+					"condition": {
+						"campaign_value": "headhunter_marks",
+						"comparison": "ge",
+						"value": 1
+					},
+					"then": [
+						{
+							"name": "campaign_load_cards",
+							"cards": [
+								"16184"
+							],
+							"dest_container": "deck_villain"
+						}
+					],
+					"_comments": "1 Headhunter mark(s) or more"
+				},
+				{
+					"name": "if",
+					"condition": {
+						"campaign_value": "headhunter_marks",
+						"comparison": "ge",
+						"value": 2
+					},
+					"then": [
+						{
+							"name": "campaign_load_cards",
+							"cards": [
+								"16185"
+							],
+							"dest_container": "deck_villain"
+						}
+					],
+					"_comments": "2 Headhunter mark(s) or more"
+				},
+				{
+					"name": "shuffle_container",
+					"dest_container": "deck_villain"
+				}
+			],
 			"victory": [
+				{
+					"name": "campaign_log",
+					"op": "add",
+					"key": "units",
+					"value": 1,
+					"all_players": true,
+					"_comments": "each player gains 1 unit"
+				},
+				{
+					"name": "campaign_log",
+					"op": "add",
+					"key": "units",
+					"collect": {
+						"from": "cards",
+						"containers": [
+							"victory_display"
+						],
+						"sum": "victory",
+						"max": 3
+					},
+					"all_players": true,
+					"_comments": "each player gains units equal to the victory value of the encounter cards in the victory display (up to 3)"
+				},
+				{
+					"name": "campaign_log",
+					"op": "add",
+					"key": "units",
+					"collect": {
+						"from": "cards",
+						"containers": [
+							"victory_display"
+						],
+						"filter_properties": {
+							"card_set_code": "galactic_artifacts"
+						},
+						"filter_properties2": {
+							"type_code": "side_scheme"
+						},
+						"divide": 2
+					},
+					"all_players": true,
+					"_comments": "each player gains 1 unit per 2 Galactic Artifacts side schemes in the victory display"
+				},
+				{
+					"name": "campaign_log",
+					"op": "set",
+					"key": "galactic_artifacts",
+					"collect": {
+						"from": "cards",
+						"containers": [
+							"victory_display"
+						],
+						"filter_properties": {
+							"card_set_code": "galactic_artifacts"
+						},
+						"filter_properties2": {
+							"type_code": "side_scheme"
+						}
+					}
+				},
+				{
+					"name": "if",
+					"condition": {
+						"collect": {
+							"from": "cards",
+							"containers": [
+								"victory_display"
+							],
+							"filter_properties": {
+								"Name": "Badoon Headhunter"
+							}
+						},
+						"comparison": "ge",
+						"value": 1
+					},
+					"then": [
+						{
+							"name": "campaign_log",
+							"op": "increment",
+							"key": "headhunter_marks",
+							"value": null
+						}
+					],
+					"_comments": "Badoon Headhunter in the victory display: mark the Headhunter Defeated? box"
+				},
 				{
 					"name": "step",
 					"step": "market"
@@ -65,8 +611,298 @@
 		},
 		"nebula": {
 			"scheme_id": "16091",
-			"setup": [],
+			"setup": [
+				{
+					"name": "if",
+					"condition": {
+						"expert_mode": false
+					},
+					"then": [
+						{
+							"name": "campaign_load_cards",
+							"cards": [
+								"16181a"
+							],
+							"dest_container": "set_aside"
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"expert_mode": true
+					},
+					"then": [
+						{
+							"name": "campaign_load_cards",
+							"cards": [
+								"16181b"
+							],
+							"dest_container": "set_aside"
+						}
+					]
+				},
+				{
+					"name": "deal_encounter",
+					"immediate_reveal": true,
+					"subject": "tutor",
+					"src_container": [
+						"set_aside"
+					],
+					"filter_state_tutor": [
+						{
+							"filter_properties": {
+								"Name": "Guerrilla Tactics"
+							}
+						}
+					],
+					"_comments": "the campaign side scheme (its expert side in expert mode)"
+				},
+				{
+					"name": "campaign_load_cards",
+					"key": "galactic_artifacts",
+					"dest_container": "deck_villain",
+					"_comments": "the Galactic Artifacts side schemes recorded, shuffled into the encounter deck"
+				},
+				{
+					"name": "if",
+					"condition": {
+						"campaign_has_card": "16127",
+						"key": "galactic_artifacts"
+					},
+					"then": [
+						{
+							"name": "mod_tokens",
+							"token_name": "evasion",
+							"modification": 1,
+							"subject": "Nebula's Ship"
+						}
+					],
+					"_comments": "Hujahdarian Monarch Egg: 1 evasion counter on Nebula's Ship"
+				},
+				{
+					"name": "if",
+					"condition": {
+						"campaign_has_card": "16128",
+						"key": "galactic_artifacts"
+					},
+					"then": [
+						{
+							"name": "deal_encounter",
+							"subject": "first_player"
+						}
+					],
+					"_comments": "Magical Teapot: the first player is dealt 1 facedown encounter card"
+				},
+				{
+					"name": "if",
+					"condition": {
+						"campaign_has_card": "16129",
+						"key": "galactic_artifacts"
+					},
+					"then": [
+						{
+							"name": "draw_boost_card",
+							"subject": "villain"
+						}
+					],
+					"_comments": "Philosopher's Stone: Nebula gets 1 facedown boost card"
+				},
+				{
+					"name": "if",
+					"condition": {
+						"campaign_has_card": "16130",
+						"key": "galactic_artifacts"
+					},
+					"then": [
+						{
+							"name": "mod_tokens",
+							"token_name": "tough",
+							"modification": 1,
+							"subject": "villain"
+						}
+					],
+					"_comments": "Crystal Ball: Nebula gets a tough status card"
+				},
+				{
+					"name": "campaign_load_cards",
+					"cards": [
+						"16183"
+					],
+					"dest_container": "deck_villain",
+					"_comments": "Badoon Headhunter, shuffled into the encounter deck"
+				},
+				{
+					"name": "if",
+					"condition": {
+						"campaign_value": "headhunter_marks",
+						"comparison": "ge",
+						"value": 1
+					},
+					"then": [
+						{
+							"name": "campaign_load_cards",
+							"cards": [
+								"16184"
+							],
+							"dest_container": "deck_villain"
+						}
+					],
+					"_comments": "1 Headhunter mark(s) or more"
+				},
+				{
+					"name": "if",
+					"condition": {
+						"campaign_value": "headhunter_marks",
+						"comparison": "ge",
+						"value": 2
+					},
+					"then": [
+						{
+							"name": "campaign_load_cards",
+							"cards": [
+								"16185"
+							],
+							"dest_container": "deck_villain"
+						}
+					],
+					"_comments": "2 Headhunter mark(s) or more"
+				},
+				{
+					"name": "if",
+					"condition": {
+						"campaign_value": "headhunter_marks",
+						"comparison": "ge",
+						"value": 3
+					},
+					"then": [
+						{
+							"name": "campaign_load_cards",
+							"cards": [
+								"16186"
+							],
+							"dest_container": "deck_villain"
+						}
+					],
+					"_comments": "3 Headhunter mark(s) or more"
+				},
+				{
+					"name": "shuffle_container",
+					"dest_container": "deck_villain"
+				}
+			],
 			"victory": [
+				{
+					"name": "campaign_log",
+					"op": "add",
+					"key": "units",
+					"value": 1,
+					"all_players": true,
+					"_comments": "each player gains 1 unit"
+				},
+				{
+					"name": "campaign_log",
+					"op": "add",
+					"key": "units",
+					"collect": {
+						"from": "cards",
+						"containers": [
+							"victory_display"
+						],
+						"sum": "victory",
+						"max": 3
+					},
+					"all_players": true,
+					"_comments": "each player gains units equal to the victory value of the encounter cards in the victory display (up to 3)"
+				},
+				{
+					"name": "if",
+					"condition": {
+						"collect": {
+							"from": "tokens",
+							"subject": "Nebula's Ship",
+							"token_name": "evasion"
+						},
+						"comparison": "le",
+						"value": 1
+					},
+					"then": [
+						{
+							"name": "campaign_log",
+							"op": "add",
+							"key": "units",
+							"value": 1,
+							"all_players": true
+						}
+					],
+					"_comments": "each player gains 1 unit if Nebula's Ship has 1 evasion counter or fewer"
+				},
+				{
+					"name": "if",
+					"condition": {
+						"main_scheme_stage": "1B"
+					},
+					"then": [
+						{
+							"name": "campaign_log",
+							"op": "add",
+							"key": "units",
+							"value": 1,
+							"all_players": true
+						}
+					],
+					"_comments": "each player gains 1 unit if the main scheme is on stage 1B"
+				},
+				{
+					"name": "campaign_log",
+					"op": "set",
+					"key": "power_stone",
+					"collect": {
+						"from": "cards",
+						"filter_properties": {
+							"Name": "Power Stone"
+						},
+						"hosted_by_identity": true,
+						"count": true,
+						"per_player": true
+					},
+					"_comments": "the identity the Power Stone is attached to"
+				},
+				{
+					"name": "campaign_log",
+					"op": "set",
+					"key": "evasion_counters",
+					"collect": {
+						"from": "tokens",
+						"subject": "Nebula's Ship",
+						"token_name": "evasion"
+					}
+				},
+				{
+					"name": "if",
+					"condition": {
+						"collect": {
+							"from": "cards",
+							"containers": [
+								"victory_display"
+							],
+							"filter_properties": {
+								"Name": "Badoon Headhunter"
+							}
+						},
+						"comparison": "ge",
+						"value": 1
+					},
+					"then": [
+						{
+							"name": "campaign_log",
+							"op": "increment",
+							"key": "headhunter_marks",
+							"value": null
+						}
+					],
+					"_comments": "Badoon Headhunter in the victory display: mark the Headhunter Defeated? box"
+				},
 				{
 					"name": "step",
 					"step": "market"
@@ -75,7 +911,205 @@
 		},
 		"ronan": {
 			"scheme_id": "16106",
-			"setup": [],
+			"setup": [
+				{
+					"name": "if",
+					"condition": {
+						"campaign_value": "kree_supremacy",
+						"comparison": "ge",
+						"value": 1
+					},
+					"then": [
+						{
+							"name": "if",
+							"condition": {
+								"expert_mode": false
+							},
+							"then": [
+								{
+									"name": "campaign_load_cards",
+									"cards": [
+										"16182a"
+									],
+									"dest_container": "set_aside"
+								}
+							]
+						},
+						{
+							"name": "if",
+							"condition": {
+								"expert_mode": true
+							},
+							"then": [
+								{
+									"name": "campaign_load_cards",
+									"cards": [
+										"16182b"
+									],
+									"dest_container": "set_aside"
+								}
+							]
+						},
+						{
+							"name": "deal_encounter",
+							"immediate_reveal": true,
+							"subject": "tutor",
+							"src_container": [
+								"set_aside"
+							],
+							"filter_state_tutor": [
+								{
+									"filter_properties": {
+										"Name": "Kree Supremacy"
+									}
+								}
+							],
+							"_comments": "the campaign side scheme (its expert side in expert mode)"
+						}
+					],
+					"_comments": "revealing Kree Supremacy is optional: not unless the log says so"
+				},
+				{
+					"name": "for_each_player",
+					"condition": {
+						"campaign_value": "power_stone",
+						"comparison": "ge",
+						"value": 1
+					},
+					"_comments": "the player recorded in Power Stone Control is dealt \"You Stand Accused!\" facedown",
+					"tasks": [
+						{
+							"name": "deal_encounter",
+							"subject": "tutor",
+							"src_container": [
+								"deck_villain",
+								"discard_villain"
+							],
+							"filter_state_tutor": [
+								{
+									"filter_properties": {
+										"Name": "\"You Stand Accused!\""
+									}
+								}
+							],
+							"target_hero_id": "{hero_id}"
+						}
+					]
+				},
+				{
+					"name": "deal_encounter",
+					"immediate_reveal": true,
+					"subject": "tutor",
+					"src_container": [
+						"deck_villain",
+						"discard_villain"
+					],
+					"filter_state_tutor": [
+						{
+							"filter_properties": {
+								"Name": "Pincer Maneuver"
+							}
+						}
+					],
+					"_comments": "Pincer Maneuver revealed"
+				},
+				{
+					"name": "mod_tokens",
+					"token_name": "threat",
+					"subject": "Pincer Maneuver",
+					"modification": {
+						"campaign_value": "evasion_counters",
+						"multiplier": -1,
+						"add": 3,
+						"min": 0
+					},
+					"_comments": "3 threat minus the evasion counters recorded"
+				},
+				{
+					"name": "campaign_load_cards",
+					"cards": [
+						"16183"
+					],
+					"dest_container": "deck_villain",
+					"_comments": "Badoon Headhunter, shuffled into the encounter deck"
+				},
+				{
+					"name": "if",
+					"condition": {
+						"campaign_value": "headhunter_marks",
+						"comparison": "ge",
+						"value": 1
+					},
+					"then": [
+						{
+							"name": "campaign_load_cards",
+							"cards": [
+								"16184"
+							],
+							"dest_container": "deck_villain"
+						}
+					],
+					"_comments": "1 Headhunter mark(s) or more"
+				},
+				{
+					"name": "if",
+					"condition": {
+						"campaign_value": "headhunter_marks",
+						"comparison": "ge",
+						"value": 2
+					},
+					"then": [
+						{
+							"name": "campaign_load_cards",
+							"cards": [
+								"16185"
+							],
+							"dest_container": "deck_villain"
+						}
+					],
+					"_comments": "2 Headhunter mark(s) or more"
+				},
+				{
+					"name": "if",
+					"condition": {
+						"campaign_value": "headhunter_marks",
+						"comparison": "ge",
+						"value": 3
+					},
+					"then": [
+						{
+							"name": "campaign_load_cards",
+							"cards": [
+								"16186"
+							],
+							"dest_container": "deck_villain"
+						}
+					],
+					"_comments": "3 Headhunter mark(s) or more"
+				},
+				{
+					"name": "if",
+					"condition": {
+						"campaign_value": "headhunter_marks",
+						"comparison": "ge",
+						"value": 4
+					},
+					"then": [
+						{
+							"name": "campaign_load_cards",
+							"cards": [
+								"16187"
+							],
+							"dest_container": "deck_villain"
+						}
+					],
+					"_comments": "4 Headhunter mark(s) or more"
+				},
+				{
+					"name": "shuffle_container",
+					"dest_container": "deck_villain"
+				}
+			],
 			"victory": []
 		}
 	},

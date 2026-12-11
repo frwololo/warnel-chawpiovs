@@ -222,6 +222,26 @@ func get_all_campaign_cards() -> Array:
 		result += player["campaign_cards"]
 	return result
 
+#cards the decks lose for one scenario only (The Galaxy's Most Wanted, Escape
+#the Museum: the cards in The Collection): the values of the "cards" entries
+#of the log whose definition has "removed_in": [node ids]. Each player
+#removes one copy of each card listed
+func get_removed_cards(node_id: String) -> Array:
+	var result = []
+	if !node_id:
+		return result
+	var schema = _schema()
+	for key in schema:
+		var definition = schema[key]
+		if definition.get("type", "") != "cards" or !(node_id in definition.get("removed_in", [])):
+			continue
+		if definition.get("scope", "group") == "group":
+			result += group.get(key, [])
+		else:
+			for player in players:
+				result += player["values"].get(key, [])
+	return result
+
 #cards no deck may use any more (allies under Hydra Prison): the values of
 #the "cards" log entries marked "banned"
 func get_banned_cards() -> Array:

@@ -963,7 +963,7 @@ func load_one_card_extra_data(card_data):
 		schemes[lc_set_code].push_back(card_data)	
 
 	#campaign cards (campaign mode only): in no modular set, no obligation
-	var is_campaign_card = (card_data.get("faction_code", "") == "campaign")
+	var is_campaign_card = (card_data.get("faction_code", "") == "campaign") or lc_set_code in CFConst.CAMPAIGN_ONLY_SETS
 
 	#modular encounters cache
 	var card_set_type_name_code = card_data.get("card_set_type_name_code", "")

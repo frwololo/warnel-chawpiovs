@@ -1273,13 +1273,18 @@ const DEFAULT_SETTINGS:= {
 	
 }
 
+#sets only a campaign puts in a game (The Galaxy's Most Wanted: the campaign
+#side schemes): loaded, but in no modular set
+const CAMPAIGN_ONLY_SETS := [
+	"challenge",
+]
+
 #sets that are not supported by the code and should not be loaded
 const EXCLUDED_SETS := [
 	#campaign sets
 	"aoa_campaign",
 	"aoa_mission",
 	"bad_publicity",
-	"challenge",
 	#PvP exclusive sets
 	"standard_pvp"
 ]

@@ -203,8 +203,41 @@
 			]
 		}
 	},
-	"\"There is No Escape\"": {
-		"TODO": "campaign mode not supported"
+	"\"There is No Escape\" #16180a": {
+		"card_defeated": {
+			"trigger": "self",
+			"all": [
+				{
+					"name": "deal_damage",
+					"subject": "boardseek",
+					"subject_count": "all",
+					"filter_state_seek": [
+						{
+							"filter_group": "group_identities"
+						}
+					],
+					"amount": 1
+				}
+			]
+		}
+	},
+	"\"There is No Escape\" #16180b": {
+		"card_defeated": {
+			"trigger": "self",
+			"all": [
+				{
+					"name": "deal_damage",
+					"subject": "boardseek",
+					"subject_count": "all",
+					"filter_state_seek": [
+						{
+							"filter_group": "group_identities"
+						}
+					],
+					"amount": 2
+				}
+			]
+		}
 	},
 	"\"We Are Groot\"": {
 		"manual": {
@@ -471,8 +504,45 @@
 			]
 		}
 	},
-	"Badoon Blitz": {
-		"TODO": "campaign mode not supported"
+	"Badoon Blitz #16178a": {
+		"card_defeated": {
+			"trigger": "self",
+			"all": [
+				{
+					"name": "draw_cards",
+					"subject": "boardseek",
+					"subject_count": "all",
+					"filter_state_seek": [
+						{
+							"filter_group": "group_identities"
+						}
+					],
+					"amount": 1
+				}
+			]
+		}
+	},
+	"Badoon Blitz #16178b": {
+		"card_defeated": {
+			"trigger": "self",
+			"all": {
+				"_rules": {
+					"for_each_player": true
+				},
+				"Each player": [
+					{
+						"name": "move_card_to_container",
+						"src_container": "hand",
+						"dest_container": "discard",
+						"subject": "tutor",
+						"subject_count": "all",
+						"selection_count": 1,
+						"selection_type": "equal",
+						"needs_selection": true
+					}
+				]
+			}
+		}
 	},
 	"Badoon Engineer": {
 		"self_moved_to_board": {
@@ -2571,8 +2641,36 @@
 			}
 		}
 	},
-	"Gallery of Splendor": {
-		"TODO": "campaign mode not supported"
+	"Gallery of Splendor #16179a": {
+		"card_defeated": {
+			"trigger": "self",
+			"all": [
+				{
+					"name": "move_card_to_container",
+					"subject": "index",
+					"subject_index": "top",
+					"src_container": "deck",
+					"dest_container": "the_collection",
+					"for_each_player": true
+				}
+			]
+		}
+	},
+	"Gallery of Splendor #16179b": {
+		"card_defeated": {
+			"trigger": "self",
+			"all": [
+				{
+					"name": "move_card_to_container",
+					"subject": "index",
+					"subject_count": 1,
+					"subject_index": "random",
+					"src_container": "hand",
+					"dest_container": "the_collection",
+					"for_each_player": true
+				}
+			]
+		}
 	},
 	"Grand Strategy": {
 		"TODO": "campaign mode not supported",
@@ -2719,8 +2817,31 @@
 			}
 		}
 	},
-	"Guerrilla Tactics": {
-		"TODO": "campaign mode not supported"
+	"Guerrilla Tactics #16181a": {
+		"card_defeated": {
+			"trigger": "self",
+			"all": [
+				{
+					"name": "mod_tokens",
+					"token_name": "evasion",
+					"modification": 2,
+					"subject": "Nebula's Ship"
+				}
+			]
+		}
+	},
+	"Guerrilla Tactics #16181b": {
+		"card_defeated": {
+			"trigger": "self",
+			"all": [
+				{
+					"name": "mod_tokens",
+					"token_name": "evasion",
+					"modification": 3,
+					"subject": "Nebula's Ship"
+				}
+			]
+		}
 	},
 	"Hand Cannon": {
 		"uses": {
@@ -3352,8 +3473,11 @@
 			]
 		}
 	},
-	"Kree Supremacy": {
-		"TODO": "campaign mode not supported"
+	"Kree Supremacy #16182a": {
+		"_comments": "campaign side scheme (Setup of Ronan the Accuser): Hinder and Victory only"
+	},
+	"Kree Supremacy #16182b": {
+		"_comments": "campaign side scheme, expert mode: Hinder and Victory only"
 	},
 	"Lashing Vines": {
 		"response": {

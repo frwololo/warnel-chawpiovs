@@ -559,6 +559,10 @@ func _add_campaign_setup():
 		return
 	var campaign_data = load("res://src/wc/campaign/CampaignData.gd")
 	var tasks = campaign_data.get_node_script(str(info.get("id", "")), str(info.get("node", "")), "setup", bool(info.get("expert_campaign", false)))
+	#"if" tasks on the campaign log, one task per player... (the same on
+	#every client: they all have the campaign, GameData.receive_campaign)
+	var campaign_steps = load("res://src/wc/campaign/CampaignSteps.gd")
+	tasks = campaign_steps.expand_setup_tasks(gameData.campaign, tasks, 0, {"expert_mode": get_scenario_option("expert_mode")})
 	if !tasks:
 		return
 	if !scenario_data.has("extra_rules"):

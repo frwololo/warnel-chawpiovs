@@ -36,6 +36,76 @@ static func get_banned_cards(state) -> Array:
 		return []
 	return state.get_banned_cards()
 
+#cards each deck loses for this scenario only (CampaignState.get_removed_cards)
+static func get_removed_cards(state, node_id: String) -> Array:
+	if !state:
+		return []
+	return state.get_removed_cards(node_id)
+
+#
+# The Setup steps
+#
+
+#the Setup tasks of a scenario, as the game runs them: the "if" tasks
+#resolved with the campaign log (conditions on the board can't be checked
+#before the game: only "campaign_value", "campaign_has_card",
+#"expert_campaign"), "for_each_player" tasks made one per player, and
+#{"campaign_value": key, ...} values replaced by their number:
+#  {"name": "if", "condition", "then": [...], "else": [...]}
+#  {"name": "for_each_player", "condition" (checked with each player's
+#      values), "tasks": [...]}: "{hero_id}" in the tasks is that player's
+#      hero id (from 1)
+#  {"campaign_value": key, "player": index, "multiplier": 1, "add": 0,
+#      "min": none}: e.g. 3 minus the evasion counters recorded
+#context: {"expert_mode": the scenario's mode} (the "expert_mode" condition)
+static func expand_setup_tasks(state, tasks: Array, hero_id := 0, context := {}) -> Array:
+	var result = []
+	for task in tasks:
+		if typeof(task) != TYPE_DICTIONARY:
+			continue
+		match str(task.get("name", "")):
+			"if":
+				var branch = "then" if check_condition(state, task.get("condition", {}), context) else "else"
+				var nested = task.get(branch, [])
+				if typeof(nested) == TYPE_ARRAY:
+					result += expand_setup_tasks(state, nested, hero_id, context)
+			"for_each_player":
+				var nested = task.get("tasks", [])
+				if !state or typeof(nested) != TYPE_ARRAY:
+					continue
+				for i in state.get_player_count():
+					var condition = task.get("condition", {})
+					if condition:
+						condition = condition.duplicate(true)
+						condition["player"] = i
+						if !check_condition(state, condition, context):
+							continue
+					result += expand_setup_tasks(state, nested, i + 1, context)
+			_:
+				result.append(_resolve_setup_values(state, task.duplicate(true), hero_id))
+	return result
+
+static func _resolve_setup_values(state, value, hero_id: int):
+	match typeof(value):
+		TYPE_DICTIONARY:
+			if value.has("campaign_value"):
+				var player = int(value.get("player", hero_id - 1 if hero_id else -1))
+				var number = state.get_int_value(str(value["campaign_value"]), player) if state else 0
+				number = number * int(value.get("multiplier", 1)) + int(value.get("add", 0))
+				if value.has("min"):
+					number = max(number, int(value["min"]))
+				return number
+			for key in value.keys():
+				value[key] = _resolve_setup_values(state, value[key], hero_id)
+		TYPE_ARRAY:
+			for i in value.size():
+				value[i] = _resolve_setup_values(state, value[i], hero_id)
+		TYPE_STRING:
+			if value == "{hero_id}":
+				return hero_id
+			return value.replace("{hero_id}", str(hero_id))
+	return value
+
 #
 # The end of a game
 #
@@ -99,21 +169,28 @@ static func run_tasks(state, tasks: Array, node_id := ""):
 			var unknown:
 				cfc.LOG("campaign: unknown end of game task " + str(unknown))
 
+#"all_players": true: the same value for each player (a player entry, e.g.
+#the units each player gains)
 static func _campaign_log(state, task: Dictionary):
 	var key = str(task.get("key", ""))
 	var op = str(task.get("op", "set"))
 	var collect_def = task.get("collect", {})
-	if !collect_def:
-		state.apply({"op": op, "key": key, "value": task.get("value", null), "player": int(task.get("player", -1))})
-		return
-	var collected = collect(collect_def)
-	if collect_def.get("per_player", false):
-		for player_index in collected:
+	var value = task.get("value", null)
+	if collect_def:
+		value = collect(collect_def)
+		if collect_def.get("per_player", false):
+			for player_index in value:
+				if _skips_victory(state, player_index):
+					continue
+				state.apply({"op": op, "key": key, "value": value[player_index], "player": player_index})
+			return
+	if task.get("all_players", false):
+		for player_index in state.get_player_count():
 			if _skips_victory(state, player_index):
 				continue
-			state.apply({"op": op, "key": key, "value": collected[player_index], "player": player_index})
-	else:
-		state.apply({"op": op, "key": key, "value": collected})
+			state.apply({"op": op, "key": key, "value": value, "player": player_index})
+		return
+	state.apply({"op": op, "key": key, "value": value, "player": int(task.get("player", -1))})
 
 static func _add_campaign_cards(state, task: Dictionary):
 	var collect_def = task.get("collect", {}).duplicate()
@@ -128,25 +205,53 @@ static func _add_campaign_cards(state, task: Dictionary):
 		for card_id in cards:
 			state.add_campaign_card(player_index, str(card_id))
 
-#conditions of "if" tasks, read when the game ends:
+#conditions of "if" tasks, read when the game ends (the board) or before it
+#(the log only, Setup steps):
 #  {"card_in_play": card name or id}: a card of that name on the board
+#  {"main_scheme_stage": "1B"}: the main scheme's stage
+#  {"collect": collect definition, "comparison", "value"}: the number
+#      collected (a list: its size)
 #  {"campaign_value": key, "comparison": "eq"|"ne"|"gt"|"ge"|"lt"|"le", "value"}
+#  {"campaign_has_card": card id or name, "key"}: a card list of the log has
+#      that card
 #  {"expert_campaign": true|false}
+#  {"expert_mode": true|false}: the scenario played in expert mode (context,
+#      or the game's)
 #  {"not": condition}
-static func check_condition(state, condition) -> bool:
+static func check_condition(state, condition, context := {}) -> bool:
 	if typeof(condition) != TYPE_DICTIONARY or !condition:
 		return true
 	if condition.has("not"):
-		return !check_condition(state, condition["not"])
+		return !check_condition(state, condition["not"], context)
+	if condition.has("expert_mode"):
+		var expert_mode = context.get("expert_mode", false)
+		if !context.has("expert_mode") and gameData.scenario:
+			expert_mode = gameData.scenario.get_scenario_option("expert_mode")
+		if bool(condition["expert_mode"]) != bool(expert_mode):
+			return false
 	if condition.has("expert_campaign"):
-		if bool(condition["expert_campaign"]) != bool(state.expert_campaign):
+		if !state or bool(condition["expert_campaign"]) != bool(state.expert_campaign):
 			return false
 	if condition.has("card_in_play"):
 		if !_find_card_in_play(str(condition["card_in_play"])):
 			return false
+	if condition.has("main_scheme_stage"):
+		var scheme = gameData.get_main_scheme()
+		if !scheme or str(scheme.get_property("stage", "")).to_upper() != str(condition["main_scheme_stage"]).to_upper():
+			return false
+	if condition.has("collect"):
+		var collected = collect(condition["collect"])
+		var number = collected.size() if typeof(collected) == TYPE_ARRAY else int(collected)
+		if !compare(number, str(condition.get("comparison", "ge")), int(condition.get("value", 1))):
+			return false
 	if condition.has("campaign_value"):
-		var value = state.get_int_value(str(condition["campaign_value"]), int(condition.get("player", -1)))
+		var value = state.get_int_value(str(condition["campaign_value"]), int(condition.get("player", -1))) if state else 0
 		if !compare(value, str(condition.get("comparison", "ge")), int(condition.get("value", 1))):
+			return false
+	if condition.has("campaign_has_card"):
+		var cards = state.get_value(str(condition.get("key", ""))) if state else []
+		var card_id = cfc.get_corrected_card_id(str(condition["campaign_has_card"]))
+		if typeof(cards) != TYPE_ARRAY or !(card_id in cards):
 			return false
 	return true
 
@@ -192,9 +297,14 @@ static func _container_name(card) -> String:
 #reads the board when a game ends. "per_player": true returns
 #{player index: value}, else one value.
 #  {"from": "cards", "filter_properties": {...}, ("filter_properties2"...),
-#      "exclude_containers": [pile names], "hosted_by": card name}:
+#      "exclude_containers": [pile names], "containers": [only these:
+#      "board" for the cards in play, pile names], "hosted_by": card name,
+#      "hosted_by_identity": true (attached to a hero/alter-ego),
+#      "player_cards": true (owned by a player)}:
 #      the ids of the matching cards (hosted cards only with "hosted_by",
-#      per player: the cards each player controls)
+#      per player: the cards each player controls). Then, for one value:
+#      "count": true (how many), "sum": property (e.g. "victory"),
+#      "divide": n (rounded down), "max": n
 #  {"from": "tokens", "subject": "main_scheme"|card name, "token_name"}
 #  {"from": "engaged"}: per player, engaged with an enemy (not the villain)
 #  {"from": "hero_form"}: per player, in hero form
@@ -241,7 +351,32 @@ static func collect(definition: Dictionary):
 				result[i] = value
 			return result if per_player else result.get(0)
 		_:
-			return _collect_cards(definition, per_player, team_size)
+			var cards = _collect_cards(definition, per_player, team_size)
+			if per_player:
+				for player_index in cards:
+					cards[player_index] = _cards_to_value(cards[player_index], definition)
+				return cards
+			return _cards_to_value(cards, definition)
+
+#the cards collected (objects) as the definition asks: their ids, or a number
+static func _cards_to_value(cards: Array, definition: Dictionary):
+	var number = null
+	if definition.has("sum"):
+		number = 0
+		for card in cards:
+			number += int(card.get_property(str(definition["sum"]), 0))
+	elif definition.get("count", false) or definition.has("divide") or definition.has("max"):
+		number = cards.size()
+	if number == null:
+		var ids = []
+		for card in cards:
+			ids.append(card.canonical_id)
+		return ids
+	if definition.has("divide") and int(definition["divide"]) > 0:
+		number = int(floor(number / float(definition["divide"])))
+	if definition.has("max"):
+		number = min(number, int(definition["max"]))
+	return number
 
 static func _collect_cards(definition: Dictionary, per_player: bool, team_size: int):
 	var board = _board()
@@ -252,6 +387,7 @@ static func _collect_cards(definition: Dictionary, per_player: bool, team_size: 
 	if !board:
 		return result if per_player else group_result
 	var excluded = definition.get("exclude_containers", [])
+	var only_in = definition.get("containers", [])
 	var hosted_by = str(definition.get("hosted_by", ""))
 	var host = null
 	if hosted_by:
@@ -267,17 +403,28 @@ static func _collect_cards(definition: Dictionary, per_player: bool, team_size: 
 		elif card.current_host_card and !card.is_faceup:
 			#facedown under a card: not in the game (a Captive ally still captured)
 			continue
-		if _container_name(card) in excluded:
+		var container = _container_name(card)
+		if container in excluded:
+			continue
+		if only_in and !(container in only_in):
+			continue
+		if definition.get("hosted_by_identity", false):
+			var card_host = card.current_host_card
+			if !card_host or !is_instance_valid(card_host) or !(card_host.get_property("type_code", "") in ["hero", "alter_ego"]):
+				continue
+		if definition.get("player_cards", false) and card.get_owner_hero_id() < 1:
 			continue
 		if !_matches_filters(card, definition):
 			continue
 		if per_player:
 			var hero_id = card.get_controller_hero_id()
+			if definition.get("hosted_by_identity", false):
+				hero_id = card.current_host_card.get_controller_hero_id()
 			if hero_id < 1 or hero_id > team_size:
 				continue
-			result[hero_id - 1].append(card.canonical_id)
+			result[hero_id - 1].append(card)
 		else:
-			group_result.append(card.canonical_id)
+			group_result.append(card)
 	return result if per_player else group_result
 
 #every "filter_properties*" entry must match (SP.check_properties)

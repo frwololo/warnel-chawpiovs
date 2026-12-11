@@ -1080,7 +1080,10 @@ func campaign_log(script: ScriptTask) -> int:
 
 #puts the cards of a campaign log entry ("cards" type) into a container,
 #e.g. the Experimental attachments shuffled into the encounter deck at
-#setup: "key", "dest_container" (shuffle it with a shuffle_container task)
+#setup: "key", "dest_container" (shuffle it with a shuffle_container task).
+#Or the cards the campaign adds to the scenario: "cards": [ids or names]
+#(The Galaxy's Most Wanted: Badoon Headhunter, the campaign side schemes,
+#set aside to be revealed)
 func campaign_load_cards(script: ScriptTask) -> int:
 	var retcode = CFConst.ReturnCode.CHANGED
 	if costs_dry_run():
@@ -1088,7 +1091,9 @@ func campaign_load_cards(script: ScriptTask) -> int:
 	var state = gameData.campaign
 	if !state or !gameData.scenario.get_scenario_option("campaign"):
 		return retcode
-	var cards = state.get_value(script.get_property("key", ""))
+	var cards = script.get_property("cards", [])
+	if !cards:
+		cards = state.get_value(script.get_property("key", ""))
 	if typeof(cards) != TYPE_ARRAY or !cards:
 		return retcode
 	var dest = script.get_property(SP.KEY_DEST_CONTAINER, "")

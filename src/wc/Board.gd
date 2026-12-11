@@ -1238,8 +1238,12 @@ func load_cards() -> void:
 		#campaign mode: the cards the campaign added to this deck, and the
 		#cards it banned (allies under Hydra Prison)
 		var campaign_banned = []
+		#the cards this deck loses for this scenario only (one copy each)
+		var campaign_removed = []
 		if gameData.is_campaign_game():
 			campaign_banned = gameData.CampaignStepsScript.get_banned_cards(gameData.campaign)
+			var campaign_info = gameData.scenario.get_scenario_option("campaign")
+			campaign_removed = gameData.CampaignStepsScript.get_removed_cards(gameData.campaign, str(campaign_info.get("node", "")))
 			#the deck's own list is cached: not to be changed
 			card_datas = card_datas.duplicate()
 			for campaign_card_id in gameData.CampaignStepsScript.get_extra_deck_cards(gameData.campaign, hero_id):
@@ -1253,6 +1257,9 @@ func load_cards() -> void:
 			var card_id = card_data["code"]
 			var type_code = card_data["type_code"]
 			if card_id in campaign_banned:
+				continue
+			if card_id in campaign_removed:
+				campaign_removed.erase(card_id)
 				continue
 			if type_code in ["hero", "alter_ego"]:
 				var _error = 1

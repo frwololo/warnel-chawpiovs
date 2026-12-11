@@ -1,6 +1,7 @@
 extends VBoxContainer
 
-onready var lobby = find_parent("TeamSelection")
+#the HeroSelection component the tile is in (TeamSelection, Drafter)
+onready var lobby = _find_hero_selection()
 onready var hero_picture: TextureButton = get_node("%HeroPicture")
 onready var info_picture: TextureRect = get_node("%InfoTexture")
 onready var hero_name_label: Label = get_node("%HeroName")
@@ -134,6 +135,14 @@ func _game_locale_changed(_new_locale):
 	color_tex = null
 	reload_texture()
 
+func _find_hero_selection():
+	var node = get_parent()
+	while node:
+		if node.has_method("is_hero_selection"):
+			return node
+		node = node.get_parent()
+	return find_parent("TeamSelection")
+
 func start_migration_to(index, _id_in_container, _total_objects_in_container, container = null):
 	target_container = container
 	target_index = index
@@ -164,6 +173,8 @@ func resize():
 	#the grid (and the panel's separation) is taken out
 	if lobby and lobby.has_method("get_heroes_grid_height"):
 		grid_height = lobby.get_heroes_grid_height()
+	if lobby and lobby.has_method("get_heroes_grid_width"):
+		grid_width = lobby.get_heroes_grid_width()
 	if screen_size.x > CFConst.LARGE_SCREEN_WIDTH:
 		var dynamic_font = cfc.get_font("res://fonts/ReggaeOne-Regular.ttf", 16)	
 		hero_name_label.add_font_override("font", dynamic_font)	

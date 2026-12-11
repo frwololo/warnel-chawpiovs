@@ -536,6 +536,10 @@ func _on_single_player_campaign():
 
 func _on_single_player_draft():
 	_leave_single_player_menu()
+	#no hero given: the Drafter asks for one
+	gameData.menu_command = {}
+	#a single player draft (adventure mode's unlocked heroes)
+	gameData.init_1player()
 	# warning-ignore:return_value_discarded
 	next_scene(CFConst.PATH_CUSTOM + 'deckbuilder/Drafter.tscn')
 

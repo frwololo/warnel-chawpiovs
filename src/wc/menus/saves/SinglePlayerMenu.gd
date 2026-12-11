@@ -8,6 +8,8 @@
 #   Rocket Raccoon vs Rhino"), LOAD and BACK, and the details of what
 #   CONTINUE goes on with (SaveDetails) while it is hovered or focused
 #   (open_kind). MainMenu skips this page when it would only offer NEW.
+#On the single player menu, the button hovered or focused is described on the
+#right (the texts are exported: SinglePlayerMenu.tscn's inspector).
 #BACK, Esc / B: from a scenario or campaign menu back to the single player
 #menu, from there the popup closes.
 #The layout is in SinglePlayerMenu.tscn.
@@ -28,6 +30,11 @@ const SaveDetailsScript = preload("res://src/wc/menus/saves/SaveDetails.gd")
 const ROOT_BUTTONS := ["ScenarioButton", "CampaignButton", "DraftButton"]
 const KIND_BUTTONS := ["NewButton", "ContinueButton", "LoadButton"]
 
+#the single player menu's descriptions, shown beside it
+export(String, MULTILINE) var scenario_description := "Play a single game: choose up to 4 heroes and their decks, then a villain and its modular encounter sets."
+export(String, MULTILINE) var campaign_description := "Play a whole box as a campaign: its scenarios one after the other, with the same heroes.\n\nWhat happens in a scenario carries over to the next ones: rewards and upgrades for your decks, choices recorded in the campaign log."
+export(String, MULTILINE) var draft_description := "Build a deck as you play: choose a hero and an aspect, then pick one card at a time from random packs until the deck is complete.\n\nThen play your drafted deck in a scenario."
+
 #"" on the single player menu, else "scenario" or "campaign"
 var kind := ""
 #what CONTINUE goes on with: [meta, thumbnail path]
@@ -47,6 +54,10 @@ func _ready():
 		var button = get_node("%" + button_name)
 		button.connect("pressed", self, buttons[button_name])
 		button.connect("mouse_entered", button, "grab_focus")
+	#the single player menu: the button hovered or focused is described
+	for button_name in ROOT_BUTTONS + ["BackButton"]:
+		var button = get_node("%" + button_name)
+		button.connect("focus_entered", self, "_show_description", [button_name])
 	#the details of what CONTINUE goes on with, while it is hovered or focused
 	var continue_button = get_node("%ContinueButton")
 	continue_button.connect("focus_entered", self, "_show_details", [true])
@@ -61,14 +72,19 @@ func open_root() -> void:
 	get_node("%Title").text = "SINGLE PLAYER"
 	_show_buttons(ROOT_BUTTONS)
 	_show_details(false)
+	get_node("%Details").visible = false
+	get_node("%Description").visible = true
 	visible = true
 	get_node("%ScenarioButton").grab_focus()
+	_show_description("ScenarioButton")
 
 #a scenario or campaign menu. meta / thumbnail_path: what CONTINUE goes on
 #with (empty: no CONTINUE), summary: the line under it (scenario: from the
 #meta when ""), can_load: LOAD shown
 func open_kind(new_kind: String, meta: Dictionary, thumbnail_path: String, summary := "", can_load := false) -> void:
 	kind = new_kind
+	get_node("%Description").visible = false
+	get_node("%Details").visible = true
 	var campaign = kind == "campaign"
 	get_node("%Title").text = "CAMPAIGN" if campaign else "SCENARIO"
 	get_node("%NewButton").text = "NEW CAMPAIGN" if campaign else "NEW SCENARIO"
@@ -91,6 +107,24 @@ func open_kind(new_kind: String, meta: Dictionary, thumbnail_path: String, summa
 	else:
 		_show_details(false)
 		get_node("%NewButton").grab_focus()
+
+#the single player menu's button described (BACK: nothing). The text keeps its
+#place when hidden: the popup does not change size
+func _show_description(button_name: String) -> void:
+	if kind:
+		return
+	var texts = {
+		"ScenarioButton": ["SCENARIO", scenario_description],
+		"CampaignButton": ["CAMPAIGN", campaign_description],
+		"DraftButton": ["DRAFT", draft_description],
+	}
+	var description = get_node("%Description")
+	if !texts.has(button_name):
+		description.modulate.a = 0.0
+		return
+	get_node("%DescriptionTitle").text = tr(texts[button_name][0])
+	get_node("%DescriptionText").text = tr(texts[button_name][1])
+	description.modulate.a = 1.0
 
 #only these buttons (and BACK) are shown
 func _show_buttons(shown: Array) -> void:

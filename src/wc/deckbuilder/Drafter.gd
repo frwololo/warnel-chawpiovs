@@ -26,9 +26,41 @@ func _ready():
 		process_command(gameData.menu_command)
 		gameData.menu_command = {}
 	else:
-		#default for testing
-		process_command({"hero_id": "01001a"})
+		#from the main menu (Single player > DRAFT): the hero first
+		_show_hero_selection()
 	resize()
+
+#
+# The hero to draft for (HeroSelection), when no hero was given: once
+# chosen, the draft goes on as from the team selection, and its deck goes
+# to the team selection with that hero
+#
+
+#the size of the hero grid, at 1920x1080
+const HERO_GRID_SIZE := Vector2(1700, 880)
+
+func _show_hero_selection():
+	#a single player draft: the adventure mode's unlocked heroes only
+	#(gameData starts as a multiplayer game until told, and adventure mode
+	#is for single player)
+	if not get_tree().get_network_peer():
+		gameData.init_1player()
+	var hero_selection = get_node("%HeroSelection")
+	var title = "CHOOSE THE HERO TO DRAFT FOR"
+	if cfc.is_adventure_mode():
+		var heroes_left_to_unlock = cfc.get_locked_heroes().size()
+		title += (" (" + str(heroes_left_to_unlock) + " left to unlock)") if heroes_left_to_unlock else " (all unlocked!)"
+	hero_selection.set_title(title)
+	hero_selection.grid_size = HERO_GRID_SIZE * cfc.hardcoded_positions_modifier
+	hero_selection.connect("hero_requested", self, "_on_hero_chosen")
+	select_tab("HeroTab")
+	hero_selection.load_heroes()
+
+func _on_hero_chosen(chosen_hero_id):
+	process_command({
+		"hero_id": chosen_hero_id,
+		"callback": {"heroes": [{"hero_id": chosen_hero_id, "deck_data": {}}]},
+	})
 
 
 func process_command(command):
@@ -65,11 +97,13 @@ func setup_setup():
 	set_draft_aspect("aggression")
 		
 func select_tab(tab_name):
-	for _tab_name in ["DraftTab", "SetupTab", "FinishedTab"]:
+	for _tab_name in ["HeroTab", "DraftTab", "SetupTab", "FinishedTab"]:
 		var tab = get_node("%" + _tab_name)
 		tab.visible = false
 
 	get_node("%" + tab_name).visible = true
+	#no deck before the hero is chosen
+	deck.visible = tab_name != "HeroTab"
 	#cfc.default_button_focus(get_node("%" + tab_name))
 
 func on_button_pressed(button_name:String):

@@ -18,7 +18,6 @@ var HERO_COUNT = 4 #TODO move to config
 #sub scenes
 #
 #Selector drag and drop on the left panel
-var heroSelect = preload("res://src/wc/lobby/HeroSelect.tscn")
 #Deck Selection element once in the team (right panel)
 var heroDeckSelect = preload("res://src/wc/lobby/HeroDeckSelect.tscn")
 
@@ -42,12 +41,10 @@ var _preview_rotation = 0
 var launch_data
 
 #animation/loading
-var heroes_pipeline:= {}
 var scenarios_pipeline:= {}
 var loading = false
 const loading_delay = 0 #increase to delay displaying of each individual hero/scenario
 var current_loading_delay = 0
-var no_hero_loaded = true
 var no_scenario_loaded = true
 var selected_tab = "HeroSelectionTab"
 var select_tab_animating = false
@@ -84,7 +81,9 @@ var _applying_state := false
 #
 onready var main_menu := $MainMenu
 onready var expert_mode: CheckBox = get_node("%ExpertMode")
-onready var all_heroes_container:GridContainer = get_node("%Heroes")
+#the heroes to choose from (HeroSelection.tscn)
+onready var hero_selection = get_node("%HeroesPanel")
+onready var all_heroes_container:GridContainer = hero_selection.heroes_grid
 onready var heroes_container = get_node("%TeamContainer")
 onready var launch_button = get_node("%LaunchButton")
 onready var step2_button = get_node("%ButtonNext")
@@ -96,7 +95,6 @@ onready var h_tab = get_node("%HeroSelectionTab")
 onready var s_tab = get_node("%ScenarioSelectionTab")
 onready var team_panel = get_node("%TeamPanel")
 
-var focus_chosen = false
 #campaign mode (gameData.campaign_launch): the scenario is the campaign's,
 #and after the first scenario the heroes are the campaign's
 var _campaign_launch := {}
@@ -151,7 +149,7 @@ func _ready():
 		var heroes_left_to_unlock = cfc.get_locked_heroes().size()
 		if heroes_left_to_unlock:
 			suffix = " (" +str(heroes_left_to_unlock) + " left to unlock)"
-		get_node("%HeroesTitle").text = "1) CHOOSE UP TO 4 HEROES" + suffix
+		hero_selection.set_title("1) CHOOSE UP TO 4 HEROES" + suffix)
 
 		suffix = " (all unlocked!)"
 		var scenarios_left_to_unlock = ScenarioDeckData.get_locked_scenarios().size()
@@ -353,63 +351,19 @@ func process_loading_pipelines():
 		return
 	current_loading_delay = loading_delay	
 	
-	if !heroes_pipeline and !scenarios_pipeline:
+	if !hero_selection.is_loading() and !scenarios_pipeline:
 		loading = false
 		resize()
 		#a state received while the heroes were being added: grey out the
 		#heroes taken that weren't there yet
 		_update_taken_heroes()
-		if no_hero_loaded or no_scenario_loaded:
+		if hero_selection.no_hero_loaded or no_scenario_loaded:
 			critical_error()
 		_campaign_select_scenario()
 		return
 		
-	if heroes_pipeline:
-		if !heroes_pipeline.has("animation"):
-			heroes_pipeline["animation"] = {}
-		if !heroes_pipeline["animation"].has("current_id"):
-			heroes_pipeline["animation"]["current_id"] = 0			
-		var ordered_names = heroes_pipeline["ordered_names"]
-		
-		if ordered_names:
-			var names_to_id = heroes_pipeline["names_to_id"]
-			var hero_name = ordered_names.pop_front()
-			var hero_id = names_to_id[hero_name]
-
-			var new_hero = heroSelect.instance()
-			new_hero.load_hero(hero_id)
-			#animation
-			var current_id = heroes_pipeline["animation"]["current_id"]
-			var columns = all_heroes_container.columns
-			var x = current_id % columns
-			var y = current_id / columns
-			var target_index = Vector2(x, y)
-			
-			new_hero.start_migration_to(target_index, current_id, heroes_pipeline["total_heroes"]) #, all_heroes_container)
-			all_heroes_container.add_child(new_hero)
-	#		add_child(new_hero)
-			no_hero_loaded = false
-			if !focus_chosen:
-				new_hero.grab_focus()
-				focus_chosen = true	
-			heroes_pipeline["animation"]["current_id"] +=1
-			if !ordered_names:
-				#finished
-				heroes_pipeline = {}			
-		else:
-			#finished
-			heroes_pipeline = {}
-		
-		if !heroes_pipeline:	
-			#appear team selection box
-			var tween_h = h_tab.get_node("Tween")
-			tween_h.interpolate_property(
-					team_panel,'modulate', team_panel.modulate,
-					Color(1,1,1,1),
-					1.5, Tween.TRANS_LINEAR, Tween.EASE_OUT)
-			tween_h.start()				
-		
-					
+	#the heroes: one more tile (HeroSelection)
+	hero_selection.step()
 
 	if scenarios_pipeline:
 		var ordered_scenarios = scenarios_pipeline["ordered_scenarios"]
@@ -528,16 +482,9 @@ func get_container_y_size(expected_size):
 		return expected_size - get_node("%AdventureModeWarning").rect_size.y
 	return expected_size
 
-#height left for the heroes grid itself: HEROES_LARGE_GRID_HEIGHT is the
-#rect_min_size of %HeroesPanel (see _create_hero_container), a VBoxContainer
-#that also holds the title above the grid
+#height left for the heroes grid itself (HeroSelection)
 func get_heroes_grid_height() -> float:
-	var panel = get_node("%HeroesPanel")
-	var title = get_node("%HeroesTitle")
-	var panel_height = get_container_y_size(CFConst.TEAM_SELECTION_GUI["HEROES_LARGE_GRID_HEIGHT"]) * cfc.hardcoded_positions_modifier.y
-	var title_height = max(title.get_combined_minimum_size().y, title.rect_size.y) if title.visible else 0
-	var separation = panel.get_constant("separation") if title.visible else 0
-	return panel_height - title_height - separation
+	return hero_selection.get_heroes_grid_height()
 
 #calculates optimal number of columns for grid containing square items:
 #the column count that gives the largest items, fewest columns on a tie.
@@ -564,37 +511,25 @@ func _create_hero_container():
 	var y_size = get_container_y_size(CFConst.TEAM_SELECTION_GUI["HEROES_LARGE_GRID_HEIGHT"]) * cfc.hardcoded_positions_modifier.y
 	var x_size = CFConst.TEAM_SELECTION_GUI["HEROES_LARGE_GRID_WIDTH"] * cfc.hardcoded_positions_modifier.x
 	#TODO what about small screens
-	get_node("%HeroesPanel").rect_min_size = Vector2(x_size, y_size)
-	#show in alphabetical order
-	var names_to_id = {}
-	for hero_id in cfc.get_unlocked_heroes():
-		#skip heroes that are not implemented
-		var hero_card_data = cfc.get_card_by_id(hero_id)
-		var alter_ego_id =  hero_card_data.get("back_card_code", "undef")
-		if !cfc.unmodified_set_scripts.get(hero_id,{}) and\
-			 !cfc.unmodified_set_scripts.get(alter_ego_id,{}):
-			continue
-		var hero_name = WCUtils.get_translated_property(hero_id, "shortname")
-		var alter_ego_name = WCUtils.get_translated_property(alter_ego_id, "shortname")
-		names_to_id[hero_name + " - " + alter_ego_name] = hero_id
-		
-	var ordered_names = names_to_id.keys()
-	ordered_names.sort()
-
-	#to test rendering
-	#ordered_names = ordered_names.slice(1, 18)
-
-	var grid_columns = calc_columns(Vector2(x_size, y_size), Vector2(0,CFConst.TEAM_SELECTION_GUI["HEROES_LARGE_GRID_NAME_HEIGHT"]),  ordered_names.size())
-	grid_columns = max(grid_columns, 3)
-	all_heroes_container.columns = grid_columns
-
-	heroes_pipeline = {
-		"ordered_names": ordered_names,
-		"names_to_id": names_to_id,
-		"total_heroes":	ordered_names.size()
-	}
+	hero_selection.grid_size = Vector2(x_size, y_size)
+	#the tiles are added by process_loading_pipelines, with the scenarios
+	hero_selection.auto_load = false
+	hero_selection.connect("hero_requested", self, "request_hero_slot")
+	hero_selection.connect("hero_release_requested", self, "request_release_hero_slot")
+	hero_selection.connect("hero_focused", self, "show_preview")
+	hero_selection.connect("hero_unfocused", self, "hide_preview")
+	hero_selection.connect("heroes_loaded", self, "_on_heroes_loaded")
+	hero_selection.load_heroes()
 	loading = true
-	
+
+#the team selection box appears
+func _on_heroes_loaded():
+	var tween_h = h_tab.get_node("Tween")
+	tween_h.interpolate_property(
+			team_panel,'modulate', team_panel.modulate,
+			Color(1,1,1,1),
+			1.5, Tween.TRANS_LINEAR, Tween.EASE_OUT)
+	tween_h.start()
 
 #
 # modular encounters functions

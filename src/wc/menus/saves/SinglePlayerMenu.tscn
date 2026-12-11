@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=2]
+[gd_scene load_steps=10 format=2]
 
 [ext_resource path="res://src/wc/menus/saves/SinglePlayerMenu.gd" type="Script" id=1]
 [ext_resource path="res://themes/darktheme/fonts/Ubuntu-L.ttf" type="DynamicFontData" id=2]
@@ -14,6 +14,16 @@ size = 66
 outline_size = 1
 outline_color = Color( 0, 0, 0, 1 )
 font_data = ExtResource( 3 )
+
+[sub_resource type="DynamicFont" id=3]
+size = 44
+outline_size = 1
+outline_color = Color( 0, 0, 0, 1 )
+font_data = ExtResource( 3 )
+
+[sub_resource type="DynamicFont" id=4]
+size = 28
+font_data = ExtResource( 2 )
 
 [node name="SinglePlayerMenu" type="Control"]
 anchor_right = 1.0
@@ -92,8 +102,6 @@ unique_name_in_owner = true
 margin_right = 500.0
 margin_bottom = 80.0
 rect_min_size = Vector2( 500, 80 )
-hint_tooltip = "Coming soon: choosing the hero to draft for"
-disabled = true
 text = "DRAFT"
 
 [node name="NewButton" type="Button" parent="Center/Panel/Margin/VBox/HBox/Buttons"]
@@ -149,3 +157,30 @@ margin_left = 560.0
 margin_right = 1396.0
 margin_bottom = 668.0
 rect_min_size = Vector2( 760, 0 )
+
+[node name="Description" type="VBoxContainer" parent="Center/Panel/Margin/VBox/HBox"]
+unique_name_in_owner = true
+visible = false
+margin_left = 560.0
+margin_right = 1396.0
+margin_bottom = 668.0
+rect_min_size = Vector2( 760, 0 )
+custom_constants/separation = 24
+alignment = 1
+
+[node name="DescriptionTitle" type="Label" parent="Center/Panel/Margin/VBox/HBox/Description"]
+unique_name_in_owner = true
+margin_right = 836.0
+margin_bottom = 54.0
+custom_colors/font_color = Color( 1, 0.831373, 0.47451, 1 )
+custom_fonts/font = SubResource( 3 )
+text = "SCENARIO"
+
+[node name="DescriptionText" type="Label" parent="Center/Panel/Margin/VBox/HBox/Description"]
+unique_name_in_owner = true
+margin_top = 78.0
+margin_right = 836.0
+margin_bottom = 112.0
+custom_fonts/font = SubResource( 4 )
+text = "..."
+autowrap = true

@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=2]
+[gd_scene load_steps=14 format=2]
 
 [ext_resource path="res://src/wc/lobby/TeamSelection.gd" type="Script" id=1]
 [ext_resource path="res://themes/darktheme/darktheme.theme" type="Theme" id=2]
@@ -9,6 +9,7 @@
 [ext_resource path="res://assets/icons/back_disabled.png" type="Texture" id=7]
 [ext_resource path="res://assets/icons/stats.png" type="Texture" id=8]
 [ext_resource path="res://assets/icons/stats_hover.png" type="Texture" id=9]
+[ext_resource path="res://src/wc/lobby/HeroSelection.tscn" type="PackedScene" id=30]
 
 [sub_resource type="DynamicFont" id=4]
 size = 15
@@ -85,27 +86,8 @@ margin_right = 1865.0
 margin_bottom = 499.0
 custom_constants/separation = 50
 
-[node name="HeroesPanel" type="VBoxContainer" parent="MainMenu/Outercontainer/MainContainer/HeroSelectionTab/LeftRight"]
+[node name="HeroesPanel" parent="MainMenu/Outercontainer/MainContainer/HeroSelectionTab/LeftRight" instance=ExtResource( 30 )]
 unique_name_in_owner = true
-margin_right = 200.0
-margin_bottom = 499.0
-rect_min_size = Vector2( 200, 0 )
-custom_constants/separation = 20
-
-[node name="HeroesTitle" type="Label" parent="MainMenu/Outercontainer/MainContainer/HeroSelectionTab/LeftRight/HeroesPanel"]
-unique_name_in_owner = true
-margin_right = 200.0
-margin_bottom = 62.0
-text = "TITLE_CHOOSE_4_HEROES"
-align = 1
-autowrap = true
-
-[node name="Heroes" type="GridContainer" parent="MainMenu/Outercontainer/MainContainer/HeroSelectionTab/LeftRight/HeroesPanel"]
-unique_name_in_owner = true
-margin_top = 82.0
-margin_right = 200.0
-margin_bottom = 82.0
-columns = 3
 
 [node name="TeamPanel" type="VBoxContainer" parent="MainMenu/Outercontainer/MainContainer/HeroSelectionTab/LeftRight"]
 unique_name_in_owner = true

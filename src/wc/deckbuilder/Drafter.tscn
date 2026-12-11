@@ -1,10 +1,11 @@
-[gd_scene load_steps=6 format=2]
+[gd_scene load_steps=7 format=2]
 
 [ext_resource path="res://src/wc/deckbuilder/Drafter.gd" type="Script" id=1]
 [ext_resource path="res://themes/darktheme/darktheme.theme" type="Theme" id=2]
 [ext_resource path="res://src/wc/deckbuilder/CompactDeckContainer.tscn" type="PackedScene" id=3]
 [ext_resource path="res://src/wc/cards/SimpleCardDisplay.tscn" type="PackedScene" id=4]
 [ext_resource path="res://src/wc/deckbuilder/SimpleCardList.tscn" type="PackedScene" id=5]
+[ext_resource path="res://src/wc/lobby/HeroSelection.tscn" type="PackedScene" id=6]
 
 [node name="Drafter" type="Panel"]
 anchor_right = 1.0
@@ -39,6 +40,23 @@ margin_bottom = 30.0
 margin_top = 40.0
 margin_right = 1870.0
 margin_bottom = 744.0
+
+[node name="HeroTab" type="MarginContainer" parent="MainMenu/Outercontainer/LeftRightContainer"]
+unique_name_in_owner = true
+visible = false
+margin_right = 1870.0
+margin_bottom = 704.0
+size_flags_horizontal = 3
+
+[node name="CenterContainer" type="CenterContainer" parent="MainMenu/Outercontainer/LeftRightContainer/HeroTab"]
+margin_right = 1870.0
+margin_bottom = 704.0
+
+[node name="HeroSelection" parent="MainMenu/Outercontainer/LeftRightContainer/HeroTab/CenterContainer" instance=ExtResource( 6 )]
+unique_name_in_owner = true
+margin_left = 835.0
+margin_right = 1035.0
+margin_bottom = 704.0
 
 [node name="DraftTab" type="MarginContainer" parent="MainMenu/Outercontainer/LeftRightContainer"]
 unique_name_in_owner = true

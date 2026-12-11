@@ -32,7 +32,15 @@ onready var play_button: Button = get_node("%Play")
 onready var abandon_button: Button = get_node("%Abandon")
 
 
+#the screen's sizes as the scene has them (see _set_step_layout)
+var _left_column_min_width := 0.0
+var _log_min_height := 0.0
+var _log_size_flags := 0
+
 func _ready():
+	_left_column_min_width = get_node("%LeftColumn").rect_min_size.x
+	_log_min_height = log_label.rect_min_size.y
+	_log_size_flags = log_label.size_flags_vertical
 	if not get_tree().get_network_peer():
 		gameData.init_1player()
 	gameData.campaign_launch = {}
@@ -95,6 +103,7 @@ func refresh():
 	_clear(nodes_container)
 	_clear(get_node("%HealPanel"))
 	step_panel.visible = false
+	_set_step_layout(false)
 	get_node("%HealPanel").visible = false
 	get_node("%ExpertCampaign").visible = false
 	if !gameData.campaign:
@@ -445,17 +454,34 @@ func _show_step():
 			_campaign_changed()
 		return
 	step_panel.visible = true
+	_set_step_layout(true)
 	get_node("%StepText").text = str(step.get("text", ""))
 	get_node("%StepSkip").visible = CampaignSteps.is_optional(step) and !_is_client()
 	_update_step_confirm()
 	#once the rest of the screen is laid out
 	call_deferred("_fit_step_cards")
 
+#a step's cards take all the room they can: the scenarios column as narrow
+#as its text, the log as short as its text (up to its height in the scene,
+#then it scrolls)
+func _set_step_layout(step_shown: bool):
+	get_node("%LeftColumn").rect_min_size.x = 0.0 if step_shown else _left_column_min_width
+	log_label.fit_content_height = step_shown
+	log_label.rect_min_size.y = 0.0 if step_shown else _log_min_height
+	log_label.size_flags_vertical = 0 if step_shown else _log_size_flags
+
+#a log taller than its height in the scene: back to that height (it scrolls)
+func _limit_log_height():
+	if log_label.fit_content_height and log_label.get_content_height() > _log_min_height:
+		log_label.fit_content_height = false
+		log_label.rect_min_size.y = _log_min_height
+
 #the reward cards shrink (all rows alike) until the screen holds them all,
 #in height (the rows of all players) and in width (the longest row)
 func _fit_step_cards():
 	if !step_panel.visible or !_step_buttons:
 		return
+	_limit_log_height()
 	var buttons = []
 	var rows = 0
 	var columns = 1

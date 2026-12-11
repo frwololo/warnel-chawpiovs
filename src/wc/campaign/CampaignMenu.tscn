@@ -47,6 +47,7 @@ size_flags_vertical = 3
 custom_constants/separation = 40
 
 [node name="LeftColumn" type="VBoxContainer" parent="Margin/VBox/Body"]
+unique_name_in_owner = true
 margin_right = 600.0
 margin_bottom = 864.0
 rect_min_size = Vector2( 600, 0 )

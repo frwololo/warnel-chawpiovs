@@ -1,0 +1,144 @@
+{
+	"_comments": "Power Gauntlets (Forced Response: after the attached villain attacks and damages you, discard 1 card from your hand): the attacked hero's player chooses the card. Crossbones attacks Captain Marvel (hero 2), Tony Stark (hero 1, alter-ego) is schemed against. Hero 2 must get the selection (a multiplayer run sends the select to hero 2's client: it fails if hero 1 got it)",
+	"init": {
+		"phase": "VILLAIN_ACTIVATES",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Iron Man"
+				}
+			},
+			{
+				"herodeckdata": {
+					"hero": "Captain Marvel"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Crossbones - 1"
+				}
+			],
+			"others": [
+				{
+					"card": "Power Gauntlets",
+					"host": "Crossbones - 1"
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Hydra Mercenary"
+				}
+			],
+			"schemes": [
+				{
+					"card": "Attack on Mount Athena"
+				}
+			],
+			"identity1": [
+				{
+					"card": "Tony Stark"
+				}
+			],
+			"hand1": [
+				{
+					"card": "Stark Tower"
+				}
+			],
+			"deck1": [
+				{"card": "Backflip"},
+				{"card": "Backflip"},
+				{"card": "Backflip"},
+				{"card": "Backflip"},
+				{"card": "Backflip"},
+				{"card": "Backflip"},
+				{"card": "Backflip"},
+				{"card": "Backflip"}
+			],
+			"identity2": [
+				{
+					"card": "Captain Marvel"
+				}
+			],
+			"hand2": [
+				{
+					"card": "Nick Fury"
+				},
+				{
+					"card": "Energy"
+				}
+			],
+			"deck2": [
+				{"card": "Backflip"},
+				{"card": "Backflip"},
+				{"card": "Backflip"},
+				{"card": "Backflip"},
+				{"card": "Backflip"},
+				{"card": "Backflip"},
+				{"card": "Backflip"},
+				{"card": "Backflip"}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "other",
+			"value": "wait_a_bit"
+		},
+		{
+			"type": "select",
+			"value": "cancel",
+			"hero": 2,
+			"_comments": "no defender: Captain Marvel takes the attack (and its damage)"
+		},
+		{
+			"type": "select",
+			"value": "Energy",
+			"hero": 2,
+			"_comments": "Power Gauntlets: Captain Marvel's player discards a card from their hand"
+		},
+		{
+			"type": "other",
+			"value": "wait_for_player_turn",
+			"wait_longer": true
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Iron Man"
+				}
+			},
+			{
+				"herodeckdata": {
+					"hero": "Captain Marvel"
+				}
+			}
+		],
+		"board": {
+			"discard2": [
+				{
+					"card": "Energy"
+				}
+			]
+		}
+	}
+}

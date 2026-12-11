@@ -1365,8 +1365,10 @@ func _update_taken_heroes():
 		var hero_id = team[i].get_hero_id()
 		if hero_id:
 			taken.append(hero_id)
+	#campaign: the heroes are set, none can be picked
+	var all_taken = campaign_heroes_locked()
 	for child in all_heroes_container.get_children():
-		if child.hero_id in taken:
+		if all_taken or child.hero_id in taken:
 			if child.available:
 				child.disable()
 		elif child.hero_id in _taken_heroes:

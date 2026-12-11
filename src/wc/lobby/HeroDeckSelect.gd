@@ -74,7 +74,7 @@ func set_players_mode(value = 0):
 	display_additional_icons()
 		
 	if players_mode == 1:
-		var source_container = $PanelContainer/Mode234
+		var source_container = $PanelContainer/Mode234/Row
 		var dest_container = $PanelContainer/Mode1	
 			
 		for c in source_container.get_node("HeroContainer").get_children():
@@ -90,7 +90,7 @@ func set_players_mode(value = 0):
 		select_tab("Mode1")
 	elif (players_mode > 1):
 		var source_container = $PanelContainer/Mode1
-		var dest_container = 	$PanelContainer/Mode234	
+		var dest_container = 	$PanelContainer/Mode234/Row
 			
 		for c in source_container.get_node("HeroContainer").get_children():
 			source_container.get_node("HeroContainer").remove_child(c)
@@ -116,6 +116,7 @@ func set_players_mode(value = 0):
 		hero_picture.visible = true	
 		resize_hero_picture()	
 	_update_mode1_extras()
+	_place_campaign_note()
 
 	if deck_id:
 		#Refresh everything
@@ -371,6 +372,15 @@ func load_deck_contents(deck_info):
 	if enable_deck_container:
 		deck_container.load_cards(shown)
 		deck_container.original_deck_data = deck_info
+
+#the campaign note: under the hero in the 1 hero layout (room to spare
+#there), across the whole component (hero and deck) in the others
+func _place_campaign_note():
+	var note_parent = $PanelContainer/Mode1/HeroContainer if players_mode == 1 else $PanelContainer/Mode234
+	if campaign_note.get_parent() != note_parent:
+		campaign_note.get_parent().remove_child(campaign_note)
+		note_parent.add_child(campaign_note)
+	campaign_note.rect_min_size.x = 140 if players_mode == 1 else 0
 
 #the campaign's copy of the deck, and a note saying how it differs
 func _campaign_deck(deck_info):

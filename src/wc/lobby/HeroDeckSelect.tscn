@@ -35,30 +35,34 @@ margin_top = -5.0
 margin_right = 174.0
 margin_bottom = 257.0
 
-[node name="Mode234" type="HBoxContainer" parent="PanelContainer"]
+[node name="Mode234" type="VBoxContainer" parent="PanelContainer"]
 unique_name_in_owner = true
 margin_left = 7.0
 margin_top = 7.0
 margin_right = 167.0
 margin_bottom = 255.0
+
+[node name="Row" type="HBoxContainer" parent="PanelContainer/Mode234"]
+margin_right = 160.0
+margin_bottom = 248.0
 custom_constants/separation = 20
 
-[node name="HeroContainer" type="VBoxContainer" parent="PanelContainer/Mode234"]
+[node name="HeroContainer" type="VBoxContainer" parent="PanelContainer/Mode234/Row"]
 margin_right = 140.0
 margin_bottom = 248.0
 
-[node name="PlayerName" type="OptionButton" parent="PanelContainer/Mode234/HeroContainer"]
+[node name="PlayerName" type="OptionButton" parent="PanelContainer/Mode234/Row/HeroContainer"]
 unique_name_in_owner = true
 margin_right = 140.0
 margin_bottom = 20.0
 rect_min_size = Vector2( 100, 0 )
 
-[node name="Panel" type="MarginContainer" parent="PanelContainer/Mode234/HeroContainer"]
+[node name="Panel" type="MarginContainer" parent="PanelContainer/Mode234/Row/HeroContainer"]
 margin_top = 24.0
 margin_right = 140.0
 margin_bottom = 224.0
 
-[node name="HeroPicture" type="TextureRect" parent="PanelContainer/Mode234/HeroContainer/Panel"]
+[node name="HeroPicture" type="TextureRect" parent="PanelContainer/Mode234/Row/HeroContainer/Panel"]
 unique_name_in_owner = true
 margin_right = 140.0
 margin_bottom = 200.0
@@ -67,19 +71,19 @@ focus_mode = 2
 expand = true
 stretch_mode = 7
 
-[node name="Mode12Pictures" type="HBoxContainer" parent="PanelContainer/Mode234/HeroContainer/Panel"]
+[node name="Mode12Pictures" type="HBoxContainer" parent="PanelContainer/Mode234/Row/HeroContainer/Panel"]
 unique_name_in_owner = true
 margin_right = 140.0
 margin_bottom = 200.0
 custom_constants/separation = 10
 
-[node name="HeroPictureMode12" type="TextureRect" parent="PanelContainer/Mode234/HeroContainer/Panel/Mode12Pictures"]
+[node name="HeroPictureMode12" type="TextureRect" parent="PanelContainer/Mode234/Row/HeroContainer/Panel/Mode12Pictures"]
 unique_name_in_owner = true
 margin_bottom = 200.0
 expand = true
 stretch_mode = 6
 
-[node name="AlterEgoPictureMode12" type="TextureRect" parent="PanelContainer/Mode234/HeroContainer/Panel/Mode12Pictures"]
+[node name="AlterEgoPictureMode12" type="TextureRect" parent="PanelContainer/Mode234/Row/HeroContainer/Panel/Mode12Pictures"]
 unique_name_in_owner = true
 visible = false
 margin_left = 150.0
@@ -88,7 +92,7 @@ margin_bottom = 200.0
 expand = true
 stretch_mode = 6
 
-[node name="HeroStats" type="TextureButton" parent="PanelContainer/Mode234/HeroContainer/Panel/Mode12Pictures"]
+[node name="HeroStats" type="TextureButton" parent="PanelContainer/Mode234/Row/HeroContainer/Panel/Mode12Pictures"]
 unique_name_in_owner = true
 visible = false
 margin_left = 10.0
@@ -102,7 +106,7 @@ texture_hover = ExtResource( 6 )
 expand = true
 stretch_mode = 4
 
-[node name="HorizontalHighlights" type="Panel" parent="PanelContainer/Mode234/HeroContainer/Panel"]
+[node name="HorizontalHighlights" type="Panel" parent="PanelContainer/Mode234/Row/HeroContainer/Panel"]
 unique_name_in_owner = true
 visible = false
 margin_right = 140.0
@@ -110,7 +114,7 @@ margin_bottom = 200.0
 mouse_filter = 2
 custom_styles/panel = SubResource( 1 )
 
-[node name="VerticalHighlights" type="Panel" parent="PanelContainer/Mode234/HeroContainer/Panel"]
+[node name="VerticalHighlights" type="Panel" parent="PanelContainer/Mode234/Row/HeroContainer/Panel"]
 unique_name_in_owner = true
 visible = false
 margin_right = 140.0
@@ -118,20 +122,20 @@ margin_bottom = 200.0
 mouse_filter = 2
 custom_styles/panel = SubResource( 2 )
 
-[node name="DeckSelectContainer" type="HBoxContainer" parent="PanelContainer/Mode234/HeroContainer"]
+[node name="DeckSelectContainer" type="HBoxContainer" parent="PanelContainer/Mode234/Row/HeroContainer"]
 margin_top = 228.0
 margin_right = 140.0
 margin_bottom = 248.0
 size_flags_horizontal = 3
 
-[node name="DeckSelect" type="OptionButton" parent="PanelContainer/Mode234/HeroContainer/DeckSelectContainer"]
+[node name="DeckSelect" type="OptionButton" parent="PanelContainer/Mode234/Row/HeroContainer/DeckSelectContainer"]
 unique_name_in_owner = true
 margin_right = 140.0
 margin_bottom = 20.0
 size_flags_horizontal = 3
 clip_text = true
 
-[node name="Trash" type="TextureButton" parent="PanelContainer/Mode234/HeroContainer/DeckSelectContainer"]
+[node name="Trash" type="TextureButton" parent="PanelContainer/Mode234/Row/HeroContainer/DeckSelectContainer"]
 unique_name_in_owner = true
 visible = false
 margin_left = 72.0
@@ -143,7 +147,7 @@ texture_hover = ExtResource( 5 )
 expand = true
 stretch_mode = 4
 
-[node name="Stats" type="TextureButton" parent="PanelContainer/Mode234/HeroContainer/DeckSelectContainer"]
+[node name="Stats" type="TextureButton" parent="PanelContainer/Mode234/Row/HeroContainer/DeckSelectContainer"]
 unique_name_in_owner = true
 visible = false
 margin_left = 108.0
@@ -155,23 +159,22 @@ texture_hover = ExtResource( 6 )
 expand = true
 stretch_mode = 4
 
-[node name="CampaignNote" type="Label" parent="PanelContainer/Mode234/HeroContainer"]
-unique_name_in_owner = true
-visible = false
-margin_top = 252.0
-margin_right = 140.0
-margin_bottom = 266.0
-rect_min_size = Vector2( 140, 0 )
-custom_colors/font_color = Color( 1, 0.6, 0.4, 1 )
-autowrap = true
-
-[node name="DeckContainer" parent="PanelContainer/Mode234" instance=ExtResource( 2 )]
+[node name="DeckContainer" parent="PanelContainer/Mode234/Row" instance=ExtResource( 2 )]
 unique_name_in_owner = true
 anchor_right = 0.0
 anchor_bottom = 0.0
 margin_left = 160.0
 margin_right = 160.0
 margin_bottom = 248.0
+
+[node name="CampaignNote" type="Label" parent="PanelContainer/Mode234"]
+unique_name_in_owner = true
+visible = false
+margin_top = 252.0
+margin_right = 140.0
+margin_bottom = 266.0
+custom_colors/font_color = Color( 1, 0.6, 0.4, 1 )
+autowrap = true
 
 [node name="Mode1" type="VBoxContainer" parent="PanelContainer"]
 unique_name_in_owner = true
@@ -194,12 +197,12 @@ margin_right = 80.0
 margin_bottom = 20.0
 size_flags_horizontal = 4
 
-[connection signal="focus_entered" from="PanelContainer/Mode234/HeroContainer/Panel/HeroPicture" to="." method="_on_HeroPicture_focus_entered"]
-[connection signal="focus_exited" from="PanelContainer/Mode234/HeroContainer/Panel/HeroPicture" to="." method="_on_HeroPicture_focus_exited"]
-[connection signal="gui_input" from="PanelContainer/Mode234/HeroContainer/Panel/HeroPicture" to="." method="_on_HeroPicture_gui_input"]
-[connection signal="focus_entered" from="PanelContainer/Mode234/HeroContainer/Panel/Mode12Pictures/HeroPictureMode12" to="." method="_on_HeroPictureMode12_focus_entered"]
-[connection signal="focus_exited" from="PanelContainer/Mode234/HeroContainer/Panel/Mode12Pictures/HeroPictureMode12" to="." method="_on_HeroPictureMode12_focus_exited"]
-[connection signal="gui_input" from="PanelContainer/Mode234/HeroContainer/Panel/Mode12Pictures/HeroPictureMode12" to="." method="_on_HeroPictureMode12_gui_input"]
-[connection signal="pressed" from="PanelContainer/Mode234/HeroContainer/Panel/Mode12Pictures/HeroStats" to="." method="_on_HeroStats_pressed"]
-[connection signal="pressed" from="PanelContainer/Mode234/HeroContainer/DeckSelectContainer/Trash" to="." method="_on_Trash_pressed"]
-[connection signal="pressed" from="PanelContainer/Mode234/HeroContainer/DeckSelectContainer/Stats" to="." method="_on_Stats_pressed"]
+[connection signal="focus_entered" from="PanelContainer/Mode234/Row/HeroContainer/Panel/HeroPicture" to="." method="_on_HeroPicture_focus_entered"]
+[connection signal="focus_exited" from="PanelContainer/Mode234/Row/HeroContainer/Panel/HeroPicture" to="." method="_on_HeroPicture_focus_exited"]
+[connection signal="gui_input" from="PanelContainer/Mode234/Row/HeroContainer/Panel/HeroPicture" to="." method="_on_HeroPicture_gui_input"]
+[connection signal="focus_entered" from="PanelContainer/Mode234/Row/HeroContainer/Panel/Mode12Pictures/HeroPictureMode12" to="." method="_on_HeroPictureMode12_focus_entered"]
+[connection signal="focus_exited" from="PanelContainer/Mode234/Row/HeroContainer/Panel/Mode12Pictures/HeroPictureMode12" to="." method="_on_HeroPictureMode12_focus_exited"]
+[connection signal="gui_input" from="PanelContainer/Mode234/Row/HeroContainer/Panel/Mode12Pictures/HeroPictureMode12" to="." method="_on_HeroPictureMode12_gui_input"]
+[connection signal="pressed" from="PanelContainer/Mode234/Row/HeroContainer/Panel/Mode12Pictures/HeroStats" to="." method="_on_HeroStats_pressed"]
+[connection signal="pressed" from="PanelContainer/Mode234/Row/HeroContainer/DeckSelectContainer/Trash" to="." method="_on_Trash_pressed"]
+[connection signal="pressed" from="PanelContainer/Mode234/Row/HeroContainer/DeckSelectContainer/Stats" to="." method="_on_Stats_pressed"]

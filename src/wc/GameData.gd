@@ -4127,7 +4127,11 @@ func _leave_game_after_disconnect():
 		return
 	_leaving_after_disconnect = true
 	disconnect_from_network()
-	cleanup_post_game()
+	#the whole game goes, as when leaving it from the menu (OptionsMenu):
+	#cfc.NMAP is emptied too. Kept, its board, piles and hero zones (freed
+	#with the scene) were found again by the next game's setup (a second
+	#multiplayer game stuck on "game not started")
+	cfc.quit_game()
 	if testSuite and is_instance_valid(testSuite):
 		testSuite.finished = true
 	get_tree().change_scene("res://src/wc/MainMenu.tscn")

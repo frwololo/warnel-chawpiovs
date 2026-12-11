@@ -185,12 +185,37 @@ func board_ready(init_rng = true):
 	grid_setup()
 	ui_setup()
 	if init_rng:
-		cfc._rpc(self,"ready_for_step", LOADING_STEPS.RNG_INIT)	
+		_announce_board_ready()
 	else:
 		cfc._rpc(self,"ready_for_step", LOADING_STEPS.READY_TO_LOAD)	
 
+#The first loading step (RNG_INIT) is sent as soon as this board exists. The
+#other players' boards may not exist yet: GetReady starts the game on every
+#player at once, but each one builds its board at its own pace (faster the
+#second time, Main.tscn being cached), and an rpc to a board that doesn't
+#exist yet is lost (a multiplayer game stuck on "game not started"). So it is
+#sent again until the seed comes back (set_random_seed): then every board
+#got it
+const BOARD_READY_RESEND_DELAY := 1.0
+var _random_seed_received := false
+
+func _announce_board_ready():
+	var attempts = 0
+	while !_random_seed_received and is_inside_tree():
+		if attempts:
+			cfc.LOG("{network} board ready: no random seed yet, telling the other players again (" + str(attempts) + ")", true)
+		cfc._rpc(self,"ready_for_step", LOADING_STEPS.RNG_INIT)
+		attempts += 1
+		if !gameData.is_multiplayer_game:
+			return
+		yield(get_tree().create_timer(BOARD_READY_RESEND_DELAY), "timeout")
+
 var _clients_ready_for_step = {}
 remotesync func ready_for_step(next_step):
+	#a board ready sent again (_announce_board_ready) after the seed came:
+	#the step is done, it must not count for the next one
+	if next_step == LOADING_STEPS.RNG_INIT and _random_seed_received:
+		return
 	var client_id = cfc.get_rpc_sender_id() 	
 	_clients_ready_for_step[client_id] = next_step
 	if _clients_ready_for_step.size() != gameData.network_players.size():
@@ -276,6 +301,7 @@ func scenario_description():
 
 			
 remotesync func set_random_seed(my_seed):
+	_random_seed_received = true
 	cfc.LOG("setting random seed to " + str(my_seed))
 	cfc.game_rng_seed = my_seed
 	cfc._rpc(self,"ready_for_step", LOADING_STEPS.READY_TO_LOAD)

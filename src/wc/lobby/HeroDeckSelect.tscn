@@ -155,6 +155,16 @@ texture_hover = ExtResource( 6 )
 expand = true
 stretch_mode = 4
 
+[node name="CampaignNote" type="Label" parent="PanelContainer/Mode234/HeroContainer"]
+unique_name_in_owner = true
+visible = false
+margin_top = 252.0
+margin_right = 140.0
+margin_bottom = 266.0
+rect_min_size = Vector2( 140, 0 )
+custom_colors/font_color = Color( 1, 0.6, 0.4, 1 )
+autowrap = true
+
 [node name="DeckContainer" parent="PanelContainer/Mode234" instance=ExtResource( 2 )]
 unique_name_in_owner = true
 anchor_right = 0.0

@@ -669,6 +669,14 @@ window_title = "Campaign"
 dialog_text = "You already have an active campaign. You will lose progress. Continue?"
 dialog_autowrap = true
 
+[node name="CampaignProblemsDialog" type="AcceptDialog" parent="."]
+unique_name_in_owner = true
+margin_right = 600.0
+margin_bottom = 200.0
+rect_min_size = Vector2( 600, 200 )
+window_title = "Campaign"
+dialog_autowrap = true
+
 [connection signal="pressed" from="MainMenu/Outercontainer/AdventureContainer/LinkButton" to="." method="_on_LinkButton_pressed"]
 [connection signal="pressed" from="MainMenu/Outercontainer/MainContainer/HeroSelectionTab/LeftRight/TeamButtonPanel/ButtonNext" to="." method="_on_ButtonNext_pressed"]
 [connection signal="pressed" from="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel/YourTeamContainer/Container/ButtonBackToHeroes" to="." method="_on_ButtonBackToHeroes_pressed"]

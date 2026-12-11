@@ -6,6 +6,7 @@ extends Node
 const StatsScreen = preload("res://src/wc/menus/stats/StatsScreen.gd")
 const CampaignData = preload("res://src/wc/campaign/CampaignData.gd")
 const CampaignStateScript = preload("res://src/wc/campaign/CampaignState.gd")
+const CampaignRules = preload("res://src/wc/campaign/CampaignRules.gd")
 
 #
 #constants
@@ -1100,6 +1101,10 @@ mastersync func request_hero(hero_id, deck_data) -> int:
 	if (not cfc.is_game_master()):
 		return -1
 	var client_id = cfc.get_rpc_sender_id()
+	#the campaign's heroes are set: only the decks change
+	if campaign_heroes_locked():
+		_send_team_state_to(client_id)
+		return -1
 	for i in HERO_COUNT:
 		var data: HeroDeckData = team[i]
 		if (data.get_hero_id() == hero_id):
@@ -1490,7 +1495,7 @@ mastersync func request_release_hero(hero_id) -> int:
 	if (not cfc.is_game_master()):
 		return -1
 	var client_id = cfc.get_rpc_sender_id()
-	if !hero_id:
+	if !hero_id or campaign_heroes_locked():
 		_send_team_state_to(client_id)
 		return -1
 
@@ -1594,6 +1599,10 @@ func save_last_used_deck(hero_id, deck_id):
 	
 
 func _launch_server_game():
+	#a campaign's rules (heroes, prohibited and banned cards): the game
+	#doesn't start until the team follows them
+	if is_campaign_mode() and _show_campaign_problems(gameData.campaign):
+		return
 	disable_launch_button()
 	var serialized_team = {}
 	for key in team.keys():
@@ -1696,6 +1705,9 @@ func _on_CampaignButton_pressed():
 	var existing = gameData.campaign
 	if !existing or existing.get_save_player_count() != players:
 		existing = CampaignStateScript.load_for(players)
+	#the campaign's rules, before anything is lost
+	if _show_campaign_problems(CampaignStateScript.new_campaign(_campaign_of_scenario, false, players)):
+		return
 	if existing:
 		var dialog: ConfirmationDialog = get_node("%CampaignReplaceDialog")
 		dialog.dialog_text = "You already have an active campaign (" + existing.get_name() + "). You will lose progress. Continue?"
@@ -1740,6 +1752,38 @@ func _campaign_select_scenario():
 	_campaign_scenario_selected = true
 	scenario_select(_campaign_launch["scheme_id"])
 
+#after the first scenario, the heroes are the campaign's: they can't be
+#changed, only their decks
+func campaign_heroes_locked() -> bool:
+	return is_campaign_mode() and _campaign_launch.get("heroes_fixed", false)
+
+#the cards the campaign took away (allies in Hydra Prison): the decks
+#shown go without them
+func campaign_state_for_decks():
+	return gameData.campaign if is_campaign_mode() else null
+
+#the team, as the campaign sees it: [{"hero_id", "deck_data"}], in seat order
+func _campaign_team() -> Array:
+	var heroes = []
+	for i in HERO_COUNT:
+		var data: HeroDeckData = team[i]
+		if data.get_hero_id():
+			heroes.append({"hero_id": data.get_hero_id(), "deck_data": data.deck_data})
+	return heroes
+
+#the team breaks the campaign's rules: a dialog says how, true
+func _show_campaign_problems(state) -> bool:
+	var heroes = _campaign_team()
+	var problems = CampaignRules.check_team(state, heroes)
+	if !problems:
+		return false
+	var dialog: AcceptDialog = get_node("%CampaignProblemsDialog")
+	dialog.dialog_text = "This team can't play the campaign yet:\n\n" \
+			+ CampaignRules.describe_problems(problems, heroes) \
+			+ "\n\nChoose another deck, or edit this one."
+	dialog.popup_centered()
+	return true
+
 #after the first scenario, the heroes are the campaign's, in the same seats
 func campaign_team_matches() -> bool:
 	if !is_campaign_mode():
@@ -1759,11 +1803,7 @@ func campaign_team_matches() -> bool:
 #chosen for this one) and the game gets the campaign option
 func _campaign_start_game() -> Dictionary:
 	var state = gameData.campaign
-	var heroes = []
-	for i in HERO_COUNT:
-		var data: HeroDeckData = team[i]
-		if data.get_hero_id():
-			heroes.append({"hero_id": data.get_hero_id(), "deck_data": data.deck_data})
+	var heroes = _campaign_team()
 	if !state.has_players():
 		state.set_players(heroes)
 	else:

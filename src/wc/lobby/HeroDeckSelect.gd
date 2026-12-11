@@ -6,6 +6,7 @@ extends MarginContainer
 const StatsScreen = preload("res://src/wc/menus/stats/StatsScreen.gd")
 const DeckSignature = preload("res://src/wc/log/DeckSignature.gd")
 const DeckBuilder = preload("res://src/wc/deckbuilder/DeckBuilder.gd")
+const CampaignRules = preload("res://src/wc/campaign/CampaignRules.gd")
 
 var my_owner = 0
 var my_index = 0
@@ -37,7 +38,7 @@ onready var h_highlights =  get_node("%HorizontalHighlights")
 onready var v_highlights =  get_node("%VerticalHighlights")
 onready var deck_container:DeckContainer = get_node("%DeckContainer")
 onready var deck_select: OptionButton = get_node("%DeckSelect")
-
+onready var campaign_note:Label = get_node("%CampaignNote")
 onready var trash_button = get_node("%Trash")
 onready var stats_button = get_node("%Stats")
 
@@ -331,6 +332,8 @@ func select_deck(_deck_id):
 func reset_deck_contents():
 	decks_data = []
 	deck_container.reset()
+	campaign_note.visible = false
+
 
 func load_deck_contents(deck_info):
 	reset_deck_contents()
@@ -360,8 +363,27 @@ func load_deck_contents(deck_info):
 
 			
 	deck_container.setup(settings)
+	#campaign: the deck without the cards the campaign took away (allies
+	#in Hydra Prison). The deck itself is unchanged (edit, save)
+	var shown = _campaign_deck(deck_info)
 	if enable_deck_container:
-		deck_container.load_cards(deck_info)
+		deck_container.load_cards(shown)
+		deck_container.original_deck_data = deck_info
+
+#the campaign's copy of the deck, and a note saying what it lacks
+func _campaign_deck(deck_info):
+	campaign_note.visible = false
+	if typeof(deck_info) != TYPE_DICTIONARY or !lobby or !lobby.has_method("campaign_state_for_decks"):
+		return deck_info
+	var stripped = CampaignRules.strip_banned(lobby.campaign_state_for_decks(), deck_info)
+	if !stripped["removed"]:
+		return deck_info
+	var names = []
+	for card_id in stripped["removed"]:
+		names.append(cfc.get_card_name_by_id(card_id))
+	campaign_note.text = "Removed by the campaign: " + PoolStringArray(names).join(", ")
+	campaign_note.visible = true
+	return stripped["deck_data"]
 
 #deck change notification from a remote caller
 func set_deck (deck_data, caller_id):

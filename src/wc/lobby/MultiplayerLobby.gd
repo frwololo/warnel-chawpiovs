@@ -3,8 +3,6 @@
 
 extends Panel
 
-const ENABLE_HOLE_PUNCHING = false
-
 var ERROR_COLOR := 	Color(1,0.11,0.1)
 var OK_COLOR := 	Color(0.1,11,0.1)
 # The time it takes to switch from one menu tab to another
@@ -103,9 +101,6 @@ func _ready() -> void:
 	# and _end_game closes it
 	get_tree().connect("connection_failed", self, "_connected_fail", [], CONNECT_DEFERRED)
 	get_tree().connect("server_disconnected", self, "_server_disconnected", [], CONNECT_DEFERRED)
-	$HolePunch.connect("hole_punched", self, "_hole_punched")
-	$HolePunch.connect("session_registered", self, "_nat_session_registered")	
-	$HolePunch.connect("error", self, "_nat_error")	
 
 	var params = cfc.get_next_scene_params()
 	if params.has("room_code"):
@@ -143,17 +138,9 @@ func _ready() -> void:
 			add_log("connecting lobby server:" + server + create_room_url)
 			http_request.request(server + create_room_url)
 		
-		if ENABLE_HOLE_PUNCHING:	
-			add_log("starting traversal as host")
-			$HolePunch.start_traversal("wc7548", true, "Wololo")
-		else:
-			_join_as_server()
+		_join_as_server()
 	else:
-		if ENABLE_HOLE_PUNCHING:
-			add_log("starting traversal as client")
-			$HolePunch.start_traversal("wc7548", false, "Player2")
-		else:
-			_join_as_client(master_ip)
+		_join_as_client(master_ip)
 
 
 func add_log(value):
@@ -182,29 +169,6 @@ func _room_joined(code):
 func _network_error(message):
 	_set_status(message, false)
 
-func _nat_error(error_text, error_id):
-	add_log(error_text + " - ERRNO:" + str(error_id))
-
-func _nat_session_registered():
-	add_log("session registered")
-
-func _hole_punched(own_port, host_port, host_address):
-#	var result = {
-#		"own_port": own_port,
-#		"host_port": host_port,
-#		"host_address": host_address,
-#	}
-	v_folder_label.text	= "registered to signal server with ip:" + str(host_address) + ", own_port:" +str(own_port) +", host_port:" + str(host_port)
-	add_log(v_folder_label.text)
-	yield(get_tree().create_timer(0.1), 'timeout')
-	if is_master:
-		_join_as_server(own_port)
-#		_join_as_server(CFConst.MULTIPLAYER_PORT)
-	else:
-		_join_as_client(host_address, host_port, own_port)
-#		_join_as_client(master_ip, CFConst.MULTIPLAYER_PORT)
-
-	
 
 func _get_data_from_signal_server(result, response_code, headers, body):
 	if result != HTTPRequest.RESULT_SUCCESS:

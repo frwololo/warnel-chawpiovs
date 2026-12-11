@@ -1,9 +1,8 @@
-[gd_scene load_steps=11 format=2]
+[gd_scene load_steps=10 format=2]
 
 [ext_resource path="res://src/wc/lobby/MultiplayerLobby.gd" type="Script" id=1]
 [ext_resource path="res://themes/darktheme/darktheme.theme" type="Theme" id=2]
 [ext_resource path="res://themes/darktheme/fonts/Bangers/Bangers-Regular.ttf" type="DynamicFontData" id=3]
-[ext_resource path="res://addons/Holepunch/holepunch_node.gd" type="Script" id=4]
 [ext_resource path="res://src/wc/menus/saves/SaveDetailsPanel.tscn" type="PackedScene" id=5]
 [ext_resource path="res://themes/darktheme/fonts/Ubuntu-L.ttf" type="DynamicFontData" id=6]
 
@@ -198,8 +197,3 @@ margin_right = 1808.0
 margin_bottom = 890.0
 
 [node name="MenuTween" type="Tween" parent="."]
-
-[node name="HolePunch" type="Node" parent="."]
-script = ExtResource( 4 )
-rendevouz_address = "wololo.net"
-rendevouz_port = 7778

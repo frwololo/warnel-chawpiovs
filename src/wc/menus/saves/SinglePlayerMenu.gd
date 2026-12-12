@@ -26,6 +26,7 @@ signal load_pressed(kind)
 signal closed()
 
 const SaveDetailsScript = preload("res://src/wc/menus/saves/SaveDetails.gd")
+const CampaignChooserScript = preload("res://src/wc/campaign/CampaignChooser.gd")
 
 const ROOT_BUTTONS := ["ScenarioButton", "CampaignButton", "DraftButton"]
 const KIND_BUTTONS := ["NewButton", "ContinueButton", "LoadButton"]
@@ -34,6 +35,10 @@ const KIND_BUTTONS := ["NewButton", "ContinueButton", "LoadButton"]
 export(String, MULTILINE) var scenario_description := "Play a single game: choose up to 4 heroes and their decks, then a villain and its modular encounter sets."
 export(String, MULTILINE) var campaign_description := "Play a whole box as a campaign: its scenarios one after the other, with the same heroes.\n\nWhat happens in a scenario carries over to the next ones: rewards and upgrades for your decks, choices recorded in the campaign log."
 export(String, MULTILINE) var draft_description := "Build a deck as you play: choose a hero and an aspect, then pick one card at a time from random packs until the deck is complete.\n\nThen play your drafted deck in a scenario."
+#added to the campaign's description while no campaign is available
+#(adventure mode)
+export(String, MULTILINE) var campaign_locked_description := "(Adventure) You need to unlock more villains to unlock campaign mode."
+export(String, MULTILINE) var adventure_description := "Adventure mode: you will progressively unlock heroes and villains as you win games.\n\n(If unchecked, you'll have access to all heroes and villains on the scenario selection page.)"
 
 #"" on the single player menu, else "scenario" or "campaign"
 var kind := ""
@@ -55,9 +60,12 @@ func _ready():
 		button.connect("pressed", self, buttons[button_name])
 		button.connect("mouse_entered", button, "grab_focus")
 	#the single player menu: the button hovered or focused is described
-	for button_name in ROOT_BUTTONS + ["BackButton"]:
+	for button_name in ROOT_BUTTONS + ["BackButton", "AdventureMode"]:
 		var button = get_node("%" + button_name)
 		button.connect("focus_entered", self, "_show_description", [button_name])
+	var adventure = get_node("%AdventureMode")
+	adventure.connect("mouse_entered", adventure, "grab_focus")
+	adventure.connect("toggled", self, "_on_adventure_toggled")
 	#the details of what CONTINUE goes on with, while it is hovered or focused
 	var continue_button = get_node("%ContinueButton")
 	continue_button.connect("focus_entered", self, "_show_details", [true])
@@ -74,15 +82,31 @@ func open_root() -> void:
 	_show_details(false)
 	get_node("%Details").visible = false
 	get_node("%Description").visible = true
+	var adventure = get_node("%AdventureMode")
+	adventure.visible = true
+	adventure.set_pressed_no_signal(cfc.game_settings.get("adventure_mode", true))
+	_update_campaign_button()
 	visible = true
 	get_node("%ScenarioButton").grab_focus()
 	_show_description("ScenarioButton")
+
+#CAMPAIGN is off while no campaign can be played (adventure mode: no box
+#with a campaign has an unlocked scenario yet)
+func _update_campaign_button() -> void:
+	get_node("%CampaignButton").disabled = CampaignChooserScript.available_campaigns().empty()
+
+#the adventure mode setting (as in the options menu), saved at once
+func _on_adventure_toggled(pressed: bool) -> void:
+	cfc.game_settings["adventure_mode"] = pressed
+	cfc.save_settings()
+	_update_campaign_button()
 
 #a scenario or campaign menu. meta / thumbnail_path: what CONTINUE goes on
 #with (empty: no CONTINUE), summary: the line under it (scenario: from the
 #meta when ""), can_load: LOAD shown
 func open_kind(new_kind: String, meta: Dictionary, thumbnail_path: String, summary := "", can_load := false) -> void:
 	kind = new_kind
+	get_node("%AdventureMode").visible = false
 	get_node("%Description").visible = false
 	get_node("%Details").visible = true
 	var campaign = kind == "campaign"
@@ -114,16 +138,19 @@ func _show_description(button_name: String) -> void:
 	if kind:
 		return
 	var texts = {
-		"ScenarioButton": ["SCENARIO", scenario_description],
-		"CampaignButton": ["CAMPAIGN", campaign_description],
-		"DraftButton": ["DRAFT", draft_description],
+		"ScenarioButton": ["SCENARIO", tr(scenario_description)],
+		"CampaignButton": ["CAMPAIGN", tr(campaign_description)],
+		"DraftButton": ["DRAFT", tr(draft_description)],
+		"AdventureMode": ["ADVENTURE MODE", tr(adventure_description)],
 	}
+	if get_node("%CampaignButton").disabled:
+		texts["CampaignButton"][1] = tr(campaign_locked_description) + "\n\n" + texts["CampaignButton"][1]
 	var description = get_node("%Description")
 	if !texts.has(button_name):
 		description.modulate.a = 0.0
 		return
 	get_node("%DescriptionTitle").text = tr(texts[button_name][0])
-	get_node("%DescriptionText").text = tr(texts[button_name][1])
+	get_node("%DescriptionText").text = texts[button_name][1]
 	description.modulate.a = 1.0
 
 #only these buttons (and BACK) are shown

@@ -151,6 +151,13 @@ margin_bottom = 80.0
 rect_min_size = Vector2( 500, 80 )
 text = "BACK"
 
+[node name="AdventureMode" type="CheckBox" parent="Center/Panel/Margin/VBox/HBox/Buttons"]
+unique_name_in_owner = true
+margin_right = 500.0
+margin_bottom = 40.0
+custom_fonts/font = SubResource( 1 )
+text = "Adventure mode"
+
 [node name="Details" parent="Center/Panel/Margin/VBox/HBox" instance=ExtResource( 4 )]
 unique_name_in_owner = true
 margin_left = 560.0

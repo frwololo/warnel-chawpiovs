@@ -496,6 +496,8 @@ func _on_single_player():
 	#the menu behind does not take the focus while the popup is open
 	if !_menu_focus_modes:
 		_menu_focus_modes = cfc.disable_focus_mode(v_buttons)
+	#single player: adventure mode applies (gameData starts as multiplayer)
+	gameData.init_1player()
 	get_node("%SinglePlayerMenu").open_root()
 
 #leaving the popup for another screen (or the menu): the menu's focus back

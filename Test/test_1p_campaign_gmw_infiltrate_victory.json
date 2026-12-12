@@ -1,0 +1,134 @@
+{
+	"_comments": "Campaign (The Galaxy's Most Wanted): winning Infiltrate the Museum with 1 card in The Collection and no threat on the main scheme: 1 + 1 + 1 units, the player cards of The Collection recorded",
+	"init_campaign": {
+		"campaign_id": "gmw",
+		"current_node": "infiltrate_the_museum",
+		"group": {
+			"headhunter_marks": 1
+		}
+	},
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "She-Hulk"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Collector - 2",
+					"tokens": {
+						"damage": 13
+					}
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Hydra Regular"
+				},
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Advance"
+				}
+			],
+			"schemes": [
+				{
+					"card": "The Grand Collection",
+					"tokens": {
+						"threat": 0
+					}
+				}
+			],
+			"the_collection": [
+				{
+					"card": "Energy",
+					"owner_hero_id": 1
+				}
+			],
+			"deck1": [
+				{
+					"card": "Energy"
+				}
+			],
+			"identity1": [
+				{
+					"card": "She-Hulk"
+				}
+			],
+			"upgrade_support1": [],
+			"enemies1": [],
+			"allies1": [],
+			"hand1": [
+				{
+					"card": "Strength"
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "activate",
+			"value": "She-Hulk"
+		},
+		{
+			"type": "choose",
+			"value": "Attack"
+		},
+		{
+			"type": "target",
+			"value": "Collector"
+		},
+		{
+			"type": "others",
+			"value": "wait_a_bit"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "She-Hulk"
+				}
+			}
+		],
+		"board": {
+			"identity1": [
+				{
+					"card": "She-Hulk",
+					"tokens": {
+						"victory": 1
+					}
+				}
+			]
+		}
+	},
+	"end_campaign": {
+		"current_node": "escape_the_museum",
+		"players": [
+			{
+				"hero_id": "She-Hulk",
+				"values": {
+					"units": 3
+				}
+			}
+		],
+		"group": {
+			"headhunter_marks": 1,
+			"the_collection": [
+				"Energy"
+			]
+		},
+		"pending_steps": [
+			{
+				"step": "market",
+				"node": "infiltrate_the_museum"
+			}
+		]
+	}
+}

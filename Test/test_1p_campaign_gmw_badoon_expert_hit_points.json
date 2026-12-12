@@ -1,0 +1,128 @@
+{
+	"_comments": "Expert campaign (The Galaxy's Most Wanted): winning Brotherhood of Badoon records the hero's hit points left (15 - 4 damage); a minion in play and stage 2A: 1 unit only",
+	"init_campaign": {
+		"campaign_id": "gmw",
+		"current_node": "brotherhood_of_badoon",
+		"expert_campaign": true
+	},
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "She-Hulk"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Drang - 2",
+					"tokens": {
+						"damage": 13
+					}
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Hydra Regular"
+				},
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Advance"
+				}
+			],
+			"schemes": [
+				{
+					"card": "Protect the Planet #16062a",
+					"tokens": {
+						"threat": 2
+					}
+				}
+			],
+			"enemies1": [
+				{
+					"card": "Hydra Regular"
+				}
+			],
+			"deck1": [
+				{
+					"card": "Energy"
+				}
+			],
+			"identity1": [
+				{
+					"card": "She-Hulk",
+					"tokens": {
+						"damage": 4
+					}
+				}
+			],
+			"upgrade_support1": [],
+			"allies1": [],
+			"hand1": [
+				{
+					"card": "Strength"
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "activate",
+			"value": "She-Hulk"
+		},
+		{
+			"type": "choose",
+			"value": "Attack"
+		},
+		{
+			"type": "target",
+			"value": "Drang"
+		},
+		{
+			"type": "others",
+			"value": "wait_a_bit"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "She-Hulk"
+				}
+			}
+		],
+		"board": {
+			"identity1": [
+				{
+					"card": "She-Hulk",
+					"tokens": {
+						"victory": 1,
+						"damage": 4
+					}
+				}
+			]
+		}
+	},
+	"end_campaign": {
+		"current_node": "infiltrate_the_museum",
+		"expert_campaign": true,
+		"players": [
+			{
+				"hero_id": "She-Hulk",
+				"hit_points": 11,
+				"defeated_last": false,
+				"values": {
+					"units": 1
+				}
+			}
+		],
+		"group": {
+			"headhunter_marks": 0
+		}
+	}
+}

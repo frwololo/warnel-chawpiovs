@@ -1,0 +1,130 @@
+{
+	"_comments": "Campaign (The Galaxy's Most Wanted): winning Escape the Museum (last threat removed from The Great Escape) with 2 Galactic Artifacts side schemes in the victory display: 1 + 0 + 1 units, the side schemes recorded",
+	"init_campaign": {
+		"campaign_id": "gmw",
+		"current_node": "escape_the_museum"
+	},
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "She-Hulk"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Collector - A1"
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Hydra Regular"
+				},
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Advance"
+				}
+			],
+			"schemes": [
+				{
+					"card": "The Great Escape #16084b",
+					"tokens": {
+						"threat": 1
+					}
+				}
+			],
+			"victory_display": [
+				{
+					"card": "Hujahdarian Monarch Egg"
+				},
+				{
+					"card": "Magical Teapot"
+				}
+			],
+			"deck1": [
+				{
+					"card": "Energy"
+				}
+			],
+			"identity1": [
+				{
+					"card": "She-Hulk"
+				}
+			],
+			"upgrade_support1": [],
+			"enemies1": [],
+			"allies1": [],
+			"hand1": [
+				{
+					"card": "Strength"
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "activate",
+			"value": "She-Hulk"
+		},
+		{
+			"type": "choose",
+			"value": "Thwart"
+		},
+		{
+			"type": "target",
+			"value": "The Great Escape"
+		},
+		{
+			"type": "others",
+			"value": "wait_a_bit"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "She-Hulk"
+				}
+			}
+		],
+		"board": {
+			"identity1": [
+				{
+					"card": "She-Hulk",
+					"tokens": {
+						"victory": 1
+					}
+				}
+			]
+		}
+	},
+	"end_campaign": {
+		"current_node": "nebula",
+		"players": [
+			{
+				"hero_id": "She-Hulk",
+				"values": {
+					"units": 2
+				}
+			}
+		],
+		"group": {
+			"galactic_artifacts": [
+				"Hujahdarian Monarch Egg",
+				"Magical Teapot"
+			]
+		},
+		"pending_steps": [
+			{
+				"step": "market",
+				"node": "escape_the_museum"
+			}
+		]
+	}
+}

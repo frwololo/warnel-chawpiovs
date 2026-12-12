@@ -1,0 +1,137 @@
+{
+	"_comments": "Campaign (The Galaxy's Most Wanted): winning Nebula on stage 1B with 1 evasion counter on Nebula's Ship and the Power Stone attached to the hero: 1 + 1 + 1 units, Power Stone control and evasion counters recorded",
+	"init_campaign": {
+		"campaign_id": "gmw",
+		"current_node": "nebula"
+	},
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "She-Hulk"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Nebula - 2",
+					"tokens": {
+						"damage": 16
+					}
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Hydra Regular"
+				},
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Advance"
+				}
+			],
+			"villain_misc": [
+				{
+					"card": "Nebula's Ship",
+					"tokens": {
+						"evasion": 1
+					}
+				}
+			],
+			"schemes": [
+				{
+					"card": "The Art of Evasion #16091b",
+					"tokens": {
+						"threat": 2
+					}
+				}
+			],
+			"others": [
+				{
+					"card": "Power Stone #16149",
+					"host": "She-Hulk"
+				}
+			],
+			"deck1": [
+				{
+					"card": "Energy"
+				}
+			],
+			"identity1": [
+				{
+					"card": "She-Hulk"
+				}
+			],
+			"upgrade_support1": [],
+			"enemies1": [],
+			"allies1": [],
+			"hand1": [
+				{
+					"card": "Strength"
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "activate",
+			"value": "She-Hulk"
+		},
+		{
+			"type": "choose",
+			"value": "Attack"
+		},
+		{
+			"type": "target",
+			"value": "Nebula"
+		},
+		{
+			"type": "others",
+			"value": "wait_a_bit"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "She-Hulk"
+				}
+			}
+		],
+		"board": {
+			"identity1": [
+				{
+					"card": "She-Hulk",
+					"tokens": {
+						"victory": 1
+					}
+				}
+			]
+		}
+	},
+	"end_campaign": {
+		"current_node": "ronan",
+		"players": [
+			{
+				"hero_id": "She-Hulk",
+				"values": {
+					"units": 3,
+					"power_stone": 1
+				}
+			}
+		],
+		"group": {
+			"evasion_counters": 1
+		},
+		"pending_steps": [
+			{
+				"step": "market",
+				"node": "nebula"
+			}
+		]
+	}
+}

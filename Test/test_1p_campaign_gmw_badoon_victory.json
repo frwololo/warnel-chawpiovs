@@ -1,0 +1,127 @@
+{
+	"_comments": "Campaign (The Galaxy's Most Wanted): winning Brotherhood of Badoon on stage 1B, no minion in play, Badoon Headhunter (Victory 2) in the victory display: 1 + 2 + 1 + 1 units, a Headhunter mark, the Market queued",
+	"init_campaign": {
+		"campaign_id": "gmw",
+		"current_node": "brotherhood_of_badoon"
+	},
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "She-Hulk"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Drang - 2",
+					"tokens": {
+						"damage": 13
+					}
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Hydra Regular"
+				},
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Advance"
+				}
+			],
+			"schemes": [
+				{
+					"card": "Terrestrial Invasion #16061b",
+					"tokens": {
+						"threat": 2
+					}
+				}
+			],
+			"victory_display": [
+				{
+					"card": "Badoon Headhunter"
+				}
+			],
+			"deck1": [
+				{
+					"card": "Energy"
+				}
+			],
+			"identity1": [
+				{
+					"card": "She-Hulk"
+				}
+			],
+			"upgrade_support1": [],
+			"enemies1": [],
+			"allies1": [],
+			"hand1": [
+				{
+					"card": "Strength"
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "activate",
+			"value": "She-Hulk"
+		},
+		{
+			"type": "choose",
+			"value": "Attack"
+		},
+		{
+			"type": "target",
+			"value": "Drang"
+		},
+		{
+			"type": "others",
+			"value": "wait_a_bit"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "She-Hulk"
+				}
+			}
+		],
+		"board": {
+			"identity1": [
+				{
+					"card": "She-Hulk",
+					"tokens": {
+						"victory": 1
+					}
+				}
+			]
+		}
+	},
+	"end_campaign": {
+		"current_node": "infiltrate_the_museum",
+		"players": [
+			{
+				"hero_id": "She-Hulk",
+				"values": {
+					"units": 5
+				}
+			}
+		],
+		"group": {
+			"headhunter_marks": 1
+		},
+		"pending_steps": [
+			{
+				"step": "market",
+				"node": "brotherhood_of_badoon"
+			}
+		]
+	}
+}

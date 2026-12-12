@@ -2,8 +2,6 @@
 	"_comments": "Scenario Start Test : Collector 2 vs Hawkeye",
 	"test_conditions": {
 		"ignore_order": [
-			"deck_villain",
-			"set_aside",
 			"deck1",
 			"hand1"
 		]
@@ -207,11 +205,6 @@
 					"_comments": "Cloak of Hercules"
 				},
 				{
-					"card": "16085b",
-					"owner_hero_id": 0,
-					"_comments": "Museum Ship"
-				},
-				{
 					"card": "01187",
 					"owner_hero_id": 0,
 					"_comments": "Assault"
@@ -250,94 +243,80 @@
 			"victory_display": [],
 			"set_aside": [
 				{
-					"card": "04001a",
-					"owner_hero_id": 1,
-					"_comments": "Hawkeye"
+					"card": "Hawkeye #04001a",
+					"owner_hero_id": 1
 				},
 				{
-					"card": "04027",
-					"owner_hero_id": 0,
-					"_comments": "Crossfire"
+					"card": "Crossfire #04027",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "04028",
-					"owner_hero_id": 0,
-					"_comments": "Marked for Death"
+					"card": "Marked for Death #04028",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "04029",
-					"owner_hero_id": 0,
-					"_comments": "Crossfire's Rifle"
+					"card": "Crossfire's Rifle #04029",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "04030",
-					"owner_hero_id": 0,
-					"_comments": "Sniper Shot"
+					"card": "Sniper Shot #04030",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "04030",
-					"owner_hero_id": 0,
-					"_comments": "Sniper Shot"
+					"card": "Sniper Shot #04030",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "16081a",
-					"owner_hero_id": 0,
-					"_comments": "Collector - B1"
+					"card": "Collector - B1 #16081a",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "16083a",
-					"owner_hero_id": 0,
-					"_comments": "Lost in the Museum - 2A"
+					"card": "Lost in the Museum - 2A #16083a",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "16083b",
-					"owner_hero_id": 0,
-					"_comments": "Lost in the Museum - 2B"
+					"card": "Lost in the Museum - 2B #16083b",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "16084a",
-					"owner_hero_id": 0,
-					"_comments": "The Great Escape - 3A"
+					"card": "The Great Escape - 3A #16084a",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "16084b",
-					"owner_hero_id": 0,
-					"_comments": "The Great Escape - 3B"
+					"card": "The Great Escape - 3B #16084b",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "16142",
-					"owner_hero_id": 0,
-					"_comments": "Milano"
+					"card": "Special Delivery #16148",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "16148",
-					"owner_hero_id": 0,
-					"_comments": "Special Delivery"
+					"card": "Cannonade #16144",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "16144",
-					"owner_hero_id": 0,
-					"_comments": "Cannonade"
+					"card": "Blind Side #16145",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "16145",
-					"owner_hero_id": 0,
-					"_comments": "Blind Side"
+					"card": "Rogue Vessel #16143",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "16143",
-					"owner_hero_id": 0,
-					"_comments": "Rogue Vessel"
+					"card": "Power Siphon #16147",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "16147",
-					"owner_hero_id": 0,
-					"_comments": "Power Siphon"
+					"card": "Hull Breach #16146",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "16146",
-					"owner_hero_id": 0,
-					"_comments": "Hull Breach"
+					"card": "Milano #16142",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Museum Ship #16085b",
+					"owner_hero_id": 0
 				}
 			],
 			"removed_from_game": [

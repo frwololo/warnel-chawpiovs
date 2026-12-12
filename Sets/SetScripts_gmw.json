@@ -3962,7 +3962,6 @@
 		}
 	},
 	"Kree Physiology": {
-		"_surge": {},
 		"reveal": {
 			"all": [
 				{
@@ -3973,10 +3972,17 @@
 					"subject": "Ronan the Accuser"
 				},
 				{
+					"name": "surge"
+				},
+				{
 					"is_else": true,
 					"name": "deal_damage",
 					"amount": 1,
 					"subject": "my_identity"
+				},
+				{
+					"is_else": true,
+					"name": "surge"
 				}
 			]
 		}
@@ -4067,6 +4073,17 @@
 		}
 	},
 	"Library Labyrinth": {
+		"setup": {
+			"all": [
+				{
+					"name": "move_card_to_container",
+					"subject": "tutor",
+					"src_container": "deck_villain",
+					"dest_container": "set_aside",
+					"filter_state_tutor": "Museum Ship"
+				},	
+			]
+		},
 		"once_per_round_per_player": {},
 		"manual": {
 			"board": [
@@ -4766,7 +4783,6 @@
 		}
 	},
 	"On the Hunt": {
-		"_surge": {},
 		"reveal": {
 			"all": {
 				"_rules": {
@@ -4774,12 +4790,18 @@
 				},
 				"Damage": [
 					{
+						"name": "surge"
+					},
+					{
 						"name": "deal_damage",
 						"subject": "my_identity",
 						"amount": 2
 					}
 				],
 				"Discard": [
+					{
+						"name": "surge"
+					},
 					{
 						"name": "discard",
 						"subject": "index",

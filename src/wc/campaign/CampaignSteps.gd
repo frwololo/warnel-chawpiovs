@@ -53,8 +53,10 @@ static func get_removed_cards(state, node_id: String) -> Array:
 #{"campaign_value": key, ...} values replaced by their number:
 #  {"name": "if", "condition", "then": [...], "else": [...]}
 #  {"name": "for_each_player", "condition" (checked with each player's
-#      values), "tasks": [...]}: "{hero_id}" in the tasks is that player's
-#      hero id (from 1)
+#      values), "tasks": [...], "as_player": false}: "{hero_id}" in the
+#      tasks is that player's hero id (from 1). "as_player": the tasks run
+#      for that player (their choices, their reveals: "_campaign_player" on
+#      each task, ScenarioDeckData)
 #  {"campaign_value": key, "player": index, "multiplier": 1, "add": 0,
 #      "min": none}: e.g. 3 minus the evasion counters recorded
 #context: {"expert_mode": the scenario's mode} (the "expert_mode" condition)
@@ -80,7 +82,11 @@ static func expand_setup_tasks(state, tasks: Array, hero_id := 0, context := {})
 						condition["player"] = i
 						if !check_condition(state, condition, context):
 							continue
-					result += expand_setup_tasks(state, nested, i + 1, context)
+					var player_tasks = expand_setup_tasks(state, nested, i + 1, context)
+					if task.get("as_player", false):
+						for player_task in player_tasks:
+							player_task["_campaign_player"] = i + 1
+					result += player_tasks
 			_:
 				result.append(_resolve_setup_values(state, task.duplicate(true), hero_id))
 	return result

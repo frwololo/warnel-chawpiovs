@@ -9,6 +9,8 @@ const CampaignData = preload("res://src/wc/campaign/CampaignData.gd")
 const PROBLEM_HERO := "hero"
 #a card the campaign never allows (prohibited_cards)
 const PROBLEM_PROHIBITED := "prohibited"
+#expert campaign with a deck lock: the aspect and basic cards changed
+const PROBLEM_DECK_LOCK := "deck_lock"
 
 #heroes: [{"hero_id", "deck_data"}], in seat order. The problems that stop
 #the team from playing: [{"player": seat (0 indexed), "kind", "card_id"}]
@@ -27,6 +29,11 @@ static func check_team(state, heroes: Array) -> Array:
 	#cards the campaign took away (a "banned" log entry: allies in Hydra
 	#Prison) are not a problem: the campaign's copy of a deck goes without
 	#them (campaign_deck)
+	#expert campaign deck lock (The Galaxy's Most Wanted)
+	for i in heroes.size():
+		var differences = state.deck_lock_differences(i, heroes[i].get("deck_data", {}))
+		if differences:
+			result.append({"player": i, "kind": PROBLEM_DECK_LOCK, "card_id": differences[0], "count": differences.size()})
 	var prohibited = CampaignData.get_prohibited_cards(state.campaign_id)
 	for i in heroes.size():
 		var deck_data = heroes[i].get("deck_data", {})
@@ -52,6 +59,8 @@ static func describe_problems(problems: Array, heroes: Array) -> String:
 				lines.append("Player " + str(player + 1) + " must play the campaign's hero, not " + card_name)
 			PROBLEM_PROHIBITED:
 				lines.append(card_name + " (in " + deck + ") can't be used in this campaign")
+			PROBLEM_DECK_LOCK:
+				lines.append(deck + ": the aspect and basic cards can't change during an expert campaign (" + card_name + (" and " + str(problem["count"] - 1) + " more" if problem.get("count", 1) > 1 else "") + ")")
 	return PoolStringArray(lines).join("\n")
 
 #the campaign's copy of a player's deck (player: seat, 0 indexed): the deck

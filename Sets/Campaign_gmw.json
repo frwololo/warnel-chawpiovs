@@ -116,6 +116,35 @@
 					"dest_container": "deck_villain"
 				}
 			],
+			"expert_setup": [
+				{
+					"name": "for_each_player",
+					"tasks": [
+						{
+							"name": "discard",
+							"subject": "grab_until",
+							"src_container": "deck_villain",
+							"filter_state_grab_until": [
+								{
+									"filter_properties": {
+										"type_code": "minion"
+									}
+								}
+							]
+						},
+						{
+							"name": "move_card_to_board",
+							"subject": "index",
+							"subject_count": 1,
+							"subject_index": "retrieve_integer",
+							"src_container": "deck_villain",
+							"grid_name": "enemies{hero_id}",
+							"summary": "Expert campaign: {hero} discards encounter cards until a minion, which engages them"
+						}
+					],
+					"_comments": "expert campaign: in player order, each player discards from the top of the encounter deck until a minion is discarded, and puts it into play engaged with them"
+				}
+			],
 			"victory": [
 				{
 					"name": "campaign_log",
@@ -279,6 +308,22 @@
 				{
 					"name": "shuffle_container",
 					"dest_container": "deck_villain"
+				}
+			],
+			"expert_setup": [
+				{
+					"name": "for_each_player",
+					"as_player": true,
+					"tasks": [
+						{
+							"name": "move_card_to_container",
+							"subject": "tutor_and_choose",
+							"src_container": "hand{hero_id}",
+							"dest_container": "the_collection",
+							"summary": "Expert campaign: {hero} chooses 1 card from their hand and puts it into The Collection"
+						}
+					],
+					"_comments": "expert campaign: in player order, each player chooses 1 card from their hand and puts it faceup into The Collection"
 				}
 			],
 			"victory": [
@@ -479,6 +524,35 @@
 				{
 					"name": "shuffle_container",
 					"dest_container": "deck_villain"
+				}
+			],
+			"expert_setup": [
+				{
+					"name": "for_each_player",
+					"as_player": true,
+					"tasks": [
+						{
+							"name": "discard",
+							"subject": "grab_until",
+							"src_container": "deck_villain",
+							"filter_state_grab_until": [
+								{
+									"filter_properties": {
+										"type_code": "attachment"
+									}
+								}
+							]
+						},
+						{
+							"name": "reveal_encounter",
+							"subject": "index",
+							"subject_count": 1,
+							"subject_index": "retrieve_integer",
+							"src_container": "deck_villain",
+							"summary": "Expert campaign: {hero} discards encounter cards until an attachment, and reveals it"
+						}
+					],
+					"_comments": "expert campaign: in player order, each player discards from the top of the encounter deck until an attachment is discarded, then reveals it"
 				}
 			],
 			"victory": [
@@ -748,6 +822,32 @@
 				{
 					"name": "shuffle_container",
 					"dest_container": "deck_villain"
+				}
+			],
+			"expert_setup": [
+				{
+					"name": "discard",
+					"subject": "grab_until",
+					"src_container": "deck_villain",
+					"filter_state_grab_until": [
+						{
+							"filter_properties": {
+								"type_code": "attachment"
+							},
+							"filter_properties2": {
+								"trait_technique": 1
+							}
+						}
+					]
+				},
+				{
+					"name": "move_card_to_board",
+					"subject": "index",
+					"subject_count": 1,
+					"subject_index": "retrieve_integer",
+					"src_container": "deck_villain",
+					"summary": "Expert campaign: encounter cards are discarded until a Technique attachment, which is attached to Nebula",
+					"_comments": "expert campaign: a Technique attaches itself to Nebula when it enters play (its card_moved_to_board script)"
 				}
 			],
 			"victory": [
@@ -1048,6 +1148,20 @@
 					"dest_container": "deck_villain"
 				}
 			],
+			"expert_setup": [
+				{
+					"name": "mod_tokens",
+					"token_name": "threat",
+					"subject": "main_scheme",
+					"modification": 1,
+					"summary": "Expert campaign: 1 additional threat on the main scheme"
+				},
+				{
+					"name": "nop",
+					"summary": "Expert campaign: if you lose this game, Ronan claims the Power Stone and you lose the campaign",
+					"_comments": "lose_on_final_defeat (expert section)"
+				}
+			],
 			"victory": []
 		}
 	},
@@ -1120,6 +1234,16 @@
 			"unique": true,
 			"name": "The Market"
 		}
+	},
+	"expert": {
+		"heal": {
+			"currency": "units",
+			"price": 1,
+			"defeated_free": true,
+			"text": "Heal to your printed hit points: subtract 1 unit from your Unspent Units (free for a hero defeated in the last scenario)"
+		},
+		"deck_lock": true,
+		"lose_on_final_defeat": true
 	},
 	"options": [
 		{

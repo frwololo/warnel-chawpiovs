@@ -296,11 +296,15 @@ func _show_heal(state):
 		row.add_child(label)
 		var button = Button.new()
 		button.text = "HEAL TO FULL"
+		#healing may cost a currency (units)
+		var price = state.get_heal_price(i)
+		if price:
+			button.text += " (" + str(price["price"]) + " " + str(price["currency"]) + ")"
 		button.hint_tooltip = heal_text
 		button.rect_min_size = Vector2(250, 50)
 		button.connect("pressed", self, "_on_heal_pressed", [i])
 		#multiplayer: the hero's player heals it
-		button.disabled = !_is_mine(i)
+		button.disabled = !_is_mine(i) or !state.can_heal(i)
 		row.add_child(button)
 		panel.add_child(row)
 	if any:
@@ -324,6 +328,8 @@ mastersync func request_heal(player_index: int):
 func _heal(player_index: int):
 	var state = gameData.campaign
 	if !state.is_defeated(player_index) and !state.is_hurt(player_index):
+		return
+	if !state.can_heal(player_index):
 		return
 	var card_id = state.heal_player(player_index)
 	_campaign_changed()

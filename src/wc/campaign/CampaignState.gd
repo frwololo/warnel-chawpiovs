@@ -153,12 +153,65 @@ func set_players(heroes: Array):
 		}
 		_init_player_values(player)
 		players.append(player)
+		_lock_deck(players.size() - 1)
 
 #a player changed deck between two scenarios (the hero stays)
 func set_player_deck(player_index: int, deck_data: Dictionary):
 	if player_index < 0 or player_index >= players.size():
 		return
 	players[player_index]["deck_data"] = deck_data
+	_lock_deck(player_index)
+
+#
+# Expert campaign: the deck lock ("deck_lock" of the expert rules, The
+# Galaxy's Most Wanted): the aspect and basic cards of a player's deck can't
+# change once the campaign started
+#
+
+const LOCKED_FACTIONS := ["aggression", "justice", "leadership", "protection", "pool", "basic"]
+
+func has_deck_lock() -> bool:
+	return expert_campaign and bool(CampaignData.get_expert(campaign_id).get("deck_lock", false))
+
+#the aspect and basic cards of a deck: {card id: count}
+static func locked_cards_of(deck_data) -> Dictionary:
+	var result = {}
+	if typeof(deck_data) != TYPE_DICTIONARY:
+		return result
+	var slots = deck_data.get("slots", {})
+	if typeof(slots) != TYPE_DICTIONARY:
+		return result
+	for card_id in slots:
+		var card = cfc.get_card_by_id(str(card_id))
+		if card and str(card.get("faction_code", "")).to_lower() in LOCKED_FACTIONS:
+			result[str(card_id)] = int(slots[card_id])
+	return result
+
+#the first deck a player plays sets the lock
+func _lock_deck(player_index: int):
+	if !has_deck_lock() or players[player_index].has("locked_cards"):
+		return
+	var deck_data = players[player_index].get("deck_data", {})
+	if typeof(deck_data) == TYPE_DICTIONARY and deck_data.get("slots", {}):
+		players[player_index]["locked_cards"] = locked_cards_of(deck_data)
+
+#the cards that make deck_data break the lock (in one and not the other, or
+#a different count), [] if none or no lock
+func deck_lock_differences(player_index: int, deck_data) -> Array:
+	if !has_deck_lock() or player_index < 0 or player_index >= players.size():
+		return []
+	var locked = players[player_index].get("locked_cards", null)
+	if typeof(locked) != TYPE_DICTIONARY:
+		return []
+	var current = locked_cards_of(deck_data)
+	var result = []
+	for card_id in locked:
+		if int(current.get(card_id, 0)) != int(locked[card_id]):
+			result.append(card_id)
+	for card_id in current:
+		if !locked.has(card_id):
+			result.append(card_id)
+	return result
 
 func get_hero_ids() -> Array:
 	var result = []
@@ -316,9 +369,33 @@ func get_heal_cards(player_index: int) -> Array:
 
 #heals the hero to full for the next scenarios, at the campaign's price.
 #Returns the card added to the player's deck, "" if none
+#what healing costs a player: {"currency": log key, "price": n} (the
+#expert "heal" of the campaign file: The Galaxy's Most Wanted, 1 unit), {}
+#when it costs no currency (it may cost a card: get_heal_cards) or is free
+#("defeated_free": a defeated player heals for free)
+func get_heal_price(player_index: int) -> Dictionary:
+	var heal = CampaignData.get_expert(campaign_id).get("heal", {})
+	if !heal.has("currency"):
+		return {}
+	if heal.get("defeated_free", false) and is_defeated(player_index):
+		return {}
+	return {"currency": str(heal["currency"]), "price": int(heal.get("price", 1))}
+
+#the player can pay for healing
+func can_heal(player_index: int) -> bool:
+	var price = get_heal_price(player_index)
+	if !price:
+		return true
+	return get_int_value(price["currency"], player_index) >= price["price"]
+
 func heal_player(player_index: int) -> String:
 	if player_index < 0 or player_index >= players.size():
 		return ""
+	if !can_heal(player_index):
+		return ""
+	var price = get_heal_price(player_index)
+	if price:
+		apply({"op": "remove", "key": price["currency"], "value": price["price"], "player": player_index})
 	var choices = get_heal_cards(player_index)
 	var card_id = ""
 	if choices:
@@ -543,6 +620,13 @@ static func from_dict(data: Dictionary):
 			"campaign_cards": cards,
 			"values": values,
 		}
+		#expert deck lock (aspect and basic cards at the start)
+		var locked = player.get("locked_cards", null)
+		if typeof(locked) == TYPE_DICTIONARY:
+			var locked_cards = {}
+			for card_id in locked:
+				locked_cards[str(card_id)] = int(locked[card_id])
+			restored["locked_cards"] = locked_cards
 		state._init_player_values(restored)
 		state.players.append(restored)
 	var saved_nodes = data.get("nodes", {})

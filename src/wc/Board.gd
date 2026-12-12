@@ -959,10 +959,22 @@ func run_campaign_setup():
 			var damage = int(identity.get_property("health", 0)) - hit_points
 			if damage > 0:
 				identity.tokens.mod_token("damage", damage)
+	var func_return = _run_campaign_setup_rule("campaign_setup")
+	if func_return is GDScriptFunctionState && func_return.is_valid():
+		yield(func_return, "completed")
+	#then each player's tasks (their choices, their reveals), in player order
+	var first = gameData.first_player_hero_id()
+	for i in get_team_size():
+		var hero_id = (first - 1 + i) % get_team_size() + 1
+		func_return = _run_campaign_setup_rule("campaign_setup_player" + str(hero_id), {"override_hero_id": hero_id})
+		if func_return is GDScriptFunctionState && func_return.is_valid():
+			yield(func_return, "completed")
+
+func _run_campaign_setup_rule(trigger: String, trigger_details := {}):
 	for scriptable in gameData.theGameObserver.get_children():
-		if !scriptable.has_method("retrieve_scripts") or !scriptable.retrieve_scripts("campaign_setup"):
+		if !scriptable.has_method("retrieve_scripts") or !scriptable.retrieve_scripts(trigger):
 			continue
-		var func_return = scriptable.execute_scripts_no_stack(scriptable, "campaign_setup")
+		var func_return = scriptable.execute_scripts_no_stack(scriptable, trigger, trigger_details.duplicate())
 		if func_return is GDScriptFunctionState && func_return.is_valid():
 			yield(func_return, "completed")
 

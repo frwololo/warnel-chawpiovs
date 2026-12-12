@@ -569,7 +569,22 @@ func _add_campaign_setup():
 		return
 	if !scenario_data.has("extra_rules"):
 		scenario_data["extra_rules"] = []
-	scenario_data["extra_rules"].append({"campaign_setup": {"all": tasks}})
+	#the tasks a player runs (their choices: for_each_player "as_player"),
+	#one rule per player: "campaign_setup_player<hero_id>" (Board)
+	var common = []
+	var per_player = {}
+	for task in tasks:
+		var player = int(task.get("_campaign_player", 0))
+		if player:
+			if !per_player.has(player):
+				per_player[player] = []
+			per_player[player].append(task)
+		else:
+			common.append(task)
+	if common:
+		scenario_data["extra_rules"].append({"campaign_setup": {"all": common}})
+	for player in per_player:
+		scenario_data["extra_rules"].append({"campaign_setup_player" + str(player): {"all": per_player[player]}})
 
 func set_scenario_option(key, value):
 	scenario_options[key] = value

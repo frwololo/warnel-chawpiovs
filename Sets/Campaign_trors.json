@@ -77,7 +77,8 @@
 				{
 					"name": "campaign_load_cards",
 					"key": "experimental_attachments",
-					"dest_container": "deck_villain"
+					"dest_container": "deck_villain",
+					"summary": "The Experimental Weapons recorded in the campaign log (if any) are shuffled into the encounter deck"
 				},
 				{
 					"name": "shuffle_container",
@@ -107,7 +108,8 @@
 				{
 					"name": "campaign_load_cards",
 					"key": "experimental_attachments",
-					"dest_container": "deck_villain"
+					"dest_container": "deck_villain",
+					"summary": "The Experimental Weapons recorded in the campaign log (if any) are shuffled into the encounter deck"
 				},
 				{
 					"name": "shuffle_container",
@@ -138,7 +140,8 @@
 				{
 					"name": "campaign_load_cards",
 					"key": "experimental_attachments",
-					"dest_container": "deck_villain"
+					"dest_container": "deck_villain",
+					"summary": "The Experimental Weapons recorded in the campaign log (if any) are shuffled into the encounter deck"
 				},
 				{
 					"name": "shuffle_container",
@@ -195,7 +198,8 @@
 				{
 					"name": "campaign_load_cards",
 					"key": "experimental_attachments",
-					"dest_container": "deck_villain"
+					"dest_container": "deck_villain",
+					"summary": "The Experimental Weapons recorded in the campaign log (if any) are shuffled into the encounter deck"
 				},
 				{
 					"name": "shuffle_container",

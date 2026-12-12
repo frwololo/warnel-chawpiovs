@@ -563,6 +563,8 @@ func _add_campaign_setup():
 	#every client: they all have the campaign, GameData.receive_campaign)
 	var campaign_steps = load("res://src/wc/campaign/CampaignSteps.gd")
 	tasks = campaign_steps.expand_setup_tasks(gameData.campaign, tasks, 0, {"expert_mode": get_scenario_option("expert_mode")})
+	#what they do, told at the start of the game (Board)
+	set_scenario_option("campaign_setup_summary", campaign_steps.setup_summaries(tasks))
 	if !tasks:
 		return
 	if !scenario_data.has("extra_rules"):

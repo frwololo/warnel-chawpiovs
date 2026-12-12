@@ -103,8 +103,55 @@ static func _resolve_setup_values(state, value, hero_id: int):
 		TYPE_STRING:
 			if value == "{hero_id}":
 				return hero_id
-			return value.replace("{hero_id}", str(hero_id))
+			value = value.replace("{hero_id}", str(hero_id))
+			#summaries: the player's hero, a value of the log
+			if "{hero}" in value and state and hero_id > 0 and hero_id <= state.get_player_count():
+				value = value.replace("{hero}", cfc.get_card_name_by_id(str(state.players[hero_id - 1].get("hero_id", ""))))
+			while "{value:" in value:
+				var start = value.find("{value:")
+				var end = value.find("}", start)
+				if end < 0:
+					break
+				var key = value.substr(start + 7, end - start - 7)
+				var number = state.get_int_value(key, hero_id - 1 if hero_id else -1) if state else 0
+				value = value.substr(0, start) + str(number) + value.substr(end + 1)
 	return value
+
+#
+# What the campaign does at setup, told to the players (Board, after the
+# scenario's description)
+#
+
+#the "summary" lines of the Setup tasks that run (expanded: their conditions
+#checked), in order. A task's "summary" may name "{hero}" (for_each_player)
+#and "{value:key}" (a number of the log)
+static func setup_summaries(tasks: Array) -> Array:
+	var result = []
+	for task in tasks:
+		if typeof(task) == TYPE_DICTIONARY and str(task.get("summary", "")):
+			result.append(str(task["summary"]))
+	return result
+
+#the whole setup message (bbcode): the summaries, then what the campaign
+#does to the decks (campaign cards added, cards removed for this scenario,
+#banned cards). "" when there is nothing to tell
+static func setup_message(state, node_id: String, summaries: Array) -> String:
+	if !state:
+		return ""
+	var lines = []
+	for summary in summaries:
+		lines.append("- " + str(summary))
+	for i in state.get_player_count():
+		var cards = state.players[i].get("campaign_cards", [])
+		if cards:
+			lines.append("- " + cfc.get_card_name_by_id(str(state.players[i].get("hero_id", ""))) + "'s deck: + " + _card_names(cards))
+	var removed = get_removed_cards(state, node_id)
+	if removed:
+		lines.append("- Removed from the decks for this scenario: " + _card_names(removed))
+	var banned = get_banned_cards(state)
+	if banned:
+		lines.append("- Out of the decks for the rest of the campaign: " + _card_names(banned))
+	return PoolStringArray(lines).join("\n")
 
 #
 # The end of a game
@@ -133,6 +180,121 @@ static func game_ended(state, node_id: String, result: String, log_file := "", p
 		if CampaignData.get_expert(state.campaign_id).get("lose_on_final_defeat", true):
 			state.lose_campaign()
 	state.save()
+
+#
+# What a game changed (the end of game screen: GameOver)
+#
+
+#the campaign's changes since before (an earlier to_dict, deep copy), as
+#lines (bbcode): each player's new campaign cards, hit points and log
+#values, then the group's log values, then the steps waiting on the
+#campaign screen. Hidden log entries are left out
+static func describe_changes(before: Dictionary, state) -> Array:
+	var lines = []
+	if !state or !before:
+		return lines
+	var schema = CampaignData.get_log_schema(state.campaign_id)
+	var players_before = before.get("players", [])
+	for i in state.get_player_count():
+		var player = state.players[i]
+		var old_player = players_before[i] if i < players_before.size() else {}
+		var player_lines = []
+		var added = _cards_added(old_player.get("campaign_cards", []), player.get("campaign_cards", []))
+		if added:
+			player_lines.append("Campaign cards: + " + _card_names(added))
+		var removed = _cards_added(player.get("campaign_cards", []), old_player.get("campaign_cards", []))
+		if removed:
+			player_lines.append("Campaign cards: - " + _card_names(removed))
+		if !_same_value(old_player.get("hit_points", -1), player.get("hit_points", -1)) and int(player.get("hit_points", -1)) >= 0:
+			player_lines.append("Hit points: " + str(player["hit_points"]))
+		for key in schema:
+			var definition = schema[key]
+			if definition.get("scope", "group") != "player" or definition.get("hidden", false):
+				continue
+			var line = _change_line(definition, key, old_player.get("values", {}).get(key), player.get("values", {}).get(key))
+			if line:
+				player_lines.append(line)
+		if player_lines:
+			lines.append("[b]" + cfc.get_card_name_by_id(str(player.get("hero_id", ""))) + "[/b]")
+			for line in player_lines:
+				lines.append("  " + line)
+	for key in schema:
+		var definition = schema[key]
+		if definition.get("scope", "group") != "group" or definition.get("hidden", false):
+			continue
+		var line = _change_line(definition, key, before.get("group", {}).get(key), state.group.get(key))
+		if line:
+			lines.append(line)
+	#steps on the campaign screen (rewards, the Market...)
+	var old_steps = before.get("pending_steps", []).size()
+	var step_names = []
+	for i in range(old_steps, state.pending_steps.size()):
+		var step_id = str(state.pending_steps[i].get("step", ""))
+		var step = CampaignData.get_step(state.campaign_id, step_id)
+		step_names.append(str(step.get("name", step_id.capitalize())))
+	if step_names:
+		lines.append("[i]Next, on the campaign screen: " + PoolStringArray(step_names).join(", ") + "[/i]")
+	return lines
+
+#a log value that changed: "label: old -> new" (counters: with the
+#difference), cards: the cards added; "" if it didn't change
+static func _change_line(definition: Dictionary, key: String, old_value, new_value) -> String:
+	if _same_value(old_value, new_value):
+		return ""
+	var label = str(definition.get("label", key))
+	match definition.get("type", ""):
+		"cards":
+			var added = _cards_added(old_value if typeof(old_value) == TYPE_ARRAY else [], new_value if typeof(new_value) == TYPE_ARRAY else [])
+			return label + ": + " + _card_names(added) if added else ""
+		"flag":
+			return label + ": " + ("yes" if new_value else "no")
+		"counter":
+			var old_number = int(old_value) if old_value != null else 0
+			var new_number = int(new_value) if new_value != null else 0
+			if old_number == new_number:
+				return ""
+			var difference = new_number - old_number
+			return label + ": " + str(old_number) + " -> " + str(new_number) + " (" + ("+" if difference > 0 else "") + str(difference) + ")"
+	if new_value == null:
+		return ""
+	return label + ": " + str(new_value)
+
+#a value of the log before and after: the same? Values of different types
+#(a flag set to true where it was 0 or not there, a counter read back from
+#a save as a real) are compared as numbers, never with == (an error in
+#GDScript)
+static func _same_value(a, b) -> bool:
+	if typeof(a) == typeof(b):
+		return a == b
+	var numbers = [TYPE_NIL, TYPE_BOOL, TYPE_INT, TYPE_REAL]
+	if typeof(a) in numbers and typeof(b) in numbers:
+		return _as_number(a) == _as_number(b)
+	return false
+
+static func _as_number(value) -> float:
+	match typeof(value):
+		TYPE_NIL:
+			return 0.0
+		TYPE_BOOL:
+			return 1.0 if value else 0.0
+	return float(value)
+
+#the cards of after that are not in before (one copy each)
+static func _cards_added(before: Array, after: Array) -> Array:
+	var left = before.duplicate()
+	var result = []
+	for card_id in after:
+		if card_id in left:
+			left.erase(card_id)
+		else:
+			result.append(card_id)
+	return result
+
+static func _card_names(card_ids: Array) -> String:
+	var names = []
+	for card_id in card_ids:
+		names.append(cfc.get_card_name_by_id(str(card_id)))
+	return PoolStringArray(names).join(", ")
 
 static func _record_hit_points(state):
 	var hit_points = collect({"from": "hit_points", "per_player": true})

@@ -296,8 +296,29 @@ func scenario_description():
 			# Garbage cleanup
 			cfc.remove_modal_menu(confirm)
 			confirm.queue_free()	
+		#a campaign's scenario: what the campaign did at setup
+		var campaign_message = _campaign_setup_message()
+		if campaign_message:
+			while cfc.get_modal_menu():
+				yield(cfc.get_tree(), "idle_frame")
+			var confirm = _OPTIONAL_CONFIRM_SCENE.instance()
+			cfc.add_modal_menu(confirm)
+			confirm.simple_message("Campaign setup", campaign_message)
+			yield(confirm,"selected")
+			cfc.remove_modal_menu(confirm)
+			confirm.queue_free()
 	
 	cfc._rpc(self,"ready_for_step", LOADING_STEPS.START_GAME)	
+
+#a campaign game: what its campaign did at setup (CampaignSteps.setup_message),
+#"" otherwise
+func _campaign_setup_message() -> String:
+	if !gameData.is_campaign_game():
+		return ""
+	var scenario = gameData.scenario
+	var info = scenario.get_scenario_option("campaign")
+	var summaries = scenario.get_scenario_option("campaign_setup_summary")
+	return gameData.CampaignStepsScript.setup_message(gameData.campaign, str(info.get("node", "")), summaries if typeof(summaries) == TYPE_ARRAY else [])
 
 			
 remotesync func set_random_seed(my_seed):

@@ -158,6 +158,14 @@ func _set_title():
 	title.autowrap = true
 	title.rect_min_size.x = 500
 
+#a campaign game: what its end changed in the campaign log (units, cards,
+#records... GameData.last_campaign_changes)
+func _show_campaign_changes():
+	var changes = gameData.last_campaign_changes
+	get_node("%CampaignSummary").visible = !changes.empty()
+	if changes:
+		get_node("%CampaignChanges").bbcode_text = PoolStringArray(changes).join("\n")
+
 #called before the screen is added to the board
 func set_campaign_game(value: bool):
 	_campaign_game = value
@@ -174,6 +182,7 @@ func _ready():
 		get_node("%PromoLabel").visible = true
 	else:
 		get_node("%PromoLabel").visible = false
+	$CenterContainer/MarginContainer.connect("resized", self, "_fit_background")
 	resize()
 	#a wrapped title only knows its height once laid out
 	call_deferred("resize")
@@ -192,6 +201,7 @@ func _ready():
 	#the main menu). A campaign over (an expert campaign's final scenario
 	#lost) has nothing to retry: CONTINUE CAMPAIGN
 	if _campaign_game:
+		_show_campaign_changes()
 		get_node("%NewGameButton").visible = false
 		var campaign_over = gameData.campaign != null and gameData.campaign.is_over()
 		var retry = _result != "victory" and !campaign_over and get_node("%RetryButton").visible
@@ -216,7 +226,13 @@ func _ready():
 func resize():
 	var target_size = get_viewport().size/cfc.screen_scale
 	$CenterContainer.rect_size = target_size
-	$CenterContainer/ColorRect.rect_min_size = $CenterContainer/MarginContainer.rect_size + Vector2(20, 20)	
+	_fit_background()
+
+#the dark background covers the whole content (title, campaign log,
+#buttons), its margins included, whenever the content changes size (a
+#wrapped title or the campaign log are laid out after _ready)
+func _fit_background():
+	$CenterContainer/ColorRect.rect_min_size = $CenterContainer/MarginContainer.rect_size
 
 func _on_Button_pressed():
 	cfc.NMAP.board._close_game()

@@ -3171,6 +3171,9 @@ func victory(cause := "", cause_card = null):
 		announce_settings["bottom_color"] = meta_colors[1]		
 	theAnnouncer.simple_announce(announce_settings, true )
 
+#what the last campaign game's end changed in its campaign (lines, bbcode)
+var last_campaign_changes := []
+
 #a game of the campaign ended: its Victory or Defeat steps read the board as
 #the game left it, then the campaign moves on (CampaignSteps.game_ended).
 #Once per game: the campaign option is cleared
@@ -3180,7 +3183,10 @@ func _campaign_game_ended(result: String):
 	var info = scenario.get_scenario_option("campaign")
 	var node_id = str(info.get("node", ""))
 	var pending = scenario.get_scenario_option("campaign_pending")
+	var before = campaign.to_dict().duplicate(true)
 	CampaignStepsScript.game_ended(campaign, node_id, result, game_log.get_file_name().get_file(), pending if typeof(pending) == TYPE_ARRAY else [])
+	#what the game changed, for the end of game screen (GameOver)
+	last_campaign_changes = CampaignStepsScript.describe_changes(before, campaign)
 	scenario.set_scenario_option("campaign_ended", result)
 	#every peer ran the steps on the same board; the host's result is the one
 	share_campaign()

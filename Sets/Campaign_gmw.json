@@ -114,7 +114,8 @@
 							}
 						}
 					],
-					"_comments": "the campaign side scheme (its expert side in expert mode)"
+					"_comments": "the campaign side scheme (its expert side in expert mode)",
+					"summary": "Badoon Blitz (campaign side scheme) is revealed"
 				},
 				{
 					"name": "campaign_load_cards",
@@ -122,7 +123,8 @@
 						"16183"
 					],
 					"dest_container": "deck_villain",
-					"_comments": "Badoon Headhunter, shuffled into the encounter deck"
+					"_comments": "Badoon Headhunter, shuffled into the encounter deck",
+					"summary": "Badoon Headhunter is shuffled into the encounter deck"
 				},
 				{
 					"name": "shuffle_container",
@@ -273,7 +275,8 @@
 							}
 						}
 					],
-					"_comments": "the campaign side scheme (its expert side in expert mode)"
+					"_comments": "the campaign side scheme (its expert side in expert mode)",
+					"summary": "Gallery of Splendor (campaign side scheme) is revealed"
 				},
 				{
 					"name": "campaign_load_cards",
@@ -281,7 +284,8 @@
 						"16183"
 					],
 					"dest_container": "deck_villain",
-					"_comments": "Badoon Headhunter, shuffled into the encounter deck"
+					"_comments": "Badoon Headhunter, shuffled into the encounter deck",
+					"summary": "Badoon Headhunter is shuffled into the encounter deck"
 				},
 				{
 					"name": "if",
@@ -296,7 +300,8 @@
 							"cards": [
 								"16184"
 							],
-							"dest_container": "deck_villain"
+							"dest_container": "deck_villain",
+							"summary": "On the Hunt is shuffled into the encounter deck ({value:headhunter_marks} Headhunter marks)"
 						}
 					],
 					"_comments": "1 Headhunter mark(s) or more"
@@ -466,7 +471,8 @@
 							}
 						}
 					],
-					"_comments": "the campaign side scheme (its expert side in expert mode)"
+					"_comments": "the campaign side scheme (its expert side in expert mode)",
+					"summary": "\"There is No Escape\" (campaign side scheme) is revealed"
 				},
 				{
 					"name": "campaign_load_cards",
@@ -474,7 +480,8 @@
 						"16183"
 					],
 					"dest_container": "deck_villain",
-					"_comments": "Badoon Headhunter, shuffled into the encounter deck"
+					"_comments": "Badoon Headhunter, shuffled into the encounter deck",
+					"summary": "Badoon Headhunter is shuffled into the encounter deck"
 				},
 				{
 					"name": "if",
@@ -489,7 +496,8 @@
 							"cards": [
 								"16184"
 							],
-							"dest_container": "deck_villain"
+							"dest_container": "deck_villain",
+							"summary": "On the Hunt is shuffled into the encounter deck ({value:headhunter_marks} Headhunter marks)"
 						}
 					],
 					"_comments": "1 Headhunter mark(s) or more"
@@ -507,7 +515,8 @@
 							"cards": [
 								"16185"
 							],
-							"dest_container": "deck_villain"
+							"dest_container": "deck_villain",
+							"summary": "Dead to Rights is shuffled into the encounter deck ({value:headhunter_marks} Headhunter marks)"
 						}
 					],
 					"_comments": "2 Headhunter mark(s) or more"
@@ -656,13 +665,15 @@
 							}
 						}
 					],
-					"_comments": "the campaign side scheme (its expert side in expert mode)"
+					"_comments": "the campaign side scheme (its expert side in expert mode)",
+					"summary": "Guerrilla Tactics (campaign side scheme) is revealed"
 				},
 				{
 					"name": "campaign_load_cards",
 					"key": "galactic_artifacts",
 					"dest_container": "deck_villain",
-					"_comments": "the Galactic Artifacts side schemes recorded, shuffled into the encounter deck"
+					"_comments": "the Galactic Artifacts side schemes recorded, shuffled into the encounter deck",
+					"summary": "The Galactic Artifacts in the victory display at the end of Escape the Museum are shuffled into the encounter deck"
 				},
 				{
 					"name": "if",
@@ -675,7 +686,8 @@
 							"name": "mod_tokens",
 							"token_name": "evasion",
 							"modification": 1,
-							"subject": "Nebula's Ship"
+							"subject": "Nebula's Ship",
+							"summary": "Hujahdarian Monarch Egg: 1 evasion counter on Nebula's Ship"
 						}
 					],
 					"_comments": "Hujahdarian Monarch Egg: 1 evasion counter on Nebula's Ship"
@@ -689,7 +701,8 @@
 					"then": [
 						{
 							"name": "deal_encounter",
-							"subject": "first_player"
+							"subject": "first_player",
+							"summary": "Magical Teapot: the first player is dealt 1 facedown encounter card"
 						}
 					],
 					"_comments": "Magical Teapot: the first player is dealt 1 facedown encounter card"
@@ -703,7 +716,8 @@
 					"then": [
 						{
 							"name": "draw_boost_card",
-							"subject": "villain"
+							"subject": "villain",
+							"summary": "Philosopher's Stone: Nebula gets 1 facedown boost card"
 						}
 					],
 					"_comments": "Philosopher's Stone: Nebula gets 1 facedown boost card"
@@ -719,7 +733,8 @@
 							"name": "mod_tokens",
 							"token_name": "tough",
 							"modification": 1,
-							"subject": "villain"
+							"subject": "villain",
+							"summary": "Crystal Ball: Nebula gets a tough status card"
 						}
 					],
 					"_comments": "Crystal Ball: Nebula gets a tough status card"
@@ -730,7 +745,8 @@
 						"16183"
 					],
 					"dest_container": "deck_villain",
-					"_comments": "Badoon Headhunter, shuffled into the encounter deck"
+					"_comments": "Badoon Headhunter, shuffled into the encounter deck",
+					"summary": "Badoon Headhunter is shuffled into the encounter deck"
 				},
 				{
 					"name": "if",
@@ -745,7 +761,8 @@
 							"cards": [
 								"16184"
 							],
-							"dest_container": "deck_villain"
+							"dest_container": "deck_villain",
+							"summary": "On the Hunt is shuffled into the encounter deck ({value:headhunter_marks} Headhunter marks)"
 						}
 					],
 					"_comments": "1 Headhunter mark(s) or more"
@@ -763,7 +780,8 @@
 							"cards": [
 								"16185"
 							],
-							"dest_container": "deck_villain"
+							"dest_container": "deck_villain",
+							"summary": "Dead to Rights is shuffled into the encounter deck ({value:headhunter_marks} Headhunter marks)"
 						}
 					],
 					"_comments": "2 Headhunter mark(s) or more"
@@ -781,7 +799,8 @@
 							"cards": [
 								"16186"
 							],
-							"dest_container": "deck_villain"
+							"dest_container": "deck_villain",
+							"summary": "Headhunter's Henchman is shuffled into the encounter deck ({value:headhunter_marks} Headhunter marks)"
 						}
 					],
 					"_comments": "3 Headhunter mark(s) or more"
@@ -964,7 +983,8 @@
 									}
 								}
 							],
-							"_comments": "the campaign side scheme (its expert side in expert mode)"
+							"_comments": "the campaign side scheme (its expert side in expert mode)",
+							"summary": "Kree Supremacy (campaign side scheme) is revealed"
 						}
 					],
 					"_comments": "revealing Kree Supremacy is optional: not unless the log says so"
@@ -992,7 +1012,8 @@
 									}
 								}
 							],
-							"target_hero_id": "{hero_id}"
+							"target_hero_id": "{hero_id}",
+							"summary": "{hero} controlled the Power Stone: dealt \"You Stand Accused!\" facedown"
 						}
 					]
 				},
@@ -1011,7 +1032,8 @@
 							}
 						}
 					],
-					"_comments": "Pincer Maneuver revealed"
+					"_comments": "Pincer Maneuver revealed",
+					"summary": "Pincer Maneuver is revealed"
 				},
 				{
 					"name": "mod_tokens",
@@ -1023,7 +1045,8 @@
 						"add": 3,
 						"min": 0
 					},
-					"_comments": "3 threat minus the evasion counters recorded"
+					"_comments": "3 threat minus the evasion counters recorded",
+					"summary": "Pincer Maneuver gets 3 additional threat, minus the {value:evasion_counters} evasion counters recorded"
 				},
 				{
 					"name": "campaign_load_cards",
@@ -1031,7 +1054,8 @@
 						"16183"
 					],
 					"dest_container": "deck_villain",
-					"_comments": "Badoon Headhunter, shuffled into the encounter deck"
+					"_comments": "Badoon Headhunter, shuffled into the encounter deck",
+					"summary": "Badoon Headhunter is shuffled into the encounter deck"
 				},
 				{
 					"name": "if",
@@ -1046,7 +1070,8 @@
 							"cards": [
 								"16184"
 							],
-							"dest_container": "deck_villain"
+							"dest_container": "deck_villain",
+							"summary": "On the Hunt is shuffled into the encounter deck ({value:headhunter_marks} Headhunter marks)"
 						}
 					],
 					"_comments": "1 Headhunter mark(s) or more"
@@ -1064,7 +1089,8 @@
 							"cards": [
 								"16185"
 							],
-							"dest_container": "deck_villain"
+							"dest_container": "deck_villain",
+							"summary": "Dead to Rights is shuffled into the encounter deck ({value:headhunter_marks} Headhunter marks)"
 						}
 					],
 					"_comments": "2 Headhunter mark(s) or more"
@@ -1082,7 +1108,8 @@
 							"cards": [
 								"16186"
 							],
-							"dest_container": "deck_villain"
+							"dest_container": "deck_villain",
+							"summary": "Headhunter's Henchman is shuffled into the encounter deck ({value:headhunter_marks} Headhunter marks)"
 						}
 					],
 					"_comments": "3 Headhunter mark(s) or more"
@@ -1100,7 +1127,8 @@
 							"cards": [
 								"16187"
 							],
-							"dest_container": "deck_villain"
+							"dest_container": "deck_villain",
+							"summary": "Fugitive Recovery is shuffled into the encounter deck ({value:headhunter_marks} Headhunter marks)"
 						}
 					],
 					"_comments": "4 Headhunter mark(s) or more"
@@ -1179,7 +1207,8 @@
 			},
 			"currency": "units",
 			"currency_label": "units",
-			"unique": true
+			"unique": true,
+			"name": "The Market"
 		}
 	},
 	"options": [

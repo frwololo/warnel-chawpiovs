@@ -406,9 +406,9 @@ alignment = 1
 
 [node name="LaunchButton" type="Button" parent="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel/ScenarioButtonPanel"]
 unique_name_in_owner = true
-margin_top = 210.0
+margin_top = 220.0
 margin_right = 128.0
-margin_bottom = 269.0
+margin_bottom = 279.0
 size_flags_horizontal = 9
 text = "Launch"
 

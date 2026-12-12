@@ -1579,7 +1579,7 @@ func load_cards_to_pile(card_data:Array, pile_name):
 		card.reorganize_self()		
 	if (pile_name and cfc.NMAP.has(pile_name)): #it's a pile
 		cfc.NMAP[pile_name].re_place()
-	return
+	return card_array
 			
 func load_cards_to_grid(card_data:Array, grid_name):
 	load_cards_to_pile(card_data, grid_name)	

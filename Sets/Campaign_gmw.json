@@ -77,11 +77,12 @@
 					},
 					"then": [
 						{
-							"name": "campaign_load_cards",
+							"name": "campaign_reveal",
 							"cards": [
 								"16178a"
 							],
-							"dest_container": "set_aside"
+							"summary": "Badoon Blitz (campaign side scheme) is revealed",
+							"_comments": "the campaign side scheme, revealed"
 						}
 					]
 				},
@@ -92,30 +93,14 @@
 					},
 					"then": [
 						{
-							"name": "campaign_load_cards",
+							"name": "campaign_reveal",
 							"cards": [
 								"16178b"
 							],
-							"dest_container": "set_aside"
+							"summary": "Badoon Blitz (campaign side scheme) is revealed",
+							"_comments": "the campaign side scheme, revealed"
 						}
 					]
-				},
-				{
-					"name": "deal_encounter",
-					"immediate_reveal": true,
-					"subject": "tutor",
-					"src_container": [
-						"set_aside"
-					],
-					"filter_state_tutor": [
-						{
-							"filter_properties": {
-								"Name": "Badoon Blitz"
-							}
-						}
-					],
-					"_comments": "the campaign side scheme (its expert side in expert mode)",
-					"summary": "Badoon Blitz (campaign side scheme) is revealed"
 				},
 				{
 					"name": "campaign_load_cards",
@@ -238,11 +223,12 @@
 					},
 					"then": [
 						{
-							"name": "campaign_load_cards",
+							"name": "campaign_reveal",
 							"cards": [
 								"16179a"
 							],
-							"dest_container": "set_aside"
+							"summary": "Gallery of Splendor (campaign side scheme) is revealed",
+							"_comments": "the campaign side scheme, revealed"
 						}
 					]
 				},
@@ -253,30 +239,14 @@
 					},
 					"then": [
 						{
-							"name": "campaign_load_cards",
+							"name": "campaign_reveal",
 							"cards": [
 								"16179b"
 							],
-							"dest_container": "set_aside"
+							"summary": "Gallery of Splendor (campaign side scheme) is revealed",
+							"_comments": "the campaign side scheme, revealed"
 						}
 					]
-				},
-				{
-					"name": "deal_encounter",
-					"immediate_reveal": true,
-					"subject": "tutor",
-					"src_container": [
-						"set_aside"
-					],
-					"filter_state_tutor": [
-						{
-							"filter_properties": {
-								"Name": "Gallery of Splendor"
-							}
-						}
-					],
-					"_comments": "the campaign side scheme (its expert side in expert mode)",
-					"summary": "Gallery of Splendor (campaign side scheme) is revealed"
 				},
 				{
 					"name": "campaign_load_cards",
@@ -434,11 +404,12 @@
 					},
 					"then": [
 						{
-							"name": "campaign_load_cards",
+							"name": "campaign_reveal",
 							"cards": [
 								"16180a"
 							],
-							"dest_container": "set_aside"
+							"summary": "\"There is No Escape\" (campaign side scheme) is revealed",
+							"_comments": "the campaign side scheme, revealed"
 						}
 					]
 				},
@@ -449,30 +420,14 @@
 					},
 					"then": [
 						{
-							"name": "campaign_load_cards",
+							"name": "campaign_reveal",
 							"cards": [
 								"16180b"
 							],
-							"dest_container": "set_aside"
+							"summary": "\"There is No Escape\" (campaign side scheme) is revealed",
+							"_comments": "the campaign side scheme, revealed"
 						}
 					]
-				},
-				{
-					"name": "deal_encounter",
-					"immediate_reveal": true,
-					"subject": "tutor",
-					"src_container": [
-						"set_aside"
-					],
-					"filter_state_tutor": [
-						{
-							"filter_properties": {
-								"Name": "\"There is No Escape\""
-							}
-						}
-					],
-					"_comments": "the campaign side scheme (its expert side in expert mode)",
-					"summary": "\"There is No Escape\" (campaign side scheme) is revealed"
 				},
 				{
 					"name": "campaign_load_cards",
@@ -628,11 +583,12 @@
 					},
 					"then": [
 						{
-							"name": "campaign_load_cards",
+							"name": "campaign_reveal",
 							"cards": [
 								"16181a"
 							],
-							"dest_container": "set_aside"
+							"summary": "Guerrilla Tactics (campaign side scheme) is revealed",
+							"_comments": "the campaign side scheme, revealed"
 						}
 					]
 				},
@@ -643,30 +599,14 @@
 					},
 					"then": [
 						{
-							"name": "campaign_load_cards",
+							"name": "campaign_reveal",
 							"cards": [
 								"16181b"
 							],
-							"dest_container": "set_aside"
+							"summary": "Guerrilla Tactics (campaign side scheme) is revealed",
+							"_comments": "the campaign side scheme, revealed"
 						}
 					]
-				},
-				{
-					"name": "deal_encounter",
-					"immediate_reveal": true,
-					"subject": "tutor",
-					"src_container": [
-						"set_aside"
-					],
-					"filter_state_tutor": [
-						{
-							"filter_properties": {
-								"Name": "Guerrilla Tactics"
-							}
-						}
-					],
-					"_comments": "the campaign side scheme (its expert side in expert mode)",
-					"summary": "Guerrilla Tactics (campaign side scheme) is revealed"
 				},
 				{
 					"name": "campaign_load_cards",
@@ -946,11 +886,12 @@
 							},
 							"then": [
 								{
-									"name": "campaign_load_cards",
+									"name": "campaign_reveal",
 									"cards": [
 										"16182a"
 									],
-									"dest_container": "set_aside"
+									"summary": "Kree Supremacy (campaign side scheme) is revealed",
+									"_comments": "the campaign side scheme, revealed"
 								}
 							]
 						},
@@ -961,30 +902,14 @@
 							},
 							"then": [
 								{
-									"name": "campaign_load_cards",
+									"name": "campaign_reveal",
 									"cards": [
 										"16182b"
 									],
-									"dest_container": "set_aside"
+									"summary": "Kree Supremacy (campaign side scheme) is revealed",
+									"_comments": "the campaign side scheme, revealed"
 								}
 							]
-						},
-						{
-							"name": "deal_encounter",
-							"immediate_reveal": true,
-							"subject": "tutor",
-							"src_container": [
-								"set_aside"
-							],
-							"filter_state_tutor": [
-								{
-									"filter_properties": {
-										"Name": "Kree Supremacy"
-									}
-								}
-							],
-							"_comments": "the campaign side scheme (its expert side in expert mode)",
-							"summary": "Kree Supremacy (campaign side scheme) is revealed"
 						}
 					],
 					"_comments": "revealing Kree Supremacy is optional: not unless the log says so"
@@ -1018,35 +943,20 @@
 					]
 				},
 				{
-					"name": "deal_encounter",
-					"immediate_reveal": true,
-					"subject": "tutor",
+					"name": "campaign_reveal",
+					"card_name": "Pincer Maneuver",
 					"src_container": [
 						"deck_villain",
 						"discard_villain"
 					],
-					"filter_state_tutor": [
-						{
-							"filter_properties": {
-								"Name": "Pincer Maneuver"
-							}
-						}
-					],
-					"_comments": "Pincer Maneuver revealed",
-					"summary": "Pincer Maneuver is revealed"
-				},
-				{
-					"name": "mod_tokens",
-					"token_name": "threat",
-					"subject": "Pincer Maneuver",
-					"modification": {
+					"extra_threat": {
 						"campaign_value": "evasion_counters",
 						"multiplier": -1,
 						"add": 3,
 						"min": 0
 					},
-					"_comments": "3 threat minus the evasion counters recorded",
-					"summary": "Pincer Maneuver gets 3 additional threat, minus the {value:evasion_counters} evasion counters recorded"
+					"summary": "Pincer Maneuver is revealed, with 3 additional threat minus the {value:evasion_counters} evasion counters recorded",
+					"_comments": "Pincer Maneuver revealed, 3 - evasion counters additional threat"
 				},
 				{
 					"name": "campaign_load_cards",

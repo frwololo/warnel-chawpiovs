@@ -1105,6 +1105,52 @@ func campaign_load_cards(script: ScriptTask) -> int:
 	cfc.NMAP.board.load_cards_to_pile(card_data, dest)
 	return retcode
 
+#reveals an encounter card at campaign setup (the first player's), found when
+#the task runs, not when the script starts: a card the campaign adds is
+#not there yet when the setup script starts (a "tutor" subject finds
+#nothing)
+# - "cards": [ids]: put into set_aside first (the campaign side schemes)
+# - "card_name": a card of that name in "src_container" (pile names,
+#   default the encounter deck and its discard pile)
+# - "extra_threat": threat placed on it when it enters play, after its own
+#   (Pincer Maneuver: 3 minus the evasion counters recorded)
+func campaign_reveal(script: ScriptTask) -> int:
+	var retcode = CFConst.ReturnCode.CHANGED
+	if costs_dry_run():
+		return retcode
+	if !gameData.campaign or !gameData.scenario.get_scenario_option("campaign"):
+		return retcode
+	var cards = []
+	var card_ids = script.get_property("cards", [])
+	if typeof(card_ids) == TYPE_ARRAY and card_ids:
+		var card_data = []
+		for card_id in card_ids:
+			card_data.append({"card": str(card_id), "owner_hero_id": 0})
+		var loaded = cfc.NMAP.board.load_cards_to_pile(card_data, "set_aside")
+		if typeof(loaded) == TYPE_ARRAY:
+			cards += loaded
+	var card_name = str(script.get_property("card_name", ""))
+	if card_name:
+		var containers = script.get_property(SP.KEY_SRC_CONTAINER, ["deck_villain", "discard_villain"])
+		if typeof(containers) == TYPE_STRING:
+			containers = [containers]
+		var card_id = cfc.get_corrected_card_id(card_name)
+		for container in containers:
+			if cards or !cfc.NMAP.has(container):
+				continue
+			for card in cfc.NMAP[container].get_all_cards():
+				if card.canonical_id == card_id or card.canonical_name == card_name:
+					cards.append(card)
+					break
+	if !cards:
+		return CFConst.ReturnCode.FAILED
+	var extra_threat = int(script.get_property("extra_threat", 0))
+	for card in cards:
+		if extra_threat > 0:
+			card.set_meta("campaign_extra_threat", extra_threat)
+		gameData.deal_one_encounter_to(gameData.first_player_hero_id(), true, card)
+	return retcode
+
 #each player whose campaign log flag "key" is set is dealt an encounter card
 #(The Rise of Red Skull, expert: each player engaged with an enemy at the
 #end of Zola)
@@ -1185,6 +1231,10 @@ func scheme_base_threat(script:ScriptTask) -> int:
 	#TODO in theory hinder is not always "per hero" but in practice it is always the case
 	#for schemes as of 2026/08
 	var hinder = scheme.get_property("hinder", 0) * gameData.get_team_size()
+	#threat a campaign adds when it reveals the scheme (campaign_reveal)
+	if scheme.has_meta("campaign_extra_threat") and !costs_dry_run():
+		hinder += int(scheme.get_meta("campaign_extra_threat"))
+		scheme.remove_meta("campaign_extra_threat")
 	
 	var retcode = scheme.tokens.mod_token("threat", base_threat + hinder, false,costs_dry_run(), tags)
 	return retcode

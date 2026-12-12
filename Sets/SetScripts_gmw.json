@@ -42,7 +42,43 @@
 					}
 				]
 			}
-		}
+		},
+		"__brainstorm": [
+			{
+				"name": "constraints",
+				"is_cost": true,
+				"tags": [
+					"hero_action"
+				]
+			},
+			{
+				"name": "view_card",
+				"subject": "index",
+				"subject_index": "top",
+				"subject_count": 1,
+				"src_container": "deck"
+			},
+			{
+				"name": "remove_threat",
+				"subject": "main_scheme",
+				"amount": {
+					"if": {
+						"func_name": "get_subject_int_property",
+						"func_params": {
+							"subject": "previous",
+							"property": "type_code",
+							"property_value": "__type_code__"
+						}
+					},
+					"then": 3,
+					"else": 0
+				}
+			},
+			{
+				"name": "sequence",
+				"sequence_ability": "place_and_draw"
+			}
+		]
 	},
 	"\"I Have You Now!\"": {
 		"reveal_alter_ego": {
@@ -425,7 +461,6 @@
 		}
 	},
 	"Ardent Resolve": {
-		"TODO": "campaign mode not supported",
 		"manual": {
 			"hand": [
 				{
@@ -434,14 +469,34 @@
 					"tags": [
 						"hero_action"
 					]
+				},
+				{
+					"name": "ready_card",
+					"subject": "target",
+					"needs_subject": true,
+					"filter_state_subject": [
+						{
+							"filter_group": "group_friendly"
+						}
+					]
+				},
+				{
+					"name": "draw_cards",
+					"amount": 1
 				}
 			]
 		}
 	},
 	"Armor Plating": {
-		"TODO": "campaign mode not supported",
-		"interrupt": {
-			"event_name": "receive_damage",
+		"interrupt_receive_damage": {
+			"event_filters": {
+				"amount": ">0"
+			},
+			"filter_state_trigger": [
+				{
+					"filter_group": "group_identities"
+				}
+			],
 			"is_optional_board": true,
 			"board": [
 				{
@@ -450,6 +505,34 @@
 					"tags": [
 						"hero_interrupt"
 					]
+				},
+				{
+					"name": "exhaust_card",
+					"subject": "self",
+					"is_cost": true
+				},
+				{
+					"name": "prevent",
+					"subject": "interrupted_event",
+					"amount": {
+						"if": {
+							"func_name": "count_cards",
+							"func_params": {
+								"subject": "boardseek",
+								"subject_count": "all",
+								"filter_state_seek": [
+									{
+										"filter_same_controller": true,
+										"filter_properties": {
+											"Name": "Milano"
+										}
+									}
+								]
+							}
+						},
+						"then": 2,
+						"else": 1
+					}
 				}
 			]
 		}
@@ -461,7 +544,7 @@
 			"condition_board": {
 				"func_name": "is_hero_form",
 				"func_params": {
-					"subject" :"my_identity"
+					"subject": "my_identity"
 				}
 			},
 			"board": [
@@ -896,8 +979,7 @@
 			]
 		}
 	},
-	"Blackjack O'Hare": {
-	},
+	"Blackjack O'Hare": {},
 	"Blackjack's Bazooka": {
 		"self_moved_to_board": {
 			"board": [
@@ -1051,20 +1133,60 @@
 		}
 	},
 	"Brainstorm": {
-		"TODO": "campaign mode not supported",
+		"_comments": "Name a card type: the option chosen. The top card is shown, then stays on top or goes to the bottom, then a card is drawn",
 		"manual": {
-			"hand": [
-				{
-					"name": "constraints",
-					"is_cost": true,
-					"tags": [
-						"hero_action"
-					]
+			"hand": {
+				"Ally": {
+					"__brainstorm": {
+						"__type_code__": "ally"
+					}
 				},
-				{
-					"name": "thwart"
+				"Event": {
+					"__brainstorm": {
+						"__type_code__": "event"
+					}
+				},
+				"Resource": {
+					"__brainstorm": {
+						"__type_code__": "resource"
+					}
+				},
+				"Support": {
+					"__brainstorm": {
+						"__type_code__": "support"
+					}
+				},
+				"Upgrade": {
+					"__brainstorm": {
+						"__type_code__": "upgrade"
+					}
 				}
-			]
+			}
+		},
+		"place_and_draw": {
+			"all": {
+				"Leave it on top of your deck": [
+					{
+						"name": "draw_cards",
+						"amount": 1
+					}
+				],
+				"Put it at the bottom of your deck": [
+					{
+						"name": "move_card_to_container",
+						"subject": "index",
+						"subject_index": "top",
+						"subject_count": 1,
+						"src_container": "deck",
+						"dest_container": "deck",
+						"dest_index": "bottom"
+					},
+					{
+						"name": "draw_cards",
+						"amount": 1
+					}
+				]
+			}
 		}
 	},
 	"Bug": {
@@ -1083,7 +1205,6 @@
 		}
 	},
 	"By Any Means": {
-		"TODO": "campaign mode not supported",
 		"manual": {
 			"hand": [
 				{
@@ -1094,13 +1215,23 @@
 					]
 				},
 				{
-					"name": "thwart"
+					"name": "add_threat",
+					"amount": 2,
+					"subject": "main_scheme"
+				},
+				{
+					"name": "attack",
+					"amount": 3,
+					"subject": "villain"
+				},
+				{
+					"name": "draw_cards",
+					"amount": 1
 				}
 			]
 		}
 	},
 	"Calculate the Odds": {
-		"TODO": "campaign mode not supported",
 		"manual": {
 			"hand": [
 				{
@@ -1109,6 +1240,30 @@
 					"tags": [
 						"hero_action"
 					]
+				},
+				{
+					"name": "draw_cards",
+					"amount": 1
+				},
+				{
+					"name": "nop",
+					"subject": "a_player"
+				},
+				{
+					"name": "draw_cards",
+					"amount": 1,
+					"subject": "previous"
+				},
+				{
+					"name": "move_card_to_container",
+					"subject": "tutor",
+					"subject_count": "all",
+					"src_container": "hand_previous_subject",
+					"dest_container": "discard_previous_subject",
+					"needs_selection": true,
+					"selection_count": 1,
+					"selection_type": "equal",
+					"display_title": "choose a card to discard"
 				}
 			]
 		}
@@ -1117,7 +1272,6 @@
 		"milano_remove_threat": {}
 	},
 	"Cargo Hold": {
-		"TODO": "campaign mode not supported",
 		"manual": {
 			"board": [
 				{
@@ -1125,6 +1279,51 @@
 					"is_cost": true,
 					"tags": [
 						"hero_action"
+					]
+				},
+				{
+					"name": "exhaust_card",
+					"subject": "self",
+					"is_cost": true
+				},
+				{
+					"name": "heal",
+					"amount": 1,
+					"subject": "target",
+					"needs_subject": true,
+					"filter_state_subject": [
+						{
+							"filter_group": "group_friendly"
+						}
+					]
+				},
+				{
+					"name": "conditional_script",
+					"options": [
+						{
+							"condition": {
+								"func_name": "count_cards",
+								"func_params": {
+									"subject": "boardseek",
+									"subject_count": "all",
+									"filter_state_seek": [
+										{
+											"filter_same_controller": true,
+											"filter_properties": {
+												"Name": "Milano"
+											}
+										}
+									]
+								}
+							},
+							"nested_tasks": [
+								{
+									"name": "heal",
+									"amount": 1,
+									"subject": "my_identity"
+								}
+							]
+						}
 					]
 				}
 			]
@@ -1218,9 +1417,7 @@
 		}
 	},
 	"Close Call": {
-		"TODO": "campaign mode not supported",
-		"interrupt": {
-			"event_name": "enemy_boost_reveal",
+		"interrupt_boost_card_revealed": {
 			"is_optional_hand": true,
 			"hand": [
 				{
@@ -1229,6 +1426,14 @@
 					"tags": [
 						"hero_interrupt"
 					]
+				},
+				{
+					"name": "prevent",
+					"subject": "boost_icons_and_ability"
+				},
+				{
+					"name": "draw_cards",
+					"amount": 1
 				}
 			]
 		}
@@ -1515,7 +1720,6 @@
 		}
 	},
 	"Contingency Plan": {
-		"TODO": "campaign mode not supported",
 		"manual": {
 			"hand": [
 				{
@@ -1526,23 +1730,179 @@
 					]
 				},
 				{
-					"name": "thwart"
+					"name": "discard",
+					"subject": "index",
+					"subject_index": "top",
+					"subject_count": 4,
+					"src_container": "deck"
+				},
+				{
+					"name": "save_variable",
+					"var_name": "my_discarded",
+					"var_type": "subject",
+					"value": "all_previous"
+				},
+				{
+					"name": "sequence",
+					"sequence_ability": "do_damage",
+					"count": {
+						"func_name": "count_resource_types",
+						"func_params": {
+							"subject": "my_discarded"
+						}
+					},
+					"delay_until_no_activity": true
+				},
+				{
+					"name": "draw_cards",
+					"amount": 1
+				}
+			]
+		},
+		"do_damage": {
+			"all": [
+				{
+					"name": "deal_damage",
+					"amount": 1,
+					"subject": "an_enemy",
+					"tags": [
+						"attack"
+					]
 				}
 			]
 		}
 	},
 	"Creative Solution": {
-		"TODO": "campaign mode not supported",
 		"manual": {
-			"hand": [
-				{
-					"name": "constraints",
-					"is_cost": true,
-					"tags": [
-						"hero_action"
-					]
-				}
-			]
+			"hand": {
+				"Remove a tough status card: deal 3 damage to an enemy": [
+					{
+						"name": "constraints",
+						"is_cost": true,
+						"tags": [
+							"hero_action"
+						]
+					},
+					{
+						"name": "mod_tokens",
+						"token_name": "tough",
+						"modification": -1,
+						"is_cost": true,
+						"subject": "boardseek",
+						"subject_count": "all",
+						"needs_selection": true,
+						"selection_count": 1,
+						"selection_type": "equal",
+						"filter_state_seek": [
+							{
+								"filter_group": "group_characters",
+								"filter_func": {
+									"func_name": "count_tokens",
+									"func_params": {
+										"subject": "trigger",
+										"token_name": "tough"
+									}
+								}
+							}
+						]
+					},
+					{
+						"name": "draw_cards",
+						"amount": 1
+					},
+					{
+						"name": "deal_damage",
+						"amount": 3,
+						"subject": "an_enemy"
+					}
+				],
+				"Remove a stunned status card: remove 3 threat from a scheme": [
+					{
+						"name": "constraints",
+						"is_cost": true,
+						"tags": [
+							"hero_action"
+						]
+					},
+					{
+						"name": "mod_tokens",
+						"token_name": "stunned",
+						"modification": -1,
+						"is_cost": true,
+						"subject": "boardseek",
+						"subject_count": "all",
+						"needs_selection": true,
+						"selection_count": 1,
+						"selection_type": "equal",
+						"filter_state_seek": [
+							{
+								"filter_group": "group_characters",
+								"filter_func": {
+									"func_name": "is_stunned",
+									"func_params": {
+										"subject": "trigger"
+									}
+								}
+							}
+						]
+					},
+					{
+						"name": "draw_cards",
+						"amount": 1
+					},
+					{
+						"name": "remove_threat",
+						"amount": 3,
+						"subject": "a_scheme"
+					}
+				],
+				"Remove a confused status card: heal 3 damage from an identity": [
+					{
+						"name": "constraints",
+						"is_cost": true,
+						"tags": [
+							"hero_action"
+						]
+					},
+					{
+						"name": "mod_tokens",
+						"token_name": "confused",
+						"modification": -1,
+						"is_cost": true,
+						"subject": "boardseek",
+						"subject_count": "all",
+						"needs_selection": true,
+						"selection_count": 1,
+						"selection_type": "equal",
+						"filter_state_seek": [
+							{
+								"filter_group": "group_characters",
+								"filter_func": {
+									"func_name": "is_confused",
+									"func_params": {
+										"subject": "trigger"
+									}
+								}
+							}
+						]
+					},
+					{
+						"name": "draw_cards",
+						"amount": 1
+					},
+					{
+						"name": "heal",
+						"amount": 3,
+						"subject": "target",
+						"needs_subject": true,
+						"filter_state_subject": [
+							{
+								"filter_group": "group_identities"
+							}
+						]
+					}
+				]
+			}
 		}
 	},
 	"Crisis on Halfworld": {
@@ -1955,7 +2315,6 @@
 		}
 	},
 	"Defy Danger": {
-		"TODO": "campaign mode not supported",
 		"manual": {
 			"hand": [
 				{
@@ -1966,7 +2325,26 @@
 					]
 				},
 				{
-					"name": "thwart"
+					"name": "attack",
+					"amount": 5,
+					"subject": "an_enemy"
+				},
+				{
+					"name": "discard",
+					"subject": "index",
+					"subject_index": "top",
+					"subject_count": 1,
+					"src_container": "deck_villain"
+				},
+				{
+					"name": "deal_damage",
+					"subject": "my_identity",
+					"amount": {
+						"func_name": "count_boost_icons",
+						"func_params": {
+							"subject": "previous"
+						}
+					}
 				}
 			]
 		}
@@ -2673,7 +3051,6 @@
 		}
 	},
 	"Grand Strategy": {
-		"TODO": "campaign mode not supported",
 		"manual": {
 			"hand": [
 				{
@@ -2682,12 +3059,24 @@
 					"tags": [
 						"hero_action"
 					]
+				},
+				{
+					"name": "draw_to_hand_size"
+				}
+			]
+		},
+		"card_played": {
+			"trigger": "self",
+			"all": [
+				{
+					"name": "move_card_to_container",
+					"dest_container": "removed_from_game",
+					"subject": "self"
 				}
 			]
 		}
 	},
 	"Grapple": {
-		"TODO": "campaign mode not supported",
 		"manual": {
 			"hand": [
 				{
@@ -2696,6 +3085,27 @@
 					"tags": [
 						"hero_action"
 					]
+				},
+				{
+					"name": "deal_damage",
+					"amount": 1,
+					"subject": "an_enemy"
+				},
+				{
+					"name": "mod_tokens",
+					"token_name": "stunned",
+					"modification": 1,
+					"subject": "previous"
+				},
+				{
+					"name": "mod_tokens",
+					"token_name": "stunned",
+					"modification": 1,
+					"subject": "my_hero"
+				},
+				{
+					"name": "draw_cards",
+					"amount": 1
 				}
 			]
 		}
@@ -2929,7 +3339,6 @@
 		"_surge": {}
 	},
 	"Heavy Cannon": {
-		"TODO": "campaign mode not supported",
 		"manual": {
 			"board": [
 				{
@@ -2937,6 +3346,51 @@
 					"is_cost": true,
 					"tags": [
 						"hero_action"
+					]
+				},
+				{
+					"name": "exhaust_card",
+					"subject": "self",
+					"is_cost": true
+				},
+				{
+					"name": "deal_damage",
+					"amount": 1,
+					"subject": "boardseek",
+					"subject_count": "all",
+					"filter_state_seek": [
+						{
+							"filter_group": "group_enemies"
+						}
+					]
+				},
+				{
+					"name": "conditional_script",
+					"options": [
+						{
+							"condition": {
+								"func_name": "count_cards",
+								"func_params": {
+									"subject": "boardseek",
+									"subject_count": "all",
+									"filter_state_seek": [
+										{
+											"filter_same_controller": true,
+											"filter_properties": {
+												"Name": "Milano"
+											}
+										}
+									]
+								}
+							},
+							"nested_tasks": [
+								{
+									"name": "deal_damage",
+									"amount": 1,
+									"subject": "villain"
+								}
+							]
+						}
 					]
 				}
 			]
@@ -3026,7 +3480,6 @@
 		}
 	},
 	"Hyper Thrusters": {
-		"TODO": "campaign mode not supported",
 		"manual": {
 			"board": [
 				{
@@ -3034,6 +3487,51 @@
 					"is_cost": true,
 					"tags": [
 						"hero_action"
+					]
+				},
+				{
+					"name": "exhaust_card",
+					"subject": "self",
+					"is_cost": true
+				},
+				{
+					"name": "remove_threat",
+					"amount": 1,
+					"subject": "boardseek",
+					"subject_count": "all",
+					"filter_state_seek": [
+						{
+							"filter_group": "group_schemes"
+						}
+					]
+				},
+				{
+					"name": "conditional_script",
+					"options": [
+						{
+							"condition": {
+								"func_name": "count_cards",
+								"func_params": {
+									"subject": "boardseek",
+									"subject_count": "all",
+									"filter_state_seek": [
+										{
+											"filter_same_controller": true,
+											"filter_properties": {
+												"Name": "Milano"
+											}
+										}
+									]
+								}
+							},
+							"nested_tasks": [
+								{
+									"name": "remove_threat",
+									"amount": 1,
+									"subject": "main_scheme"
+								}
+							]
+						}
 					]
 				}
 			]
@@ -3103,9 +3601,19 @@
 		}
 	},
 	"In Defiance": {
-		"TODO": "campaign mode not supported",
 		"interrupt": {
 			"event_name": "receive_damage",
+			"event_filters": {
+				"amount": ">0",
+				"tags": [
+					"attack"
+				]
+			},
+			"filter_state_trigger": [
+				{
+					"filter_group": "group_identities"
+				}
+			],
 			"is_optional_hand": true,
 			"hand": [
 				{
@@ -3114,12 +3622,20 @@
 					"tags": [
 						"hero_interrupt"
 					]
+				},
+				{
+					"name": "prevent",
+					"subject": "interrupted_event",
+					"amount": 2
+				},
+				{
+					"name": "draw_cards",
+					"amount": 1
 				}
 			]
 		}
 	},
 	"In Harm's Way": {
-		"TODO": "campaign mode not supported",
 		"manual": {
 			"hand": [
 				{
@@ -3130,7 +3646,14 @@
 					]
 				},
 				{
-					"name": "thwart"
+					"name": "deal_damage",
+					"amount": 2,
+					"subject": "my_identity"
+				},
+				{
+					"name": "remove_threat",
+					"amount": 5,
+					"subject": "a_scheme"
 				}
 			]
 		}
@@ -3746,7 +4269,6 @@
 		}
 	},
 	"Mounted Laser": {
-		"TODO": "campaign mode not supported",
 		"manual": {
 			"board": [
 				{
@@ -3755,6 +4277,34 @@
 					"tags": [
 						"hero_action"
 					]
+				},
+				{
+					"name": "exhaust_card",
+					"subject": "self",
+					"is_cost": true
+				},
+				{
+					"name": "deal_damage",
+					"amount": {
+						"if": {
+							"func_name": "count_cards",
+							"func_params": {
+								"subject": "boardseek",
+								"subject_count": "all",
+								"filter_state_seek": [
+									{
+										"filter_same_controller": true,
+										"filter_properties": {
+											"Name": "Milano"
+										}
+									}
+								]
+							}
+						},
+						"then": 3,
+						"else": 2
+					},
+					"subject": "an_enemy"
 				}
 			]
 		}
@@ -3792,17 +4342,78 @@
 		}
 	},
 	"Navigation Column": {
-		"TODO": "campaign mode not supported",
 		"manual": {
-			"board": [
-				{
-					"name": "constraints",
-					"is_cost": true,
-					"tags": [
-						"hero_action"
-					]
-				}
-			]
+			"board": {
+				"Discard 1 card from your hand": [
+					{
+						"name": "constraints",
+						"is_cost": true,
+						"tags": [
+							"hero_action"
+						]
+					},
+					{
+						"name": "exhaust_card",
+						"subject": "self",
+						"is_cost": true
+					},
+					{
+						"name": "discard",
+						"subject": "tutor",
+						"subject_count": "all",
+						"src_container": "hand",
+						"needs_selection": true,
+						"selection_count": 1,
+						"selection_type": "equal",
+						"is_cost": true
+					},
+					{
+						"name": "draw_cards",
+						"amount": 1
+					}
+				],
+				"Discard the top card of your deck (you control the Milano)": [
+					{
+						"name": "constraints",
+						"is_cost": true,
+						"tags": [
+							"hero_action"
+						]
+					},
+					{
+						"name": "nop",
+						"is_cost": true,
+						"fail_cost_on_skip": true,
+						"subject": "boardseek",
+						"subject_count": "all",
+						"filter_state_seek": [
+							{
+								"filter_same_controller": true,
+								"filter_properties": {
+									"Name": "Milano"
+								}
+							}
+						]
+					},
+					{
+						"name": "exhaust_card",
+						"subject": "self",
+						"is_cost": true
+					},
+					{
+						"name": "discard",
+						"subject": "index",
+						"subject_index": "top",
+						"subject_count": 1,
+						"src_container": "deck",
+						"is_cost": true
+					},
+					{
+						"name": "draw_cards",
+						"amount": 1
+					}
+				]
+			}
 		}
 	},
 	"Nebula - 1": {
@@ -4188,9 +4799,8 @@
 		}
 	},
 	"Onrush": {
-		"TODO": "campaign mode not supported",
 		"interrupt": {
-			"event_name": "about_to_reveal",
+			"event_name": "reveal_encounter",
 			"is_optional_hand": true,
 			"hand": [
 				{
@@ -4199,6 +4809,14 @@
 					"tags": [
 						"hero_interrupt"
 					]
+				},
+				{
+					"name": "prevent",
+					"subject": "interrupted_event"
+				},
+				{
+					"name": "discard",
+					"subject": "trigger"
 				}
 			]
 		}
@@ -4459,7 +5077,6 @@
 		}
 	},
 	"Power Unleashed": {
-		"TODO": "campaign mode not supported",
 		"manual": {
 			"hand": [
 				{
@@ -4468,6 +5085,26 @@
 					"tags": [
 						"hero_action"
 					]
+				},
+				{
+					"name": "deal_damage",
+					"amount": 5,
+					"subject": "villain"
+				},
+				{
+					"name": "remove_threat",
+					"amount": 5,
+					"subject": "main_scheme"
+				}
+			]
+		},
+		"card_played": {
+			"trigger": "self",
+			"all": [
+				{
+					"name": "move_card_to_container",
+					"dest_container": "removed_from_game",
+					"subject": "self"
 				}
 			]
 		}
@@ -4580,7 +5217,6 @@
 		}
 	},
 	"Reactor Core": {
-		"TODO": "campaign mode not supported",
 		"manual": {
 			"board": [
 				{
@@ -4589,9 +5225,66 @@
 					"tags": [
 						"hero_action"
 					]
+				},
+				{
+					"name": "exhaust_card",
+					"subject": "self",
+					"is_cost": true
+				},
+				{
+					"name": "discard",
+					"subject": "index",
+					"subject_index": "top",
+					"subject_count": {
+						"if": {
+							"func_name": "count_cards",
+							"func_params": {
+								"subject": "boardseek",
+								"subject_count": "all",
+								"filter_state_seek": [
+									{
+										"filter_same_controller": true,
+										"filter_properties": {
+											"Name": "Milano"
+										}
+									}
+								]
+							}
+						},
+						"then": 1,
+						"else": 2
+					},
+					"src_container": "deck",
+					"is_cost": true
+				},
+				{
+					"name": "add_script",
+					"subject": "my_identity",
+					"end_condition": {
+						"event": [
+							"card_played",
+							"phase_ended"
+						]
+					},
+					"script": {
+						"alterants": {
+							"all": [
+								{
+									"filter_task": "get_property",
+									"filter_property_name": "cost",
+									"filter_state_trigger": [
+										"event",
+										"filter_same_controller"
+									],
+									"alteration": -1
+								}
+							]
+						}
+					}
 				}
 			]
-		}
+		},
+		"_comments": "the next event played (or any card played: the reduction ends) this phase"
 	},
 	"Relentless Assault": {
 		"manual": {
@@ -5147,7 +5840,6 @@
 		}
 	},
 	"Safeguard": {
-		"TODO": "campaign mode not supported",
 		"manual": {
 			"hand": [
 				{
@@ -5156,6 +5848,25 @@
 					"tags": [
 						"hero_action"
 					]
+				},
+				{
+					"name": "mod_tokens",
+					"token_name": "tough",
+					"modification": 1,
+					"subject": "boardseek",
+					"subject_count": "all",
+					"needs_selection": true,
+					"selection_count": 2,
+					"selection_type": "max",
+					"filter_state_seek": [
+						{
+							"filter_group": "group_friendly"
+						}
+					]
+				},
+				{
+					"name": "draw_cards",
+					"amount": 1
 				}
 			]
 		}
@@ -5603,7 +6314,6 @@
 		}
 	},
 	"Sure Gamble": {
-		"TODO": "campaign mode not supported",
 		"manual": {
 			"hand": [
 				{
@@ -5614,10 +6324,37 @@
 					]
 				}
 			]
-		}
+		},
+		"card_played": {
+			"trigger": "self",
+			"all": [
+				{
+					"name": "add_script",
+					"subject": "my_identity",
+					"end_condition": {
+						"event": [
+							"card_played",
+							"phase_ended"
+						]
+					},
+					"script": {
+						"alterants": {
+							"all": [
+								{
+									"filter_task": "get_property",
+									"filter_property_name": "cost",
+									"filter_state_trigger": "filter_same_controller",
+									"alteration": -3
+								}
+							]
+						}
+					}
+				}
+			]
+		},
+		"_comments": "after Sure Gamble resolves (card_played on itself): the next card played"
 	},
 	"Take the Fight to Them": {
-		"TODO": "campaign mode not supported",
 		"manual": {
 			"hand": [
 				{
@@ -5626,12 +6363,64 @@
 					"tags": [
 						"hero_action"
 					]
+				},
+				{
+					"name": "move_card_to_container",
+					"dest_container": "discard_villain",
+					"subject": "index",
+					"subject_index": "top",
+					"src_container": "deck_villain",
+					"subject_count": {
+						"func_name": "get_team_size",
+						"func_params": {
+							"multiplier": 2
+						}
+					},
+					"needs_selection": true,
+					"selection_optional": true,
+					"display_title": "choose the cards to discard",
+					"selection_count": {
+						"func_name": "get_team_size",
+						"func_params": {
+							"multiplier": 2
+						}
+					},
+					"selection_type": "max"
+				},
+				{
+					"name": "move_card_to_container",
+					"dest_container": "deck_villain",
+					"dest_index": "bottom",
+					"subject_exclude": "all_previous",
+					"subject": "index",
+					"subject_index": "top",
+					"src_container": "deck_villain",
+					"subject_count": {
+						"func_name": "get_team_size",
+						"func_params": {
+							"multiplier": 2
+						}
+					},
+					"needs_selection": true,
+					"selection_optional": true,
+					"selection_show_cards_with_zero_value": true,
+					"display_title": "choose the cards to put at the bottom (the others stay on top)",
+					"selection_count": {
+						"func_name": "get_team_size",
+						"func_params": {
+							"multiplier": 2
+						}
+					},
+					"selection_type": "max"
+				},
+				{
+					"name": "draw_cards",
+					"amount": 1
 				}
 			]
 		}
 	},
 	"Targeting Screen": {
-		"TODO": "campaign mode not supported",
 		"manual": {
 			"board": [
 				{
@@ -5640,6 +6429,34 @@
 					"tags": [
 						"hero_action"
 					]
+				},
+				{
+					"name": "exhaust_card",
+					"subject": "self",
+					"is_cost": true
+				},
+				{
+					"name": "remove_threat",
+					"amount": {
+						"if": {
+							"func_name": "count_cards",
+							"func_params": {
+								"subject": "boardseek",
+								"subject_count": "all",
+								"filter_state_seek": [
+									{
+										"filter_same_controller": true,
+										"filter_properties": {
+											"Name": "Milano"
+										}
+									}
+								]
+							}
+						},
+						"then": 3,
+						"else": 2
+					},
+					"subject": "a_scheme"
 				}
 			]
 		}
@@ -6155,7 +6972,6 @@
 		}
 	},
 	"Tried and True": {
-		"TODO": "campaign mode not supported",
 		"manual": {
 			"hand": [
 				{
@@ -6164,12 +6980,37 @@
 					"tags": [
 						"hero_action"
 					]
+				},
+				{
+					"name": "nop",
+					"subject": "a_player"
+				},
+				{
+					"name": "move_card_to_container",
+					"subject": "tutor",
+					"subject_count": "all",
+					"src_container": "discard_previous_subject",
+					"dest_container": "hand_previous_subject",
+					"needs_selection": true,
+					"selection_optional": true,
+					"selection_count": 3,
+					"selection_type": "max",
+					"display_title": "choose up to 3 cards"
+				}
+			]
+		},
+		"card_played": {
+			"trigger": "self",
+			"all": [
+				{
+					"name": "move_card_to_container",
+					"dest_container": "removed_from_game",
+					"subject": "self"
 				}
 			]
 		}
 	},
 	"Triple Threat": {
-		"TODO": "campaign mode not supported",
 		"manual": {
 			"hand": [
 				{
@@ -6178,6 +7019,29 @@
 					"tags": [
 						"hero_action"
 					]
+				},
+				{
+					"name": "ready_card",
+					"subject": "boardseek",
+					"subject_count": "all",
+					"needs_selection": true,
+					"selection_count": 3,
+					"selection_type": "max",
+					"filter_state_seek": [
+						{
+							"filter_group": "group_friendly"
+						}
+					]
+				}
+			]
+		},
+		"card_played": {
+			"trigger": "self",
+			"all": [
+				{
+					"name": "move_card_to_container",
+					"dest_container": "removed_from_game",
+					"subject": "self"
 				}
 			]
 		}
@@ -6738,7 +7602,6 @@
 		}
 	},
 	"Wing It": {
-		"TODO": "campaign mode not supported",
 		"manual": {
 			"hand": [
 				{
@@ -6747,6 +7610,27 @@
 					"tags": [
 						"hero_action"
 					]
+				},
+				{
+					"name": "deal_damage",
+					"amount": 1,
+					"subject": "an_enemy"
+				},
+				{
+					"name": "mod_tokens",
+					"token_name": "confused",
+					"modification": 1,
+					"subject": "previous"
+				},
+				{
+					"name": "mod_tokens",
+					"token_name": "confused",
+					"modification": 1,
+					"subject": "my_hero"
+				},
+				{
+					"name": "draw_cards",
+					"amount": 1
 				}
 			]
 		}

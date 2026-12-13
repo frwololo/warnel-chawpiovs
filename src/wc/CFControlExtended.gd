@@ -828,7 +828,10 @@ func _load_one_card_definition(card_data, box_name:= "core", fanmade = false):
 		var card_pos = text_lc.find(")", teamwork_pos)
 		var startpos = teamwork_pos + needle.length()
 		var teamwork_str = text_lc.substr(startpos, card_pos - startpos )
-		teamwork_str = remove_bbcode(teamwork_str)
+		#the trait as the trait_ properties write it (_split_traits): "nasty
+		#boy" is "nasty_boy" (multi-word traits never matched: Nasty Boys,
+		#Dark Riders, Imperial Guard)
+		teamwork_str = remove_bbcode(teamwork_str).strip_edges().replace(" ", "_")
 		card_data["teamwork_" + teamwork_str] = 1
 		card_data["teamwork"] = 1
 

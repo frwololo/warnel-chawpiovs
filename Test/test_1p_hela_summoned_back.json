@@ -1,0 +1,210 @@
+{
+	"_comments": "Summoned Back (The Mad Titan's Shadow campaign): finds Adam Warlock's nemesis minion (The Magus) in the set aside area and puts it into play engaged with him (Quickstrike: undefended attack, then it discards the top 5 cards of his deck). Surge: Hydra Soldier is revealed",
+	"test_conditions": {
+		"ignore_order": [
+			"discard1",
+			"set_aside"
+		]
+	},
+	"init": {
+		"phase": "VILLAIN_DEAL_ENCOUNTER",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Adam Warlock"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Hela - A1"
+				}
+			],
+			"others": [
+				{
+					"card": "21139a",
+					"host": "Odin's Torment",
+					"inactive_attachment": true,
+					"_comments": "Odin"
+				}
+			],
+			"schemes": [
+				{
+					"card": "Odin's Torment"
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Hydra Mercenary"
+				},			
+				{
+					"card": "Hydra Soldier"
+				},
+				{
+					"card": "Summoned Back"
+				}
+			],
+			"set_aside": [
+				{
+					"card": "The Magus"
+				},
+				{
+					"card": "Universal Church of Truth"
+				},
+				{
+					"card": "Zealot of Truth"
+				},
+				{
+					"card": "Zealot of Truth"
+				},
+				{
+					"card": "Cosmic Inquisition"
+				}
+			],
+			"deck1": [
+				{
+					"card": "For Justice!"
+				},			
+				{
+					"card": "Mockingbird"
+				},
+				{
+					"card": "Strength"
+				},
+				{
+					"card": "Nick Fury"
+				},
+				{
+					"card": "Genius"
+				},
+				{
+					"card": "Karmic Blast"
+				},
+				
+			],
+			"identity1": [
+				{
+					"card": "21031a",
+					"_comments": "Adam Warlock has the same name in alter_ego and hero form, need id"
+				}
+			],
+			"hand1": [
+
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "other",
+			"value": "wait_for_select_menu"
+		},
+		{
+			"type": "select",
+			"value": "cancel",
+			"_comments": "The Magus' Quickstrike: undefended attack"
+		},
+		{
+			"type": "other",
+			"value": "wait_for_player_turn"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Adam Warlock"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Hela - A1"
+				}
+			],
+			"others": [
+				{
+					"card": "21139a",
+					"host": "Odin's Torment",
+					"inactive_attachment": true,
+					"_comments": "Odin"
+				}
+			],
+			"schemes": [
+				{
+					"card": "Odin's Torment"
+				}
+			],
+			"deck_villain": [
+							{
+					"card": "Hydra Mercenary"
+				},
+			],
+			"discard_villain": [
+				{
+					"card": "Summoned Back"
+				}
+			],
+			"set_aside": [
+				{
+					"card": "Universal Church of Truth"
+				},
+				{
+					"card": "Zealot of Truth"
+				},
+				{
+					"card": "Zealot of Truth"
+				},
+				{
+					"card": "Cosmic Inquisition"
+				}
+			],
+			"enemies1": [
+				{
+					"card": "The Magus",
+					"tokens": {
+						"tough": 1
+					}
+				},
+				{
+					"card": "Hydra Soldier"
+				}
+			],
+			"deck1": [
+							{
+					"card": "For Justice!"
+				}
+			],
+			"discard1": [
+				{
+					"card": "Mockingbird"
+				},
+				{
+					"card": "Strength"
+				},
+				{
+					"card": "Nick Fury"
+				},
+				{
+					"card": "Genius"
+				},
+				{
+					"card": "Karmic Blast"
+				}
+			],
+			"identity1": [
+				{
+					"card": "21031a",
+					"tokens": {
+						"damage": 2
+					}
+				}
+			],
+			"hand1": [
+
+			]
+		}
+	}
+}

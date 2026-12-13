@@ -4390,9 +4390,15 @@ func reveal_nemesis (script:ScriptTask) -> int:
 	
 	if (my_nemesis):
 		if put_into_play_only:
+			#engaged with the hero: put into play in their enemies grid.
+			#move_card_to_container has no destination for this (no
+			#dest_container: FAILED, the nemesis stayed where it was)
 			script.set_subjects(my_nemesis)
-			script.script_definition.name="move_card_to_board"
-			retcode = move_card_to_container(script)				
+			var backup = script.script_definition.duplicate()
+			script.script_definition.name = "move_card_to_board"
+			script.script_definition[SP.KEY_GRID_NAME] = "enemies" + str(my_hero_id)
+			retcode = move_card_to_board(script)
+			script.script_definition = backup
 		else:
 			for card in my_nemesis:	
 				gameData.deal_one_encounter_to(my_hero_id, true, card)	

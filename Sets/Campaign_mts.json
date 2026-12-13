@@ -1,0 +1,899 @@
+{
+	"code": "mts",
+	"name": "The Mad Titan's Shadow",
+	"box": "mts",
+	"prohibited_cards": [],
+	"prohibited_modular_sets": [],
+	"log": {
+		"campaign_pool": {
+			"scope": "group",
+			"type": "cards",
+			"label": "Campaign pool"
+		},
+		"tower_damaged": {
+			"scope": "group",
+			"type": "flag",
+			"label": "Avengers Tower has the Damaged trait"
+		},
+		"infinity_stones_completed": {
+			"scope": "group",
+			"type": "flag",
+			"label": "The Infinity Stones (1B) was completed"
+		}
+	},
+	"map": {
+		"layout": "linear",
+		"start": "ebony_maw",
+		"nodes": {
+			"ebony_maw": {
+				"next": "tower_defense"
+			},
+			"tower_defense": {
+				"next": "thanos"
+			},
+			"thanos": {
+				"next": "hela"
+			},
+			"hela": {
+				"next": "loki"
+			},
+			"loki": {
+				"final": true
+			}
+		}
+	},
+	"scenarios": {
+		"ebony_maw": {
+			"scheme_id": "21074",
+			"setup": [
+				{
+					"name": "campaign_set_aside",
+					"cards": [
+						"21180a"
+					]
+				},
+				{
+					"name": "deal_encounter",
+					"immediate_reveal": true,
+					"subject": "tutor",
+					"src_container": "set_aside",
+					"filter_state_tutor": [
+						{
+							"filter_properties": {
+								"code": "21180a"
+							}
+						}
+					],
+					"summary": "Secure the Landing Pad (campaign side scheme) is revealed"
+				},
+				{
+					"name": "campaign_load_cards",
+					"cards": [
+						"21181"
+					],
+					"dest_container": "deck_villain",
+					"summary": "Security Breach is shuffled into the encounter deck"
+				},
+				{
+					"name": "shuffle_container",
+					"dest_container": "deck_villain"
+				}
+			],
+			"victory": [
+				{
+					"name": "if",
+					"condition": {
+						"not": {
+							"card_in_play": "21180a"
+						}
+					},
+					"then": [
+						{
+							"name": "campaign_log",
+							"op": "add",
+							"key": "campaign_pool",
+							"value": "21180b",
+							"_comments": "Secure the Landing Pad was defeated: Cosmo"
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"not": {
+							"main_scheme_stage": "1B"
+						}
+					},
+					"then": [
+						{
+							"name": "campaign_log",
+							"op": "add",
+							"key": "campaign_pool",
+							"value": "21181",
+							"_comments": "Attack on Knowhere (1B) was completed: Security Breach"
+						}
+					]
+				}
+			]
+		},
+		"tower_defense": {
+			"scheme_id": "21098",
+			"setup": [
+				{
+					"name": "campaign_set_aside",
+					"cards": [
+						"21182a"
+					]
+				},
+				{
+					"name": "deal_encounter",
+					"immediate_reveal": true,
+					"subject": "tutor",
+					"src_container": "set_aside",
+					"filter_state_tutor": [
+						{
+							"filter_properties": {
+								"code": "21182a"
+							}
+						}
+					],
+					"summary": "Save the Shawarma Place (campaign side scheme) is revealed"
+				},
+				{
+					"name": "if",
+					"condition": {
+						"campaign_has_card": "21181",
+						"key": "campaign_pool"
+					},
+					"then": [
+						{
+							"name": "campaign_load_cards",
+							"cards": [
+								"21181"
+							],
+							"dest_container": "deck_villain",
+							"summary": "Security Breach (campaign pool) is shuffled into the encounter deck"
+						}
+					]
+				},
+				{
+					"name": "shuffle_container",
+					"dest_container": "deck_villain"
+				}
+			],
+			"expert_setup": [
+				{
+					"name": "if",
+					"condition": {
+						"campaign_value": "heal_acceleration",
+						"comparison": "ge",
+						"value": 1
+					},
+					"then": [
+						{
+							"name": "mod_tokens",
+							"token_name": "acceleration",
+							"subject": "main_scheme",
+							"modification": {
+								"campaign_value": "heal_acceleration"
+							},
+							"summary": "Expert campaign: {value:heal_acceleration} acceleration token(s) on the main scheme for the heroes healed before this scenario"
+						}
+					]
+				}
+			],
+			"victory": [
+				{
+					"name": "if",
+					"condition": {
+						"not": {
+							"card_in_play": "21182a"
+						}
+					},
+					"then": [
+						{
+							"name": "campaign_log",
+							"op": "add",
+							"key": "campaign_pool",
+							"value": "21183",
+							"_comments": "Save the Shawarma Place was defeated: Shawarma"
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"collect": {
+							"from": "cards",
+							"containers": [
+								"victory_display"
+							],
+							"filter_properties": {
+								"Name": "Black Swan"
+							}
+						},
+						"comparison": "eq",
+						"value": 0
+					},
+					"then": [
+						{
+							"name": "campaign_log",
+							"op": "add",
+							"key": "campaign_pool",
+							"value": "21182b",
+							"_comments": "Black Swan is not in the victory display"
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"collect": {
+							"from": "cards",
+							"containers": [
+								"board"
+							],
+							"filter_properties": {
+								"type_code": "environment",
+								"trait_damaged": 1
+							}
+						},
+						"comparison": "ge",
+						"value": 1
+					},
+					"then": [
+						{
+							"name": "campaign_log",
+							"op": "set",
+							"key": "tower_damaged",
+							"value": true
+						}
+					]
+				}
+			]
+		},
+		"thanos": {
+			"scheme_id": "21114",
+			"setup": [
+				{
+					"name": "campaign_set_aside",
+					"cards": [
+						"21184a"
+					]
+				},
+				{
+					"name": "deal_encounter",
+					"immediate_reveal": true,
+					"subject": "tutor",
+					"src_container": "set_aside",
+					"filter_state_tutor": [
+						{
+							"filter_properties": {
+								"code": "21184a"
+							}
+						}
+					],
+					"summary": "Hack Sanctuary's Computer (campaign side scheme) is revealed"
+				},
+				{
+					"name": "if",
+					"condition": {
+						"campaign_has_card": "21180b",
+						"key": "campaign_pool"
+					},
+					"then": [
+						{
+							"name": "campaign_set_aside",
+							"cards": [
+								"21180b"
+							]
+						},
+						{
+							"name": "move_card_to_board",
+							"subject": "tutor",
+							"src_container": "set_aside",
+							"filter_state_tutor": [
+								{
+									"filter_properties": {
+										"code": "21180b"
+									}
+								}
+							],
+							"grid_name": "allies_first_player",
+							"summary": "Cosmo (campaign pool) enters play under the first player's control"
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"campaign_has_card": "21181",
+						"key": "campaign_pool"
+					},
+					"then": [
+						{
+							"name": "campaign_load_cards",
+							"cards": [
+								"21181"
+							],
+							"dest_container": "deck_villain",
+							"summary": "Security Breach (campaign pool) is shuffled into the encounter deck"
+						}
+					]
+				},
+				{
+					"name": "shuffle_container",
+					"dest_container": "deck_villain"
+				},
+				{
+					"name": "if",
+					"condition": {
+						"campaign_has_card": "21183",
+						"key": "campaign_pool"
+					},
+					"then": [
+						{
+							"name": "for_each_player",
+							"tasks": [
+								{
+									"name": "campaign_load_cards",
+									"cards": [
+										"21183"
+									],
+									"dest_container": "deck{hero_id}",
+									"summary": "{hero} shuffles 1 Shawarma into their deck"
+								},
+								{
+									"name": "shuffle_container",
+									"dest_container": "deck{hero_id}"
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"campaign_has_card": "21182b",
+						"key": "campaign_pool"
+					},
+					"then": [
+						{
+							"name": "campaign_set_aside",
+							"cards": [
+								"21182b"
+							]
+						},
+						{
+							"name": "move_card_to_board",
+							"subject": "tutor",
+							"src_container": "set_aside",
+							"filter_state_tutor": [
+								{
+									"filter_properties": {
+										"code": "21182b"
+									}
+								}
+							],
+							"grid_name": "enemies_first_player",
+							"summary": "Black Swan (campaign pool) enters play engaged with the first player"
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"campaign_value": "tower_damaged",
+						"comparison": "ge",
+						"value": 1
+					},
+					"then": [
+						{
+							"name": "deal_damage",
+							"amount": 3,
+							"subject": "boardseek",
+							"subject_count": "all",
+							"filter_state_seek": [
+								{
+									"filter_group": "group_identities"
+								}
+							],
+							"summary": "Avengers Tower was Damaged: 3 damage to each identity"
+						}
+					]
+				}
+			],
+			"expert_setup": [
+				{
+					"name": "if",
+					"condition": {
+						"campaign_value": "heal_acceleration",
+						"comparison": "ge",
+						"value": 1
+					},
+					"then": [
+						{
+							"name": "mod_tokens",
+							"token_name": "acceleration",
+							"subject": "main_scheme",
+							"modification": {
+								"campaign_value": "heal_acceleration"
+							},
+							"summary": "Expert campaign: {value:heal_acceleration} acceleration token(s) on the main scheme for the heroes healed before this scenario"
+						}
+					]
+				}
+			],
+			"victory": [
+				{
+					"name": "if",
+					"condition": {
+						"collect": {
+							"from": "cards",
+							"containers": [
+								"victory_display"
+							],
+							"filter_properties": {
+								"Name": "Defensive Protocols"
+							}
+						},
+						"comparison": "eq",
+						"value": 0
+					},
+					"then": [
+						{
+							"name": "campaign_log",
+							"op": "add",
+							"key": "campaign_pool",
+							"value": "21185",
+							"_comments": "Defensive Protocols is not in the victory display: System Shock"
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"not": {
+							"main_scheme_stage": "1B"
+						}
+					},
+					"then": [
+						{
+							"name": "campaign_log",
+							"op": "set",
+							"key": "infinity_stones_completed",
+							"value": true
+						}
+					]
+				}
+			]
+		},
+		"hela": {
+			"scheme_id": "21138",
+			"setup": [
+				{
+					"name": "campaign_set_aside",
+					"cards": [
+						"21186a"
+					]
+				},
+				{
+					"name": "deal_encounter",
+					"immediate_reveal": true,
+					"subject": "tutor",
+					"src_container": "set_aside",
+					"filter_state_tutor": [
+						{
+							"filter_properties": {
+								"code": "21186a"
+							}
+						}
+					],
+					"summary": "Find the Norn Stones (campaign side scheme) is revealed"
+				},
+				{
+					"name": "campaign_load_cards",
+					"cards": [
+						"21188"
+					],
+					"dest_container": "deck_villain",
+					"summary": "Summoned Back is shuffled into the encounter deck"
+				},
+				{
+					"name": "for_each_player",
+					"tasks": [
+						{
+							"name": "campaign_set_aside",
+							"cards": [
+								"21187a",
+								"21187b"
+							]
+						}
+					],
+					"_comments": "a Norn Stone per player, for Find the Norn Stones"
+				},
+				{
+					"name": "shuffle_container",
+					"dest_container": "deck_villain"
+				},
+				{
+					"name": "if",
+					"condition": {
+						"campaign_has_card": "21183",
+						"key": "campaign_pool"
+					},
+					"then": [
+						{
+							"name": "for_each_player",
+							"tasks": [
+								{
+									"name": "campaign_load_cards",
+									"cards": [
+										"21183"
+									],
+									"dest_container": "deck{hero_id}",
+									"summary": "{hero} shuffles 1 Shawarma into their deck"
+								},
+								{
+									"name": "shuffle_container",
+									"dest_container": "deck{hero_id}"
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"campaign_has_card": "21185",
+						"key": "campaign_pool"
+					},
+					"then": [
+						{
+							"name": "for_each_player",
+							"tasks": [
+								{
+									"name": "campaign_load_cards",
+									"cards": [
+										"21185"
+									],
+									"dest_container": "deck{hero_id}",
+									"summary": "{hero} shuffles 1 System Shock into their deck"
+								},
+								{
+									"name": "shuffle_container",
+									"dest_container": "deck{hero_id}"
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"campaign_value": "infinity_stones_completed",
+						"comparison": "ge",
+						"value": 1
+					},
+					"then": [
+						{
+							"name": "for_each_player",
+							"tasks": [
+								{
+									"name": "move_card_to_container",
+									"subject": "tutor",
+									"sort_by": "random",
+									"subject_count": "per_tutor",
+									"per_tutor": {
+										"subject": "tutor",
+										"subject_count": "all",
+										"src_container": "deck{hero_id}",
+										"divider": 2
+									},
+									"src_container": "deck{hero_id}",
+									"dest_container": "discard{hero_id}",
+									"summary": "{hero} discards the top half of their deck (The Infinity Stones 1B was completed)",
+									"_comments": "the deck is shuffled at setup: a random half is the top half"
+								}
+							]
+						}
+					]
+				}
+			],
+			"expert_setup": [
+				{
+					"name": "if",
+					"condition": {
+						"campaign_value": "heal_acceleration",
+						"comparison": "ge",
+						"value": 1
+					},
+					"then": [
+						{
+							"name": "mod_tokens",
+							"token_name": "acceleration",
+							"subject": "main_scheme",
+							"modification": {
+								"campaign_value": "heal_acceleration"
+							},
+							"summary": "Expert campaign: {value:heal_acceleration} acceleration token(s) on the main scheme for the heroes healed before this scenario"
+						}
+					]
+				}
+			],
+			"victory": [
+				{
+					"name": "if",
+					"condition": {
+						"not": {
+							"card_in_play": "21186a"
+						}
+					},
+					"then": [
+						{
+							"name": "campaign_log",
+							"op": "add",
+							"key": "campaign_pool",
+							"value": "21187a",
+							"_comments": "Find the Norn Stones was defeated: Norn Stone"
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"collect": {
+							"from": "cards",
+							"containers": [
+								"victory_display"
+							],
+							"filter_properties": {
+								"Name": "Retrieve Odin's Armor"
+							}
+						},
+						"comparison": "ge",
+						"value": 1
+					},
+					"then": [
+						{
+							"name": "campaign_log",
+							"op": "add",
+							"key": "campaign_pool",
+							"value": "21139b",
+							"_comments": "Retrieve Odin's Armor is in the victory display: Odin"
+						}
+					]
+				}
+			]
+		},
+		"loki": {
+			"scheme_id": "21165",
+			"setup": [
+				{
+					"name": "campaign_set_aside",
+					"cards": [
+						"21189a"
+					]
+				},
+				{
+					"name": "deal_encounter",
+					"immediate_reveal": true,
+					"subject": "tutor",
+					"src_container": "set_aside",
+					"filter_state_tutor": [
+						{
+							"filter_properties": {
+								"code": "21189a"
+							}
+						}
+					],
+					"summary": "Open the Dungeons (campaign side scheme) is revealed"
+				},
+				{
+					"name": "campaign_load_cards",
+					"cards": [
+						"21188"
+					],
+					"dest_container": "deck_villain",
+					"summary": "Summoned Back is shuffled into the encounter deck"
+				},
+				{
+					"name": "campaign_set_aside",
+					"cards": [
+						"21190",
+						"21191",
+						"21192",
+						"21193"
+					],
+					"_comments": "the Captive allies Open the Dungeons frees"
+				},
+				{
+					"name": "shuffle_container",
+					"dest_container": "deck_villain"
+				},
+				{
+					"name": "if",
+					"condition": {
+						"campaign_has_card": "21183",
+						"key": "campaign_pool"
+					},
+					"then": [
+						{
+							"name": "for_each_player",
+							"tasks": [
+								{
+									"name": "campaign_load_cards",
+									"cards": [
+										"21183"
+									],
+									"dest_container": "deck{hero_id}",
+									"summary": "{hero} shuffles 1 Shawarma into their deck"
+								},
+								{
+									"name": "shuffle_container",
+									"dest_container": "deck{hero_id}"
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"campaign_has_card": "21185",
+						"key": "campaign_pool"
+					},
+					"then": [
+						{
+							"name": "for_each_player",
+							"tasks": [
+								{
+									"name": "campaign_load_cards",
+									"cards": [
+										"21185"
+									],
+									"dest_container": "deck{hero_id}",
+									"summary": "{hero} shuffles 1 System Shock into their deck"
+								},
+								{
+									"name": "shuffle_container",
+									"dest_container": "deck{hero_id}"
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"campaign_value": "infinity_stones_completed",
+						"comparison": "ge",
+						"value": 1
+					},
+					"then": [
+						{
+							"name": "for_each_player",
+							"tasks": [
+								{
+									"name": "move_card_to_container",
+									"subject": "tutor",
+									"sort_by": "random",
+									"subject_count": "per_tutor",
+									"per_tutor": {
+										"subject": "tutor",
+										"subject_count": "all",
+										"src_container": "deck{hero_id}",
+										"divider": 2
+									},
+									"src_container": "deck{hero_id}",
+									"dest_container": "discard{hero_id}",
+									"summary": "{hero} discards the top half of their deck (The Infinity Stones 1B was completed)",
+									"_comments": "the deck is shuffled at setup: a random half is the top half"
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"campaign_has_card": "21187a",
+						"key": "campaign_pool"
+					},
+					"then": [
+						{
+							"name": "for_each_player",
+							"as_player": true,
+							"tasks": [
+								{
+									"name": "campaign_set_aside",
+									"cards": [
+										"21187a"
+									]
+								},
+								{
+									"name": "move_card_to_board",
+									"subject": "tutor",
+									"src_container": "set_aside",
+									"filter_state_tutor": [
+										{
+											"filter_properties": {
+												"code": "21187a"
+											}
+										}
+									],
+									"grid_name": "upgrade_support{hero_id}",
+									"summary": "{hero} puts a Norn Stone (campaign pool) into play"
+								}
+							],
+							"_comments": "as_player: one script per player, each tutor finds a Norn Stone left in set_aside. TODO the Norn Stones belong to the villain (set aside cards)"
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"campaign_has_card": "21139b",
+						"key": "campaign_pool"
+					},
+					"then": [
+						{
+							"name": "campaign_set_aside",
+							"cards": [
+								"21139b"
+							]
+						},
+						{
+							"name": "move_card_to_board",
+							"subject": "tutor",
+							"src_container": "set_aside",
+							"filter_state_tutor": [
+								{
+									"filter_properties": {
+										"code": "21139b"
+									}
+								}
+							],
+							"grid_name": "allies_first_player",
+							"summary": "Odin (campaign pool) enters play on his King side"
+						}
+					]
+				}
+			],
+			"expert_setup": [
+				{
+					"name": "if",
+					"condition": {
+						"campaign_value": "heal_acceleration",
+						"comparison": "ge",
+						"value": 1
+					},
+					"then": [
+						{
+							"name": "mod_tokens",
+							"token_name": "acceleration",
+							"subject": "main_scheme",
+							"modification": {
+								"campaign_value": "heal_acceleration"
+							},
+							"summary": "Expert campaign: {value:heal_acceleration} acceleration token(s) on the main scheme for the heroes healed before this scenario"
+						}
+					]
+				},
+				{
+					"name": "nop",
+					"summary": "Expert campaign: if you lose this game, Loki takes over the universe and you lose the campaign"
+				}
+			],
+			"victory": []
+		}
+	},
+	"steps": {},
+	"expert": {
+		"heal": {
+			"acceleration": 1,
+			"text": "Heal to full: 1 acceleration token is placed on the main scheme at the next scenario's setup"
+		},
+		"lose_on_final_defeat": true
+	}
+}

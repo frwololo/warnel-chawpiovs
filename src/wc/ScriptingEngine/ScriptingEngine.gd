@@ -1099,21 +1099,25 @@ func campaign_load_cards(script: ScriptTask) -> int:
 	var dest = script.get_property(SP.KEY_DEST_CONTAINER, "")
 	if !dest or !cfc.NMAP.has(dest):
 		return CFConst.ReturnCode.FAILED
+	#the cards belong to the pile's owner (a player's deck: Shawarma, The Mad
+	#Titan's Shadow), unless "owner_hero_id" says otherwise
 	var card_data = []
 	for card_id in cards:
-		card_data.append({"card": str(card_id), "owner_hero_id": 0})
+		var one_card = {"card": str(card_id)}
+		if script.get_property("owner_hero_id", null) != null:
+			one_card["owner_hero_id"] = int(script.get_property("owner_hero_id", 0))
+		card_data.append(one_card)
 	cfc.NMAP.board.load_cards_to_pile(card_data, dest)
 	return retcode
 
-#reveals an encounter card at campaign setup (the first player's), found when
-#the task runs, not when the script starts: a card the campaign adds is
-#not there yet when the setup script starts (a "tutor" subject finds
-#nothing)
-# - "cards": [ids]: put into set_aside first (the campaign side schemes)
+#reveals an encounter card at campaign setup (the first player's), with
+#additional threat (Pincer Maneuver, The Galaxy's Most Wanted: 3 minus the
+#evasion counters recorded). Other campaign cards are set aside before the
+#game ("campaign_set_aside", ScenarioDeckData) and revealed with
+#deal_encounter
 # - "card_name": a card of that name in "src_container" (pile names,
 #   default the encounter deck and its discard pile)
 # - "extra_threat": threat placed on it when it enters play, after its own
-#   (Pincer Maneuver: 3 minus the evasion counters recorded)
 func campaign_reveal(script: ScriptTask) -> int:
 	var retcode = CFConst.ReturnCode.CHANGED
 	if costs_dry_run():
@@ -1121,14 +1125,6 @@ func campaign_reveal(script: ScriptTask) -> int:
 	if !gameData.campaign or !gameData.scenario.get_scenario_option("campaign"):
 		return retcode
 	var cards = []
-	var card_ids = script.get_property("cards", [])
-	if typeof(card_ids) == TYPE_ARRAY and card_ids:
-		var card_data = []
-		for card_id in card_ids:
-			card_data.append({"card": str(card_id), "owner_hero_id": 0})
-		var loaded = cfc.NMAP.board.load_cards_to_pile(card_data, "set_aside")
-		if typeof(loaded) == TYPE_ARRAY:
-			cards += loaded
 	var card_name = str(script.get_property("card_name", ""))
 	if card_name:
 		var containers = script.get_property(SP.KEY_SRC_CONTAINER, ["deck_villain", "discard_villain"])

@@ -177,6 +177,8 @@ static func game_ended(state, node_id: String, result: String, log_file := "", p
 		#Victory steps)
 		if state.expert_campaign:
 			_record_hit_points(state)
+			#the acceleration tokens paid for healing were placed at setup
+			state.clear_heal_acceleration()
 	var script_name = "victory" if result == "victory" else "defeat"
 	var tasks = CampaignData.get_node_script(state.campaign_id, node_id, script_name, state.expert_campaign)
 	run_tasks(state, tasks, node_id)

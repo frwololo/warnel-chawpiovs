@@ -300,6 +300,9 @@ func _show_heal(state):
 		var price = state.get_heal_price(i)
 		if price:
 			button.text += " (" + str(price["price"]) + " " + str(price["currency"]) + ")"
+		var acceleration = int(CampaignData.get_expert(state.campaign_id).get("heal", {}).get("acceleration", 0))
+		if acceleration:
+			button.text += " (+" + str(acceleration) + " ACCELERATION)"
 		button.hint_tooltip = heal_text
 		button.rect_min_size = Vector2(250, 50)
 		button.connect("pressed", self, "_on_heal_pressed", [i])

@@ -534,9 +534,10 @@ func confirm(
 	# references when calling CFUtils from SP
 	if script.get("is_optional_" + type):
 		cfc.game_paused = true
-		gameData._acquire_user_input_lock(owner.get_controller_player_network_id())
+		var deciding_network_id = _confirm_network_id(owner, script)
+		gameData._acquire_user_input_lock(deciding_network_id)
 		var my_network_id = cfc.get_network_unique_id()
-		var is_master:bool =  (owner.get_controller_player_network_id() == my_network_id)
+		var is_master:bool =  (deciding_network_id == my_network_id)
 		var confirm = _OPTIONAL_CONFIRM_SCENE.instance()
 
 #Showing this menu here has led to weird side effects such as non trigger of some ability, need to dig
@@ -556,11 +557,34 @@ func confirm(
 		confirm.hide()
 		cfc.remove_modal_menu(confirm)
 		confirm.queue_free()
-		if is_instance_valid(owner):
-			gameData._release_user_input_lock(owner.get_controller_player_network_id())
+		gameData._release_user_input_lock(deciding_network_id)
 		cfc.game_paused = false
 	cfc.remove_ongoing_process(owner, "confirm")	
 	return(is_accepted)
+
+#the network id of the player who answers an optional confirmation: the
+#hero UserInteractionAuthority allowed to make the decision (CardTemplate
+#passes it as announcer_data.interacting_hero), else the card's controller.
+#An encounter card (Thanos's Helmet, Head of Steam...) has no controller
+#(hero 0, network id 0): nobody was master, the Yes/No buttons were disabled
+#for everyone (the test suite answers with force_select_by_title, which
+#doesn't check the buttons)
+func _confirm_network_id(owner, script: Dictionary) -> int:
+	var interacting_hero = 0
+	var announcer_data = script.get("announcer_data", {})
+	if typeof(announcer_data) == TYPE_DICTIONARY:
+		interacting_hero = int(announcer_data.get("interacting_hero", 0))
+	if !interacting_hero and is_instance_valid(owner) and owner.has_method("get_controller_hero_id"):
+		interacting_hero = owner.get_controller_hero_id()
+	if interacting_hero <= 0:
+		#an encounter card's ability without an authorized hero: the
+		#hero currently playing (first player outside of player turns)
+		var playing = gameData.get_currently_playing_hero_ids()
+		interacting_hero = playing[0] if playing else gameData.first_player_hero_id()
+	var player_data = gameData.get_hero_owner(interacting_hero)
+	if !player_data:
+		return 0
+	return player_data.get_network_id()
 	
 func select_card(
 		card_list: Array, 

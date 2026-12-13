@@ -76,11 +76,13 @@ static func available_campaigns() -> Array:
 		if cfc.is_adventure_mode() and !boxes.has(str(CampaignData.get_campaign(code).get("box", ""))):
 			continue
 		var first_scheme = CampaignData.get_node_scheme_id(code, CampaignData.get_start_node(code))
-		sorted.append([str(first_scheme), code])
+		#strings: Array.sort() can't compare arrays ([scheme, code] pairs
+		#came out in any order)
+		sorted.append(str(first_scheme) + "|" + str(code))
 	sorted.sort()
 	var result = []
 	for entry in sorted:
-		result.append(entry[1])
+		result.append(entry.split("|", true, 1)[1])
 	return result
 
 func _build_campaign_list():

@@ -546,6 +546,7 @@ func load_from_dict(_scenario:Dictionary):
 	set_aside_index = {}
 	encounter_deck = []
 	get_encounter_deck()
+	_add_campaign_set_aside()
 	_load_extra_rules_from_encounters()
 	setup_grid()
 	gameData.theGameObserver.setup(self)	
@@ -565,6 +566,21 @@ func _add_campaign_setup():
 	tasks = campaign_steps.expand_setup_tasks(gameData.campaign, tasks, 0, {"expert_mode": get_scenario_option("expert_mode")})
 	#what they do, told at the start of the game (Board)
 	set_scenario_option("campaign_setup_summary", campaign_steps.setup_summaries(tasks))
+	#the cards the campaign adds to the scenario, set aside before the game
+	#(_add_campaign_set_aside): {"name": "campaign_set_aside", "cards": [ids]}
+	#"tasks", resolved with the others ("if", "for_each_player"). The setup
+	#tasks then find them in set_aside with the usual tasks (a "tutor" finds
+	#the cards there when the setup script starts)
+	_campaign_set_aside = []
+	var game_tasks = []
+	for task in tasks:
+		if str(task.get("name", "")) == "campaign_set_aside":
+			var cards = task.get("cards", [])
+			if typeof(cards) == TYPE_ARRAY:
+				_campaign_set_aside += cards
+		else:
+			game_tasks.append(task)
+	tasks = game_tasks
 	if !tasks:
 		return
 	if !scenario_data.has("extra_rules"):
@@ -585,6 +601,21 @@ func _add_campaign_setup():
 		scenario_data["extra_rules"].append({"campaign_setup": {"all": common}})
 	for player in per_player:
 		scenario_data["extra_rules"].append({"campaign_setup_player" + str(player): {"all": per_player[player]}})
+
+#the campaign's cards, in the set aside area at the start of the game
+#(_add_campaign_setup). They belong to the villain: player cards for a
+#player's deck are loaded there instead (campaign_load_cards)
+var _campaign_set_aside := []
+
+func _add_campaign_set_aside():
+	for card in _campaign_set_aside:
+		var card_id = cfc.get_corrected_card_id(str(card))
+		var card_data = cfc.get_card_by_id(card_id) if card_id else null
+		if !card_data:
+			cfc.LOG("campaign: unknown set aside card " + str(card))
+			continue
+		add_to_set_aside(card_data)
+	_campaign_set_aside = []
 
 func set_scenario_option(key, value):
 	scenario_options[key] = value

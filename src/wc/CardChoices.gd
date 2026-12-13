@@ -12,6 +12,7 @@ onready var menu = get_node("%MenuItems")
 onready var title_label = get_node("%Title")
 var items:= []
 var text_to_id:= {}
+var id_to_button:= {}
 var title = "test title"
 var has_been_centered = false
 
@@ -60,6 +61,7 @@ func _ready():
 		button.connect("mouse_entered", self, "_mouse_entered", [button])
 		button.text = item.display_text	
 		text_to_id[item.display_text.to_lower()] = i
+		id_to_button[i] = button
 		if item.code == "cancel":
 			button.icon = gamepadHandler.get_icon_for_action("ui_cancel")
 			text_to_id[item.display_text.to_lower()] = 0	
@@ -134,6 +136,11 @@ func select_by_title(keyword):
 	id_selected = id
 	
 	if id_selected > 0:
+		var button  = id_to_button.get(id_selected, null)
+		#this handles the case where TestSuite clicked on a disabled button
+		if button and button.disabled:
+			var _error = 1
+			return
 		selected_key = items[id_selected-1].code
 	
 	if is_valid_entry:

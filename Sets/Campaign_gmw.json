@@ -77,9 +77,22 @@
 					},
 					"then": [
 						{
-							"name": "campaign_reveal",
+							"name": "campaign_set_aside",
 							"cards": [
 								"16178a"
+							]
+						},
+						{
+							"name": "deal_encounter",
+							"immediate_reveal": true,
+							"subject": "tutor",
+							"src_container": "set_aside",
+							"filter_state_tutor": [
+								{
+									"filter_properties": {
+										"code": "16178a"
+									}
+								}
 							],
 							"summary": "Badoon Blitz (campaign side scheme) is revealed",
 							"_comments": "the campaign side scheme, revealed"
@@ -93,9 +106,22 @@
 					},
 					"then": [
 						{
-							"name": "campaign_reveal",
+							"name": "campaign_set_aside",
 							"cards": [
 								"16178b"
+							]
+						},
+						{
+							"name": "deal_encounter",
+							"immediate_reveal": true,
+							"subject": "tutor",
+							"src_container": "set_aside",
+							"filter_state_tutor": [
+								{
+									"filter_properties": {
+										"code": "16178b"
+									}
+								}
 							],
 							"summary": "Badoon Blitz (campaign side scheme) is revealed",
 							"_comments": "the campaign side scheme, revealed"
@@ -252,9 +278,22 @@
 					},
 					"then": [
 						{
-							"name": "campaign_reveal",
+							"name": "campaign_set_aside",
 							"cards": [
 								"16179a"
+							]
+						},
+						{
+							"name": "deal_encounter",
+							"immediate_reveal": true,
+							"subject": "tutor",
+							"src_container": "set_aside",
+							"filter_state_tutor": [
+								{
+									"filter_properties": {
+										"code": "16179a"
+									}
+								}
 							],
 							"summary": "Gallery of Splendor (campaign side scheme) is revealed",
 							"_comments": "the campaign side scheme, revealed"
@@ -268,9 +307,22 @@
 					},
 					"then": [
 						{
-							"name": "campaign_reveal",
+							"name": "campaign_set_aside",
 							"cards": [
 								"16179b"
+							]
+						},
+						{
+							"name": "deal_encounter",
+							"immediate_reveal": true,
+							"subject": "tutor",
+							"src_container": "set_aside",
+							"filter_state_tutor": [
+								{
+									"filter_properties": {
+										"code": "16179b"
+									}
+								}
 							],
 							"summary": "Gallery of Splendor (campaign side scheme) is revealed",
 							"_comments": "the campaign side scheme, revealed"
@@ -449,9 +501,22 @@
 					},
 					"then": [
 						{
-							"name": "campaign_reveal",
+							"name": "campaign_set_aside",
 							"cards": [
 								"16180a"
+							]
+						},
+						{
+							"name": "deal_encounter",
+							"immediate_reveal": true,
+							"subject": "tutor",
+							"src_container": "set_aside",
+							"filter_state_tutor": [
+								{
+									"filter_properties": {
+										"code": "16180a"
+									}
+								}
 							],
 							"summary": "\"There is No Escape\" (campaign side scheme) is revealed",
 							"_comments": "the campaign side scheme, revealed"
@@ -465,9 +530,22 @@
 					},
 					"then": [
 						{
-							"name": "campaign_reveal",
+							"name": "campaign_set_aside",
 							"cards": [
 								"16180b"
+							]
+						},
+						{
+							"name": "deal_encounter",
+							"immediate_reveal": true,
+							"subject": "tutor",
+							"src_container": "set_aside",
+							"filter_state_tutor": [
+								{
+									"filter_properties": {
+										"code": "16180b"
+									}
+								}
 							],
 							"summary": "\"There is No Escape\" (campaign side scheme) is revealed",
 							"_comments": "the campaign side scheme, revealed"
@@ -657,9 +735,22 @@
 					},
 					"then": [
 						{
-							"name": "campaign_reveal",
+							"name": "campaign_set_aside",
 							"cards": [
 								"16181a"
+							]
+						},
+						{
+							"name": "deal_encounter",
+							"immediate_reveal": true,
+							"subject": "tutor",
+							"src_container": "set_aside",
+							"filter_state_tutor": [
+								{
+									"filter_properties": {
+										"code": "16181a"
+									}
+								}
 							],
 							"summary": "Guerrilla Tactics (campaign side scheme) is revealed",
 							"_comments": "the campaign side scheme, revealed"
@@ -673,9 +764,22 @@
 					},
 					"then": [
 						{
-							"name": "campaign_reveal",
+							"name": "campaign_set_aside",
 							"cards": [
 								"16181b"
+							]
+						},
+						{
+							"name": "deal_encounter",
+							"immediate_reveal": true,
+							"subject": "tutor",
+							"src_container": "set_aside",
+							"filter_state_tutor": [
+								{
+									"filter_properties": {
+										"code": "16181b"
+									}
+								}
 							],
 							"summary": "Guerrilla Tactics (campaign side scheme) is revealed",
 							"_comments": "the campaign side scheme, revealed"
@@ -986,9 +1090,22 @@
 							},
 							"then": [
 								{
-									"name": "campaign_reveal",
+									"name": "campaign_set_aside",
 									"cards": [
 										"16182a"
+									]
+								},
+								{
+									"name": "deal_encounter",
+									"immediate_reveal": true,
+									"subject": "tutor",
+									"src_container": "set_aside",
+									"filter_state_tutor": [
+										{
+											"filter_properties": {
+												"code": "16182a"
+											}
+										}
 									],
 									"summary": "Kree Supremacy (campaign side scheme) is revealed",
 									"_comments": "the campaign side scheme, revealed"
@@ -1002,9 +1119,22 @@
 							},
 							"then": [
 								{
-									"name": "campaign_reveal",
+									"name": "campaign_set_aside",
 									"cards": [
 										"16182b"
+									]
+								},
+								{
+									"name": "deal_encounter",
+									"immediate_reveal": true,
+									"subject": "tutor",
+									"src_container": "set_aside",
+									"filter_state_tutor": [
+										{
+											"filter_properties": {
+												"code": "16182b"
+											}
+										}
 									],
 									"summary": "Kree Supremacy (campaign side scheme) is revealed",
 									"_comments": "the campaign side scheme, revealed"

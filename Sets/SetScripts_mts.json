@@ -2393,10 +2393,89 @@
 		}
 	},
 	"Fandral": {
-		"TODO": "campaign mode unsupported"
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "bypass_crisis",
+					"trigger": "self",
+					"alteration": 1
+				}
+			]
+		},
+		"_comments": "ignores crisis icons when he thwarts (only for his basic THW on the card)"
 	},
 	"Find the Norn Stones": {
-		"TODO": "campaign mode unsupported"
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "cannot_remove_threat",
+					"trigger": "self",
+					"alteration": {
+						"if": {
+							"func_name": "count_cards",
+							"func_params": {
+								"subject": "boardseek",
+								"filter_state_seek": [
+									{
+										"filter_properties": {
+											"type_code": "villain",
+											"trait_wounded": 1
+										}
+									}
+								]
+							}
+						},
+						"then": 0,
+						"else": 1
+					}
+				}
+			]
+		},
+		"interrupt_card_dies": {
+			"trigger": "self",
+			"all": [
+				{
+					"name": "prevent",
+					"subject": "interrupted_event"
+				},
+				{
+					"name": "sequence",
+					"sequence_ability": "do_norn_stones",
+					"subject": "self"
+				},
+				{
+					"name": "flip_doublesided_card",
+					"subject": "self"
+				}
+			]
+		},
+		"do_norn_stones": {
+			"all": {
+				"_rules": {
+					"for_each_player": true,
+					"forced": true
+				},
+				"Put a Norn Stone into play": [
+					{
+						"name": "move_card_to_board",
+						"subject": "tutor",
+						"src_container": "set_aside",
+						"grid_name": "upgrade_support_my_hero",
+						"filter_state_tutor": [
+							{
+								"filter_properties": {
+									"code": "21187a"
+								}
+							}
+						],
+						"_comments": "the Norn Stones are set aside at setup (Campaign_mts.json). TODO they belong to the villain"
+					}
+				]
+			}
+		},
+		"_comments": "When Defeated: each player puts a Norn Stone into play on its setup side. Flip this card over (Retrieve Odin's Armor)"
 	},
 	"Fireball": {
 		"_surge": {},
@@ -2793,7 +2872,48 @@
 		}
 	},
 	"Hack Sanctuary's Computer": {
-		"TODO": "campaign mode unsupported"
+		"interrupt_card_dies": {
+			"trigger": "self",
+			"all": [
+				{
+					"name": "prevent",
+					"subject": "interrupted_event"
+				},
+				{
+					"name": "sequence",
+					"sequence_ability": "do_search",
+					"subject": "self"
+				},
+				{
+					"name": "flip_doublesided_card",
+					"subject": "self"
+				}
+			]
+		},
+		"do_search": {
+			"all": {
+				"_rules": {
+					"for_each_player": true,
+					"forced": true
+				},
+				"Search your deck and discard pile for 1 card": [
+					{
+						"name": "move_card_to_container",
+						"subject": "tutor_and_choose",
+						"src_container": [
+							"deck_my_hero",
+							"discard_my_hero"
+						],
+						"dest_container": "hand_my_hero"
+					},
+					{
+						"name": "shuffle_container",
+						"dest_container": "deck_my_hero"
+					}
+				]
+			}
+		},
+		"_comments": "When Defeated: each player searches their deck and discard pile for 1 card, adds it to their hand, shuffles their deck. Flip this card over (Defensive Protocols)"
 	},
 	"Hall of Nastrond": {
 		"card_defeated": {
@@ -3154,7 +3274,10 @@
 		}
 	},
 	"Hogun": {
-		"TODO": "campaign mode unsupported"
+		"attacks_gain": {
+			"__trigger__": "self",
+			"__tags__": "piercing"
+		}
 	},
 	"In-Betweener": {
 		"alterants": {
@@ -3465,7 +3588,21 @@
 		}
 	},
 	"Lady Sif": {
-		"TODO": "campaign mode unsupported"
+		"manual": {
+			"board": [
+				{
+					"name": "pay_cost",
+					"cost": {
+						"physical": 1
+					},
+					"is_cost": true
+				},
+				{
+					"name": "ready_card",
+					"subject": "self"
+				}
+			]
+		}
 	},
 	"Landing Craft": {
 		"interrupt": {
@@ -4644,9 +4781,6 @@
 			}
 		}
 	},
-	"Norn Stone": {
-		"TODO": "campaign mode unsupported"
-	},
 	"Odin - All-Father #21139a": {
 		"card_defeated": {
 			"trigger": "self",
@@ -4693,9 +4827,64 @@
 		}
 	},
 	"Odin - All-Father #21139b": {
-		"TODO": "campaign mode not supported"
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "exclude_from_ally_limit",
+					"alteration": 1,
+					"trigger": "self"
+				},
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "cannot_have_attachments",
+					"alteration": 1,
+					"trigger": "self",
+					"_comments": "TODO: only encounter cards"
+				}
+			]
+		},
+		"first_player_changed": {
+			"board": [
+				{
+					"name": "move_card_to_board",
+					"grid_name": "allies_first_player",
+					"subject": "self"
+				}
+			]
+		},
+		"interrupt_card_moved_to_pile": {
+			"trigger": "self",
+			"event_filters": {
+				"source": "board"
+			},
+			"board": [
+				{
+					"name": "move_card_to_container",
+					"subject": "self",
+					"dest_container": "removed_from_game"
+				}
+			]
+		},
+		"reveal": {
+			"all": [
+				{
+					"name": "move_card_to_board",
+					"subject": "self",
+					"grid_name": "allies_first_player"
+				}
+			]
+		}
 	},
 	"Odin's Torment - 1A": {
+		"extra_rules": [
+			{
+				"ignore_setup_keyword": [
+					"Norn Stone #21187a",
+				],
+				"_comments": "Norn Stones come into play from set_aside by mistake in campaign mode, this is a hack to keep them away"
+			}
+		],	
 		"setup": {
 			"board": [
 				{
@@ -4848,7 +5037,52 @@
 		}
 	},
 	"Open the Dungeons": {
-		"TODO": "campaign mode unsupported"
+		"interrupt_card_dies": {
+			"trigger": "self",
+			"all": [
+				{
+					"name": "prevent",
+					"subject": "interrupted_event"
+				},
+				{
+					"name": "sequence",
+					"sequence_ability": "do_free",
+					"subject": "self"
+				},
+				{
+					"name": "flip_doublesided_card",
+					"subject": "self"
+				}
+			]
+		},
+		"do_free": {
+			"all": {
+				"_rules": {
+					"for_each_player": true,
+					"forced": true
+				},
+				"Free a Captive ally": [
+					{
+						"name": "move_card_to_board",
+						"subject": "tutor_and_choose",
+						"src_container": "set_aside",
+						"grid_name": "allies_my_hero",
+						"filter_state_tutor": [
+							{
+								"filter_properties": {
+									"card_set_code": "mts_campaign",
+									"type_code": "ally"
+								},
+								"filter_properties2": {
+									"trait_captive": 1
+								}
+							}
+						]
+					}
+				]
+			}
+		},
+		"_comments": "the Captive allies are set aside at setup (Campaign_mts.json). Flip this card over (Jormungand)"
 	},
 	"Outrider": {
 		"reveal": {
@@ -6304,13 +6538,81 @@
 		}
 	},
 	"Save the Shawarma Place": {
-		"TODO": "campaign mode unsupported"
+		"interrupt_card_dies": {
+			"trigger": "self",
+			"all": [
+				{
+					"name": "prevent",
+					"subject": "interrupted_event"
+				},
+				{
+					"name": "campaign_load_cards",
+					"cards": [
+						"21183"
+					],
+					"dest_container": "deck",
+					"for_each_player": true
+				},
+				{
+					"name": "shuffle_container",
+					"dest_container": "deck",
+					"for_each_player": true
+				},
+				{
+					"name": "flip_doublesided_card",
+					"subject": "self"
+				}
+			]
+		},
+		"_comments": "When Defeated: each player shuffles 1 Shawarma into their deck, flip this card over (Black Swan)"
 	},
 	"Secure the Landing Pad": {
-		"TODO": "campaign mode unsupported"
+		"interrupt_card_dies": {
+			"trigger": "self",
+			"all": [
+				{
+					"name": "prevent",
+					"subject": "interrupted_event"
+				},
+				{
+					"name": "flip_doublesided_card",
+					"subject": "self"
+				}
+			]
+		},
+		"_comments": "When Defeated: flip this card over (Cosmo, under the first player's control)"
 	},
 	"Security Breach": {
-		"TODO": "campaign mode unsupported"
+		"reveal": {
+			"all": [
+				{
+					"name": "host_card",
+					"tags": [
+						"facedown"
+					],
+					"src_container": "hand",
+					"subject": "index",
+					"subject_count": 1,
+					"subject_index": "random",
+					"needs_subject": true,
+					"for_each_player": true
+				}
+			]
+		},
+		"interrupt": {
+			"event_name": "card_dies",
+			"trigger": "self",
+			"board": [
+				{
+					"name": "return_attachments_to_owner",
+					"dest_container": "hand",
+					"tags": [
+						"facedown"
+					]
+				}
+			]
+		},
+		"_comments": "same as Highway Robbery"
 	},
 	"Seduced": {
 		"self_moved_to_board": {
@@ -6373,9 +6675,7 @@
 			]
 		}
 	},
-	"Shawarma": {
-		"TODO": "campaign mode unsupported"
-	},
+	"Shawarma": {},
 	"Shield Spell": {
 		"interrupt": {
 			"event_name": "receive_damage",
@@ -6579,7 +6879,25 @@
 		}
 	},
 	"Summoned Back": {
-		"TODO": "campaign mode unsupported"
+		"_surge": {},
+		"reveal": {
+			"all": [
+				{
+					"name": "engage_nemesis",
+					"subject": "my_identity",
+					"src_container": [
+						"deck_villain",
+						"discard_villain",
+						"set_aside"
+					]
+				},
+				{
+					"name": "shuffle_container",
+					"dest_container": "deck_villain"
+				}
+			]
+		},
+		"_comments": "Peril not enforced"
 	},
 	"Summoning Spell": {
 		"manual": {
@@ -6632,7 +6950,30 @@
 		}
 	},
 	"System Shock": {
-		"TODO": "campaign mode unsupported"
+		"manual": {
+			"hand": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"alter_ego_action"
+					]
+				},
+				{
+					"name": "pay_cost",
+					"cost": {
+						"mental": 1
+					},
+					"is_cost": true
+				},
+				{
+					"name": "move_card_to_container",
+					"subject": "self",
+					"dest_container": "removed_from_game"
+				}
+			]
+		},
+		"_comments": "TODO: 'You cannot choose to discard this card from your hand' is not enforced"
 	},
 	"Thanos - 1": {
 		"pile_emptied": {
@@ -7544,7 +7885,7 @@
 		}
 	},
 	"Volstagg": {
-		"TODO": "campaign mode unsupported"
+		"_comments": "Retaliate 1 and Toughness are keywords"
 	},
 	"War in Asgard": {
 		"card_defeated": {
@@ -7691,5 +8032,276 @@
 				}
 			]
 		}
+	},
+	"Cosmo #21180b": {
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "exclude_from_ally_limit",
+					"alteration": 1,
+					"trigger": "self"
+				}
+			]
+		},
+		"first_player_changed": {
+			"board": [
+				{
+					"name": "move_card_to_board",
+					"grid_name": "allies_first_player",
+					"subject": "self"
+				}
+			]
+		},
+		"interrupt_card_moved_to_pile": {
+			"trigger": "self",
+			"event_filters": {
+				"source": "board"
+			},
+			"all": [
+				{
+					"name": "move_card_to_container",
+					"subject": "self",
+					"dest_container": "removed_from_game"
+				}
+			]
+		},
+		"reveal": {
+			"all": [
+				{
+					"name": "move_card_to_board",
+					"subject": "self",
+					"grid_name": "allies_first_player"
+				}
+			]
+		},
+		"_comments": "reveal: the side scheme flipped (Board.swap_card runs the new side's reveal script)"
+	},
+	"Black Swan #21182b": {
+		"reveal": {
+			"all": [
+				{
+					"name": "move_card_to_board",
+					"subject": "self",
+					"grid_name": "enemies_first_player"
+				}
+			]
+		},
+		"card_moved_to_board": {
+			"trigger": "self",
+			"event_filters": {
+				"destination_grid": "enemies_first_player"
+			},
+			"board": [
+				{
+					"name": "discard",
+					"subject": "tutor_and_choose",
+					"src_container": "hand_first_player",
+					"_comments": "Forced Response: after Black Swan engages you, discard 1 card from your hand"
+				}
+			]
+		},
+		"_comments": "Black Swan engages the first player"
+	},
+	"Defensive Protocols": {
+		"phase_ended": {
+			"event_filters": {
+				"phase": "player_phase"
+			},
+			"board": [
+				{
+					"name": "mod_tokens",
+					"subject": "self",
+					"token_name": "crash",
+					"modification": 1
+				}
+			]
+		},
+		"card_token_modified": {
+			"trigger": "self",
+			"filter_token_name": "crash",
+			"filter_count": 2,
+			"comparison": "ge",
+			"board": [
+				{
+					"name": "campaign_load_cards",
+					"cards": [
+						"21185"
+					],
+					"dest_container": "hand",
+					"for_each_player": true
+				},
+				{
+					"name": "move_card_to_container",
+					"subject": "self",
+					"dest_container": "removed_from_game"
+				}
+			]
+		},
+		"_comments": "Forced Interrupt: when the player phase ends, 1 crash counter here; at 2, each player adds 1 System Shock to their hand and this card is removed from the game"
+	},
+	"Retrieve Odin's Armor": {
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "cannot_remove_threat",
+					"trigger": "self",
+					"alteration": {
+						"if": {
+							"func_name": "count_attachments",
+							"func_params": {
+								"subject": "main_scheme",
+								"filter_state_attachment": [
+									{
+										"filter_properties": {
+											"shortname": "Odin",
+											"use_printed_property": true
+										}
+									}
+								]
+							}
+						},
+						"then": 1,
+						"else": 0
+					}
+				}
+			]
+		},
+		"card_defeated": {
+			"trigger": "self",
+			"all": [
+				{
+					"name": "heal",
+					"subject": "Odin",
+					"amount": "all"
+				},
+				{
+					"name": "flip_doublesided_card",
+					"subject": "Odin"
+				}
+			]
+		},
+		"_comments": "threat can be removed once Odin is no longer attached to the main scheme (he is then controlled by the first player)"
+	},
+	"Norn Stone #21187a": {
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "thwart",
+					"trigger": "my_hero",
+					"alteration": 1
+				},
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "attack",
+					"trigger": "my_hero",
+					"alteration": 1
+				},
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "defense",
+					"trigger": "my_hero",
+					"alteration": 1
+				}
+			]
+		},
+		"manual": {
+			"board": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"hero_action"
+					]
+				},
+				{
+					"name": "ready_card",
+					"subject": "my_hero"
+				},
+				{
+					"name": "flip_doublesided_card",
+					"subject": "self"
+				}
+			]
+		}
+	},
+	"Norn Stone #21187b": {
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "thwart",
+					"trigger": "my_hero",
+					"alteration": 1
+				},
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "attack",
+					"trigger": "my_hero",
+					"alteration": 1
+				},
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "defense",
+					"trigger": "my_hero",
+					"alteration": 1
+				}
+			]
+		},
+		"manual": {
+			"board": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"alter_ego_action"
+					]
+				},
+				{
+					"name": "exhaust_card",
+					"subject": "self",
+					"is_cost": true
+				},
+				{
+					"name": "heal",
+					"subject": "my_identity",
+					"amount": 1
+				}
+			]
+		}
+	},
+	"Jormungand": {
+		"reveal": {
+			"all": [
+				{
+					"name": "attach_to_card",
+					"subject": "villain"
+				}
+			]
+		},
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "health",
+					"trigger": "host",
+					"alteration": 4
+				}
+			]
+		},
+		"interrupt": {
+			"event_name": "card_dies",
+			"trigger": "host",
+			"board": [
+				{
+					"name": "move_card_to_container",
+					"subject": "self",
+					"dest_container": "removed_from_game"
+				}
+			]
+		},
+		"_comments": "Attach to Loki. When Loki is defeated, remove this card from the game"
 	}
 }

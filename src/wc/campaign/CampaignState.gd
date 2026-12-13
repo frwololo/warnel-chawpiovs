@@ -369,6 +369,28 @@ func get_heal_cards(player_index: int) -> Array:
 
 #heals the hero to full for the next scenarios, at the campaign's price.
 #Returns the card added to the player's deck, "" if none
+#expert heal paid with acceleration tokens at the next setup (The Mad
+#Titan's Shadow: "place 1 acceleration token on the main scheme to heal to
+#full"): the tokens owed, per player, until the next scenario is won.
+#Read as a log value: {"campaign_value": "heal_acceleration"} (group: all
+#players)
+const HEAL_ACCELERATION := "heal_acceleration"
+
+func get_heal_acceleration(player_index := -1) -> int:
+	if player_index >= 0:
+		if player_index >= players.size():
+			return 0
+		return int(players[player_index].get(HEAL_ACCELERATION, 0))
+	var total = 0
+	for player in players:
+		total += int(player.get(HEAL_ACCELERATION, 0))
+	return total
+
+#a scenario won: the acceleration tokens owed were placed
+func clear_heal_acceleration():
+	for player in players:
+		player.erase(HEAL_ACCELERATION)
+
 #what healing costs a player: {"currency": log key, "price": n} (the
 #expert "heal" of the campaign file: The Galaxy's Most Wanted, 1 unit), {}
 #when it costs no currency (it may cost a card: get_heal_cards) or is free
@@ -396,6 +418,9 @@ func heal_player(player_index: int) -> String:
 	var price = get_heal_price(player_index)
 	if price:
 		apply({"op": "remove", "key": price["currency"], "value": price["price"], "player": player_index})
+	var acceleration = int(CampaignData.get_expert(campaign_id).get("heal", {}).get("acceleration", 0))
+	if acceleration:
+		players[player_index][HEAL_ACCELERATION] = get_heal_acceleration(player_index) + acceleration
 	var choices = get_heal_cards(player_index)
 	var card_id = ""
 	if choices:
@@ -419,6 +444,8 @@ func get_value(key: String, player_index := -1):
 		if player_index < 0 or player_index >= players.size():
 			return -1
 		return players[player_index]["hit_points"]
+	if key == HEAL_ACCELERATION:
+		return get_heal_acceleration(player_index)
 	if definition.get("scope", "group") == "player":
 		if !players:
 			return _default_value(definition)
@@ -627,6 +654,8 @@ static func from_dict(data: Dictionary):
 			for card_id in locked:
 				locked_cards[str(card_id)] = int(locked[card_id])
 			restored["locked_cards"] = locked_cards
+		if player.has(HEAL_ACCELERATION):
+			restored[HEAL_ACCELERATION] = int(player[HEAL_ACCELERATION])
 		state._init_player_values(restored)
 		state.players.append(restored)
 	var saved_nodes = data.get("nodes", {})

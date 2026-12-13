@@ -101,7 +101,7 @@ func _default_value(definition: Dictionary):
 	match definition.get("type", ""):
 		"flag":
 			return false
-		"counter":
+		"counter", "track":
 			return 0
 		"cards":
 			return []
@@ -392,6 +392,24 @@ func get_heal_acceleration(player_index := -1) -> int:
 func clear_heal_acceleration():
 	for player in players:
 		player.erase(HEAL_ACCELERATION)
+		player.erase(HEAL_OWED)
+
+#expert heal paid at the next setup, the price set by the scenario
+#(Sinister Motives: "each player may deal themself 1 facedown encounter
+#card to heal their identity to full", 1 to 3 cards): the heals owed, per
+#player, until the next scenario is won. The scenario's "expert_setup" reads
+#it ({"campaign_value": "heal_owed"} for each player) and charges the price
+const HEAL_OWED := "heal_owed"
+
+func get_heal_owed(player_index := -1) -> int:
+	if player_index >= 0:
+		if player_index >= players.size():
+			return 0
+		return int(players[player_index].get(HEAL_OWED, 0))
+	var total = 0
+	for player in players:
+		total += int(player.get(HEAL_OWED, 0))
+	return total
 
 #what healing costs a player: {"currency": log key, "price": n} (the
 #expert "heal" of the campaign file: The Galaxy's Most Wanted, 1 unit), {}
@@ -423,6 +441,9 @@ func heal_player(player_index: int) -> String:
 	var acceleration = int(CampaignData.get_expert(campaign_id).get("heal", {}).get("acceleration", 0))
 	if acceleration:
 		players[player_index][HEAL_ACCELERATION] = get_heal_acceleration(player_index) + acceleration
+	var owed = int(CampaignData.get_expert(campaign_id).get("heal", {}).get("owed", 0))
+	if owed:
+		players[player_index][HEAL_OWED] = get_heal_owed(player_index) + owed
 	var choices = get_heal_cards(player_index)
 	var card_id = ""
 	if choices:
@@ -448,6 +469,8 @@ func get_value(key: String, player_index := -1):
 		return players[player_index]["hit_points"]
 	if key == HEAL_ACCELERATION:
 		return get_heal_acceleration(player_index)
+	if key == HEAL_OWED:
+		return get_heal_owed(player_index)
 	if definition.get("scope", "group") == "player":
 		if !players:
 			return _default_value(definition)
@@ -475,6 +498,12 @@ func _set_raw(key: String, value, player_index: int):
 			players[player_index]["hit_points"] = int(value)
 		return
 	var definition = _schema().get(key, {})
+	#a track: from 0 to its last node ("max"), marked from the top
+	if definition.get("type", "") == "track":
+		value = int(value)
+		value = int(max(0, value))
+		if definition.has("max"):
+			value = int(min(value, int(definition["max"])))
 	if definition.get("scope", "group") == "player":
 		if player_index < 0 or player_index >= players.size():
 			return
@@ -656,8 +685,9 @@ static func from_dict(data: Dictionary):
 			for card_id in locked:
 				locked_cards[str(card_id)] = int(locked[card_id])
 			restored["locked_cards"] = locked_cards
-		if player.has(HEAL_ACCELERATION):
-			restored[HEAL_ACCELERATION] = int(player[HEAL_ACCELERATION])
+		for heal_key in [HEAL_ACCELERATION, HEAL_OWED]:
+			if player.has(heal_key):
+				restored[heal_key] = int(player[heal_key])
 		state._init_player_values(restored)
 		state.players.append(restored)
 	var saved_nodes = data.get("nodes", {})

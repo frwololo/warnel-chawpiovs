@@ -1,0 +1,125 @@
+{
+	"_comments": "Campaign (Sinister Motives): winning Mysterio with a minion in play and threat on the main scheme: reputation 4 + 3 (no side scheme, no acceleration token, no defeated identity); 2 Illusion cards in the player's deck and discard pile (the minion in play is not counted): Waking Nightmare 2",
+	"init_campaign": {
+		"campaign_id": "sm",
+		"current_node": "mysterio",
+		"group": {
+			"reputation": 4
+		}
+	},
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "She-Hulk"
+				}
+			}
+		],
+		"board": {
+			"deck1": [
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Masterful Mirage"
+				}
+			],
+			"identity1": [
+				{
+					"card": "She-Hulk"
+				}
+			],
+			"upgrade_support1": [],
+			"enemies1": [
+				{
+					"card": "Hydra Bomber"
+				}
+			],
+			"allies1": [],
+			"hand1": [
+				{
+					"card": "Strength"
+				}
+			],
+			"villain": [
+				{
+					"card": "Mysterio - 2",
+					"tokens": {
+						"damage": 15
+					}
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Hydra Regular"
+				},
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Advance"
+				}
+			],
+			"schemes": [
+				{
+					"card": "Maze of Mirrors #27087b",
+					"tokens": {
+						"threat": 2
+					}
+				}
+			],
+			"discard1": [
+				{
+					"card": "Masterful Mirage"
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "activate",
+			"value": "She-Hulk"
+		},
+		{
+			"type": "choose",
+			"value": "Attack"
+		},
+		{
+			"type": "target",
+			"value": "Mysterio"
+		},
+		{
+			"type": "others",
+			"value": "wait_a_bit"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "She-Hulk"
+				}
+			}
+		],
+		"board": {
+			"identity1": [
+				{
+					"card": "She-Hulk",
+					"tokens": {
+						"victory": 1
+					}
+				}
+			]
+		}
+	},
+	"end_campaign": {
+		"current_node": "sinister_six",
+		"group": {
+			"reputation": 7,
+			"waking_nightmare": 2,
+			"community_service": []
+		}
+	}
+}

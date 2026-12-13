@@ -256,16 +256,44 @@ static func _change_line(definition: Dictionary, key: String, old_value, new_val
 			return label + ": + " + _card_names(added) if added else ""
 		"flag":
 			return label + ": " + ("yes" if new_value else "no")
-		"counter":
+		"counter", "track":
 			var old_number = int(old_value) if old_value != null else 0
 			var new_number = int(new_value) if new_value != null else 0
 			if old_number == new_number:
 				return ""
 			var difference = new_number - old_number
-			return label + ": " + str(old_number) + " -> " + str(new_number) + " (" + ("+" if difference > 0 else "") + str(difference) + ")"
+			var line = label + ": " + str(old_number) + " -> " + str(new_number) + " (" + ("+" if difference > 0 else "") + str(difference) + ")"
+			#a track: the boxes of the nodes just marked
+			for milestone in track_milestones_between(definition, old_number, new_number):
+				line += "\n    " + str(milestone.get("node", "")) + ": " + str(milestone.get("text", ""))
+			return line
 	if new_value == null:
 		return ""
 	return label + ": " + str(new_value)
+
+#a "track" of the log (Sinister Motives' reputation track): its nodes are
+#marked from the top, the boxes ("milestones": {"node", "side": "left"|
+#"right", "text", "id"}) apply once their node is marked. The milestones of
+#the nodes after from, up to to, in the order of the track (left first)
+static func track_milestones_between(definition: Dictionary, from: int, to: int) -> Array:
+	var result = []
+	var milestones = definition.get("milestones", [])
+	if typeof(milestones) != TYPE_ARRAY:
+		return result
+	for milestone in milestones:
+		if typeof(milestone) != TYPE_DICTIONARY:
+			continue
+		var node = int(milestone.get("node", 0))
+		if node > from and node <= to:
+			result.append(milestone)
+	result.sort_custom(TrackMilestoneSorter, "sort")
+	return result
+
+class TrackMilestoneSorter:
+	static func sort(a, b) -> bool:
+		if int(a.get("node", 0)) != int(b.get("node", 0)):
+			return int(a.get("node", 0)) < int(b.get("node", 0))
+		return str(a.get("side", "left")) == "left" and str(b.get("side", "left")) != "left"
 
 #a value of the log before and after: the same? Values of different types
 #(a flag set to true where it was 0 or not there, a counter read back from
@@ -346,6 +374,10 @@ static func _campaign_log(state, task: Dictionary):
 	var op = str(task.get("op", "set"))
 	var collect_def = task.get("collect", {})
 	var value = task.get("value", null)
+	#a value of the log ({"campaign_value": key}: Sinister Motives' Final
+	#Reputation Score, the reputation marked)
+	if typeof(value) == TYPE_DICTIONARY and value.has("campaign_value"):
+		value = state.get_int_value(str(value["campaign_value"]), int(value.get("player", -1)))
 	if collect_def:
 		value = collect(collect_def)
 		if collect_def.get("per_player", false):
@@ -379,8 +411,8 @@ static func _add_campaign_cards(state, task: Dictionary):
 #(the log only, Setup steps):
 #  {"card_in_play": card name or id}: a card of that name on the board
 #  {"main_scheme_stage": "1B"}: the main scheme's stage
-#  {"collect": collect definition, "comparison", "value"}: the number
-#      collected (a list: its size)
+#  {"collect": collect definition, "comparison", "value",
+#      "value_per_player": false}: the number collected (a list: its size)
 #  {"campaign_value": key, "comparison": "eq"|"ne"|"gt"|"ge"|"lt"|"le", "value"}
 #  {"campaign_has_card": card id or name, "key"}: a card list of the log has
 #      that card
@@ -412,7 +444,12 @@ static func check_condition(state, condition, context := {}) -> bool:
 	if condition.has("collect"):
 		var collected = collect(condition["collect"])
 		var number = collected.size() if typeof(collected) == TYPE_ARRAY else int(collected)
-		if !compare(number, str(condition.get("comparison", "ge")), int(condition.get("value", 1))):
+		var other = int(condition.get("value", 1))
+		#"value_per_player": the value is per player (Sinister Motives:
+		#"fewer than 1 per player acceleration tokens in play")
+		if condition.get("value_per_player", false):
+			other *= int(max(1, gameData.get_team_size()))
+		if !compare(number, str(condition.get("comparison", "ge")), other):
 			return false
 	if condition.has("campaign_value"):
 		var value = state.get_int_value(str(condition["campaign_value"]), int(condition.get("player", -1))) if state else 0
@@ -475,7 +512,9 @@ static func _container_name(card) -> String:
 #      per player: the cards each player controls). Then, for one value:
 #      "count": true (how many), "sum": property (e.g. "victory"),
 #      "divide": n (rounded down), "max": n
-#  {"from": "tokens", "subject": "main_scheme"|card name, "token_name"}
+#  {"from": "tokens", "subject": "main_scheme"|card name|"all" (every card in
+#      play), "token_name"}
+#  {"from": "defeated_heroes"}: how many heroes were defeated
 #  {"from": "engaged"}: per player, engaged with an enemy (not the villain)
 #  {"from": "hero_form"}: per player, in hero form
 #  {"from": "hit_points"}: per player, hit points left
@@ -487,6 +526,16 @@ static func collect(definition: Dictionary):
 		"tokens":
 			var subject = null
 			var subject_name = str(definition.get("subject", "main_scheme"))
+			#"all": the tokens on every card in play (acceleration tokens on
+			#several main schemes)
+			if subject_name == "all":
+				var total = 0
+				var board = _board()
+				if board:
+					for card in board.get_all_cards(false):
+						if is_instance_valid(card) and _container_name(card) == "board":
+							total += int(card.tokens.get_token_count(str(definition.get("token_name", ""))))
+				return total
 			if subject_name == "main_scheme":
 				subject = gameData.get_main_scheme()
 			else:
@@ -494,6 +543,8 @@ static func collect(definition: Dictionary):
 			if !subject or !is_instance_valid(subject):
 				return 0
 			return int(subject.tokens.get_token_count(str(definition.get("token_name", ""))))
+		"defeated_heroes":
+			return gameData.dead_heroes.size()
 		"engaged", "hero_form", "hit_points":
 			var result = {}
 			for i in team_size:

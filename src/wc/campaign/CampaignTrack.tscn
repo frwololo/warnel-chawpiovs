@@ -1,0 +1,63 @@
+[gd_scene load_steps=3 format=2]
+
+[ext_resource path="res://themes/darktheme/darktheme.theme" type="Theme" id=1]
+[ext_resource path="res://src/wc/campaign/CampaignTrack.gd" type="Script" id=2]
+
+[node name="CampaignTrack" type="PanelContainer"]
+margin_right = 420.0
+margin_bottom = 300.0
+rect_min_size = Vector2( 420, 0 )
+size_flags_vertical = 3
+theme = ExtResource( 1 )
+script = ExtResource( 2 )
+
+[node name="Margin" type="MarginContainer" parent="."]
+margin_left = 7.0
+margin_top = 7.0
+margin_right = 413.0
+margin_bottom = 293.0
+custom_constants/margin_right = 8
+custom_constants/margin_top = 8
+custom_constants/margin_left = 8
+custom_constants/margin_bottom = 8
+
+[node name="VBox" type="VBoxContainer" parent="Margin"]
+margin_left = 8.0
+margin_top = 8.0
+margin_right = 398.0
+margin_bottom = 278.0
+custom_constants/separation = 8
+
+[node name="Header" type="HBoxContainer" parent="Margin/VBox"]
+margin_right = 390.0
+margin_bottom = 14.0
+
+[node name="TrackTitle" type="Label" parent="Margin/VBox/Header"]
+unique_name_in_owner = true
+margin_right = 300.0
+margin_bottom = 14.0
+size_flags_horizontal = 3
+text = "TRACK"
+
+[node name="TrackValue" type="Label" parent="Margin/VBox/Header"]
+unique_name_in_owner = true
+margin_left = 304.0
+margin_right = 390.0
+margin_bottom = 14.0
+text = "0 / 0"
+align = 2
+
+[node name="TrackBar" type="Control" parent="Margin/VBox"]
+unique_name_in_owner = true
+margin_top = 22.0
+margin_right = 390.0
+margin_bottom = 62.0
+rect_min_size = Vector2( 0, 40 )
+
+[node name="TrackMilestones" type="RichTextLabel" parent="Margin/VBox"]
+unique_name_in_owner = true
+margin_top = 70.0
+margin_right = 390.0
+margin_bottom = 270.0
+size_flags_vertical = 3
+bbcode_enabled = true

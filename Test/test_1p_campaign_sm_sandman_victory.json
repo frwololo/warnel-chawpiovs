@@ -1,0 +1,119 @@
+{
+	"_comments": "Campaign (Sinister Motives): winning Sandman with Cat in a Tree and Public Outcry (Victory 1 each) in the victory display, no side scheme, no acceleration token, no minion, no threat on the main scheme, no defeated identity: reputation 2 + 5, Cat in a Tree recorded (Community Service)",
+	"init_campaign": {
+		"campaign_id": "sm",
+		"current_node": "sandman"
+	},
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "She-Hulk"
+				}
+			}
+		],
+		"board": {
+			"deck1": [
+				{
+					"card": "Energy"
+				}
+			],
+			"identity1": [
+				{
+					"card": "She-Hulk"
+				}
+			],
+			"upgrade_support1": [],
+			"enemies1": [],
+			"allies1": [],
+			"hand1": [
+				{
+					"card": "Strength"
+				}
+			],
+			"villain": [
+				{
+					"card": "Sandman - 2",
+					"tokens": {
+						"damage": 16
+					}
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Hydra Regular"
+				},
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Advance"
+				}
+			],
+			"schemes": [
+				{
+					"card": "Hapless Pedestrians #27064b",
+					"tokens": {
+						"threat": 0
+					}
+				}
+			],
+			"victory_display": [
+				{
+					"card": "Cat in a Tree"
+				},
+				{
+					"card": "Public Outcry #27174a"
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "activate",
+			"value": "She-Hulk"
+		},
+		{
+			"type": "choose",
+			"value": "Attack"
+		},
+		{
+			"type": "target",
+			"value": "Sandman"
+		},
+		{
+			"type": "others",
+			"value": "wait_a_bit"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "She-Hulk"
+				}
+			}
+		],
+		"board": {
+			"identity1": [
+				{
+					"card": "She-Hulk",
+					"tokens": {
+						"victory": 1
+					}
+				}
+			]
+		}
+	},
+	"end_campaign": {
+		"current_node": "venom",
+		"group": {
+			"reputation": 7,
+			"community_service": [
+				"Cat in a Tree"
+			]
+		}
+	}
+}

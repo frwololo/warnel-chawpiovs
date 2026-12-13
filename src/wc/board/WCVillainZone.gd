@@ -81,7 +81,9 @@ func load_deck(encounter_deck_data, target_deck = "deck_villain"):
 		#cards.append(ckey)
 		for _i in range (quantity):
 			var ckey = card_data["_code"]
-			card_array.append(cfc.instance_card(ckey, 0))
+			#the villain's, unless the card is a player's (campaign cards
+			#set aside: ScenarioDeckData._add_campaign_set_aside)
+			card_array.append(cfc.instance_card(ckey, int(card_data.get("_owner_hero_id", 0))))
 
 	for card in card_array:
 		cfc.NMAP[target_deck].add_child(card)

@@ -547,6 +547,12 @@ func parse_keywords(text:String) -> Dictionary:
 	
 	# Replace all matches with an empty string
 	lc_text = regex.sub(lc_text, "", true)  # 'true' = replace all occurrences
+	#then the bold/underline tags left around a keyword ("[b][/b] Victory 1"
+	#after "[b][i]Standard Mode Only.[/i][/b]": Public Outcry)
+	var tags_regex := RegEx.new()
+	error = tags_regex.compile("\\[/?(b|i|u)\\]")
+	if error == OK:
+		lc_text = tags_regex.sub(lc_text, "", true)
 	var potential_keywords:PoolStringArray = lc_text.split(".")
 	for i in potential_keywords.size():
 		potential_keywords[i] = potential_keywords[i].strip_edges()

@@ -10,6 +10,13 @@ const CampaignSteps = preload("res://src/wc/campaign/CampaignSteps.gd")
 const GameSummaryScreen = preload("res://src/wc/board/GameSummaryScreen.gd")
 const CampaignCardChoiceScene = preload("res://src/wc/campaign/CampaignCardChoice.tscn")
 
+#the log entries shown in a panel of their own next to the log (not in its
+#text): entry type -> scene, with show_entry(state, key, definition,
+#player_index). A new kind of panel (a checklist...) is a new entry here
+const PANEL_SCENES := {
+	"track": preload("res://src/wc/campaign/CampaignTrack.tscn"),
+}
+
 const TITLE_FONT_SIZE := 64
 const SUBTITLE_FONT_SIZE := 32
 #the smallest height of a reward card, when the cards shrink to fit
@@ -25,6 +32,7 @@ onready var title_label: Label = get_node("%Title")
 onready var subtitle_label: Label = get_node("%Subtitle")
 onready var nodes_container: VBoxContainer = get_node("%Nodes")
 onready var log_label: RichTextLabel = get_node("%Log")
+onready var side_panels: VBoxContainer = get_node("%SidePanels")
 onready var step_panel: Control = get_node("%StepPanel")
 onready var play_button: Button = get_node("%Play")
 onready var abandon_button: Button = get_node("%Abandon")
@@ -38,7 +46,7 @@ var _log_size_flags := 0
 func _ready():
 	_left_column_min_width = get_node("%LeftColumn").rect_min_size.x
 	_log_min_height = log_label.rect_min_size.y
-	_log_size_flags = log_label.size_flags_vertical
+	_log_size_flags = get_node("%LogRow").size_flags_vertical
 	if not get_tree().get_network_peer():
 		gameData.init_1player()
 	gameData.campaign_launch = {}
@@ -100,6 +108,8 @@ func _human_players() -> int:
 func refresh():
 	_clear(nodes_container)
 	_clear(get_node("%HealPanel"))
+	_clear(side_panels)
+	side_panels.visible = false
 	step_panel.visible = false
 	_set_step_layout(false)
 	get_node("%HealPanel").visible = false
@@ -171,6 +181,7 @@ func _show_campaign():
 		nodes_container.add_child(label)
 		index += 1
 	log_label.bbcode_text = _log_text(state)
+	_show_side_panels(state)
 
 	play_button.visible = state.phase == CampaignState.PHASE_MAP
 	#a defeated hero (expert campaign) heals before the next scenario
@@ -215,6 +226,27 @@ static func _value_text(definition: Dictionary, value) -> String:
 			return "yes" if value else "no"
 	return str(value)
 
+#the log entries with a panel of their own (PANEL_SCENES): group entries,
+#then each player's
+func _show_side_panels(state):
+	var schema = CampaignData.get_log_schema(state.campaign_id)
+	for key in schema:
+		var definition = schema[key]
+		var type = str(definition.get("type", ""))
+		if !PANEL_SCENES.has(type) or definition.get("hidden", false):
+			continue
+		var player_indexes = [-1]
+		if definition.get("scope", "group") == "player":
+			player_indexes = range(state.get_player_count())
+		for player_index in player_indexes:
+			var panel = PANEL_SCENES[type].instance()
+			side_panels.add_child(panel)
+			panel.show_entry(state, key, definition, player_index)
+	side_panels.visible = side_panels.get_child_count() > 0
+
+static func _has_panel(definition: Dictionary) -> bool:
+	return PANEL_SCENES.has(str(definition.get("type", "")))
+
 func _log_text(state) -> String:
 	var schema = CampaignData.get_log_schema(state.campaign_id)
 	var lines = []
@@ -230,13 +262,13 @@ func _log_text(state) -> String:
 		lines.append("  Campaign cards: " + _card_names(player["campaign_cards"]))
 		for key in schema:
 			var definition = schema[key]
-			if definition.get("scope", "group") != "player" or definition.get("hidden", false):
+			if definition.get("scope", "group") != "player" or definition.get("hidden", false) or _has_panel(definition):
 				continue
 			lines.append("  " + str(definition.get("label", key)) + ": " + _value_text(definition, state.get_value(key, i)))
 	var group_lines = []
 	for key in schema:
 		var definition = schema[key]
-		if definition.get("scope", "group") != "group" or definition.get("hidden", false):
+		if definition.get("scope", "group") != "group" or definition.get("hidden", false) or _has_panel(definition):
 			continue
 		group_lines.append(str(definition.get("label", key)) + ": " + _value_text(definition, state.get_value(key)))
 	if group_lines:
@@ -303,6 +335,10 @@ func _show_heal(state):
 		var acceleration = int(CampaignData.get_expert(state.campaign_id).get("heal", {}).get("acceleration", 0))
 		if acceleration:
 			button.text += " (+" + str(acceleration) + " ACCELERATION)"
+		#a price paid at the next setup (heal_owed): the campaign names it
+		var heal = CampaignData.get_expert(state.campaign_id).get("heal", {})
+		if heal.get("owed", 0) and heal.get("button_text"):
+			button.text += " (" + str(heal["button_text"]) + ")"
 		button.hint_tooltip = heal_text
 		button.rect_min_size = Vector2(250, 50)
 		button.connect("pressed", self, "_on_heal_pressed", [i])
@@ -438,7 +474,7 @@ func _set_step_layout(step_shown: bool):
 	get_node("%LeftColumn").rect_min_size.x = 0.0 if step_shown else _left_column_min_width
 	log_label.fit_content_height = step_shown
 	log_label.rect_min_size.y = 0.0 if step_shown else _log_min_height
-	log_label.size_flags_vertical = 0 if step_shown else _log_size_flags
+	get_node("%LogRow").size_flags_vertical = 0 if step_shown else _log_size_flags
 
 #a log taller than its height in the scene: back to that height (it scrolls)
 func _limit_log_height():

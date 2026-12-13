@@ -603,17 +603,28 @@ func _add_campaign_setup():
 		scenario_data["extra_rules"].append({"campaign_setup_player" + str(player): {"all": per_player[player]}})
 
 #the campaign's cards, in the set aside area at the start of the game
-#(_add_campaign_setup). They belong to the villain: player cards for a
-#player's deck are loaded there instead (campaign_load_cards)
+#(_add_campaign_setup). They belong to the villain unless they name their
+#owner ("owner_hero_id"). Player cards for a player's deck are loaded there
+#instead (campaign_load_cards)
 var _campaign_set_aside := []
 
+#A card is its id, or {"card": id, "owner_hero_id": n}: a player's card (the
+#Sinister Motives' Venom ally, under the first player's control)
 func _add_campaign_set_aside():
 	for card in _campaign_set_aside:
+		var owner_hero_id = 0
+		if typeof(card) == TYPE_DICTIONARY:
+			owner_hero_id = int(card.get("owner_hero_id", 0))
+			card = card.get("card", "")
 		var card_id = cfc.get_corrected_card_id(str(card))
 		var card_data = cfc.get_card_by_id(card_id) if card_id else null
 		if !card_data:
 			cfc.LOG("campaign: unknown set aside card " + str(card))
 			continue
+		if owner_hero_id:
+			#the database's card stays as it is
+			card_data = card_data.duplicate()
+			card_data["_owner_hero_id"] = owner_hero_id
 		add_to_set_aside(card_data)
 	_campaign_set_aside = []
 

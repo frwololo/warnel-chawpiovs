@@ -1,0 +1,1999 @@
+{
+	"code": "sm",
+	"name": "Sinister Motives",
+	"box": "sm",
+	"prohibited_cards": [
+		"27190",
+		"27191"
+	],
+	"prohibited_modular_sets": [
+		"osborn_tech",
+		"sinister_assault"
+	],
+	"map": {
+		"layout": "linear",
+		"start": "sandman",
+		"nodes": {
+			"sandman": {
+				"next": "venom"
+			},
+			"venom": {
+				"next": "mysterio"
+			},
+			"mysterio": {
+				"next": "sinister_six"
+			},
+			"sinister_six": {
+				"next": "venom_goblin"
+			},
+			"venom_goblin": {
+				"final": true
+			}
+		}
+	},
+	"expert": {
+		"heal": {
+			"owed": 1,
+			"button_text": "FACEDOWN CARDS AT SETUP",
+			"text": "Heal to full: at the next scenario's setup, you are dealt 1 to 3 facedown encounter cards (the scenario says how many)"
+		},
+		"lose_on_final_defeat": true
+	},
+	"log": {
+		"reputation": {
+			"scope": "group",
+			"type": "track",
+			"label": "Reputation",
+			"max": 45,
+			"primary": 25,
+			"milestones": [
+				{
+					"node": 1,
+					"side": "left",
+					"id": "shield_tech",
+					"text": "Each player is dealt 3 random S.H.I.E.L.D. Tech upgrades and keeps 1 for the rest of the campaign"
+				},
+				{
+					"node": 1,
+					"side": "right",
+					"id": "osborn_tech_1",
+					"text": "A random Osborn Tech attachment is recorded. Setup: the recorded Osborn Tech cards are shuffled into the encounter deck"
+				},
+				{
+					"node": 5,
+					"side": "left",
+					"id": "extra_mulligan",
+					"text": "Setup: each player may take 1 additional mulligan"
+				},
+				{
+					"node": 5,
+					"side": "right",
+					"id": "main_scheme_threat",
+					"text": "Setup: 1 per player threat on the main scheme"
+				},
+				{
+					"node": 9,
+					"side": "left",
+					"id": "aspect_advantage",
+					"text": "Each player adds the maximum number of copies of one aspect card to their deck for the rest of the campaign (Aspect Advantage)"
+				},
+				{
+					"node": 9,
+					"side": "right",
+					"id": "engaged_minion",
+					"text": "Setup: each player puts a minion from the encounter deck or discard pile into play engaged with them, or is dealt 1 facedown encounter card"
+				},
+				{
+					"node": 13,
+					"side": "left",
+					"id": "enhanced_tech",
+					"text": "Setup: each player flips their S.H.I.E.L.D. Tech upgrade to its Enhanced side"
+				},
+				{
+					"node": 13,
+					"side": "right",
+					"id": "osborn_tech_2",
+					"text": "Another random Osborn Tech attachment is recorded"
+				},
+				{
+					"node": 17,
+					"side": "left",
+					"id": "planning_ahead",
+					"text": "Each player records one card of their deck (Planning Ahead). Setup: each player adds a copy of it from their deck or discard pile to their hand"
+				},
+				{
+					"node": 17,
+					"side": "right",
+					"id": "scenario_side_scheme",
+					"text": "Setup: the first player reveals a scenario-specific side scheme from the encounter deck or discard pile, with 1 per player more threat"
+				},
+				{
+					"node": 21,
+					"side": "left",
+					"id": "helicarrier",
+					"text": "Setup: each player may put a Helicarrier (Core Set 92) into play"
+				},
+				{
+					"node": 21,
+					"side": "right",
+					"id": "osborn_tech_3",
+					"text": "Another random Osborn Tech attachment is recorded"
+				},
+				{
+					"node": 25,
+					"side": "left",
+					"id": "symbiote_suit",
+					"text": "Setup: each player may put a Symbiote Suit (Sinister Motives 191) into play"
+				},
+				{
+					"node": 25,
+					"side": "right",
+					"id": "facedown_card",
+					"text": "Setup: each player is dealt 1 facedown encounter card"
+				}
+			]
+		},
+		"shield_tech": {
+			"scope": "player",
+			"type": "cards",
+			"label": "S.H.I.E.L.D. Tech"
+		},
+		"aspect_advantage": {
+			"scope": "player",
+			"type": "cards",
+			"label": "Aspect Advantage"
+		},
+		"planning_ahead": {
+			"scope": "player",
+			"type": "cards",
+			"label": "Planning Ahead"
+		},
+		"osborn_tech": {
+			"scope": "group",
+			"type": "cards",
+			"label": "Osborn Tech"
+		},
+		"community_service": {
+			"scope": "group",
+			"type": "cards",
+			"label": "Community Service"
+		},
+		"waking_nightmare": {
+			"scope": "group",
+			"type": "counter",
+			"label": "Waking Nightmare"
+		},
+		"last_ones_standing": {
+			"scope": "group",
+			"type": "cards",
+			"label": "Last Ones Standing"
+		},
+		"final_reputation_score": {
+			"scope": "group",
+			"type": "counter",
+			"label": "Final Reputation Score"
+		}
+	},
+	"scenarios": {
+		"sandman": {
+			"scheme_id": "27064",
+			"setup": [
+				{
+					"name": "if",
+					"condition": {
+						"expert_mode": true
+					},
+					"then": [
+						{
+							"name": "campaign_set_aside",
+							"cards": [
+								"27174b"
+							]
+						},
+						{
+							"name": "move_card_to_board",
+							"subject": "tutor",
+							"src_container": "set_aside",
+							"filter_state_tutor": [
+								{
+									"filter_properties": {
+										"code": "27174b"
+									}
+								}
+							],
+							"grid_name": "villain_misc",
+							"summary": "Public Outcry (expert side) is put into play"
+						}
+					],
+					"else": [
+						{
+							"name": "campaign_set_aside",
+							"cards": [
+								"27174a"
+							]
+						},
+						{
+							"name": "move_card_to_board",
+							"subject": "tutor",
+							"src_container": "set_aside",
+							"filter_state_tutor": [
+								{
+									"filter_properties": {
+										"code": "27174a"
+									}
+								}
+							],
+							"grid_name": "villain_misc",
+							"summary": "Public Outcry (standard side) is put into play"
+						}
+					]
+				},
+				{
+					"name": "campaign_load_cards",
+					"cards": [
+						"27175"
+					],
+					"dest_container": "deck_villain",
+					"summary": "Smear Campaign is shuffled into the encounter deck"
+				},
+				{
+					"name": "if",
+					"condition": {
+						"not": {
+							"campaign_has_card": "27176",
+							"key": "community_service"
+						}
+					},
+					"then": [
+						{
+							"name": "campaign_set_aside",
+							"cards": [
+								"27176"
+							]
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"not": {
+							"campaign_has_card": "27177",
+							"key": "community_service"
+						}
+					},
+					"then": [
+						{
+							"name": "campaign_set_aside",
+							"cards": [
+								"27177"
+							]
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"not": {
+							"campaign_has_card": "27178",
+							"key": "community_service"
+						}
+					},
+					"then": [
+						{
+							"name": "campaign_set_aside",
+							"cards": [
+								"27178"
+							]
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"not": {
+							"campaign_has_card": "27179",
+							"key": "community_service"
+						}
+					},
+					"then": [
+						{
+							"name": "campaign_set_aside",
+							"cards": [
+								"27179"
+							]
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"not": {
+							"campaign_has_card": "27180",
+							"key": "community_service"
+						}
+					},
+					"then": [
+						{
+							"name": "campaign_set_aside",
+							"cards": [
+								"27180"
+							]
+						}
+					]
+				},
+				{
+					"name": "move_card_to_container",
+					"subject": "tutor",
+					"sort_by": "random",
+					"subject_count": 1,
+					"src_container": "set_aside",
+					"dest_container": "deck_villain",
+					"filter_state_tutor": [
+						{
+							"filter_properties": {
+								"card_set_code": "community_service"
+							}
+						}
+					],
+					"summary": "A random Community Service side scheme not recorded yet is shuffled into the encounter deck"
+				},
+				{
+					"name": "shuffle_container",
+					"dest_container": "deck_villain"
+				}
+			],
+			"expert_setup": [
+				{
+					"name": "mod_tokens",
+					"token_name": "sand",
+					"modification": 2,
+					"subject": "boardseek",
+					"filter_state_seek": [
+						{
+							"filter_properties": {
+								"Name": "City Streets"
+							}
+						}
+					],
+					"summary": "Expert campaign: 2 sand counters on City Streets"
+				}
+			],
+			"victory": [
+				{
+					"name": "campaign_log",
+					"op": "add",
+					"key": "reputation",
+					"collect": {
+						"from": "cards",
+						"containers": [
+							"victory_display"
+						],
+						"sum": "victory"
+					},
+					"_comments": "Reputation: +X, the victory points in the victory display"
+				},
+				{
+					"name": "if",
+					"condition": {
+						"collect": {
+							"from": "cards",
+							"containers": [
+								"board"
+							],
+							"filter_properties": {
+								"type_code": "side_scheme"
+							},
+							"count": true
+						},
+						"comparison": "eq",
+						"value": 0
+					},
+					"then": [
+						{
+							"name": "campaign_log",
+							"op": "add",
+							"key": "reputation",
+							"value": 1,
+							"_comments": "Reputation: no side schemes in play"
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"collect": {
+							"from": "tokens",
+							"subject": "all",
+							"token_name": "acceleration"
+						},
+						"comparison": "lt",
+						"value": 1,
+						"value_per_player": true
+					},
+					"then": [
+						{
+							"name": "campaign_log",
+							"op": "add",
+							"key": "reputation",
+							"value": 1,
+							"_comments": "Reputation: fewer than 1 per player acceleration tokens in play"
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"collect": {
+							"from": "cards",
+							"containers": [
+								"board"
+							],
+							"filter_properties": {
+								"type_code": "minion"
+							},
+							"count": true
+						},
+						"comparison": "eq",
+						"value": 0
+					},
+					"then": [
+						{
+							"name": "campaign_log",
+							"op": "add",
+							"key": "reputation",
+							"value": 1,
+							"_comments": "Reputation: no minions in play"
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"collect": {
+							"from": "tokens",
+							"subject": "main_scheme",
+							"token_name": "threat"
+						},
+						"comparison": "eq",
+						"value": 0
+					},
+					"then": [
+						{
+							"name": "campaign_log",
+							"op": "add",
+							"key": "reputation",
+							"value": 1,
+							"_comments": "Reputation: no threat on the main scheme"
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"collect": {
+							"from": "defeated_heroes"
+						},
+						"comparison": "eq",
+						"value": 0
+					},
+					"then": [
+						{
+							"name": "campaign_log",
+							"op": "add",
+							"key": "reputation",
+							"value": 1,
+							"_comments": "Reputation: no defeated identities"
+						}
+					]
+				},
+				{
+					"name": "campaign_log",
+					"op": "add",
+					"key": "community_service",
+					"collect": {
+						"from": "cards",
+						"containers": [
+							"victory_display"
+						],
+						"filter_properties": {
+							"card_set_code": "community_service"
+						}
+					},
+					"_comments": "the Community Service side schemes in the victory display"
+				}
+			]
+		},
+		"venom": {
+			"scheme_id": "27076",
+			"setup": [
+				{
+					"name": "if",
+					"condition": {
+						"expert_mode": true
+					},
+					"then": [
+						{
+							"name": "campaign_set_aside",
+							"cards": [
+								"27174b"
+							]
+						},
+						{
+							"name": "move_card_to_board",
+							"subject": "tutor",
+							"src_container": "set_aside",
+							"filter_state_tutor": [
+								{
+									"filter_properties": {
+										"code": "27174b"
+									}
+								}
+							],
+							"grid_name": "villain_misc",
+							"summary": "Public Outcry (expert side) is put into play"
+						}
+					],
+					"else": [
+						{
+							"name": "campaign_set_aside",
+							"cards": [
+								"27174a"
+							]
+						},
+						{
+							"name": "move_card_to_board",
+							"subject": "tutor",
+							"src_container": "set_aside",
+							"filter_state_tutor": [
+								{
+									"filter_properties": {
+										"code": "27174a"
+									}
+								}
+							],
+							"grid_name": "villain_misc",
+							"summary": "Public Outcry (standard side) is put into play"
+						}
+					]
+				},
+				{
+					"name": "campaign_load_cards",
+					"cards": [
+						"27175"
+					],
+					"dest_container": "deck_villain",
+					"summary": "Smear Campaign is shuffled into the encounter deck"
+				},
+				{
+					"name": "if",
+					"condition": {
+						"not": {
+							"campaign_has_card": "27176",
+							"key": "community_service"
+						}
+					},
+					"then": [
+						{
+							"name": "campaign_set_aside",
+							"cards": [
+								"27176"
+							]
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"not": {
+							"campaign_has_card": "27177",
+							"key": "community_service"
+						}
+					},
+					"then": [
+						{
+							"name": "campaign_set_aside",
+							"cards": [
+								"27177"
+							]
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"not": {
+							"campaign_has_card": "27178",
+							"key": "community_service"
+						}
+					},
+					"then": [
+						{
+							"name": "campaign_set_aside",
+							"cards": [
+								"27178"
+							]
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"not": {
+							"campaign_has_card": "27179",
+							"key": "community_service"
+						}
+					},
+					"then": [
+						{
+							"name": "campaign_set_aside",
+							"cards": [
+								"27179"
+							]
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"not": {
+							"campaign_has_card": "27180",
+							"key": "community_service"
+						}
+					},
+					"then": [
+						{
+							"name": "campaign_set_aside",
+							"cards": [
+								"27180"
+							]
+						}
+					]
+				},
+				{
+					"name": "move_card_to_container",
+					"subject": "tutor",
+					"sort_by": "random",
+					"subject_count": 1,
+					"src_container": "set_aside",
+					"dest_container": "deck_villain",
+					"filter_state_tutor": [
+						{
+							"filter_properties": {
+								"card_set_code": "community_service"
+							}
+						}
+					],
+					"summary": "A random Community Service side scheme not recorded yet is shuffled into the encounter deck"
+				},
+				{
+					"name": "shuffle_container",
+					"dest_container": "deck_villain"
+				}
+			],
+			"expert_setup": [
+				{
+					"name": "for_each_player",
+					"as_player": true,
+					"condition": {
+						"campaign_value": "heal_owed",
+						"comparison": "ge",
+						"value": 1
+					},
+					"tasks": [
+						{
+							"name": "deal_encounter",
+							"subject": "my_hero",
+							"amount": 1,
+							"summary": "Expert campaign: {hero} healed before this scenario and is dealt 1 facedown encounter card"
+						}
+					]
+				},
+				{
+					"name": "draw_boost_card",
+					"subject": "boardseek",
+					"subject_count": "all",
+					"filter_state_seek": [
+						{
+							"filter_group": "group_identities"
+						}
+					],
+					"summary": "Expert campaign: 1 facedown boost card on each identity"
+				}
+			],
+			"victory": [
+				{
+					"name": "campaign_log",
+					"op": "add",
+					"key": "reputation",
+					"collect": {
+						"from": "cards",
+						"containers": [
+							"victory_display"
+						],
+						"sum": "victory"
+					},
+					"_comments": "Reputation: +X, the victory points in the victory display"
+				},
+				{
+					"name": "if",
+					"condition": {
+						"collect": {
+							"from": "cards",
+							"containers": [
+								"board"
+							],
+							"filter_properties": {
+								"type_code": "side_scheme"
+							},
+							"count": true
+						},
+						"comparison": "eq",
+						"value": 0
+					},
+					"then": [
+						{
+							"name": "campaign_log",
+							"op": "add",
+							"key": "reputation",
+							"value": 1,
+							"_comments": "Reputation: no side schemes in play"
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"collect": {
+							"from": "tokens",
+							"subject": "all",
+							"token_name": "acceleration"
+						},
+						"comparison": "lt",
+						"value": 1,
+						"value_per_player": true
+					},
+					"then": [
+						{
+							"name": "campaign_log",
+							"op": "add",
+							"key": "reputation",
+							"value": 1,
+							"_comments": "Reputation: fewer than 1 per player acceleration tokens in play"
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"collect": {
+							"from": "cards",
+							"containers": [
+								"board"
+							],
+							"filter_properties": {
+								"type_code": "minion"
+							},
+							"count": true
+						},
+						"comparison": "eq",
+						"value": 0
+					},
+					"then": [
+						{
+							"name": "campaign_log",
+							"op": "add",
+							"key": "reputation",
+							"value": 1,
+							"_comments": "Reputation: no minions in play"
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"collect": {
+							"from": "tokens",
+							"subject": "main_scheme",
+							"token_name": "threat"
+						},
+						"comparison": "eq",
+						"value": 0
+					},
+					"then": [
+						{
+							"name": "campaign_log",
+							"op": "add",
+							"key": "reputation",
+							"value": 1,
+							"_comments": "Reputation: no threat on the main scheme"
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"collect": {
+							"from": "defeated_heroes"
+						},
+						"comparison": "eq",
+						"value": 0
+					},
+					"then": [
+						{
+							"name": "campaign_log",
+							"op": "add",
+							"key": "reputation",
+							"value": 1,
+							"_comments": "Reputation: no defeated identities"
+						}
+					]
+				},
+				{
+					"name": "campaign_log",
+					"op": "add",
+					"key": "community_service",
+					"collect": {
+						"from": "cards",
+						"containers": [
+							"victory_display"
+						],
+						"filter_properties": {
+							"card_set_code": "community_service"
+						}
+					},
+					"_comments": "the Community Service side schemes in the victory display"
+				}
+			]
+		},
+		"mysterio": {
+			"scheme_id": "27087",
+			"setup": [
+				{
+					"name": "campaign_set_aside",
+					"cards": [
+						{
+							"card": "27190",
+							"owner_hero_id": 1
+						}
+					]
+				},
+				{
+					"name": "move_card_to_board",
+					"subject": "tutor",
+					"src_container": "set_aside",
+					"filter_state_tutor": [
+						{
+							"filter_properties": {
+								"code": "27190"
+							}
+						}
+					],
+					"grid_name": "allies_first_player",
+					"summary": "Venom (ally) enters play under the first player's control"
+				},
+				{
+					"name": "if",
+					"condition": {
+						"expert_mode": true
+					},
+					"then": [
+						{
+							"name": "campaign_set_aside",
+							"cards": [
+								"27174b"
+							]
+						},
+						{
+							"name": "move_card_to_board",
+							"subject": "tutor",
+							"src_container": "set_aside",
+							"filter_state_tutor": [
+								{
+									"filter_properties": {
+										"code": "27174b"
+									}
+								}
+							],
+							"grid_name": "villain_misc",
+							"summary": "Public Outcry (expert side) is put into play"
+						}
+					],
+					"else": [
+						{
+							"name": "campaign_set_aside",
+							"cards": [
+								"27174a"
+							]
+						},
+						{
+							"name": "move_card_to_board",
+							"subject": "tutor",
+							"src_container": "set_aside",
+							"filter_state_tutor": [
+								{
+									"filter_properties": {
+										"code": "27174a"
+									}
+								}
+							],
+							"grid_name": "villain_misc",
+							"summary": "Public Outcry (standard side) is put into play"
+						}
+					]
+				},
+				{
+					"name": "campaign_load_cards",
+					"cards": [
+						"27175"
+					],
+					"dest_container": "deck_villain",
+					"summary": "Smear Campaign is shuffled into the encounter deck"
+				},
+				{
+					"name": "campaign_load_cards",
+					"cards": [
+						"27181"
+					],
+					"dest_container": "deck_villain",
+					"summary": "Snitches Get Stitches is shuffled into the encounter deck"
+				},
+				{
+					"name": "if",
+					"condition": {
+						"not": {
+							"campaign_has_card": "27176",
+							"key": "community_service"
+						}
+					},
+					"then": [
+						{
+							"name": "campaign_set_aside",
+							"cards": [
+								"27176"
+							]
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"not": {
+							"campaign_has_card": "27177",
+							"key": "community_service"
+						}
+					},
+					"then": [
+						{
+							"name": "campaign_set_aside",
+							"cards": [
+								"27177"
+							]
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"not": {
+							"campaign_has_card": "27178",
+							"key": "community_service"
+						}
+					},
+					"then": [
+						{
+							"name": "campaign_set_aside",
+							"cards": [
+								"27178"
+							]
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"not": {
+							"campaign_has_card": "27179",
+							"key": "community_service"
+						}
+					},
+					"then": [
+						{
+							"name": "campaign_set_aside",
+							"cards": [
+								"27179"
+							]
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"not": {
+							"campaign_has_card": "27180",
+							"key": "community_service"
+						}
+					},
+					"then": [
+						{
+							"name": "campaign_set_aside",
+							"cards": [
+								"27180"
+							]
+						}
+					]
+				},
+				{
+					"name": "move_card_to_container",
+					"subject": "tutor",
+					"sort_by": "random",
+					"subject_count": 1,
+					"src_container": "set_aside",
+					"dest_container": "deck_villain",
+					"filter_state_tutor": [
+						{
+							"filter_properties": {
+								"card_set_code": "community_service"
+							}
+						}
+					],
+					"summary": "A random Community Service side scheme not recorded yet is shuffled into the encounter deck"
+				},
+				{
+					"name": "shuffle_container",
+					"dest_container": "deck_villain"
+				}
+			],
+			"expert_setup": [
+				{
+					"name": "for_each_player",
+					"as_player": true,
+					"condition": {
+						"campaign_value": "heal_owed",
+						"comparison": "ge",
+						"value": 1
+					},
+					"tasks": [
+						{
+							"name": "deal_encounter",
+							"subject": "my_hero",
+							"amount": 2,
+							"summary": "Expert campaign: {hero} healed before this scenario and is dealt 2 facedown encounter cards"
+						}
+					]
+				},
+				{
+					"name": "for_each_player",
+					"tasks": [
+						{
+							"name": "move_card_to_container",
+							"subject": "index",
+							"subject_index": "top",
+							"subject_count": 2,
+							"src_container": "deck_villain",
+							"dest_container": "deck{hero_id}",
+							"summary": "Expert campaign: {hero} shuffles the top 2 cards of the encounter deck into their deck"
+						},
+						{
+							"name": "shuffle_container",
+							"dest_container": "deck{hero_id}"
+						}
+					]
+				}
+			],
+			"victory": [
+				{
+					"name": "campaign_log",
+					"op": "add",
+					"key": "reputation",
+					"collect": {
+						"from": "cards",
+						"containers": [
+							"victory_display"
+						],
+						"sum": "victory"
+					},
+					"_comments": "Reputation: +X, the victory points in the victory display"
+				},
+				{
+					"name": "if",
+					"condition": {
+						"collect": {
+							"from": "cards",
+							"containers": [
+								"board"
+							],
+							"filter_properties": {
+								"type_code": "side_scheme"
+							},
+							"count": true
+						},
+						"comparison": "eq",
+						"value": 0
+					},
+					"then": [
+						{
+							"name": "campaign_log",
+							"op": "add",
+							"key": "reputation",
+							"value": 1,
+							"_comments": "Reputation: no side schemes in play"
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"collect": {
+							"from": "tokens",
+							"subject": "all",
+							"token_name": "acceleration"
+						},
+						"comparison": "lt",
+						"value": 1,
+						"value_per_player": true
+					},
+					"then": [
+						{
+							"name": "campaign_log",
+							"op": "add",
+							"key": "reputation",
+							"value": 1,
+							"_comments": "Reputation: fewer than 1 per player acceleration tokens in play"
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"collect": {
+							"from": "cards",
+							"containers": [
+								"board"
+							],
+							"filter_properties": {
+								"type_code": "minion"
+							},
+							"count": true
+						},
+						"comparison": "eq",
+						"value": 0
+					},
+					"then": [
+						{
+							"name": "campaign_log",
+							"op": "add",
+							"key": "reputation",
+							"value": 1,
+							"_comments": "Reputation: no minions in play"
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"collect": {
+							"from": "tokens",
+							"subject": "main_scheme",
+							"token_name": "threat"
+						},
+						"comparison": "eq",
+						"value": 0
+					},
+					"then": [
+						{
+							"name": "campaign_log",
+							"op": "add",
+							"key": "reputation",
+							"value": 1,
+							"_comments": "Reputation: no threat on the main scheme"
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"collect": {
+							"from": "defeated_heroes"
+						},
+						"comparison": "eq",
+						"value": 0
+					},
+					"then": [
+						{
+							"name": "campaign_log",
+							"op": "add",
+							"key": "reputation",
+							"value": 1,
+							"_comments": "Reputation: no defeated identities"
+						}
+					]
+				},
+				{
+					"name": "campaign_log",
+					"op": "add",
+					"key": "community_service",
+					"collect": {
+						"from": "cards",
+						"containers": [
+							"victory_display"
+						],
+						"filter_properties": {
+							"card_set_code": "community_service"
+						}
+					},
+					"_comments": "the Community Service side schemes in the victory display"
+				},
+				{
+					"name": "campaign_log",
+					"op": "set",
+					"key": "waking_nightmare",
+					"collect": {
+						"from": "cards",
+						"containers": [
+							"deck1",
+							"deck2",
+							"deck3",
+							"deck4",
+							"discard1",
+							"discard2",
+							"discard3",
+							"discard4",
+							"hand"
+						],
+						"filter_properties": {
+							"trait_illusion": 1
+						},
+						"count": true
+					},
+					"_comments": "Waking Nightmare: the Illusion cards in the players' decks"
+				}
+			]
+		},
+		"sinister_six": {
+			"scheme_id": "27100",
+			"name": "Sinister Six",
+			"setup": [
+				{
+					"name": "campaign_set_aside",
+					"cards": [
+						{
+							"card": "27190",
+							"owner_hero_id": 1
+						}
+					]
+				},
+				{
+					"name": "move_card_to_board",
+					"subject": "tutor",
+					"src_container": "set_aside",
+					"filter_state_tutor": [
+						{
+							"filter_properties": {
+								"code": "27190"
+							}
+						}
+					],
+					"grid_name": "allies_first_player",
+					"summary": "Venom (ally) enters play under the first player's control"
+				},
+				{
+					"name": "if",
+					"condition": {
+						"expert_mode": true
+					},
+					"then": [
+						{
+							"name": "campaign_set_aside",
+							"cards": [
+								"27174b"
+							]
+						},
+						{
+							"name": "move_card_to_board",
+							"subject": "tutor",
+							"src_container": "set_aside",
+							"filter_state_tutor": [
+								{
+									"filter_properties": {
+										"code": "27174b"
+									}
+								}
+							],
+							"grid_name": "villain_misc",
+							"summary": "Public Outcry (expert side) is put into play"
+						}
+					],
+					"else": [
+						{
+							"name": "campaign_set_aside",
+							"cards": [
+								"27174a"
+							]
+						},
+						{
+							"name": "move_card_to_board",
+							"subject": "tutor",
+							"src_container": "set_aside",
+							"filter_state_tutor": [
+								{
+									"filter_properties": {
+										"code": "27174a"
+									}
+								}
+							],
+							"grid_name": "villain_misc",
+							"summary": "Public Outcry (standard side) is put into play"
+						}
+					]
+				},
+				{
+					"name": "campaign_load_cards",
+					"cards": [
+						"27175"
+					],
+					"dest_container": "deck_villain",
+					"summary": "Smear Campaign is shuffled into the encounter deck"
+				},
+				{
+					"name": "campaign_load_cards",
+					"cards": [
+						"27181"
+					],
+					"dest_container": "deck_villain",
+					"summary": "Snitches Get Stitches is shuffled into the encounter deck"
+				},
+				{
+					"name": "if",
+					"condition": {
+						"not": {
+							"campaign_has_card": "27176",
+							"key": "community_service"
+						}
+					},
+					"then": [
+						{
+							"name": "campaign_set_aside",
+							"cards": [
+								"27176"
+							]
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"not": {
+							"campaign_has_card": "27177",
+							"key": "community_service"
+						}
+					},
+					"then": [
+						{
+							"name": "campaign_set_aside",
+							"cards": [
+								"27177"
+							]
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"not": {
+							"campaign_has_card": "27178",
+							"key": "community_service"
+						}
+					},
+					"then": [
+						{
+							"name": "campaign_set_aside",
+							"cards": [
+								"27178"
+							]
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"not": {
+							"campaign_has_card": "27179",
+							"key": "community_service"
+						}
+					},
+					"then": [
+						{
+							"name": "campaign_set_aside",
+							"cards": [
+								"27179"
+							]
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"not": {
+							"campaign_has_card": "27180",
+							"key": "community_service"
+						}
+					},
+					"then": [
+						{
+							"name": "campaign_set_aside",
+							"cards": [
+								"27180"
+							]
+						}
+					]
+				},
+				{
+					"name": "move_card_to_container",
+					"subject": "tutor",
+					"sort_by": "random",
+					"subject_count": 1,
+					"src_container": "set_aside",
+					"dest_container": "deck_villain",
+					"filter_state_tutor": [
+						{
+							"filter_properties": {
+								"card_set_code": "community_service"
+							}
+						}
+					],
+					"summary": "A random Community Service side scheme not recorded yet is shuffled into the encounter deck"
+				},
+				{
+					"name": "shuffle_container",
+					"dest_container": "deck_villain"
+				},
+				{
+					"name": "if",
+					"condition": {
+						"campaign_value": "waking_nightmare",
+						"comparison": "ge",
+						"value": 1
+					},
+					"then": [
+						{
+							"name": "mod_tokens",
+							"token_name": "threat",
+							"subject": "boardseek",
+							"filter_state_seek": [
+								{
+									"filter_properties": {
+										"Name": "Light at the End"
+									}
+								}
+							],
+							"modification": {
+								"campaign_value": "waking_nightmare"
+							},
+							"summary": "{value:waking_nightmare} threat on Light at the End (Waking Nightmare)"
+						}
+					]
+				}
+			],
+			"expert_setup": [
+				{
+					"name": "for_each_player",
+					"as_player": true,
+					"condition": {
+						"campaign_value": "heal_owed",
+						"comparison": "ge",
+						"value": 1
+					},
+					"tasks": [
+						{
+							"name": "deal_encounter",
+							"subject": "my_hero",
+							"amount": 2,
+							"summary": "Expert campaign: {hero} healed before this scenario and is dealt 2 facedown encounter cards"
+						}
+					]
+				}
+			],
+			"victory": [
+				{
+					"name": "campaign_log",
+					"op": "add",
+					"key": "reputation",
+					"collect": {
+						"from": "cards",
+						"containers": [
+							"victory_display"
+						],
+						"sum": "victory"
+					},
+					"_comments": "Reputation: +X, the victory points in the victory display"
+				},
+				{
+					"name": "if",
+					"condition": {
+						"collect": {
+							"from": "cards",
+							"containers": [
+								"board"
+							],
+							"filter_properties": {
+								"type_code": "side_scheme"
+							},
+							"count": true
+						},
+						"comparison": "eq",
+						"value": 0
+					},
+					"then": [
+						{
+							"name": "campaign_log",
+							"op": "add",
+							"key": "reputation",
+							"value": 1,
+							"_comments": "Reputation: no side schemes in play"
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"collect": {
+							"from": "tokens",
+							"subject": "all",
+							"token_name": "acceleration"
+						},
+						"comparison": "lt",
+						"value": 1,
+						"value_per_player": true
+					},
+					"then": [
+						{
+							"name": "campaign_log",
+							"op": "add",
+							"key": "reputation",
+							"value": 1,
+							"_comments": "Reputation: fewer than 1 per player acceleration tokens in play"
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"collect": {
+							"from": "cards",
+							"containers": [
+								"board"
+							],
+							"filter_properties": {
+								"type_code": "minion"
+							},
+							"count": true
+						},
+						"comparison": "eq",
+						"value": 0
+					},
+					"then": [
+						{
+							"name": "campaign_log",
+							"op": "add",
+							"key": "reputation",
+							"value": 1,
+							"_comments": "Reputation: no minions in play"
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"collect": {
+							"from": "tokens",
+							"subject": "main_scheme",
+							"token_name": "threat"
+						},
+						"comparison": "eq",
+						"value": 0
+					},
+					"then": [
+						{
+							"name": "campaign_log",
+							"op": "add",
+							"key": "reputation",
+							"value": 1,
+							"_comments": "Reputation: no threat on the main scheme"
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"collect": {
+							"from": "defeated_heroes"
+						},
+						"comparison": "eq",
+						"value": 0
+					},
+					"then": [
+						{
+							"name": "campaign_log",
+							"op": "add",
+							"key": "reputation",
+							"value": 1,
+							"_comments": "Reputation: no defeated identities"
+						}
+					]
+				},
+				{
+					"name": "campaign_log",
+					"op": "add",
+					"key": "community_service",
+					"collect": {
+						"from": "cards",
+						"containers": [
+							"victory_display"
+						],
+						"filter_properties": {
+							"card_set_code": "community_service"
+						}
+					},
+					"_comments": "the Community Service side schemes in the victory display"
+				},
+				{
+					"name": "campaign_log",
+					"op": "set",
+					"key": "last_ones_standing",
+					"collect": {
+						"from": "cards",
+						"containers": [
+							"board"
+						],
+						"filter_properties": {
+							"type_code": "villain",
+							"card_set_code": "sinister_six"
+						}
+					},
+					"_comments": "Last Ones Standing: the villains in play"
+				}
+			]
+		},
+		"venom_goblin": {
+			"scheme_id": "27116",
+			"setup": [
+				{
+					"name": "if",
+					"condition": {
+						"expert_mode": true
+					},
+					"then": [
+						{
+							"name": "campaign_set_aside",
+							"cards": [
+								"27174b"
+							]
+						},
+						{
+							"name": "move_card_to_board",
+							"subject": "tutor",
+							"src_container": "set_aside",
+							"filter_state_tutor": [
+								{
+									"filter_properties": {
+										"code": "27174b"
+									}
+								}
+							],
+							"grid_name": "villain_misc",
+							"summary": "Public Outcry (expert side) is put into play"
+						}
+					],
+					"else": [
+						{
+							"name": "campaign_set_aside",
+							"cards": [
+								"27174a"
+							]
+						},
+						{
+							"name": "move_card_to_board",
+							"subject": "tutor",
+							"src_container": "set_aside",
+							"filter_state_tutor": [
+								{
+									"filter_properties": {
+										"code": "27174a"
+									}
+								}
+							],
+							"grid_name": "villain_misc",
+							"summary": "Public Outcry (standard side) is put into play"
+						}
+					]
+				},
+				{
+					"name": "campaign_load_cards",
+					"cards": [
+						"27175"
+					],
+					"dest_container": "deck_villain",
+					"summary": "Smear Campaign is shuffled into the encounter deck"
+				},
+				{
+					"name": "if",
+					"condition": {
+						"campaign_has_card": "27094",
+						"key": "last_ones_standing"
+					},
+					"then": [
+						{
+							"name": "campaign_load_cards",
+							"cards": [
+								"27158"
+							],
+							"dest_container": "deck_villain",
+							"summary": "Doctor Octopus (Sinister Assault, Last Ones Standing) is shuffled into the encounter deck"
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"campaign_has_card": "27095",
+						"key": "last_ones_standing"
+					},
+					"then": [
+						{
+							"name": "campaign_load_cards",
+							"cards": [
+								"27159"
+							],
+							"dest_container": "deck_villain",
+							"summary": "Electro (Sinister Assault, Last Ones Standing) is shuffled into the encounter deck"
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"campaign_has_card": "27096",
+						"key": "last_ones_standing"
+					},
+					"then": [
+						{
+							"name": "campaign_load_cards",
+							"cards": [
+								"27160"
+							],
+							"dest_container": "deck_villain",
+							"summary": "Hobgoblin (Sinister Assault, Last Ones Standing) is shuffled into the encounter deck"
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"campaign_has_card": "27097",
+						"key": "last_ones_standing"
+					},
+					"then": [
+						{
+							"name": "campaign_load_cards",
+							"cards": [
+								"27161"
+							],
+							"dest_container": "deck_villain",
+							"summary": "Kraven the Hunter (Sinister Assault, Last Ones Standing) is shuffled into the encounter deck"
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"campaign_has_card": "27098",
+						"key": "last_ones_standing"
+					},
+					"then": [
+						{
+							"name": "campaign_load_cards",
+							"cards": [
+								"27162"
+							],
+							"dest_container": "deck_villain",
+							"summary": "Scorpion (Sinister Assault, Last Ones Standing) is shuffled into the encounter deck"
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"campaign_has_card": "27099",
+						"key": "last_ones_standing"
+					},
+					"then": [
+						{
+							"name": "campaign_load_cards",
+							"cards": [
+								"27163"
+							],
+							"dest_container": "deck_villain",
+							"summary": "Vulture (Sinister Assault, Last Ones Standing) is shuffled into the encounter deck"
+						}
+					]
+				},
+				{
+					"name": "shuffle_container",
+					"dest_container": "deck_villain"
+				}
+			],
+			"expert_setup": [
+				{
+					"name": "for_each_player",
+					"as_player": true,
+					"condition": {
+						"campaign_value": "heal_owed",
+						"comparison": "ge",
+						"value": 1
+					},
+					"tasks": [
+						{
+							"name": "deal_encounter",
+							"subject": "my_hero",
+							"amount": 3,
+							"summary": "Expert campaign: {hero} healed before this scenario and is dealt 3 facedown encounter cards"
+						}
+					]
+				},
+				{
+					"name": "mod_tokens",
+					"token_name": "threat",
+					"subject": "boardseek",
+					"subject_count": "all",
+					"filter_state_seek": [
+						{
+							"filter_properties": {
+								"type_code": "main_scheme"
+							}
+						}
+					],
+					"modification": "1p",
+					"summary": "Expert campaign: 1 per player threat on each main scheme"
+				}
+			],
+			"victory": [
+				{
+					"name": "campaign_log",
+					"op": "add",
+					"key": "reputation",
+					"collect": {
+						"from": "cards",
+						"containers": [
+							"victory_display"
+						],
+						"sum": "victory"
+					},
+					"_comments": "Reputation: +X, the victory points in the victory display"
+				},
+				{
+					"name": "if",
+					"condition": {
+						"collect": {
+							"from": "cards",
+							"containers": [
+								"board"
+							],
+							"filter_properties": {
+								"type_code": "side_scheme"
+							},
+							"count": true
+						},
+						"comparison": "eq",
+						"value": 0
+					},
+					"then": [
+						{
+							"name": "campaign_log",
+							"op": "add",
+							"key": "reputation",
+							"value": 1,
+							"_comments": "Reputation: no side schemes in play"
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"collect": {
+							"from": "tokens",
+							"subject": "all",
+							"token_name": "acceleration"
+						},
+						"comparison": "lt",
+						"value": 1,
+						"value_per_player": true
+					},
+					"then": [
+						{
+							"name": "campaign_log",
+							"op": "add",
+							"key": "reputation",
+							"value": 1,
+							"_comments": "Reputation: fewer than 1 per player acceleration tokens in play"
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"collect": {
+							"from": "cards",
+							"containers": [
+								"board"
+							],
+							"filter_properties": {
+								"type_code": "minion"
+							},
+							"count": true
+						},
+						"comparison": "eq",
+						"value": 0
+					},
+					"then": [
+						{
+							"name": "campaign_log",
+							"op": "add",
+							"key": "reputation",
+							"value": 1,
+							"_comments": "Reputation: no minions in play"
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"collect": {
+							"from": "tokens",
+							"subject": "main_scheme",
+							"token_name": "threat"
+						},
+						"comparison": "eq",
+						"value": 0
+					},
+					"then": [
+						{
+							"name": "campaign_log",
+							"op": "add",
+							"key": "reputation",
+							"value": 1,
+							"_comments": "Reputation: no threat on the main scheme"
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"collect": {
+							"from": "defeated_heroes"
+						},
+						"comparison": "eq",
+						"value": 0
+					},
+					"then": [
+						{
+							"name": "campaign_log",
+							"op": "add",
+							"key": "reputation",
+							"value": 1,
+							"_comments": "Reputation: no defeated identities"
+						}
+					]
+				},
+				{
+					"name": "campaign_log",
+					"op": "set",
+					"key": "final_reputation_score",
+					"value": {
+						"campaign_value": "reputation"
+					},
+					"_comments": "Final Reputation Score: the nodes marked on the reputation track"
+				}
+			]
+		}
+	}
+}

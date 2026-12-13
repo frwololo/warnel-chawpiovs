@@ -611,7 +611,10 @@ static func check_validity(card, card_scripts, type := "trigger", owner_card = n
 	#(a tucked card played as if in hand is its own subject)
 	if card.is_inactive_attachment() and ! (type in ["attachment", "trigger"])\
 			and !(card == owner_card and card.is_playable_tucked_card()):
-		var set_code = card.get_property("card_set_code", "")
+		#the printed set code: an inactive attachment's get_property() is
+		#blank ("" never matched: Hall of Nastrond couldn't find Odin under
+		#Odin's Torment, all three in the Hela set)
+		var set_code = card.properties.get("card_set_code", "")
 		var owner_set_code = owner_card.get_property("card_set_code", "")
 		var host_set_code = card.current_host_card.get_property("card_set_code", "") 
 		if ((set_code == owner_set_code) and (set_code == host_set_code) ) or (owner_card == card.current_host_card):

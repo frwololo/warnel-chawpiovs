@@ -13,7 +13,7 @@
 			"deck_villain": [
 				{
 					"card": "Hydra Soldier"
-				},				
+				}
 			],
 			"villain": [
 				{
@@ -24,6 +24,7 @@
 				{
 					"card": "21139a",
 					"host": "Odin's Torment",
+					"inactive_attachment": true,
 					"_comments": "Odin"
 				}
 			],
@@ -33,8 +34,10 @@
 				},
 				{
 					"card": "Hall of Nastrond",
-					"tokens": {"threat": 1}
-				},			
+					"tokens": {
+						"threat": 1
+					}
+				}
 			],
 			"victory_display": [
 				{
@@ -55,40 +58,40 @@
 			"hand1": [
 				{
 					"card": "Strength"
-				},			
+				}
 			]
 		}
 	},
 	"actions": [
 		{
 			"type": "activate",
-			"value": "Adam Warlock",
-		},	
+			"value": "Adam Warlock"
+		},
 		{
 			"type": "choose",
-			"value": "Thwart",
-		},	
+			"value": "Thwart"
+		},
 		{
 			"type": "target",
-			"value": "Hall of Nastrond",
+			"value": "Hall of Nastrond"
 		},
 		{
 			"type": "other",
-			"value": "wait_a_bit",
+			"value": "wait_a_bit"
 		},
 		{
 			"type": "activate",
-			"value": "Odin",
-		},	
+			"value": "Odin"
+		},
 		{
 			"type": "choose",
-			"value": "attack",
+			"value": "attack"
 		},
 		{
 			"type": "target",
-			"value": "Hela - A1",
-		},		
-	] ,
+			"value": "Hela - A1"
+		}
+	],
 	"end": {
 		"phase": "PLAYER_TURN",
 		"heroes": [
@@ -98,7 +101,7 @@
 				}
 			}
 		],
-		"board": {		
+		"board": {
 			"deck_villain": [
 				{
 					"card": "Hydra Soldier"
@@ -107,21 +110,23 @@
 			"villain": [
 				{
 					"card": "Hela - A1",
-					"tokens": {"damage": 3}
+					"tokens": {
+						"damage": 3
+					}
 				}
 			],
 			"schemes": [
 				{
 					"card": "Odin's Torment"
-				},					
+				}
 			],
 			"victory_display": [
 				{
 					"card": "Garm"
 				},
 				{
-					"card": "Hall of Nastrond",
-				},				
+					"card": "Hall of Nastrond"
+				}
 			],
 			"deck1": [
 				{
@@ -130,7 +135,7 @@
 			],
 			"allies1": [
 				{
-					"card": "Odin",
+					"card": "Odin"
 				}
 			],
 			"identity1": [
@@ -142,7 +147,7 @@
 			"hand1": [
 				{
 					"card": "Strength"
-				},			
+				}
 			]
 		}
 	}

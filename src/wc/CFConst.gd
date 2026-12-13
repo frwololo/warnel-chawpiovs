@@ -541,7 +541,7 @@ const GRID_SETUP := {
 		"focusable": false
 	},	
 	"set_aside" :{
-		"x" : 1500,
+		"x" : 3000,
 		"y" : 500,
 		"type" : "pile",
 		"faceup" : true,
@@ -549,7 +549,7 @@ const GRID_SETUP := {
 		"focusable": false
 	},
 	"removed_from_game" :{
-		"x" : 1500,
+		"x" : 3000,
 		"y" : 700,
 		"type" : "pile",
 		"faceup" : true,
@@ -1398,7 +1398,7 @@ const SCRIPT_BREAKPOINT_TRIGGER_NAME := "interrupt_thwart_started"
 
 
 const GAME_VERSION := "1.11.0"
-const BUILD_NUMBER := "20261212-1815"
+const BUILD_NUMBER := "20261213-1415"
 const VERSION_CHECK_URL := "https://api.github.com/repos/frwololo/warnel-chawpiovs/releases"
 const GITHUB_URL := "https://github.com/frwololo/warnel-chawpiovs/releases"
 

@@ -2926,7 +2926,9 @@
 					"filter_state_seek": [
 						{
 							"filter_properties": {
-								"shortname": "Odin"
+								"shortname": "Odin",
+								"use_printed_property": true,
+								"_comments": "Odin is tucked under Odin's Torment (inactive attachment): tucked cards have blank properties"
 							}
 						}
 					]

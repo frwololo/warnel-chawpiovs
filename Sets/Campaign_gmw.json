@@ -1372,7 +1372,6 @@
 			"defeated_free": true,
 			"text": "Heal to your printed hit points: subtract 1 unit from your Unspent Units (free for a hero defeated in the last scenario)"
 		},
-		"deck_lock": true,
 		"lose_on_final_defeat": true
 	},
 	"options": [

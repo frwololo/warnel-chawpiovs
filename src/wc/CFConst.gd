@@ -1277,6 +1277,7 @@ const DEFAULT_SETTINGS:= {
 #side schemes): loaded, but in no modular set
 const CAMPAIGN_ONLY_SETS := [
 	"challenge",
+	"bad_publicity",
 ]
 
 #sets that are not supported by the code and should not be loaded
@@ -1284,7 +1285,6 @@ const EXCLUDED_SETS := [
 	#campaign sets
 	"aoa_campaign",
 	"aoa_mission",
-	"bad_publicity",
 	#PvP exclusive sets
 	"standard_pvp"
 ]
@@ -1398,7 +1398,7 @@ const SCRIPT_BREAKPOINT_TRIGGER_NAME := "interrupt_thwart_started"
 
 
 const GAME_VERSION := "1.11.0"
-const BUILD_NUMBER := "20261213-1415"
+const BUILD_NUMBER := "20261213-1815"
 const VERSION_CHECK_URL := "https://api.github.com/repos/frwololo/warnel-chawpiovs/releases"
 const GITHUB_URL := "https://github.com/frwololo/warnel-chawpiovs/releases"
 

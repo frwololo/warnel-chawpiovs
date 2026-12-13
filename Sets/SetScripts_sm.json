@@ -668,7 +668,36 @@
 		}
 	},
 	"Back Alley Burglary": {
-		"TODO": "campaign mode not supported"
+		"thwart_happened": {
+			"display_section": "forced response",
+			"event_filters": {
+				"target": "self"
+			},
+			"board": {
+				"_rules": {
+					"forced": true
+				},
+				"Spend 1 physical resource": [
+					{
+						"name": "pay_cost",
+						"cost": {
+							"physical": 1
+						},
+						"is_cost": true
+					}
+				],
+				"Discard 1 random card": [
+					{
+						"name": "discard",
+						"subject": "index",
+						"subject_index": "random",
+						"subject_count": 1,
+						"src_container": "hand_event_source_hero"
+					}
+				]
+			}
+		},
+		"_comments": "Surge and Victory 1 are keywords"
 	},
 	"Bait and Switch": {
 		"manual": {
@@ -904,7 +933,37 @@
 		}
 	},
 	"Cat in a Tree": {
-		"TODO": "campaign mode not supported"
+		"interrupt_thwart_started": {
+			"event_filters": {
+				"filter_state_event_target": [
+					{
+						"filter_properties": {
+							"Name": "Cat in a Tree"
+						}
+					}
+				]
+			},
+			"board": {
+				"_rules": {
+					"forced": true
+				},
+				"Take 2 indirect damage": [
+					{
+						"name": "indirect_damage",
+						"amount": 2,
+						"subject": "my_hero",
+						"is_cost": true
+					}
+				],
+				"Cancel thwart": [
+					{
+						"name": "prevent",
+						"subject": "interrupted_event"
+					}
+				]
+			}
+		},
+		"_comments": "as Giant Monster Attack (spdr): the additional cost is paid when the thwart starts"
 	},
 	"City Streets": {
 		"once_per_round_per_player": {},
@@ -1034,10 +1093,140 @@
 		}
 	},
 	"Compact Darts #27182a": {
-		"TODO": "campaign mode not supported"
+		"once_per_round": {
+			"__name__": "__darts"
+		},
+		"response_attack_happened": {
+			"display_section": "hero response",
+			"trigger": "my_hero",
+			"is_optional_board": true,
+			"board": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"hero_form"
+					]
+				},
+				{
+					"name": "mod_tokens",
+					"token_name": "dart",
+					"modification": -1,
+					"subject": "self",
+					"is_cost": true
+				},
+				{
+					"name": "deal_damage",
+					"amount": 1,
+					"subject": "an_enemy"
+				}
+			]
+		},
+		"manual": {
+			"board": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"alter_ego_action"
+					]
+				},
+				{
+					"name": "mod_tokens",
+					"token_name": "__darts",
+					"modification": -1,
+					"subject": "self",
+					"is_cost": true,
+					"_comments": "limit once per round"
+				},
+				{
+					"name": "pay_cost",
+					"cost": {
+						"unc": 1
+					},
+					"is_cost": true
+				},
+				{
+					"name": "mod_tokens",
+					"token_name": "dart",
+					"modification": 3,
+					"subject": "self"
+				}
+			]
+		},
+		"_comments": "S.H.I.E.L.D. Tech (Sinister Motives campaign): put into play at setup by the campaign (Setup keyword)"
 	},
 	"Compact Darts #27182b": {
-		"TODO": "campaign mode not supported"
+		"once_per_round": {
+			"__name__": "__darts"
+		},
+		"response_attack_happened": {
+			"display_section": "hero response",
+			"trigger": "my_hero",
+			"is_optional_board": true,
+			"board": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"hero_form"
+					]
+				},
+				{
+					"name": "mod_tokens",
+					"token_name": "dart",
+					"modification": -1,
+					"subject": "self",
+					"is_cost": true
+				},
+				{
+					"name": "deal_damage",
+					"amount": 1,
+					"subject": "boardseek",
+					"subject_count": "all",
+					"needs_selection": true,
+					"selection_count": 2,
+					"selection_type": "max",
+					"filter_state_seek": [
+						{
+							"filter_group": "group_enemies"
+						}
+					]
+				}
+			]
+		},
+		"manual": {
+			"board": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"alter_ego_action"
+					]
+				},
+				{
+					"name": "mod_tokens",
+					"token_name": "__darts",
+					"modification": -1,
+					"subject": "self",
+					"is_cost": true,
+					"_comments": "limit once per round"
+				},
+				{
+					"name": "pay_cost",
+					"cost": {
+						"unc": 1
+					},
+					"is_cost": true
+				},
+				{
+					"name": "mod_tokens",
+					"token_name": "dart",
+					"modification": 3,
+					"subject": "self"
+				}
+			]
+		}
 	},
 	"Concussive Bombs": {
 		"uses": {
@@ -3080,7 +3269,20 @@
 		}
 	},
 	"Henchmen Heist": {
-		"TODO": "campaign mode not supported"
+		"response_remove_threat": {
+			"display_section": "forced response",
+			"event_filters": {
+				"subject": "self"
+			},
+			"board": [
+				{
+					"name": "add_threat",
+					"amount": "trigger_details_amount",
+					"subject": "main_scheme"
+				}
+			]
+		},
+		"_comments": "trigger_details_amount: the threat removed (Show of Empathy)"
 	},
 	"Hidden in Shadow": {
 		"alterants": {
@@ -3381,10 +3583,99 @@
 		}
 	},
 	"Impact-Dampening Suit #27183a": {
-		"TODO": "campaign mode not supported"
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "health",
+					"trigger": "my_identity",
+					"alteration": 2
+				}
+			]
+		},
+		"step_started": {
+			"display_section": "hero interrupt",
+			"event_filters": {
+				"step_name": "VILLAIN_THREAT"
+			},
+			"is_optional_board": true,
+			"board": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"hero_form"
+					]
+				},
+				{
+					"name": "pay_cost",
+					"cost": {
+						"unc": 1
+					},
+					"is_cost": true
+				},
+				{
+					"name": "add_script",
+					"subject": "my_hero",
+					"end_condition": "phase_ended",
+					"script": {
+						"interrupt_receive_damage": {
+							"event_filters": {
+								"tags": [
+									"attack"
+								]
+							},
+							"trigger": "self",
+							"board": [
+								{
+									"name": "prevent",
+									"amount": 1,
+									"subject": "interrupted_event"
+								}
+							]
+						}
+					}
+				}
+			]
+		},
+		"_comments": "S.H.I.E.L.D. Tech (Sinister Motives campaign): put into play at setup by the campaign (Setup keyword)"
 	},
 	"Impact-Dampening Suit #27183b": {
-		"TODO": "campaign mode not supported"
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "health",
+					"trigger": "my_identity",
+					"alteration": 3
+				}
+			]
+		},
+		"interrupt_receive_damage": {
+			"display_section": "hero interrupt",
+			"event_filters": {
+				"tags": [
+					"attack"
+				],
+				"amount": ">0"
+			},
+			"trigger": "my_hero",
+			"is_optional_board": true,
+			"board": [
+				{
+					"name": "discard",
+					"subject": "index",
+					"subject_index": "top",
+					"src_container": "deck_my_hero",
+					"is_cost": true
+				},
+				{
+					"name": "prevent",
+					"amount": 1,
+					"subject": "interrupted_event"
+				}
+			]
+		}
 	},
 	"Improvised Weapons": {
 		"self_moved_to_board": {
@@ -3980,10 +4271,82 @@
 		"_sinister_six_villain_death": {}
 	},
 	"Laser Goggles #27184a": {
-		"TODO": "campaign mode not supported"
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "thwart",
+					"trigger": "my_hero",
+					"alteration": -1
+				},
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "attack",
+					"trigger": "my_hero",
+					"alteration": 1
+				}
+			]
+		},
+		"interrupt_pre_receive_damage": {
+			"event_filters": {
+				"tags": [
+					"attack",
+					"basic power"
+				]
+			},
+			"trigger": "my_hero",
+			"board": [
+				{
+					"name": "replacement_effect",
+					"subject": "interrupted_event",
+					"replacements": {
+						"additional_tags": [
+							"overkill"
+						]
+					}
+				}
+			]
+		},
+		"_comments": "S.H.I.E.L.D. Tech (Sinister Motives campaign): put into play at setup by the campaign (Setup keyword)"
 	},
 	"Laser Goggles #27184b": {
-		"TODO": "campaign mode not supported"
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "thwart",
+					"trigger": "my_hero",
+					"alteration": -1
+				},
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "attack",
+					"trigger": "my_hero",
+					"alteration": 2
+				}
+			]
+		},
+		"interrupt_pre_receive_damage": {
+			"event_filters": {
+				"tags": [
+					"attack",
+					"basic power"
+				]
+			},
+			"trigger": "my_hero",
+			"board": [
+				{
+					"name": "replacement_effect",
+					"subject": "interrupted_event",
+					"replacements": {
+						"additional_tags": [
+							"overkill",
+							"piercing"
+						]
+					}
+				}
+			]
+		}
 	},
 	"Lashing Out": {
 		"response": {
@@ -4720,7 +5083,42 @@
 		}
 	},
 	"Off the Rails": {
-		"TODO": "campaign mode not supported"
+		"step_started": {
+			"display_section": "forced interrupt",
+			"event_filters": {
+				"step_name": "VILLAIN_THREAT"
+			},
+			"board": [
+				{
+					"name": "mod_tokens",
+					"token_name": "speed",
+					"modification": 1,
+					"subject": "self"
+				}
+			]
+		},
+		"card_token_modified": {
+			"trigger": "self",
+			"filter_token_name": "speed",
+			"filter_count": 2,
+			"comparison": "ge",
+			"board": [
+				{
+					"name": "move_card_to_container",
+					"subject": "self",
+					"dest_container": "removed_from_game"
+				},
+				{
+					"name": "discard",
+					"subject": "index",
+					"subject_index": "top",
+					"subject_count": 3,
+					"src_container": "deck",
+					"for_each_player": true
+				}
+			]
+		},
+		"_comments": "the villain phase begins: its first step starts (VILLAIN_THREAT)"
 	},
 	"Old Grudge": {
 		"reveal": {
@@ -5193,10 +5591,90 @@
 		}
 	},
 	"Propulsion Gauntlet #27185a": {
-		"TODO": "campaign mode not supported"
+		"manual": {
+			"board": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"hero_action"
+					]
+				},
+				{
+					"name": "exhaust_card",
+					"subject": "self",
+					"is_cost": true
+				},
+				{
+					"name": "indirect_damage",
+					"amount": 2,
+					"subject": "my_hero",
+					"is_cost": true
+				},
+				{
+					"name": "ready_card",
+					"subject": "my_hero"
+				}
+			]
+		},
+		"_comments": "S.H.I.E.L.D. Tech (Sinister Motives campaign): put into play at setup by the campaign (Setup keyword)"
 	},
 	"Propulsion Gauntlet #27185b": {
-		"TODO": "campaign mode not supported"
+		"manual": {
+			"board": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"hero_action"
+					]
+				},
+				{
+					"name": "exhaust_card",
+					"subject": "self",
+					"is_cost": true
+				},
+				{
+					"name": "indirect_damage",
+					"amount": 2,
+					"subject": "my_hero",
+					"is_cost": true
+				},
+				{
+					"name": "ready_card",
+					"subject": "my_hero"
+				},
+				{
+					"name": "add_script",
+					"subject": "my_hero",
+					"end_condition": "phase_ended",
+					"script": {
+						"alterants": {
+							"all": [
+								{
+									"filter_task": "get_property",
+									"filter_property_name": "thwart",
+									"trigger": "self",
+									"alteration": 1
+								},
+								{
+									"filter_task": "get_property",
+									"filter_property_name": "attack",
+									"trigger": "self",
+									"alteration": 1
+								},
+								{
+									"filter_task": "get_property",
+									"filter_property_name": "defense",
+									"trigger": "self",
+									"alteration": 1
+								}
+							]
+						}
+					}
+				}
+			]
+		}
 	},
 	"Prowler": {
 		"reveal_alter_ego": {
@@ -5211,10 +5689,121 @@
 		}
 	},
 	"Public Outcry #27174a": {
-		"TODO": "campaign mode not supported"
+		"on_load": {
+			"all": [
+				{
+					"name": "save_variable",
+					"var_type": "str",
+					"var_name": "my_all_purpose_token_name",
+					"value": "notoriety"
+				}
+			]
+		},
+		"self_moved_to_board": {
+			"board": [
+				{
+					"name": "mod_tokens",
+					"token_name": "notoriety",
+					"modification": "2p",
+					"subject": "self"
+				}
+			]
+		},
+		"card_defeated": {
+			"display_section": "response",
+			"filter_state_trigger": [
+				{
+					"filter_properties": {
+						"type_code": "minion"
+					}
+				},
+				{
+					"filter_properties": {
+						"type_code": "side_scheme"
+					}
+				}
+			],
+			"is_optional_board": true,
+			"board": [
+				{
+					"name": "mod_tokens",
+					"token_name": "notoriety",
+					"modification": -1,
+					"subject": "self"
+				}
+			]
+		},
+		"card_token_modified": {
+			"trigger": "self",
+			"filter_count": 0,
+			"filter_token_name": "notoriety",
+			"board": [
+				{
+					"name": "move_card_to_container",
+					"subject": "self",
+					"dest_container": "victory_display"
+				}
+			]
+		},
+		"_comments": "Uses without the uses macro (T'Challa's Shadow): at 0 counters, to the victory display (Victory 1)"
 	},
 	"Public Outcry #27174b": {
-		"TODO": "campaign mode not supported"
+		"on_load": {
+			"all": [
+				{
+					"name": "save_variable",
+					"var_type": "str",
+					"var_name": "my_all_purpose_token_name",
+					"value": "notoriety"
+				}
+			]
+		},
+		"self_moved_to_board": {
+			"board": [
+				{
+					"name": "mod_tokens",
+					"token_name": "notoriety",
+					"modification": 3,
+					"subject": "self"
+				}
+			]
+		},
+		"card_defeated": {
+			"display_section": "response",
+			"filter_state_trigger": [
+				{
+					"filter_properties": {
+						"type_code": "minion"
+					}
+				},
+				{
+					"filter_properties": {
+						"type_code": "side_scheme"
+					}
+				}
+			],
+			"is_optional_board": true,
+			"board": [
+				{
+					"name": "mod_tokens",
+					"token_name": "notoriety",
+					"modification": -1,
+					"subject": "self"
+				}
+			]
+		},
+		"card_token_modified": {
+			"trigger": "self",
+			"filter_count": 0,
+			"filter_token_name": "notoriety",
+			"board": [
+				{
+					"name": "move_card_to_container",
+					"subject": "self",
+					"dest_container": "victory_display"
+				}
+			]
+		}
 	},
 	"Razor Claws": {
 		"self_moved_to_board": {
@@ -5327,10 +5916,42 @@
 		}
 	},
 	"Retinal Display #27186a": {
-		"TODO": "campaign mode not supported"
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "thwart",
+					"trigger": "my_hero",
+					"alteration": 1
+				},
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "bypass_crisis",
+					"trigger": "my_hero",
+					"alteration": 1
+				}
+			]
+		},
+		"_comments": "S.H.I.E.L.D. Tech (Sinister Motives campaign): put into play at setup by the campaign (Setup keyword). TODO: 'basic thwart only against the scheme with the most threat' not enforced; bypass_crisis applies to all of the hero's thwarts"
 	},
 	"Retinal Display #27186b": {
-		"TODO": "campaign mode not supported"
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "thwart",
+					"trigger": "my_hero",
+					"alteration": 2
+				},
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "bypass_crisis",
+					"trigger": "my_hero",
+					"alteration": 1
+				}
+			]
+		},
+		"_comments": "TODO: 'most threat' restriction and patrol not handled"
 	},
 	"Return the Favor": {
 		"manual": {
@@ -5516,7 +6137,44 @@
 		}
 	},
 	"Rubble Rescue": {
-		"TODO": "campaign mode not supported"
+		"interrupt": {
+			"event_name": "remove_threat",
+			"event_filters": {
+				"target": "self",
+				"tags": [
+					"basic power"
+				]
+			},
+			"filter_state_trigger": [
+				{
+					"filter_group": "group_friendly"
+				}
+			],
+			"is_optional_board": true,
+			"board": {
+				"Use THW": [
+					{
+						"name": "nop"
+					}
+				],
+				"Use ATK": [
+					{
+						"name": "replacement_effect",
+						"subject": "interrupted_event",
+						"replacements": {
+							"amount": {
+								"func_name": "get_subject_int_property",
+								"func_params": {
+									"property": "attack",
+									"subject": "trigger"
+								}
+							}
+						}
+					}
+				]
+			}
+		},
+		"_comments": "as The Red House (trors), for basic thwarts only"
 	},
 	"Sand Clone": {
 		"alterants": {
@@ -5987,10 +6645,101 @@
 		}
 	},
 	"Shock Knuckles #27187a": {
-		"TODO": "campaign mode not supported"
+		"basic_attack_happened": {
+			"display_section": "hero response",
+			"trigger": "my_hero",
+			"event_filters": {
+				"filter_state_target": [
+					{
+						"filter_group": "group_enemies"
+					}
+				]
+			},
+			"is_optional_board": true,
+			"board": [
+				{
+					"name": "discard",
+					"subject": "index",
+					"subject_index": "top",
+					"src_container": "deck_villain"
+				},
+				{
+					"name": "conditional_script",
+					"options": [
+						{
+							"condition": {
+								"func_name": "count_boost_icons==0",
+								"func_params": {
+									"subject": "previous"
+								}
+							},
+							"nested_tasks": [
+								{
+									"name": "mod_tokens",
+									"token_name": "stunned",
+									"modification": 1,
+									"subject": "trigger_details_target"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		"_comments": "S.H.I.E.L.D. Tech (Sinister Motives campaign): put into play at setup by the campaign (Setup keyword)"
 	},
 	"Shock Knuckles #27187b": {
-		"TODO": "campaign mode not supported"
+		"basic_attack_happened": {
+			"display_section": "hero response",
+			"trigger": "my_hero",
+			"event_filters": {
+				"filter_state_target": [
+					{
+						"filter_group": "group_enemies"
+					}
+				]
+			},
+			"is_optional_board": true,
+			"board": [
+				{
+					"name": "discard",
+					"subject": "index",
+					"subject_index": "top",
+					"src_container": "deck_villain"
+				},
+				{
+					"name": "conditional_script",
+					"options": [
+						{
+							"condition": {
+								"func_name": "count_boost_icons<=1",
+								"func_params": {
+									"subject": "previous"
+								}
+							},
+							"nested_tasks": [
+								{
+									"name": "mod_tokens",
+									"token_name": "stunned",
+									"modification": 1,
+									"subject": "trigger_details_target"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "attack",
+					"trigger": "my_hero",
+					"alteration": 1
+				}
+			]
+		}
 	},
 	"Silk - Cindy Moon": {
 		"card_played": {
@@ -6481,7 +7230,41 @@
 		}
 	},
 	"Smear Campaign": {
-		"TODO": "campaign mode not supported"
+		"reveal": {
+			"all": [
+				{
+					"name": "mod_tokens",
+					"token_name": "notoriety",
+					"modification": 2,
+					"subject": "Public Outcry",
+					"is_cost": true
+				},
+				{
+					"name": "move_card_to_container",
+					"subject": "self",
+					"dest_container": "removed_from_game"
+				},
+				{
+					"name": "add_threat",
+					"amount": 2,
+					"subject": "main_scheme",
+					"is_else": true
+				},
+				{
+					"name": "surge",
+					"amount": {
+						"if": {
+							"func_name": "get_scenario_option_value",
+							"func_params": {
+								"option_name": "expert_mode"
+							}
+						},
+						"then": 1,
+						"else": 0
+					}
+				}
+			]
+		}
 	},
 	"Smoke Bombs": {
 		"uses": {
@@ -6529,7 +7312,131 @@
 		}
 	},
 	"Snitches Get Stitches": {
-		"TODO": "campaign mode not supported"
+		"card_moved_to_board": {
+			"trigger": "self",
+			"board": [
+				{
+					"name": "attach_to_card",
+					"subject": "boardseek",
+					"is_cost": true,
+					"filter_state_seek": [
+						{
+							"filter_properties": {
+								"code": "27190"
+							}
+						}
+					]
+				},
+				{
+					"name": "surge",
+					"is_else": true
+				},
+				{
+					"name": "discard",
+					"subject": "self",
+					"is_else": true
+				}
+			]
+		},
+		"interrupt_enemy_initiates_attack": {
+			"display_section": "forced interrupt",
+			"filter_state_trigger": [
+				{
+					"filter_properties": {
+						"type_code": "villain"
+					}
+				}
+			],
+			"board": [
+				{
+					"name": "i_attack",
+					"action_owner": "trigger",
+					"subject": "host"
+				},
+				{
+					"name": "prevent",
+					"subject": "interrupted_event"
+				}
+			]
+		},
+		"interrupt_card_dies": {
+			"trigger": "host",
+			"board": [
+				{
+					"name": "prevent",
+					"subject": "interrupted_event"
+				},
+				{
+					"name": "move_card_to_container",
+					"subject": "host",
+					"dest_container": "victory_display"
+				},
+				{
+					"name": "move_card_to_container",
+					"subject": "self",
+					"dest_container": "victory_display"
+				}
+			]
+		},
+		"manual": {
+			"board": {
+				"Spend 2 physical": [
+					{
+						"name": "exhaust_card",
+						"subject": "host",
+						"is_cost": true
+					},
+					{
+						"name": "pay_cost",
+						"cost": {
+							"physical": 2
+						},
+						"is_cost": true
+					},
+					{
+						"name": "discard",
+						"subject": "self"
+					}
+				],
+				"Spend 2 mental": [
+					{
+						"name": "exhaust_card",
+						"subject": "host",
+						"is_cost": true
+					},
+					{
+						"name": "pay_cost",
+						"cost": {
+							"mental": 2
+						},
+						"is_cost": true
+					},
+					{
+						"name": "discard",
+						"subject": "self"
+					}
+				],
+				"Spend 2 energy": [
+					{
+						"name": "exhaust_card",
+						"subject": "host",
+						"is_cost": true
+					},
+					{
+						"name": "pay_cost",
+						"cost": {
+							"energy": 2
+						},
+						"is_cost": true
+					},
+					{
+						"name": "discard",
+						"subject": "self"
+					}
+				]
+			}
+		},
+		"_comments": "attaches to Venom (Eddie Brock, the campaign ally). Venom defeated while attached (by the redirected attacks): Venom and this card go to the victory display. 'Same type': one choice per resource type"
 	},
 	"Spider-Man - Miles Morales": {
 		"card_played": {
@@ -8266,10 +9173,65 @@
 		"_sinister_six_villain_death": {}
 	},
 	"Wave Bracers #27188a": {
-		"TODO": "campaign mode not supported"
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "attack",
+					"trigger": "my_hero",
+					"alteration": -1
+				},
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "defense",
+					"trigger": "my_hero",
+					"alteration": 1
+				},
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "retaliate",
+					"trigger": "my_hero",
+					"alteration": 1
+				},
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "steady",
+					"trigger": "my_hero",
+					"alteration": 1
+				}
+			]
+		},
+		"_comments": "S.H.I.E.L.D. Tech (Sinister Motives campaign): put into play at setup by the campaign (Setup keyword)"
 	},
 	"Wave Bracers #27188b": {
-		"TODO": "campaign mode not supported"
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "attack",
+					"trigger": "my_hero",
+					"alteration": -1
+				},
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "defense",
+					"trigger": "my_hero",
+					"alteration": 2
+				},
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "retaliate",
+					"trigger": "my_hero",
+					"alteration": 1
+				},
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "stalwart",
+					"trigger": "my_hero",
+					"alteration": 1
+				}
+			]
+		}
 	},
 	"We Are One": {
 		"self_moved_to_board": {
@@ -8748,10 +9710,90 @@
 		}
 	},
 	"Wrist Navigator #27189a": {
-		"TODO": "campaign mode not supported"
+		"card_moved_to_board": {
+			"display_section": "forced response",
+			"filter_state_trigger": [
+				{
+					"filter_properties": {
+						"type_code": "minion"
+					}
+				},
+				{
+					"filter_properties": {
+						"type_code": "side_scheme"
+					}
+				}
+			],
+			"board": [
+				{
+					"name": "attach_to_card",
+					"subject": "trigger"
+				}
+			]
+		},
+		"interrupt_card_dies": {
+			"trigger": "host",
+			"is_optional_board": true,
+			"board": [
+				{
+					"name": "draw_cards",
+					"amount": 1,
+					"subject": "my_identity"
+				},
+				{
+					"name": "move_card_to_board",
+					"subject": "self",
+					"grid_name": "upgrade_support_my_hero",
+					"_comments": "returns to its controller's play area"
+				}
+			]
+		},
+		"_comments": "S.H.I.E.L.D. Tech (Sinister Motives campaign): put into play at setup by the campaign (Setup keyword). Untested: a player upgrade attached to an enemy card"
 	},
 	"Wrist Navigator #27189b": {
-		"TODO": "campaign mode not supported"
+		"card_moved_to_board": {
+			"display_section": "forced response",
+			"filter_state_trigger": [
+				{
+					"filter_properties": {
+						"type_code": "minion"
+					}
+				},
+				{
+					"filter_properties": {
+						"type_code": "side_scheme"
+					}
+				}
+			],
+			"board": [
+				{
+					"name": "attach_to_card",
+					"subject": "trigger"
+				}
+			]
+		},
+		"interrupt_card_dies": {
+			"trigger": "host",
+			"is_optional_board": true,
+			"board": [
+				{
+					"name": "draw_cards",
+					"amount": 2,
+					"subject": "my_identity"
+				},
+				{
+					"name": "discard",
+					"subject": "tutor_and_choose",
+					"src_container": "hand_my_hero"
+				},
+				{
+					"name": "move_card_to_board",
+					"subject": "self",
+					"grid_name": "upgrade_support_my_hero",
+					"_comments": "returns to its controller's play area"
+				}
+			]
+		}
 	},
 	"Young Love": {
 		"manual": {

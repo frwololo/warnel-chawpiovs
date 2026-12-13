@@ -163,15 +163,17 @@ func set_player_deck(player_index: int, deck_data: Dictionary):
 	_lock_deck(player_index)
 
 #
-# Expert campaign: the deck lock ("deck_lock" of the expert rules, The
-# Galaxy's Most Wanted): the aspect and basic cards of a player's deck can't
-# change once the campaign started
+# Expert campaign: the decks the players started with. The older boxes
+# (The Rise of Red Skull to The Mad Titan's Shadow) didn't allow aspect and
+# basic cards to change, Sinister Motives made it optional, the later boxes
+# dropped it: it's the players' call. TeamSelection only warns when a deck
+# changed (CampaignRules.deck_warnings)
 #
 
 const LOCKED_FACTIONS := ["aggression", "justice", "leadership", "protection", "pool", "basic"]
 
 func has_deck_lock() -> bool:
-	return expert_campaign and bool(CampaignData.get_expert(campaign_id).get("deck_lock", false))
+	return expert_campaign
 
 #the aspect and basic cards of a deck: {card id: count}
 static func locked_cards_of(deck_data) -> Dictionary:

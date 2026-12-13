@@ -1549,6 +1549,11 @@ func _launch_server_game():
 	#doesn't start until the team follows them
 	if is_campaign_mode() and _show_campaign_problems(gameData.campaign):
 		return
+	#expert campaign: a deck changed since the first scenario. A warning, the
+	#players decide (launches when confirmed)
+	if is_campaign_mode() and !_deck_warning_accepted and _show_campaign_deck_warning(gameData.campaign):
+		return
+	_deck_warning_accepted = false
 	disable_launch_button()
 	var serialized_team = {}
 	for key in team.keys():
@@ -1662,6 +1667,24 @@ func _campaign_team() -> Array:
 			var owner = data.owner.get_id() if data.owner else 1
 			heroes.append({"hero_id": data.get_hero_id(), "deck_data": data.deck_data, "owner": owner})
 	return heroes
+
+#expert campaign, a deck changed since the first scenario: shown before
+#launching. Exported: the text before the list of decks
+export var expert_deck_warning := "Just so you know, real experts keep the same deck from start to finish."
+var _deck_warning_accepted := false
+
+func _show_campaign_deck_warning(state) -> bool:
+	var warnings = CampaignRules.deck_warnings(state, _campaign_team())
+	if !warnings:
+		return false
+	var dialog: ConfirmationDialog = get_node("%CampaignDeckWarningDialog")
+	dialog.dialog_text = expert_deck_warning + "\n\nChanged since the first scenario:\n" + warnings
+	dialog.popup_centered()
+	return true
+
+func _on_CampaignDeckWarningDialog_confirmed():
+	_deck_warning_accepted = true
+	_launch_server_game()
 
 #the team breaks the campaign's rules: a dialog says how, true
 func _show_campaign_problems(state) -> bool:

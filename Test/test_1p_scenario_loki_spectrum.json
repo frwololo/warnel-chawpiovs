@@ -245,7 +245,13 @@
 					}
 				}
 			],
-			"villain_misc": [],
+			"villain_misc": [
+				{
+					"card": "21132",
+					"owner_hero_id": 0,
+					"_comments": "Reality Stone"
+				}
+			],
 			"victory_display": [],
 			"set_aside": [
 				{
@@ -325,11 +331,6 @@
 			"tmp_pile2": [],
 			"tmp_pile3": [],
 			"deck_infinity_stone": [
-				{
-					"card": "21132",
-					"owner_hero_id": 0,
-					"_comments": "Reality Stone"
-				},
 				{
 					"card": "21134",
 					"owner_hero_id": 0,

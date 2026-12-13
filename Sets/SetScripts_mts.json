@@ -415,6 +415,14 @@
 		}
 	},
 	"All Hail King Loki - 1A": {
+		"extra_rules": [
+			{
+				"ignore_setup_keyword": [
+					"Norn Stone #21187a"
+				],
+				"_comments": "Norn Stones come into play from set_aside by mistake in campaign mode, this is a hack to keep them away"
+			}
+		],
 		"setup": {
 			"all": [
 				{
@@ -435,9 +443,18 @@
 				},
 				{
 					"name": "reveal_encounter",
-					"subject": "index",
-					"subject_index": "top",
-					"src_container": "deck_infinity_stone"
+					"subject": "tutor",
+					"sort_by": "random",
+					"subject_count": 1,
+					"src_container": [
+						"deck_infinity_stone",
+						"deck_villain"
+					],
+					"filter_state_tutor": [
+						"environment",
+						"trait_infinity_stone"
+					],
+					"_comments": "the Infinity Gauntlet's setup (which builds the infinity stone deck from the encounter deck) runs after this one: a random infinity stone, from either deck. The deck is shuffled: same as its top card"
 				},
 				{
 					"name": "flip_doublesided_card",
@@ -4860,7 +4877,7 @@
 			"event_filters": {
 				"source": "board"
 			},
-			"board": [
+			"all": [
 				{
 					"name": "move_card_to_container",
 					"subject": "self",
@@ -4882,11 +4899,11 @@
 		"extra_rules": [
 			{
 				"ignore_setup_keyword": [
-					"Norn Stone #21187a",
+					"Norn Stone #21187a"
 				],
 				"_comments": "Norn Stones come into play from set_aside by mistake in campaign mode, this is a hack to keep them away"
 			}
-		],	
+		],
 		"setup": {
 			"board": [
 				{

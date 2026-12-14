@@ -1,0 +1,1428 @@
+{
+	"code": "mut_gen",
+	"name": "Mutant Genesis",
+	"box": "mut_gen",
+	"prohibited_cards": [],
+	"prohibited_modular_sets": [
+		"future_past"
+	],
+	"map": {
+		"layout": "linear",
+		"start": "sabretooth",
+		"nodes": {
+			"sabretooth": {
+				"next": "project_wideawake"
+			},
+			"project_wideawake": {
+				"next": "master_mold"
+			},
+			"master_mold": {
+				"next": "mansion_attack"
+			},
+			"mansion_attack": {
+				"next": "magneto"
+			},
+			"magneto": {
+				"final": true
+			}
+		}
+	},
+	"expert": {
+		"heal": {
+			"acceleration": 1,
+			"text": "Heal to full: 1 acceleration token is placed on the main scheme at the next scenario's setup"
+		},
+		"lose_on_final_defeat": true
+	},
+	"steps": {
+		"captive_allies": {
+			"type": "choose_card",
+			"pool": "log_cards",
+			"log_pool_key": "captive_allies",
+			"keep": 4,
+			"optional": true,
+			"unique": true,
+			"text": "Captive allies: each player may add any of the captive allies rescued to their deck (shuffled into it at each setup)"
+		}
+	},
+	"log": {
+		"frightened_police_defeated": {
+			"scope": "group",
+			"type": "flag",
+			"label": "Frightened Police defeated"
+		},
+		"enemy_of_my_enemy_defeated": {
+			"scope": "group",
+			"type": "flag",
+			"label": "Enemy of My Enemy defeated"
+		},
+		"find_the_prisoners_defeated": {
+			"scope": "group",
+			"type": "flag",
+			"label": "Find the Prisoners defeated"
+		},
+		"surprise_attack_defeated": {
+			"scope": "group",
+			"type": "flag",
+			"label": "Surprise Attack defeated"
+		},
+		"future_past": {
+			"scope": "group",
+			"type": "cards",
+			"label": "Future Past cards (shuffled into the next encounter deck)"
+		},
+		"future_past_removed": {
+			"scope": "group",
+			"type": "cards",
+			"label": "Future Past cards removed from the campaign"
+		},
+		"jubilee": {
+			"scope": "group",
+			"type": "flag",
+			"label": "Jubilee"
+		},
+		"captive_allies": {
+			"scope": "group",
+			"type": "cards",
+			"label": "Captive allies"
+		},
+		"lost_allies": {
+			"scope": "group",
+			"type": "cards",
+			"label": "Allies left captive (removed from the campaign)",
+			"banned": true
+		}
+	},
+	"scenarios": {
+		"sabretooth": {
+			"name": "Sabretooth",
+			"scheme_id": "32063",
+			"set_code": "sabretooth",
+			"setup": [
+				{
+					"name": "campaign_set_aside",
+					"cards": [
+						"32166",
+						"32167",
+						"32168",
+						"32169",
+						"32170"
+					],
+					"summary": "The Future Past modular set is set aside (the Future Past deck)"
+				},
+				{
+					"name": "campaign_set_aside",
+					"cards": [
+						"32171a"
+					]
+				},
+				{
+					"name": "deal_encounter",
+					"immediate_reveal": true,
+					"subject": "tutor",
+					"src_container": "set_aside",
+					"filter_state_tutor": [
+						{
+							"filter_properties": {
+								"code": "32171a"
+							}
+						}
+					],
+					"summary": "Frightened Police (campaign side scheme) is revealed"
+				}
+			],
+			"victory": [
+				{
+					"name": "if",
+					"condition": {
+						"collect": {
+							"from": "cards",
+							"containers": [
+								"board",
+								"victory_display",
+								"discard_villain",
+								"removed_from_game",
+								"discard1",
+								"discard2",
+								"discard3",
+								"discard4"
+							],
+							"filter_properties": {
+								"code": "32171b"
+							},
+							"count": true
+						},
+						"comparison": "ge",
+						"value": 1
+					},
+					"then": [
+						{
+							"name": "campaign_log",
+							"op": "set",
+							"key": "frightened_police_defeated",
+							"value": true
+						}
+					]
+				},
+				{
+					"name": "campaign_log",
+					"op": "add",
+					"key": "future_past_removed",
+					"collect": {
+						"from": "cards",
+						"containers": [
+							"victory_display"
+						],
+						"filter_properties": {
+							"card_set_code": "future_past"
+						}
+					},
+					"_comments": "Future Past cards in the victory display: removed from the campaign"
+				},
+				{
+					"name": "campaign_log",
+					"op": "set",
+					"key": "future_past",
+					"collect": {
+						"from": "cards",
+						"containers": [
+							"deck_villain",
+							"discard_villain",
+							"board"
+						],
+						"filter_properties": {
+							"card_set_code": "future_past"
+						}
+					},
+					"_comments": "Future Past cards in the encounter deck, discard pile and in play"
+				}
+			]
+		},
+		"project_wideawake": {
+			"name": "Project Wideawake",
+			"scheme_id": "32087",
+			"set_code": "project_wideawake",
+			"setup": [
+				{
+					"name": "campaign_load_cards",
+					"cards": {
+						"campaign_cards": "future_past"
+					},
+					"dest_container": "deck_villain",
+					"summary": "The Future Past cards recorded are shuffled into the encounter deck"
+				},
+				{
+					"name": "shuffle_container",
+					"dest_container": "deck_villain"
+				},
+				{
+					"name": "if",
+					"condition": {
+						"not": {
+							"campaign_has_card": "32166",
+							"key": "future_past"
+						}
+					},
+					"then": [
+						{
+							"name": "if",
+							"condition": {
+								"not": {
+									"campaign_has_card": "32166",
+									"key": "future_past_removed"
+								}
+							},
+							"then": [
+								{
+									"name": "campaign_set_aside",
+									"cards": [
+										"32166"
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"not": {
+							"campaign_has_card": "32167",
+							"key": "future_past"
+						}
+					},
+					"then": [
+						{
+							"name": "if",
+							"condition": {
+								"not": {
+									"campaign_has_card": "32167",
+									"key": "future_past_removed"
+								}
+							},
+							"then": [
+								{
+									"name": "campaign_set_aside",
+									"cards": [
+										"32167"
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"not": {
+							"campaign_has_card": "32168",
+							"key": "future_past"
+						}
+					},
+					"then": [
+						{
+							"name": "if",
+							"condition": {
+								"not": {
+									"campaign_has_card": "32168",
+									"key": "future_past_removed"
+								}
+							},
+							"then": [
+								{
+									"name": "campaign_set_aside",
+									"cards": [
+										"32168"
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"not": {
+							"campaign_has_card": "32169",
+							"key": "future_past"
+						}
+					},
+					"then": [
+						{
+							"name": "if",
+							"condition": {
+								"not": {
+									"campaign_has_card": "32169",
+									"key": "future_past_removed"
+								}
+							},
+							"then": [
+								{
+									"name": "campaign_set_aside",
+									"cards": [
+										"32169"
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"not": {
+							"campaign_has_card": "32170",
+							"key": "future_past"
+						}
+					},
+					"then": [
+						{
+							"name": "if",
+							"condition": {
+								"not": {
+									"campaign_has_card": "32170",
+									"key": "future_past_removed"
+								}
+							},
+							"then": [
+								{
+									"name": "campaign_set_aside",
+									"cards": [
+										"32170"
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "campaign_set_aside",
+					"cards": [
+						"32172a"
+					]
+				},
+				{
+					"name": "deal_encounter",
+					"immediate_reveal": true,
+					"subject": "tutor",
+					"src_container": "set_aside",
+					"filter_state_tutor": [
+						{
+							"filter_properties": {
+								"code": "32172a"
+							}
+						}
+					],
+					"summary": "Enemy of My Enemy (campaign side scheme) is revealed"
+				}
+			],
+			"expert_setup": [
+				{
+					"name": "if",
+					"condition": {
+						"campaign_value": "heal_acceleration",
+						"comparison": "ge",
+						"value": 1
+					},
+					"then": [
+						{
+							"name": "mod_tokens",
+							"token_name": "acceleration",
+							"subject": "main_scheme",
+							"modification": {
+								"campaign_value": "heal_acceleration"
+							},
+							"summary": "Expert campaign: {value:heal_acceleration} acceleration token(s) on the main scheme for the heroes healed before this scenario"
+						}
+					]
+				}
+			],
+			"victory": [
+				{
+					"name": "if",
+					"condition": {
+						"collect": {
+							"from": "cards",
+							"containers": [
+								"board",
+								"victory_display",
+								"discard_villain",
+								"removed_from_game",
+								"discard1",
+								"discard2",
+								"discard3",
+								"discard4"
+							],
+							"filter_properties": {
+								"code": "32172b"
+							},
+							"count": true
+						},
+						"comparison": "ge",
+						"value": 1
+					},
+					"then": [
+						{
+							"name": "campaign_log",
+							"op": "set",
+							"key": "enemy_of_my_enemy_defeated",
+							"value": true
+						}
+					]
+				},
+				{
+					"name": "campaign_log",
+					"op": "add",
+					"key": "future_past_removed",
+					"collect": {
+						"from": "cards",
+						"containers": [
+							"victory_display"
+						],
+						"filter_properties": {
+							"card_set_code": "future_past"
+						}
+					},
+					"_comments": "Future Past cards in the victory display: removed from the campaign"
+				},
+				{
+					"name": "campaign_log",
+					"op": "set",
+					"key": "future_past",
+					"collect": {
+						"from": "cards",
+						"containers": [
+							"deck_villain",
+							"discard_villain",
+							"board"
+						],
+						"filter_properties": {
+							"card_set_code": "future_past"
+						}
+					},
+					"_comments": "Future Past cards in the encounter deck, discard pile and in play"
+				},
+				{
+					"name": "if",
+					"condition": {
+						"collect": {
+							"from": "cards",
+							"containers": [
+								"board"
+							],
+							"filter_properties": {
+								"code": "32088b"
+							},
+							"count": true
+						},
+						"comparison": "ge",
+						"value": 1
+					},
+					"then": [
+						{
+							"name": "campaign_log",
+							"op": "set",
+							"key": "jubilee",
+							"value": true
+						}
+					]
+				},
+				{
+					"name": "campaign_log",
+					"op": "add",
+					"key": "captive_allies",
+					"collect": {
+						"from": "cards",
+						"containers": [
+							"board",
+							"discard1",
+							"discard2",
+							"discard3",
+							"discard4"
+						],
+						"filter_properties": {
+							"type_code": "ally",
+							"trait_captive": 1
+						}
+					},
+					"_comments": "the Captive allies that entered play"
+				},
+				{
+					"name": "step",
+					"step": "captive_allies"
+				}
+			]
+		},
+		"master_mold": {
+			"name": "Master Mold",
+			"scheme_id": "32112",
+			"set_code": "master_mold",
+			"setup": [
+				{
+					"name": "campaign_load_cards",
+					"cards": {
+						"campaign_cards": "future_past"
+					},
+					"dest_container": "deck_villain",
+					"summary": "The Future Past cards recorded are shuffled into the encounter deck"
+				},
+				{
+					"name": "shuffle_container",
+					"dest_container": "deck_villain"
+				},
+				{
+					"name": "if",
+					"condition": {
+						"not": {
+							"campaign_has_card": "32166",
+							"key": "future_past"
+						}
+					},
+					"then": [
+						{
+							"name": "if",
+							"condition": {
+								"not": {
+									"campaign_has_card": "32166",
+									"key": "future_past_removed"
+								}
+							},
+							"then": [
+								{
+									"name": "campaign_set_aside",
+									"cards": [
+										"32166"
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"not": {
+							"campaign_has_card": "32167",
+							"key": "future_past"
+						}
+					},
+					"then": [
+						{
+							"name": "if",
+							"condition": {
+								"not": {
+									"campaign_has_card": "32167",
+									"key": "future_past_removed"
+								}
+							},
+							"then": [
+								{
+									"name": "campaign_set_aside",
+									"cards": [
+										"32167"
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"not": {
+							"campaign_has_card": "32168",
+							"key": "future_past"
+						}
+					},
+					"then": [
+						{
+							"name": "if",
+							"condition": {
+								"not": {
+									"campaign_has_card": "32168",
+									"key": "future_past_removed"
+								}
+							},
+							"then": [
+								{
+									"name": "campaign_set_aside",
+									"cards": [
+										"32168"
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"not": {
+							"campaign_has_card": "32169",
+							"key": "future_past"
+						}
+					},
+					"then": [
+						{
+							"name": "if",
+							"condition": {
+								"not": {
+									"campaign_has_card": "32169",
+									"key": "future_past_removed"
+								}
+							},
+							"then": [
+								{
+									"name": "campaign_set_aside",
+									"cards": [
+										"32169"
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"not": {
+							"campaign_has_card": "32170",
+							"key": "future_past"
+						}
+					},
+					"then": [
+						{
+							"name": "if",
+							"condition": {
+								"not": {
+									"campaign_has_card": "32170",
+									"key": "future_past_removed"
+								}
+							},
+							"then": [
+								{
+									"name": "campaign_set_aside",
+									"cards": [
+										"32170"
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"campaign_value": "jubilee",
+						"comparison": "ge",
+						"value": 1
+					},
+					"then": [
+						{
+							"name": "campaign_set_aside",
+							"cards": [
+								"32088b"
+							]
+						},
+						{
+							"name": "move_card_to_board",
+							"subject": "tutor",
+							"src_container": "set_aside",
+							"filter_state_tutor": [
+								{
+									"filter_properties": {
+										"code": "32088b"
+									}
+								}
+							],
+							"grid_name": "allies_first_player",
+							"summary": "Jubilee enters play under the first player's control"
+						}
+					]
+				},
+				{
+					"name": "campaign_set_aside",
+					"cards": [
+						"32173a"
+					]
+				},
+				{
+					"name": "deal_encounter",
+					"immediate_reveal": true,
+					"subject": "tutor",
+					"src_container": "set_aside",
+					"filter_state_tutor": [
+						{
+							"filter_properties": {
+								"code": "32173a"
+							}
+						}
+					],
+					"summary": "Find the Prisoners (campaign side scheme) is revealed"
+				}
+			],
+			"expert_setup": [
+				{
+					"name": "if",
+					"condition": {
+						"campaign_value": "heal_acceleration",
+						"comparison": "ge",
+						"value": 1
+					},
+					"then": [
+						{
+							"name": "mod_tokens",
+							"token_name": "acceleration",
+							"subject": "main_scheme",
+							"modification": {
+								"campaign_value": "heal_acceleration"
+							},
+							"summary": "Expert campaign: {value:heal_acceleration} acceleration token(s) on the main scheme for the heroes healed before this scenario"
+						}
+					]
+				}
+			],
+			"victory": [
+				{
+					"name": "if",
+					"condition": {
+						"collect": {
+							"from": "cards",
+							"containers": [
+								"board",
+								"victory_display",
+								"discard_villain",
+								"removed_from_game",
+								"discard1",
+								"discard2",
+								"discard3",
+								"discard4"
+							],
+							"filter_properties": {
+								"code": "32173b"
+							},
+							"count": true
+						},
+						"comparison": "ge",
+						"value": 1
+					},
+					"then": [
+						{
+							"name": "campaign_log",
+							"op": "set",
+							"key": "find_the_prisoners_defeated",
+							"value": true
+						}
+					]
+				},
+				{
+					"name": "campaign_log",
+					"op": "add",
+					"key": "future_past_removed",
+					"collect": {
+						"from": "cards",
+						"containers": [
+							"victory_display"
+						],
+						"filter_properties": {
+							"card_set_code": "future_past"
+						}
+					},
+					"_comments": "Future Past cards in the victory display: removed from the campaign"
+				},
+				{
+					"name": "campaign_log",
+					"op": "set",
+					"key": "future_past",
+					"collect": {
+						"from": "cards",
+						"containers": [
+							"deck_villain",
+							"discard_villain",
+							"board"
+						],
+						"filter_properties": {
+							"card_set_code": "future_past"
+						}
+					},
+					"_comments": "Future Past cards in the encounter deck, discard pile and in play"
+				},
+				{
+					"name": "campaign_log",
+					"op": "set",
+					"key": "jubilee",
+					"value": false
+				},
+				{
+					"name": "if",
+					"condition": {
+						"collect": {
+							"from": "cards",
+							"containers": [
+								"board"
+							],
+							"filter_properties": {
+								"code": "32088b"
+							},
+							"count": true
+						},
+						"comparison": "ge",
+						"value": 1
+					},
+					"then": [
+						{
+							"name": "campaign_log",
+							"op": "set",
+							"key": "jubilee",
+							"value": true
+						}
+					]
+				},
+				{
+					"name": "campaign_log",
+					"op": "add",
+					"key": "lost_allies",
+					"collect": {
+						"from": "cards",
+						"hosted_by": "Find the Prisoners",
+						"filter_properties": {
+							"type_code": "ally"
+						}
+					},
+					"_comments": "the allies still under Find the Prisoners: removed from the campaign"
+				},
+				{
+					"name": "campaign_log",
+					"op": "add",
+					"key": "lost_allies",
+					"collect": {
+						"from": "cards",
+						"hosted_by": "Rescue Captives",
+						"filter_properties": {
+							"type_code": "ally"
+						}
+					},
+					"_comments": "the allies still under Rescue Captives: removed from the campaign"
+				}
+			]
+		},
+		"mansion_attack": {
+			"name": "Mansion Attack",
+			"scheme_id": "32125",
+			"set_code": "mansion_attack",
+			"setup": [
+				{
+					"name": "campaign_load_cards",
+					"cards": {
+						"campaign_cards": "future_past"
+					},
+					"dest_container": "deck_villain",
+					"summary": "The Future Past cards recorded are shuffled into the encounter deck"
+				},
+				{
+					"name": "shuffle_container",
+					"dest_container": "deck_villain"
+				},
+				{
+					"name": "if",
+					"condition": {
+						"not": {
+							"campaign_has_card": "32166",
+							"key": "future_past"
+						}
+					},
+					"then": [
+						{
+							"name": "if",
+							"condition": {
+								"not": {
+									"campaign_has_card": "32166",
+									"key": "future_past_removed"
+								}
+							},
+							"then": [
+								{
+									"name": "campaign_set_aside",
+									"cards": [
+										"32166"
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"not": {
+							"campaign_has_card": "32167",
+							"key": "future_past"
+						}
+					},
+					"then": [
+						{
+							"name": "if",
+							"condition": {
+								"not": {
+									"campaign_has_card": "32167",
+									"key": "future_past_removed"
+								}
+							},
+							"then": [
+								{
+									"name": "campaign_set_aside",
+									"cards": [
+										"32167"
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"not": {
+							"campaign_has_card": "32168",
+							"key": "future_past"
+						}
+					},
+					"then": [
+						{
+							"name": "if",
+							"condition": {
+								"not": {
+									"campaign_has_card": "32168",
+									"key": "future_past_removed"
+								}
+							},
+							"then": [
+								{
+									"name": "campaign_set_aside",
+									"cards": [
+										"32168"
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"not": {
+							"campaign_has_card": "32169",
+							"key": "future_past"
+						}
+					},
+					"then": [
+						{
+							"name": "if",
+							"condition": {
+								"not": {
+									"campaign_has_card": "32169",
+									"key": "future_past_removed"
+								}
+							},
+							"then": [
+								{
+									"name": "campaign_set_aside",
+									"cards": [
+										"32169"
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"not": {
+							"campaign_has_card": "32170",
+							"key": "future_past"
+						}
+					},
+					"then": [
+						{
+							"name": "if",
+							"condition": {
+								"not": {
+									"campaign_has_card": "32170",
+									"key": "future_past_removed"
+								}
+							},
+							"then": [
+								{
+									"name": "campaign_set_aside",
+									"cards": [
+										"32170"
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"campaign_value": "jubilee",
+						"comparison": "ge",
+						"value": 1
+					},
+					"then": [
+						{
+							"name": "campaign_set_aside",
+							"cards": [
+								"32088b"
+							]
+						},
+						{
+							"name": "move_card_to_board",
+							"subject": "tutor",
+							"src_container": "set_aside",
+							"filter_state_tutor": [
+								{
+									"filter_properties": {
+										"code": "32088b"
+									}
+								}
+							],
+							"grid_name": "allies_first_player",
+							"summary": "Jubilee enters play under the first player's control"
+						}
+					]
+				},
+				{
+					"name": "campaign_set_aside",
+					"cards": [
+						"32174a"
+					]
+				},
+				{
+					"name": "deal_encounter",
+					"immediate_reveal": true,
+					"subject": "tutor",
+					"src_container": "set_aside",
+					"filter_state_tutor": [
+						{
+							"filter_properties": {
+								"code": "32174a"
+							}
+						}
+					],
+					"summary": "Surprise Attack (campaign side scheme) is revealed"
+				}
+			],
+			"expert_setup": [
+				{
+					"name": "if",
+					"condition": {
+						"campaign_value": "heal_acceleration",
+						"comparison": "ge",
+						"value": 1
+					},
+					"then": [
+						{
+							"name": "mod_tokens",
+							"token_name": "acceleration",
+							"subject": "main_scheme",
+							"modification": {
+								"campaign_value": "heal_acceleration"
+							},
+							"summary": "Expert campaign: {value:heal_acceleration} acceleration token(s) on the main scheme for the heroes healed before this scenario"
+						}
+					]
+				}
+			],
+			"victory": [
+				{
+					"name": "if",
+					"condition": {
+						"collect": {
+							"from": "cards",
+							"containers": [
+								"board",
+								"victory_display",
+								"discard_villain",
+								"removed_from_game",
+								"discard1",
+								"discard2",
+								"discard3",
+								"discard4"
+							],
+							"filter_properties": {
+								"code": "32174b"
+							},
+							"count": true
+						},
+						"comparison": "ge",
+						"value": 1
+					},
+					"then": [
+						{
+							"name": "campaign_log",
+							"op": "set",
+							"key": "surprise_attack_defeated",
+							"value": true
+						}
+					]
+				},
+				{
+					"name": "campaign_log",
+					"op": "add",
+					"key": "future_past_removed",
+					"collect": {
+						"from": "cards",
+						"containers": [
+							"victory_display"
+						],
+						"filter_properties": {
+							"card_set_code": "future_past"
+						}
+					},
+					"_comments": "Future Past cards in the victory display: removed from the campaign"
+				},
+				{
+					"name": "campaign_log",
+					"op": "set",
+					"key": "future_past",
+					"collect": {
+						"from": "cards",
+						"containers": [
+							"deck_villain",
+							"discard_villain",
+							"board"
+						],
+						"filter_properties": {
+							"card_set_code": "future_past"
+						}
+					},
+					"_comments": "Future Past cards in the encounter deck, discard pile and in play"
+				},
+				{
+					"name": "campaign_log",
+					"op": "set",
+					"key": "jubilee",
+					"value": false
+				},
+				{
+					"name": "if",
+					"condition": {
+						"collect": {
+							"from": "cards",
+							"containers": [
+								"board"
+							],
+							"filter_properties": {
+								"code": "32088b"
+							},
+							"count": true
+						},
+						"comparison": "ge",
+						"value": 1
+					},
+					"then": [
+						{
+							"name": "campaign_log",
+							"op": "set",
+							"key": "jubilee",
+							"value": true
+						}
+					]
+				}
+			]
+		},
+		"magneto": {
+			"name": "Magneto",
+			"scheme_id": "32141",
+			"set_code": "magneto_villain",
+			"setup": [
+				{
+					"name": "campaign_load_cards",
+					"cards": {
+						"campaign_cards": "future_past"
+					},
+					"dest_container": "deck_villain",
+					"summary": "The Future Past cards recorded are shuffled into the encounter deck"
+				},
+				{
+					"name": "shuffle_container",
+					"dest_container": "deck_villain"
+				},
+				{
+					"name": "if",
+					"condition": {
+						"not": {
+							"campaign_has_card": "32166",
+							"key": "future_past"
+						}
+					},
+					"then": [
+						{
+							"name": "if",
+							"condition": {
+								"not": {
+									"campaign_has_card": "32166",
+									"key": "future_past_removed"
+								}
+							},
+							"then": [
+								{
+									"name": "campaign_set_aside",
+									"cards": [
+										"32166"
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"not": {
+							"campaign_has_card": "32167",
+							"key": "future_past"
+						}
+					},
+					"then": [
+						{
+							"name": "if",
+							"condition": {
+								"not": {
+									"campaign_has_card": "32167",
+									"key": "future_past_removed"
+								}
+							},
+							"then": [
+								{
+									"name": "campaign_set_aside",
+									"cards": [
+										"32167"
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"not": {
+							"campaign_has_card": "32168",
+							"key": "future_past"
+						}
+					},
+					"then": [
+						{
+							"name": "if",
+							"condition": {
+								"not": {
+									"campaign_has_card": "32168",
+									"key": "future_past_removed"
+								}
+							},
+							"then": [
+								{
+									"name": "campaign_set_aside",
+									"cards": [
+										"32168"
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"not": {
+							"campaign_has_card": "32169",
+							"key": "future_past"
+						}
+					},
+					"then": [
+						{
+							"name": "if",
+							"condition": {
+								"not": {
+									"campaign_has_card": "32169",
+									"key": "future_past_removed"
+								}
+							},
+							"then": [
+								{
+									"name": "campaign_set_aside",
+									"cards": [
+										"32169"
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"not": {
+							"campaign_has_card": "32170",
+							"key": "future_past"
+						}
+					},
+					"then": [
+						{
+							"name": "if",
+							"condition": {
+								"not": {
+									"campaign_has_card": "32170",
+									"key": "future_past_removed"
+								}
+							},
+							"then": [
+								{
+									"name": "campaign_set_aside",
+									"cards": [
+										"32170"
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"campaign_value": "jubilee",
+						"comparison": "ge",
+						"value": 1
+					},
+					"then": [
+						{
+							"name": "campaign_set_aside",
+							"cards": [
+								"32088b"
+							]
+						},
+						{
+							"name": "move_card_to_board",
+							"subject": "tutor",
+							"src_container": "set_aside",
+							"filter_state_tutor": [
+								{
+									"filter_properties": {
+										"code": "32088b"
+									}
+								}
+							],
+							"grid_name": "allies_first_player",
+							"summary": "Jubilee enters play under the first player's control"
+						}
+					]
+				},
+				{
+					"name": "campaign_set_aside",
+					"cards": [
+						"32175a"
+					]
+				},
+				{
+					"name": "deal_encounter",
+					"immediate_reveal": true,
+					"subject": "tutor",
+					"src_container": "set_aside",
+					"filter_state_tutor": [
+						{
+							"filter_properties": {
+								"code": "32175a"
+							}
+						}
+					],
+					"summary": "Magneto's Fortress (campaign side scheme) is revealed"
+				}
+			],
+			"expert_setup": [
+				{
+					"name": "if",
+					"condition": {
+						"campaign_value": "heal_acceleration",
+						"comparison": "ge",
+						"value": 1
+					},
+					"then": [
+						{
+							"name": "mod_tokens",
+							"token_name": "acceleration",
+							"subject": "main_scheme",
+							"modification": {
+								"campaign_value": "heal_acceleration"
+							},
+							"summary": "Expert campaign: {value:heal_acceleration} acceleration token(s) on the main scheme for the heroes healed before this scenario"
+						}
+					]
+				}
+			],
+			"victory": []
+		}
+	}
+}

@@ -1997,6 +1997,12 @@ func swap_card(card:WCCard, to_card_id):
 			var tags = []
 			if attachment.is_boost():
 				tags = ["as_boost"]	
+			#cards tucked under the card stay tucked (Find the Prisoners'
+			#allies, under Rescue Captives once it flips)
+			elif attachment.is_inactive_attachment():
+				tags = ["as_inactive_attachment"]
+				if !attachment.is_faceup:
+					tags.append("facedown")
 			attachment.attach_to_host(new_card,false, tags)			
 		
 		if type_code == "main_scheme":

@@ -1080,7 +1080,40 @@
 		}
 	},
 	"Enemy of My Enemy": {
-		"TODO": "campaign mode not supported"
+		"interrupt_card_dies": {
+			"trigger": "self",
+			"all": [
+				{
+					"name": "prevent",
+					"subject": "interrupted_event"
+				},
+				{
+					"name": "move_card_to_container",
+					"subject": "tutor",
+					"sort_by": "random",
+					"subject_count": 1,
+					"src_container": "set_aside",
+					"dest_container": "deck_villain",
+					"filter_state_tutor": [
+						{
+							"filter_properties": {
+								"card_set_code": "future_past"
+							}
+						}
+					],
+					"_comments": "the top card of the Future Past deck: the Future Past cards are kept in the set aside area, in no order (a random one)"
+				},
+				{
+					"name": "shuffle_container",
+					"dest_container": "deck_villain"
+				},
+				{
+					"name": "flip_doublesided_card",
+					"subject": "self"
+				}
+			]
+		},
+		"_comments": "Mutant Genesis campaign side scheme (Project Wideawake). Its other side: Magneto (ally, Magneto - Erik Lehnsherr)"
 	},
 	"Energy Barrier": {
 		"self_moved_to_board": {
@@ -1300,7 +1333,70 @@
 		"TODO": "campaign mode not supported"
 	},
 	"Find the Prisoners": {
-		"TODO": "campaign mode not supported"
+		"_comments": "Mutant Genesis campaign side scheme (Master Mold). Its other side: Rescue Captives (the facedown allies stay under it, Board.swap_card)",
+		"reveal": {
+			"all": {
+				"_rules": {
+					"for_each_player": true,
+					"forced": true
+				},
+				"Place an ally facedown under Find the Prisoners": [
+					{
+						"name": "tuck_card_under_me",
+						"subject": "tutor_and_choose",
+						"src_container": "deck_my_hero",
+						"filter_state_tutor": [
+							{
+								"filter_properties": {
+									"type_code": "ally"
+								}
+							}
+						],
+						"tags": [
+							"facedown"
+						],
+						"is_cost": true
+					},
+					{
+						"name": "shuffle_container",
+						"dest_container": "deck_my_hero"
+					}
+				]
+			}
+		},
+		"interrupt_card_dies": {
+			"trigger": "self",
+			"all": [
+				{
+					"name": "prevent",
+					"subject": "interrupted_event"
+				},
+				{
+					"name": "move_card_to_container",
+					"subject": "tutor",
+					"sort_by": "random",
+					"subject_count": 1,
+					"src_container": "set_aside",
+					"dest_container": "deck_villain",
+					"filter_state_tutor": [
+						{
+							"filter_properties": {
+								"card_set_code": "future_past"
+							}
+						}
+					],
+					"_comments": "the top card of the Future Past deck: the Future Past cards are kept in the set aside area, in no order (a random one)"
+				},
+				{
+					"name": "shuffle_container",
+					"dest_container": "deck_villain"
+				},
+				{
+					"name": "flip_doublesided_card",
+					"subject": "self"
+				}
+			]
+		}
 	},
 	"Find the Senator": {
 		"interrupt_card_dies": {
@@ -1364,7 +1460,40 @@
 		"TODO": "campaign mode not supported"
 	},
 	"Frightened Police": {
-		"TODO": "campaign mode not supported"
+		"interrupt_card_dies": {
+			"trigger": "self",
+			"all": [
+				{
+					"name": "prevent",
+					"subject": "interrupted_event"
+				},
+				{
+					"name": "move_card_to_container",
+					"subject": "tutor",
+					"sort_by": "random",
+					"subject_count": 1,
+					"src_container": "set_aside",
+					"dest_container": "deck_villain",
+					"filter_state_tutor": [
+						{
+							"filter_properties": {
+								"card_set_code": "future_past"
+							}
+						}
+					],
+					"_comments": "the top card of the Future Past deck: the Future Past cards are kept in the set aside area, in no order (a random one)"
+				},
+				{
+					"name": "shuffle_container",
+					"dest_container": "deck_villain"
+				},
+				{
+					"name": "flip_doublesided_card",
+					"subject": "self"
+				}
+			]
+		},
+		"_comments": "Mutant Genesis campaign side scheme (Sabretooth). Its other side: Metro P.D."
 	},
 	"Gatekeeper": {
 		"attach_upgrade_to_target": {
@@ -2592,11 +2721,20 @@
 		}
 	},
 	"Magneto - Erik Lehnsherr": {
+		"reveal": {
+			"board": [
+				{
+					"name": "move_card_to_board",
+					"grid_name": "allies_first_player",
+					"subject": "self"
+				}
+			]
+		},
 		"first_player_changed": {
 			"board": [
 				{
 					"name": "move_card_to_board",
-					"grid_name": "upgrade_support_first_player",
+					"grid_name": "allies_first_player",
 					"subject": "self"
 				}
 			]
@@ -2689,7 +2827,40 @@
 		}
 	},
 	"Magneto's Fortress": {
-		"TODO": "campaign mode not supported"
+		"interrupt_card_dies": {
+			"trigger": "self",
+			"all": [
+				{
+					"name": "prevent",
+					"subject": "interrupted_event"
+				},
+				{
+					"name": "move_card_to_container",
+					"subject": "tutor",
+					"sort_by": "random",
+					"subject_count": 1,
+					"src_container": "set_aside",
+					"dest_container": "deck_villain",
+					"filter_state_tutor": [
+						{
+							"filter_properties": {
+								"card_set_code": "future_past"
+							}
+						}
+					],
+					"_comments": "the top card of the Future Past deck: the Future Past cards are kept in the set aside area, in no order (a random one)"
+				},
+				{
+					"name": "shuffle_container",
+					"dest_container": "deck_villain"
+				},
+				{
+					"name": "flip_doublesided_card",
+					"subject": "self"
+				}
+			]
+		},
+		"_comments": "Mutant Genesis campaign side scheme (Magneto). Its other side: Magneto's Power, attached to Magneto"
 	},
 	"Magneto's Helmet": {
 		"alterants": {
@@ -2748,7 +2919,15 @@
 		}
 	},
 	"Magneto's Power": {
-		"TODO": "campaign mode not supported"
+		"reveal": {
+			"board": [
+				{
+					"name": "attach_to_card",
+					"subject": "villain"
+				}
+			]
+		},
+		"_comments": "Attach to Magneto. Permanent (keyword). Its +1 ATK is its printed attack (applied to its host by the engine)"
 	},
 	"Master Mold - 1": {
 		"on_load": {
@@ -3135,18 +3314,67 @@
 		}
 	},
 	"Metro P.D.": {
-		"TODO": "campaign mode not supported",
-		"manual": {
+		"reveal": {
 			"board": [
 				{
-					"name": "constraints",
-					"is_cost": true,
-					"tags": [
-						"action_ability"
-					]
+					"name": "move_card_to_board",
+					"grid_name": "upgrade_support_first_player",
+					"subject": "self"
 				}
 			]
-		}
+		},
+		"first_player_changed": {
+			"board": [
+				{
+					"name": "move_card_to_board",
+					"grid_name": "upgrade_support_first_player",
+					"subject": "self"
+				}
+			]
+		},
+		"manual": {
+			"board": {
+				"Deal 1 damage": [
+					{
+						"name": "constraints",
+						"is_cost": true,
+						"tags": [
+							"action_ability"
+						]
+					},
+					{
+						"name": "exhaust_card",
+						"subject": "self",
+						"is_cost": true
+					},
+					{
+						"name": "deal_damage",
+						"amount": 1,
+						"subject": "an_enemy"
+					}
+				],
+				"Remove 1 threat": [
+					{
+						"name": "constraints",
+						"is_cost": true,
+						"tags": [
+							"action_ability"
+						]
+					},
+					{
+						"name": "exhaust_card",
+						"subject": "self",
+						"is_cost": true
+					},
+					{
+						"name": "remove_threat",
+						"amount": 1,
+						"subject": "a_scheme"
+					}
+				]
+			}
+		},
+		"_comments": "Permanent (keyword). The first player controls Metro P.D."
 	},
 	"Mutant Detected": {
 		"reveal": {
@@ -4529,7 +4757,52 @@
 		}
 	},
 	"Reactivate Defenses": {
-		"TODO": "campaign mode not supported"
+		"reveal": {
+			"board": [
+				{
+					"name": "move_card_to_board",
+					"grid_name": "upgrade_support_active_player",
+					"subject": "self"
+				}
+			]
+		},
+		"manual": {
+			"board": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"alter_ego_action"
+					]
+				},
+				{
+					"name": "pay_cost",
+					"cost": {
+						"energy": 1,
+						"mental": 1,
+						"physical": 1
+					},
+					"is_cost": true
+				},
+				{
+					"name": "deal_damage",
+					"amount": 5,
+					"subject": "boardseek",
+					"subject_count": "all",
+					"filter_state_seek": [
+						{
+							"filter_group": "group_enemies"
+						}
+					]
+				},
+				{
+					"name": "move_card_to_container",
+					"dest_container": "removed_from_game",
+					"subject": "self"
+				}
+			]
+		},
+		"_comments": "Reactivate Defenses (_cdb_patches: its card data says Reactive Defense)"
 	},
 	"Ready to Rumble": {
 		"give_to_player_max1": {},
@@ -4584,7 +4857,42 @@
 		}
 	},
 	"Rescue Captives": {
-		"TODO": "campaign mode not supported"
+		"_comments": "Response (any player): after you defeat a Sentinel minion, spend 1 resource of any type -> put a facedown ally under this card into play under your control",
+		"minion_died": {
+			"display_section": "response",
+			"filter_state_trigger": [
+				{
+					"filter_properties": {
+						"trait_sentinel": 1,
+						"comparison": "ge"
+					}
+				}
+			],
+			"is_optional_board": true,
+			"board": [
+				{
+					"name": "pay_cost",
+					"cost": {
+						"wild": 1
+					},
+					"is_cost": true
+				},
+				{
+					"name": "move_card_to_board",
+					"subject": "boardseek_and_choose",
+					"filter_state_seek": [
+						{
+							"filter_is_hosted_by": "self",
+							"filter_properties": {
+								"type_code": "ally"
+							}
+						}
+					],
+					"grid_name": "allies_active_player",
+					"is_cost": true
+				}
+			]
+		}
 	},
 	"Rescue Operation": {
 		"TODO": "campaign mode not supported"
@@ -5963,7 +6271,40 @@
 		}
 	},
 	"Surprise Attack": {
-		"TODO": "campaign mode not supported"
+		"interrupt_card_dies": {
+			"trigger": "self",
+			"all": [
+				{
+					"name": "prevent",
+					"subject": "interrupted_event"
+				},
+				{
+					"name": "move_card_to_container",
+					"subject": "tutor",
+					"sort_by": "random",
+					"subject_count": 1,
+					"src_container": "set_aside",
+					"dest_container": "deck_villain",
+					"filter_state_tutor": [
+						{
+							"filter_properties": {
+								"card_set_code": "future_past"
+							}
+						}
+					],
+					"_comments": "the top card of the Future Past deck: the Future Past cards are kept in the set aside area, in no order (a random one)"
+				},
+				{
+					"name": "shuffle_container",
+					"dest_container": "deck_villain"
+				},
+				{
+					"name": "flip_doublesided_card",
+					"subject": "self"
+				}
+			]
+		},
+		"_comments": "Mutant Genesis campaign side scheme (Mansion Attack). Its other side: Reactive Defense, in the play area of the player who defeated it (the active player)"
 	},
 	"Surprise!": {
 		"TODO": "campaign mode not supported"

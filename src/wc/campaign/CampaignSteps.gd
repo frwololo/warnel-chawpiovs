@@ -826,7 +826,8 @@ static func is_optional(step: Dictionary) -> bool:
 #"choose_card" options:
 #  "pool": where the cards come from: "cards" (the step's "cards", default),
 #      "aspect_cards" (every aspect card, one per title: Aspect Advantage),
-#      "player_deck" (the cards of the player's deck: Planning Ahead)
+#      "player_deck" (the cards of the player's deck: Planning Ahead),
+#      "log_cards" (a group card list of the log, "log_pool_key")
 #  "random": N: each player is dealt N cards of the pool at random (drawn
 #      when the step is queued: deal_step_offers) and picks among them
 #  "searchable": true: a search field, the cards matching it shown (a pool
@@ -873,6 +874,15 @@ static func get_step_pool(state, step: Dictionary, player_index: int) -> Array:
 					continue
 				names[name] = true
 				result.append(card_id)
+		"log_cards":
+			#a card list of the group's log (Mutant Genesis: the captive
+			#allies rescued)
+			var cards = state.get_value(str(step.get("log_pool_key", "")))
+			if typeof(cards) == TYPE_ARRAY:
+				for card in cards:
+					var card_id = cfc.get_corrected_card_id(str(card))
+					if card_id and !(card_id in result):
+						result.append(card_id)
 		"player_deck":
 			if player_index < 0 or player_index >= state.get_player_count():
 				return result

@@ -4,6 +4,8 @@
 class_name PhaseContainer
 extends Node2D
 
+const CampaignSteps = preload("res://src/wc/campaign/CampaignSteps.gd")
+
 var phaseLabel:Label
 var heroesStatus = []
 var heroPhaseScene = preload("res://src/wc/board/HeroPhase.tscn")
@@ -363,11 +365,14 @@ func get_current_status():
 func offer_to_mulligan() -> void:
 	cfc.add_ongoing_process(self, "offer_to_mulligan")
 	var my_heroes = gameData.get_my_heroes()
+	#campaign: more mulligans (Sinister Motives' reputation track)
+	var mulligans = 1 + int(CampaignSteps.campaign_game_rule("extra_mulligans", 0))
 	for hero_id in my_heroes:	
 		var hero_card = gameData.get_identity_card(hero_id)
-		var func_return = hero_card.execute_scripts(hero_card, "mulligan")
-		if func_return is GDScriptFunctionState && func_return.is_valid():
-			yield(func_return, "completed")	
+		for _i in mulligans:
+			var func_return = hero_card.execute_scripts(hero_card, "mulligan")
+			if func_return is GDScriptFunctionState && func_return.is_valid():
+				yield(func_return, "completed")	
 	set_current_step_complete(true, "offer_to_mulligan")		
 	cfc.remove_ongoing_process(self, "offer_to_mulligan")
 

@@ -23,6 +23,11 @@ const SUBTITLE_FONT_SIZE := 32
 #the cards can get small (the large preview shows them): a shop has many
 const STEP_CARD_MIN_HEIGHT := 40
 
+#a "searchable" step (a pool too big to show: Aspect Advantage): the cards
+#shown at most, the text of the search field
+export var search_max_shown := 12
+export var search_placeholder := "Search a card by name"
+
 #the current reward step: {player index: [card ids picked]}
 var _step_choices := {}
 #{player index: {card id: CampaignCardChoice}}
@@ -417,6 +422,9 @@ func _show_step():
 	_clear(players_container)
 	var players = CampaignSteps.get_step_players(state, step) if step else []
 	var has_choices = false
+	_step_all_choices = {}
+	_step_search = {}
+	var searchable = step.get("searchable", false)
 	for i in players:
 		var choices = CampaignSteps.get_step_choices(state, step, i)
 		if !choices:
@@ -424,6 +432,10 @@ func _show_step():
 		has_choices = true
 		_step_choices[i] = []
 		_step_buttons[i] = {}
+		_step_all_choices[i] = choices
+		if searchable:
+			#the cards matching the search only
+			choices = []
 		var row = HBoxContainer.new()
 		row.add_constant_override("separation", 10)
 		var name_label = Label.new()
@@ -437,19 +449,24 @@ func _show_step():
 		grid.columns = choices.size()
 		grid.add_constant_override("hseparation", STEP_CARD_SEPARATION)
 		grid.add_constant_override("vseparation", STEP_CARD_SEPARATION)
-		row.add_child(grid)
+		if searchable:
+			var column = VBoxContainer.new()
+			var search = LineEdit.new()
+			search.placeholder_text = search_placeholder
+			search.rect_min_size = Vector2(320, 0)
+			search.size_flags_horizontal = 0
+			search.editable = _is_mine(i)
+			search.connect("text_changed", self, "_on_step_search_changed", [i])
+			column.add_child(search)
+			column.add_child(grid)
+			row.add_child(column)
+			_step_search[i] = search
+		else:
+			row.add_child(grid)
 		_step_grids[i] = grid
 		_step_rows[i] = 1
 		for card_id in choices:
-			var button = CampaignCardChoiceScene.instance()
-			button.setup(card_id)
-			if currency:
-				button.hint_tooltip += " (" + str(CampaignSteps.get_price(step, card_id)) + " " + _currency_name(step) + ")"
-			#multiplayer: the hero's player picks
-			button.disabled = !_is_mine(i)
-			button.connect("toggled", self, "_step_card_toggled", [i, card_id])
-			grid.add_child(button)
-			_step_buttons[i][card_id] = button
+			_add_step_button(i, card_id)
 		players_container.add_child(row)
 		_update_step_row(i)
 	if !has_choices:
@@ -465,6 +482,54 @@ func _show_step():
 	get_node("%StepSkip").visible = CampaignSteps.is_optional(step) and !_is_client()
 	_update_step_confirm()
 	#once the rest of the screen is laid out
+	call_deferred("_fit_step_cards")
+
+#{player index: [card ids]}: all the cards a player can pick (a searchable
+#step shows those matching the search)
+var _step_all_choices := {}
+#{player index: LineEdit}
+var _step_search := {}
+
+func _add_step_button(player_index: int, card_id: String):
+	var step = _current_step_definition()
+	var button = CampaignCardChoiceScene.instance()
+	button.setup(card_id)
+	if CampaignSteps.has_currency(step):
+		button.hint_tooltip += " (" + str(CampaignSteps.get_price(step, card_id)) + " " + _currency_name(step) + ")"
+	#multiplayer: the hero's player picks
+	button.disabled = !_is_mine(player_index)
+	button.pressed = card_id in _step_choices.get(player_index, [])
+	button.connect("toggled", self, "_step_card_toggled", [player_index, card_id])
+	_step_grids[player_index].add_child(button)
+	_step_buttons[player_index][card_id] = button
+
+#a searchable step: the cards picked, then those whose name has the text
+#(search_max_shown at most)
+func _on_step_search_changed(text: String, player_index: int):
+	_show_step_matches(player_index, text)
+
+func _show_step_matches(player_index: int, text: String):
+	if !_step_grids.has(player_index):
+		return
+	var shown = _step_choices.get(player_index, []).duplicate()
+	text = text.strip_edges().to_lower()
+	if text:
+		for card_id in _step_all_choices.get(player_index, []):
+			if shown.size() >= search_max_shown:
+				break
+			if card_id in shown:
+				continue
+			if text in cfc.get_card_name_by_id(card_id).to_lower():
+				shown.append(card_id)
+	for card_id in _step_buttons[player_index].keys():
+		_step_buttons[player_index][card_id].queue_free()
+	_step_buttons[player_index] = {}
+	_showing_host_picks = true
+	for card_id in shown:
+		_add_step_button(player_index, card_id)
+	_showing_host_picks = false
+	_step_grids[player_index].columns = max(1, shown.size())
+	_update_step_row(player_index)
 	call_deferred("_fit_step_cards")
 
 #a step's cards take all the room they can: the scenarios column as narrow
@@ -486,6 +551,13 @@ func _limit_log_height():
 #in height (the rows of all players) and in width (the longest row)
 func _fit_step_cards():
 	if !step_panel.visible or !_step_buttons:
+		return
+	#a searchable step before any search: no cards shown
+	var any_button = false
+	for player_index in _step_buttons:
+		if _step_buttons[player_index]:
+			any_button = true
+	if !any_button:
 		return
 	_limit_log_height()
 	var buttons = []
@@ -608,7 +680,13 @@ func _step_card_toggled(pressed: bool, player_index: int, card_id: String):
 mastersync func request_step_pick(player_index: int, card_id: String, pressed: bool):
 	if !cfc.is_game_master() or !_sender_owns(player_index):
 		return
-	if !_step_buttons.has(player_index) or !_step_buttons[player_index].has(card_id):
+	if !_step_buttons.has(player_index):
+		return
+	if !_step_buttons[player_index].has(card_id):
+		#a searchable step: the card may not be shown on the host's screen
+		if card_id in _step_all_choices.get(player_index, []) and pressed != (card_id in _step_choices[player_index]):
+			_pick_step_card(pressed, player_index, card_id)
+			_share_step_choices()
 		return
 	var button = _step_buttons[player_index][card_id]
 	if button.pressed != pressed:
@@ -633,6 +711,9 @@ remotesync func receive_step_choices(choices: Dictionary):
 		for card_id in _step_buttons[player_index]:
 			_step_buttons[player_index][card_id].pressed = card_id in picked
 	_showing_host_picks = false
+	#a searchable step: the picks shown
+	for player_index in _step_search:
+		_show_step_matches(player_index, _step_search[player_index].text)
 	for player_index in _step_buttons:
 		_update_step_row(player_index)
 	_update_step_confirm()
@@ -642,7 +723,8 @@ func _pick_step_card(pressed: bool, player_index: int, card_id: String):
 	var budget = CampaignSteps.get_budget(gameData.campaign, step, player_index)
 	var picked: Array = _step_choices[player_index]
 	if pressed and CampaignSteps.get_price(step, card_id) > budget:
-		_step_buttons[player_index][card_id].pressed = false
+		if _step_buttons[player_index].has(card_id):
+			_step_buttons[player_index][card_id].pressed = false
 		return
 	if pressed:
 		if !(card_id in picked):
@@ -655,7 +737,8 @@ func _pick_step_card(pressed: bool, player_index: int, card_id: String):
 		#over the budget: the oldest picks go
 		while _step_spent(step, player_index) > budget and picked[0] != card_id:
 			var dropped = picked.pop_front()
-			_step_buttons[player_index][dropped].pressed = false
+			if _step_buttons[player_index].has(dropped):
+				_step_buttons[player_index][dropped].pressed = false
 	else:
 		picked.erase(card_id)
 	for one_player in _step_buttons:
@@ -679,6 +762,9 @@ func _update_step_confirm():
 func _can_pick_more(step: Dictionary, player_index: int) -> bool:
 	var left = CampaignSteps.get_budget(gameData.campaign, step, player_index) - _step_spent(step, player_index)
 	var picked = _step_choices[player_index]
+	#a searchable step: the cards shown are not all the cards
+	if step.get("searchable", false):
+		return left > 0
 	for card_id in _step_buttons[player_index]:
 		if card_id in picked or CampaignSteps.get_price(step, card_id) > left:
 			continue

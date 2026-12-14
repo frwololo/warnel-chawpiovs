@@ -563,7 +563,12 @@ func _add_campaign_setup():
 	#"if" tasks on the campaign log, one task per player... (the same on
 	#every client: they all have the campaign, GameData.receive_campaign)
 	var campaign_steps = load("res://src/wc/campaign/CampaignSteps.gd")
-	tasks = campaign_steps.expand_setup_tasks(gameData.campaign, tasks, 0, {"expert_mode": get_scenario_option("expert_mode")})
+	#then those of the boxes reached on the campaign's tracks (Sinister
+	#Motives' reputation)
+	tasks += campaign_steps.track_setup_tasks(gameData.campaign)
+	var context = {"expert_mode": get_scenario_option("expert_mode"),
+			"scenario_set": campaign_data.get_node_scenario(str(info.get("id", "")), str(info.get("node", ""))).get("set_code", "")}
+	tasks = campaign_steps.expand_setup_tasks(gameData.campaign, tasks, 0, context)
 	#what they do, told at the start of the game (Board)
 	set_scenario_option("campaign_setup_summary", campaign_steps.setup_summaries(tasks))
 	#the cards the campaign adds to the scenario, set aside before the game

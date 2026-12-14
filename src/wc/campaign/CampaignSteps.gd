@@ -88,12 +88,30 @@ static func expand_setup_tasks(state, tasks: Array, hero_id := 0, context := {})
 							player_task["_campaign_player"] = i + 1
 					result += player_tasks
 			_:
-				result.append(_resolve_setup_values(state, task.duplicate(true), hero_id))
+				result.append(_resolve_setup_values(state, task.duplicate(true), hero_id, context))
 	return result
 
-static func _resolve_setup_values(state, value, hero_id: int):
+#also:
+#  {"campaign_cards": key, "player"}: the card ids of a card list of the log
+#      (the Osborn Tech recorded)
+#  {"campaign_card": key, "player"}: its first card id ("" when empty: the
+#      player's Planning Ahead card)
+#  "{scenario_set}": the scenario's set code (the node's "set_code", context)
+static func _resolve_setup_values(state, value, hero_id: int, context := {}):
 	match typeof(value):
 		TYPE_DICTIONARY:
+			if value.has("campaign_cards") or value.has("campaign_card"):
+				var key = str(value.get("campaign_cards", value.get("campaign_card", "")))
+				var player = int(value.get("player", hero_id - 1 if hero_id else -1))
+				var cards = state.get_value(key, player) if state else []
+				if typeof(cards) != TYPE_ARRAY:
+					cards = []
+				var ids = []
+				for card in cards:
+					ids.append(str(card))
+				if value.has("campaign_cards"):
+					return ids
+				return ids[0] if ids else ""
 			if value.has("campaign_value"):
 				var player = int(value.get("player", hero_id - 1 if hero_id else -1))
 				var number = state.get_int_value(str(value["campaign_value"]), player) if state else 0
@@ -102,14 +120,15 @@ static func _resolve_setup_values(state, value, hero_id: int):
 					number = max(number, int(value["min"]))
 				return number
 			for key in value.keys():
-				value[key] = _resolve_setup_values(state, value[key], hero_id)
+				value[key] = _resolve_setup_values(state, value[key], hero_id, context)
 		TYPE_ARRAY:
 			for i in value.size():
-				value[i] = _resolve_setup_values(state, value[i], hero_id)
+				value[i] = _resolve_setup_values(state, value[i], hero_id, context)
 		TYPE_STRING:
 			if value == "{hero_id}":
 				return hero_id
 			value = value.replace("{hero_id}", str(hero_id))
+			value = value.replace("{scenario_set}", str(context.get("scenario_set", "")))
 			#summaries: the player's hero, a value of the log
 			if "{hero}" in value and state and hero_id > 0 and hero_id <= state.get_player_count():
 				value = value.replace("{hero}", cfc.get_card_name_by_id(str(state.players[hero_id - 1].get("hero_id", ""))))
@@ -181,7 +200,12 @@ static func game_ended(state, node_id: String, result: String, log_file := "", p
 			state.clear_heal_acceleration()
 	var script_name = "victory" if result == "victory" else "defeat"
 	var tasks = CampaignData.get_node_script(state.campaign_id, node_id, script_name, state.expert_campaign)
+	var tracks_before = _track_values(state)
 	run_tasks(state, tasks, node_id)
+	#the boxes of the track nodes just marked ("victory" tasks: a step, an
+	#Osborn Tech recorded...). Not after the last scenario: nothing follows
+	if result == "victory" and !CampaignData.is_final_node(state.campaign_id, node_id):
+		run_tasks(state, track_victory_tasks(state, tracks_before), node_id)
 	state.record_result(node_id, result, log_file)
 	#expert campaign: losing its final scenario loses the campaign
 	if result != "victory" and state.expert_campaign and CampaignData.is_final_node(state.campaign_id, node_id):
@@ -289,6 +313,77 @@ static func track_milestones_between(definition: Dictionary, from: int, to: int)
 	result.sort_custom(TrackMilestoneSorter, "sort")
 	return result
 
+#{key: value} of the group's tracks
+static func _track_values(state) -> Dictionary:
+	var result = {}
+	var schema = CampaignData.get_log_schema(state.campaign_id)
+	for key in schema:
+		if str(schema[key].get("type", "")) == "track" and schema[key].get("scope", "group") == "group":
+			result[key] = state.get_int_value(key)
+	return result
+
+#A box ("milestone") of a track does things:
+#  "victory": tasks run when its node is marked (end of a scenario won)
+#  "setup": Setup tasks of every scenario once its node is marked
+#  "game_rules": rules of every game once its node is marked
+#      ({"extra_mulligans": 1})
+#The "victory" tasks of the boxes whose node was marked since before ({key:
+#value}, _track_values)
+static func track_victory_tasks(state, before: Dictionary) -> Array:
+	var result = []
+	var schema = CampaignData.get_log_schema(state.campaign_id)
+	for key in before:
+		for milestone in track_milestones_between(schema.get(key, {}), int(before[key]), state.get_int_value(key)):
+			var tasks = milestone.get("victory", [])
+			if typeof(tasks) == TYPE_ARRAY:
+				result += tasks.duplicate(true)
+	return result
+
+#the boxes reached on the group's tracks
+static func reached_milestones(state) -> Array:
+	var result = []
+	if !state:
+		return result
+	var schema = CampaignData.get_log_schema(state.campaign_id)
+	for key in _track_values(state):
+		result += track_milestones_between(schema[key], 0, state.get_int_value(key))
+	return result
+
+#the "setup" tasks of the boxes reached, added to each scenario's Setup
+#(ScenarioDeckData._add_campaign_setup)
+static func track_setup_tasks(state) -> Array:
+	var result = []
+	for milestone in reached_milestones(state):
+		var tasks = milestone.get("setup", [])
+		if typeof(tasks) == TYPE_ARRAY:
+			result += tasks.duplicate(true)
+	return result
+
+#a rule of the game from the boxes reached: numbers add up, dictionaries
+#merge (0 / {} when none)
+static func get_game_rule(state, rule: String):
+	var result = null
+	for milestone in reached_milestones(state):
+		var rules = milestone.get("game_rules", {})
+		if typeof(rules) != TYPE_DICTIONARY or !rules.has(rule):
+			continue
+		var value = rules[rule]
+		if typeof(value) == TYPE_DICTIONARY:
+			if result == null:
+				result = {}
+			for key in value:
+				result[key] = value[key]
+		else:
+			result = (0 if result == null else int(result)) + int(value)
+	return result
+
+#the game rule of the running campaign game
+static func campaign_game_rule(rule: String, default):
+	if !gameData.is_campaign_game():
+		return default
+	var value = get_game_rule(gameData.campaign, rule)
+	return default if value == null else value
+
 class TrackMilestoneSorter:
 	static func sort(a, b) -> bool:
 		if int(a.get("node", 0)) != int(b.get("node", 0)):
@@ -356,7 +451,8 @@ static func run_tasks(state, tasks: Array, node_id := ""):
 			"add_campaign_cards":
 				_add_campaign_cards(state, task)
 			"step":
-				state.queue_step(str(task.get("step", "")), node_id)
+				var step_id = str(task.get("step", ""))
+				state.queue_step(step_id, node_id, deal_step_offers(state, CampaignData.get_step(state.campaign_id, step_id)))
 			"if":
 				var branch = "then" if check_condition(state, task.get("condition", {})) else "else"
 				var nested = task.get(branch, [])
@@ -369,6 +465,8 @@ static func run_tasks(state, tasks: Array, node_id := ""):
 
 #"all_players": true: the same value for each player (a player entry, e.g.
 #the units each player gains)
+#"random_from": [cards]: the value is one of them at random, not in the
+#list yet (the host draws it: its campaign is the one shared)
 static func _campaign_log(state, task: Dictionary):
 	var key = str(task.get("key", ""))
 	var op = str(task.get("op", "set"))
@@ -378,6 +476,20 @@ static func _campaign_log(state, task: Dictionary):
 	#Reputation Score, the reputation marked)
 	if typeof(value) == TYPE_DICTIONARY and value.has("campaign_value"):
 		value = state.get_int_value(str(value["campaign_value"]), int(value.get("player", -1)))
+	#"random_from": [cards]: one of these cards at random, not in the list
+	#yet (an Osborn Tech recorded). None left: nothing happens
+	if task.has("random_from"):
+		var already = state.get_value(key, int(task.get("player", -1)))
+		if typeof(already) != TYPE_ARRAY:
+			already = []
+		var left = []
+		for card in task["random_from"]:
+			var card_id = cfc.get_corrected_card_id(str(card))
+			if card_id and !(card_id in already):
+				left.append(card_id)
+		if !left:
+			return
+		value = left[randi() % left.size()]
 	if collect_def:
 		value = collect(collect_def)
 		if collect_def.get("per_player", false):
@@ -711,14 +823,28 @@ static func is_optional(step: Dictionary) -> bool:
 
 #"choose_card": the cards a player can pick: the step's cards, minus the
 #ones the group already has when they are unique (one copy in the box)
+#"choose_card" options:
+#  "pool": where the cards come from: "cards" (the step's "cards", default),
+#      "aspect_cards" (every aspect card, one per title: Aspect Advantage),
+#      "player_deck" (the cards of the player's deck: Planning Ahead)
+#  "random": N: each player is dealt N cards of the pool at random (drawn
+#      when the step is queued: deal_step_offers) and picks among them
+#  "searchable": true: a search field, the cards matching it shown (a pool
+#      too big to show)
+#  "add_to_deck": true: the picks join the player's deck (campaign cards),
+#      "copies": a number or "deck_limit" (as many as a deck may have)
+#  "log_key": a player card list of the log where the picks are recorded
 static func get_step_choices(state, step: Dictionary, player_index: int) -> Array:
 	var result = []
 	match str(step.get("type", "")):
 		"choose_card":
 			var taken = state.get_all_campaign_cards() if step.get("unique", true) else []
-			for card in step.get("cards", []):
-				var card_id = cfc.get_corrected_card_id(str(card))
-				if card_id and !(card_id in taken):
+			var pool = get_step_pool(state, step, player_index)
+			if step.get("random", 0):
+				var offers = state.get_current_step().get("offers", {})
+				pool = offers.get(str(player_index), [])
+			for card_id in pool:
+				if card_id and !(card_id in taken) and !(card_id in result):
 					result.append(card_id)
 		"upgrade_card":
 			#the player's cards that have an upgraded version
@@ -728,6 +854,77 @@ static func get_step_choices(state, step: Dictionary, player_index: int) -> Arra
 					result.append(card_id)
 	return result
 
+#the cards a "choose_card" step picks from, before any random deal
+static func get_step_pool(state, step: Dictionary, player_index: int) -> Array:
+	var result = []
+	match str(step.get("pool", "cards")):
+		"aspect_cards":
+			var names = {}
+			var ids = cfc.card_definitions.keys()
+			ids.sort()
+			for card_id in ids:
+				var card = cfc.card_definitions[card_id]
+				if !(str(card.get("faction_code", "")) in ASPECTS):
+					continue
+				if !(str(card.get("type_code", "")) in PLAYER_CARD_TYPES):
+					continue
+				var name = str(card.get("Name", card.get("name", "")))
+				if !name or names.has(name):
+					continue
+				names[name] = true
+				result.append(card_id)
+		"player_deck":
+			if player_index < 0 or player_index >= state.get_player_count():
+				return result
+			var slots = state.players[player_index].get("deck_data", {}).get("slots", {})
+			for card in slots:
+				var card_id = cfc.get_corrected_card_id(str(card))
+				if card_id and !(card_id in result):
+					result.append(card_id)
+			for card_id in state.get_campaign_cards(player_index):
+				if !(card_id in result):
+					result.append(card_id)
+		_:
+			for card in step.get("cards", []):
+				var card_id = cfc.get_corrected_card_id(str(card))
+				if card_id:
+					result.append(card_id)
+	return result
+
+const ASPECTS := ["aggression", "justice", "leadership", "protection", "pool"]
+const PLAYER_CARD_TYPES := ["ally", "event", "upgrade", "support", "resource", "player_side_scheme"]
+
+#"random" steps: {player index (string): [card ids]}, each player dealt
+#"random" cards of the pool not in the group's campaign cards. Players are
+#dealt one after the other, the cards they were dealt going back (the
+#S.H.I.E.L.D. Tech: "return the others to the collection")
+static func deal_step_offers(state, step: Dictionary) -> Dictionary:
+	var result = {}
+	var count = int(step.get("random", 0))
+	if count <= 0:
+		return result
+	var taken = state.get_all_campaign_cards() if step.get("unique", true) else []
+	for player_index in get_step_players(state, step):
+		var pool = []
+		for card_id in get_step_pool(state, step, player_index):
+			if !(card_id in taken):
+				pool.append(card_id)
+		var dealt = []
+		while pool and dealt.size() < count:
+			var card_id = pool[randi() % pool.size()]
+			pool.erase(card_id)
+			dealt.append(card_id)
+		result[str(player_index)] = dealt
+	return result
+
+#how many copies a pick adds to the deck
+static func _step_copies(step: Dictionary, card_id: String) -> int:
+	var copies = step.get("copies", 1)
+	if str(copies) == "deck_limit":
+		var card = cfc.get_card_by_id(card_id)
+		return int(max(1, int(card.get("deck_limit", 1)))) if card else 1
+	return int(max(1, int(copies)))
+
 #choices: {player index: [card ids]} ("choose_card": the cards picked,
 #"upgrade_card": the cards to upgrade). Applies the step and moves on
 static func apply_step(state, step: Dictionary, choices: Dictionary):
@@ -735,7 +932,12 @@ static func apply_step(state, step: Dictionary, choices: Dictionary):
 		"choose_card":
 			for player_index in choices:
 				for card_id in choices[player_index]:
-					state.add_campaign_card(int(player_index), str(card_id))
+					if step.get("add_to_deck", true):
+						for _i in _step_copies(step, str(card_id)):
+							state.add_campaign_card(int(player_index), str(card_id))
+					if step.get("log_key"):
+						state.apply({"op": "add", "key": str(step["log_key"]),
+								"value": str(card_id), "player": int(player_index)})
 					#bought with the currency
 					if has_currency(step):
 						state.apply({"op": "remove", "key": str(step["currency"]),

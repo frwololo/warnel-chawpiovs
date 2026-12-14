@@ -39,6 +39,45 @@
 		},
 		"lose_on_final_defeat": true
 	},
+	"steps": {
+		"shield_tech": {
+			"type": "choose_card",
+			"cards": [
+				"27182a",
+				"27183a",
+				"27184a",
+				"27185a",
+				"27186a",
+				"27187a",
+				"27188a",
+				"27189a"
+			],
+			"random": 3,
+			"keep": 1,
+			"unique": true,
+			"log_key": "shield_tech",
+			"text": "S.H.I.E.L.D. Tech: each player is dealt 3 S.H.I.E.L.D. Tech upgrades at random and adds 1 of them to their deck for the rest of the campaign (it does not count toward the deck size)"
+		},
+		"aspect_advantage": {
+			"type": "choose_card",
+			"pool": "aspect_cards",
+			"searchable": true,
+			"keep": 1,
+			"unique": false,
+			"copies": "deck_limit",
+			"log_key": "aspect_advantage",
+			"text": "Aspect Advantage: each player chooses an aspect card, from any aspect, and adds as many copies as a deck may have to their deck for the rest of the campaign (they do not count toward the deck size)"
+		},
+		"planning_ahead": {
+			"type": "choose_card",
+			"pool": "player_deck",
+			"keep": 1,
+			"unique": false,
+			"add_to_deck": false,
+			"log_key": "planning_ahead",
+			"text": "Planning Ahead: each player chooses a card of their deck. At the setup of each scenario, they add a copy of it from their deck or discard pile to their hand"
+		}
+	},
 	"log": {
 		"reputation": {
 			"scope": "group",
@@ -51,85 +90,365 @@
 					"node": 1,
 					"side": "left",
 					"id": "shield_tech",
-					"text": "Each player is dealt 3 random S.H.I.E.L.D. Tech upgrades and keeps 1 for the rest of the campaign"
+					"text": "Each player is dealt 3 random S.H.I.E.L.D. Tech upgrades and keeps 1 for the rest of the campaign",
+					"victory": [
+						{
+							"name": "step",
+							"step": "shield_tech"
+						}
+					]
 				},
 				{
 					"node": 1,
 					"side": "right",
 					"id": "osborn_tech_1",
-					"text": "A random Osborn Tech attachment is recorded. Setup: the recorded Osborn Tech cards are shuffled into the encounter deck"
+					"text": "A random Osborn Tech attachment is recorded. Setup: the recorded Osborn Tech cards are shuffled into the encounter deck",
+					"victory": [
+						{
+							"name": "campaign_log",
+							"op": "add",
+							"key": "osborn_tech",
+							"random_from": [
+								"27147",
+								"27148",
+								"27149",
+								"27150",
+								"27151",
+								"27152"
+							],
+							"_comments": "Reputation 1: an Osborn Tech attachment at random, recorded"
+						}
+					],
+					"setup": [
+						{
+							"name": "campaign_load_cards",
+							"cards": {
+								"campaign_cards": "osborn_tech"
+							},
+							"dest_container": "deck_villain",
+							"summary": "Reputation 1: the Osborn Tech recorded are shuffled into the encounter deck"
+						},
+						{
+							"name": "shuffle_container",
+							"dest_container": "deck_villain"
+						}
+					]
 				},
 				{
 					"node": 5,
 					"side": "left",
 					"id": "extra_mulligan",
-					"text": "Setup: each player may take 1 additional mulligan"
+					"text": "Setup: each player may take 1 additional mulligan",
+					"game_rules": {
+						"extra_mulligans": 1
+					}
 				},
 				{
 					"node": 5,
 					"side": "right",
 					"id": "main_scheme_threat",
-					"text": "Setup: 1 per player threat on the main scheme"
+					"text": "Setup: 1 per player threat on the main scheme",
+					"setup": [
+						{
+							"name": "mod_tokens",
+							"token_name": "threat",
+							"modification": "1p",
+							"subject": "main_scheme",
+							"summary": "Reputation 5: 1 per player threat on the main scheme"
+						}
+					]
 				},
 				{
 					"node": 9,
 					"side": "left",
 					"id": "aspect_advantage",
-					"text": "Each player adds the maximum number of copies of one aspect card to their deck for the rest of the campaign (Aspect Advantage)"
+					"text": "Each player adds the maximum number of copies of one aspect card to their deck for the rest of the campaign (Aspect Advantage)",
+					"victory": [
+						{
+							"name": "step",
+							"step": "aspect_advantage"
+						}
+					]
 				},
 				{
 					"node": 9,
 					"side": "right",
 					"id": "engaged_minion",
-					"text": "Setup: each player puts a minion from the encounter deck or discard pile into play engaged with them, or is dealt 1 facedown encounter card"
+					"text": "Setup: each player puts a minion from the encounter deck or discard pile into play engaged with them, or is dealt 1 facedown encounter card",
+					"setup": [
+						{
+							"name": "for_each_player",
+							"as_player": true,
+							"tasks": [
+								{
+									"name": "move_card_to_board",
+									"subject": "tutor_and_choose",
+									"src_container": [
+										"deck_villain",
+										"discard_villain"
+									],
+									"filter_state_tutor": [
+										"minion"
+									],
+									"grid_name": "enemies{hero_id}",
+									"is_cost": true,
+									"summary": "Reputation 9: {hero} puts a minion from the encounter deck or discard pile into play engaged with them (or is dealt 1 facedown encounter card)"
+								},
+								{
+									"name": "shuffle_container",
+									"dest_container": "deck_villain"
+								},
+								{
+									"name": "deal_encounter",
+									"subject": "my_hero",
+									"is_else": true
+								}
+							]
+						}
+					]
 				},
 				{
 					"node": 13,
 					"side": "left",
 					"id": "enhanced_tech",
-					"text": "Setup: each player flips their S.H.I.E.L.D. Tech upgrade to its Enhanced side"
+					"text": "Setup: each player flips their S.H.I.E.L.D. Tech upgrade to its Enhanced side",
+					"setup": [
+						{
+							"name": "flip_doublesided_card",
+							"subject": "boardseek",
+							"subject_count": "all",
+							"filter_state_seek": [
+								{
+									"filter_properties": {
+										"card_set_code": "shield_tech"
+									}
+								}
+							],
+							"summary": "Reputation 13: the S.H.I.E.L.D. Tech upgrades are flipped to their Enhanced side"
+						}
+					]
 				},
 				{
 					"node": 13,
 					"side": "right",
 					"id": "osborn_tech_2",
-					"text": "Another random Osborn Tech attachment is recorded"
+					"text": "Another random Osborn Tech attachment is recorded",
+					"victory": [
+						{
+							"name": "campaign_log",
+							"op": "add",
+							"key": "osborn_tech",
+							"random_from": [
+								"27147",
+								"27148",
+								"27149",
+								"27150",
+								"27151",
+								"27152"
+							],
+							"_comments": "Reputation 13: an Osborn Tech attachment at random, recorded"
+						}
+					]
 				},
 				{
 					"node": 17,
 					"side": "left",
 					"id": "planning_ahead",
-					"text": "Each player records one card of their deck (Planning Ahead). Setup: each player adds a copy of it from their deck or discard pile to their hand"
+					"text": "Each player records one card of their deck (Planning Ahead). Setup: each player adds a copy of it from their deck or discard pile to their hand",
+					"victory": [
+						{
+							"name": "step",
+							"step": "planning_ahead"
+						}
+					],
+					"setup": [
+						{
+							"name": "for_each_player",
+							"as_player": true,
+							"tasks": [
+								{
+									"name": "move_card_to_container",
+									"subject": "tutor",
+									"src_container": [
+										"deck{hero_id}",
+										"discard{hero_id}"
+									],
+									"filter_state_tutor": [
+										{
+											"filter_properties": {
+												"code": {
+													"campaign_card": "planning_ahead"
+												}
+											}
+										}
+									],
+									"dest_container": "hand{hero_id}",
+									"summary": "Reputation 17: {hero} adds their Planning Ahead card to their hand"
+								},
+								{
+									"name": "shuffle_container",
+									"dest_container": "deck{hero_id}"
+								}
+							]
+						}
+					]
 				},
 				{
 					"node": 17,
 					"side": "right",
 					"id": "scenario_side_scheme",
-					"text": "Setup: the first player reveals a scenario-specific side scheme from the encounter deck or discard pile, with 1 per player more threat"
+					"text": "Setup: the first player reveals a scenario-specific side scheme from the encounter deck or discard pile, with 1 per player more threat",
+					"setup": [
+						{
+							"name": "reveal_encounter",
+							"subject": "tutor_and_choose",
+							"src_container": [
+								"deck_villain",
+								"discard_villain"
+							],
+							"filter_state_tutor": [
+								{
+									"filter_properties": {
+										"type_code": "side_scheme",
+										"card_set_code": "{scenario_set}"
+									}
+								}
+							],
+							"is_cost": true,
+							"summary": "Reputation 17: the first player reveals a side scheme of the scenario, with 1 per player more threat"
+						},
+						{
+							"name": "mod_tokens",
+							"token_name": "threat",
+							"modification": "1p",
+							"subject": "previous"
+						},
+						{
+							"name": "shuffle_container",
+							"dest_container": "deck_villain"
+						}
+					]
 				},
 				{
 					"node": 21,
 					"side": "left",
 					"id": "helicarrier",
-					"text": "Setup: each player may put a Helicarrier (Core Set 92) into play"
+					"text": "Setup: each player may put a Helicarrier (Core Set 92) into play",
+					"setup": [
+						{
+							"name": "for_each_player",
+							"tasks": [
+								{
+									"name": "campaign_load_cards",
+									"cards": [
+										"01092"
+									],
+									"dest_container": "deck{hero_id}"
+								}
+							]
+						},
+						{
+							"name": "for_each_player",
+							"as_player": true,
+							"tasks": [
+								{
+									"name": "move_card_to_board",
+									"subject": "tutor",
+									"src_container": "deck{hero_id}",
+									"filter_state_tutor": [
+										{
+											"filter_properties": {
+												"code": "01092"
+											}
+										}
+									],
+									"grid_name": "upgrade_support{hero_id}",
+									"summary": "Reputation 21: {hero} puts a Helicarrier into play"
+								}
+							]
+						}
+					]
 				},
 				{
 					"node": 21,
 					"side": "right",
 					"id": "osborn_tech_3",
-					"text": "Another random Osborn Tech attachment is recorded"
+					"text": "Another random Osborn Tech attachment is recorded",
+					"victory": [
+						{
+							"name": "campaign_log",
+							"op": "add",
+							"key": "osborn_tech",
+							"random_from": [
+								"27147",
+								"27148",
+								"27149",
+								"27150",
+								"27151",
+								"27152"
+							],
+							"_comments": "Reputation 21: an Osborn Tech attachment at random, recorded"
+						}
+					]
 				},
 				{
 					"node": 25,
 					"side": "left",
 					"id": "symbiote_suit",
-					"text": "Setup: each player may put a Symbiote Suit (Sinister Motives 191) into play"
+					"text": "Setup: each player may put a Symbiote Suit (Sinister Motives 191) into play",
+					"setup": [
+						{
+							"name": "for_each_player",
+							"tasks": [
+								{
+									"name": "campaign_load_cards",
+									"cards": [
+										"27191"
+									],
+									"dest_container": "deck{hero_id}"
+								}
+							]
+						},
+						{
+							"name": "for_each_player",
+							"as_player": true,
+							"tasks": [
+								{
+									"name": "move_card_to_board",
+									"subject": "tutor",
+									"src_container": "deck{hero_id}",
+									"filter_state_tutor": [
+										{
+											"filter_properties": {
+												"code": "27191"
+											}
+										}
+									],
+									"grid_name": "upgrade_support{hero_id}",
+									"summary": "Reputation 25: {hero} puts a Symbiote Suit into play"
+								}
+							]
+						}
+					]
 				},
 				{
 					"node": 25,
 					"side": "right",
 					"id": "facedown_card",
-					"text": "Setup: each player is dealt 1 facedown encounter card"
+					"text": "Setup: each player is dealt 1 facedown encounter card",
+					"setup": [
+						{
+							"name": "for_each_player",
+							"as_player": true,
+							"tasks": [
+								{
+									"name": "deal_encounter",
+									"subject": "my_hero",
+									"summary": "Reputation 25: {hero} is dealt 1 facedown encounter card"
+								}
+							]
+						}
+					]
 				}
 			]
 		},
@@ -176,6 +495,7 @@
 	},
 	"scenarios": {
 		"sandman": {
+			"set_code": "sandman",
 			"scheme_id": "27064",
 			"setup": [
 				{
@@ -504,6 +824,7 @@
 			]
 		},
 		"venom": {
+			"set_code": "venom",
 			"scheme_id": "27076",
 			"setup": [
 				{
@@ -846,6 +1167,7 @@
 			]
 		},
 		"mysterio": {
+			"set_code": "mysterio",
 			"scheme_id": "27087",
 			"setup": [
 				{
@@ -1250,6 +1572,7 @@
 			]
 		},
 		"sinister_six": {
+			"set_code": "sinister_six",
 			"scheme_id": "27100",
 			"name": "Sinister Six",
 			"setup": [
@@ -1655,6 +1978,7 @@
 			]
 		},
 		"venom_goblin": {
+			"set_code": "venom_goblin",
 			"scheme_id": "27116",
 			"setup": [
 				{

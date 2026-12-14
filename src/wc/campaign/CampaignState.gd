@@ -610,8 +610,14 @@ func record_result(node_id: String, result: String, log_file := ""):
 func lose_campaign():
 	phase = PHASE_LOST
 
-func queue_step(step_id: String, node_id := ""):
-	pending_steps.append({"step": step_id, "node": node_id if node_id else current_node})
+#offers: the cards each player is dealt for the step ({player index (as a
+#string): [card ids]}, a "random" step), drawn once when the step is queued
+#so that everyone sees the same cards (the host's campaign is shared)
+func queue_step(step_id: String, node_id := "", offers := {}):
+	var step = {"step": step_id, "node": node_id if node_id else current_node}
+	if offers:
+		step["offers"] = offers
+	pending_steps.append(step)
 	if !is_over():
 		phase = PHASE_STEPS
 
@@ -703,7 +709,15 @@ static func from_dict(data: Dictionary):
 			state.nodes[node_id] = {"status": STATUS_OPEN, "attempts": 0}
 	for step in data.get("pending_steps", []):
 		if typeof(step) == TYPE_DICTIONARY:
-			state.pending_steps.append({"step": str(step.get("step", "")), "node": str(step.get("node", ""))})
+			var restored = {"step": str(step.get("step", "")), "node": str(step.get("node", ""))}
+			var offers = step.get("offers", {})
+			if typeof(offers) == TYPE_DICTIONARY and offers:
+				restored["offers"] = {}
+				for player_key in offers:
+					restored["offers"][str(int(player_key))] = []
+					for card_id in offers[player_key]:
+						restored["offers"][str(int(player_key))].append(str(card_id))
+			state.pending_steps.append(restored)
 	for line in data.get("history", []):
 		if typeof(line) == TYPE_DICTIONARY:
 			state.history.append(line)

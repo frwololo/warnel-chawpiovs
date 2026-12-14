@@ -1,0 +1,126 @@
+{
+	"_comments": "Campaign (Sinister Motives): winning Sandman with reputation 2 (+7: 2 victory points, 5 conditions) marks the nodes up to 9: the box of node 9 queues the Aspect Advantage step (node 5's boxes only change the Setup)",
+	"init_campaign": {
+		"campaign_id": "sm",
+		"current_node": "sandman",
+		"group": {
+			"reputation": 2
+		}
+	},
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "She-Hulk"
+				}
+			}
+		],
+		"board": {
+			"deck1": [
+				{
+					"card": "Energy"
+				}
+			],
+			"identity1": [
+				{
+					"card": "She-Hulk"
+				}
+			],
+			"upgrade_support1": [],
+			"enemies1": [],
+			"allies1": [],
+			"hand1": [
+				{
+					"card": "Strength"
+				}
+			],
+			"villain": [
+				{
+					"card": "Sandman - 2",
+					"tokens": {
+						"damage": 16
+					}
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Hydra Regular"
+				},
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Advance"
+				}
+			],
+			"schemes": [
+				{
+					"card": "Hapless Pedestrians #27064b",
+					"tokens": {
+						"threat": 0
+					}
+				}
+			],
+			"victory_display": [
+				{
+					"card": "Cat in a Tree"
+				},
+				{
+					"card": "Public Outcry #27174a"
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "activate",
+			"value": "She-Hulk"
+		},
+		{
+			"type": "choose",
+			"value": "Attack"
+		},
+		{
+			"type": "target",
+			"value": "Sandman"
+		},
+		{
+			"type": "others",
+			"value": "wait_a_bit"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "She-Hulk"
+				}
+			}
+		],
+		"board": {
+			"identity1": [
+				{
+					"card": "She-Hulk",
+					"tokens": {
+						"victory": 1
+					}
+				}
+			]
+		}
+	},
+	"end_campaign": {
+		"current_node": "venom",
+		"phase": "steps",
+		"group": {
+			"reputation": 9
+		},
+		"pending_steps": [
+			{
+				"step": "aspect_advantage",
+				"node": "sandman"
+			}
+		]
+	}
+}

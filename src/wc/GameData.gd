@@ -3949,7 +3949,11 @@ func cleanup_post_game():
 	theStack.reset()		
 	
 	if cfc.NMAP.has("board") and is_instance_valid(cfc.NMAP.board):
-		if !_game_over: #in case ofgame over we want to be able to see the board post game
+		#in case of game over we want to be able to see the board post game.
+		#Not between tests: a test loading a scenario (no "board" section)
+		#would start with the previous test's cards, a test won or lost
+		#(testsuite_victory/defeat) leaving its villain and schemes in play
+		if !_game_over or testSuite:
 			cfc.NMAP.board.reset_board()
 		_game_over= ""
 	scenario.reset()

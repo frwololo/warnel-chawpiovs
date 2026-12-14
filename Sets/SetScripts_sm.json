@@ -6947,8 +6947,7 @@
 					]
 				},
 				{
-					"name": "deal_encounter",
-					"immediate_reveal": true,
+					"name": "move_card_to_board",
 					"subject": "tutor",
 					"src_container": [
 						"deck_villain",

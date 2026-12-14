@@ -1871,6 +1871,10 @@ func test_integrity(json_card_data) -> Array:
 	#TODO check integrity for scenarios
 	if json_card_data["init"].has("scenario"):
 		return errors
+	#a campaign test with no board starts the campaign's scenario (it gets
+	#its "scenario" when it runs, see the init_campaign defaults)
+	if json_card_data.get("init_campaign", {}) and !json_card_data["init"].has("board"):
+		return errors
 		
 	
 	for section_name in ["init", "end"]:

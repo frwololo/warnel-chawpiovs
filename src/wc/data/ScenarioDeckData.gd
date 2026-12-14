@@ -576,20 +576,31 @@ func _add_campaign_setup():
 	#"tasks", resolved with the others ("if", "for_each_player"). The setup
 	#tasks then find them in set_aside with the usual tasks (a "tutor" finds
 	#the cards there when the setup script starts)
+	#{"name": "campaign_rule", "rule": {trigger: script}}: a rule of the game
+	#observer for the whole game, for what Setup can't do yet: a card not in
+	#play when the campaign's Setup runs (Light at the End, revealed at
+	#setup: its threat added when it enters play, "card_moved_to_board")
 	_campaign_set_aside = []
 	var game_tasks = []
+	var campaign_rules = []
 	for task in tasks:
-		if str(task.get("name", "")) == "campaign_set_aside":
-			var cards = task.get("cards", [])
-			if typeof(cards) == TYPE_ARRAY:
-				_campaign_set_aside += cards
-		else:
-			game_tasks.append(task)
+		match str(task.get("name", "")):
+			"campaign_set_aside":
+				var cards = task.get("cards", [])
+				if typeof(cards) == TYPE_ARRAY:
+					_campaign_set_aside += cards
+			"campaign_rule":
+				var rule = task.get("rule", {})
+				if typeof(rule) == TYPE_DICTIONARY and rule:
+					campaign_rules.append(rule)
+			_:
+				game_tasks.append(task)
 	tasks = game_tasks
-	if !tasks:
+	if !tasks and !campaign_rules:
 		return
 	if !scenario_data.has("extra_rules"):
 		scenario_data["extra_rules"] = []
+	scenario_data["extra_rules"] += campaign_rules
 	#the tasks a player runs (their choices: for_each_player "as_player"),
 	#one rule per player: "campaign_setup_player<hero_id>" (Board)
 	var common = []

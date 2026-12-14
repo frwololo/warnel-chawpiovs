@@ -1779,20 +1779,29 @@
 					},
 					"then": [
 						{
-							"name": "mod_tokens",
-							"token_name": "threat",
-							"subject": "boardseek",
-							"filter_state_seek": [
-								{
-									"filter_properties": {
-										"Name": "Light at the End"
-									}
+							"name": "campaign_rule",
+							"rule": {
+								"card_moved_to_board": {
+									"filter_state_trigger": [
+										{
+											"filter_properties": {
+												"Name": "Light at the End"
+											}
+										}
+									],
+									"all": [
+										{
+											"name": "mod_tokens",
+											"token_name": "threat",
+											"subject": "trigger",
+											"modification": {
+												"campaign_value": "waking_nightmare"
+											}
+										}
+									]
 								}
-							],
-							"modification": {
-								"campaign_value": "waking_nightmare"
 							},
-							"summary": "{value:waking_nightmare} threat on Light at the End (Waking Nightmare)"
+							"summary": "{value:waking_nightmare} threat on Light at the End when it enters play (Waking Nightmare)"
 						}
 					]
 				}

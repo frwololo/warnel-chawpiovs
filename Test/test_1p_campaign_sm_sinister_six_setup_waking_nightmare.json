@@ -1,0 +1,56 @@
+{
+	"_comments": "Campaign (Sinister Motives) setup of Sinister Synchronization: Light at the End gets as much threat as Waking Nightmare (1) on top of its own (10). It is revealed at setup after the campaign's Setup ran: the threat is placed when it enters play",
+	"test_conditions": {
+		"ignore_order": [
+			"schemes"
+		]
+	},
+	"init_campaign": {
+		"campaign_id": "sm",
+		"current_node": "sinister_six",
+		"group": {
+			"waking_nightmare": 1
+		}
+	},
+	"init": {
+		"phase": "GAME_NOT_STARTED",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "She-Hulk"
+				}
+			}
+		]
+	},
+	"actions": [
+		{
+			"type": "other",
+			"value": "wait_a_lot"
+		},
+		{
+			"type": "select",
+			"value": "cancel",
+			"_comments": "No mulligan"
+		},
+		{
+			"type": "other",
+			"value": "wait_a_bit"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"board": {
+			"schemes": [
+				{
+					"card": "Sinister Synchronization - 1B"
+				},
+				{
+					"card": "Light at the End",
+					"tokens": {
+						"threat": 21
+					}
+				}
+			]
+		}
+	}
+}

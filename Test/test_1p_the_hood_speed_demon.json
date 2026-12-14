@@ -1,0 +1,315 @@
+{
+	"_comments": "Bug: Speed Demon attack should resolve first. Captain Marvel dies before doing her attack",
+	"init": {
+		"phase": "PLAYER TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Jessica Jones #61001a"
+				}
+			}
+		],
+		"board": {
+			"discard_villain": [],
+			"deck_villain": [
+				{
+					"card": "Assault #01187",
+					"owner_hero_id": 0
+				}
+			],
+			"villain": [
+				{
+					"card": "The Hood - 1 #24001",
+					"owner_hero_id": 0
+				}
+			],
+			"schemes": [
+				{
+					"card": "Making Connections - 1B #24004b",
+					"owner_hero_id": 0,
+					"tokens": {
+						"threat": 1
+					}
+				}
+			],
+			"set_aside": [
+				{
+					"card": "Jessica Jones #61001b",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Purple Man #61031",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Indomitable Will #61032",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Suggestion ([energy]) #61033a",
+					"owner_hero_id": 0,
+					"script_variables": {
+						"my_all_purpose_token_name": "pheromone"
+					}
+				},
+				{
+					"card": "Suggestion ([mental]) #61033b",
+					"owner_hero_id": 0,
+					"script_variables": {
+						"my_all_purpose_token_name": "pheromone"
+					}
+				},
+				{
+					"card": "Suggestion ([physical]) #61033c",
+					"owner_hero_id": 0,
+					"script_variables": {
+						"my_all_purpose_token_name": "pheromone"
+					}
+				},
+				{
+					"card": "Promised Prosperity - 2A #24005a",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Promised Prosperity - 2B #24005b",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Crime State - 3A #24006a",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Crime State - 3B #24006b",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Self-Experimentation #24033",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Calvin Zabo #24034",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Mister Hyde #24035",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Hyde Formula #24036",
+					"owner_hero_id": 0
+				}
+			],
+			"removed_from_game": [
+				{
+					"card": "Making Connections - 1A #24004a",
+					"owner_hero_id": 0
+				}
+			],
+			"deck1": [
+				{
+					"card": "Joys of Life #61026",
+					"owner_hero_id": 1
+				}
+			],
+			"discard1": [],
+			"enemies1": [
+				{
+					"card": "Speed Demon"
+				}
+			],
+			"identity1": [
+				{
+					"card": "Jessica Jones #61001a",
+					"owner_hero_id": 1,
+					"tokens": {
+						"__can_change_form": 1
+					}
+				}
+			],
+			"allies1": [
+				{
+					"card": "Captain Marvel #61015",
+					"tokens": {
+						"damage": 2
+					}
+				}
+			],
+			"upgrade_support1": [
+				{
+					"card": "Alias Investigations #61002",
+					"owner_hero_id": 1
+				}
+			],
+			"hand1": [
+				{
+					"card": "Unbreakable Bond #61027",
+					"owner_hero_id": 1
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "activate",
+			"value": "Captain Marvel #61015"
+		},
+		{
+			"type": "choose",
+			"value": "attack"
+		},
+		{
+			"type": "target",
+			"value": "Speed Demon"
+		},
+		{
+			"type": "select",
+			"value": "cancel",
+			"_comments": "Speed Demon attacks Captain Marvel, JJ could defend but choose not to"
+		}		
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Jessica Jones #61001a"
+				}
+			}
+		],
+		"board": {
+			"discard_villain": [],
+			"deck_villain": [
+				{
+					"card": "Assault #01187",
+					"owner_hero_id": 0
+				}
+			],
+			"villain": [
+				{
+					"card": "The Hood - 1 #24001",
+					"owner_hero_id": 0
+				}
+			],
+			"schemes": [
+				{
+					"card": "Making Connections - 1B #24004b",
+					"owner_hero_id": 0,
+					"tokens": {
+						"threat": 1
+					}
+				}
+			],
+			"set_aside": [
+				{
+					"card": "Jessica Jones #61001b",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Purple Man #61031",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Indomitable Will #61032",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Suggestion ([energy]) #61033a",
+					"owner_hero_id": 0,
+					"script_variables": {
+						"my_all_purpose_token_name": "pheromone"
+					}
+				},
+				{
+					"card": "Suggestion ([mental]) #61033b",
+					"owner_hero_id": 0,
+					"script_variables": {
+						"my_all_purpose_token_name": "pheromone"
+					}
+				},
+				{
+					"card": "Suggestion ([physical]) #61033c",
+					"owner_hero_id": 0,
+					"script_variables": {
+						"my_all_purpose_token_name": "pheromone"
+					}
+				},
+				{
+					"card": "Promised Prosperity - 2A #24005a",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Promised Prosperity - 2B #24005b",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Crime State - 3A #24006a",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Crime State - 3B #24006b",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Self-Experimentation #24033",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Calvin Zabo #24034",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Mister Hyde #24035",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Hyde Formula #24036",
+					"owner_hero_id": 0
+				}
+			],
+			"removed_from_game": [
+				{
+					"card": "Making Connections - 1A #24004a",
+					"owner_hero_id": 0
+				}
+			],
+			"deck1": [
+				{
+					"card": "Joys of Life #61026",
+					"owner_hero_id": 1
+				}
+			],
+			"discard1": [
+				{
+					"card": "Captain Marvel #61015"
+				}
+			],
+			"enemies1": [
+				{
+					"card": "Speed Demon"
+				}
+			],
+			"identity1": [
+				{
+					"card": "Jessica Jones #61001a",
+					"owner_hero_id": 1,
+					"tokens": {
+						"__can_change_form": 1
+					}
+				}
+			],
+			"allies1": [],
+			"upgrade_support1": [
+				{
+					"card": "Alias Investigations #61002",
+					"owner_hero_id": 1
+				}
+			],
+			"hand1": [
+				{
+					"card": "Unbreakable Bond #61027",
+					"owner_hero_id": 1
+				}
+			]
+		}
+	}
+}

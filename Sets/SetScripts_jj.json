@@ -1,174 +1,4 @@
 {
-	"Jessica Jones #61001a": {
-		"response": {
-			"event_name": [
-				"basic_attack_happened",
-				"basic_thwart_happened",
-				"basic_defense_happened"
-			],
-			"trigger": "self",
-			"board": [
-				{
-					"name": "mod_tokens",
-					"token_name": "evidence",
-					"modification": 1,
-					"subject": "Alias Investigations"
-				}
-			]
-		}
-	},
-	"Jessica Jones #61001b": {
-		"setup": {
-			"all": [
-				{
-					"name": "move_card_to_board",
-					"subject": "tutor",
-					"src_container": [
-						"deck",
-						"hand"
-					],
-					"filter_state_tutor": [
-						"Alias Investigations"
-					]
-				}
-			]
-		},
-		"manual": {
-			"board": [
-				{
-					"name": "constraints",
-					"is_cost": true,
-					"tags": [
-						"action_ability"
-					]
-				},
-				{
-					"name": "change_form",
-					"subject": "self"
-				},
-				{
-					"name": "add_script",
-					"subject": "my_identity",
-					"end_condition": "phase_ended",
-					"script": {
-						"alterants": {
-							"board": [
-								{
-									"filter_task": "get_property",
-									"filter_property_name": "cannot_change_form",
-									"alteration": 1,
-									"trigger": "self"
-								}
-							]
-						}
-					}
-				}
-			]
-		}
-	},
-	"Alias Investigations": {
-		"response_card_defeated": {
-			"filter_state_trigger": [
-				"side_scheme"
-			],
-			"is_optional_board": true,
-			"board": [
-				{
-					"name": "exhaust_card",
-					"subject": "self",
-					"is_cost": true
-				},
-				{
-					"name": "mod_tokens",
-					"token_name": "evidence",
-					"modification": 2,
-					"subject": "self"
-				},
-				{
-					"name": "save_variable",
-					"var_name": "my_villain_hp",
-					"var_type": "int",
-					"value": {
-						"func_name": "get_remaining_damage",
-						"func_params": {
-							"subject": "villain"
-						}
-					},
-					"_comments": "the villain's remaining hit points, compared to the evidence counters in do_defeat"
-				},
-				{
-					"name": "sequence",
-					"sequence_ability": "do_defeat"
-				}
-			]
-		},
-		"do_defeat": {
-			"display_section": "response",
-			"board": {
-				"Remove evidence equal to the villain's remaining hit points to defeat its stage": [
-					{
-						"name": "constraints",
-						"is_cost": true,
-						"constraints": [
-							{
-								"func_name": "count_tokens>=my_villain_hp",
-								"func_params": {
-									"subject": "self",
-									"token_name": "evidence"
-								}
-							}
-						]
-					},
-					{
-						"name": "mod_tokens",
-						"token_name": "evidence",
-						"is_inverted": true,
-						"subject": "self",
-						"modification": "my_villain_hp"
-					},
-					{
-						"name": "defeat_card",
-						"subject": "villain"
-					}
-				],
-				"Keep the counters": [
-					{
-						"name": "nop"
-					}
-				]
-			}
-		}
-	},
-	"Luke Cage": {
-		"manual": {
-			"board": [
-				{
-					"name": "constraints",
-					"is_cost": true,
-					"tags": [
-						"action_ability"
-					]
-				},
-				{
-					"name": "exhaust_card",
-					"subject": "self",
-					"is_cost": true
-				},
-				{
-					"name": "deal_damage",
-					"amount": 1,
-					"subject": "self",
-					"is_cost": true
-				},
-				{
-					"name": "mod_tokens",
-					"token_name": "tough",
-					"modification": 1,
-					"subject": "self"
-				}
-			]
-		}
-	},
 	"\"Big Mistake\"": {
 		"manual": {
 			"hand": [
@@ -247,6 +77,176 @@
 			}
 		}
 	},
+	"\"Now I'm Ticked Off!\"": {
+		"response": {
+			"event_name": [
+				"enemy_attack_happened",
+				"enemy_scheme_happened"
+			],
+			"trigger": "villain",
+			"board": [
+				{
+					"name": "conditional_script",
+					"options": [
+						{
+							"condition": {
+								"func_name": "is_alter_ego_form",
+								"func_params": {
+									"subject": "my_identity"
+								}
+							},
+							"nested_tasks": [
+								{
+									"name": "change_form",
+									"subject": "my_identity"
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "deal_damage",
+					"amount": 5,
+					"subject": "villain"
+				},
+				{
+					"name": "deal_damage",
+					"amount": 5,
+					"subject": "boardseek",
+					"subject_count": "all",
+					"filter_state_seek": [
+						"group_enemies_current_hero_target",
+						"minion"
+					]
+				},
+				{
+					"name": "discard",
+					"subject": "self"
+				}
+			]
+		}
+	},
+	"4K Digital Camcorder": {
+		"manual": {
+			"board": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"alter_ego_action"
+					]
+				},
+				{
+					"name": "exhaust_card",
+					"subject": "self",
+					"is_cost": true
+				},
+				{
+					"name": "nop",
+					"is_cost": true,
+					"subject": "boardseek_and_choose",
+					"filter_state_seek": [
+						"minion",
+						"!trait_elite"
+					]
+				},
+				{
+					"name": "mod_tokens",
+					"token_name": "evidence",
+					"subject": "Alias Investigations",
+					"is_inverted": true,
+					"modification": {
+						"func_name": "get_remaining_damage",
+						"func_params": {
+							"subject": "previous",
+							"plus": -2,
+							"min": 0
+						}
+					},
+					"is_cost": true,
+					"protect_previous": true,
+					"_comments": "X from the chosen minion (previous, right after it is chosen: costs are checked before any variable is saved). Fails as a cost without enough evidence counters"
+				},
+				{
+					"name": "discard",
+					"subject": "previous"
+				}
+			]
+		}
+	},
+	"Alias Investigations": {
+		"response_card_defeated": {
+			"filter_state_trigger": [
+				"side_scheme"
+			],
+			"is_optional_board": true,
+			"board": [
+				{
+					"name": "exhaust_card",
+					"subject": "self",
+					"is_cost": true
+				},
+				{
+					"name": "mod_tokens",
+					"token_name": "evidence",
+					"modification": 2,
+					"subject": "self"
+				},
+				{
+					"name": "save_variable",
+					"var_name": "my_villain_hp",
+					"var_type": "int",
+					"value": {
+						"func_name": "get_remaining_damage",
+						"func_params": {
+							"subject": "villain"
+						}
+					},
+					"_comments": "the villain's remaining hit points, compared to the evidence counters in do_defeat"
+				},
+				{
+					"name": "sequence",
+					"sequence_ability": "do_defeat"
+				}
+			]
+		},
+		"do_defeat": {
+			"display_section": "response",
+			"board": {
+				"Remove evidence equal to the villain's remaining hit points to defeat its stage": [
+					{
+						"name": "constraints",
+						"is_cost": true,
+						"constraints": [
+							{
+								"func_name": "count_tokens>=my_villain_hp",
+								"func_params": {
+									"subject": "self",
+									"token_name": "evidence"
+								}
+							}
+						]
+					},
+					{
+						"name": "mod_tokens",
+						"token_name": "evidence",
+						"is_inverted": true,
+						"subject": "self",
+						"modification": "my_villain_hp"
+					},
+					{
+						"name": "defeat_card",
+						"subject": "villain"
+					}
+				],
+				"Keep the counters": [
+					{
+						"name": "nop"
+					}
+				]
+			}
+		}
+	},
 	"Breakthrough": {
 		"card_token_added": {
 			"display_section": "response",
@@ -266,90 +266,6 @@
 					"name": "shuffle_card_into_container",
 					"subject": "self",
 					"dest_container": "deck"
-				}
-			]
-		}
-	},
-	"Snooping Around": {
-		"manual": {
-			"hand": [
-				{
-					"name": "constraints",
-					"is_cost": true,
-					"tags": [
-						"alter_ego_action"
-					]
-				},
-				{
-					"name": "thwart",
-					"amount": 4,
-					"subject": "a_scheme"
-				},
-				{
-					"name": "mod_tokens",
-					"token_name": "evidence",
-					"modification": 2,
-					"subject": "Alias Investigations"
-				},
-				{
-					"name": "discard",
-					"subject": "index",
-					"subject_index": "top",
-					"subject_count": 1,
-					"src_container": "deck_villain"
-				},
-				{
-					"name": "conditional_script",
-					"options": [
-						{
-							"condition": {
-								"func_name": "check_validity",
-								"func_params": {
-									"subject": "previous",
-									"filter_state_trigger": [
-										{
-											"filter_properties": {
-												"type_code": "minion"
-											}
-										},
-										{
-											"filter_properties": {
-												"type_code": "side_scheme"
-											}
-										}
-									]
-								}
-							},
-							"nested_tasks": [
-								{
-									"name": "reveal_encounter",
-									"subject": "previous"
-								}
-							]
-						}
-					]
-				}
-			]
-		}
-	},
-	"Piecing It All Together": {
-		"card_defeated": {
-			"trigger": "self",
-			"all": [
-				{
-					"name": "draw_cards",
-					"amount": 3,
-					"subject": "event_source_hero"
-				}
-			]
-		},
-		"alterants": {
-			"board": [
-				{
-					"filter_task": "get_property",
-					"filter_property_name": "exclude_from_player_side_scheme_limit",
-					"alteration": 1,
-					"trigger": "self"
 				}
 			]
 		}
@@ -406,252 +322,6 @@
 					"_comments": "pattern from Team-Building Exercise"
 				}
 			]
-		}
-	},
-	"4K Digital Camcorder": {
-		"manual": {
-			"board": [
-				{
-					"name": "constraints",
-					"is_cost": true,
-					"tags": [
-						"alter_ego_action"
-					]
-				},
-				{
-					"name": "exhaust_card",
-					"subject": "self",
-					"is_cost": true
-				},
-				{
-					"name": "nop",
-					"is_cost": true,
-					"subject": "boardseek_and_choose",
-					"filter_state_seek": [
-						"minion",
-						"!trait_elite"
-					]
-				},
-				{
-					"name": "mod_tokens",
-					"token_name": "evidence",
-					"subject": "Alias Investigations",
-					"is_inverted": true,
-					"modification": {
-						"func_name": "get_remaining_damage",
-						"func_params": {
-							"subject": "previous",
-							"plus": -2,
-							"min": 0
-						}
-					},
-					"is_cost": true,
-					"protect_previous": true,
-					"_comments": "X from the chosen minion (previous, right after it is chosen: costs are checked before any variable is saved). Fails as a cost without enough evidence counters"
-				},
-				{
-					"name": "discard",
-					"subject": "previous"
-				}
-			]
-		}
-	},
-	"Circumstantial Evidence": {
-		"response_card_dies": {
-			"filter_state_trigger": [
-				"group_enemies"
-			],
-			"is_optional_board": true,
-			"board": [
-				{
-					"name": "exhaust_card",
-					"subject": "self",
-					"is_cost": true
-				},
-				{
-					"name": "mod_tokens",
-					"token_name": "evidence",
-					"modification": 1,
-					"subject": "Alias Investigations"
-				}
-			]
-		}
-	},
-	"Leather Jacket": {
-		"alterants": {
-			"board": [
-				{
-					"filter_task": "get_property",
-					"filter_property_name": "defense",
-					"alteration": 2,
-					"trigger": "Jessica Jones"
-				}
-			]
-		},
-		"response": {
-			"event_name": "defense_happened",
-			"event_filters": {
-				"target": "my_hero"
-			},
-			"board": [
-				{
-					"name": "mod_tokens",
-					"token_name": "evidence",
-					"modification": 1,
-					"subject": "Alias Investigations"
-				}
-			]
-		}
-	},
-	"\"Now I'm Ticked Off!\"": {
-		"response": {
-			"event_name": [
-				"enemy_attack_happened",
-				"enemy_scheme_happened"
-			],
-			"trigger": "villain",
-			"board": [
-				{
-					"name": "conditional_script",
-					"options": [
-						{
-							"condition": {
-								"func_name": "is_alter_ego_form",
-								"func_params": {
-									"subject": "my_identity"
-								}
-							},
-							"nested_tasks": [
-								{
-									"name": "change_form",
-									"subject": "my_identity"
-								}
-							]
-						}
-					]
-				},
-				{
-					"name": "deal_damage",
-					"amount": 5,
-					"subject": "villain"
-				},
-				{
-					"name": "deal_damage",
-					"amount": 5,
-					"subject": "boardseek",
-					"subject_count": "all",
-					"filter_state_seek": [
-						"group_enemies_current_hero_target",
-						"minion"
-					]
-				},
-				{
-					"name": "discard",
-					"subject": "self"
-				}
-			]
-		}
-	},
-	"Reluctant Flier": {
-		"interrupt": {
-			"event_name": "receive_damage",
-			"event_filters": {
-				"target": "my_hero",
-				"amount": ">2",
-				"tags": [
-					"attack"
-				]
-			},
-			"is_optional_board": true,
-			"board": [
-				{
-					"name": "constraints",
-					"is_cost": true,
-					"tags": [
-						"hero_interrupt"
-					]
-				},
-				{
-					"name": "discard",
-					"subject": "self"
-				},
-				{
-					"name": "prevent",
-					"subject": "interrupted_event",
-					"amount": "all"
-				},
-				{
-					"name": "sequence",
-					"sequence_ability": "do_dmg",
-					"delay_until_no_activity": true
-				}
-			]
-		},
-		"do_dmg": {
-			"board": [
-				{
-					"name": "deal_damage",
-					"amount": 1,
-					"subject": "my_hero"
-				}
-			]
-		}
-	},
-	"Stakeout": {
-		"manual": {
-			"board": [
-				{
-					"name": "constraints",
-					"is_cost": true,
-					"tags": [
-						"action_ability"
-					]
-				},
-				{
-					"name": "attach_to_card",
-					"subject": "target",
-					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_properties": {
-								"type_code": "side_scheme"
-							},
-							"filter_properties2": {
-								"permanent": 0
-							}
-						}
-					]
-				}
-			]
-		},
-		"interrupt_thwart_started": {
-			"event_filters": {
-				"target": "host"
-			},
-			"board": [
-				{
-					"name": "increase",
-					"subject": "interrupted_event",
-					"amount": 2
-				}
-			]
-		},
-		"last_threat_removed": {
-			"trigger": "host",
-			"event_filters": {
-				"tags": [
-					"thwart"
-				]
-			},
-			"board": [
-				{
-					"name": "mod_tokens",
-					"token_name": "evidence",
-					"modification": 2,
-					"subject": "Alias Investigations"
-				}
-			],
-			"_comments": "only when a thwart defeats it: the threat removal of a thwart is tagged 'thwart' (any thwart of attached scheme gets Stakeout's +2)"
 		}
 	},
 	"Captain Marvel - Carol Danvers": {
@@ -721,6 +391,1052 @@
 				}
 			],
 			"is_optional_board": true
+		}
+	},
+	"Circumstantial Evidence": {
+		"response_card_dies": {
+			"filter_state_trigger": [
+				"group_enemies"
+			],
+			"is_optional_board": true,
+			"board": [
+				{
+					"name": "exhaust_card",
+					"subject": "self",
+					"is_cost": true
+				},
+				{
+					"name": "mod_tokens",
+					"token_name": "evidence",
+					"modification": 1,
+					"subject": "Alias Investigations"
+				}
+			]
+		}
+	},
+	"Defend Our City": {
+		"_comments": "Prerequisite (Defender): deck building",
+		"card_defeated": {
+			"trigger": "self",
+			"all": [
+				{
+					"name": "sequence",
+					"sequence_ability": "do_fetch"
+				},
+				{
+					"name": "add_script",
+					"subject": "villain",
+					"end_condition": "phase_ended",
+					"_comments": "Until the end of the phase, reduce the cost to play each Team-Up card by 1 (on the villain: this scheme left play, and one alterant for all players)",
+					"script": {
+						"alterants": {
+							"all": [
+								{
+									"filter_task": "get_property",
+									"filter_property_name": "cost",
+									"filter_state_trigger": [
+										{
+											"filter_func": {
+												"func_name": "is_team_up_card",
+												"func_params": {}
+											}
+										}
+									],
+									"alteration": -1
+								}
+							]
+						}
+					}
+				}
+			]
+		},
+		"do_fetch": {
+			"all": {
+				"_rules": {
+					"for_each_player": true
+				},
+				"Fetch Team-Up": [
+					{
+						"name": "move_card_to_container",
+						"subject": "tutor_and_choose",
+						"src_container": [
+							"deck_my_hero",
+							"discard_my_hero"
+						],
+						"dest_container": "hand_my_hero",
+						"filter_state_tutor": [
+							{
+								"filter_func": {
+									"func_name": "is_team_up_card",
+									"func_params": {}
+								}
+							}
+						]
+					},
+					{
+						"name": "shuffle_container",
+						"dest_container": "deck_my_hero"
+					}
+				],
+				"Skip": [
+					{
+						"name": "nop"
+					}
+				]
+			}
+		}
+	},
+	"Determination": {
+		"paid_as_resource": {
+			"display_section": "hero response",
+			"trigger": "self",
+			"is_optional_all": true,
+			"all": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"hero_form"
+					]
+				},
+				{
+					"name": "remove_threat",
+					"amount": 1,
+					"subject": "main_scheme"
+				}
+			]
+		}
+	},
+	"Echo - Maya Lopez": {
+		"interrupt": {
+			"event_name": "receive_damage",
+			"event_filters": {
+				"target": "self",
+				"tags": [
+					"attack"
+				],
+				"amount": ">0"
+			},
+			"board": [
+				{
+					"name": "prevent",
+					"subject": "interrupted_event",
+					"amount": {
+						"func_name": "get_subject_int_property",
+						"func_params": {
+							"subject": "my_hero",
+							"property": "defense"
+						}
+					}
+				}
+			]
+		}
+	},
+	"Entrapment": {
+		"response_enemy_scheme_happened": {
+			"trigger": "villain",
+			"is_optional_board": true,
+			"condition_board": {
+				"func_name": "is_alter_ego_form",
+				"func_params": {
+					"subject": "my_identity"
+				}
+			},
+			"board": [
+				{
+					"name": "change_form",
+					"subject": "my_identity"
+				},
+				{
+					"name": "discard",
+					"subject": "self"
+				},
+				{
+					"name": "deal_damage",
+					"subject": "villain",
+					"amount": "trigger_details_amount",
+					"tags": [
+						"attack"
+					],
+					"_comments": "trigger_details amount: the threat placed by that scheme activation (enemy_scheme_happened)"
+				}
+			]
+		}
+	},
+	"Grapnel Launcher": {
+		"manual": {
+			"board": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"hero_action"
+					]
+				},
+				{
+					"name": "discard",
+					"subject": "self",
+					"is_cost": true
+				},
+				{
+					"name": "add_script",
+					"subject": "my_hero",
+					"end_condition": [
+						"thwart_happened",
+						"step_ended"
+					],
+					"_comments": "temporary basic thwart script (without the exhaust cost) and +1 THW for this thwart, as Cell Phone. step_ended: cleanup if the thwart doesn't happen (confused hero)",
+					"script": {
+						"grapnel_launcher_thwart": {
+							"board": [
+								{
+									"name": "thwart",
+									"subject": "target",
+									"needs_subject": true,
+									"is_cost": true,
+									"tags": [
+										"thwart",
+										"basic power",
+										"bypass_patrol",
+										"bypass_crisis"
+									],
+									"filter_state_subject": [
+										{
+											"filter_group": "group_schemes"
+										}
+									]
+								}
+							]
+						},
+						"alterants": {
+							"board": [
+								{
+									"filter_task": "get_property",
+									"filter_property_name": "thwart",
+									"trigger": "self",
+									"alteration": 1
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "execute_scripts",
+					"subject": "my_hero",
+					"exec_trigger": "grapnel_launcher_thwart",
+					"_comments": "the hero owns the basic thwart: its own THW and consequential damage, no exhaust required (even if exhausted). bypass_patrol/bypass_crisis: ignores patrol and crisis icons"
+				}
+			]
+		}
+	},
+	"Hellcat - Patsy Walker": {
+		"manual": {
+			"hand": {
+				"_rules": {
+					"bypass_cost": [
+						"Put Hellcat into play (Defender)"
+					]
+				},
+				"Put Hellcat into play (Defender)": [
+					{
+						"name": "constraints",
+						"is_cost": true,
+						"tags": [
+							"action_ability"
+						],
+						"constraints": [
+							{
+								"func_name": "get_subject_int_property",
+								"func_params": {
+									"subject": "my_identity",
+									"property": "trait_defender"
+								}
+							}
+						]
+					},
+					{
+						"name": "move_card_to_board",
+						"subject": "self"
+					},
+					{
+						"name": "add_script",
+						"subject": "self",
+						"end_condition": "phase_ended",
+						"script": {
+							"phase_ended": {
+								"board": [
+									{
+										"name": "discard",
+										"subject": "self"
+									}
+								]
+							}
+						}
+					}
+				],
+				"Normal": [
+					{
+						"name": "nop"
+					}
+				]
+			}
+		},
+		"_comments": "as Slingshot: the Defender action is free (bypass_cost), playing her normally is still possible without the Defender trait"
+	},
+	"Indomitable Will": {
+		"reveal": {
+			"all": [
+				{
+					"name": "mod_tokens",
+					"token_name": "pheromone",
+					"modification": 2,
+					"subject": "boardseek",
+					"subject_count": "all",
+					"filter_state_seek": [
+						"Suggestion"
+					]
+				}
+			]
+		},
+		"response_card_moved_to_board": {
+			"filter_state_trigger": [
+				"Suggestion"
+			],
+			"board": [
+				{
+					"name": "mod_tokens",
+					"token_name": "pheromone",
+					"modification": 2,
+					"subject": "trigger"
+				}
+			]
+		}
+	},
+	"Innate Aggression": {
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "attack",
+					"alteration": 1,
+					"trigger": "my_hero"
+				}
+			]
+		},
+		"_comments": "Starting keyword not supported"
+	},
+	"Innate Inspiration": {
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "health",
+					"alteration": 1,
+					"filter_state_trigger": [
+						"group_allies_my_hero"
+					]
+				}
+			]
+		},
+		"_comments": "Starting keyword not supported"
+	},
+	"Innate Perception": {
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "thwart",
+					"alteration": 1,
+					"trigger": "my_hero"
+				}
+			]
+		},
+		"_comments": "Starting keyword not supported"
+	},
+	"Jessica Jones #61001a": {
+		"response": {
+			"event_name": [
+				"basic_attack_happened",
+				"basic_thwart_happened",
+				"basic_defense_happened"
+			],
+			"trigger": "self",
+			"board": [
+				{
+					"name": "mod_tokens",
+					"token_name": "evidence",
+					"modification": 1,
+					"subject": "Alias Investigations"
+				}
+			]
+		}
+	},
+	"Jessica Jones #61001b": {
+		"setup": {
+			"all": [
+				{
+					"name": "move_card_to_board",
+					"subject": "tutor",
+					"src_container": "set_aside",
+					"filter_state_tutor": "Alias Investigations"
+				}
+			]
+		},
+		"manual": {
+			"board": {
+				"Incognito Mode": [
+					{
+						"name": "constraints",
+						"is_cost": true,
+						"tags": [
+							"action_ability"
+						]
+					},
+					{
+						"name": "change_form",
+						"subject": "self"
+					},
+					{
+						"name": "add_script",
+						"subject": "my_identity",
+						"end_condition": "phase_ended",
+						"script": {
+							"alterants": {
+								"board": [
+									{
+										"filter_task": "get_property",
+										"filter_property_name": "cannot_change_form",
+										"alteration": 1,
+										"trigger": "self"
+									}
+								]
+							}
+						}
+					}
+				]
+			}
+		}
+	},
+	"Joys of Life": {
+		"manual": {
+			"hand": {
+				"Exhaust a Civilian alter-ego → ready a hero or ally": [
+					{
+						"name": "constraints",
+						"is_cost": true,
+						"tags": [
+							"action_ability"
+						]
+					},
+					{
+						"name": "exhaust_card",
+						"subject": "boardseek_and_choose",
+						"filter_state_seek": [
+							"group_identities",
+							"alter_ego",
+							"trait_civilian"
+						],
+						"is_cost": true
+					},
+					{
+						"name": "ready_card",
+						"subject": "boardseek_and_choose",
+						"filter_state_seek": [
+							"group_allies_and_heroes"
+						]
+					}
+				],
+				"Exhaust a hero or ally → ready a Civilian alter-ego": [
+					{
+						"name": "constraints",
+						"is_cost": true,
+						"tags": [
+							"action_ability"
+						]
+					},
+					{
+						"name": "exhaust_card",
+						"subject": "boardseek_and_choose",
+						"filter_state_seek": [
+							"group_allies_and_heroes"
+						],
+						"is_cost": true
+					},
+					{
+						"name": "ready_card",
+						"subject": "boardseek_and_choose",
+						"filter_state_seek": [
+							"group_identities",
+							"alter_ego",
+							"trait_civilian"
+						]
+					}
+				]
+			}
+		},
+		"_comments": "Alliance"
+	},
+	"Lay Down the Law": {
+		"identity_changed_form": {
+			"display_section": "hero response",
+			"trigger": "my_hero",
+			"event_filters": {
+				"after": "hero"
+			},
+			"is_optional_hand": true,
+			"hand": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"hero_response"
+					]
+				},
+				{
+					"name": "thwart",
+					"amount": {
+						"if": {
+							"func_name": "paid_with_includes",
+							"func_params": {
+								"mental": 1
+							}
+						},
+						"then": 4,
+						"else": 3
+					},
+					"subject": "a_scheme"
+				}
+			]
+		}
+	},
+	"Lay Low": {
+		"card_defeated": {
+			"trigger": "self",
+			"all": [
+				{
+					"name": "sequence",
+					"sequence_ability": "do_each"
+				}
+			]
+		},
+		"do_each": {
+			"all": {
+				"_rules": {
+					"for_each_player": true
+				},
+				"Change to alter-ego form": [
+					{
+						"name": "constraints",
+						"is_cost": true,
+						"constraints": [
+							{
+								"func_name": "is_hero_form",
+								"func_params": {
+									"subject": "my_identity"
+								}
+							}
+						]
+					},
+					{
+						"name": "change_form",
+						"subject": "my_identity"
+					},
+					{
+						"name": "heal",
+						"amount": {
+							"func_name": "get_subject_int_property",
+							"func_params": {
+								"subject": "my_identity",
+								"property": "recover"
+							}
+						},
+						"subject": "my_identity"
+					}
+				],
+				"Stay in your current form": [
+					{
+						"name": "if",
+						"func_name": "is_alter_ego_form",
+						"func_params": {
+							"subject": "my_identity"
+						},
+						"then": [
+							{
+								"name": "heal",
+								"amount": {
+									"func_name": "get_subject_int_property",
+									"func_params": {
+										"subject": "my_identity",
+										"property": "recover"
+									}
+								},
+								"subject": "my_identity"
+							}
+						]
+					}
+				]
+			},
+			"_comments": "only a hero changes form; each alter-ego heals its REC (those already in alter-ego form too)"
+		}
+	},
+	"Lay the Trap": {
+		"card_defeated": {
+			"trigger": "self",
+			"all": [
+				{
+					"name": "deal_damage",
+					"amount": "5p",
+					"subject": "villain"
+				}
+			]
+		}
+	},
+	"Leather Jacket": {
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "defense",
+					"alteration": 2,
+					"trigger": "Jessica Jones"
+				}
+			]
+		},
+		"response": {
+			"event_name": "defense_happened",
+			"event_filters": {
+				"target": "my_hero"
+			},
+			"board": [
+				{
+					"name": "mod_tokens",
+					"token_name": "evidence",
+					"modification": 1,
+					"subject": "Alias Investigations"
+				}
+			]
+		}
+	},
+	"Luke Cage": {
+		"manual": {
+			"board": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"action_ability"
+					]
+				},
+				{
+					"name": "exhaust_card",
+					"subject": "self",
+					"is_cost": true
+				},
+				{
+					"name": "deal_damage",
+					"amount": 1,
+					"subject": "self",
+					"is_cost": true
+				},
+				{
+					"name": "mod_tokens",
+					"token_name": "tough",
+					"modification": 1,
+					"subject": "self"
+				}
+			]
+		}
+	},
+	"Mitigated Threat": {
+		"attach_upgrade_to_target": {
+			"__filter_state_subject__": [
+				{
+					"filter_group": "group_schemes"
+				},
+				{
+					"filter_group": "group_enemies"
+				}
+			]
+		},
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "scheme_acceleration",
+					"alteration": -9,
+					"trigger": "host"
+				},
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "scheme_amplify",
+					"alteration": -9,
+					"trigger": "host"
+				},
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "scheme_crisis",
+					"alteration": -9,
+					"trigger": "host"
+				},
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "scheme_hazard",
+					"alteration": -9,
+					"trigger": "host"
+				}
+			]
+		},
+		"round_ended": {
+			"_comments": "Forced Response: at the end of the round, each player may spend 1 resource of any type. If any player does not, discard this card",
+			"board": {
+				"_rules": {
+					"forced": true,
+					"for_each_player": true
+				},
+				"Spend 1 resource": [
+					{
+						"name": "pay_cost",
+						"cost": {
+							"unc": 1
+						},
+						"is_cost": true
+					}
+				],
+				"Don't spend (discard Mitigated Threat)": [
+					{
+						"name": "discard",
+						"subject": "self"
+					}
+				]
+			}
+		}
+	},
+	"Piecing It All Together": {
+		"card_defeated": {
+			"trigger": "self",
+			"all": [
+				{
+					"name": "draw_cards",
+					"amount": 3,
+					"subject": "event_source_hero"
+				}
+			]
+		},
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "exclude_from_player_side_scheme_limit",
+					"alteration": 1,
+					"trigger": "self"
+				}
+			]
+		}
+	},
+	"Purple Man": {
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "scheme",
+					"alteration": {
+						"func_name": "get_subject_int_property",
+						"func_params": {
+							"subject": "boardseek",
+							"sort_by": "property",
+							"sort_name": "scheme",
+							"sort_descending": true,
+							"filter_state_seek": [
+								"group_characters"
+							],
+							"property": "scheme",
+							"subject_exclude": "self"
+						}
+					},
+					"trigger": "self"
+				},
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "scheme",
+					"alteration": {
+						"func_name": "get_subject_int_property",
+						"func_params": {
+							"subject": "boardseek",
+							"sort_by": "property",
+							"sort_name": "thwart",
+							"sort_descending": true,
+							"filter_state_seek": [
+								"group_characters"
+							],
+							"property": "thwart",
+							"plus": {
+								"func_name": "get_subject_int_property",
+								"func_params": {
+									"subject": "boardseek",
+									"sort_by": "property",
+									"sort_name": "scheme",
+									"sort_descending": true,
+									"filter_state_seek": [
+										"group_characters"
+									],
+									"property": "scheme",
+									"multiplier": -1,
+									"subject_exclude": "self"
+								}
+							},
+							"min": 0,
+							"subject_exclude": "self"
+						}
+					},
+					"trigger": "self",
+					"_comments": "highest SCH or THW: + (highest THW - highest SCH) when that is positive"
+				},
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "attack",
+					"alteration": {
+						"func_name": "get_subject_int_property",
+						"func_params": {
+							"subject": "boardseek",
+							"sort_by": "property",
+							"sort_name": "attack",
+							"sort_descending": true,
+							"filter_state_seek": [
+								"group_characters"
+							],
+							"property": "attack",
+							"subject_exclude": "self"
+						}
+					},
+					"trigger": "self"
+				}
+			]
+		},
+		"_comments": "printed SCH/ATK are 0: SCH = highest SCH + max(0, highest THW - highest SCH), ATK = highest ATK, among the other characters (his own values would loop)"
+	},
+	"Reluctant Flier": {
+		"interrupt": {
+			"event_name": "receive_damage",
+			"event_filters": {
+				"target": "my_hero",
+				"amount": ">2",
+				"tags": [
+					"attack"
+				]
+			},
+			"is_optional_board": true,
+			"board": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"hero_interrupt"
+					]
+				},
+				{
+					"name": "discard",
+					"subject": "self"
+				},
+				{
+					"name": "prevent",
+					"subject": "interrupted_event",
+					"amount": "all"
+				},
+				{
+					"name": "sequence",
+					"sequence_ability": "do_dmg",
+					"delay_until_no_activity": true
+				}
+			]
+		},
+		"do_dmg": {
+			"board": [
+				{
+					"name": "deal_damage",
+					"amount": 1,
+					"subject": "my_hero"
+				}
+			]
+		}
+	},
+	"Run Them to Ground": {
+		"card_defeated": {
+			"trigger": "self",
+			"all": [
+				{
+					"name": "skip_villain_phase",
+					"_comments": "Skip the next villain phase"
+				},
+				{
+					"name": "deal_encounter",
+					"subject": "boardseek",
+					"subject_count": "all",
+					"filter_state_seek": [
+						{
+							"filter_group": "group_identities"
+						}
+					],
+					"_comments": "Deal each player 1 facedown encounter card"
+				},
+				{
+					"name": "add_script",
+					"subject": "villain",
+					"end_condition": {
+						"event": "step_started",
+						"event_filters": {
+							"step_name": "VILLAIN_THREAT"
+						}
+					},
+					"_comments": "The villain cannot take damage until the start of the next (unskipped) villain phase",
+					"script": {
+						"alterants": {
+							"all": [
+								{
+									"filter_task": "get_property",
+									"filter_property_name": "invincible",
+									"alteration": 1,
+									"trigger": "self"
+								}
+							]
+						}
+					}
+				}
+			]
+		}
+	},
+	"Second Chance": {
+		"card_defeated": {
+			"trigger": "self",
+			"all": [
+				{
+					"name": "sequence",
+					"sequence_ability": "do_shuffle"
+				}
+			]
+		},
+		"do_shuffle": {
+			"all": {
+				"_rules": {
+					"for_each_player": true
+				},
+				"Shuffle identity-specific cards": [
+					{
+						"name": "shuffle_card_into_container",
+						"subject": "tutor",
+						"subject_count": "all",
+						"src_container": "discard_my_hero",
+						"dest_container": "deck_my_hero",
+						"filter_state_tutor": [
+							{
+								"filter_properties": {
+									"faction_code": "hero"
+								}
+							}
+						]
+					}
+				],
+				"Skip": [
+					{
+						"name": "nop"
+					}
+				]
+			}
+		}
+	},
+	"Shakedown": {
+		"give_to_player_max1": {},
+		"response_card_dies": {
+			"event_filters": {
+				"source": "my_hero",
+				"tags": [
+					"attack"
+				],
+				"excess_damage": 0
+			},
+			"filter_state_trigger": [
+				"minion"
+			],
+			"is_optional_board": true,
+			"board": [
+				{
+					"name": "exhaust_card",
+					"subject": "self",
+					"is_cost": true
+				},
+				{
+					"name": "remove_threat",
+					"subject": "a_scheme",
+					"amount": {
+						"func_name": "get_subject_int_printed_property",
+						"func_params": {
+							"subject": "trigger",
+							"property": "scheme"
+						}
+					}
+				}
+			]
+		}
+	},
+	"Snooping Around": {
+		"manual": {
+			"hand": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"alter_ego_action"
+					]
+				},
+				{
+					"name": "thwart",
+					"amount": 4,
+					"subject": "a_scheme"
+				},
+				{
+					"name": "mod_tokens",
+					"token_name": "evidence",
+					"modification": 2,
+					"subject": "Alias Investigations"
+				},
+				{
+					"name": "discard",
+					"subject": "index",
+					"subject_index": "top",
+					"subject_count": 1,
+					"src_container": "deck_villain"
+				},
+				{
+					"name": "conditional_script",
+					"options": [
+						{
+							"condition": {
+								"func_name": "check_validity",
+								"func_params": {
+									"subject": "previous",
+									"filter_state_trigger": [
+										{
+											"filter_properties": {
+												"type_code": "minion"
+											}
+										},
+										{
+											"filter_properties": {
+												"type_code": "side_scheme"
+											}
+										}
+									]
+								}
+							},
+							"nested_tasks": [
+								{
+									"name": "reveal_encounter",
+									"subject": "previous"
+								}
+							]
+						}
+					]
+				}
+			]
 		}
 	},
 	"Spider-Woman - Mattie Franklin": {
@@ -837,37 +1553,61 @@
 			]
 		}
 	},
-	"Lay Down the Law": {
-		"identity_changed_form": {
-			"display_section": "hero response",
-			"trigger": "my_hero",
-			"event_filters": {
-				"after": "hero"
-			},
-			"is_optional_hand": true,
-			"hand": [
+	"Stakeout": {
+		"manual": {
+			"board": [
 				{
 					"name": "constraints",
 					"is_cost": true,
 					"tags": [
-						"hero_response"
+						"action_ability"
 					]
 				},
 				{
-					"name": "thwart",
-					"amount": {
-						"if": {
-							"func_name": "paid_with_includes",
-							"func_params": {
-								"mental": 1
+					"name": "attach_to_card",
+					"subject": "target",
+					"needs_subject": true,
+					"filter_state_subject": [
+						{
+							"filter_properties": {
+								"type_code": "side_scheme"
+							},
+							"filter_properties2": {
+								"permanent": 0
 							}
-						},
-						"then": 4,
-						"else": 3
-					},
-					"subject": "a_scheme"
+						}
+					]
 				}
 			]
+		},
+		"interrupt_thwart_started": {
+			"event_filters": {
+				"target": "host"
+			},
+			"board": [
+				{
+					"name": "increase",
+					"subject": "interrupted_event",
+					"amount": 2
+				}
+			]
+		},
+		"last_threat_removed": {
+			"trigger": "host",
+			"event_filters": {
+				"tags": [
+					"thwart"
+				]
+			},
+			"board": [
+				{
+					"name": "mod_tokens",
+					"token_name": "evidence",
+					"modification": 2,
+					"subject": "Alias Investigations"
+				}
+			],
+			"_comments": "only when a thwart defeats it: the threat removal of a thwart is tagged 'thwart' (any thwart of attached scheme gets Stakeout's +2)"
 		}
 	},
 	"Strategy Session": {
@@ -914,818 +1654,6 @@
 					}
 				]
 			}
-		}
-	},
-	"Run Them to Ground": {
-		"card_defeated": {
-			"trigger": "self",
-			"all": [
-				{
-					"name": "skip_villain_phase",
-					"_comments": "Skip the next villain phase"
-				},
-				{
-					"name": "deal_encounter",
-					"subject": "boardseek",
-					"subject_count": "all",
-					"filter_state_seek": [
-						{
-							"filter_group": "group_identities"
-						}
-					],
-					"_comments": "Deal each player 1 facedown encounter card"
-				},
-				{
-					"name": "add_script",
-					"subject": "villain",
-					"end_condition": {
-						"event": "step_started",
-						"event_filters": {
-							"step_name": "VILLAIN_THREAT"
-						}
-					},
-					"_comments": "The villain cannot take damage until the start of the next (unskipped) villain phase",
-					"script": {
-						"alterants": {
-							"all": [
-								{
-									"filter_task": "get_property",
-									"filter_property_name": "invincible",
-									"alteration": 1,
-									"trigger": "self"
-								}
-							]
-						}
-					}
-				}
-			]
-		}
-	},
-	"Lay the Trap": {
-		"card_defeated": {
-			"trigger": "self",
-			"all": [
-				{
-					"name": "deal_damage",
-					"amount": "5p",
-					"subject": "villain"
-				}
-			]
-		}
-	},
-	"Determination": {
-		"paid_as_resource": {
-			"display_section": "hero response",
-			"trigger": "self",
-			"is_optional_all": true,
-			"all": [
-				{
-					"name": "constraints",
-					"is_cost": true,
-					"tags": [
-						"hero_form"
-					]
-				},
-				{
-					"name": "remove_threat",
-					"amount": 1,
-					"subject": "main_scheme"
-				}
-			]
-		}
-	},
-	"Grapnel Launcher": {
-		"manual": {
-			"board": [
-				{
-					"name": "constraints",
-					"is_cost": true,
-					"tags": [
-						"hero_action"
-					]
-				},
-				{
-					"name": "discard",
-					"subject": "self",
-					"is_cost": true
-				},
-				{
-					"name": "add_script",
-					"subject": "my_hero",
-					"end_condition": [
-						"thwart_happened",
-						"step_ended"
-					],
-					"_comments": "temporary basic thwart script (without the exhaust cost) and +1 THW for this thwart, as Cell Phone. step_ended: cleanup if the thwart doesn't happen (confused hero)",
-					"script": {
-						"grapnel_launcher_thwart": {
-							"board": [
-								{
-									"name": "thwart",
-									"subject": "target",
-									"needs_subject": true,
-									"is_cost": true,
-									"tags": [
-										"thwart",
-										"basic power",
-										"bypass_patrol",
-										"bypass_crisis"
-									],
-									"filter_state_subject": [
-										{
-											"filter_group": "group_schemes"
-										}
-									]
-								}
-							]
-						},
-						"alterants": {
-							"board": [
-								{
-									"filter_task": "get_property",
-									"filter_property_name": "thwart",
-									"trigger": "self",
-									"alteration": 1
-								}
-							]
-						}
-					}
-				},
-				{
-					"name": "execute_scripts",
-					"subject": "my_hero",
-					"exec_trigger": "grapnel_launcher_thwart",
-					"_comments": "the hero owns the basic thwart: its own THW and consequential damage, no exhaust required (even if exhausted). bypass_patrol/bypass_crisis: ignores patrol and crisis icons"
-				}
-			]
-		}
-	},
-	"Entrapment": {
-		"response_enemy_scheme_happened": {
-			"trigger": "villain",
-			"is_optional_board": true,
-			"condition_board": {
-				"func_name": "is_alter_ego_form",
-				"func_params": {
-					"subject": "my_identity"
-				}
-			},
-			"board": [
-				{
-					"name": "change_form",
-					"subject": "my_identity"
-				},
-				{
-					"name": "discard",
-					"subject": "self"
-				},
-				{
-					"name": "deal_damage",
-					"subject": "villain",
-					"amount": "trigger_details_amount",
-					"tags": [
-						"attack"
-					],
-					"_comments": "trigger_details amount: the threat placed by that scheme activation (enemy_scheme_happened)"
-				}
-			]
-		}
-	},
-	"Hellcat - Patsy Walker": {
-		"manual": {
-			"hand": {
-				"_rules": {
-					"bypass_cost": [
-						"Put Hellcat into play (Defender)"
-					]
-				},
-				"Put Hellcat into play (Defender)": [
-					{
-						"name": "constraints",
-						"is_cost": true,
-						"tags": [
-							"action_ability"
-						],
-						"constraints": [
-							{
-								"func_name": "get_subject_int_property",
-								"func_params": {
-									"subject": "my_identity",
-									"property": "trait_defender"
-								}
-							}
-						]
-					},
-					{
-						"name": "move_card_to_board",
-						"subject": "self"
-					},
-					{
-						"name": "add_script",
-						"subject": "self",
-						"end_condition": "phase_ended",
-						"script": {
-							"phase_ended": {
-								"board": [
-									{
-										"name": "discard",
-										"subject": "self"
-									}
-								]
-							}
-						}
-					}
-				],
-				"Normal": [
-					{
-						"name": "nop"
-					}
-				]
-			}
-		},
-		"_comments": "as Slingshot: the Defender action is free (bypass_cost), playing her normally is still possible without the Defender trait"
-	},
-	"Joys of Life": {
-		"manual": {
-			"hand": {
-				"Exhaust a Civilian alter-ego → ready a hero or ally": [
-					{
-						"name": "constraints",
-						"is_cost": true,
-						"tags": [
-							"action_ability"
-						]
-					},
-					{
-						"name": "exhaust_card",
-						"subject": "boardseek_and_choose",
-						"filter_state_seek": [
-							"group_identities",
-							"alter_ego",
-							"trait_civilian"
-						],
-						"is_cost": true
-					},
-					{
-						"name": "ready_card",
-						"subject": "boardseek_and_choose",
-						"filter_state_seek": [
-							"group_allies_and_heroes"
-						]
-					}
-				],
-				"Exhaust a hero or ally → ready a Civilian alter-ego": [
-					{
-						"name": "constraints",
-						"is_cost": true,
-						"tags": [
-							"action_ability"
-						]
-					},
-					{
-						"name": "exhaust_card",
-						"subject": "boardseek_and_choose",
-						"filter_state_seek": [
-							"group_allies_and_heroes"
-						],
-						"is_cost": true
-					},
-					{
-						"name": "ready_card",
-						"subject": "boardseek_and_choose",
-						"filter_state_seek": [
-							"group_identities",
-							"alter_ego",
-							"trait_civilian"
-						]
-					}
-				]
-			}
-		},
-		"_comments": "Alliance"
-	},
-	"Unbreakable Bond": {
-		"manual": {
-			"hand": {
-				"Heal 3 from Jessica Jones": [
-					{
-						"name": "constraints",
-						"is_cost": true,
-						"tags": [
-							"hero_action"
-						],
-						"team_up": [
-							"Jessica Jones",
-							"Luke Cage"
-						]
-					},
-					{
-						"name": "thwart",
-						"amount": 3,
-						"subject": "a_scheme"
-					},
-					{
-						"name": "heal",
-						"amount": 3,
-						"subject": "boardseek",
-						"filter_state_seek": [
-							{
-								"filter_properties": {
-									"shortname": "Jessica Jones"
-								},
-								"filter_group": "group_friendly"
-							}
-						]
-					}
-				],
-				"Heal 2 from Jessica Jones, 1 from Luke Cage": [
-					{
-						"name": "constraints",
-						"is_cost": true,
-						"tags": [
-							"hero_action"
-						],
-						"team_up": [
-							"Jessica Jones",
-							"Luke Cage"
-						],
-						"constraints": [
-							{
-								"func_name": "count_tokens>=2",
-								"func_params": {
-									"token_name": "damage",
-									"subject": "boardseek",
-									"filter_state_seek": [
-										{
-											"filter_properties": {
-												"shortname": "Jessica Jones"
-											},
-											"filter_group": "group_friendly"
-										}
-									]
-								}
-							},
-							{
-								"func_name": "count_tokens>=1",
-								"func_params": {
-									"token_name": "damage",
-									"subject": "boardseek",
-									"filter_state_seek": [
-										{
-											"filter_properties": {
-												"shortname": "Luke Cage"
-											},
-											"filter_group": "group_friendly"
-										}
-									]
-								}
-							}
-						]
-					},
-					{
-						"name": "thwart",
-						"amount": 3,
-						"subject": "a_scheme"
-					},
-					{
-						"name": "heal",
-						"amount": 2,
-						"subject": "boardseek",
-						"filter_state_seek": [
-							{
-								"filter_properties": {
-									"shortname": "Jessica Jones"
-								},
-								"filter_group": "group_friendly"
-							}
-						]
-					},
-					{
-						"name": "heal",
-						"amount": 1,
-						"subject": "boardseek",
-						"filter_state_seek": [
-							{
-								"filter_properties": {
-									"shortname": "Luke Cage"
-								},
-								"filter_group": "group_friendly"
-							}
-						]
-					}
-				],
-				"Heal 1 from Jessica Jones, 2 from Luke Cage": [
-					{
-						"name": "constraints",
-						"is_cost": true,
-						"tags": [
-							"hero_action"
-						],
-						"team_up": [
-							"Jessica Jones",
-							"Luke Cage"
-						],
-						"constraints": [
-							{
-								"func_name": "count_tokens>=1",
-								"func_params": {
-									"token_name": "damage",
-									"subject": "boardseek",
-									"filter_state_seek": [
-										{
-											"filter_properties": {
-												"shortname": "Jessica Jones"
-											},
-											"filter_group": "group_friendly"
-										}
-									]
-								}
-							},
-							{
-								"func_name": "count_tokens>=2",
-								"func_params": {
-									"token_name": "damage",
-									"subject": "boardseek",
-									"filter_state_seek": [
-										{
-											"filter_properties": {
-												"shortname": "Luke Cage"
-											},
-											"filter_group": "group_friendly"
-										}
-									]
-								}
-							}
-						]
-					},
-					{
-						"name": "thwart",
-						"amount": 3,
-						"subject": "a_scheme"
-					},
-					{
-						"name": "heal",
-						"amount": 1,
-						"subject": "boardseek",
-						"filter_state_seek": [
-							{
-								"filter_properties": {
-									"shortname": "Jessica Jones"
-								},
-								"filter_group": "group_friendly"
-							}
-						]
-					},
-					{
-						"name": "heal",
-						"amount": 2,
-						"subject": "boardseek",
-						"filter_state_seek": [
-							{
-								"filter_properties": {
-									"shortname": "Luke Cage"
-								},
-								"filter_group": "group_friendly"
-							}
-						]
-					}
-				],
-				"Heal 3 from Luke Cage": [
-					{
-						"name": "constraints",
-						"is_cost": true,
-						"tags": [
-							"hero_action"
-						],
-						"team_up": [
-							"Jessica Jones",
-							"Luke Cage"
-						]
-					},
-					{
-						"name": "thwart",
-						"amount": 3,
-						"subject": "a_scheme"
-					},
-					{
-						"name": "heal",
-						"amount": 3,
-						"subject": "boardseek",
-						"filter_state_seek": [
-							{
-								"filter_properties": {
-									"shortname": "Luke Cage"
-								},
-								"filter_group": "group_friendly"
-							}
-						]
-					}
-				]
-			}
-		},
-		"_comments": "a total of 3 healing split among Jessica Jones and Luke Cage, as Regenerative Longevity. The splits are offered when both have enough damage"
-	},
-	"Second Chance": {
-		"card_defeated": {
-			"trigger": "self",
-			"all": [
-				{
-					"name": "sequence",
-					"sequence_ability": "do_shuffle"
-				}
-			]
-		},
-		"do_shuffle": {
-			"all": {
-				"_rules": {
-					"for_each_player": true
-				},
-				"Shuffle identity-specific cards": [
-					{
-						"name": "shuffle_card_into_container",
-						"subject": "tutor",
-						"subject_count": "all",
-						"src_container": "discard_my_hero",
-						"dest_container": "deck_my_hero",
-						"filter_state_tutor": [
-							{
-								"filter_properties": {
-									"faction_code": "hero"
-								}
-							}
-						]
-					}
-				],
-				"Skip": [
-					{
-						"name": "nop"
-					}
-				]
-			}
-		}
-	},
-	"Defend Our City": {
-		"_comments": "Prerequisite (Defender): deck building",
-		"card_defeated": {
-			"trigger": "self",
-			"all": [
-				{
-					"name": "sequence",
-					"sequence_ability": "do_fetch"
-				},
-				{
-					"name": "add_script",
-					"subject": "villain",
-					"end_condition": "phase_ended",
-					"_comments": "Until the end of the phase, reduce the cost to play each Team-Up card by 1 (on the villain: this scheme left play, and one alterant for all players)",
-					"script": {
-						"alterants": {
-							"all": [
-								{
-									"filter_task": "get_property",
-									"filter_property_name": "cost",
-									"filter_state_trigger": [
-										{
-											"filter_func": {
-												"func_name": "is_team_up_card",
-												"func_params": {}
-											}
-										}
-									],
-									"alteration": -1
-								}
-							]
-						}
-					}
-				}
-			]
-		},
-		"do_fetch": {
-			"all": {
-				"_rules": {
-					"for_each_player": true
-				},
-				"Fetch Team-Up": [
-					{
-						"name": "move_card_to_container",
-						"subject": "tutor_and_choose",
-						"src_container": [
-							"deck_my_hero",
-							"discard_my_hero"
-						],
-						"dest_container": "hand_my_hero",
-						"filter_state_tutor": [
-							{
-								"filter_func": {
-									"func_name": "is_team_up_card",
-									"func_params": {}
-								}
-							}
-						]
-					},
-					{
-						"name": "shuffle_container",
-						"dest_container": "deck_my_hero"
-					}
-				],
-				"Skip": [
-					{
-						"name": "nop"
-					}
-				]
-			}
-		}
-	},
-	"Work-Life Balance": {
-		"give_obligation": {
-			"__to__": "Jessica Jones"
-		},
-		"card_moved_to_board": {
-			"trigger": "self",
-			"board": [
-				{
-					"name": "attach_to_card",
-					"subject": "my_identity"
-				}
-			]
-		},
-		"manual": {
-			"board": {
-				"Remove an ally from the game": [
-					{
-						"name": "constraints",
-						"is_cost": true,
-						"tags": [
-							"alter_ego_action"
-						]
-					},
-					{
-						"name": "move_card_to_container",
-						"dest_container": "removed_from_game",
-						"subject": "boardseek_and_choose",
-						"filter_state_seek": [
-							"group_allies_my_hero"
-						],
-						"is_cost": true
-					},
-					{
-						"name": "move_card_to_container",
-						"dest_container": "removed_from_game",
-						"subject": "self"
-					}
-				],
-				"Confuse your identity": [
-					{
-						"name": "constraints",
-						"is_cost": true,
-						"tags": [
-							"alter_ego_action"
-						]
-					},
-					{
-						"name": "mod_tokens",
-						"token_name": "confused",
-						"modification": 1,
-						"subject": "my_identity"
-					},
-					{
-						"name": "discard",
-						"subject": "self"
-					}
-				]
-			}
-		},
-		"script_alterants": {
-			"board": [
-				{
-					"_comments": "As an additional cost to change forms, discard 1 card from your hand (as Mother's Orders adds a cost to attacks)",
-					"trigger": "host",
-					"script": {
-						"manual": {
-							"board": {
-								"Change Form": [
-									{
-										"name": "discard",
-										"subject": "tutor_and_choose",
-										"src_container": "hand",
-										"is_cost": true
-									}
-								]
-							}
-						}
-					}
-				}
-			]
-		}
-	},
-	"Purple Man": {
-		"alterants": {
-			"board": [
-				{
-					"filter_task": "get_property",
-					"filter_property_name": "scheme",
-					"alteration": {
-						"func_name": "get_subject_int_property",
-						"func_params": {
-							"subject": "boardseek",
-							"sort_by": "property",
-							"sort_name": "scheme",
-							"sort_descending": true,
-							"filter_state_seek": [
-								"group_characters"
-							],
-							"property": "scheme",
-							"subject_exclude": "self"
-						}
-					},
-					"trigger": "self"
-				},
-				{
-					"filter_task": "get_property",
-					"filter_property_name": "scheme",
-					"alteration": {
-						"func_name": "get_subject_int_property",
-						"func_params": {
-							"subject": "boardseek",
-							"sort_by": "property",
-							"sort_name": "thwart",
-							"sort_descending": true,
-							"filter_state_seek": [
-								"group_characters"
-							],
-							"property": "thwart",
-							"plus": {
-								"func_name": "get_subject_int_property",
-								"func_params": {
-									"subject": "boardseek",
-									"sort_by": "property",
-									"sort_name": "scheme",
-									"sort_descending": true,
-									"filter_state_seek": [
-										"group_characters"
-									],
-									"property": "scheme",
-									"multiplier": -1,
-									"subject_exclude": "self"
-								}
-							},
-							"min": 0,
-							"subject_exclude": "self"
-						}
-					},
-					"trigger": "self",
-					"_comments": "highest SCH or THW: + (highest THW - highest SCH) when that is positive"
-				},
-				{
-					"filter_task": "get_property",
-					"filter_property_name": "attack",
-					"alteration": {
-						"func_name": "get_subject_int_property",
-						"func_params": {
-							"subject": "boardseek",
-							"sort_by": "property",
-							"sort_name": "attack",
-							"sort_descending": true,
-							"filter_state_seek": [
-								"group_characters"
-							],
-							"property": "attack",
-							"subject_exclude": "self"
-						}
-					},
-					"trigger": "self"
-				}
-			]
-		},
-		"_comments": "printed SCH/ATK are 0: SCH = highest SCH + max(0, highest THW - highest SCH), ATK = highest ATK, among the other characters (his own values would loop)"
-	},
-	"Indomitable Will": {
-		"reveal": {
-			"all": [
-				{
-					"name": "mod_tokens",
-					"token_name": "pheromone",
-					"modification": 2,
-					"subject": "boardseek",
-					"subject_count": "all",
-					"filter_state_seek": [
-						"Suggestion"
-					]
-				}
-			]
-		},
-		"response_card_moved_to_board": {
-			"filter_state_trigger": [
-				"Suggestion"
-			],
-			"board": [
-				{
-					"name": "mod_tokens",
-					"token_name": "pheromone",
-					"modification": 2,
-					"subject": "trigger"
-				}
-			]
 		}
 	},
 	"Suggestion ([energy])": {
@@ -2034,238 +1962,307 @@
 			]
 		}
 	},
-	"Innate Aggression": {
-		"alterants": {
-			"board": [
-				{
-					"filter_task": "get_property",
-					"filter_property_name": "attack",
-					"alteration": 1,
-					"trigger": "my_hero"
-				}
-			]
-		},
-		"_comments": "Starting keyword not supported"
-	},
-	"Shakedown": {
-		"give_to_player_max1": {},
-		"response_card_dies": {
-			"event_filters": {
-				"source": "my_hero",
-				"tags": [
-					"attack"
-				],
-				"excess_damage": 0
-			},
-			"filter_state_trigger": [
-				"minion"
-			],
-			"is_optional_board": true,
-			"board": [
-				{
-					"name": "exhaust_card",
-					"subject": "self",
-					"is_cost": true
-				},
-				{
-					"name": "remove_threat",
-					"subject": "a_scheme",
-					"amount": {
-						"func_name": "get_subject_int_printed_property",
-						"func_params": {
-							"subject": "trigger",
-							"property": "scheme"
-						}
-					}
-				}
-			]
-		}
-	},
-	"Innate Perception": {
-		"alterants": {
-			"board": [
-				{
-					"filter_task": "get_property",
-					"filter_property_name": "thwart",
-					"alteration": 1,
-					"trigger": "my_hero"
-				}
-			]
-		},
-		"_comments": "Starting keyword not supported"
-	},
-	"Innate Inspiration": {
-		"alterants": {
-			"board": [
-				{
-					"filter_task": "get_property",
-					"filter_property_name": "health",
-					"alteration": 1,
-					"filter_state_trigger": [
-						"group_allies_my_hero"
-					]
-				}
-			]
-		},
-		"_comments": "Starting keyword not supported"
-	},
-	"Echo - Maya Lopez": {
-		"interrupt": {
-			"event_name": "receive_damage",
-			"event_filters": {
-				"target": "self",
-				"tags": [
-					"attack"
-				],
-				"amount": ">0"
-			},
-			"board": [
-				{
-					"name": "prevent",
-					"subject": "interrupted_event",
-					"amount": {
-						"func_name": "get_subject_int_property",
-						"func_params": {
-							"subject": "my_hero",
-							"property": "defense"
-						}
-					}
-				}
-			]
-		}
-	},
-	"Lay Low": {
-		"card_defeated": {
-			"trigger": "self",
-			"all": [
-				{
-					"name": "sequence",
-					"sequence_ability": "do_each"
-				}
-			]
-		},
-		"do_each": {
-			"all": {
-				"_rules": {
-					"for_each_player": true
-				},
-				"Change to alter-ego form": [
+	"Unbreakable Bond": {
+		"manual": {
+			"hand": {
+				"Heal 3 from Jessica Jones": [
 					{
 						"name": "constraints",
 						"is_cost": true,
+						"tags": [
+							"hero_action"
+						],
+						"team_up": [
+							"Jessica Jones",
+							"Luke Cage"
+						]
+					},
+					{
+						"name": "thwart",
+						"amount": 3,
+						"subject": "a_scheme"
+					},
+					{
+						"name": "heal",
+						"amount": 3,
+						"subject": "boardseek",
+						"filter_state_seek": [
+							{
+								"filter_properties": {
+									"shortname": "Jessica Jones"
+								},
+								"filter_group": "group_friendly"
+							}
+						]
+					}
+				],
+				"Heal 2 from Jessica Jones, 1 from Luke Cage": [
+					{
+						"name": "constraints",
+						"is_cost": true,
+						"tags": [
+							"hero_action"
+						],
+						"team_up": [
+							"Jessica Jones",
+							"Luke Cage"
+						],
 						"constraints": [
 							{
-								"func_name": "is_hero_form",
+								"func_name": "count_tokens>=2",
 								"func_params": {
-									"subject": "my_identity"
+									"token_name": "damage",
+									"subject": "boardseek",
+									"filter_state_seek": [
+										{
+											"filter_properties": {
+												"shortname": "Jessica Jones"
+											},
+											"filter_group": "group_friendly"
+										}
+									]
+								}
+							},
+							{
+								"func_name": "count_tokens>=1",
+								"func_params": {
+									"token_name": "damage",
+									"subject": "boardseek",
+									"filter_state_seek": [
+										{
+											"filter_properties": {
+												"shortname": "Luke Cage"
+											},
+											"filter_group": "group_friendly"
+										}
+									]
 								}
 							}
 						]
 					},
 					{
-						"name": "change_form",
-						"subject": "my_identity"
+						"name": "thwart",
+						"amount": 3,
+						"subject": "a_scheme"
 					},
 					{
 						"name": "heal",
-						"amount": {
-							"func_name": "get_subject_int_property",
-							"func_params": {
-								"subject": "my_identity",
-								"property": "recover"
+						"amount": 2,
+						"subject": "boardseek",
+						"filter_state_seek": [
+							{
+								"filter_properties": {
+									"shortname": "Jessica Jones"
+								},
+								"filter_group": "group_friendly"
 							}
-						},
-						"subject": "my_identity"
+						]
+					},
+					{
+						"name": "heal",
+						"amount": 1,
+						"subject": "boardseek",
+						"filter_state_seek": [
+							{
+								"filter_properties": {
+									"shortname": "Luke Cage"
+								},
+								"filter_group": "group_friendly"
+							}
+						]
 					}
 				],
-				"Stay in your current form": [
+				"Heal 1 from Jessica Jones, 2 from Luke Cage": [
 					{
-						"name": "if",
-						"func_name": "is_alter_ego_form",
-						"func_params": {
-							"subject": "my_identity"
-						},
-						"then": [
+						"name": "constraints",
+						"is_cost": true,
+						"tags": [
+							"hero_action"
+						],
+						"team_up": [
+							"Jessica Jones",
+							"Luke Cage"
+						],
+						"constraints": [
 							{
-								"name": "heal",
-								"amount": {
-									"func_name": "get_subject_int_property",
-									"func_params": {
-										"subject": "my_identity",
-										"property": "recover"
-									}
+								"func_name": "count_tokens>=1",
+								"func_params": {
+									"token_name": "damage",
+									"subject": "boardseek",
+									"filter_state_seek": [
+										{
+											"filter_properties": {
+												"shortname": "Jessica Jones"
+											},
+											"filter_group": "group_friendly"
+										}
+									]
+								}
+							},
+							{
+								"func_name": "count_tokens>=2",
+								"func_params": {
+									"token_name": "damage",
+									"subject": "boardseek",
+									"filter_state_seek": [
+										{
+											"filter_properties": {
+												"shortname": "Luke Cage"
+											},
+											"filter_group": "group_friendly"
+										}
+									]
+								}
+							}
+						]
+					},
+					{
+						"name": "thwart",
+						"amount": 3,
+						"subject": "a_scheme"
+					},
+					{
+						"name": "heal",
+						"amount": 1,
+						"subject": "boardseek",
+						"filter_state_seek": [
+							{
+								"filter_properties": {
+									"shortname": "Jessica Jones"
 								},
-								"subject": "my_identity"
+								"filter_group": "group_friendly"
+							}
+						]
+					},
+					{
+						"name": "heal",
+						"amount": 2,
+						"subject": "boardseek",
+						"filter_state_seek": [
+							{
+								"filter_properties": {
+									"shortname": "Luke Cage"
+								},
+								"filter_group": "group_friendly"
+							}
+						]
+					}
+				],
+				"Heal 3 from Luke Cage": [
+					{
+						"name": "constraints",
+						"is_cost": true,
+						"tags": [
+							"hero_action"
+						],
+						"team_up": [
+							"Jessica Jones",
+							"Luke Cage"
+						]
+					},
+					{
+						"name": "thwart",
+						"amount": 3,
+						"subject": "a_scheme"
+					},
+					{
+						"name": "heal",
+						"amount": 3,
+						"subject": "boardseek",
+						"filter_state_seek": [
+							{
+								"filter_properties": {
+									"shortname": "Luke Cage"
+								},
+								"filter_group": "group_friendly"
 							}
 						]
 					}
 				]
-			},
-			"_comments": "only a hero changes form; each alter-ego heals its REC (those already in alter-ego form too)"
-		}
-	},
-	"Mitigated Threat": {
-		"attach_upgrade_to_target": {
-			"__filter_state_subject__": [
-				{
-					"filter_group": "group_schemes"
-				},
-				{
-					"filter_group": "group_enemies"
-				}
-			]
+			}
 		},
-		"alterants": {
+		"_comments": "a total of 3 healing split among Jessica Jones and Luke Cage, as Regenerative Longevity. The splits are offered when both have enough damage"
+	},
+	"Work-Life Balance": {
+		"give_obligation": {
+			"__to__": "Jessica Jones"
+		},
+		"card_moved_to_board": {
+			"trigger": "self",
 			"board": [
 				{
-					"filter_task": "get_property",
-					"filter_property_name": "scheme_acceleration",
-					"alteration": -9,
-					"trigger": "host"
-				},
-				{
-					"filter_task": "get_property",
-					"filter_property_name": "scheme_amplify",
-					"alteration": -9,
-					"trigger": "host"
-				},
-				{
-					"filter_task": "get_property",
-					"filter_property_name": "scheme_crisis",
-					"alteration": -9,
-					"trigger": "host"
-				},
-				{
-					"filter_task": "get_property",
-					"filter_property_name": "scheme_hazard",
-					"alteration": -9,
-					"trigger": "host"
+					"name": "attach_to_card",
+					"subject": "my_identity"
 				}
 			]
 		},
-		"round_ended": {
-			"_comments": "Forced Response: at the end of the round, each player may spend 1 resource of any type. If any player does not, discard this card",
+		"manual": {
 			"board": {
-				"_rules": {
-					"forced": true,
-					"for_each_player": true
-				},
-				"Spend 1 resource": [
+				"Remove an ally from the game": [
 					{
-						"name": "pay_cost",
-						"cost": {
-							"unc": 1
-						},
+						"name": "constraints",
+						"is_cost": true,
+						"tags": [
+							"alter_ego_action"
+						]
+					},
+					{
+						"name": "move_card_to_container",
+						"dest_container": "removed_from_game",
+						"subject": "boardseek_and_choose",
+						"filter_state_seek": [
+							"group_allies_my_hero"
+						],
 						"is_cost": true
+					},
+					{
+						"name": "move_card_to_container",
+						"dest_container": "removed_from_game",
+						"subject": "self"
 					}
 				],
-				"Don't spend (discard Mitigated Threat)": [
+				"Confuse your identity": [
+					{
+						"name": "constraints",
+						"is_cost": true,
+						"tags": [
+							"alter_ego_action"
+						]
+					},
+					{
+						"name": "mod_tokens",
+						"token_name": "confused",
+						"modification": 1,
+						"subject": "my_identity"
+					},
 					{
 						"name": "discard",
 						"subject": "self"
 					}
 				]
 			}
+		},
+		"script_alterants": {
+			"board": [
+				{
+					"_comments": "As an additional cost to change forms, discard 1 card from your hand (as Mother's Orders adds a cost to attacks)",
+					"trigger": "host",
+					"script": {
+						"manual": {
+							"board": {
+								"Change Form": [
+									{
+										"name": "discard",
+										"subject": "tutor_and_choose",
+										"src_container": "hand",
+										"is_cost": true
+									}
+								]
+							}
+						}
+					}
+				}
+			]
 		}
 	}
 }

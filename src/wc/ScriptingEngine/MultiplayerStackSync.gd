@@ -242,7 +242,9 @@ func _can_send_queued_manual_request() -> bool:
 		return false
 	if the_stack.is_interrupt_mode() or !the_stack.get_allowed_interrupting_cards().empty():
 		return false
-	if !the_stack.stack.empty() or !the_stack._pending_flush.empty():
+	#(an event waiting for an enemy activation doesn't count: the players
+	#may play during that activation)
+	if (!the_stack.stack.empty() and !the_stack.is_back_held()) or !the_stack._pending_flush.empty():
 		return false
 	if the_stack.inbox.has(StackInbox.LOCAL) or the_stack.inbox.has(StackInbox.NETWORK):
 		return false

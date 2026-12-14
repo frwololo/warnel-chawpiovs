@@ -898,9 +898,13 @@ func attack_started(script) -> int:
 	var owner = get_actual_action_source_from_script(script)
 
 	if (costs_dry_run()):
-		return retcode		
-	
+		return retcode
 
+	#the attacker left play, or was dealt lethal damage, before its attack
+	#resolved (an interrupt to the attack: Speed Demon attacks first): the
+	#attack doesn't happen
+	if _attacker_is_gone(owner):
+		return CFConst.ReturnCode.FAILED
 
 	var damage = 0
 	if script.script_definition.has("amount"):
@@ -936,6 +940,17 @@ func attack_started(script) -> int:
 	#consequential_damage(script)
 
 	return retcode	
+
+#a character attacking no longer able to: out of play, or dying (its death
+#not processed yet)
+static func _attacker_is_gone(attacker) -> bool:
+	if !is_instance_valid(attacker):
+		return true
+	if !attacker.is_character():
+		return false
+	if !attacker.is_onboard():
+		return true
+	return attacker.is_lethal()
 
 func character_died(script: ScriptTask) -> int:
 	var retcode: int = CFConst.ReturnCode.CHANGED
@@ -2589,12 +2604,17 @@ func i_attack(script: ScriptTask) -> int:
 			return CFConst.ReturnCode.FAILED
 		return CFConst.ReturnCode.CHANGED	
 
+	#"resolve_first": the attack resolves before what is on the stack
+	#(Speed Demon: "Speed Demon attacks that character. Resolve Speed Demon's
+	#attack first."), see GameData.add_enemy_activation
+	var resolve_first = script.get_property("resolve_first", false)
+
 	for card in script.subjects:
 		var target = card 
 		if !target.get_property("type_code") in CFConst.CONSIDERED_AS_ACTION_OWNER:
 			target = card.get_controller_hero_id()
 			
-		retcode = gameData.add_enemy_activation(attacker, "attack", script, target)
+		retcode = gameData.add_enemy_activation(attacker, "attack", script, target, resolve_first)
 	return retcode
 
 func swap_villain(script:ScriptTask) -> int:

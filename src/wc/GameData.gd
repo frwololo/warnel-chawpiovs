@@ -1803,6 +1803,10 @@ func current_enemy_finished():
 	var enemy = attacker_data.get("subject", null)	
 	var _pop = attackers.pop_front()
 
+	#the events that waited for this activation go on
+	if attacker_data.get("held_events", []):
+		theStack.resume_held_event()
+
 	scripting_bus.emit_signal("enemy_activation_finished", enemy, {})
 	#cfc._rpc(self,"remove_client_status")
 
@@ -1818,9 +1822,31 @@ func pre_attack_interrupts_done():
 	_current_enemy_attack_step = EnemyAttackStatus.OK_TO_START_ATTACK
 
 #activation_type accepted values: activate, attack, scheme
-func add_enemy_activation(enemy, activation_type:String = "attack", script = null, target_id = 0):
-	attackers.append({"subject":enemy, "type": activation_type, "script" : script, "target_id" : target_id})
+#resolve_first: this activation resolves before what is on the stack (an
+#interrupt's attack: Speed Demon). It goes first in line, and the stack
+#objects below the one running (the interrupt itself, which called this) wait
+#until it is over ("held_events"). An activation already in progress can't be
+#interrupted that way: then nothing waits
+func add_enemy_activation(enemy, activation_type:String = "attack", script = null, target_id = 0, resolve_first := false):
+	var attacker_data = {"subject":enemy, "type": activation_type, "script" : script, "target_id" : target_id}
+	if resolve_first and !attack_is_ongoing():
+		var held_events = theStack.stack.duplicate()
+		#the top object is the script running now
+		held_events.pop_back()
+		attacker_data["held_events"] = held_events
+		attackers.push_front(attacker_data)
+	else:
+		attackers.append(attacker_data)
 	return CFConst.ReturnCode.CHANGED
+
+#a stack object waiting for an enemy activation (add_enemy_activation)
+func is_stack_event_held(stack_object) -> bool:
+	if !stack_object:
+		return false
+	for attacker_data in attackers:
+		if typeof(attacker_data) == TYPE_DICTIONARY and stack_object in attacker_data.get("held_events", []):
+			return true
+	return false
 	
 func start_activity(enemy, action, script, target = 0):
 

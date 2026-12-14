@@ -950,13 +950,10 @@
 					"alteration": "per_boardseek",
 					"per_boardseek": {
 						"subject": "boardseek",
+						"subject_count": "all",
 						"filter_state_seek": [
-							{
-								"filter_same_controller": true,
-								"filter_properties": {
-									"type_code": "upgrade"
-								}
-							}
+							"filter_same_controller",
+							"upgrade"
 						]
 					}
 				},
@@ -967,13 +964,10 @@
 					"alteration": "per_boardseek",
 					"per_boardseek": {
 						"subject": "boardseek",
+						"subject_count": "all",
 						"filter_state_seek": [
-							{
-								"filter_same_controller": true,
-								"filter_properties": {
-									"type_code": "upgrade"
-								}
-							}
+							"filter_same_controller",
+							"upgrade"
 						]
 					}
 				}
@@ -988,13 +982,10 @@
 					"alteration": "per_boardseek",
 					"per_boardseek": {
 						"subject": "boardseek",
+						"subject_count": "all",
 						"filter_state_seek": [
-							{
-								"filter_same_controller": true,
-								"filter_properties": {
-									"type_code": "upgrade"
-								}
-							}
+							"group_upgrade_support_current_hero_target",
+							"upgrade"
 						]
 					}
 				},
@@ -1005,13 +996,10 @@
 					"alteration": "per_boardseek",
 					"per_boardseek": {
 						"subject": "boardseek",
+						"subject_count": "all",
 						"filter_state_seek": [
-							{
-								"filter_same_controller": true,
-								"filter_properties": {
-									"type_code": "upgrade"
-								}
-							}
+							"group_upgrade_support_current_hero_target",
+							"upgrade"
 						]
 					}
 				}

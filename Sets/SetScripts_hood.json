@@ -1585,25 +1585,16 @@
 	},
 	"Mister Hyde": {
 		"reveal": {
+			"condition_all": {
+				"func_name": "card_is_in_play",
+				"func_params": {
+					"card_name": "Calvin Zabo"
+				}
+			},		
 			"all": [
 				{
-					"name": "conditional_script",
-					"options": [
-						{
-							"condition": {
-								"func_name": "card_is_in_play",
-								"func_params": {
-									"card_name": "Calvin Zabo"
-								}
-							},
-							"nested_tasks": [
-								{
-									"name": "discard",
-									"subject": "Calvin Zabo"
-								}
-							]
-						}
-					]
+					"name": "discard",
+					"subject": "Calvin Zabo"
 				},
 				{
 					"name": "mod_tokens",
@@ -1923,7 +1914,7 @@
 			"all": [
 				{
 					"name": "move_card_to_board",
-					"subject": "tutor",
+					"subject": "tutor_and_choose",
 					"src_container": "deck_villain",
 					"grid_name": "enemies_active_player",
 					"is_cost": true,
@@ -2059,7 +2050,8 @@
 				{
 					"name": "i_attack",
 					"action_owner": "self",
-					"subject": "trigger"
+					"subject": "trigger",
+					"resolve_first": true
 				}
 			]
 		}

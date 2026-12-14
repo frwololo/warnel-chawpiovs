@@ -1288,7 +1288,10 @@ func _process(delta: float):
 	if run_mode != RUN_MODE.NO_BRAKES:
 		return
 
-	if stack.empty(): 
+	#the top event waits for an enemy activation (GameData.add_enemy_activation:
+	#Speed Demon's attack resolved first): as if the stack were empty, so
+	#that the game flow runs the activation
+	if stack.empty() or is_back_held(): 
 		#wait for a few ticks before going back to "nothing to run".
 		#this allows potential late scripts to reach the stack without
 		#authorizing players to play in between
@@ -2114,13 +2117,22 @@ func is_phasecontainer_allowed_to_next_step(for_sequence := false):
 
 #we let clients run their own course as much as possible for regular process
 #requests
+#the top event of the stack waits for an enemy activation
+func is_back_held() -> bool:
+	return !stack.empty() and gameData.is_stack_event_held(stack.back())
+
+#the enemy activation the top event waited for is over
+func resume_held_event():
+	if !stack.empty():
+		set_run_mode(RUN_MODE.NO_BRAKES, "resume_held_event")
+
 func is_phasecontainer_allowed_to_process():
 	#this used to just call is_idle, but there were cases
 	#where "pending_stack_yield" was causing issues
 	if my_script_requests_pending_execution:
 		return false
 		
-	if !stack.empty():
+	if !stack.empty() and !is_back_held():
 		return false
 		#TODO
 				
@@ -2148,7 +2160,7 @@ func is_idle(level = 2):
 	if level == 1:
 		return true
 			
-	if !stack.empty():
+	if !stack.empty() and !is_back_held():
 		return false
 		#TODO
 

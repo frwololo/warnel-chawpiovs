@@ -1,0 +1,136 @@
+{
+	"_comments": "Venom (Eddie Brock, Sinister Motives ally) Response: after you reveal an encounter card (Hydra Mercenary, 1 boost icon), deal 1 damage to Venom -> deal 1 damage to an enemy (Rhino). The script used a 'reveal_encounter' trigger, which is never sent",
+	"init": {
+		"phase": "VILLAIN_DEAL_ENCOUNTER",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "She-Hulk"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "01094"
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b",
+					"tokens": {
+						"threat": 1
+					}
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Advance"
+				},
+				{
+					"card": "Hydra Regular"
+				},				
+				{
+					"card": "Hydra Mercenary"
+				}
+			],
+			"deck1": [
+				{
+					"card": "Energy"
+				}
+			],
+			"identity1": [
+				{
+					"card": "She-Hulk"
+				}
+			],
+			"allies1": [
+				{
+					"card": "Venom #27190"
+				}
+			],
+			"hand1": []
+		}
+	},
+	"actions": [
+		{
+			"type": "other",
+			"value": "wait_a_bit"
+		},
+		{
+			"type": "target",
+			"value": "Rhino",
+			"_comments": "1 damage: Hydra Mercenary has 1 boost icon"
+		},
+		{
+			"type": "target",
+			"value": "cancel",
+			"_comments": "skip the second one"
+		},		
+		{
+			"type": "other",
+			"value": "wait_for_player_turn"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "She-Hulk"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "01094",
+					"tokens": {
+						"damage": 1
+					}
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b",
+					"tokens": {
+						"threat": 2
+					}
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Advance"
+				}
+			],
+			"discard_villain": [],
+			"enemies1": [
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Hydra Regular"
+				}				
+			],
+			"deck1": [
+				{
+					"card": "Energy"
+				}
+			],
+			"identity1": [
+				{
+					"card": "She-Hulk"
+				}
+			],
+			"allies1": [
+				{
+					"card": "Venom #27190",
+					"tokens": {
+						"damage": 1
+					}
+				}
+			],
+			"hand1": []
+		}
+	}
+}

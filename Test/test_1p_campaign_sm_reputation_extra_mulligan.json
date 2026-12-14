@@ -1,0 +1,77 @@
+{
+	"_comments": "Campaign (Sinister Motives): with reputation 5, each player takes 1 additional mulligan. Both mulligans of the whole hand (6 cards, Jennifer Walters): 12 cards discarded, 6 in hand. The second mulligan's window waits for the first one's cards to be discarded and drawn",
+	"init_campaign": {
+		"campaign_id": "sm",
+		"current_node": "sandman",
+		"group": {
+			"reputation": 5
+		}
+	},
+	"init": {
+		"phase": "GAME_NOT_STARTED",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "She-Hulk"
+				}
+			}
+		]
+	},
+	"actions": [
+		{
+			"type": "select",
+			"value": [
+				"Legal Practice",
+				"One-Two Punch"
+			],
+			"_comments": "first mulligan"
+		},
+		{
+			"type": "other",
+			"value": "wait_a_bit"
+		},
+		{
+			"type": "select",
+			"value": "Gamma Slam",
+			"_comments": "additional mulligan (reputation 5)"
+		},
+		{
+			"type": "other",
+			"value": "wait_a_bit"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"board": {
+			"discard1": [
+				{
+					"card": "Legal Practice"
+				},
+				{
+					"card": "One-Two Punch"
+				},
+				{
+					"card": "Gamma Slam"
+				}
+			]
+		}
+	},
+	"additional_checks": [
+		{
+			"func_name": "count_cards==3",
+			"func_params": {
+				"subject": "tutor",
+				"subject_count": "all",
+				"src_container": "discard1"
+			}
+		},
+		{
+			"func_name": "count_cards==6",
+			"func_params": {
+				"subject": "tutor",
+				"subject_count": "all",
+				"src_container": "hand1"
+			}
+		}
+	]
+}

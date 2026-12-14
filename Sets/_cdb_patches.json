@@ -358,6 +358,9 @@
 		"scheme_amplify": 0,
 		"scheme_hazard": 1
 	},
+	"27103": {
+		"attack": 0
+	},
 	"27167": {
 		"text": "Guard. Patrol. (While this minion is engaged with you, you cannot thwart the main scheme.)\n<hr />\n[star] <b>Boost</b>: Put enraged Symbiote into play engaged with you.",
 		"real_text": "Guard. Patrol. (While this minion is engaged with you, you cannot thwart the main scheme.)\n<hr />\n[star] <b>Boost</b>: Put enraged Symbiote into play engaged with you."

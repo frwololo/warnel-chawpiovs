@@ -876,6 +876,20 @@ func select_cards_by_name(names :Array = []) -> Dictionary:
 	)
 
 
+#every card of the window selected (TestSuite: select "all")
+func select_all_cards() -> Dictionary:
+	for card in _card_dupe_map.keys():
+		if !card in selected_cards:
+			card_clicked(_card_dupe_map[card], card)
+	var ok_closed = false
+	if check_ok_button() and selected_cards:
+		ok_closed = true	
+		emit_signal("confirmed")			
+	return({
+		"window_closed": ok_closed,
+		"selected_cards": selected_cards
+	})
+
 func get_script_owner():
 	if !my_script:
 		return null

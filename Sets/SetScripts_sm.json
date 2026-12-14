@@ -668,12 +668,13 @@
 		}
 	},
 	"Back Alley Burglary": {
+		"_surge": {},
 		"thwart_happened": {
 			"display_section": "forced response",
 			"event_filters": {
 				"target": "self"
 			},
-			"board": {
+			"all": {
 				"_rules": {
 					"forced": true
 				},
@@ -697,7 +698,6 @@
 				]
 			}
 		},
-		"_comments": "Surge and Victory 1 are keywords"
 	},
 	"Bait and Switch": {
 		"manual": {
@@ -8798,23 +8798,25 @@
 		}
 	},
 	"Venom - Eddie Brock": {
-		"reveal_encounter": {
+		"_comments": "Response: after you reveal an encounter card (as Pete Wisdom: encounter_complete, the encounter keeps the controller of the player who revealed it). There is no 'reveal_encounter' signal: the script never triggered",
+		"encounter_complete": {
 			"display_section": "response",
+			"filter_state_trigger": [
+				{
+					"filter_same_controller": true
+				}
+			],
 			"is_optional_board": true,
 			"board": [
 				{
 					"name": "deal_damage",
 					"amount": 1,
-					"subject": "self"
+					"subject": "self",
+					"is_cost": true
 				},
 				{
 					"name": "deal_damage",
-					"subject": "target",
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					],
+					"subject": "an_enemy",
 					"amount": {
 						"func_name": "count_boost_icons",
 						"func_params": {

@@ -41,6 +41,12 @@ func _ready() -> void:
 	for button in[no_button, yes_button]:
 		button.connect("mouse_entered", self, "_mouse_entered", [button])
 
+	#the panel grows after the first frame: a RichTextLabel with
+	#fit_content_height gets its height once its text is laid out (a long
+	#message: the scenario descriptions). The window is centered again and
+	#the highlights follow it
+	$Panel.connect("resized", self, "_layout")
+
 func prep(card_name: String, task_name: String, _is_master:bool = true) -> void:
 		dialog_text =  card_name + ": Do you want to activate " + task_name + "?"
 		get_node("%Title").text = dialog_text
@@ -98,9 +104,19 @@ func popup_centered():
 	if has_been_centered:
 		return	
 	
+	if !$Panel.rect_size:
+		return
+
+	_layout()
+	has_been_centered = true
+
+	call_deferred("init_default_focus")	
+
+#centered on the screen, the highlights the size of the panel. Again each
+#time the panel's size changes (see _ready)
+func _layout():
 	var container = $Panel
-		
-	if !container.rect_size:
+	if !container.rect_size or !is_inside_tree():
 		return
 
 	var size = container.rect_size * self.rect_scale
@@ -113,10 +129,6 @@ func popup_centered():
 	$HorizontalHighlights.rect_position = Vector2(0,0)
 	$VerticalHighlights.rect_size = container.rect_size
 	$VerticalHighlights.rect_position = Vector2(0,0)	
-	
-	has_been_centered = true
-
-	call_deferred("init_default_focus")	
 
 
 #an optional confirmation is answered by its player for everyone (each

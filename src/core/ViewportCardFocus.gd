@@ -23,6 +23,14 @@ onready var right_container = $VBC/CardDisplay/Right
 #stage of a scheme...), shown in right_container. $VBC is rotated for
 #horizontal cards, so "right of the preview" is then "below it" on screen
 var _back_preview = null
+#a plain Control holding _back_preview, sized for it once rotated (a
+#Container would lay it out unrotated)
+var _back_holder = null
+#the back preview's rotation relative to $VBC: each face is shown as its own
+#_horizontal says, while $VBC is rotated for the focused (front) face only.
+#90 (a horizontal back next to an upright front), -90 (an upright back next
+#to a horizontal front) or 0
+var _back_rotation := 0
 #the focused card has another side to show (_update_back_preview)
 var _back_preview_wanted := false
 #while a modal menu is visible, the back preview isn't shown: it doubles
@@ -65,6 +73,7 @@ func resize():
 		card.get_parent().rect_min_size = 	card.card_size*card.scale
 		if is_instance_valid(_back_preview) and _back_preview.visible:
 			_back_preview.set_card_size(card.card_size*card.scale)
+			_layout_back_preview()
 			_sync_back_preview_drawing(card)
 	pass
 
@@ -221,10 +230,15 @@ func reposition_vbc():
 		#We're showing the preview! keep processing	
 		var multiplier =  preview_card.focused_scale #* cfc.curr_scale		
 		display_size = preview_card.canonical_size * multiplier
-		#the back preview doubles the width (the height, on screen, for
-		#horizontal cards: the rotation below swaps them)
+		#the back preview is next to the front (below it on screen for
+		#horizontal cards: the rotation below swaps them). Rotated on its
+		#own, it takes the front's size swapped (_layout_back_preview)
 		if right_container.visible:
-			display_size.x = display_size.x * 2 + $VBC/CardDisplay.get_constant("separation")
+			var back_size = display_size
+			if _back_rotation:
+				back_size = Vector2(display_size.y, display_size.x)
+			display_size = Vector2(display_size.x + $VBC/CardDisplay.get_constant("separation") + back_size.x,
+					max(display_size.y, back_size.y))
 		var board_card_size = card.card_size * card.scale
 		var board_top_left_corner = card._control.get_global_position()
 		var source_bounding:Rect2 = Rect2(board_top_left_corner,board_card_size)
@@ -440,20 +454,58 @@ func _update_back_preview(card: Card, dupe_focus: Card) -> void:
 		right_container.visible = false
 		return
 	if !is_instance_valid(_back_preview):
+		_back_holder = Control.new()
+		_back_holder.name = "BackHolder"
+		_back_holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		right_container.add_child(_back_holder)
 		_back_preview = SimpleCardDisplay.new()
 		_back_preview.name = "BackPreview"
 		#display only: the hovered card keeps the mouse
 		_back_preview.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_back_preview.focus_mode = Control.FOCUS_NONE
-		right_container.add_child(_back_preview)
+		_back_holder.add_child(_back_preview)
 		_back_preview_z = [null, null]
 	_refresh_back_preview_visibility()
 	if _back_preview.card_id != back_code:
 		#don't show the previous card while this one's image downloads
 		_back_preview.texture_normal = null
 		_back_preview.load_card(back_code)
+	#each face as its own _horizontal says ($VBC follows the front's, see
+	#reposition_vbc)
+	var front_horizontal = card._horizontal and card.get_is_faceup()
+	var back_horizontal = cfc.card_definitions.get(back_code, {}).get("_horizontal", false)
+	_back_rotation = 0
+	if back_horizontal and !front_horizontal:
+		_back_rotation = 90
+	elif front_horizontal and !back_horizontal:
+		_back_rotation = -90
 	_back_preview.set_card_size(dupe_focus.card_size * dupe_focus.scale)
+	_layout_back_preview()
 	_sync_back_preview_drawing(dupe_focus)
+
+#the back preview rotated by _back_rotation (around its top left corner) and
+#moved back into its holder, which takes its size once rotated
+func _layout_back_preview() -> void:
+	if !is_instance_valid(_back_preview) or !is_instance_valid(_back_holder):
+		return
+	var size: Vector2 = _back_preview.rect_min_size
+	var position = Vector2(0, 0)
+	var holder_size = size
+	match _back_rotation:
+		90:
+			position = Vector2(size.y, 0)
+			holder_size = Vector2(size.y, size.x)
+		-90:
+			position = Vector2(0, size.x)
+			holder_size = Vector2(size.y, size.x)
+	#runs every frame (resize): rect properties are only written when they
+	#change, each write triggers a layout pass
+	if _back_preview.rect_rotation != _back_rotation:
+		_back_preview.rect_rotation = _back_rotation
+	if _back_preview.rect_position != position:
+		_back_preview.rect_position = position
+	if _back_holder.rect_min_size != holder_size:
+		_back_holder.rect_min_size = holder_size
 
 # Instantly shows the front or back of a focus dupe to match its
 # is_faceup/is_viewed state, regardless of what its containers currently show

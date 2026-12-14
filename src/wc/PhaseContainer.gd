@@ -369,12 +369,27 @@ func offer_to_mulligan() -> void:
 	var mulligans = 1 + int(CampaignSteps.campaign_game_rule("extra_mulligans", 0))
 	for hero_id in my_heroes:	
 		var hero_card = gameData.get_identity_card(hero_id)
-		for _i in mulligans:
+		for i in mulligans:
+			#the next mulligan waits for the cards of the previous one to
+			#be discarded and drawn: execute_scripts is over once the cards
+			#are chosen, the stack then moves and draws them
+			if i > 0:
+				var waiting = _wait_for_stack_idle()
+				if waiting is GDScriptFunctionState && waiting.is_valid():
+					yield(waiting, "completed")
 			var func_return = hero_card.execute_scripts(hero_card, "mulligan")
 			if func_return is GDScriptFunctionState && func_return.is_valid():
 				yield(func_return, "completed")	
 	set_current_step_complete(true, "offer_to_mulligan")		
 	cfc.remove_ongoing_process(self, "offer_to_mulligan")
+
+#a few frames for the script just chosen to reach the stack, then until the
+#stack is done with it
+func _wait_for_stack_idle():
+	for _i in 3:
+		yield(get_tree(), "idle_frame")
+	while !gameData.theStack.is_idle():
+		yield(get_tree(), "idle_frame")
 
 func identity_setup() -> void:
 	cfc.add_ongoing_process(self, "identity_setup")	

@@ -3573,6 +3573,7 @@
 		}
 	},
 	"Nano-Sentinel Tech": {
+		"_comments": "When Revealed: put your nemesis minion into play engaged with you (engage_nemesis), then attach this card to it. The attachment is a sequence: it runs once the nemesis is in play (as Harpoon's Harpoon). It used to attach on the nemesis' card_moved_to_board, which this card (revealed, not in play yet) never heard, and only for a unique minion",
 		"alterants": {
 			"board": [
 				{
@@ -3599,30 +3600,25 @@
 						"set_aside"
 					],
 					"nemesis_only": true
+				},
+				{
+					"name": "sequence",
+					"sequence_ability": "do_attach",
+					"subject": "self"
 				}
 			]
 		},
-		"card_moved_to_board": {
-			"condition_board": {
-				"func_name": "!count_attachments",
-				"func_params": {
-					"subject": "host"
-				}
-			},
-			"filter_state_trigger": [
-				{
-					"filter_properties": {
-						"type_code": "minion"
-					},
-					"filter_properties2": {
-						"is_unique": true
-					}
-				}
-			],
-			"board": [
+		"do_attach": {
+			"all": [
 				{
 					"name": "attach_to_card",
-					"subject": "trigger"
+					"subject": "my_nemesis",
+					"is_cost": true
+				},
+				{
+					"is_else": true,
+					"name": "discard",
+					"subject": "self"
 				}
 			]
 		},

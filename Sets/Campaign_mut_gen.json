@@ -696,6 +696,7 @@
 						"from": "cards",
 						"containers": [
 							"board",
+							"discard_villain",
 							"discard1",
 							"discard2",
 							"discard3",
@@ -706,7 +707,7 @@
 							"trait_captive": 1
 						}
 					},
-					"_comments": "the Captive allies that entered play"
+					"_comments": "the Captive allies that entered play. They are encounter cards (owned by the villain): one discarded or defeated goes to the encounter discard pile"
 				},
 				{
 					"name": "step",

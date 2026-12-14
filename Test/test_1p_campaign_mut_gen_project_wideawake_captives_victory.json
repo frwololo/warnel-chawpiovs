@@ -1,0 +1,117 @@
+{
+	"_comments": "Campaign (Mutant Genesis): winning Project Wideawake with a Captive ally in play (Boom Boom) and one in the encounter discard pile (Wolfsbane, discarded by the ally limit: Captive allies are encounter cards, they go to the villain's discard pile): both are recorded as captive allies (the next step offers both)",
+	"init_campaign": {
+		"campaign_id": "mut_gen",
+		"current_node": "project_wideawake"
+	},
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "She-Hulk"
+				}
+			}
+		],
+		"board": {
+			"deck1": [
+				{
+					"card": "Energy"
+				}
+			],
+			"identity1": [
+				{
+					"card": "She-Hulk"
+				}
+			],
+			"upgrade_support1": [],
+			"enemies1": [],
+			"allies1": [
+				{
+					"card": "Boom Boom - Tabitha Smith #32090"
+				}
+			],
+			"hand1": [
+				{
+					"card": "Strength"
+				}
+			],
+			"villain": [
+				{
+					"card": "Sentinel - 2 #32085",
+					"tokens": {
+						"damage": 17,
+						"tough": 0
+					}
+				}
+			],
+			"schemes": [
+				{
+					"card": "Night of the Sentinels - 1B"
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Hydra Regular"
+				},
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Advance"
+				}
+			],
+			"discard_villain": [
+				{
+					"card": "Wolfsbane - Rahne Sinclair #32092"
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "activate",
+			"value": "She-Hulk"
+		},
+		{
+			"type": "choose",
+			"value": "Attack"
+		},
+		{
+			"type": "target",
+			"value": "Sentinel"
+		},
+		{
+			"type": "others",
+			"value": "wait_a_bit"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "She-Hulk"
+				}
+			}
+		],
+		"board": {
+			"identity1": [
+				{
+					"card": "She-Hulk",
+					"tokens": {
+						"victory": 1
+					}
+				}
+			]
+		}
+	},
+	"end_campaign": {
+		"group": {
+			"captive_allies": [
+				"Boom Boom - Tabitha Smith #32090",
+				"Wolfsbane - Rahne Sinclair #32092"
+			]
+		}
+	}
+}

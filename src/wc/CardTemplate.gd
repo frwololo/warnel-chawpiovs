@@ -3470,14 +3470,24 @@ func remove_threat(modification: int, script = null) -> int:
 
 	return modification
 
+#the discard pile this card goes to: its owner's. A player card owned by
+#the villain (an ally or upgrade of an encounter set or a campaign: Mutant
+#Genesis' Captive allies, Magneto, Jubilee) goes to the discard pile of the
+#player who controls it, if any, not to the encounter discard pile
+func get_discard_pile_name() -> String:
+	var hero_owner_id = get_owner_hero_id()
+	if hero_owner_id > 0:
+		return "discard" + str(hero_owner_id)
+	var type_code = get_property("type_code", "")
+	if type_code in CFConst.PLAYER_CARD_TYPES and !(type_code in ["hero", "alter_ego"]):
+		var controller_id = get_controller_hero_id()
+		if controller_id > 0 and cfc.NMAP.has("discard" + str(controller_id)):
+			return "discard" + str(controller_id)
+	return "discard_villain"
+
 func discard():	
 	#move to correct pile
-	var hero_owner_id = get_owner_hero_id()
-	if (!hero_owner_id):
-		self.move_to(cfc.NMAP["discard_villain"])
-	else:
-		var destination = "discard" + str(hero_owner_id)
-		self.move_to(cfc.NMAP[destination])
+	self.move_to(cfc.NMAP[get_discard_pile_name()])
 
 	#cleanup some variables
 	set_is_boost(false)
@@ -3549,20 +3559,11 @@ func can_defend(hero_id = 0):
 
 func post_death_move():
 	var card = self
-	var type = card.get_property("type_code", "")
-	var owner_hero_id = card.get_owner_hero_id()
-	
 	var victory_property = card.get_property("victory", null)
 	if victory_property != null:
 		gameData.move_to_victory(card)
 	else:
-		if owner_hero_id > 0:
-			card.move_to(cfc.NMAP["discard" + str(owner_hero_id)])
-		else:
-			if type in ["ally"]:
-				card.move_to(cfc.NMAP["discard" + str(card.get_controller_hero_id())])
-			else:
-				card.move_to(cfc.NMAP["discard_villain"])	
+		card.move_to(cfc.NMAP[card.get_discard_pile_name()])
 
 
 func die(script):

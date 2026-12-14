@@ -2153,6 +2153,14 @@ func instance_card(card_id: String, owner_id:int) -> Card:
 		var _guid = guidMaster.set_guid(card)
 	card.init_owner_hero_id(owner_id)
 	card.set_controller_hero_id(owner_id)
+	#a card created once the game has started (the other side of a double
+	#sided card, flip_doublesided_card: Enemy of My Enemy's Magneto) joins
+	#the list of the cards that can alter properties, made at the start of
+	#the game (Board START_GAME). Otherwise its alterants are never read:
+	#Magneto counted against the ally limit
+	if owner_id >= 0 and CFScriptUtils.is_alterants_super_cache_initialized():
+		CFScriptUtils.add_update_alterant_super_cache_object(card)
+		flush_cache()
 	
 	return card
 

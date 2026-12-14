@@ -1,0 +1,129 @@
+{
+	"_comments": "A player card owned by the villain (Mutant Genesis' Captive ally Wolfsbane, an encounter set card put into play under a player's control) goes to the discard pile of the player who controls it when discarded (here by the ally limit), not to the encounter discard pile",
+	"test_conditions": {
+		"ignore_order": [
+			"discard1"
+		]
+	},
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Spider-Man"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "01094"
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b"
+				}
+			],
+			"deck1": [
+				{
+					"card": "Backflip"
+				}
+			],
+			"identity1": [
+				{
+					"card": "Spider-Man"
+				}
+			],
+			"allies1": [
+				{
+					"card": "Black Cat - Felicia Hardy"
+				},
+				{
+					"card": "Nick Fury"
+				},
+				{
+					"card": "Wolfsbane - Rahne Sinclair #32092",
+					"owner_hero_id": 0
+				}
+			],
+			"hand1": [
+				{
+					"card": "Jessica Jones"
+				},
+				{
+					"card": "Strength"
+				},
+				{
+					"card": "Great Responsibility"
+				}
+			],
+			"discard_villain": []
+		}
+	},
+	"actions": [
+		{
+			"type": "play",
+			"value": "Jessica Jones"
+		},
+		{
+			"type": "select",
+			"value": "Wolfsbane - Rahne Sinclair"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Spider-Man"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "01094"
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b"
+				}
+			],
+			"deck1": [
+				{
+					"card": "Backflip"
+				}
+			],
+			"identity1": [
+				{
+					"card": "Spider-Man"
+				}
+			],
+			"allies1": [
+				{
+					"card": "Black Cat - Felicia Hardy"
+				},
+				{
+					"card": "Nick Fury"
+				},
+				{
+					"card": "Jessica Jones"
+				}
+			],
+			"discard1": [
+				{
+					"card": "Great Responsibility"
+				},
+				{
+					"card": "Strength"
+				},
+				{
+					"card": "Wolfsbane - Rahne Sinclair #32092"
+				}
+			],
+			"discard_villain": []
+		}
+	}
+}

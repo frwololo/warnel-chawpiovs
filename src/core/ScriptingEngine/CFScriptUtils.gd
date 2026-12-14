@@ -114,6 +114,9 @@ static func _altered_properties_with_prefix(prefix: String) -> Dictionary:
 				break
 	return result
 
+static func is_alterants_super_cache_initialized() -> bool:
+	return _alteration_super_cache["initialized"]
+
 static func reset_alterants_super_cache():
 	_alteration_super_cache["properties"] = {}
 	_alteration_super_cache["wildcard_properties"] = {}

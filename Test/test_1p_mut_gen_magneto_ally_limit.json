@@ -1,0 +1,170 @@
+{
+	"_comments": "Magneto (Enemy of My Enemy's other side, created when the side scheme flips during the game) does not count against the ally limit: with 3 allies in play, She-Hulk defeats Enemy of My Enemy, Magneto enters play as a 4th ally and nothing is discarded. Cards created after the start of the game were missing from the alterants list, Magneto's exclude_from_ally_limit was ignored",
+	"test_conditions": {
+		"ignore_order": [
+			"deck_villain"
+		]
+	},
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "She-Hulk"
+				}
+			}
+		],
+		"board": {
+			"deck1": [
+				{
+					"card": "Energy"
+				}
+			],
+			"identity1": [
+				{
+					"card": "She-Hulk"
+				}
+			],
+			"upgrade_support1": [],
+			"enemies1": [],
+			"allies1": [
+				{
+					"card": "Black Cat - Felicia Hardy"
+				},
+				{
+					"card": "MockingBird - Bobbi Morse"
+				},
+				{
+					"card": "Hellcat - Patsy Walker"
+				}
+			],
+			"hand1": [
+				{
+					"card": "Strength"
+				}
+			],
+			"villain": [
+				{
+					"card": "Sentinel - 1 #32084"
+				}
+			],
+			"schemes": [
+				{
+					"card": "Night of the Sentinels - 1B"
+				},
+				{
+					"card": "Enemy of My Enemy",
+					"tokens": {
+						"threat": 1
+					}
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Hydra Regular"
+				},
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Advance"
+				}
+			],
+			"set_aside": [
+				{
+					"card": "Nimrod"
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "activate",
+			"value": "She-Hulk"
+		},
+		{
+			"type": "choose",
+			"value": "Thwart"
+		},
+		{
+			"type": "target",
+			"value": "Enemy of My Enemy"
+		},
+		{
+			"type": "other",
+			"value": "wait_a_bit"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "She-Hulk"
+				}
+			}
+		],
+		"board": {
+			"deck1": [
+				{
+					"card": "Energy"
+				}
+			],
+			"identity1": [
+				{
+					"card": "She-Hulk"
+				}
+			],
+			"upgrade_support1": [],
+			"enemies1": [],
+			"allies1": [
+				{
+					"card": "Black Cat - Felicia Hardy"
+				},
+				{
+					"card": "MockingBird - Bobbi Morse"
+				},
+				{
+					"card": "Hellcat - Patsy Walker"
+				},
+				{
+					"card": "Magneto - Erik Lehnsherr"
+				}
+			],
+			"hand1": [
+				{
+					"card": "Strength"
+				}
+			],
+			"villain": [
+				{
+					"card": "Sentinel - 1 #32084"
+				}
+			],
+			"schemes": [
+				{
+					"card": "Night of the Sentinels - 1B"
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Hydra Regular"
+				},
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Advance"
+				},
+				{
+					"card": "Nimrod"
+				}
+			],
+			"set_aside": [
+				{
+					"card": "Enemy of My Enemy"
+				}
+			]
+		}
+	}
+}

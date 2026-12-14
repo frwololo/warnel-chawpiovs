@@ -500,6 +500,10 @@ func can_still_select_more() -> bool :
 		return true
 	
 	if _assign_mode:	
+		#no window (a cost check, dry_run): its "as much as possible" already
+		#assigned all it could
+		if !_card_dupe_map:
+			return false
 		var current_count = get_count(card_array)
 		if current_count >= get_selection_count():
 			return false
@@ -542,6 +546,10 @@ func get_count(the_card_array: Array) -> int:
 			_card_array.append(card)
 
 	if _assign_mode:
+		#no window (a cost check, dry_run): each entry of the array is one
+		#point assigned (dry_run adds a card once per point)
+		if !_card_dupe_map:
+			return _card_array.size()
 		var total = 0
 		for card in card_array: #for "assign" we actually ignore the passed array and use our currently displayed one
 			var spinbox = _card_dupe_map[card].get_spinbox()

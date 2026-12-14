@@ -4495,8 +4495,17 @@
 				}
 			]
 		},
-		"reveal_encounter": {
+		"_comments": "Forced Response: after you reveal a treachery (encounter_complete, as Pete Wisdom: the encounter keeps the controller of the player who revealed it). There is no 'reveal_encounter' signal: the script never triggered",
+		"encounter_complete": {
 			"display_section": "forced response",
+			"filter_state_trigger": [
+				{
+					"filter_same_controller": true,
+					"filter_properties": {
+						"type_code": "treachery"
+					}
+				}
+			],
 			"board": {
 				"_rules": {
 					"forced": true

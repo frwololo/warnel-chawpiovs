@@ -2282,6 +2282,11 @@ func retrieve_from_side_or_instance(card_id, owner_id):
 	var card = cfc.NMAP["set_aside"].has_card_id(card_id)
 	if card:
 		return card
+	#a card created during the game: its card should be set aside at setup
+	#instead ("additional_cards_set_aside" of the card it is the other side
+	#of). Multiplayer: every client must create it at the same point
+	if _game_started:
+		cfc.LOG("{warning} card created during the game (not set aside at setup): " + str(card_id))
 	card = cfc.instance_card(card_id, owner_id)
 	cfc.NMAP["set_aside"].add_child(card)
 	card._determine_idle_state()

@@ -2423,6 +2423,11 @@
 		"_comments": "ignores crisis icons when he thwarts (only for his basic THW on the card)"
 	},
 	"Find the Norn Stones": {
+		"additional_cards_set_aside": [
+			{
+				"card": "Retrieve Odin's Armor #21186b"
+			}
+		],
 		"alterants": {
 			"board": [
 				{
@@ -2889,6 +2894,11 @@
 		}
 	},
 	"Hack Sanctuary's Computer": {
+		"additional_cards_set_aside": [
+			{
+				"card": "Defensive Protocols #21184b"
+			}
+		],
 		"interrupt_card_dies": {
 			"trigger": "self",
 			"all": [
@@ -5056,6 +5066,11 @@
 		}
 	},
 	"Open the Dungeons": {
+		"additional_cards_set_aside": [
+			{
+				"card": "Jormungand #21189b"
+			}
+		],
 		"interrupt_card_dies": {
 			"trigger": "self",
 			"all": [
@@ -6557,6 +6572,11 @@
 		}
 	},
 	"Save the Shawarma Place": {
+		"additional_cards_set_aside": [
+			{
+				"card": "Black Swan #21182b"
+			}
+		],
 		"interrupt_card_dies": {
 			"trigger": "self",
 			"all": [
@@ -6586,6 +6606,11 @@
 		"_comments": "When Defeated: each player shuffles 1 Shawarma into their deck, flip this card over (Black Swan)"
 	},
 	"Secure the Landing Pad": {
+		"additional_cards_set_aside": [
+			{
+				"card": "Cosmo #21180b"
+			}
+		],
 		"interrupt_card_dies": {
 			"trigger": "self",
 			"all": [

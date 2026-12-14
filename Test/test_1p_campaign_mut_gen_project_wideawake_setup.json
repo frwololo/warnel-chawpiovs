@@ -1,5 +1,5 @@
 {
-	"_comments": "Campaign (Mutant Genesis) setup of Project Wideawake: Nimrod (recorded) is shuffled into the encounter deck, the other Future Past cards but Bastion (removed from the campaign) are set aside (the Future Past deck), Enemy of My Enemy is revealed",
+	"_comments": "Campaign (Mutant Genesis) setup of Project Wideawake: Nimrod (recorded) is shuffled into the encounter deck, the other Future Past cards but Bastion (removed from the campaign) are set aside (the Future Past deck), Enemy of My Enemy is revealed. Magneto (Enemy of My Enemy's other side) is set aside",
 	"init_campaign": {
 		"campaign_id": "mut_gen",
 		"current_node": "project_wideawake",
@@ -145,6 +145,22 @@
 					}
 				]
 			}
+		},
+		{
+			"func_name": "count_cards==1",
+			"func_params": {
+				"subject": "tutor",
+				"subject_count": "all",
+				"src_container": "set_aside",
+				"filter_state_tutor": [
+					{
+						"filter_properties": {
+							"code": "32172b"
+						}
+					}
+				]
+			},
+			"_comments": "Magneto, Enemy of My Enemy's other side, set aside at setup (additional_cards_set_aside): not created when the side scheme flips"
 		}
 	]
 }

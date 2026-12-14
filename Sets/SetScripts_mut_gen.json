@@ -1294,6 +1294,11 @@
 		}
 	},
 	"Enemy of My Enemy": {
+		"additional_cards_set_aside": [
+			{
+				"card": "Magneto - Erik Lehnsherr #32172b"
+			}
+		],
 		"interrupt_card_dies": {
 			"trigger": "self",
 			"all": [
@@ -1579,6 +1584,11 @@
 		}
 	},
 	"Find the Prisoners": {
+		"additional_cards_set_aside": [
+			{
+				"card": "Rescue Captives #32173b"
+			}
+		],
 		"_comments": "Mutant Genesis campaign side scheme (Master Mold). Its other side: Rescue Captives (the facedown allies stay under it, Board.swap_card)",
 		"reveal": {
 			"all": {
@@ -1751,6 +1761,11 @@
 		}
 	},
 	"Frightened Police": {
+		"additional_cards_set_aside": [
+			{
+				"card": "Metro P.D. #32171b"
+			}
+		],
 		"interrupt_card_dies": {
 			"trigger": "self",
 			"all": [
@@ -3254,6 +3269,11 @@
 		}
 	},
 	"Magneto's Fortress": {
+		"additional_cards_set_aside": [
+			{
+				"card": "Magneto's Power #32175b"
+			}
+		],
 		"interrupt_card_dies": {
 			"trigger": "self",
 			"all": [
@@ -6819,6 +6839,11 @@
 		}
 	},
 	"Surprise Attack": {
+		"additional_cards_set_aside": [
+			{
+				"card": "Reactivate Defenses #32174b"
+			}
+		],
 		"interrupt_card_dies": {
 			"trigger": "self",
 			"all": [

@@ -1,0 +1,180 @@
+{
+	"_comments": "A player card owned by the villain becomes the card of the player who controls it when it comes into play: Wolfsbane (Mutant Genesis Captive ally, an encounter set card, loaded owned by the villain in Luke Cage's play area) defends Rhino's attack and is defeated, Regroup returns it to its owner's hand: Luke Cage's hand (it used to go to the encounter discard pile)",
+	"test_conditions": {
+		"ignore_order": [
+			"hand1"
+		]
+	},
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Luke Cage"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Rhino - 1"
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Advance #01186"
+				},
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Advance #01186"
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b"
+				}
+			],
+			"identity1": [
+				{
+					"card": "Luke Cage #62001a"
+				}
+			],
+			"deck1": [
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				}
+			],
+			"allies1": [
+				{
+					"card": "Wolfsbane - Rahne Sinclair #32092",
+					"owner_hero_id": 0,
+					"tokens": {
+						"damage": 2
+					}
+				}
+			],
+			"upgrade_support1": [
+				{
+					"card": "Regroup"
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "next_phase",
+			"value": "1"
+		},
+		{
+			"type": "select",
+			"value": [
+				"Wolfsbane - Rahne Sinclair #32092"
+			],
+			"_comments": "Wolfsbane defends"
+		},
+		{
+			"type": "other",
+			"value": "wait_for_interrupt",
+			"_comments": "Wolfsbane is defeated: Regroup's interrupt is offered"
+		},
+		{
+			"type": "activate",
+			"value": "Regroup"
+		},
+		{
+			"type": "other",
+			"value": "wait_for_player_turn"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Luke Cage"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Rhino - 1"
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Advance #01186"
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b"
+				}
+			],
+			"identity1": [
+				{
+					"card": "Luke Cage #62001a"
+				}
+			],
+			"deck1": [
+				{
+					"card": "Energy"
+				}
+			],
+			"discard_villain": [
+				{
+					"card": "Advance #01186"
+				}
+			],
+			"enemies1": [
+				{
+					"card": "Hydra Mercenary"
+				}
+			],
+			"allies1": [],
+			"hand1": [
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Wolfsbane - Rahne Sinclair #32092"
+				}
+			],
+			"upgrade_support1": [],
+			"discard1": [
+				{
+					"card": "Regroup"
+				}
+			]
+		}
+	}
+}

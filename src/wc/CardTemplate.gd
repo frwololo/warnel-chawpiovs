@@ -1699,6 +1699,15 @@ func common_post_move_scripts(new_host: String, old_host: String, _move_tags: Ar
 	#init owner once and only once, if not already done
 	init_owner_hero_id(new_hero_id)
 
+	#a player card owned by the villain (an encounter set or campaign card:
+	#Mutant Genesis' Captive allies, Magneto, Jubilee) that comes into play
+	#under a player's control becomes that player's card: it goes to that
+	#player's piles from then on (discard, return to its owner's hand...)
+	if moved_to_board and _owner_hero_id == 0 and new_hero_id > 0:
+		var type_code = get_property("type_code", "")
+		if type_code in CFConst.PLAYER_CARD_TYPES and !(type_code in ["hero", "alter_ego"]):
+			_owner_hero_id = get_controller_hero_id() if get_controller_hero_id() > 0 else new_hero_id
+
 	update_groups()
 	update_hero_groups()		
 	

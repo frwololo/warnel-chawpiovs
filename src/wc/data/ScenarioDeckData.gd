@@ -626,7 +626,15 @@ var _campaign_set_aside := []
 
 #A card is its id, or {"card": id, "owner_hero_id": n}: a player's card (the
 #Sinister Motives' Venom ally, under the first player's control)
+#The cards a campaign card brings with it ("additional_cards_set_aside":
+#the other side of a campaign side scheme, Enemy of My Enemy's Magneto) are
+#set aside too, as for the cards of the encounter sets (get_extra_cards_aside):
+#a card flipping during the game then finds its other side there. Created
+#during the game instead (GameData.retrieve_from_side_or_instance), it
+#would miss what is set up at the start of the game, and a multiplayer
+#game's cards must be created in the same order everywhere (guids)
 func _add_campaign_set_aside():
+	var added = []
 	for card in _campaign_set_aside:
 		var owner_hero_id = 0
 		if typeof(card) == TYPE_DICTIONARY:
@@ -642,7 +650,28 @@ func _add_campaign_set_aside():
 			card_data = card_data.duplicate()
 			card_data["_owner_hero_id"] = owner_hero_id
 		add_to_set_aside(card_data)
+		added.append([card_id, owner_hero_id])
+	#once the campaign's own cards are all set aside: a card the campaign
+	#also sets aside itself (The Mad Titan's Shadow's Cosmo, Black Swan)
+	#isn't set aside twice
+	for entry in added:
+		_add_campaign_extra_cards_aside(entry[0], entry[1])
 	_campaign_set_aside = []
+
+func _add_campaign_extra_cards_aside(card_id: String, owner_hero_id: int):
+	var extra_cards = cfc.set_scripts.get(card_id, {}).get("additional_cards_set_aside", [])
+	for card in extra_cards:
+		var extra_card_id = cfc.get_corrected_card_id(str(card.get("card", "")))
+		if !extra_card_id or set_aside_index.has(extra_card_id):
+			continue
+		var card_data = cfc.get_card_by_id(extra_card_id)
+		if !card_data:
+			cfc.LOG("campaign: unknown additional set aside card " + str(card))
+			continue
+		if owner_hero_id:
+			card_data = card_data.duplicate()
+			card_data["_owner_hero_id"] = owner_hero_id
+		add_to_set_aside(card_data)
 
 func set_scenario_option(key, value):
 	scenario_options[key] = value

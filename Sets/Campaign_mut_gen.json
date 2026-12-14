@@ -52,6 +52,35 @@
 			"text": "Captive allies: each player may add any of the captive allies rescued to their deck (shuffled into it at each setup)"
 		}
 	},
+	"launch_picks": {
+		"log_key": "role_build",
+		"text": "Role-building: each player may add up to 1 event and/or 1 upgrade from their role's aspects to their deck, for this scenario only (they don't count toward the deck size). Not a card the deck already has.",
+		"aspects": {
+			"choice": "role",
+			"map": {
+				"brawler": [
+					"aggression",
+					"protection"
+				],
+				"commander": [
+					"aggression",
+					"leadership"
+				],
+				"defender": [
+					"justice",
+					"protection"
+				],
+				"peacekeeper": [
+					"justice",
+					"leadership"
+				]
+			}
+		},
+		"limits": {
+			"event": 1,
+			"upgrade": 1
+		}
+	},
 	"log": {
 		"role": {
 			"scope": "player",
@@ -68,6 +97,12 @@
 			"scope": "group",
 			"type": "cards",
 			"label": "Role upgrades used (removed from the campaign pool)"
+		},
+		"role_build": {
+			"scope": "player",
+			"type": "cards",
+			"label": "Role-building (this scenario only)",
+			"hidden": true
 		},
 		"frightened_police_defeated": {
 			"scope": "group",
@@ -293,17 +328,20 @@
 					"key": "used_role_upgrades",
 					"collect": {
 						"from": "cards",
-						"containers": [
-							"removed_from_game"
+						"exclude_containers": [
+							"set_aside"
 						],
 						"filter_properties": {
 							"type_code": "upgrade",
 							"faction_code": "campaign"
 						}
 					},
-					"_comments": "the role upgrades used (removed from the game): removed from the campaign pool"
+					"_comments": "the role upgrades put into play (not the ones left set aside): removed from the campaign pool, used or not"
 				}
-			]
+			],
+			"launch_picks": {
+				"condition": {}
+			}
 		},
 		"project_wideawake": {
 			"name": "Project Wideawake",
@@ -561,6 +599,13 @@
 					"summary": "Enemy of My Enemy (campaign side scheme) is revealed"
 				}
 			],
+			"launch_picks": {
+				"condition": {
+					"campaign_value": "frightened_police_defeated",
+					"comparison": "ge",
+					"value": 1
+				}
+			},
 			"expert_setup": [
 				{
 					"name": "if",
@@ -653,15 +698,15 @@
 					"key": "used_role_upgrades",
 					"collect": {
 						"from": "cards",
-						"containers": [
-							"removed_from_game"
+						"exclude_containers": [
+							"set_aside"
 						],
 						"filter_properties": {
 							"type_code": "upgrade",
 							"faction_code": "campaign"
 						}
 					},
-					"_comments": "the role upgrades used (removed from the game): removed from the campaign pool"
+					"_comments": "the role upgrades put into play (not the ones left set aside): removed from the campaign pool, used or not"
 				},
 				{
 					"name": "if",
@@ -1001,6 +1046,13 @@
 					"summary": "Find the Prisoners (campaign side scheme) is revealed"
 				}
 			],
+			"launch_picks": {
+				"condition": {
+					"campaign_value": "enemy_of_my_enemy_defeated",
+					"comparison": "ge",
+					"value": 1
+				}
+			},
 			"expert_setup": [
 				{
 					"name": "if",
@@ -1124,15 +1176,15 @@
 					"key": "used_role_upgrades",
 					"collect": {
 						"from": "cards",
-						"containers": [
-							"removed_from_game"
+						"exclude_containers": [
+							"set_aside"
 						],
 						"filter_properties": {
 							"type_code": "upgrade",
 							"faction_code": "campaign"
 						}
 					},
-					"_comments": "the role upgrades used (removed from the game): removed from the campaign pool"
+					"_comments": "the role upgrades put into play (not the ones left set aside): removed from the campaign pool, used or not"
 				},
 				{
 					"name": "campaign_log",
@@ -1448,6 +1500,13 @@
 					"summary": "Surprise Attack (campaign side scheme) is revealed"
 				}
 			],
+			"launch_picks": {
+				"condition": {
+					"campaign_value": "find_the_prisoners_defeated",
+					"comparison": "ge",
+					"value": 1
+				}
+			},
 			"expert_setup": [
 				{
 					"name": "if",
@@ -1571,15 +1630,15 @@
 					"key": "used_role_upgrades",
 					"collect": {
 						"from": "cards",
-						"containers": [
-							"removed_from_game"
+						"exclude_containers": [
+							"set_aside"
 						],
 						"filter_properties": {
 							"type_code": "upgrade",
 							"faction_code": "campaign"
 						}
 					},
-					"_comments": "the role upgrades used (removed from the game): removed from the campaign pool"
+					"_comments": "the role upgrades put into play (not the ones left set aside): removed from the campaign pool, used or not"
 				}
 			]
 		},
@@ -1869,6 +1928,13 @@
 					"summary": "Magneto's Fortress (campaign side scheme) is revealed"
 				}
 			],
+			"launch_picks": {
+				"condition": {
+					"campaign_value": "surprise_attack_defeated",
+					"comparison": "ge",
+					"value": 1
+				}
+			},
 			"expert_setup": [
 				{
 					"name": "if",

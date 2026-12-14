@@ -160,6 +160,13 @@ static func get_node_script(code, node_id, script_name, expert_campaign := false
 #what each player chooses when the campaign starts, with their hero (Mutant
 #Genesis: a role): {log key: {"label", "unique": true (a different one each),
 #"text"}}, the options are the log entry's ("options": {value: label})
+#what each player may pick when a scenario is launched (Mutant Genesis:
+#role-building), see CampaignSteps.get_launch_pick_pool. A node with a
+#"launch_picks": {"condition"} entry asks for them
+static func get_launch_picks(code) -> Dictionary:
+	var result = get_campaign(code).get("launch_picks", {})
+	return result if typeof(result) == TYPE_DICTIONARY else {}
+
 static func get_team_choices(code) -> Dictionary:
 	var choices = get_campaign(code).get("team_choices", {})
 	return choices if typeof(choices) == TYPE_DICTIONARY else {}

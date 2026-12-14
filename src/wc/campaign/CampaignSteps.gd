@@ -25,10 +25,99 @@ const CampaignData = preload("res://src/wc/campaign/CampaignData.gd")
 #
 
 #the cards the campaign adds to a hero's deck (hero_id: the board's, from 1)
+#(and the cards picked for this game when it was launched: role-building)
 static func get_extra_deck_cards(state, hero_id: int) -> Array:
 	if !state:
 		return []
-	return state.get_campaign_cards(hero_id - 1)
+	var result = state.get_campaign_cards(hero_id - 1)
+	result += get_launch_picks_of(state, hero_id - 1)
+	return result
+
+#
+# The picks made when a scenario is launched (Mutant Genesis: role-building:
+# "each player may add up to one event and/or one upgrade from their role's
+# aspects to their deck, for this game", not counting toward deck size, not
+# a card the deck already has). The campaign's "launch_picks":
+#   {"log_key": a player card list of the log (hidden), where the picks are
+#       kept until the scenario is won,
+#    "text": shown above the picks,
+#    "aspects": {"choice": a player choice of the log (role), "map": {value:
+#        [aspects]}}: the aspects a player picks from,
+#    "limits": {type_code: how many}: the types picked, and how many of each}
+# A scenario asks for them with "launch_picks": {"condition": ...} (checked
+# with the log when the game is launched)
+#
+
+static func launch_picks_enabled(state, node_id: String) -> bool:
+	if !state or !CampaignData.get_launch_picks(state.campaign_id):
+		return false
+	var node_picks = CampaignData.get_node_scenario(state.campaign_id, node_id).get("launch_picks", null)
+	if typeof(node_picks) != TYPE_DICTIONARY:
+		return false
+	return check_condition(state, node_picks.get("condition", {}))
+
+#the cards a player picked for this game
+static func get_launch_picks_of(state, player_index: int) -> Array:
+	var key = str(CampaignData.get_launch_picks(state.campaign_id).get("log_key", ""))
+	if !key:
+		return []
+	var cards = state.get_value(key, player_index)
+	var result = []
+	if typeof(cards) == TYPE_ARRAY:
+		for card in cards:
+			result.append(str(card))
+	return result
+
+#the picks are for one scenario: forgotten once it is won
+static func clear_launch_picks(state):
+	var key = str(CampaignData.get_launch_picks(state.campaign_id).get("log_key", ""))
+	if !key:
+		return
+	for player_index in state.get_player_count():
+		if get_launch_picks_of(state, player_index):
+			state.apply({"op": "set", "key": key, "value": [], "player": player_index})
+
+#the cards a player can pick: the aspect cards of the types in "limits",
+#from the aspects of their choice (role_value), one per title, minus the
+#titles their deck already has (deck_slots: {card id: quantity}, their
+#campaign cards too) and the cards the campaign banned
+static func get_launch_pick_pool(state, role_value, deck_slots: Dictionary, player_index := -1) -> Array:
+	var definition = CampaignData.get_launch_picks(state.campaign_id)
+	var aspects = definition.get("aspects", {}).get("map", {}).get(str(role_value), [])
+	var limits = definition.get("limits", {})
+	var in_deck = {}
+	var deck_ids = deck_slots.keys()
+	if player_index >= 0:
+		deck_ids += state.get_campaign_cards(player_index)
+	for card in deck_ids:
+		var card_id = cfc.get_corrected_card_id(str(card))
+		if card_id:
+			in_deck[_card_title(card_id)] = true
+	var banned = state.get_banned_cards()
+	var result = []
+	var titles = {}
+	var ids = cfc.card_definitions.keys()
+	ids.sort()
+	for card_id in ids:
+		var card = cfc.card_definitions[card_id]
+		if !(str(card.get("faction_code", "")) in aspects):
+			continue
+		if !limits.has(str(card.get("type_code", ""))):
+			continue
+		var title = _card_title(card_id)
+		if !title or titles.has(title) or in_deck.has(title) or card_id in banned:
+			continue
+		titles[title] = true
+		result.append(card_id)
+	return result
+
+static func _card_title(card_id: String) -> String:
+	var card = cfc.card_definitions.get(card_id, {})
+	return str(card.get("Name", card.get("name", "")))
+
+#how many cards of a type a player may pick
+static func get_launch_pick_limit(state, type_code: String) -> int:
+	return int(CampaignData.get_launch_picks(state.campaign_id).get("limits", {}).get(type_code, 0))
 
 #cards no deck may use in this campaign any more
 static func get_banned_cards(state) -> Array:
@@ -234,6 +323,11 @@ static func game_ended(state, node_id: String, result: String, log_file := "", p
 	if result == "victory" and !CampaignData.is_final_node(state.campaign_id, node_id):
 		run_tasks(state, track_victory_tasks(state, tracks_before), node_id)
 	state.record_result(node_id, result, log_file)
+	#the picks are for this scenario: kept after a defeat, the scenario is
+	#played again ("try again" reloads the same team, without TeamSelection;
+	#launching from TeamSelection asks for them again)
+	if result == "victory":
+		clear_launch_picks(state)
 	#expert campaign: losing its final scenario loses the campaign
 	if result != "victory" and state.expert_campaign and CampaignData.is_final_node(state.campaign_id, node_id):
 		if CampaignData.get_expert(state.campaign_id).get("lose_on_final_defeat", true):

@@ -1,0 +1,32 @@
+[gd_scene load_steps=3 format=2]
+
+[ext_resource path="res://themes/darktheme/darktheme.theme" type="Theme" id=1]
+[ext_resource path="res://src/wc/campaign/CampaignLaunchPicks.gd" type="Script" id=2]
+
+[node name="CampaignLaunchPicks" type="ConfirmationDialog"]
+margin_right = 1200.0
+margin_bottom = 500.0
+rect_min_size = Vector2( 1200, 500 )
+theme = ExtResource( 1 )
+window_title = "Role-building"
+script = ExtResource( 2 )
+
+[node name="VBox" type="VBoxContainer" parent="."]
+margin_left = 8.0
+margin_top = 8.0
+margin_right = 1192.0
+margin_bottom = 464.0
+custom_constants/separation = 14
+
+[node name="Intro" type="Label" parent="VBox"]
+unique_name_in_owner = true
+margin_right = 1184.0
+margin_bottom = 14.0
+autowrap = true
+
+[node name="Rows" type="VBoxContainer" parent="VBox"]
+unique_name_in_owner = true
+margin_top = 28.0
+margin_right = 1184.0
+margin_bottom = 28.0
+custom_constants/separation = 16

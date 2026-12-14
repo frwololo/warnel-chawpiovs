@@ -7,6 +7,7 @@ const StatsScreen = preload("res://src/wc/menus/stats/StatsScreen.gd")
 const CampaignData = preload("res://src/wc/campaign/CampaignData.gd")
 const CampaignStateScript = preload("res://src/wc/campaign/CampaignState.gd")
 const CampaignRules = preload("res://src/wc/campaign/CampaignRules.gd")
+const CampaignSteps = preload("res://src/wc/campaign/CampaignSteps.gd")
 
 #
 #constants
@@ -1557,6 +1558,10 @@ func _launch_server_game():
 	#Genesis: roles): asked once the team is set (launches when made)
 	if is_campaign_mode() and _show_campaign_team_choices(gameData.campaign):
 		return
+	#the cards each player may add to their deck for this game (Mutant
+	#Genesis: role-building), once their deck and role are known
+	if is_campaign_mode() and _show_campaign_launch_picks(gameData.campaign):
+		return
 	_deck_warning_accepted = false
 	disable_launch_button()
 	var serialized_team = {}
@@ -1714,6 +1719,49 @@ func _on_campaign_team_choices_made(values, dialog):
 	dialog.queue_free()
 	_launch_server_game()
 
+#the picks made when launching ({player index: [card ids]}, Mutant Genesis:
+#role-building), recorded with the team (_campaign_start_game). The host
+#makes them for every player
+const CampaignLaunchPicksScene = preload("res://src/wc/campaign/CampaignLaunchPicks.tscn")
+var _launch_pick_values = null
+
+func _show_campaign_launch_picks(state) -> bool:
+	if _launch_pick_values != null:
+		return false
+	if !CampaignSteps.launch_picks_enabled(state, str(_campaign_launch.get("node", ""))):
+		return false
+	var choice_key = str(CampaignData.get_launch_picks(state.campaign_id).get("aspects", {}).get("choice", ""))
+	var heroes = _campaign_team()
+	#each player's role: just chosen (first scenario), or the campaign's
+	var choices = []
+	for i in heroes.size():
+		var choice = ""
+		if _team_choice_values and _team_choice_values.has(i):
+			choice = str(_team_choice_values[i].get(choice_key, ""))
+		elif state.has_players():
+			var value = state.get_value(choice_key, i)
+			choice = str(value) if value != null else ""
+		choices.append(choice)
+	var dialog = CampaignLaunchPicksScene.instance()
+	add_child(dialog)
+	dialog.setup(state, heroes, choices)
+	dialog.connect("picks_made", self, "_on_campaign_launch_picks_made", [dialog])
+	dialog.connect("popup_hide", self, "_on_campaign_launch_picks_hidden", [dialog])
+	dialog.popup_centered()
+	return true
+
+func _on_campaign_launch_picks_made(values, dialog):
+	_launch_pick_values = values
+	dialog.queue_free()
+	_launch_server_game()
+
+func _on_campaign_launch_picks_hidden(dialog):
+	#canceled: asked again at the next launch
+	if is_instance_valid(dialog) and _launch_pick_values == null:
+		yield(get_tree(), "idle_frame")
+		if is_instance_valid(dialog) and !dialog.visible:
+			dialog.queue_free()
+
 func _on_campaign_team_choices_hidden(dialog):
 	#canceled (or hidden to show an error: it pops up again)
 	if is_instance_valid(dialog) and _team_choice_values == null:
@@ -1764,6 +1812,15 @@ func _campaign_start_game() -> Dictionary:
 	else:
 		for i in heroes.size():
 			state.set_player_deck(i, heroes[i]["deck_data"])
+	#this game's picks (role-building), none when the scenario has none
+	var picks_key = str(CampaignData.get_launch_picks(state.campaign_id).get("log_key", ""))
+	if picks_key:
+		for i in heroes.size():
+			var picks = []
+			if _launch_pick_values and _launch_pick_values.has(i):
+				picks = _launch_pick_values[i]
+			state.apply({"op": "set", "key": picks_key, "value": picks, "player": i})
+	_launch_pick_values = null
 	state.save()
 	return {
 		"id": state.campaign_id,

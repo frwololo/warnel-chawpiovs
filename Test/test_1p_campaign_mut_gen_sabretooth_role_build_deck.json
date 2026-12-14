@@ -1,0 +1,86 @@
+{
+	"_comments": "Campaign (Mutant Genesis) role-building: the cards a player picked when launching the scenario (role_build, a hidden player entry of the log) are added to their deck for that game: Counter-Punch and Armored Vest (Brawler: Protection) in She-Hulk's deck or hand",
+	"init_campaign": {
+		"campaign_id": "mut_gen",
+		"current_node": "sabretooth",
+		"players": [
+			{
+				"hero_id": "She-Hulk",
+				"values": {
+					"role": "brawler",
+					"role_build": [
+						"01077",
+						"01081"
+					]
+				}
+			}
+		]
+	},
+	"init": {
+		"phase": "GAME_NOT_STARTED",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "She-Hulk"
+				}
+			}
+		]
+	},
+	"actions": [
+		{
+			"type": "other",
+			"value": "wait_a_lot"
+		},
+		{
+			"type": "select",
+			"value": "cancel",
+			"_comments": "No mulligan"
+		},
+		{
+			"type": "other",
+			"value": "wait_a_bit"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"board": {}
+	},
+	"additional_checks": [
+		{
+			"func_name": "count_cards==1",
+			"func_params": {
+				"subject": "tutor",
+				"subject_count": "all",
+				"src_container": [
+					"deck1",
+					"hand1"
+				],
+				"filter_state_tutor": [
+					{
+						"filter_properties": {
+							"code": "01077"
+						}
+					}
+				]
+			}
+		},
+		{
+			"func_name": "count_cards==1",
+			"func_params": {
+				"subject": "tutor",
+				"subject_count": "all",
+				"src_container": [
+					"deck1",
+					"hand1"
+				],
+				"filter_state_tutor": [
+					{
+						"filter_properties": {
+							"code": "01081"
+						}
+					}
+				]
+			}
+		}
+	]
+}

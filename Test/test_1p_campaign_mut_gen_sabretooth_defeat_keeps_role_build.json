@@ -1,0 +1,126 @@
+{
+	"_comments": "Campaign (Mutant Genesis): losing Sabretooth (the main scheme completes during the villain phase) keeps the role-building picks: the scenario is played again, \"try again\" reloads the same team without asking for them",
+	"init_campaign": {
+		"campaign_id": "mut_gen",
+		"current_node": "sabretooth",
+		"players": [
+			{
+				"hero_id": "She-Hulk",
+				"values": {
+					"role": "brawler",
+					"role_build": [
+						"01077"
+					]
+				}
+			}
+		]
+	},
+	"init": {
+		"phase": "VILLAIN_DEAL_ENCOUNTER",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "She-Hulk"
+				}
+			}
+		],
+		"board": {
+			"deck1": [
+				{
+					"card": "Energy"
+				}
+			],
+			"identity1": [
+				{
+					"card": "She-Hulk"
+				}
+			],
+			"upgrade_support1": [
+				{
+					"card": "Metro P.D."
+				}
+			],
+			"enemies1": [],
+			"allies1": [
+							{
+					"card": "Robert Kelly"
+				}
+			],
+			"hand1": [
+				{
+					"card": "Strength"
+				}
+			],
+			"villain": [
+				{
+					"card": "Sabretooth - 2 #32061"
+				}
+			],
+			"schemes": [
+				{
+					"card": "The Injured Senator - 2B",
+					"tokens": {
+						"threat": 8
+					}
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Hydra Regular"
+				},
+				{
+					"card": "Nimrod"
+				},				
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Advance"
+				},
+			],
+			"victory_display": [
+				{
+					"card": "Bastion"
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "other",
+			"value": "wait_for_player_turn"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "She-Hulk"
+				}
+			}
+		],
+		"board": {
+			"identity1": [
+				{
+					"card": "She-Hulk",
+					"tokens": {
+						"defeat": 1
+					}
+				}
+			]
+		}
+	},
+	"end_campaign": {
+		"current_node": "sabretooth",
+		"players": [
+			{
+				"values": {
+					"role_build": [
+						"01077"
+					]
+				}
+			}
+		]
+	}
+}

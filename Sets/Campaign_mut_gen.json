@@ -34,6 +34,13 @@
 		},
 		"lose_on_final_defeat": true
 	},
+	"team_choices": {
+		"role": {
+			"label": "Role",
+			"unique": true,
+			"text": "Each player chooses a different role for the campaign. Each role pairs two aspects; at each scenario's setup, each player may get a random upgrade of their role"
+		}
+	},
 	"steps": {
 		"captive_allies": {
 			"type": "choose_card",
@@ -46,6 +53,22 @@
 		}
 	},
 	"log": {
+		"role": {
+			"scope": "player",
+			"type": "choice",
+			"label": "Role",
+			"options": {
+				"brawler": "Brawler (Aggression + Protection)",
+				"commander": "Commander (Aggression + Leadership)",
+				"defender": "Defender (Justice + Protection)",
+				"peacekeeper": "Peacekeeper (Justice + Leadership)"
+			}
+		},
+		"used_role_upgrades": {
+			"scope": "group",
+			"type": "cards",
+			"label": "Role upgrades used (removed from the campaign pool)"
+		},
 		"frightened_police_defeated": {
 			"scope": "group",
 			"type": "flag",
@@ -109,6 +132,74 @@
 						"32170"
 					],
 					"summary": "The Future Past modular set is set aside (the Future Past deck)"
+				},
+				{
+					"name": "for_each_player",
+					"tasks": [
+						{
+							"name": "campaign_set_aside",
+							"cards": {
+								"campaign_choice_map": "role",
+								"map": {
+									"brawler": [
+										"32176",
+										"32177",
+										"32178",
+										"32179",
+										"32180"
+									],
+									"commander": [
+										"32181",
+										"32182",
+										"32183",
+										"32184",
+										"32185"
+									],
+									"defender": [
+										"32186",
+										"32187",
+										"32188",
+										"32189",
+										"32190"
+									],
+									"peacekeeper": [
+										"32191",
+										"32192",
+										"32193",
+										"32194",
+										"32195"
+									]
+								},
+								"exclude_key": "used_role_upgrades",
+								"owner_hero_id": true
+							}
+						}
+					]
+				},
+				{
+					"name": "for_each_player",
+					"as_player": true,
+					"tasks": [
+						{
+							"name": "move_card_to_board",
+							"subject": "tutor",
+							"sort_by": "random",
+							"subject_count": 1,
+							"src_container": "set_aside",
+							"filter_state_tutor": [
+								{
+									"filter_properties": {
+										"type_code": "upgrade",
+										"card_set_code": {
+											"campaign_choice": "role"
+										}
+									}
+								}
+							],
+							"grid_name": "upgrade_support{hero_id}",
+							"summary": "{hero} puts a random role upgrade into play"
+						}
+					]
 				},
 				{
 					"name": "campaign_set_aside",
@@ -195,6 +286,22 @@
 						}
 					},
 					"_comments": "Future Past cards in the encounter deck, discard pile and in play"
+				},
+				{
+					"name": "campaign_log",
+					"op": "add",
+					"key": "used_role_upgrades",
+					"collect": {
+						"from": "cards",
+						"containers": [
+							"removed_from_game"
+						],
+						"filter_properties": {
+							"type_code": "upgrade",
+							"faction_code": "campaign"
+						}
+					},
+					"_comments": "the role upgrades used (removed from the game): removed from the campaign pool"
 				}
 			]
 		},
@@ -356,6 +463,84 @@
 					]
 				},
 				{
+					"name": "if",
+					"condition": {
+						"campaign_value": "frightened_police_defeated",
+						"comparison": "ge",
+						"value": 1
+					},
+					"then": [
+						{
+							"name": "for_each_player",
+							"tasks": [
+								{
+									"name": "campaign_set_aside",
+									"cards": {
+										"campaign_choice_map": "role",
+										"map": {
+											"brawler": [
+												"32176",
+												"32177",
+												"32178",
+												"32179",
+												"32180"
+											],
+											"commander": [
+												"32181",
+												"32182",
+												"32183",
+												"32184",
+												"32185"
+											],
+											"defender": [
+												"32186",
+												"32187",
+												"32188",
+												"32189",
+												"32190"
+											],
+											"peacekeeper": [
+												"32191",
+												"32192",
+												"32193",
+												"32194",
+												"32195"
+											]
+										},
+										"exclude_key": "used_role_upgrades",
+										"owner_hero_id": true
+									}
+								}
+							]
+						},
+						{
+							"name": "for_each_player",
+							"as_player": true,
+							"tasks": [
+								{
+									"name": "move_card_to_board",
+									"subject": "tutor",
+									"sort_by": "random",
+									"subject_count": 1,
+									"src_container": "set_aside",
+									"filter_state_tutor": [
+										{
+											"filter_properties": {
+												"type_code": "upgrade",
+												"card_set_code": {
+													"campaign_choice": "role"
+												}
+											}
+										}
+									],
+									"grid_name": "upgrade_support{hero_id}",
+									"summary": "{hero} puts a random role upgrade into play"
+								}
+							]
+						}
+					]
+				},
+				{
 					"name": "campaign_set_aside",
 					"cards": [
 						"32172a"
@@ -461,6 +646,22 @@
 						}
 					},
 					"_comments": "Future Past cards in the encounter deck, discard pile and in play"
+				},
+				{
+					"name": "campaign_log",
+					"op": "add",
+					"key": "used_role_upgrades",
+					"collect": {
+						"from": "cards",
+						"containers": [
+							"removed_from_game"
+						],
+						"filter_properties": {
+							"type_code": "upgrade",
+							"faction_code": "campaign"
+						}
+					},
+					"_comments": "the role upgrades used (removed from the game): removed from the campaign pool"
 				},
 				{
 					"name": "if",
@@ -701,6 +902,84 @@
 					]
 				},
 				{
+					"name": "if",
+					"condition": {
+						"campaign_value": "enemy_of_my_enemy_defeated",
+						"comparison": "ge",
+						"value": 1
+					},
+					"then": [
+						{
+							"name": "for_each_player",
+							"tasks": [
+								{
+									"name": "campaign_set_aside",
+									"cards": {
+										"campaign_choice_map": "role",
+										"map": {
+											"brawler": [
+												"32176",
+												"32177",
+												"32178",
+												"32179",
+												"32180"
+											],
+											"commander": [
+												"32181",
+												"32182",
+												"32183",
+												"32184",
+												"32185"
+											],
+											"defender": [
+												"32186",
+												"32187",
+												"32188",
+												"32189",
+												"32190"
+											],
+											"peacekeeper": [
+												"32191",
+												"32192",
+												"32193",
+												"32194",
+												"32195"
+											]
+										},
+										"exclude_key": "used_role_upgrades",
+										"owner_hero_id": true
+									}
+								}
+							]
+						},
+						{
+							"name": "for_each_player",
+							"as_player": true,
+							"tasks": [
+								{
+									"name": "move_card_to_board",
+									"subject": "tutor",
+									"sort_by": "random",
+									"subject_count": 1,
+									"src_container": "set_aside",
+									"filter_state_tutor": [
+										{
+											"filter_properties": {
+												"type_code": "upgrade",
+												"card_set_code": {
+													"campaign_choice": "role"
+												}
+											}
+										}
+									],
+									"grid_name": "upgrade_support{hero_id}",
+									"summary": "{hero} puts a random role upgrade into play"
+								}
+							]
+						}
+					]
+				},
+				{
 					"name": "campaign_set_aside",
 					"cards": [
 						"32173a"
@@ -837,6 +1116,22 @@
 							"value": true
 						}
 					]
+				},
+				{
+					"name": "campaign_log",
+					"op": "add",
+					"key": "used_role_upgrades",
+					"collect": {
+						"from": "cards",
+						"containers": [
+							"removed_from_game"
+						],
+						"filter_properties": {
+							"type_code": "upgrade",
+							"faction_code": "campaign"
+						}
+					},
+					"_comments": "the role upgrades used (removed from the game): removed from the campaign pool"
 				},
 				{
 					"name": "campaign_log",
@@ -1054,6 +1349,84 @@
 					]
 				},
 				{
+					"name": "if",
+					"condition": {
+						"campaign_value": "find_the_prisoners_defeated",
+						"comparison": "ge",
+						"value": 1
+					},
+					"then": [
+						{
+							"name": "for_each_player",
+							"tasks": [
+								{
+									"name": "campaign_set_aside",
+									"cards": {
+										"campaign_choice_map": "role",
+										"map": {
+											"brawler": [
+												"32176",
+												"32177",
+												"32178",
+												"32179",
+												"32180"
+											],
+											"commander": [
+												"32181",
+												"32182",
+												"32183",
+												"32184",
+												"32185"
+											],
+											"defender": [
+												"32186",
+												"32187",
+												"32188",
+												"32189",
+												"32190"
+											],
+											"peacekeeper": [
+												"32191",
+												"32192",
+												"32193",
+												"32194",
+												"32195"
+											]
+										},
+										"exclude_key": "used_role_upgrades",
+										"owner_hero_id": true
+									}
+								}
+							]
+						},
+						{
+							"name": "for_each_player",
+							"as_player": true,
+							"tasks": [
+								{
+									"name": "move_card_to_board",
+									"subject": "tutor",
+									"sort_by": "random",
+									"subject_count": 1,
+									"src_container": "set_aside",
+									"filter_state_tutor": [
+										{
+											"filter_properties": {
+												"type_code": "upgrade",
+												"card_set_code": {
+													"campaign_choice": "role"
+												}
+											}
+										}
+									],
+									"grid_name": "upgrade_support{hero_id}",
+									"summary": "{hero} puts a random role upgrade into play"
+								}
+							]
+						}
+					]
+				},
+				{
 					"name": "campaign_set_aside",
 					"cards": [
 						"32174a"
@@ -1190,6 +1563,22 @@
 							"value": true
 						}
 					]
+				},
+				{
+					"name": "campaign_log",
+					"op": "add",
+					"key": "used_role_upgrades",
+					"collect": {
+						"from": "cards",
+						"containers": [
+							"removed_from_game"
+						],
+						"filter_properties": {
+							"type_code": "upgrade",
+							"faction_code": "campaign"
+						}
+					},
+					"_comments": "the role upgrades used (removed from the game): removed from the campaign pool"
 				}
 			]
 		},
@@ -1377,6 +1766,84 @@
 							],
 							"grid_name": "allies_first_player",
 							"summary": "Jubilee enters play under the first player's control"
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"campaign_value": "surprise_attack_defeated",
+						"comparison": "ge",
+						"value": 1
+					},
+					"then": [
+						{
+							"name": "for_each_player",
+							"tasks": [
+								{
+									"name": "campaign_set_aside",
+									"cards": {
+										"campaign_choice_map": "role",
+										"map": {
+											"brawler": [
+												"32176",
+												"32177",
+												"32178",
+												"32179",
+												"32180"
+											],
+											"commander": [
+												"32181",
+												"32182",
+												"32183",
+												"32184",
+												"32185"
+											],
+											"defender": [
+												"32186",
+												"32187",
+												"32188",
+												"32189",
+												"32190"
+											],
+											"peacekeeper": [
+												"32191",
+												"32192",
+												"32193",
+												"32194",
+												"32195"
+											]
+										},
+										"exclude_key": "used_role_upgrades",
+										"owner_hero_id": true
+									}
+								}
+							]
+						},
+						{
+							"name": "for_each_player",
+							"as_player": true,
+							"tasks": [
+								{
+									"name": "move_card_to_board",
+									"subject": "tutor",
+									"sort_by": "random",
+									"subject_count": 1,
+									"src_container": "set_aside",
+									"filter_state_tutor": [
+										{
+											"filter_properties": {
+												"type_code": "upgrade",
+												"card_set_code": {
+													"campaign_choice": "role"
+												}
+											}
+										}
+									],
+									"grid_name": "upgrade_support{hero_id}",
+									"summary": "{hero} puts a random role upgrade into play"
+								}
+							]
 						}
 					]
 				},

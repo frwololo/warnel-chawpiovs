@@ -1,0 +1,109 @@
+{
+	"_comments": "Campaign (Mutant Genesis) setup of Sabretooth: the player (Brawler role) puts a random Brawler role upgrade into play; the others stay set aside, Swagger (used in an earlier game, removed from the campaign pool) isn't there",
+	"init_campaign": {
+		"campaign_id": "mut_gen",
+		"current_node": "sabretooth",
+		"players": [
+			{
+				"hero_id": "She-Hulk",
+				"values": {
+					"role": "brawler"
+				}
+			}
+		],
+		"group": {
+			"used_role_upgrades": [
+				"32177"
+			]
+		}
+	},
+	"init": {
+		"phase": "GAME_NOT_STARTED",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "She-Hulk"
+				}
+			}
+		]
+	},
+	"actions": [
+		{
+			"type": "other",
+			"value": "wait_a_lot"
+		},
+		{
+			"type": "select",
+			"value": "cancel",
+			"_comments": "No mulligan"
+		},
+		{
+			"type": "other",
+			"value": "wait_a_bit"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"board": {}
+	},
+	"additional_checks": [
+		{
+			"func_name": "count_cards==1",
+			"func_params": {
+				"subject": "boardseek",
+				"subject_count": "all",
+				"filter_state_seek": [
+					{
+						"filter_properties": {
+							"card_set_code": "brawler"
+						}
+					}
+				]
+			}
+		},
+		{
+			"func_name": "count_cards==3",
+			"func_params": {
+				"subject": "tutor",
+				"subject_count": "all",
+				"src_container": "set_aside",
+				"filter_state_tutor": [
+					{
+						"filter_properties": {
+							"card_set_code": "brawler"
+						}
+					}
+				]
+			}
+		},
+		{
+			"func_name": "count_cards==0",
+			"func_params": {
+				"subject": "boardseek",
+				"subject_count": "all",
+				"filter_state_seek": [
+					{
+						"filter_properties": {
+							"code": "32177"
+						}
+					}
+				]
+			}
+		},
+		{
+			"func_name": "count_cards==0",
+			"func_params": {
+				"subject": "tutor",
+				"subject_count": "all",
+				"src_container": "set_aside",
+				"filter_state_tutor": [
+					{
+						"filter_properties": {
+							"code": "32177"
+						}
+					}
+				]
+			}
+		}
+	]
+}

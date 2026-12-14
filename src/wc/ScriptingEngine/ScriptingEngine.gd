@@ -3300,6 +3300,13 @@ func consequential_damage(script: ScriptTask) -> int:
 		return CFConst.ReturnCode.OK
 
 	var new_tags = ["consequential_damage"]
+	#what it comes from (Group Assault, Rescue Operation: "prevent all
+	#consequential damage each ally would take from attacking/thwarting")
+	match script.script_name:
+		"thwart", "remove_threat":
+			new_tags.append("consequential_thwart")
+		_:
+			new_tags.append("consequential_attack")
 	var additional_task := ScriptTask.new(
 		script.owner,
 		{"name": "pre_receive_damage", "amount" : damage, "subject" : "self", "tags" : new_tags}, 

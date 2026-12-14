@@ -229,7 +229,7 @@ static func _value_text(definition: Dictionary, value) -> String:
 			return _card_names(value)
 		"flag":
 			return "yes" if value else "no"
-	return str(value)
+	return CampaignSteps.choice_text(definition, value)
 
 #the log entries with a panel of their own (PANEL_SCENES): group entries,
 #then each player's

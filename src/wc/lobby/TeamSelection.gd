@@ -1553,6 +1553,10 @@ func _launch_server_game():
 	#players decide (launches when confirmed)
 	if is_campaign_mode() and !_deck_warning_accepted and _show_campaign_deck_warning(gameData.campaign):
 		return
+	#the first scenario of a campaign with choices for each player (Mutant
+	#Genesis: roles): asked once the team is set (launches when made)
+	if is_campaign_mode() and _show_campaign_team_choices(gameData.campaign):
+		return
 	_deck_warning_accepted = false
 	disable_launch_button()
 	var serialized_team = {}
@@ -1686,6 +1690,37 @@ func _on_CampaignDeckWarningDialog_confirmed():
 	_deck_warning_accepted = true
 	_launch_server_game()
 
+#the team's campaign choices (CampaignTeamChoices: {player index: {key:
+#value}}), recorded with the team (_campaign_start_game). The host makes
+#them for every player
+const CampaignTeamChoicesScene = preload("res://src/wc/campaign/CampaignTeamChoices.tscn")
+var _team_choice_values = null
+
+func _show_campaign_team_choices(state) -> bool:
+	if state.has_players() or _team_choice_values != null:
+		return false
+	if CampaignData.get_team_choices(state.campaign_id).empty():
+		return false
+	var dialog = CampaignTeamChoicesScene.instance()
+	add_child(dialog)
+	dialog.setup(state.campaign_id, _campaign_team())
+	dialog.connect("choices_made", self, "_on_campaign_team_choices_made", [dialog])
+	dialog.connect("popup_hide", self, "_on_campaign_team_choices_hidden", [dialog])
+	dialog.popup_centered()
+	return true
+
+func _on_campaign_team_choices_made(values, dialog):
+	_team_choice_values = values
+	dialog.queue_free()
+	_launch_server_game()
+
+func _on_campaign_team_choices_hidden(dialog):
+	#canceled (or hidden to show an error: it pops up again)
+	if is_instance_valid(dialog) and _team_choice_values == null:
+		yield(get_tree(), "idle_frame")
+		if is_instance_valid(dialog) and !dialog.visible:
+			dialog.queue_free()
+
 #the team breaks the campaign's rules: a dialog says how, true
 func _show_campaign_problems(state) -> bool:
 	var heroes = _campaign_team()
@@ -1721,6 +1756,11 @@ func _campaign_start_game() -> Dictionary:
 	var heroes = _campaign_team()
 	if !state.has_players():
 		state.set_players(heroes)
+		if _team_choice_values:
+			for i in _team_choice_values:
+				for key in _team_choice_values[i]:
+					state.apply({"op": "set", "key": key, "value": _team_choice_values[i][key], "player": int(i)})
+		_team_choice_values = null
 	else:
 		for i in heroes.size():
 			state.set_player_deck(i, heroes[i]["deck_data"])

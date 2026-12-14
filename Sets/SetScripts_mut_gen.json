@@ -679,7 +679,51 @@
 		}
 	},
 	"Bodyguard": {
-		"TODO": "campaign mode not supported"
+		"resource": {
+			"filter_state_trigger": [
+				{
+					"filter_properties": {
+						"type_code": "event"
+					},
+					"filter_properties2": {
+						"trait_defense": 1
+					}
+				},
+				{
+					"filter_properties": {
+						"type_code": "event"
+					},
+					"filter_properties2": {
+						"trait_thwart": 1
+					}
+				}
+			],
+			"board": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"hero_resource"
+					]
+				},
+				{
+					"name": "add_resource",
+					"amount": 2,
+					"resource_name": "wild"
+				},
+				{
+					"name": "draw_cards",
+					"amount": 1,
+					"subject": "my_hero"
+				},
+				{
+					"name": "move_card_to_container",
+					"dest_container": "removed_from_game",
+					"subject": "self",
+					"_comments": "Remove this card from the game and the campaign pool (the campaign records it at the end of the scenario)"
+				}
+			]
+		}
 	},
 	"Boom Boom - Tabitha Smith": {
 		"attack_happened": {
@@ -730,7 +774,58 @@
 		}
 	},
 	"Brazen Defense": {
-		"TODO": "campaign mode not supported"
+		"interrupt_enemy_initiates_attack": {
+			"is_optional_board": true,
+			"board": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"hero_interrupt"
+					]
+				},
+				{
+					"name": "pay_cost",
+					"cost": {
+						"unc": 1
+					},
+					"is_cost": true
+				},
+				{
+					"name": "add_script",
+					"end_condition": "enemy_activation_finished",
+					"subject": "self",
+					"script": {
+						"interrupt_receive_damage": {
+							"event_filters": {
+								"tags": [
+									"attack"
+								]
+							},
+							"all": [
+								{
+									"name": "prevent",
+									"subject": "interrupted_event",
+									"amount": 3
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "deal_damage",
+					"subject": "trigger",
+					"amount": 3
+				},
+				{
+					"name": "move_card_to_container",
+					"dest_container": "removed_from_game",
+					"subject": "self",
+					"_comments": "Remove this card from the game and the campaign pool (the campaign records it at the end of the scenario)"
+				}
+			]
+		},
+		"_comments": "as Magic Barrier (Age of Apocalypse)"
 	},
 	"Brotherhood Beatdown": {
 		"reveal": {
@@ -939,10 +1034,71 @@
 		},
 	},
 	"Compassion": {
-		"TODO": "campaign mode not supported"
+		"recovery_happened": {
+			"display_section": "response",
+			"trigger": "my_identity",
+			"is_optional_board": true,
+			"board": [
+				{
+					"name": "heal",
+					"amount": 3,
+					"subject": "boardseek_and_choose",
+					"filter_state_seek": [
+						{
+							"filter_group": "group_friendly_my_hero"
+						}
+					]
+				},
+				{
+					"name": "draw_cards",
+					"amount": 1,
+					"subject": "my_hero"
+				},
+				{
+					"name": "move_card_to_container",
+					"dest_container": "removed_from_game",
+					"subject": "self",
+					"_comments": "Remove this card from the game and the campaign pool (the campaign records it at the end of the scenario)"
+				}
+			]
+		},
+		"_comments": "the 3 damage are healed from one character you control"
 	},
 	"Coup de Grâce": {
-		"TODO": "campaign mode not supported"
+		"interrupt_attack_started": {
+			"trigger": "my_hero",
+			"is_optional_board": true,
+			"board": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"hero_interrupt"
+					]
+				},
+				{
+					"name": "increase",
+					"amount": 3,
+					"subject": "interrupted_event"
+				},
+				{
+					"name": "replacement_effect",
+					"subject": "interrupted_event",
+					"replacements": {
+						"additional_tags": [
+							"overkill"
+						]
+					}
+				},
+				{
+					"name": "move_card_to_container",
+					"dest_container": "removed_from_game",
+					"subject": "self",
+					"_comments": "Remove this card from the game and the campaign pool (the campaign records it at the end of the scenario)"
+				}
+			]
+		},
+		"_comments": "as Full Blast (Cyclops)"
 	},
 	"Defensive Energy": {
 		"resource": {
@@ -1003,7 +1159,65 @@
 		}
 	},
 	"Determined Defense": {
-		"TODO": "campaign mode not supported"
+		"interrupt_defender_chosen": {
+			"trigger": "my_hero",
+			"is_optional_board": true,
+			"board": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"hero_interrupt"
+					]
+				},
+				{
+					"name": "set_defender",
+					"is_cost": true,
+					"subject": "my_hero"
+				},
+				{
+					"name": "pay_cost",
+					"cost": {
+						"unc": 2
+					},
+					"is_cost": true
+				},
+				{
+					"name": "add_script",
+					"subject": "my_hero",
+					"end_condition": "enemy_activation_finished",
+					"script": {
+						"interrupt_receive_damage": {
+							"event_filters": {
+								"target": "self",
+								"tags": [
+									"attack"
+								]
+							},
+							"all": [
+								{
+									"name": "remove_threat",
+									"subject": "main_scheme",
+									"amount": "trigger_details_amount"
+								},
+								{
+									"name": "prevent",
+									"subject": "interrupted_event",
+									"amount": "all"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "move_card_to_container",
+					"dest_container": "removed_from_game",
+					"subject": "self",
+					"_comments": "Remove this card from the game and the campaign pool (the campaign records it at the end of the scenario)"
+				}
+			]
+		},
+		"_comments": "the attack's damage to you removes that much threat from the main scheme instead"
 	},
 	"Electric Shock": {
 		"reveal_alter_ego": {
@@ -1330,7 +1544,39 @@
 		}
 	},
 	"Ferocious Attack": {
-		"TODO": "campaign mode not supported"
+		"manual": {
+			"board": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"hero_action"
+					]
+				},
+				{
+					"name": "pay_cost",
+					"cost": {
+						"unc": 3
+					},
+					"is_cost": true
+				},
+				{
+					"name": "attack",
+					"amount": 6,
+					"subject": "an_enemy"
+				},
+				{
+					"name": "ready_card",
+					"subject": "my_hero"
+				},
+				{
+					"name": "move_card_to_container",
+					"dest_container": "removed_from_game",
+					"subject": "self",
+					"_comments": "Remove this card from the game and the campaign pool (the campaign records it at the end of the scenario)"
+				}
+			]
+		}
 	},
 	"Find the Prisoners": {
 		"_comments": "Mutant Genesis campaign side scheme (Master Mold). Its other side: Rescue Captives (the facedown allies stay under it, Board.swap_card)",
@@ -1457,7 +1703,52 @@
 		}
 	},
 	"Fortitude": {
-		"TODO": "campaign mode not supported"
+		"resource": {
+			"filter_state_trigger": [
+				{
+					"filter_properties": {
+						"type_code": "event"
+					},
+					"filter_properties2": {
+						"trait_tactic": 1
+					}
+				},
+				{
+					"filter_properties": {
+						"type_code": "event"
+					},
+					"filter_properties2": {
+						"trait_thwart": 1
+					}
+				}
+			],
+			"board": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"hero_resource"
+					]
+				},
+				{
+					"name": "add_resource",
+					"amount": 2,
+					"resource_name": "wild"
+				},
+				{
+					"name": "mod_tokens",
+					"token_name": "stunned",
+					"modification": 1,
+					"subject": "an_enemy"
+				},
+				{
+					"name": "move_card_to_container",
+					"dest_container": "removed_from_game",
+					"subject": "self",
+					"_comments": "Remove this card from the game and the campaign pool (the campaign records it at the end of the scenario)"
+				}
+			]
+		}
 	},
 	"Frightened Police": {
 		"interrupt_card_dies": {
@@ -1625,7 +1916,50 @@
 		}
 	},
 	"Group Assault": {
-		"TODO": "campaign mode not supported"
+		"manual": {
+			"board": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"hero_action"
+					]
+				},
+				{
+					"name": "temporary_effect",
+					"end_condition": "phase_ended",
+					"subject": "my_hero",
+					"effect": {
+						"interrupt_pre_receive_damage": {
+							"event_filters": {
+								"tags": [
+									"consequential_attack"
+								]
+							},
+							"filter_state_trigger": [
+								{
+									"filter_group": "group_allies"
+								}
+							],
+							"all": [
+								{
+									"name": "prevent",
+									"subject": "interrupted_event",
+									"amount": "all"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "move_card_to_container",
+					"dest_container": "removed_from_game",
+					"subject": "self",
+					"_comments": "Remove this card from the game and the campaign pool (the campaign records it at the end of the scenario)"
+				}
+			]
+		},
+		"_comments": "consequential damage from attacking is tagged consequential_attack (ScriptingEngine.consequential_damage)"
 	},
 	"Hellfire Pawn": {
 		"_surge": {},
@@ -1639,7 +1973,47 @@
 		}
 	},
 	"Heroic Intervention": {
-		"TODO": "campaign mode not supported"
+		"manual": {
+			"board": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"hero_action"
+					]
+				},
+				{
+					"name": "pay_cost",
+					"cost": {
+						"unc": 3
+					},
+					"is_cost": true
+				},
+				{
+					"name": "thwart",
+					"amount": 1,
+					"subject": "boardseek",
+					"subject_count": "all",
+					"selection_count": 5,
+					"selection_type": "as_much_as_possible",
+					"selection_what_to_count": "remove_threat",
+					"needs_selection": true,
+					"filter_state_seek": "group_schemes"
+				},
+				{
+					"name": "mod_tokens",
+					"token_name": "tough",
+					"modification": 1,
+					"subject": "my_hero"
+				},
+				{
+					"name": "move_card_to_container",
+					"dest_container": "removed_from_game",
+					"subject": "self",
+					"_comments": "Remove this card from the game and the campaign pool (the campaign records it at the end of the scenario)"
+				}
+			]
+		}
 	},
 	"Homesick": {
 		"give_obligation": {
@@ -1885,7 +2259,60 @@
 		}
 	},
 	"Improvisation": {
-		"TODO": "campaign mode not supported"
+		"resource": {
+			"filter_state_trigger": [
+				{
+					"filter_properties": {
+						"type_code": "event"
+					},
+					"filter_properties2": {
+						"trait_attack": 1
+					}
+				},
+				{
+					"filter_properties": {
+						"type_code": "event"
+					},
+					"filter_properties2": {
+						"trait_tactic": 1
+					}
+				}
+			],
+			"board": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"hero_resource"
+					]
+				},
+				{
+					"name": "add_resource",
+					"amount": 2,
+					"resource_name": "wild"
+				},
+				{
+					"name": "ready_card",
+					"subject": "boardseek_and_choose",
+					"filter_state_seek": [
+						{
+							"filter_group": "group_allies_my_hero"
+						}
+					]
+				},
+				{
+					"name": "heal",
+					"amount": 2,
+					"subject": "previous"
+				},
+				{
+					"name": "move_card_to_container",
+					"dest_container": "removed_from_game",
+					"subject": "self",
+					"_comments": "Remove this card from the game and the campaign pool (the campaign records it at the end of the scenario)"
+				}
+			]
+		}
 	},
 	"Infiltration": {
 		"reveal": {
@@ -3232,7 +3659,51 @@
 		}
 	},
 	"Mentorship": {
-		"TODO": "campaign mode not supported"
+		"manual": {
+			"board": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"hero_action"
+					]
+				},
+				{
+					"name": "pay_cost",
+					"cost": {
+						"unc": 3
+					},
+					"is_cost": true
+				},
+				{
+					"name": "thwart",
+					"amount": 1,
+					"subject": "boardseek",
+					"subject_count": "all",
+					"selection_count": 5,
+					"selection_type": "as_much_as_possible",
+					"selection_what_to_count": "remove_threat",
+					"needs_selection": true,
+					"filter_state_seek": "group_schemes"
+				},
+				{
+					"name": "ready_card",
+					"subject": "boardseek",
+					"subject_count": "all",
+					"filter_state_seek": [
+						{
+							"filter_group": "group_allies_my_hero"
+						}
+					]
+				},
+				{
+					"name": "move_card_to_container",
+					"dest_container": "removed_from_game",
+					"subject": "self",
+					"_comments": "Remove this card from the game and the campaign pool (the campaign records it at the end of the scenario)"
+				}
+			]
+		}
 	},
 	"Metal Shards": {
 		"reveal": {
@@ -4869,7 +5340,7 @@
 				{
 					"name": "pay_cost",
 					"cost": {
-						"wild": 1
+						"unc": 1
 					},
 					"is_cost": true
 				},
@@ -4891,7 +5362,50 @@
 		}
 	},
 	"Rescue Operation": {
-		"TODO": "campaign mode not supported"
+		"manual": {
+			"board": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"hero_action"
+					]
+				},
+				{
+					"name": "temporary_effect",
+					"end_condition": "phase_ended",
+					"subject": "my_hero",
+					"effect": {
+						"interrupt_pre_receive_damage": {
+							"event_filters": {
+								"tags": [
+									"consequential_thwart"
+								]
+							},
+							"filter_state_trigger": [
+								{
+									"filter_group": "group_allies"
+								}
+							],
+							"all": [
+								{
+									"name": "prevent",
+									"subject": "interrupted_event",
+									"amount": "all"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "move_card_to_container",
+					"dest_container": "removed_from_game",
+					"subject": "self",
+					"_comments": "Remove this card from the game and the campaign pool (the campaign records it at the end of the scenario)"
+				}
+			]
+		},
+		"_comments": "consequential damage from thwarting is tagged consequential_thwart (ScriptingEngine.consequential_damage)"
 	},
 	"Rictor - Julio Richter": {
 		"attack_happened": {
@@ -5919,7 +6433,45 @@
 		}
 	},
 	"Shock and Awe": {
-		"TODO": "campaign mode not supported"
+		"manual": {
+			"board": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"hero_action"
+					]
+				},
+				{
+					"name": "pay_cost",
+					"cost": {
+						"unc": 3
+					},
+					"is_cost": true
+				},
+				{
+					"name": "attack",
+					"amount": 6,
+					"subject": "an_enemy"
+				},
+				{
+					"name": "ready_card",
+					"subject": "boardseek",
+					"subject_count": "all",
+					"filter_state_seek": [
+						{
+							"filter_group": "group_allies_my_hero"
+						}
+					]
+				},
+				{
+					"name": "move_card_to_container",
+					"dest_container": "removed_from_game",
+					"subject": "self",
+					"_comments": "Remove this card from the game and the campaign pool (the campaign records it at the end of the scenario)"
+				}
+			]
+		}
 	},
 	"Slammed": {
 		"reveal": {
@@ -6303,10 +6855,99 @@
 		"_comments": "Mutant Genesis campaign side scheme (Mansion Attack). Its other side: Reactive Defense, in the play area of the player who defeated it (the active player)"
 	},
 	"Surprise!": {
-		"TODO": "campaign mode not supported"
+		"thwart_happened": {
+			"display_section": "response",
+			"event_filters": {
+				"actual_source": "my_identity"
+			},
+			"is_optional_board": true,
+			"board": [
+				{
+					"name": "remove_threat",
+					"amount": 1,
+					"subject": "boardseek",
+					"subject_count": "all",
+					"selection_count": 3,
+					"selection_type": "as_much_as_possible",
+					"selection_what_to_count": "remove_threat",
+					"needs_selection": true,
+					"filter_state_seek": "group_schemes"
+				},
+				{
+					"name": "mod_tokens",
+					"token_name": "confused",
+					"modification": 1,
+					"subject": "an_enemy"
+				},
+				{
+					"name": "move_card_to_container",
+					"dest_container": "removed_from_game",
+					"subject": "self",
+					"_comments": "Remove this card from the game and the campaign pool (the campaign records it at the end of the scenario)"
+				}
+			]
+		},
+		"_comments": "as Superior Taste (Fear No Evil) for 'after you thwart', Torrential Rain (Storm) for 'from among schemes'"
 	},
 	"Swagger": {
-		"TODO": "campaign mode not supported"
+		"interrupt_defender_chosen": {
+			"trigger": "my_hero",
+			"is_optional_board": true,
+			"board": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"hero_interrupt"
+					]
+				},
+				{
+					"name": "set_defender",
+					"is_cost": true,
+					"subject": "my_hero"
+				},
+				{
+					"name": "temporary_effect",
+					"end_condition": "enemy_activation_finished",
+					"subject": "my_hero",
+					"effect": {
+						"alterants": {
+							"all": [
+								{
+									"filter_task": "get_property",
+									"filter_property_name": "defense",
+									"trigger": "my_hero",
+									"alteration": 3
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "add_script",
+					"subject": "my_hero",
+					"end_condition": "enemy_activation_finished",
+					"script": {
+						"basic_defense_happened": {
+							"trigger": "self",
+							"board": [
+								{
+									"name": "ready_card",
+									"subject": "self"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "move_card_to_container",
+					"dest_container": "removed_from_game",
+					"subject": "self",
+					"_comments": "Remove this card from the game and the campaign pool (the campaign records it at the end of the scenario)"
+				}
+			]
+		},
+		"_comments": "as Natural Agility (Gambit): +3 DEF for the defense; the hero readies once the basic defense happened (it exhausts to defend)"
 	},
 	"Targeted for Elimination": {
 		"card_moved_to_board": {
@@ -7606,7 +8247,52 @@
 		}
 	},
 	"War Cry": {
-		"TODO": "campaign mode not supported"
+		"resource": {
+			"filter_state_trigger": [
+				{
+					"filter_properties": {
+						"type_code": "event"
+					},
+					"filter_properties2": {
+						"trait_attack": 1
+					}
+				},
+				{
+					"filter_properties": {
+						"type_code": "event"
+					},
+					"filter_properties2": {
+						"trait_defense": 1
+					}
+				}
+			],
+			"board": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"hero_resource"
+					]
+				},
+				{
+					"name": "add_resource",
+					"amount": 2,
+					"resource_name": "wild"
+				},
+				{
+					"name": "mod_tokens",
+					"token_name": "tough",
+					"modification": 1,
+					"subject": "my_hero"
+				},
+				{
+					"name": "move_card_to_container",
+					"dest_container": "removed_from_game",
+					"subject": "self",
+					"_comments": "Remove this card from the game and the campaign pool (the campaign records it at the end of the scenario)"
+				}
+			]
+		}
 	},
 	"Warn the Others": {
 		"card_moved_to_board": {

@@ -112,6 +112,33 @@ static func _resolve_setup_values(state, value, hero_id: int, context := {}):
 				if value.has("campaign_cards"):
 					return ids
 				return ids[0] if ids else ""
+			#{"campaign_choice": key, "player"}: a player's choice of the log
+			#(Mutant Genesis: their role), as text
+			if value.has("campaign_choice"):
+				var player = int(value.get("player", hero_id - 1 if hero_id else -1))
+				var choice = state.get_value(str(value["campaign_choice"]), player) if state else ""
+				return str(choice) if choice != null else ""
+			#{"campaign_choice_map": key, "map": {choice: [cards]},
+			#"exclude_key": group card list, "owner_hero_id": true}: the cards
+			#of a player's choice (the role upgrades of their role), without
+			#those in the list (removed from the campaign), owned by the player
+			if value.has("campaign_choice_map"):
+				var player = int(value.get("player", hero_id - 1 if hero_id else -1))
+				var choice = state.get_value(str(value["campaign_choice_map"]), player) if state else ""
+				var cards = value.get("map", {}).get(str(choice), [])
+				var excluded = state.get_value(str(value.get("exclude_key", ""))) if state and value.get("exclude_key") else []
+				if typeof(excluded) != TYPE_ARRAY:
+					excluded = []
+				var result = []
+				for card in cards:
+					var card_id = cfc.get_corrected_card_id(str(card))
+					if !card_id or card_id in excluded:
+						continue
+					if value.get("owner_hero_id", false) and hero_id:
+						result.append({"card": card_id, "owner_hero_id": hero_id})
+					else:
+						result.append(card_id)
+				return result
 			if value.has("campaign_value"):
 				var player = int(value.get("player", hero_id - 1 if hero_id else -1))
 				var number = state.get_int_value(str(value["campaign_value"]), player) if state else 0
@@ -293,7 +320,14 @@ static func _change_line(definition: Dictionary, key: String, old_value, new_val
 			return line
 	if new_value == null:
 		return ""
-	return label + ": " + str(new_value)
+	return label + ": " + choice_text(definition, new_value)
+
+#a "choice" value as its label ("options": {value: label}), else as is
+static func choice_text(definition: Dictionary, value) -> String:
+	var options = definition.get("options", {})
+	if typeof(options) == TYPE_DICTIONARY and options.has(str(value)):
+		return str(options[str(value)])
+	return str(value)
 
 #a "track" of the log (Sinister Motives' reputation track): its nodes are
 #marked from the top, the boxes ("milestones": {"node", "side": "left"|

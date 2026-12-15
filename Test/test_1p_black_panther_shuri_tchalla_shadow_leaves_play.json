@@ -1,0 +1,293 @@
+{
+	"_comments": "T'Challa's Shadow (Shuri's obligation) leaves play: Black Panther attacks, its last doubt counter is removed, it goes to the victory display (Victory 0). Its cost increase ends: Queen Ramonda (cost 1) is paid with a single cart. Bug: its alterant was active in every zone (\"all\"), the victory display is one of the zones where alterants apply: the costs stayed increased",
+	"test_conditions": {
+		"bug_type": "card_json"
+	},
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "black Panther #51001a"
+				}
+			}
+		],
+		"board": {
+			"discard_villain": [],
+			"deck_villain": [
+				{
+					"card": "Sway the Masses #60109",
+					"owner_hero_id": 0
+				}
+			],
+			"villain_misc": [],
+			"victory_display": [],
+			"set_aside": [
+				{
+					"card": "Black Panther #51001a",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Redemption #51036",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Klaw #51032",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Manipulated M.U.S.I.C. #51033",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "M.U.S.I.C. #51034",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "The Scream #51035",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "The Scream #51035",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Purple Man - 2 #60098",
+					"owner_hero_id": 0
+				}
+			],
+			"removed_from_game": [
+				{
+					"card": "The Raft Breakout - 1A #60142a",
+					"owner_hero_id": 0,
+					"script_variables": {
+						"my_stored_integer": 36
+					}
+				}
+			],
+			"deck1": [
+				{
+					"card": "Vibranium #51006",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Panther Claws #51011",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Kimoyo Beads #51010",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Sonic Rifle #51020",
+					"owner_hero_id": 1
+				}
+			],
+			"misc_encounter1": [],
+			"identity1": [
+				{
+					"card": "Black Panther #51001a",
+					"owner_hero_id": 1,
+					"tokens": {
+						"_inventor": 1,
+						"__can_change_form": 1
+					}
+				}
+			],
+			"villain": [
+				{
+					"card": "Purple Man - 1 #60097",
+					"owner_hero_id": 0
+				}
+			],
+			"schemes": [
+				{
+					"card": "The Raft Breakout - 1B #60142b",
+					"owner_hero_id": 0,
+					"tokens": {
+						"threat": 4
+					}
+				}
+			],
+			"enemies1": [],
+			"allies1": [],
+			"upgrade_support1": [],
+			"hand1": [
+				{
+					"card": "Queen Ramonda #51008",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Sonic Rifle",
+					"owner_hero_id": 1
+				}
+			],
+			"others": [
+				{
+					"card": "T'Challa's Shadow #51031",
+					"owner_hero_id": 1,
+					"host": "51001a",
+					"tokens": {
+						"doubt": 1
+					}
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "activate",
+			"value": "Black Panther #51001a"
+		},
+		{
+			"type": "choose",
+			"value": "attack"
+		},
+		{
+			"type": "target",
+			"value": "Purple Man - 1 #60097"
+		},
+		{
+			"type": "other",
+			"value": "wait_a_bit"
+		},
+		{
+			"type": "play",
+			"value": "Queen Ramonda #51008"
+		},
+		{
+			"type": "other",
+			"value": "wait_a_bit"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "black Panther #51001a"
+				}
+			}
+		],
+		"board": {
+			"discard_villain": [],
+			"deck_villain": [
+				{
+					"card": "Sway the Masses #60109",
+					"owner_hero_id": 0
+				}
+			],
+			"villain_misc": [],
+			"victory_display": [
+				{
+					"card": "T'Challa's Shadow #51031"
+				}
+			],
+			"set_aside": [
+				{
+					"card": "Black Panther #51001a",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Redemption #51036",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Klaw #51032",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Manipulated M.U.S.I.C. #51033",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "M.U.S.I.C. #51034",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "The Scream #51035",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "The Scream #51035",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Purple Man - 2 #60098",
+					"owner_hero_id": 0
+				}
+			],
+			"removed_from_game": [
+				{
+					"card": "The Raft Breakout - 1A #60142a",
+					"owner_hero_id": 0,
+					"script_variables": {
+						"my_stored_integer": 36
+					}
+				}
+			],
+			"deck1": [
+				{
+					"card": "Vibranium #51006",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Panther Claws #51011",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Kimoyo Beads #51010",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Sonic Rifle #51020",
+					"owner_hero_id": 1
+				}
+			],
+			"misc_encounter1": [],
+			"identity1": [
+				{
+					"card": "Black Panther #51001a",
+					"owner_hero_id": 1,
+					"tokens": {
+						"_inventor": 1,
+						"__can_change_form": 1
+					}
+				}
+			],
+			"villain": [
+				{
+					"card": "Purple Man - 1 #60097",
+					"owner_hero_id": 0,
+					"tokens": {
+						"damage": 1
+					}
+				}
+			],
+			"schemes": [
+				{
+					"card": "The Raft Breakout - 1B #60142b",
+					"owner_hero_id": 0,
+					"tokens": {
+						"threat": 4
+					}
+				}
+			],
+			"enemies1": [],
+			"allies1": [],
+			"upgrade_support1": [
+				{
+					"card": "Queen Ramonda #51008",
+					"owner_hero_id": 1
+				}
+			],
+			"hand1": [],
+			"discard1": [
+				{
+					"card": "Sonic Rifle",
+					"owner_hero_id": 1
+				}
+			]
+		}
+	}
+}

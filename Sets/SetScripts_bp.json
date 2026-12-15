@@ -1357,7 +1357,7 @@
 			]
 		},
 		"alterants": {
-			"all": [
+			"board": [
 				{
 					"filter_task": "get_property",
 					"filter_property_name": "cost",
@@ -1426,7 +1426,7 @@
 				}
 			]
 		},
-		"_comments": "Uses without the uses macro: the macro discards the card at 0 counters, Victory 0 sends it to the victory display"
+		"_comments": "Uses without the uses macro: the macro discards the card at 0 counters, Victory 0 sends it to the victory display. Alterants only on the board: the victory display is a zone where alterants apply (ALTERANTS_ALLOWED_PILES)"
 	},
 	"Klaw": {
 		"interrupt_enemy_attack": {

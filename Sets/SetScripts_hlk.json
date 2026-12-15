@@ -141,12 +141,7 @@
 					{
 						"name": "nop",
 						"is_cost": true,
-						"subject": "target",
-						"filter_state_subject": [
-							{
-								"filter_group": "group_schemes"
-							}
-						]
+						"subject": "a_scheme"
 					},
 					{
 						"name": "move_token_to",
@@ -162,6 +157,15 @@
 						"is_cost": true,
 						"tags": [
 							"action_ability"
+						],
+						"constraints": [
+							{
+								"func_name": "count_tokens",
+								"func_params": {
+									"subject": "self",
+									"token_name": "threat"
+								}
+							}
 						]
 					},
 					{
@@ -176,13 +180,8 @@
 							"token_name": "threat"
 						},
 						"subject": "target",
-						"filter_state_subject": [
-							{
-								"filter_properties": {
-									"type_code": "minion"
-								}
-							}
-						]
+						"needs_subject": true,
+						"filter_state_subject": "minion"
 					},
 					{
 						"name": "discard",

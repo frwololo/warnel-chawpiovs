@@ -434,6 +434,11 @@ func _local_find_subjects(stored_integer := 0, run_type:int = CFInt.RunType.NORM
 	var interaction_authorized = interaction_authority.interaction_authorized()
 	
 	var backup_definition = self.script_definition
+	#a lookup with overrides (get_param_subject, retrieve_subjects...) only
+	#returns cards: it leaves this task's validity as it was. Midtown
+	#Manhattan's indirect damage (subject: current_hero_target) was invalid
+	#once the replacement looked its subject up, and was then skipped
+	var backup_is_valid = is_valid
 	if overrides:
 		self.script_definition = overrides
 #	for key in overrides:
@@ -506,6 +511,7 @@ func _local_find_subjects(stored_integer := 0, run_type:int = CFInt.RunType.NORM
 				cfc.remove_ongoing_process(self, "_local_find_subjects")
 				if overrides:
 					self.script_definition = backup_definition
+					is_valid = backup_is_valid
 				return []
 			var c = null
 			if (run_type == CFInt.RunType.BACKGROUND_COST_CHECK):
@@ -568,6 +574,7 @@ func _local_find_subjects(stored_integer := 0, run_type:int = CFInt.RunType.NORM
 			cfc.remove_ongoing_process(self, "_local_find_subjects")
 			if overrides:
 				self.script_definition = backup_definition
+				is_valid = backup_is_valid
 			return []	
 		if get_property(SP.KEY_SELECTION_IGNORE_SELF):
 			subjects_array.erase(owner)
@@ -629,7 +636,8 @@ func _local_find_subjects(stored_integer := 0, run_type:int = CFInt.RunType.NORM
 			subjects_array.erase(c)
 		
 	if overrides:
-		self.script_definition = backup_definition			
+		self.script_definition = backup_definition
+		is_valid = backup_is_valid			
 	cfc.remove_ongoing_process(self, "_local_find_subjects")
 	return(subjects_array)
 

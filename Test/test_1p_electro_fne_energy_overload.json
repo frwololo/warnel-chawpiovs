@@ -325,7 +325,7 @@
 			"allies1": [
 				{
 					"card": "Shop Proprietor",
-					"owner_hero_id": 0,
+					"owner_hero_id": 1,
 					"tokens": {
 						"stunned": 1
 					}

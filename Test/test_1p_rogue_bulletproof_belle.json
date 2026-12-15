@@ -285,7 +285,7 @@
 			"upgrade_support1": [
 				{
 					"card": "Robbie Robertson #60156",
-					"owner_hero_id": 0,
+					"owner_hero_id": 1,
 					"tokens": {
 						"stamina": 3
 					},

@@ -79,7 +79,7 @@
 			"allies1": [
 				{
 					"card": "32172b",
-					"owner_hero_id": 0,
+					"owner_hero_id": 1,
 					"_comments": "Magneto - Erik Lehnsherr",
 				}
 			],
@@ -197,7 +197,7 @@
 			"allies1": [
 				{
 					"card": "32172b",
-					"owner_hero_id": 0,
+					"owner_hero_id": 1,
 					"_comments": "Magneto - Erik Lehnsherr",
 				}
 			],

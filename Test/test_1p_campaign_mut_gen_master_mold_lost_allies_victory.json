@@ -1,0 +1,123 @@
+{
+	"_comments": "Campaign (Mutant Genesis): winning Master Mold with an ally still facedown under Rescue Captives (Agent Coulson, placed by Find the Prisoners): it is recorded as left captive (removed from the campaign). Bug: a facedown card has no properties, the type_code ally filter never matched it",
+	"init_campaign": {
+		"campaign_id": "mut_gen",
+		"current_node": "master_mold"
+	},
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "She-Hulk"
+				}
+			}
+		],
+		"board": {
+			"deck1": [
+				{
+					"card": "Energy"
+				}
+			],
+			"identity1": [
+				{
+					"card": "She-Hulk"
+				}
+			],
+			"upgrade_support1": [],
+			"enemies1": [],
+			"allies1": [],
+			"hand1": [
+				{
+					"card": "Strength"
+				}
+			],
+			"villain": [
+				{
+					"card": "Master Mold - 2 #32110",
+					"tokens": {
+						"damage": 13,
+						"tough": 0
+					}
+				}
+			],
+			"schemes": [
+				{
+					"card": "The Sentinel Factory - 1B"
+				},
+				{
+					"card": "Rescue Captives #32173b",
+					"tokens": {
+						"threat": 2
+					}
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Hydra Regular"
+				},
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Advance"
+				}
+			],
+			"discard_villain": [],
+			"others": [
+				{
+					"card": "Agent Coulson",
+					"owner_hero_id": 1,
+					"host": "Rescue Captives",
+					"inactive_attachment": true,
+					"facedown": true
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "activate",
+			"value": "She-Hulk"
+		},
+		{
+			"type": "choose",
+			"value": "Attack"
+		},
+		{
+			"type": "target",
+			"value": "Master Mold"
+		},
+		{
+			"type": "others",
+			"value": "wait_a_bit"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "She-Hulk"
+				}
+			}
+		],
+		"board": {
+			"identity1": [
+				{
+					"card": "She-Hulk",
+					"tokens": {
+						"victory": 1
+					}
+				}
+			]
+		}
+	},
+	"end_campaign": {
+		"group": {
+			"lost_allies": [
+				"Agent Coulson"
+			]
+		}
+	}
+}

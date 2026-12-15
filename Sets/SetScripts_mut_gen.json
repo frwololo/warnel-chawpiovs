@@ -5344,9 +5344,10 @@
 		}
 	},
 	"Rescue Captives": {
-		"_comments": "Response (any player): after you defeat a Sentinel minion, spend 1 resource of any type -> put a facedown ally under this card into play under your control",
-		"minion_died": {
+		"_comments": "Response (any player): after you defeat a Sentinel minion, spend 1 resource of any type -> put a facedown ally under this card into play under your control. Any player's card defeating the minion (basic attack, event, Electrostatic Armor...): filter_source_controlled_by any_hero. Only allies are under it, facedown (no properties while facedown): no type filter",
+		"response_minion_died": {
 			"display_section": "response",
+			"filter_source_controlled_by": "any_hero",
 			"filter_state_trigger": [
 				{
 					"filter_properties": {
@@ -5369,10 +5370,7 @@
 					"subject": "boardseek_and_choose",
 					"filter_state_seek": [
 						{
-							"filter_is_hosted_by": "self",
-							"filter_properties": {
-								"type_code": "ally"
-							}
+							"filter_is_hosted_by": "self"
 						}
 					],
 					"grid_name": "allies_active_player",
@@ -5982,9 +5980,9 @@
 						}
 					],
 					"tags": [
-						"skip_attach_rule"
+						"disable_move_signals"
 					],
-					"_comments": "skip_attach_rule in tags prevents the attachment from moving somewhere else as it comes into play"
+					"_comments": "disable_move_signals: the attachment's own attach rule (Stun Beam, Energy Barrier: self_moved_to_board, which skip_attach_rule doesn't cover) doesn't run, it stays on this minion"
 				}
 			]
 		},
@@ -6143,9 +6141,9 @@
 						}
 					],
 					"tags": [
-						"skip_attach_rule"
+						"disable_move_signals"
 					],
-					"_comments": "skip_attach_rule in tags prevents the attachment from moving somewhere else as it comes into play"
+					"_comments": "disable_move_signals: the attachment's own attach rule (Stun Beam, Energy Barrier: self_moved_to_board, which skip_attach_rule doesn't cover) doesn't run, it stays on this minion"
 				}
 			]
 		}

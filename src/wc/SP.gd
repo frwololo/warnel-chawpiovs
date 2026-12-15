@@ -300,6 +300,10 @@ static func check_source_controlled_by_filter(_trigger_card, owner_card, trigger
 			if controller_hero_id == owner_card.get_controller_hero_id():
 				return true
 			return false
+		#any player's card (an encounter card's ability any player may
+		#trigger: Rescue Captives "after you defeat a Sentinel minion")
+		"any_hero":
+			return source.get_controller_hero_id() > 0
 		_: #not implemented
 			pass
 	return false

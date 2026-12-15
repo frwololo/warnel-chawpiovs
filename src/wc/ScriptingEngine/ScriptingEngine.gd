@@ -325,6 +325,15 @@ func move_card_to_board(script: ScriptTask) -> int:
 			card.set_is_boost(false)
 			card._clear_attachment_status()
 			script.script_definition[SP.KEY_TAGS] = ["force_emit_card_moved_signal"] +  script.get_property(SP.KEY_TAGS)
+		elif card.is_inactive_attachment():
+			#a card tucked under another one, put into play (a facedown Captive
+			#ally under Rescue Captives): it leaves its host and is turned
+			#faceup (a move from the board to the board doesn't do it)
+			card.set_is_inactive_attachment(false)
+			card._clear_attachment_status()
+			if !card.is_faceup and !("facedown" in script.get_property(SP.KEY_TAGS, [])):
+				card.set_is_faceup(true)
+			script.script_definition[SP.KEY_TAGS] = ["force_emit_card_moved_signal"] +  script.get_property(SP.KEY_TAGS)
 
 		var set_properties =  script.get_property("set_properties", {})	
 		if card.is_card_type("villain"):

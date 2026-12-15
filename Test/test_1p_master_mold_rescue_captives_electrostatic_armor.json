@@ -1,0 +1,231 @@
+{
+	"_comments": "Rescue Captives (Mutant Genesis campaign side scheme, Master Mold): \"Response: After you defeat a Sentinel minion, spend 1 resource of any type -> choose a facedown ally under this card and put it into play under your control.\" Master Mold is stunned (no attack, Hard to Keep Down then heals its 4 damage); Sentinel Mark II (1 health left) attacks Spider-Man, who defends and responds with Electrostatic Armor (1 damage to the attacker): the minion is defeated by Spider-Man's card, Rescue Captives is offered, paid with Aunt May: Agent Coulson (facedown under it) comes into play under Spider-Man's control. Bugs: the response wasn't offered (the facedown ally has no properties: the type_code ally filter never matched; the source filter), the tucked card wasn't detached nor turned faceup",
+	"test_conditions": {
+		"bug_type": "card_json",
+		"ignore_order": [
+			"discard_villain"
+		]
+	},
+	"init": {
+		"phase": "VILLAIN_ACTIVATES",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Spider-Man"
+				}
+			}
+		],
+		"board": {
+			"deck_villain": [
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Hard to Keep Down #01104"
+				}
+			],
+			"villain_misc": [],
+			"victory_display": [],
+			"deck1": [
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				}
+			],
+			"identity1": [
+				{
+					"card": "Spider-Man #01001a"
+				}
+			],
+			"upgrade_support1": [
+				{
+					"card": "Electrostatic Armor #10031"
+				}
+			],
+			"villain": [
+				{
+					"card": "Master Mold - 1",
+					"tokens": {
+						"damage": 4
+					}
+				}
+			],
+			"schemes": [
+				{
+					"card": "The Sentinel Factory - 1B",
+					"tokens": {
+						"threat": 1
+					}
+				},
+				{
+					"card": "Rescue Captives #32173b",
+					"tokens": {
+						"threat": 2
+					}
+				}
+			],
+			"enemies1": [
+				{
+					"card": "Sentinel Mark II #32101",
+					"tokens": {
+						"damage": 1
+					}
+				}
+			],
+			"allies1": [],
+			"hand1": [
+				{
+					"card": "Aunt May"
+				}
+			],
+			"discard1": [],
+			"discard_villain": [],
+			"others": [
+				{
+					"card": "Agent Coulson",
+					"owner_hero_id": 1,
+					"host": "Rescue Captives",
+					"inactive_attachment": true,
+					"facedown": true
+				},
+				{
+					"card": "Webbed-Up #01009",
+					"host": "Master Mold - 1"
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "select",
+			"value": [
+				"Spider-Man"
+			],
+			"_comments": "Spider-Man defends Sentinel Mark II's attack"
+		},
+		{
+			"type": "other",
+			"value": "wait_for_interrupt",
+			"_comments": "Electrostatic Armor: after you defend"
+		},
+		{
+			"type": "activate",
+			"value": "Electrostatic Armor"
+		},
+		{
+			"type": "other",
+			"value": "wait_for_interrupt",
+			"_comments": "Sentinel Mark II is defeated: Rescue Captives"
+		},
+		{
+			"type": "activate",
+			"value": "Rescue Captives"
+		},
+		{
+			"type": "other",
+			"value": "wait_a_bit",
+		},		
+		{
+			"type": "choose",
+			"value": "No",
+			"_comments": "don't activate Agent coulson's ability"
+		},
+		{
+			"type": "other",
+			"value": "wait_for_player_turn"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Spider-Man"
+				}
+			}
+		],
+		"board": {
+			"deck_villain": [
+				{
+					"card": "Hydra Mercenary"
+				}
+			],
+			"villain_misc": [],
+			"victory_display": [],
+			"deck1": [
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				}
+			],
+			"identity1": [
+				{
+					"card": "Spider-Man #01001a"
+				}
+			],
+			"upgrade_support1": [
+				{
+					"card": "Electrostatic Armor #10031"
+				}
+			],
+			"villain": [
+				{
+					"card": "Master Mold - 1"
+				}
+			],
+			"schemes": [
+				{
+					"card": "The Sentinel Factory - 1B"
+				},
+				{
+					"card": "Rescue Captives #32173b"
+				}
+			],
+			"enemies1": [],
+			"allies1": [
+				{
+					"card": "Agent Coulson"
+				}
+			],
+			"hand1": [],
+			"discard1": [
+				{
+					"card": "Webbed-Up #01009"
+				},
+				{
+					"card": "Aunt May"
+				}
+			],
+			"discard_villain": [
+				{
+					"card": "Sentinel Mark II #32101"
+				},
+				{
+					"card": "Hard to Keep Down #01104"
+				}
+			]
+		}
+	}
+}

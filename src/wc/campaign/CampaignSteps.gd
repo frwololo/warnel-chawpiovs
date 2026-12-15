@@ -888,17 +888,31 @@ static func _collect_cards(definition: Dictionary, per_player: bool, team_size: 
 			group_result.append(card)
 	return result if per_player else group_result
 
-#every "filter_properties*" entry must match (SP.check_properties)
+#every "filter_properties*" entry must match (SP.check_properties). A card
+#facedown on the board has no properties while facedown (a Captive ally
+#under Rescue Captives): its printed ones are checked
 static func _matches_filters(card, definition: Dictionary) -> bool:
+	var hidden = card.get("_hidden_properties")
+	var visible_properties = null
+	if hidden and typeof(hidden) == TYPE_DICTIONARY:
+		visible_properties = card.properties
+		card.properties = hidden
+	var result = true
 	for key in definition:
 		if !str(key).begins_with("filter_properties"):
 			continue
 		var filters = definition[key]
 		if typeof(filters) != TYPE_DICTIONARY:
 			continue
+		if visible_properties != null:
+			filters = filters.duplicate()
+			filters["use_printed_property"] = true
 		if !SP.check_properties(card, filters):
-			return false
-	return true
+			result = false
+			break
+	if visible_properties != null:
+		card.properties = visible_properties
+	return result
 
 #
 # The steps between two scenarios (reward screens)

@@ -1,0 +1,176 @@
+{
+	"_comments": "Sentinel Mark VIII: \"Forced Response: After this minion engages you, attach the topmost Sentinel attachment from the discard pile to this minion.\" Sentinel Mark IV is already engaged: Stun Beam goes on Sentinel Mark VIII, no choice (bug: Stun Beam's own attach rule ran and asked which Sentinel minion to attach to)",
+	"test_conditions": {
+		"bug_type": "card_json"
+	},
+	"init": {
+		"phase": "VILLAIN_DEAL_ENCOUNTER",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Shadowcat"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Master Mold - 1",
+					"tokens": {
+						"damage": 1
+					}
+				}
+			],
+			"schemes": [
+				{
+					"card": "The Sentinel Factory - 1B",
+					"tokens": {
+						"threat": 1
+					}
+				}
+			],
+			"villain_misc": [],
+			"victory_display": [],
+			"deck1": [
+				{
+					"card": "01090",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "32051",
+					"owner_hero_id": 1
+				}
+			],
+			"identity1": [
+				{
+					"card": "Shadowcat #32030a",
+					"tokens": {
+						"damage": 3
+					}
+				}
+			],
+			"upgrade_support1": [
+				{
+					"card": "Solid #32031a"
+				}
+			],
+			"hand1": [
+				{
+					"card": "Quick Shift"
+				}
+			],
+			"set_aside": [
+				{
+					"card": "Phased #32031b"
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Sentinel Mark VIII #32114"
+				}
+			],
+			"discard_villain": [
+				{
+					"card": "Stun Beam #32116"
+				}
+			],
+			"enemies1": [
+				{
+					"card": "Sentinel Mark IV #32093"
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "other",
+			"value": "wait_for_player_turn"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Shadowcat"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Master Mold - 1",
+					"tokens": {
+						"damage": 1
+					}
+				}
+			],
+			"schemes": [
+				{
+					"card": "The Sentinel Factory - 1B",
+					"tokens": {
+						"threat": 1
+					}
+				}
+			],
+			"villain_misc": [],
+			"victory_display": [],
+			"deck1": [
+				{
+					"card": "01090",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "32051",
+					"owner_hero_id": 1
+				}
+			],
+			"identity1": [
+				{
+					"card": "Shadowcat #32030a",
+					"tokens": {
+						"damage": 3
+					}
+				}
+			],
+			"upgrade_support1": [
+				{
+					"card": "Solid #32031a"
+				}
+			],
+			"hand1": [
+				{
+					"card": "Quick Shift"
+				}
+			],
+			"set_aside": [
+				{
+					"card": "Phased #32031b"
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Hydra Mercenary"
+				}
+			],
+			"discard_villain": [],
+			"enemies1": [
+				{
+					"card": "Sentinel Mark IV #32093"
+				},
+				{
+					"card": "Sentinel Mark VIII #32114"
+				}
+			],
+			"others": [
+				{
+					"card": "Stun Beam #32116",
+					"host": "Sentinel Mark VIII"
+				}
+			]
+		}
+	}
+}

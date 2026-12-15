@@ -105,22 +105,25 @@ func setup_parallel_run(count: int, test_filters: Array) -> void:
 	shard_index = 0
 	shard_count = parallel
 
-#parallel run: tile the instances' windows on the current screen, 2x2,
-#each a quarter of the screen (960x540 on a 1920x1080 screen):
-#slice 0 (main instance) top left, 1 top right, 2 bottom left,
-#3 bottom right. More than 4 instances wrap around
+#parallel run: tile the instances' windows on the current screen in a grid
+#sized by the number of instances, as square as possible (1 to 4: 2x2,
+#960x540 each on a 1920x1080 screen; 5 or 6: 3x2; 7 to 9: 3x3, 640x360;
+#10 to 16: 4x4...). Slice 0 (main instance) top left, then left to right,
+#top to bottom
 func apply_window_layout() -> void:
 	if !is_sharded():
 		return
 	var screen = OS.current_screen
 	var origin = OS.get_screen_position(screen)
-	var cell = OS.get_screen_size(screen) / 2
-	var slot = shard_index % 4
+	var count = int(max(1, shard_count))
+	var columns = int(max(2, ceil(sqrt(count))))
+	var rows = int(max(2, ceil(float(count) / columns)))
+	var cell = OS.get_screen_size(screen) / Vector2(columns, rows)
 	OS.window_fullscreen = false
 	OS.window_maximized = false
 	OS.window_size = cell
 	# warning-ignore:integer_division
-	OS.window_position = origin + Vector2((slot % 2) * cell.x, (slot / 2) * cell.y)
+	OS.window_position = origin + Vector2((shard_index % columns) * cell.x, (shard_index / columns) * cell.y)
 
 #true for an instance started by the coordinator (or by hand) for slice >= 1
 func is_worker() -> bool:

@@ -31,6 +31,7 @@ Generally Speaking this tries to perfectly mimic the rules of the orginal board 
 * Unlike Marvel Champions, Warnel Chawpiovs allows heroes to play their turn in parallel. This is particularly obvious in Multiplayer mode. Because this is a video game, it felt important to me to minimize friction on that aspect, and allow clients to play simultaneously. If you'd rather follow the actual rules and play your turns in order, nothing prevents you from coordinating with your fellow players ;)
 * In Warnel Chawpiovs, minions attack in the order in which they appeared on the board, instead of letting the players choose the order. This is mostly a design decision for gameplay speed.
 * When asked to do something with the "lowest" or "highest" (e.g. discard the lowest cost upgrade you control), the game will generally arbitrarily choose for you if multiple cards match the definition
+* If a hero/alter-ego dies, this is a defeat. (Ultimately I plan to fix this)
 
 Other than that, scroll below for known limitations of the game
 
@@ -43,7 +44,7 @@ As of December 2026, this simulator supports *all* official cards from the game,
 ### Unsupported content
 * Campaign mode is not supported
 * The PvP mode introduced in Civil War is not supported
-* unsupported hero packs and expansions:
+* **unsupported** hero packs and expansions:
   * Cycle 1:
     * The Wrecking Crew
   * Cycle 2: 

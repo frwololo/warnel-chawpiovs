@@ -1,0 +1,111 @@
+{
+	"_comments": "Campaign (Mutant Genesis) setup of Mansion Attack, with Find the Prisoners defeated, Jubilee rescued and Nimrod recorded: Nimrod is shuffled into the encounter deck, Jubilee enters play, the player (Brawler) puts a random Brawler role upgrade into play (4 stay set aside), Surprise Attack is revealed",
+	"init_campaign": {
+		"campaign_id": "mut_gen",
+		"current_node": "mansion_attack",
+		"players": [
+			{
+				"hero_id": "She-Hulk",
+				"values": {
+					"role": "brawler"
+				}
+			}
+		],
+		"group": {
+			"future_past": [
+				"Nimrod"
+			],
+			"find_the_prisoners_defeated": true,
+			"jubilee": true
+		}
+	},
+	"init": {
+		"phase": "GAME_NOT_STARTED",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "She-Hulk"
+				}
+			}
+		]
+	},
+	"actions": [
+		{
+			"type": "other",
+			"value": "wait_a_lot"
+		},
+		{
+			"type": "select",
+			"value": "cancel",
+			"_comments": "No mulligan"
+		},
+		{
+			"type": "other",
+			"value": "wait_a_bit"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"board": {
+			"schemes": [
+				{
+					"card": "The Courtyard - 2B"
+				},
+				{
+					"card": "Surprise Attack #32174a"
+				}				
+			],		
+			"allies1": [
+				{
+					"card": "Jubilee #32088b"
+				}
+			]
+		}
+	},
+	"additional_checks": [
+		{
+			"func_name": "count_cards==1",
+			"func_params": {
+				"subject": "tutor",
+				"subject_count": "all",
+				"src_container": "deck_villain",
+				"filter_state_tutor": [
+					{
+						"filter_properties": {
+							"code": "32166"
+						}
+					}
+				]
+			}
+		},
+		{
+			"func_name": "count_cards==1",
+			"func_params": {
+				"subject": "boardseek",
+				"subject_count": "all",
+				"filter_state_seek": [
+					{
+						"filter_properties": {
+							"card_set_code": "brawler"
+						}
+					}
+				]
+			}
+		},
+		{
+			"func_name": "count_cards==4",
+			"func_params": {
+				"subject": "tutor",
+				"subject_count": "all",
+				"src_container": "set_aside",
+				"filter_state_tutor": [
+					{
+						"filter_properties": {
+							"card_set_code": "brawler"
+						}
+					}
+				]
+			}
+		}
+	]
+}

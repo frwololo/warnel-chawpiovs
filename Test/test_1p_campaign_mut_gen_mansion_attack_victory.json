@@ -1,0 +1,146 @@
+{
+	"_comments": "Campaign (Mutant Genesis): winning Mansion Attack (Standard mode: 2 villains in the victory display; Blob is already there, She-Hulk defeats Avalanche) with Surprise Attack in the victory display, Jubilee and a role upgrade in play, Nimrod in the encounter deck: Surprise Attack defeated and Jubilee recorded, Nimrod recorded, the role upgrade removed from the campaign pool. The end board (victory points of the villain) is a guess: check the board diff",
+	"init_campaign": {
+		"campaign_id": "mut_gen",
+		"current_node": "mansion_attack",
+		"players": [
+			{
+				"hero_id": "She-Hulk",
+				"values": {
+					"role": "brawler"
+				}
+			}
+		]
+	},
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "She-Hulk"
+				}
+			}
+		],
+		"board": {
+			"deck1": [
+				{
+					"card": "Energy"
+				}
+			],
+			"identity1": [
+				{
+					"card": "She-Hulk"
+				}
+			],
+			"upgrade_support1": [
+				{
+					"card": "Coup de Grâce #32176"
+				}
+			],
+			"enemies1": [],
+			"allies1": [
+				{
+					"card": "32088b",
+					"owner_hero_id": 1
+				}
+			],
+			"hand1": [
+				{
+					"card": "Strength"
+				}
+			],
+			"villain": [
+				{
+					"card": "32121a",
+					"tokens": {
+						"damage": 14,
+						"tough": 0
+					}
+				}
+			],
+			"schemes": [
+				{
+					"card": "32126"
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Hydra Regular"
+				},
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Advance"
+				},
+				{
+					"card": "Nimrod"
+				}
+			],
+			"victory_display": [
+				{
+					"card": "32122a"
+				},
+				{
+					"card": "32174b"
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "activate",
+			"value": "She-Hulk"
+		},
+		{
+			"type": "choose",
+			"value": "Attack"
+		},
+		{
+			"type": "target",
+			"value": "Avalanche"
+		},
+		{
+			"type": "pass",
+			"value": 1,
+			"_comments": "ignore brawler update ability"
+		},		
+		{
+			"type": "others",
+			"value": "wait_a_bit"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "She-Hulk"
+				}
+			}
+		],
+		"board": {
+			"identity1": [
+				{
+					"card": "She-Hulk",
+					"tokens": {
+						"victory": 1
+					}
+				}
+			]
+		}
+	},
+	"end_campaign": {
+		"current_node": "magneto",
+		"group": {
+			"surprise_attack_defeated": true,
+			"jubilee": true,
+			"future_past": [
+				"Nimrod"
+			],
+			"used_role_upgrades": [
+				"32176"
+			]
+		}
+	}
+}

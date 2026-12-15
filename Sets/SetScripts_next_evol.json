@@ -3604,6 +3604,18 @@
 		},
 		"card_damaged": {
 			"trigger": "self",
+			"_comments": "only once: while the attack it makes resolves, this card is still attached and takes damage again (retaliate). That damage stays here, but does not make the enemy attack again",
+			"filter_state_self": [
+				{
+					"filter_tokens": [
+						{
+							"filter_token_name": "__clutter_attack",
+							"filter_count": 0,
+							"comparison": "eq"
+						}
+					]
+				}
+			],
 			"board": [
 				{
 					"name": "conditional_script",
@@ -3617,6 +3629,13 @@
 								}
 							},
 							"nested_tasks": [
+								{
+									"name": "mod_tokens",
+									"subject": "self",
+									"modification": 1,
+									"set_to_mod": true,
+									"token_name": "__clutter_attack"
+								},
 								{
 									"name": "i_attack",
 									"action_owner": "host",

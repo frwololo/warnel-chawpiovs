@@ -1,0 +1,201 @@
+{
+	"_comments": [
+		"Bug: Hidden in the Clutter (40106) keeps making the villain attack, as long as each attack hits a hero with retaliate",
+		"Hidden in the Clutter (2 damage) is attached to Blockbuster - A. Blockbuster attacks Hulkling (Armored Shape: DEF 1+2, retaliate 1), who defends: 4 ATK (+2 chosen) - 3 DEF = 1 damage",
+		"Retaliate 1 is placed on Hidden in the Clutter instead (3 damage): Blockbuster attacks Hulkling again, undefended (exhausted): 4 damage, then Hidden in the Clutter is discarded. No third attack",
+		"Encounter deck: Advance only (no boost icon). 2 boosts + 1 encounter dealt (Advance: Blockbuster schemes for 0)",
+		"The retaliate damage of the second attack is not asserted (Blockbuster's tokens are not listed)"
+	],
+	"test_conditions": {
+		"ignore_order": [
+			"discard_villain"
+		]
+	},
+	"init": {
+		"phase": "VILLAIN_ACTIVATES",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"owner": 1,
+					"hero": "56029a"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Blockbuster - A"
+				}
+			],
+			"schemes": [
+				{
+					"card": "Gotta Get Away #40103b",
+					"tokens": {
+						"threat": 2
+					}
+				}
+			],
+			"set_aside": [],
+			"deck1": [
+				{
+					"card": "Energy"
+				}
+			],
+			"allies1": [],
+			"upgrade_support1": [
+				{
+					"card": "Armored Shape #56034",
+					"owner_hero_id": 1
+				}
+			],
+			"hand1": [
+				{
+					"card": "Strength"
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Advance #01186"
+				},
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Advance #01186"
+				},
+				{
+					"card": "Advance #01186"
+				}
+			],
+			"discard_villain": [],
+			"others": [
+				{
+					"card": "Hope's Captor #40105a",
+					"host": "Blockbuster"
+				},
+				{
+					"card": "Hidden in the Clutter #40106",
+					"host": "Blockbuster",
+					"tokens": {
+						"damage": 2
+					}
+				}
+			],
+			"identity1": [
+				{
+					"card": "Hulkling #56029a"
+				}
+			],
+			"enemies1": []
+		}
+	},
+	"actions": [
+		{
+			"type": "select",
+			"value": "Hulkling",
+			"_comments": "Hulkling defends"
+		},
+		{
+			"type": "choose",
+			"value": "+2 ATK",
+			"_comments": "Blockbuster's forced interrupt, first attack"
+		},
+		{
+			"type": "choose",
+			"value": "+2 ATK",
+			"_comments": "Blockbuster's forced interrupt, attack from Hidden in the Clutter (no defender: Hulkling is exhausted)"
+		},
+		{
+			"type": "choose",
+			"value": "+2 ATK",
+			"expected_to_fail": true,
+			"_comments": "should not happen again"
+		},
+		{
+			"type": "choose",
+			"value": "+2 ATK",
+			"expected_to_fail": true,
+			"_comments": "should not happen again"
+		},		
+		{
+			"type": "other",
+			"value": "wait_for_player_turn"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"owner": 1,
+					"hero": "56029a"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Blockbuster - A"
+				}
+			],
+			"schemes": [
+				{
+					"card": "Gotta Get Away #40103b",
+					"tokens": {
+						"threat": 2
+					}
+				}
+			],
+			"set_aside": [],
+			"deck1": [
+				{
+					"card": "Energy"
+				}
+			],
+			"allies1": [],
+			"upgrade_support1": [
+				{
+					"card": "Armored Shape #56034",
+					"owner_hero_id": 1
+				}
+			],
+			"hand1": [
+				{
+					"card": "Strength"
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Advance #01186"
+				}
+			],
+			"discard_villain": [
+				{
+					"card": "Advance #01186"
+				},
+				{
+					"card": "Advance #01186"
+				},
+				{
+					"card": "Hidden in the Clutter #40106"
+				}
+			],
+			"others": [
+				{
+					"card": "Hope's Captor #40105a",
+					"host": "Blockbuster"
+				}
+			],
+			"identity1": [
+				{
+					"card": "Hulkling #56029a",
+					"exhausted": true,
+					"tokens": {
+						"damage": 5
+					}
+				}
+			],
+			"enemies1": []
+		}
+	}
+}

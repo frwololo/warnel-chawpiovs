@@ -1,5 +1,5 @@
 {
-	"_comments": "Bug: Web of Life and Destiny (WOLAD) not triggering when Scarlet spdier deis from his ability",
+	"_comments": "Bug: Web of Life and Destiny (WOLAD) not triggering when Scarlet spider dies from his ability",
 	"test_conditions": {
 		"bug_type": "cant_repro",
 		"_comments": "cant_repro means a test was written to try and reproduce a bug report, but we couldnt confirm the issue"

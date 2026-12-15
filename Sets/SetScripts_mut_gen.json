@@ -2343,7 +2343,7 @@
 			]
 		},
 		"card_moved_to_hand": {
-			"subject": "self",
+			"trigger": "self",
 			"display_section": "Forced Response",
 			"hand": [
 				{

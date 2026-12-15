@@ -84,7 +84,8 @@ func _ready() -> void:
 	refresh_display()
 
 func _process(_delta: float):
-	if self.rect_size.y < 150:
+	var label_length = name_label.get_minimum_size().x  #the text's width, vertical once rotated
+	if self.rect_size.y < label_length:
 		name_label.visible = false
 		return
 	else:

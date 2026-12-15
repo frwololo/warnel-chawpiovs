@@ -1,0 +1,128 @@
+{
+	"_comments": "Infiltration (Mutant Genesis obligation): \"Forced Response: After this card enters your hand, discard an ally or support you control.\" Infiltration is already in hand, Avengers Mansion draws another card (Strength): nothing is discarded (bug: its response triggered on any card entering the hand, \"subject\": \"self\" instead of \"trigger\": \"self\")",
+	"test_conditions": {
+		"bug_type": "card_json",
+		"ignore_order": [
+			"hand1"
+		]
+	},
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Spider-Man"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "01094"
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b"
+				}
+			],
+			"identity1": [
+				{
+					"card": "Spider-Man"
+				}
+			],
+			"upgrade_support1": [
+				{
+					"card": "Avengers Mansion"
+				}
+			],
+			"allies1": [
+				{
+					"card": "Black Cat - Felicia Hardy"
+				}
+			],
+			"hand1": [
+				{
+					"card": "Infiltration #32082",
+					"owner_hero_id": 1
+				}
+			],
+			"deck1": [
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Strength"
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "activate",
+			"value": "Avengers Mansion"
+		},
+		{
+			"type": "select",
+			"value": [
+				"Black Cat - Felicia Hardy"
+			],
+			"expected_to_fail": true
+		},
+		{
+			"type": "other",
+			"value": "wait_a_bit"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Spider-Man"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "01094"
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b"
+				}
+			],
+			"identity1": [
+				{
+					"card": "Spider-Man"
+				}
+			],
+			"upgrade_support1": [
+				{
+					"card": "Avengers Mansion"
+				}
+			],
+			"allies1": [
+				{
+					"card": "Black Cat - Felicia Hardy"
+				}
+			],
+			"hand1": [
+				{
+					"card": "Infiltration #32082"
+				},
+				{
+					"card": "Strength"
+				}
+			],
+			"deck1": [
+				{
+					"card": "Energy"
+				}
+			],
+			"discard1": []
+		}
+	}
+}

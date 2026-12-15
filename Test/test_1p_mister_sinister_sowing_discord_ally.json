@@ -1,0 +1,112 @@
+{
+	"_comments": "Sowing Discord (obligation): \"Allies you control cannot ready. When Revealed: Exhaust each ally you control. If no allies were exhausted this way, this card gains surge.\" Same as test_1p_mister_sinister_sowing_discord_hope_summers with an ordinary ally (Mockingbird): tells whether the bug is Hope Summers' or Sowing Discord's",
+	"test_conditions": {
+		"bug_type": "card_json"
+	},
+	"init": {
+		"phase": "VILLAIN_DEAL_ENCOUNTER",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Colossus"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Mister Sinister - 1 #40136"
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Sowing Discord #40161"
+				}
+			],
+			"schemes": [
+				{
+					"card": "Taking Off - 2B",
+					"tokens": {
+						"threat": 1
+					}
+				}
+			],
+			"deck1": [
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				}
+			],
+			"identity1": [
+				{
+					"card": "Colossus"
+				}
+			],
+			"enemies1": [],
+			"allies1": [
+				{
+					"card": "Mockingbird - Bobbi Morse",
+					"owner_hero_id": 1
+				}
+			],
+			"hand1": []
+		}
+	},
+	"actions": [
+		{
+			"type": "other",
+			"value": "wait_for_player_turn"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Colossus"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Mister Sinister - 1 #40136"
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Hydra Mercenary"
+				}
+			],
+			"identity1": [
+				{
+					"card": "Colossus"
+				}
+			],
+			"enemies1": [],
+			"allies1": [
+				{
+					"card": "Mockingbird - Bobbi Morse",
+					"exhausted": true
+				}
+			],
+			"others": [
+				{
+					"card": "Sowing Discord #40161",
+					"host": "Colossus"
+				}
+			]
+		}
+	}
+}

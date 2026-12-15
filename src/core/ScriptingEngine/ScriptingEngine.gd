@@ -535,6 +535,18 @@ func execute(_run_type, execute_mode = CFInt.RunMode.BOTH) -> void:
 				if not script.get_property(SP.KEY_PROTECT_PREVIOUS):
 					prev_subjects = script.subjects
 				if costs_dry_run():
+					#the dry run leaves a cost context on its subjects
+					#(exhaustme: "exhausted"), cleared at the end of this run
+					#for the cards in cost_context. Those are only recorded
+					#when the task is primed above: a script checked again
+					#once on the stack (same engine, already primed) kept the
+					#context, and the real run then took the card as already
+					#exhausted (Sowing Discord exhausted no ally)
+					for card in script.subjects:
+						if typeof(card) == TYPE_OBJECT and is_instance_valid(card) \
+								and card.has_method("reset_cost_context") \
+								and !(card in cost_context):
+							cost_context.append(card)
 					if retcode != CFConst.ReturnCode.CHANGED:
 						can_all_costs_be_paid = false
 					else:

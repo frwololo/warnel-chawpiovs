@@ -1,0 +1,66 @@
+{
+	"_comments": "Expert campaign (Mutant Genesis): the hero healed to full before Project Wideawake (1 heal owed): 1 acceleration token is placed on the main scheme at setup",
+	"init_campaign": {
+		"campaign_id": "mut_gen",
+		"current_node": "project_wideawake",
+		"expert_campaign": true,
+		"players": [
+			{
+				"hero_id": "She-Hulk",
+				"heal_acceleration": 1
+			}
+		]
+	},
+	"init": {
+		"phase": "GAME_NOT_STARTED",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "She-Hulk"
+				}
+			}
+		]
+	},
+	"actions": [
+		{
+			"type": "other",
+			"value": "wait_a_lot"
+		},
+		{
+			"type": "select",
+			"value": "cancel",
+			"_comments": "No mulligan"
+		},
+		{
+			"type": "other",
+			"value": "wait_a_bit"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"board": {}
+	},
+	"additional_checks": [
+		{
+			"func_name": "count_cards==1",
+			"func_params": {
+				"subject": "boardseek",
+				"subject_count": "all",
+				"filter_state_seek": [
+					{
+						"filter_properties": {
+							"type_code": "main_scheme"
+						},
+						"filter_tokens": [
+							{
+								"filter_token_name": "acceleration",
+								"filter_count": 1,
+								"comparison": "ge"
+							}
+						]
+					}
+				]
+			}
+		}
+	]
+}

@@ -1,0 +1,100 @@
+{
+	"_comments": "Expert campaign (Mutant Genesis): losing Magneto (the main scheme completes during the villain phase), the last scenario, loses the campaign. The init board is a guess (threat 99 on The Rule of Magnus): check how the game ends",
+	"init_campaign": {
+		"campaign_id": "mut_gen",
+		"current_node": "magneto",
+		"expert_campaign": true
+	},
+	"init": {
+		"phase": "VILLAIN_THREAT",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "She-Hulk"
+				}
+			}
+		],
+		"board": {
+			"deck1": [
+				{
+					"card": "Energy"
+				}
+			],
+			"identity1": [
+				{
+					"card": "She-Hulk"
+				}
+			],
+			"upgrade_support1": [],
+			"enemies1": [],
+			"allies1": [],
+			"hand1": [
+				{
+					"card": "Strength"
+				}
+			],
+			"villain": [
+				{
+					"card": "32140"
+				}
+			],
+			"schemes": [
+				{
+					"card": "The Rule of Magnus - 3B",
+					"tokens": {
+						"threat": 6
+					}
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Hydra Regular"
+				},
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Hydra Regular"
+				},
+				{
+					"card": "Advance"
+				},				
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "select",
+			"value": "cancel",
+			"_comments": "undefended attack"
+		},
+		{
+			"type": "other",
+			"value": "wait_for_player_turn"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "She-Hulk"
+				}
+			}
+		],
+		"board": {
+			"identity1": [
+				{
+					"card": "She-Hulk",
+					"tokens": {
+						"defeat": 1
+					}
+				}
+			]
+		}
+	},
+	"end_campaign": {
+		"current_node": "magneto",
+		"phase": "lost"
+	}
+}

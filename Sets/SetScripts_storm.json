@@ -779,10 +779,8 @@
 		}
 	},
 	"Mirage - Dani Moonstar": {
-		"card_moved_to_board": {
-			"display_section": "response",
-			"trigger": "self",
-			"is_optional_board": true,
+		"self_moved_to_board": {
+			"_silent": true,
 			"board": [
 				{
 					"name": "save_variable",
@@ -797,6 +795,13 @@
 						}
 					}
 				},
+			]
+		},
+		"card_moved_to_board": {
+			"display_section": "response",
+			"trigger": "self",
+			"is_optional_board": true,
+			"board": [
 				{
 					"name": "mod_tokens",
 					"token_name": "stunned",

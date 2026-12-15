@@ -205,6 +205,10 @@
 			"value": "Karma #38011"
 		},
 		{
+			"type": "choose",
+			"value": "yes"
+		},
+		{
 			"type": "next_phase",
 			"value": 1
 		},

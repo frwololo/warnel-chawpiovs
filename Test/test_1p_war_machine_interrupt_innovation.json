@@ -88,8 +88,8 @@
 			"value": "Missile Launcher"
 		},
 		{
-			"type": "target",
-			"value": "Goliath - Bill Foster #23015"
+			"type": "choose",
+			"value": "Yes"
 		}
 	],
 	"end": {

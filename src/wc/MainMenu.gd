@@ -700,7 +700,7 @@ func _on_Tests_pressed():
 		_start_test_run(test_filters, false)
 	else:	
 		var shards = cfc.get_test_shards()
-		shards.setup_parallel_run(shards.default_instance_count(), test_filters)
+		shards.setup_parallel_run(8, test_filters) #shards.default_instance_count(), test_filters)
 		shards.start_workers()
 		_start_test_run(test_filters)
 

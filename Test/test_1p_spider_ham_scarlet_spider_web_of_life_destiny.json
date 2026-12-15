@@ -3,7 +3,7 @@
 	"test_conditions": {
 		"bug_type": "cant_repro",
 		"_comments": "cant_repro means a test was written to try and reproduce a bug report, but we couldnt confirm the issue"
-	},		
+	},
 	"init": {
 		"phase": "VILLAIN_DEAL_ENCOUNTER",
 		"heroes": [
@@ -53,7 +53,7 @@
 				},
 				{
 					"card": "Overwatch"
-				}					
+				}
 			],
 			"identity1": [
 				{
@@ -91,7 +91,12 @@
 		{
 			"type": "choose",
 			"value": "Minion"
-		},	
+		},
+		{
+			"type": "choose",
+			"value": "yes",
+			"_comments": "activate WOLAD"
+		},
 		{
 			"type": "other",
 			"value": "wait_for_player_turn",
@@ -127,8 +132,7 @@
 				},
 				{
 					"card": "Hydra Mercenary"
-				},
-
+				}
 			],
 			"others": [
 				{
@@ -139,12 +143,10 @@
 			"deck1": [
 				{
 					"card": "Followed"
-				},
-
-
+				}
 			],
 			"enemies1": [
-							{
+				{
 					"card": "Hydra Regular"
 				}
 			],
@@ -158,8 +160,7 @@
 					"card": "Web of Life and Destiny"
 				}
 			],
-			"discard1": [
-			],
+			"discard1": [],
 			"hand1": [
 				{
 					"card": "Making an entrance"
@@ -172,7 +173,7 @@
 				},
 				{
 					"card": "Mockingbird"
-				},				
+				}
 			]
 		}
 	}

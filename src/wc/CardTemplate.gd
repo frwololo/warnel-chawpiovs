@@ -2140,6 +2140,29 @@ func can_interrupt(
 	return may_interrupt
 
 
+#true when this task will stop to let the player choose (see the optional
+#confirmation dialog in execute_scripts): a target, or a choice among cards
+#found on the board that won't close on its own (SelectionWindow selects
+#everything right away when the candidates are just enough for an "equal" or
+#"min" selection)
+func _lets_player_back_out(script: Dictionary, trigger_card, trigger_details: Dictionary) -> bool:
+	var subject = script.get(SP.KEY_SUBJECT, "")
+	if subject == SP.KEY_SUBJECT_V_TARGET:
+		return true
+	if subject != SP.KEY_SUBJECT_V_BOARDSEEK or !script.get(SP.KEY_NEEDS_SELECTION, false):
+		return false
+	var task = ScriptObject.new(self, script, trigger_card, trigger_details)
+	var candidates = task._boardseek_subjects(0).size()
+	var selection_count = task.get_property(SP.KEY_SELECTION_COUNT)
+	if !(typeof(selection_count) in [TYPE_INT, TYPE_REAL]):
+		#a count computed later (per, retrieve_integer): the window should open
+		return true
+	match str(task.get_property(SP.KEY_SELECTION_TYPE)):
+		"equal", "min":
+			return candidates > int(selection_count)
+		_:
+			return candidates > 0
+
 func execute_scripts_no_stack(
 		trigger_card: Card = self,
 		trigger: String = "manual",
@@ -2883,15 +2906,20 @@ func choose_and_execute_scripts(state_scripts_dict, trigger_card, trigger, trigg
 	# E.g. if board scripts are optional, but hand scripts are not
 	# Then you'd include an "is_optional_board" key at the same level as "board"
 
+	#The yes/no dialog is skipped when the player gets another chance to back
+	#out: a target, or a choice window that will really open. A choice among
+	#cards on the board closes on its own when there are just enough
+	#candidates (Web of Life and Destiny: "choose a player", one player in a
+	#solo game): the dialog is then the only barrier. A boardseek without a
+	#choice never opens a window
 	if show_optional_confirmation_menu:
 		if typeof(state_scripts) == TYPE_ARRAY:
 			for script in state_scripts:
-				#if the script is targeted, we have an option to cancel there
-				if script.get("subject") in ["target", "boardseek"]:
-					#This is problematic for a handful of cards. Web of Life and DEstiny is one of them:
-					#In single player, the draw isn't optional
-					#basically if boardseek has only one option, we shouldn't bail
+				if typeof(script) != TYPE_DICTIONARY:
+					continue
+				if _lets_player_back_out(script, trigger_card, trigger_details):
 					show_optional_confirmation_menu = false
+					break
 	if show_optional_confirmation_menu and !is_network_call:
 		if run_type == CFInt.RunType.BACKGROUND_COST_CHECK:
 			pass

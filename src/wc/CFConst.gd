@@ -541,7 +541,7 @@ const GRID_SETUP := {
 		"focusable": false
 	},	
 	"set_aside" :{
-		"x" : 1500,
+		"x" : 3000,
 		"y" : 500,
 		"type" : "pile",
 		"faceup" : true,

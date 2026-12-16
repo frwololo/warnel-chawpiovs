@@ -2206,7 +2206,7 @@
 					"subject": "self",
 					"script": {
 						"alterants": {
-							"board": [
+							"all": [
 								{
 									"filter_task": "get_property",
 									"filter_property_name": "scheme",

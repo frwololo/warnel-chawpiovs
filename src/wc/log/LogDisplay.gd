@@ -142,7 +142,7 @@ func _build_tab(theme):
 	_update_arrow()
 
 func is_enabled() -> bool:
-	return gameData.is_game_started() and !gameData.testSuite
+	return !gameData.testSuite
 
 func ticker_enabled() -> bool:
 	var value = cfc.get_setting("log_ticker")

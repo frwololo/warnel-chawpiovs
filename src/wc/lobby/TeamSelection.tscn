@@ -380,17 +380,34 @@ margin_top = 39.0
 margin_right = 1282.0
 margin_bottom = 39.0
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel/ScenarioOptionsVContainer/ScenarioOptionsContainer/VBoxContainer/VBoxContainer"]
+[node name="ExpertMode" type="CheckBox" parent="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel/ScenarioOptionsVContainer/ScenarioOptionsContainer/VBoxContainer/VBoxContainer"]
+unique_name_in_owner = true
 margin_top = 42.0
 margin_right = 1282.0
 margin_bottom = 72.0
-custom_constants/separation = 20
-
-[node name="ExpertMode" type="CheckBox" parent="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel/ScenarioOptionsVContainer/ScenarioOptionsContainer/VBoxContainer/VBoxContainer/HBoxContainer2"]
-unique_name_in_owner = true
-margin_right = 155.0
-margin_bottom = 30.0
 text = "Expert Mode"
+
+[node name="ExpertSetOptions" type="HBoxContainer" parent="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel/ScenarioOptionsVContainer/ScenarioOptionsContainer/VBoxContainer/VBoxContainer"]
+unique_name_in_owner = true
+visible = false
+margin_top = 75.0
+margin_right = 1282.0
+margin_bottom = 111.0
+
+[node name="ExpertSetLabel" type="Label" parent="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel/ScenarioOptionsVContainer/ScenarioOptionsContainer/VBoxContainer/VBoxContainer/ExpertSetOptions"]
+margin_top = 3.0
+margin_right = 114.0
+margin_bottom = 33.0
+text = "Expert Set"
+
+[node name="ExpertSetOption" type="OptionButton" parent="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel/ScenarioOptionsVContainer/ScenarioOptionsContainer/VBoxContainer/VBoxContainer/ExpertSetOptions"]
+unique_name_in_owner = true
+margin_left = 117.0
+margin_right = 487.0
+margin_bottom = 36.0
+rect_min_size = Vector2( 370, 0 )
+custom_fonts/font = SubResource( 3 )
+clip_text = true
 
 [node name="VSHeroesContainer" type="HBoxContainer" parent="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel/ScenarioOptionsVContainer/ScenarioOptionsContainer/VBoxContainer"]
 margin_top = 462.0
@@ -603,14 +620,15 @@ window_title = "Expert campaign"
 dialog_autowrap = true
 
 [connection signal="pressed" from="MainMenu/Outercontainer/AdventureContainer/LinkButton" to="." method="_on_LinkButton_pressed"]
-[connection signal="confirmed" from="CampaignDeckWarningDialog" to="." method="_on_CampaignDeckWarningDialog_confirmed"]
 [connection signal="pressed" from="MainMenu/Outercontainer/MainContainer/HeroSelectionTab/LeftRight/TeamButtonPanel/ButtonNext" to="." method="_on_ButtonNext_pressed"]
 [connection signal="pressed" from="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel/YourTeamContainer/Container/ButtonBackToHeroes" to="." method="_on_ButtonBackToHeroes_pressed"]
 [connection signal="pressed" from="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel/ScenarioOptionsVContainer/ScenarioOptionsContainer/VBoxContainer/ScenarioPictureContainer/VillainStats" to="." method="_on_VillainStats_pressed"]
 [connection signal="pressed" from="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel/ScenarioOptionsVContainer/ScenarioOptionsContainer/VBoxContainer/VBoxContainer/HBoxContainer/ModularButton" to="." method="_on_ModularButton_pressed"]
-[connection signal="toggled" from="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel/ScenarioOptionsVContainer/ScenarioOptionsContainer/VBoxContainer/VBoxContainer/HBoxContainer2/ExpertMode" to="." method="_on_ExpertMode_toggled"]
+[connection signal="toggled" from="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel/ScenarioOptionsVContainer/ScenarioOptionsContainer/VBoxContainer/VBoxContainer/ExpertMode" to="." method="_on_ExpertMode_toggled"]
+[connection signal="item_selected" from="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel/ScenarioOptionsVContainer/ScenarioOptionsContainer/VBoxContainer/VBoxContainer/ExpertSetOptions/ExpertSetOption" to="." method="_on_ExpertSetOption_item_selected"]
 [connection signal="pressed" from="MainMenu/Outercontainer/Margin2/HBoxContainer/CancelButton" to="." method="_on_CancelButton_pressed"]
 [connection signal="pressed" from="MainMenu/Outercontainer/Margin2/HBoxContainer/HBoxContainer/FolderLabel" to="." method="_on_FolderLabel_pressed"]
 [connection signal="pressed" from="MainMenu/ModularSelection/MarginContainer/VBoxContainer/ModularOK" to="." method="_on_ModularOK_pressed"]
 [connection signal="pressed" from="MainMenu/DownloadMenu/DownloadDeckContainer/VBoxContainer/HBoxContainer/DownloadDeckButton" to="." method="_on_DownloadDeck_pressed"]
 [connection signal="pressed" from="MainMenu/DownloadMenu/DownloadDeckContainer/VBoxContainer/DLCancelButton" to="." method="_on_DLCancelButton_pressed"]
+[connection signal="confirmed" from="CampaignDeckWarningDialog" to="." method="_on_CampaignDeckWarningDialog_confirmed"]

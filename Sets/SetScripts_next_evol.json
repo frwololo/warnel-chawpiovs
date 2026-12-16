@@ -5772,7 +5772,7 @@
 									"type_code": "upgrade"
 								},
 								"filter_properties2": {
-									"printed_cost": 2,
+									"cost": 2,
 									"comparison": "le"
 								}
 							}
@@ -6842,7 +6842,7 @@
 								"type_code": "event"
 							},
 							"filter_properties2": {
-								"printed_cost": 3,
+								"cost": 3,
 								"comparison": "ge"
 							}
 						}

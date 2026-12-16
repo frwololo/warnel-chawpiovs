@@ -714,6 +714,11 @@
 		}
 	},
 	"Bell Tower #27077a": {
+		"additional_cards_set_aside": [
+			{
+				"card": "Bell Tower #27077b"
+			}
+		],	
 		"interrupt_receive_damage": {
 			"event_filters": {
 				"amount": ">0",
@@ -751,6 +756,7 @@
 	},
 	"Bell Tower #27077b": {
 		"interrupt_pre_receive_damage": {
+			"display_section": "paragraph_1",
 			"event_filters": {
 				"target": "villain"
 			},

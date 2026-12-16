@@ -51,11 +51,27 @@
 					"tokens": {
 						"threat": 2
 					}
+				},
+				{
+					"card": "Offshore Inferno",
+					"tokens": {
+						"threat": 2
+					}
 				}
 			],
 			"identity1": [
 				{
 					"card": "Iron Fist #64001a"
+				}
+			],
+			"upgrade_support1": [
+				{
+					"card": "Book of the Iron Fist"
+				}
+			],
+			"allies1": [
+				{
+					"card": "Lei Kung"
 				}
 			],
 			"deck1": [
@@ -119,7 +135,7 @@
 				{
 					"card": "01097b",
 					"tokens": {
-						"threat": 2
+						"threat": 3
 					}
 				},
 				{
@@ -132,6 +148,12 @@
 					"card": "Bomb Scare",
 					"tokens": {
 						"threat": 3
+					}
+				},
+				{
+					"card": "Offshore Inferno",
+					"tokens": {
+						"threat": 2
 					}
 				}
 			],
@@ -171,6 +193,16 @@
 				},
 				{
 					"card": "Energy"
+				}
+			],
+			"upgrade_support1": [
+				{
+					"card": "Book of the Iron Fist"
+				}
+			],
+			"discard1": [
+				{
+					"card": "Lei Kung"
 				}
 			]
 		}

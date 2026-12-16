@@ -22,6 +22,7 @@ var obligations : Dictionary
 var schemes: Dictionary 
 var modular_encounters: Dictionary = {}
 var standard_encounters: Dictionary = {}
+var expert_encounters: Dictionary = {}
 var cards_by_set: Dictionary
 #"Linked" keyword
 var cards_linked_to: Dictionary = {}
@@ -986,6 +987,10 @@ func load_one_card_extra_data(card_data):
 		if not standard_encounters.has(lc_set_code):
 			standard_encounters[lc_set_code] = []
 		standard_encounters[lc_set_code].append(card_data)
+	elif card_set_type_name_code == "expert":
+		if not expert_encounters.has(lc_set_code):
+			expert_encounters[lc_set_code] = []
+		expert_encounters[lc_set_code].append(card_data)		
 	#obligations cache
 	if (lc_card_type == "obligation") and !is_campaign_card:
 		obligations[lc_set_code] = card_data

@@ -945,8 +945,6 @@ func attack_started(script) -> int:
 					details_target.hint("Bypassed!", Color8(50, 200, 50))
 				scripting_bus.emit_signal_on_stack(my_signal["name"], my_signal["card"], my_signal["details"])
 				
-			
-	#consequential_damage(script)
 
 	return retcode	
 
@@ -1801,9 +1799,10 @@ func attack_finished( details)-> int:
 		return CFConst.ReturnCode.FAILED
 	var script = scripts[scripts.size()-1]
 	
-	if !attacks:
-		var _error = 1
-		return CFConst.ReturnCode.FAILED
+	#note: a legit use case of "attack_finished"
+	#with no attacks in the details is when replacement effects happened
+	#e.g. Bell Tower (Venom scenario) which replaces attack event with mod_tokens
+	#we still want to get through this for consequential damage
 		
 	var aggregated_attacks = {}
 	for attack in attacks:

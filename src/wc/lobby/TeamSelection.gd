@@ -95,6 +95,8 @@ onready var team_in_scenario = get_node("%TheTeam")
 onready var h_tab = get_node("%HeroSelectionTab")
 onready var s_tab = get_node("%ScenarioSelectionTab")
 onready var team_panel = get_node("%TeamPanel")
+onready var expert_set_block = get_node("%ExpertSetOptions")
+onready var expert_set_options:OptionButton = get_node("%ExpertSetOption")
 
 #campaign mode (gameData.campaign_launch): the scenario is the campaign's,
 #and after the first scenario the heroes are the campaign's
@@ -610,6 +612,25 @@ func display_modular_selection():
 	grab_default_focus()
 
 
+func _load_expert_sets(expert_mode):
+	if !expert_mode:
+		expert_set_block.visible = false
+		return
+				
+	var keys = ScenarioDeckData.get_expert_sets()
+	if keys.size() < 2:
+		expert_set_block.visible = false
+		return
+	else:
+		expert_set_block.visible = true
+		expert_set_options.clear()
+		var index = 0
+		for k in keys:
+			expert_set_options.add_item(k)
+			expert_set_options.set_item_metadata(index, k)
+			index += 1
+		_scenario_options["expert_override"] = expert_set_options			
+
 #load modulars
 var _modulars_init_done = false
 func _load_modulars(scenario_id):
@@ -996,6 +1017,8 @@ func load_scenario_options(_scenario_id):
 		if option_data.get("name") == "villain_key":
 			option_menu.connect("item_selected", self, "_scenario_villain_changed", [option_menu])
 	
+	#reset expert_mode button
+	expert_mode.set_pressed(false)
 
 #the stats icon follows the villain shown (scenarios offering a choice of
 #villains: Art Museum Heist...); none for a random villain
@@ -1019,8 +1042,13 @@ func _on_ExpertMode_toggled(button_pressed):
 	if (not cfc.is_game_master()):
 		return
 	_host_expert = button_pressed
+	_load_expert_sets(button_pressed)	
 	_host_state_changed()
 
+func _on_ExpertSetOption_item_selected(index):
+	if (not cfc.is_game_master()):
+		return
+	_host_state_changed()	
 
 #Calls the network master to ask for a hero slot
 #send hero_id information as well as the deck I want to start with

@@ -174,6 +174,9 @@ static func get_recommended_modular_encounters(scheme_id, context = {}):
 func get_scenario_data( key):
 	var the_data = scenario_data.get("data", {})
 	return the_data.get(key, null)
+
+static func get_expert_sets():
+	return cfc.expert_encounters.keys()		
 		
 static func get_scenario_options(scheme_id):
 	var the_options = []
@@ -944,6 +947,9 @@ func get_simple_encounter_deck(encounter_sets):
 		elif (encounter_set_code.to_lower() == "standard"): #special case for standard sets
 			if get_scenario_option("standard_override"):
 				encounter_set_code = get_scenario_option("standard_override")	
+		elif (encounter_set_code.to_lower() == "expert"): #special case for standard sets
+			if get_scenario_option("expert_override"):
+				encounter_set_code = get_scenario_option("expert_override")					
 		elif (encounter_set_code.to_lower() == "villain_modular"): #special case for villain choice set
 			var villain_key = get_scenario_option("villain_key")
 			if villain_key:

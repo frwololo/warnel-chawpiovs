@@ -996,6 +996,7 @@ func get_simple_encounter_deck(encounter_sets):
 					var existing_code = existing_card_data["code"]
 					if code.begins_with(existing_code): #we have the more precise
 						result_deck.erase(existing_card_data)
+						set_aside.erase(existing_card_data)
 					else:
 						if card_data["Name"] == existing_card_data["Name"]:
 							add_to_encounter_deck = false

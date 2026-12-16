@@ -1590,7 +1590,7 @@
 				"func_params": {
 					"card_name": "Calvin Zabo"
 				}
-			},		
+			},
 			"all": [
 				{
 					"name": "discard",
@@ -2137,6 +2137,26 @@
 		}
 	},
 	"Formidable Foe #24049a": {
+		"additional_cards_set_aside": [
+			{
+				"card": "Formidable Foe #24049b"
+			}
+		],
+		"setup": {
+			"condition_all": {
+				"func_name": "get_scenario_option_value",
+				"func_params": {
+					"option_name": "expert_mode"
+				}
+			},
+			"all": [
+				{
+					"name": "move_card_to_container",
+					"subject": "self",
+					"dest_container": "removed_from_game"
+				}
+			]
+		},
 		"alterants": {
 			"board": [
 				{
@@ -2149,6 +2169,21 @@
 		}
 	},
 	"Formidable Foe #24049b": {
+		"setup": {
+			"condition_all": {
+				"func_name": "!get_scenario_option_value",
+				"func_params": {
+					"option_name": "expert_mode"
+				}
+			},
+			"all": [
+				{
+					"name": "move_card_to_container",
+					"subject": "self",
+					"dest_container": "removed_from_game"
+				}
+			]
+		},
 		"alterants": {
 			"board": [
 				{

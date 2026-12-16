@@ -148,13 +148,15 @@
 					"_comments": "TODO 'find' also searches play"
 				},
 				{
-					"name": "heal",
-					"amount": "all",
-					"subject": "previous"
+					"name": "save_variable",
+					"value": "previous",
+					"var_name": "my_minion",
+					"var_type": "subject"
 				},
 				{
-					"name": "attach_to_card",
-					"subject": "previous"
+					"name": "sequence",
+					"sequence_ability": "do_minion",
+					"delay_until_no_activity": true
 				}
 			]
 		},
@@ -212,7 +214,24 @@
 			],
 			"_comments": "damage from Hercules that is not an attack"
 		},
-		"_comments": "Victory 0: goes to the victory display when attached minion is defeated (TODO)"
+		"do_minion": {
+			"all": [
+				{
+					"name": "heal",
+					"amount": "all",
+					"subject": "my_minion"
+				},
+				{
+					"name": "attach_to_card",
+					"subject": "my_minion"
+				},
+				{
+					"name": "forget_variable",
+					"var_name": "my_minion"
+				}
+			]
+		},
+		"_comments": "Victory 0: goes to the victory display when attached minion is defeated (TODO). With a card able to interrupt a minion engaging (Target Spotter), the engagement is a stack event: the minion is still in the encounter deck when the rest of this script runs. What is done to the minion waits in a low priority sequence (delay_until_no_activity), which waits for the stack to be idle and doesn't block clicks (the Target Spotter interrupt)"
 	},
 	"Embody Pathos": {
 		"reveal": {

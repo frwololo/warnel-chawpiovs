@@ -2858,7 +2858,17 @@ func engage_minion_needs_stack(card, grid_name:String) -> bool:
 	#already engaged with that player
 	if card.get_parent() == cfc.NMAP.board and card.get_grid_name() == grid_name:
 		return false
-	return scripting_bus.get_signal_registered("engage_minion") == WCScriptingBus.SignalLevel.INTERRUPT
+	if scripting_bus.get_signal_registered("engage_minion") != WCScriptingBus.SignalLevel.INTERRUPT:
+		return false
+	#every card registers its triggers wherever it is (deck, hand...): only a
+	#card in play can interrupt the engagement (Target Spotter). Else a
+	#Target Spotter still in the deck turned each engagement into a stack
+	#event, resolved after the rest of the script that put the minion into
+	#play (Hunted stunned the minion while it was still in the encounter deck)
+	for listener in scripting_bus.registered_interrupt_signals.get("engage_minion", {}):
+		if is_instance_valid(listener) and listener.get_parent() == cfc.NMAP.board:
+			return true
+	return false
 
 #engage_minion moves the card to grid_name when the stack executes it
 func add_engage_minion_to_stack(card, grid_name:String, owner = null, tags = []):
@@ -3387,6 +3397,13 @@ func sequence_blocks_player_clicks() -> bool:
 		return false
 	if !theStack.stack.empty() \
 			and get_sequence_wait_reason() == "villain sequence: phase container not allowed to next step":
+		return false
+	#the stack waits for an interrupt decision: only the interrupting cards
+	#can be clicked (GlobalScriptStack.is_player_allowed_to_click), and the
+	#sequence comes after it. Moon Knight's sequence (queued while Target
+	#Spotter could interrupt the engagement of its minion) refused the click
+	#on Target Spotter: soft lock
+	if !theStack.stack.empty() and theStack.run_mode == theStack.RUN_MODE.PENDING_USER_INTERACTION:
 		return false
 	return true
 

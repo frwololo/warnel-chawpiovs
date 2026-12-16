@@ -397,8 +397,15 @@
 					"src_container": "deck_villain"
 				},
 				{
-					"name": "attach_to_card",
-					"subject": "previous"
+					"name": "save_variable",
+					"value": "previous",
+					"var_name": "my_minion",
+					"var_type": "subject"
+				},
+				{
+					"name": "sequence",
+					"sequence_ability": "do_attach",
+					"delay_until_no_activity": true
 				}
 			]
 		},
@@ -427,7 +434,20 @@
 					"var_name": "my_host"
 				}
 			]
-		}
+		},
+		"do_attach": {
+			"all": [
+				{
+					"name": "attach_to_card",
+					"subject": "my_minion"
+				},
+				{
+					"name": "forget_variable",
+					"var_name": "my_minion"
+				}
+			]
+		},
+		"_comments": "With a card able to interrupt a minion engaging (Target Spotter), the engagement is a stack event: the minion is still in the encounter deck when the rest of this script runs. What is done to the minion waits in a low priority sequence (delay_until_no_activity), which waits for the stack to be idle and doesn't block clicks (the Target Spotter interrupt)"
 	},
 	"Defense Specialist": {
 		"alterants": {

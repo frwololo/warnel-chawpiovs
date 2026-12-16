@@ -3174,6 +3174,7 @@
 		}
 	},
 	"Hunted": {
+		"_comments": "The minion is stunned once Hunted is attached to it: with a card able to interrupt a minion engaging (Target Spotter), the engagement is a stack event, and the minion is still in the encounter deck when the rest of the play script runs",
 		"manual": {
 			"hand": [
 				{
@@ -3185,12 +3186,6 @@
 					],
 					"filter_state_tutor": "minion",
 					"is_cost": true
-				},
-				{
-					"name": "mod_tokens",
-					"subject": "previous",
-					"token_name": "stunned",
-					"modification": 1
 				},
 				{
 					"name": "save_variable",
@@ -3216,6 +3211,12 @@
 					"value": "host",
 					"var_name": "my_target",
 					"var_type": "subject"
+				},
+				{
+					"name": "mod_tokens",
+					"subject": "my_target",
+					"token_name": "stunned",
+					"modification": 1
 				}
 			]
 		},
@@ -4529,19 +4530,39 @@
 					"is_cost": true
 				},
 				{
+					"name": "save_variable",
+					"value": "previous",
+					"var_name": "my_minion",
+					"var_type": "subject"
+				},
+				{
+					"name": "sequence",
+					"sequence_ability": "do_minion",
+					"delay_until_no_activity": true
+				}
+			]
+		},
+		"do_minion": {
+			"board": [
+				{
 					"name": "mod_tokens",
 					"modification": 1,
 					"token_name": "stunned",
-					"subject": "previous"
+					"subject": "my_minion"
 				},
 				{
 					"name": "mod_tokens",
 					"modification": 1,
 					"token_name": "confused",
-					"subject": "previous"
+					"subject": "my_minion"
+				},
+				{
+					"name": "forget_variable",
+					"var_name": "my_minion"
 				}
 			]
-		}
+		},
+		"_comments": "With a card able to interrupt a minion engaging (Target Spotter), the engagement is a stack event: the minion is still in the encounter deck when the rest of this script runs. What is done to the minion waits in a low priority sequence (delay_until_no_activity), which waits for the stack to be idle and doesn't block clicks (the Target Spotter interrupt)"
 	},
 	"Namor": {
 		"reveal": {

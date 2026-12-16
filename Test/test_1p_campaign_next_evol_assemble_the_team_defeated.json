@@ -1,0 +1,152 @@
+{
+	"_comments": "NeXt Evolution campaign player side scheme Assemble the Team: She-Hulk thwarts its last threat, it flips to Team Assembled (environment, 1 assembly counter). Where the environment goes and its owner are a guess: check the board diff",
+	"init_campaign": {
+		"campaign_id": "next_evol",
+		"current_node": "juggernaut",
+		"group": {
+			"current_scheme": [
+				"40190a"
+			],
+			"chosen_schemes": [
+				"40190a"
+			]
+		}
+	},
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "She-Hulk"
+				}
+			}
+		],
+		"board": {
+			"deck1": [
+				{
+					"card": "Energy"
+				}
+			],
+			"identity1": [
+				{
+					"card": "She-Hulk"
+				}
+			],
+			"upgrade_support1": [],
+			"enemies1": [],
+			"allies1": [],
+			"hand1": [
+				{
+					"card": "Strength"
+				}
+			],
+			"villain": [
+				{
+					"card": "Juggernaut - 1"
+				}
+			],
+			"schemes": [
+				{
+					"card": "The Unstoppable Juggernaut - 1B"
+				},
+				{
+					"card": "Assemble the Team #40190a",
+					"owner_hero_id": 1,
+					"tokens": {
+						"threat": 1
+					}
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Hydra Regular"
+				},
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Advance"
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "activate",
+			"value": "She-Hulk"
+		},
+		{
+			"type": "choose",
+			"value": "Thwart"
+		},
+		{
+			"type": "target",
+			"value": "Assemble the Team"
+		},
+		{
+			"type": "others",
+			"value": "wait_a_bit"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "She-Hulk"
+				}
+			}
+		],
+		"board": {
+			"deck1": [
+				{
+					"card": "Energy"
+				}
+			],
+			"identity1": [
+				{
+					"card": "She-Hulk",
+					"exhausted": true
+				}
+			],
+			"upgrade_support1": [],
+			"enemies1": [],
+			"allies1": [],
+			"hand1": [
+				{
+					"card": "Strength"
+				}
+			],
+			"villain": [
+				{
+					"card": "Juggernaut - 1"
+				}
+			],
+			"schemes": [
+				{
+					"card": "The Unstoppable Juggernaut - 1B"
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Hydra Regular"
+				},
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Advance"
+				}
+			],
+			"villain_misc": [
+				{
+					"card": "Team Assembled #40190b",
+					"owner_hero_id": 1,
+					"tokens": {
+						"assembly": 1
+					}
+				}
+			]
+		}
+	}
+}

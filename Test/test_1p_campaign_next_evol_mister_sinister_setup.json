@@ -1,0 +1,87 @@
+{
+	"_comments": "Campaign (NeXt Evolution) setup of Mister Sinister, with Team Assembled and Geared Up earned and Hope Summers's damage at 2: both environments are in play, Teleported Away is revealed with 1 additional threat per environment, Hope Summers has her 2 damage. The expected threat on Teleported Away (3 base + 2) is a guess: check the board diff",
+	"init_campaign": {
+		"campaign_id": "next_evol",
+		"current_node": "mister_sinister",
+		"group": {
+			"earned_environments": [
+				"40190b",
+				"40192b"
+			],
+			"hope_damage": 2,
+			"chosen_schemes": [
+				"40190a",
+				"40192a",
+				"40194a"
+			],
+			"scheme_encounter_cards": [
+				"40199",
+				"40203",
+				"40198"
+			],
+			"current_scheme": [
+				"40194a"
+			]
+		}
+	},
+	"init": {
+		"phase": "GAME_NOT_STARTED",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "She-Hulk"
+				}
+			}
+		]
+	},
+	"actions": [
+		{
+			"type": "other",
+			"value": "wait_a_lot"
+		},
+		{
+			"type": "select",
+			"value": "cancel",
+			"_comments": "No mulligan"
+		},
+		{
+			"type": "other",
+			"value": "wait_a_bit"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"board": {
+			"schemes": [
+				{
+					"card": "Practice Maneuvers"
+				},
+				{
+					"card": "Bulking Up"
+				},
+				{
+					"card": "Teleported Away",
+					"tokens": {
+						"threat": 6
+					}
+				}
+			],
+			"allies1": [
+				{
+					"card": "Hope summers",
+					"tokens": {
+						"damage": 2
+					}
+				}
+			],
+			"villain_misc": [
+				{
+					"card": "geared up"
+				},
+				{
+					"card": "team assembled"
+				}
+			]
+		}
+	}
+}

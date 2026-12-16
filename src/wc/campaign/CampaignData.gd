@@ -167,6 +167,12 @@ static func get_launch_picks(code) -> Dictionary:
 	var result = get_campaign(code).get("launch_picks", {})
 	return result if typeof(result) == TYPE_DICTIONARY else {}
 
+#the choice the group makes when a scenario is launched (NeXt Evolution: the
+#campaign player side scheme), see CampaignSteps.launch_choice_needed
+static func get_launch_choice(code) -> Dictionary:
+	var result = get_campaign(code).get("launch_choice", {})
+	return result if typeof(result) == TYPE_DICTIONARY else {}
+
 static func get_team_choices(code) -> Dictionary:
 	var choices = get_campaign(code).get("team_choices", {})
 	return choices if typeof(choices) == TYPE_DICTIONARY else {}

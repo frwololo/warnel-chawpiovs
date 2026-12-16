@@ -1142,6 +1142,7 @@ func campaign_load_cards(script: ScriptTask) -> int:
 # - "card_name": a card of that name in "src_container" (pile names,
 #   default the encounter deck and its discard pile)
 # - "extra_threat": threat placed on it when it enters play, after its own
+#   ("multiplier_extra_threat": "count_players": per player)
 func campaign_reveal(script: ScriptTask) -> int:
 	var retcode = CFConst.ReturnCode.CHANGED
 	if costs_dry_run():
@@ -1164,7 +1165,9 @@ func campaign_reveal(script: ScriptTask) -> int:
 					break
 	if !cards:
 		return CFConst.ReturnCode.FAILED
-	var extra_threat = int(script.get_property("extra_threat", 0))
+	#"multiplier_extra_threat": "count_players" for a threat per player
+	#(retrieve_integer_property)
+	var extra_threat = script.retrieve_integer_property("extra_threat") if script.script_definition.has("extra_threat") else 0
 	for card in cards:
 		if extra_threat > 0:
 			card.set_meta("campaign_extra_threat", extra_threat)

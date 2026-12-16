@@ -1,0 +1,130 @@
+{
+	"_comments": "Campaign (NeXt Evolution): winning Juggernaut with Hope Summers at 2 damage and Team Assembled in play: Hope's damage (2) recorded, Team Assembled marked Earned, the scheme of the scenario cleared. The board of the init (where the environment goes) is a guess: check the board diff",
+	"init_campaign": {
+		"campaign_id": "next_evol",
+		"current_node": "juggernaut",
+		"group": {
+			"current_scheme": [
+				"40190a"
+			],
+			"chosen_schemes": [
+				"40190a"
+			]
+		}
+	},
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "She-Hulk"
+				}
+			}
+		],
+		"board": {
+			"deck1": [
+				{
+					"card": "Energy"
+				}
+			],
+			"identity1": [
+				{
+					"card": "She-Hulk"
+				}
+			],
+			"upgrade_support1": [],
+			"enemies1": [],
+			"allies1": [
+				{
+					"card": "Hope Summers #40130",
+					"tokens": {
+						"damage": 2
+					}
+				}
+			],
+			"hand1": [
+				{
+					"card": "Strength"
+				}
+			],
+			"villain": [
+				{
+					"card": "Juggernaut - 2",
+					"tokens": {
+						"damage": 19,
+						"tough": 0
+					}
+				}
+			],
+			"schemes": [
+				{
+					"card": "The Unstoppable Juggernaut - 1B"
+				}
+			],
+			"villain_misc": [
+				{
+					"card": "Team Assembled #40190b"
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Hydra Regular"
+				},
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Advance"
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "activate",
+			"value": "She-Hulk"
+		},
+		{
+			"type": "choose",
+			"value": "Attack"
+		},
+		{
+			"type": "target",
+			"value": "Juggernaut"
+		},
+		{
+			"type": "others",
+			"value": "wait_a_bit"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "She-Hulk"
+				}
+			}
+		],
+		"board": {
+			"identity1": [
+				{
+					"card": "She-Hulk",
+					"tokens": {
+						"victory": 1
+					}
+				}
+			]
+		}
+	},
+	"end_campaign": {
+		"current_node": "mister_sinister",
+		"group": {
+			"hope_damage": 2,
+			"earned_environments": [
+				"40190b"
+			],
+			"current_scheme": []
+		}
+	}
+}

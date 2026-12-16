@@ -541,6 +541,7 @@ func load_from_dict(_scenario:Dictionary):
 	#Preload
 	_villains = []
 	load_villains(scheme_card_id)
+	_remove_campaign_villains()
 	
 	set_aside = []
 	set_aside_index = {}
@@ -581,6 +582,7 @@ func _add_campaign_setup():
 	#play when the campaign's Setup runs (Light at the End, revealed at
 	#setup: its threat added when it enters play, "card_moved_to_board")
 	_campaign_set_aside = []
+	_campaign_removed_villains = []
 	var game_tasks = []
 	var campaign_rules = []
 	for task in tasks:
@@ -589,6 +591,10 @@ func _add_campaign_setup():
 				var cards = task.get("cards", [])
 				if typeof(cards) == TYPE_ARRAY:
 					_campaign_set_aside += cards
+			"campaign_remove_villains":
+				var removed = task.get("cards", [])
+				if typeof(removed) == TYPE_ARRAY:
+					_campaign_removed_villains += removed
 			"campaign_rule":
 				var rule = task.get("rule", {})
 				if typeof(rule) == TYPE_DICTIONARY and rule:
@@ -623,6 +629,33 @@ func _add_campaign_setup():
 #owner ("owner_hero_id"). Player cards for a player's deck are loaded there
 #instead (campaign_load_cards)
 var _campaign_set_aside := []
+
+#villains the campaign removes from the scenario before the game (NeXt
+#Evolution's On the Run: the Marauders defeated in Morlock Siege can't be
+#chosen), by card id: {"name": "campaign_remove_villains", "cards": [ids]}.
+#Every villain of those titles is out, whichever side was recorded
+var _campaign_removed_villains := []
+
+func _remove_campaign_villains():
+	if !_campaign_removed_villains:
+		return
+	var names = {}
+	for card in _campaign_removed_villains:
+		var card_id = cfc.get_corrected_card_id(str(card))
+		var card_data = cfc.get_card_by_id(card_id) if card_id else null
+		if card_data:
+			names[str(card_data.get("Name", card_data.get("name", "")))] = true
+	var kept = []
+	for group in _villains:
+		var kept_group = []
+		for villain in group:
+			if !names.has(str(villain.get("Name", ""))):
+				kept_group.append(villain)
+		if kept_group:
+			kept.append(kept_group)
+	_villains = kept
+	_villains_by_level = {}
+	_campaign_removed_villains = []
 
 #A card is its id, or {"card": id, "owner_hero_id": n}: a player's card (the
 #Sinister Motives' Venom ally, under the first player's control)

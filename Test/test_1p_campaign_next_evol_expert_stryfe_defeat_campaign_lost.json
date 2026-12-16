@@ -1,0 +1,95 @@
+{
+	"_comments": "Expert campaign (NeXt Evolution): losing Stryfe (the main scheme completes during the villain phase), the last scenario, loses the campaign. The init board is a guess (threat 99 on Left to Your Fate): check how the game ends",
+	"init_campaign": {
+		"campaign_id": "next_evol",
+		"current_node": "stryfe",
+		"expert_campaign": true
+	},
+	"init": {
+		"phase": "VILLAIN_DEAL_ENCOUNTER",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "She-Hulk"
+				}
+			}
+		],
+		"board": {
+			"deck1": [
+				{
+					"card": "Energy"
+				}
+			],
+			"identity1": [
+				{
+					"card": "She-Hulk"
+				}
+			],
+			"upgrade_support1": [],
+			"enemies1": [],
+			"allies1": [],
+			"hand1": [
+				{
+					"card": "Strength"
+				}
+			],
+			"villain": [
+				{
+					"card": "Stryfe - 2"
+				}
+			],
+			"schemes": [
+				{
+					"card": "Left to Your Fate - 2B",
+					"tokens": {
+						"threat": 99
+					}
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Hydra Regular"
+				},
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Advance"
+				},
+				{
+					"card": "Hydra Regular"
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "other",
+			"value": "wait_for_player_turn"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "She-Hulk"
+				}
+			}
+		],
+		"board": {
+			"identity1": [
+				{
+					"card": "She-Hulk",
+					"tokens": {
+						"defeat": 1
+					}
+				}
+			]
+		}
+	},
+	"end_campaign": {
+		"current_node": "stryfe",
+		"phase": "lost"
+	}
+}

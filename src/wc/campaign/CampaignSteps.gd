@@ -56,6 +56,68 @@ static func launch_picks_enabled(state, node_id: String) -> bool:
 		return false
 	return check_condition(state, node_picks.get("condition", {}))
 
+#
+# The choice the group makes when a scenario is launched (NeXt Evolution:
+# "choose a campaign player side scheme that has not been chosen yet"). The
+# campaign's "launch_choice":
+#   {"log_key": a group card list of the log, where the card chosen is kept
+#       until the scenario is won (its victory steps clear it): a scenario
+#       played again after a defeat keeps the same choice, without asking,
+#    "exclude_key": a group card list: the cards no longer offered,
+#    "title", "text": shown by the dialog,
+#    "options": [{"card": id, "log": [changes applied when it is chosen]}]}
+# A scenario asks for it with "launch_choice": {"condition": ...} (checked
+# with the log when the game is launched)
+#
+
+#a choice to make before this scenario starts
+static func launch_choice_needed(state, node_id: String) -> bool:
+	if !state:
+		return false
+	var definition = CampaignData.get_launch_choice(state.campaign_id)
+	if !definition:
+		return false
+	var node_choice = CampaignData.get_node_scenario(state.campaign_id, node_id).get("launch_choice", null)
+	if typeof(node_choice) != TYPE_DICTIONARY:
+		return false
+	if !check_condition(state, node_choice.get("condition", {})):
+		return false
+	#already made (the scenario played again after a defeat)
+	if state.get_int_value(str(definition.get("log_key", ""))):
+		return false
+	return !get_launch_choice_options(state).empty()
+
+#the cards that can be chosen (card ids)
+static func get_launch_choice_options(state) -> Array:
+	var definition = CampaignData.get_launch_choice(state.campaign_id)
+	var excluded = state.get_value(str(definition.get("exclude_key", ""))) if definition.get("exclude_key") else []
+	if typeof(excluded) != TYPE_ARRAY:
+		excluded = []
+	var result = []
+	for option in definition.get("options", []):
+		if typeof(option) != TYPE_DICTIONARY:
+			continue
+		var card_id = cfc.get_corrected_card_id(str(option.get("card", "")))
+		if card_id and !(card_id in excluded):
+			result.append(card_id)
+	return result
+
+#records the card chosen and applies its changes to the log
+static func apply_launch_choice(state, card_id: String):
+	var definition = CampaignData.get_launch_choice(state.campaign_id)
+	var key = str(definition.get("log_key", ""))
+	if !key or !card_id:
+		return
+	state.apply({"op": "set", "key": key, "value": [card_id]})
+	for option in definition.get("options", []):
+		if typeof(option) != TYPE_DICTIONARY:
+			continue
+		if cfc.get_corrected_card_id(str(option.get("card", ""))) != card_id:
+			continue
+		for change in option.get("log", []):
+			if typeof(change) == TYPE_DICTIONARY:
+				state.apply(change)
+
 #the cards a player picked for this game
 static func get_launch_picks_of(state, player_index: int) -> Array:
 	var key = str(CampaignData.get_launch_picks(state.campaign_id).get("log_key", ""))

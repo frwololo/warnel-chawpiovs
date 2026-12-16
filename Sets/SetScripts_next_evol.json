@@ -494,7 +494,35 @@
 		}
 	},
 	"Assemble the Team": {
-		"TODO": "campaign mode not supported"
+		"additional_cards_set_aside": [
+			{
+				"card": "team assembled #40190b"
+			}
+		],
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "exclude_from_player_side_scheme_limit",
+					"alteration": 1,
+					"trigger": "self"
+				}
+			]
+		},
+		"interrupt_card_dies": {
+			"trigger": "self",
+			"all": [
+				{
+					"name": "prevent",
+					"subject": "interrupted_event"
+				},
+				{
+					"name": "flip_doublesided_card",
+					"subject": "self"
+				}
+			]
+		},
+		"_comments": "NeXt Evolution campaign player side scheme. When Defeated: flips to Team Assembled (40190b), its environment"
 	},
 	"Atlas Bear - Shoon'kwa": {
 		"manual": {
@@ -2270,7 +2298,38 @@
 		}
 	},
 	"Establish Safehouse": {
-		"TODO": "campaign mode not supported"
+		"additional_cards_set_aside": [
+			{
+				"card": "Safehouse #40197"
+			},
+			{
+				"card": "Safehouse Established #40191b"
+			}
+		],
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "exclude_from_player_side_scheme_limit",
+					"alteration": 1,
+					"trigger": "self"
+				}
+			]
+		},
+		"interrupt_card_dies": {
+			"trigger": "self",
+			"all": [
+				{
+					"name": "prevent",
+					"subject": "interrupted_event"
+				},
+				{
+					"name": "flip_doublesided_card",
+					"subject": "self"
+				}
+			]
+		},
+		"_comments": "NeXt Evolution campaign player side scheme. When Defeated: flips to Safehouse Established (40191b), its environment"
 	},
 	"Even the Odds": {
 		"on_load": {
@@ -2696,10 +2755,119 @@
 		}
 	},
 	"Gear Up": {
-		"TODO": "campaign mode not supported"
+		"additional_cards_set_aside": [
+			{
+				"card": "Geared Up #40192b"
+			},		
+		],		
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "exclude_from_player_side_scheme_limit",
+					"alteration": 1,
+					"trigger": "self"
+				}
+			]
+		},
+		"interrupt_card_dies": {
+			"trigger": "self",
+			"all": [
+				{
+					"name": "prevent",
+					"subject": "interrupted_event"
+				},
+				{
+					"name": "flip_doublesided_card",
+					"subject": "self"
+				}
+			]
+		},
+		"_comments": "NeXt Evolution campaign player side scheme. When Defeated: flips to Geared Up (40192b), its environment"
 	},
 	"Geared Up": {
-		"TODO": "campaign mode not supported"
+		"reveal": {
+			"all": [
+				{
+					"name": "move_card_to_board",
+					"grid_name": "villain_misc",
+					"subject": "self"
+				},
+				{
+					"name": "mod_tokens",
+					"token_name": "pouch",
+					"modification": 1,
+					"subject": "self",
+					"set_to_mod": true,
+					"_comments": "Enters play with 1 pouch counter (each scenario it is put into play: earned)"
+				}
+			]
+		},
+		"manual": {
+			"board": {
+				"_rules": {
+					"any_player_can_use": true
+				},
+				"Each player shuffles Pouches into their deck": [
+					{
+						"name": "constraints",
+						"is_cost": true,
+						"tags": [
+							"action_ability"
+						]
+					},
+					{
+						"name": "mod_tokens",
+						"token_name": "pouch",
+						"modification": -1,
+						"subject": "self",
+						"is_cost": true
+					},
+					{
+						"name": "campaign_load_cards",
+						"cards": [
+							"40196"
+						],
+						"dest_container": "deck1",
+						"owner_hero_id": 1
+					},
+					{
+						"name": "campaign_load_cards",
+						"cards": [
+							"40196"
+						],
+						"dest_container": "deck2",
+						"owner_hero_id": 2
+					},
+					{
+						"name": "campaign_load_cards",
+						"cards": [
+							"40196"
+						],
+						"dest_container": "deck3",
+						"owner_hero_id": 3
+					},
+					{
+						"name": "campaign_load_cards",
+						"cards": [
+							"40196"
+						],
+						"dest_container": "deck4",
+						"owner_hero_id": 4
+					},
+					{
+						"name": "shuffle_container",
+						"dest_container": [
+							"deck1",
+							"deck2",
+							"deck3",
+							"deck4"
+						]
+					}
+				]
+			}
+		},
+		"_comments": "Each player gets a Pouches card of their own (a new card, owned by the player): one task per seat, the ones without a player do nothing"
 	},
 	"Genetic Mastery": {
 		"reveal": {
@@ -4592,7 +4760,72 @@
 		}
 	},
 	"Lady Mastermind": {
-		"TODO": "campaign mode not supported"
+		"reveal": {
+			"all": [
+				{
+					"name": "nop",
+					"subject": "tutor",
+					"src_container": "hand_my_hero",
+					"sort_by": "function",
+					"sort_descending": true,
+					"sort_name": "get_subject_int_printed_property",
+					"func_params": {
+						"property": "cost"
+					},
+					"filter_state_tutor": [
+						{
+							"filter_properties": {
+								"type_code": "event"
+							}
+						}
+					],
+					"is_cost": true
+				},
+				{
+					"name": "save_variable",
+					"var_name": "my_event",
+					"var_type": "subject",
+					"value": "previous"
+				},
+				{
+					"name": "deal_damage",
+					"subject": "my_identity",
+					"amount": {
+						"func_name": "get_subject_int_printed_property",
+						"func_params": {
+							"subject": "my_event",
+							"property": "cost"
+						}
+					}
+				},
+				{
+					"name": "forget_variable",
+					"var_name": "my_event"
+				}
+			]
+		},
+		"boost": {
+			"all": [
+				{
+					"name": "discard",
+					"subject": "tutor",
+					"src_container": "hand_current_hero_target",
+					"needs_selection": true,
+					"selection_count": 1,
+					"selection_type": "equal",
+					"selection_optional": false,
+					"subject_count": "all",
+					"filter_state_tutor": [
+						{
+							"filter_properties": {
+								"type_code": "event"
+							}
+						}
+					]
+				}
+			]
+		},
+		"_comments": "When Revealed: take X damage, X the printed cost of the event in your hand with the highest cost (nothing without an event)"
 	},
 	"Left to Your Fate - 2A": {
 		"reveal": {
@@ -4868,7 +5101,7 @@
 	"Lucky and Good": {
 		"interrupt_boost_card_revealed": {
 			"event_filters": {
-				"target_identity": "my_hero",
+				"target_identity": "my_hero"
 			},
 			"is_optional_board": true,
 			"board": [
@@ -4886,14 +5119,14 @@
 				},
 				{
 					"name": "prevent",
-					"subject": "boost_icons_and_ability",
+					"subject": "boost_icons_and_ability"
 				},
 				{
 					"name": "draw_boost_card",
 					"subject": "current_activation_enemy"
 				}
 			]
-		},
+		}
 	},
 	"Making Green": {
 		"script_alterants": {
@@ -4921,7 +5154,7 @@
 		}
 	},
 	"Malice": {
-		"TODO": "campaign mode not supported"
+		"TODO": "When Defeated: Malice attaches to the highest cost non-Psionic ally, which engages its controller as a Possessed minion: not supported yet (Surge works)"
 	},
 	"Manufactured Drama": {
 		"card_moved_to_board": {
@@ -5439,10 +5672,120 @@
 		}
 	},
 	"Mission Prep": {
-		"TODO": "campaign mode not supported"
+		"additional_cards_set_aside": [
+			{
+				"card": "Mission Prepared #40193b"
+			}
+		],
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "exclude_from_player_side_scheme_limit",
+					"alteration": 1,
+					"trigger": "self"
+				}
+			]
+		},
+		"interrupt_card_dies": {
+			"trigger": "self",
+			"all": [
+				{
+					"name": "prevent",
+					"subject": "interrupted_event"
+				},
+				{
+					"name": "flip_doublesided_card",
+					"subject": "self"
+				}
+			]
+		},
+		"_comments": "NeXt Evolution campaign player side scheme. When Defeated: flips to Mission Prepped (40193b), its environment"
 	},
 	"Mission Prepped": {
-		"TODO": "campaign mode not supported"
+		"reveal": {
+			"all": [
+				{
+					"name": "move_card_to_board",
+					"grid_name": "villain_misc",
+					"subject": "self"
+				},
+				{
+					"name": "mod_tokens",
+					"token_name": "prep",
+					"modification": 1,
+					"subject": "self",
+					"set_to_mod": true,
+					"_comments": "Enters play with 1 prep counter (each scenario it is put into play: earned)"
+				}
+			]
+		},
+		"manual": {
+			"board": {
+				"_rules": {
+					"any_player_can_use": true
+				},
+				"Each player puts an upgrade into play": [
+					{
+						"name": "constraints",
+						"is_cost": true,
+						"tags": [
+							"action_ability"
+						]
+					},
+					{
+						"name": "mod_tokens",
+						"token_name": "prep",
+						"modification": -1,
+						"subject": "self",
+						"is_cost": true
+					},
+					{
+						"name": "sequence",
+						"sequence_ability": "do_each_player"
+					}
+				]
+			}
+		},
+		"do_each_player": {
+			"all": {
+				"_rules": {
+					"forced": true,
+					"for_each_player": true
+				},
+				"Search for an upgrade": [
+					{
+						"name": "move_card_to_board",
+						"subject": "tutor",
+						"subject_count": "all",
+						"src_container": [
+							"deck_my_hero",
+							"discard_my_hero"
+						],
+						"needs_selection": true,
+						"selection_count": 1,
+						"selection_type": "equal",
+						"selection_optional": true,
+						"filter_state_tutor": [
+							{
+								"filter_properties": {
+									"type_code": "upgrade"
+								},
+								"filter_properties2": {
+									"printed_cost": 2,
+									"comparison": "le"
+								}
+							}
+						]
+					},
+					{
+						"name": "shuffle_container",
+						"dest_container": "deck_my_hero"
+					}
+				]
+			}
+		},
+		"_comments": "Any player can use the action. Each player searches their deck and discard pile for an upgrade (printed cost 2 or less) and puts it into play"
 	},
 	"Mister Sinister - 1": {
 		"card_token_modified": {
@@ -6229,7 +6572,74 @@
 		}
 	},
 	"Overburdened": {
-		"TODO": "campaign mode not supported"
+		"reveal": {
+			"all": {
+				"_rules": {
+					"forced": true
+				},
+				"Discard 1 resource card": [
+					{
+						"name": "discard",
+						"subject": "tutor",
+						"src_container": "hand_my_hero",
+						"subject_count": "all",
+						"needs_selection": true,
+						"selection_count": 1,
+						"selection_type": "equal",
+						"selection_optional": false,
+						"filter_state_tutor": [
+							{
+								"filter_properties": {
+									"type_code": "resource"
+								}
+							}
+						],
+						"is_cost": true
+					}
+				],
+				"Take 2 damage": [
+					{
+						"name": "deal_damage",
+						"amount": 2,
+						"subject": "my_identity"
+					}
+				]
+			}
+		},
+		"boost": {
+			"all": {
+				"_rules": {
+					"forced": true
+				},
+				"Discard 1 resource card": [
+					{
+						"name": "discard",
+						"subject": "tutor",
+						"src_container": "hand_current_hero_target",
+						"subject_count": "all",
+						"needs_selection": true,
+						"selection_count": 1,
+						"selection_type": "equal",
+						"selection_optional": false,
+						"filter_state_tutor": [
+							{
+								"filter_properties": {
+									"type_code": "resource"
+								}
+							}
+						],
+						"is_cost": true
+					}
+				],
+				"Take 2 damage": [
+					{
+						"name": "deal_damage",
+						"amount": 2,
+						"subject": "current_hero_target"
+					}
+				]
+			}
+		}
 	},
 	"Overwatch": {
 		"attach_upgrade_to_target": {
@@ -6377,13 +6787,69 @@
 		}
 	},
 	"Pouches": {
-		"TODO": "campaign mode not supported"
+		"_comments": "2 wild resources (printed): no script"
 	},
 	"Practice Maneuvers": {
-		"TODO": "campaign mode not supported"
+		"additional_cards_set_aside": [
+			{
+				"card": "Practiced Maneuvers #40194b"
+			}
+		],
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "exclude_from_player_side_scheme_limit",
+					"alteration": 1,
+					"trigger": "self"
+				}
+			]
+		},
+		"interrupt_card_dies": {
+			"trigger": "self",
+			"all": [
+				{
+					"name": "prevent",
+					"subject": "interrupted_event"
+				},
+				{
+					"name": "flip_doublesided_card",
+					"subject": "self"
+				}
+			]
+		},
+		"_comments": "NeXt Evolution campaign player side scheme. When Defeated: flips to Practiced Maneuvers (40194b), its environment"
 	},
 	"Practiced Maneuvers": {
-		"TODO": "campaign mode not supported"
+		"reveal": {
+			"all": [
+				{
+					"name": "move_card_to_board",
+					"grid_name": "villain_misc",
+					"subject": "self"
+				}
+			]
+		},
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "cost",
+					"alteration": -1,
+					"filter_state_trigger": [
+						{
+							"filter_properties": {
+								"type_code": "event"
+							},
+							"filter_properties2": {
+								"printed_cost": 3,
+								"comparison": "ge"
+							}
+						}
+					]
+				}
+			]
+		}
 	},
 	"Precognition": {
 		"manual": {
@@ -6469,10 +6935,74 @@
 		}
 	},
 	"Prepare Defenses": {
-		"TODO": "campaign mode not supported"
+		"additional_cards_set_aside": [
+			{
+				"card": "Prepared Defenses #40195b"
+			}
+		],
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "exclude_from_player_side_scheme_limit",
+					"alteration": 1,
+					"trigger": "self"
+				}
+			]
+		},
+		"interrupt_card_dies": {
+			"trigger": "self",
+			"all": [
+				{
+					"name": "prevent",
+					"subject": "interrupted_event"
+				},
+				{
+					"name": "flip_doublesided_card",
+					"subject": "self"
+				}
+			]
+		},
+		"_comments": "NeXt Evolution campaign player side scheme. When Defeated: flips to Prepared Defenses (40195b), its environment"
 	},
 	"Prepared Defenses": {
-		"TODO": "campaign mode not supported"
+		"reveal": {
+			"all": [
+				{
+					"name": "move_card_to_board",
+					"grid_name": "villain_misc",
+					"subject": "self"
+				}
+			]
+		},
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "defense",
+					"alteration": 1,
+					"filter_state_trigger": [
+						{
+							"filter_properties": {
+								"type_code": "hero"
+							}
+						}
+					]
+				},
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "retaliate",
+					"alteration": 1,
+					"filter_state_trigger": [
+						{
+							"filter_properties": {
+								"type_code": "hero"
+							}
+						}
+					]
+				}
+			]
+		}
 	},
 	"Probability Field": {
 		"interrupt_recovery": {
@@ -7511,10 +8041,117 @@
 		}
 	},
 	"Safehouse": {
-		"TODO": "campaign mode not supported"
+		"once_per_round_per_player": {},
+		"manual": {
+			"board": {
+				"_rules": {
+					"any_player_can_use": true
+				},
+				"Heal 2 damage": [
+					{
+						"name": "constraints",
+						"is_cost": true,
+						"tags": [
+							"alter_ego_action"
+						]
+					},
+					{
+						"name": "mod_tokens",
+						"token_name": "__player_token_active_player",
+						"subject": "self",
+						"modification": -1,
+						"is_cost": true
+					},
+					{
+						"name": "heal",
+						"amount": 2,
+						"subject": "my_identity"
+					}
+				],
+				"Draw 1 card": [
+					{
+						"name": "constraints",
+						"is_cost": true,
+						"tags": [
+							"alter_ego_action"
+						]
+					},
+					{
+						"name": "mod_tokens",
+						"token_name": "__player_token_active_player",
+						"subject": "self",
+						"modification": -1,
+						"is_cost": true
+					},
+					{
+						"name": "draw_cards",
+						"amount": 1
+					}
+				]
+			}
+		},
+		"_comments": "Any player may trigger this ability (limit once per round per player: once_per_round_per_player)"
 	},
 	"Safehouse Established": {
-		"TODO": "campaign mode not supported"
+		"reveal": {
+			"all": [
+				{
+					"name": "move_card_to_board",
+					"grid_name": "villain_misc",
+					"subject": "self"
+				},
+				{
+					"name": "mod_tokens",
+					"token_name": "safehouse",
+					"modification": 1,
+					"subject": "self",
+					"set_to_mod": true,
+					"_comments": "Enters play with 1 safehouse counter (each scenario it is put into play: earned)"
+				}
+			]
+		},
+		"manual": {
+			"board": {
+				"_rules": {
+					"any_player_can_use": true
+				},
+				"Put Safehouse into play": [
+					{
+						"name": "constraints",
+						"is_cost": true,
+						"tags": [
+							"action_ability"
+						]
+					},
+					{
+						"name": "mod_tokens",
+						"token_name": "safehouse",
+						"modification": -1,
+						"subject": "self",
+						"is_cost": true
+					},
+					{
+						"name": "move_card_to_board",
+						"subject": "tutor",
+						"src_container": "set_aside",
+						"grid_name": "upgrade_support_first_player",
+						"filter_state_tutor": [
+							{
+								"filter_properties": {
+									"code": "40197"
+								}
+							}
+						]
+					}
+				]
+			}
+		},
+		"additional_cards_set_aside": [
+			{
+				"card": "Safehouse #40197"
+			}
+		],
+		"_comments": "Safehouse is set aside with Establish Safehouse (and with this card when it is put into play as an earned environment). TODO it belongs to the villain (set aside card): the first player controls it"
 	},
 	"Samurai": {
 		"self_moved_to_board": {
@@ -7614,7 +8251,27 @@
 		}
 	},
 	"Scrambler": {
-		"TODO": "campaign mode not supported"
+		"reveal": {
+			"all": [
+				{
+					"name": "discard",
+					"subject": "boardseek",
+					"subject_count": "all",
+					"needs_selection": true,
+					"selection_count": 1,
+					"selection_type": "equal",
+					"selection_optional": false,
+					"filter_state_seek": [
+						{
+							"filter_group": "group_upgrade_support_my_hero",
+							"filter_properties": {
+								"type_code": "upgrade"
+							}
+						}
+					]
+				}
+			]
+		}
 	},
 	"Seek the Weak": {
 		"reveal_alter_ego": {
@@ -8823,7 +9480,89 @@
 		"_sinister_2a": {}
 	},
 	"Team Assembled": {
-		"TODO": "campaign mode not supported"
+		"reveal": {
+			"all": [
+				{
+					"name": "move_card_to_board",
+					"grid_name": "villain_misc",
+					"subject": "self"
+				},
+				{
+					"name": "mod_tokens",
+					"token_name": "assembly",
+					"modification": 1,
+					"subject": "self",
+					"set_to_mod": true,
+					"_comments": "Enters play with 1 assembly counter (each scenario it is put into play: earned)"
+				}
+			]
+		},
+		"manual": {
+			"board": {
+				"_rules": {
+					"any_player_can_use": true
+				},
+				"Each player may put an ally into play": [
+					{
+						"name": "constraints",
+						"is_cost": true,
+						"tags": [
+							"action_ability"
+						]
+					},
+					{
+						"name": "mod_tokens",
+						"token_name": "assembly",
+						"modification": -1,
+						"subject": "self",
+						"is_cost": true
+					},
+					{
+						"name": "sequence",
+						"sequence_ability": "do_each_player"
+					}
+				]
+			}
+		},
+		"do_each_player": {
+			"all": {
+				"_rules": {
+					"forced": true,
+					"for_each_player": true
+				},
+				"Search for an ally": [
+					{
+						"name": "move_card_to_board",
+						"subject": "tutor_and_choose",
+						"subject_count": "all",
+						"src_container": [
+							"deck_my_hero",
+							"discard_my_hero"
+						],
+						"needs_selection": true,
+						"selection_count": 1,
+						"selection_type": "equal",
+						"selection_optional": true,
+						"filter_state_tutor": [
+							{
+								"filter_properties": {
+									"type_code": "ally"
+								},
+								"filter_properties2": {
+									"cost": 3,
+									"comparison": "le"
+								}
+							}
+						]
+					},
+					{
+						"name": "shuffle_container",
+						"dest_container": "deck_my_hero"
+					}
+				]
+			}
+		},
+		"_comments": "Any player can use the action. Each player may search their deck and discard pile for an ally (printed cost 3 or less) and put it into play"
 	},
 	"Team Investigation": {
 		"manual": {
@@ -10044,10 +10783,61 @@
 		}
 	},
 	"Under Pressure": {
-		"TODO": "campaign mode not supported"
+		"boost": {
+			"all": [
+				{
+					"name": "draw_boost_card",
+					"subject": "villain"
+				}
+			]
+		},
+		"_comments": "Boost: the villain gets 1 additional boost card for this activation"
 	},
 	"Vanisher": {
-		"TODO": "campaign mode not supported"
+		"reveal": {
+			"all": [
+				{
+					"name": "return_card_to_owner_hand",
+					"subject": "boardseek",
+					"sort_by": "function",
+					"sort_descending": true,
+					"sort_name": "get_subject_int_printed_property",
+					"func_params": {
+						"property": "cost"
+					},
+					"filter_state_seek": [
+						{
+							"filter_group": "group_upgrade_support_my_hero",
+							"filter_properties": {
+								"type_code": "support"
+							}
+						}
+					]
+				}
+			]
+		},
+		"boost": {
+			"all": [
+				{
+					"name": "return_card_to_owner_hand",
+					"subject": "boardseek",
+					"sort_by": "function",
+					"sort_descending": true,
+					"sort_name": "get_subject_int_printed_property",
+					"func_params": {
+						"property": "cost"
+					},
+					"filter_state_seek": [
+						{
+							"filter_group": "group_upgrade_support_current_hero_target",
+							"filter_properties": {
+								"type_code": "support"
+							}
+						}
+					]
+				}
+			]
+		}
 	},
 	"Vertigo - A": {
 		"interrupt": {

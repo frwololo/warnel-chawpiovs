@@ -1185,8 +1185,9 @@
 						"add": 3,
 						"min": 0
 					},
-					"summary": "Pincer Maneuver is revealed, with 3 additional threat minus the {value:evasion_counters} evasion counters recorded",
-					"_comments": "Pincer Maneuver revealed, 3 - evasion counters additional threat"
+					"multiplier_extra_threat": "count_players",
+					"summary": "Pincer Maneuver is revealed, with (3 minus the {value:evasion_counters} evasion counters recorded) additional threat per player",
+					"_comments": "Pincer Maneuver revealed, (3 - evasion counters) per player additional threat"
 				},
 				{
 					"name": "campaign_load_cards",
@@ -1283,8 +1284,8 @@
 					"name": "mod_tokens",
 					"token_name": "threat",
 					"subject": "main_scheme",
-					"modification": 1,
-					"summary": "Expert campaign: 1 additional threat on the main scheme"
+					"modification": "1p",
+					"summary": "Expert campaign: 1 additional threat per player on the main scheme"
 				},
 				{
 					"name": "nop",

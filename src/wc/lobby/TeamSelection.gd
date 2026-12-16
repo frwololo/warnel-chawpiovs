@@ -1558,6 +1558,10 @@ func _launch_server_game():
 	#Genesis: roles): asked once the team is set (launches when made)
 	if is_campaign_mode() and _show_campaign_team_choices(gameData.campaign):
 		return
+	#the choice the group makes for this scenario (NeXt Evolution: the
+	#campaign player side scheme), launches when made
+	if is_campaign_mode() and _show_campaign_launch_choice(gameData.campaign):
+		return
 	#the cards each player may add to their deck for this game (Mutant
 	#Genesis: role-building), once their deck and role are known
 	if is_campaign_mode() and _show_campaign_launch_picks(gameData.campaign):
@@ -1719,6 +1723,38 @@ func _on_campaign_team_choices_made(values, dialog):
 	dialog.queue_free()
 	_launch_server_game()
 
+#the choice the group makes when launching (a card id, NeXt Evolution: the
+#campaign player side scheme), recorded with the team (_campaign_start_game).
+#Not asked again when the scenario is played again after a defeat (the log
+#keeps it until the scenario is won). The host makes it
+const CampaignLaunchChoiceScene = preload("res://src/wc/campaign/CampaignLaunchChoice.tscn")
+var _launch_choice_value = null
+
+func _show_campaign_launch_choice(state) -> bool:
+	if _launch_choice_value != null:
+		return false
+	if !CampaignSteps.launch_choice_needed(state, str(_campaign_launch.get("node", ""))):
+		return false
+	var dialog = CampaignLaunchChoiceScene.instance()
+	add_child(dialog)
+	dialog.setup(state)
+	dialog.connect("choice_made", self, "_on_campaign_launch_choice_made", [dialog])
+	dialog.connect("popup_hide", self, "_on_campaign_launch_choice_hidden", [dialog])
+	dialog.popup_centered()
+	return true
+
+func _on_campaign_launch_choice_made(card_id, dialog):
+	_launch_choice_value = card_id
+	dialog.queue_free()
+	_launch_server_game()
+
+func _on_campaign_launch_choice_hidden(dialog):
+	#canceled: asked again at the next launch
+	if is_instance_valid(dialog) and _launch_choice_value == null:
+		yield(get_tree(), "idle_frame")
+		if is_instance_valid(dialog) and !dialog.visible:
+			dialog.queue_free()
+
 #the picks made when launching ({player index: [card ids]}, Mutant Genesis:
 #role-building), recorded with the team (_campaign_start_game). The host
 #makes them for every player
@@ -1812,6 +1848,10 @@ func _campaign_start_game() -> Dictionary:
 	else:
 		for i in heroes.size():
 			state.set_player_deck(i, heroes[i]["deck_data"])
+	#the group's choice for this scenario (the campaign player side scheme)
+	if _launch_choice_value:
+		CampaignSteps.apply_launch_choice(state, str(_launch_choice_value))
+	_launch_choice_value = null
 	#this game's picks (role-building), none when the scenario has none
 	var picks_key = str(CampaignData.get_launch_picks(state.campaign_id).get("log_key", ""))
 	if picks_key:

@@ -369,7 +369,8 @@
 						"from": "cards",
 						"hosted_by": "Routed",
 						"filter_properties": {
-							"type_code": "villain"
+							"type_code": "villain",
+							"use_printed_property": true
 						}
 					},
 					"_comments": "Record each villain defeated (under Routed) under Marauders Defeated"

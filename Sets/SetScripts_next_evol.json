@@ -4707,16 +4707,17 @@
 				}
 			]
 		},
-		"interrupt_card_defeated": {
+		"card_attached": {
 			"filter_state_trigger": [
 				{
 					"filter_properties": {
-						"type_code": "villain"
+						"type_code": "villain",
+						"use_printed_property": true,
 					}
 				}
 			],
 			"condition_board": {
-				"func_name": "count_attachments>=2",
+				"func_name": "count_attachments>=3",
 				"func_params": {
 					"subject": "Routed",
 					"filter_state_attachment": [
@@ -6190,16 +6191,17 @@
 				}
 			]
 		},
-		"interrupt_card_defeated": {
+		"card_attached": {
 			"filter_state_trigger": [
 				{
 					"filter_properties": {
-						"type_code": "villain"
+						"type_code": "villain",
+						"use_printed_property": true,
 					}
 				}
 			],
 			"condition_board": {
-				"func_name": "count_attachments>=2",
+				"func_name": "count_attachments>=3",
 				"func_params": {
 					"subject": "Routed",
 					"filter_state_attachment": [

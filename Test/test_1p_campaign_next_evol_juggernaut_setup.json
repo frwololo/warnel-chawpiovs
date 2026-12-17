@@ -74,7 +74,10 @@
 			],
 			"villain_misc": [
 				{
-					"card": "team assembled"
+					"card": "team assembled",
+					"tokens": {
+						"assembly": 1
+					}
 				},			
 				{
 					"card": "geared up"

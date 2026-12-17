@@ -9553,7 +9553,11 @@
 					"grid_name": "villain_misc",
 					"subject": "self"
 				},
-				{
+			]
+		},
+		"self_moved_to_board": {
+			"board": [
+						{
 					"name": "mod_tokens",
 					"token_name": "assembly",
 					"modification": 1,

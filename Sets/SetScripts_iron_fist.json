@@ -743,7 +743,7 @@
 			"filter_state_trigger": [
 				"filter_same_controller"
 			],
-			"is_optional_board": true,
+			"display_section": "response",
 			"board": [
 				{
 					"name": "if",
@@ -952,7 +952,8 @@
 				},
 				{
 					"name": "ready_card",
-					"subject": "my_hero"
+					"subject": "my_hero",
+					"is_cost": true,
 				}
 			]
 		}
@@ -982,7 +983,11 @@
 					"subject": "my_identity",
 					"modification": 0,
 					"set_to_mod": true
-				}
+				},
+				{
+					"name": "attach_to_card",
+					"subject": "my_identity",
+				}				
 			],
 			"_comments": "When Revealed: move all chi counters from your identity here. Placing chi on Iron Fist instead goes here (Iron Fist's script)"
 		},
@@ -1780,32 +1785,20 @@
 				"target": "my_hero"
 			},
 			"is_optional_board": true,
-			"board": [
-				{
-					"name": "constraints",
-					"is_cost": true,
-					"tags": [
-						"hero_interrupt"
-					]
-				},
-				{
-					"name": "exhaust_card",
-					"is_cost": true,
-					"subject": "self"
-				},
-				{
-					"name": "sequence",
-					"sequence_ability": "do_choose"
-				}
-			],
-			"_comments": "when calculating damage during an attack against you (as Vine Shield, gmw)"
-		},
-		"do_choose": {
-			"all": {
-				"_rules": {
-					"forced": true
-				},
+			"board": {
 				"+1 DEF": [
+					{
+						"name": "constraints",
+						"is_cost": true,
+						"tags": [
+							"hero_interrupt"
+						]
+					},
+					{
+						"name": "exhaust_card",
+						"is_cost": true,
+						"subject": "self"
+					},				
 					{
 						"name": "temporary_effect",
 						"end_condition": "enemy_activation_finished",
@@ -1823,8 +1816,20 @@
 							}
 						}
 					}
-				],
+				],			
 				"Retaliate 1": [
+					{
+						"name": "constraints",
+						"is_cost": true,
+						"tags": [
+							"hero_interrupt"
+						]
+					},
+					{
+						"name": "exhaust_card",
+						"is_cost": true,
+						"subject": "self"
+					},					
 					{
 						"name": "temporary_effect",
 						"end_condition": "enemy_activation_finished",
@@ -1843,8 +1848,9 @@
 						}
 					}
 				]
-			}
-		}
+			},
+			"_comments": "when calculating damage during an attack against you (as Vine Shield, gmw)"
+		},
 	},
 	"Zen-Like Calm": {
 		"manual": {

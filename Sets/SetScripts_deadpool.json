@@ -40,46 +40,48 @@
 			"__name__": "_fourth_wall"
 		},
 		"manual": {
-			"board": [
-				{
-					"name": "constraints",
-					"is_cost": true,
-					"tags": [
-						"action_ability"
-					]
-				},
-				{
-					"name": "mod_tokens",
-					"token_name": "_fourth_wall",
-					"modification": -1,
-					"subject": "self",
-					"is_cost": true
-				},
-				{
-					"name": "discard",
-					"subject": "tutor_and_choose",
-					"src_container": "hand",
-					"is_cost": true
-				},
-				{
-					"name": "move_card_to_container",
-					"subject": "tutor_and_choose",
-					"src_container": "deck",
-					"dest_container": "hand",
-					"filter_state_tutor": [
-						{
-							"filter_properties": {
-								"type_code": "event",
-								"card_set_code": "deadpool"
+			"board": {
+				"Fourth Wall": [
+					{
+						"name": "constraints",
+						"is_cost": true,
+						"tags": [
+							"action_ability"
+						]
+					},
+					{
+						"name": "mod_tokens",
+						"token_name": "_fourth_wall",
+						"modification": -1,
+						"subject": "self",
+						"is_cost": true
+					},
+					{
+						"name": "discard",
+						"subject": "tutor_and_choose",
+						"src_container": "hand",
+						"is_cost": true
+					},
+					{
+						"name": "move_card_to_container",
+						"subject": "tutor_and_choose",
+						"src_container": "deck",
+						"dest_container": "hand",
+						"filter_state_tutor": [
+							{
+								"filter_properties": {
+									"type_code": "event",
+									"card_set_code": "deadpool"
+								}
 							}
-						}
-					]
-				},
-				{
-					"name": "shuffle_container",
-					"dest_container": "deck"
-				}
-			]
+						]
+					},
+					{
+						"name": "shuffle_container",
+						"dest_container": "deck"
+					}
+				]
+			}
 		}
 	},
 	"Cable - Nathan Summers": {

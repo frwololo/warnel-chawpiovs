@@ -1935,7 +1935,9 @@ func load_scenario(init_state):
 		#a test can choose the modular sets (The Hood: 7 among 9 at random)
 		"modular_encounters":scenario_load_data.get("modular_encounters", scenario_data["modular_default"]).duplicate(),
 		"expert_mode": false,
-		"scenario_options": scenario_options
+		"scenario_options": scenario_options,
+		#the mission area (Age of Apocalypse) outside a campaign test
+		"mission_area": scenario_load_data.get("mission_area", false),
 	}
 		
 	gameData.set_scenario_data(launch_data)

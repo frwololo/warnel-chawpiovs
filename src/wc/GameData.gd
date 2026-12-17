@@ -3829,6 +3829,11 @@ func assign_starting_hero():
 	return 0
 
 #TODO error handling?
+#a MISSION side scheme is in play (Age of Apocalypse): allies can be
+#played at the mission
+func is_mission_in_play() -> bool:
+	return !get_tree().get_nodes_in_group("group_mission_schemes").empty()
+
 func get_grid_controller_hero_id(grid_name:String) -> int:
 	var potential_hero_id = grid_name.right(1).to_int()
 	return potential_hero_id
@@ -4174,6 +4179,11 @@ remotesync func remote_load_gamedata(json_data:Dictionary):
 			var save_meta = json_data.get("save_meta", {})
 			var expert_mode = save_meta.get("expert_mode", null) if typeof(save_meta) == TYPE_DICTIONARY else null
 			scenario.load_from_villain(villain_id, _get_board_card_ids(json_data), expert_mode)
+			#a board with cards in the mission area (a test): its grids
+			for grid_name in json_data.get("board", {}):
+				if str(grid_name).begins_with("mission_"):
+					scenario.grid_setup.merge(CFConst.MISSION_GRID_SETUP.duplicate(true))
+					break
 
 	#Board State ()
 	cfc.NMAP.board.loadstate_from_json(json_data)

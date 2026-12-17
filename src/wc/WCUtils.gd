@@ -60,6 +60,21 @@ static func read_json_file(file_path):
 	return content_as_dictionary
 
 #Print debug message
+#sets key to value in every task named task_name of a script (array or
+#choice dictionary of tasks, nested tasks included). Returns the script
+static func set_in_tasks(script, task_name:String, key:String, value):
+	match typeof(script):
+		TYPE_ARRAY:
+			for item in script:
+				set_in_tasks(item, task_name, key, value)
+		TYPE_DICTIONARY:
+			if script.get("name", "") == task_name:
+				script[key] = value
+			for item in script.values():
+				if typeof(item) in [TYPE_ARRAY, TYPE_DICTIONARY]:
+					set_in_tasks(item, task_name, key, value)
+	return script
+
 static func debug_message(msg):
 	if OS.has_feature("debug") and not cfc.is_testing:
 		print_debug(msg)

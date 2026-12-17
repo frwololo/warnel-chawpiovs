@@ -693,6 +693,9 @@ func play_card(script: ScriptTask) -> int:
 
 	var type_code:String = card_to_play.get_property("type_code", "")
 	var grid_name = CFConst.TYPECODE_TO_GRID.get(type_code, "")
+	#an ally played at the mission (Age of Apocalypse)
+	if script.get_property("to_mission", false):
+		grid_name = "mission_allies"
 	var dest_container = CFConst.TYPECODE_TO_PILE.get(type_code, "")
 	
 	var from = ""

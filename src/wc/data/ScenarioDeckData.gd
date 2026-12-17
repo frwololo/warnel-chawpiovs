@@ -516,6 +516,8 @@ func load_from_dict(_scenario:Dictionary):
 	if !primitives:
 		_load_card_scenarios()
 	grid_setup = CFConst.GRID_SETUP.duplicate(true)	
+	if _uses_mission_area(_scenario):
+		grid_setup.merge(CFConst.MISSION_GRID_SETUP.duplicate(true))
 	villain_displacement_x = 0
 	scheme_card_id = _scenario.get("scheme_id")
 	if !scheme_card_id:
@@ -814,6 +816,18 @@ func _load_extra_rules_from_encounters():
 			if ! scenario_data.has("extra_rules"):
 				scenario_data["extra_rules"] = []
 			scenario_data["extra_rules"] += extra_rules			
+
+#the scenario (a test's "mission_area": true) or the campaign (Age of
+#Apocalypse) uses the mission area: its grids are created
+func _uses_mission_area(_scenario:Dictionary) -> bool:
+	if _scenario.get("mission_area", false):
+		return true
+	if gameData.campaign:
+		return load("res://src/wc/campaign/CampaignData.gd").get_campaign(gameData.campaign.campaign_id).get("mission_area", false)
+	return false
+
+func has_mission_area() -> bool:
+	return grid_setup.has("mission_allies")
 
 func get_grid_setup_override(name, default = null):
 	return scenario_data.get("grid_setup_overrides", {}).get(name, default)
@@ -1224,6 +1238,7 @@ func save_to_json():
 		"scheme_id" : scheme_card_id,
 		"modular_encounters" : self.modular_sets,
 		"expert_mode": self.is_expert_mode,
-		"scenario_options": self.scenario_options
+		"scenario_options": self.scenario_options,
+		"mission_area": has_mission_area(),
 	}
 	

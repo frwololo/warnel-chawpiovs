@@ -765,6 +765,14 @@ func init_board_organizers(current_hero_id):
 		board_organizer.set_absolute_position(Vector2(start_x, start_y))
 		board_organizers.append(board_organizer)
 		board_organizer.organize()
+	#the mission area (Age of Apocalypse), when the scenario has one
+	if gameData.scenario.has_mission_area():
+		var mission_layout = CFConst.MISSION_GRID_LAYOUT
+		var mission_organizer = BoardOrganizer.new()
+		mission_organizer.setup(mission_layout, 0)
+		mission_organizer.set_absolute_position(Vector2(mission_layout["x"], mission_layout["y"]) * overall_scale)
+		board_organizers.append(mission_organizer)
+		mission_organizer.organize()
 
 	
 

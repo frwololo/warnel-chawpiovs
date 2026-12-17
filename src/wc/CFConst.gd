@@ -403,6 +403,10 @@ const ALL_TYPE_GROUPS: = [
 	"group_allies",
 	"group_environments",
 	"play_area",
+	"group_mission",
+	"group_mission_allies",
+	"group_mission_enemies",
+	"group_mission_schemes",
 ]
 
 const SECONDARY_TYPES := {
@@ -581,6 +585,47 @@ const GRID_SETUP := {
 		"focusable": false
 	},					
 }
+#The mission area (Age of Apocalypse side missions): a separate play area,
+#controlled by no player. Its grids are created only when the scenario or
+#the campaign uses it ("mission_area": true, ScenarioDeckData), laid out
+#by MISSION_GRID_LAYOUT (BoardOrganizer). Cards in it are in play, but in
+#none of the usual groups (TYPES_TO_GROUPS): abilities that don't refer to
+#the mission area don't see them (MISSION_GROUPS instead). Player cards in
+#it have a blank text box (CardTemplate.retrieve_scripts)
+const MISSION_GRID_SETUP := {
+	"mission_schemes": {"x": 0, "y": 0, "columns": 2, "display_name": "mission"},
+	"mission_enemies": {"x": 0, "y": 0, "columns": 4, "display_name": "mission enemies"},
+	"mission_allies": {"x": 0, "y": 0, "columns": 6, "display_name": "mission allies"},
+}
+
+const MISSION_GRID_LAYOUT := {
+	"name": "mission",
+	"type": "vertical",
+	"x": 1200,
+	"y": 250,
+	"scale": 0.3,
+	"max_width": 300,
+	"max_height": 250,
+	"children": [
+		{
+			"name": "mission_top",
+			"type": "horizontal",
+			"children": [
+				{"name": "mission_enemies", "type": "grid", "take_no_space_if_empty": true},
+				{"name": "mission_schemes", "type": "grid"},
+			]
+		},
+		{"name": "mission_allies", "type": "grid"},
+	]
+}
+
+#groups of the cards in the mission area, by type (instead of TYPES_TO_GROUPS)
+const MISSION_GROUPS := {
+	"ally": ["group_mission", "group_mission_allies"],
+	"minion": ["group_mission", "group_mission_enemies"],
+	"side_scheme": ["group_mission", "group_mission_schemes"],
+}
+
 const HERO_GRID_SETUP := {
 	"encounters_facedown" :{
 		"x" : 0,
@@ -1276,15 +1321,14 @@ const DEFAULT_SETTINGS:= {
 #sets only a campaign puts in a game (The Galaxy's Most Wanted: the campaign
 #side schemes): loaded, but in no modular set
 const CAMPAIGN_ONLY_SETS := [
-	"challenge",
-	"bad_publicity",
+	"aoa_campaign",
+	"aoa_mission",	
+	"bad_publicity",	
+	"challenge",	
 ]
 
 #sets that are not supported by the code and should not be loaded
 const EXCLUDED_SETS := [
-	#campaign sets
-	"aoa_campaign",
-	"aoa_mission",
 	#PvP exclusive sets
 	"standard_pvp"
 ]
@@ -1398,7 +1442,7 @@ const SCRIPT_BREAKPOINT_TRIGGER_NAME := "interrupt_thwart_started"
 
 
 const GAME_VERSION := "1.11.0"
-const BUILD_NUMBER := "20261216-1406"
+const BUILD_NUMBER := "20261217-2206"
 const VERSION_CHECK_URL := "https://api.github.com/repos/frwololo/warnel-chawpiovs/releases"
 const GITHUB_URL := "https://github.com/frwololo/warnel-chawpiovs/releases"
 

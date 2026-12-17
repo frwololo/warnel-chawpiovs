@@ -1551,6 +1551,11 @@ func get_state_exec_no_cache() -> String:
 #adds our card to group names matching its type and hero owner
 # e.g. "allies2" means allies belonging to hero 2
 # 0 is valid and represents the villain
+#the card is in the mission area (Age of Apocalypse): see CFConst.MISSION_GROUPS
+func is_in_mission_area() -> bool:
+	var grid = get_grid_name()
+	return grid != null and str(grid).begins_with("mission_") and is_onboard()
+
 func update_hero_groups():
 	var type_code = properties.get("type_code", "")
 	var secondary_type_code = properties.get("secondary_type_code", "")
@@ -1562,6 +1567,8 @@ func update_hero_groups():
 			if self.is_in_group(hero_group):
 				self.remove_from_group(hero_group)	
 	
+	if is_in_mission_area():
+		return
 	var groups:Array = CFConst.TYPES_TO_GROUPS.get(type_code, [])
 	if secondary_type_code:
 		groups += CFConst.TYPES_TO_GROUPS.get(secondary_type_code, [])
@@ -1583,6 +1590,14 @@ func update_groups() -> void :
 		if self.is_in_group(group):
 			self.remove_from_group(group)	
 			
+	if is_in_mission_area():
+		var mission_groups = CFConst.MISSION_GROUPS.get(type_code, ["group_mission"])
+		if secondary_type_code:
+			mission_groups = CFConst.MISSION_GROUPS.get(secondary_type_code, mission_groups)
+		for group in mission_groups:
+			self.add_to_group(group)
+		return
+
 	var groups:Array = CFConst.TYPES_TO_GROUPS.get(type_code, [])
 	if secondary_type_code:
 		groups += CFConst.TYPES_TO_GROUPS.get(secondary_type_code, [])
@@ -1690,6 +1705,13 @@ func common_post_move_scripts(new_host: String, old_host: String, _move_tags: Ar
 		self.set_controller_hero_id(new_hero_id)
 		if moved_to_board:
 			unlock_controller_hero_id()
+	#the mission area is controlled by no player (its cards still go to
+	#their owner's piles when they leave play)
+	if moved_to_board and is_in_mission_area():
+		self.set_controller_hero_id(0)
+	#where it runs its scripts may have changed (a card moving between
+	#grids keeps its state)
+	_state_exec_cache = ""
 	
 	#kind of hack, if a card is moving to board (including from the board itself)
 	# and is an encounter, we force its controller to being the villain depending on where it lands 
@@ -2351,6 +2373,20 @@ func retrieve_scripts(trigger: String, filters := {}) -> Dictionary:
 
 	if script_overrides.has(trigger):
 		result = script_overrides[trigger].duplicate(true)
+
+	#a player card in the mission area has a blank text box (Age of
+	#Apocalypse: allies at the mission only count for mission attempts)
+	if is_in_mission_area() and !is_encounter():
+		return {}
+	#while a mission side scheme is in play, an ally is played either in
+	#its controller's area or at the mission
+	if trigger == "manual" and get_property("type_code", "") == "ally" \
+			and typeof(result.get("hand", null)) == TYPE_ARRAY and gameData.is_mission_in_play():
+		result = result.duplicate(true)
+		result["hand"] = {
+			"Play": result["hand"],
+			"Play to the mission": WCUtils.set_in_tasks(result["hand"].duplicate(true), "play_card", "to_mission", true),
+		}
 
 	var engine_addons = retrieve_engine_scripts(trigger, filters)
 	if engine_addons:

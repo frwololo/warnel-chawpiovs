@@ -1,0 +1,303 @@
+{
+	"_comments": [
+		"Mission area (Age of Apocalypse): a MISSION side scheme and an ally at the mission are in play, but in none of the usual groups (abilities that don't refer to the mission area don't see them): the ally isn't one of Tigra's allies, the MISSION scheme isn't one of the schemes (only Cut Off Support is). Nothing happens in this test, its checks are the additional_checks"
+	],
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"owner": 1,
+					"hero": "56001a"
+				}
+			}
+		],
+		"board": {
+			"discard_villain": [],
+			"villain": [
+				{
+					"card": "Iron Man - 1 #56059",
+					"tokens": {
+						"tough": 1
+					}
+				}
+			],
+			"schemes": [
+				{
+					"card": "Cut Off Support - 1B #56063b",
+					"tokens": {
+						"__player_token1": 1,
+						"__player_token2": 1,
+						"__player_token3": 1,
+						"__player_token4": 1
+					}
+				}
+			],
+			"set_aside": [
+				{
+					"card": "The Hood #56024"
+				},
+				{
+					"card": "Criminal Underworld #56025"
+				},
+				{
+					"card": "The Hood's Mantle #56026"
+				},
+				{
+					"card": "Madame Masque #56027"
+				},
+				{
+					"card": "Jigsaw #56028",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Iron Man - 2 #56060"
+				},
+				{
+					"card": "Pro-Registration Tactics - 2A #56064a"
+				},
+				{
+					"card": "Negative Zone Prison - 2B #56064b"
+				}
+			],
+			"removed_from_game": [
+				{
+					"card": "Superhero Registration Act - 1A #56063a",
+					"owner_hero_id": 0
+				}
+			],
+			"deck1": [
+				{
+					"card": "Savage Strike #56017",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Assess the situation",
+					"owner_hero_id": 1
+				}
+			],
+			"discard1": [],
+			"identity1": [
+				{
+					"card": "Tigra #56001a"
+				}
+			],
+			"upgrade_support1": [],
+			"others": [
+				{
+					"card": "Arc Reactor #56068",
+					"owner_hero_id": 0,
+					"host": "56059"
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Mighty Avengers #56076"
+				},
+				{
+					"card": "In Too Deep"
+				},
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Hydra Mercenary"
+				}
+			],
+			"enemies1": [],
+			"allies1": [],
+			"hand1": [],
+			"mission_schemes": [
+				{
+					"card": "Evacuate Survivors #45167a",
+					"tokens": {
+						"threat": 4
+					}
+				}
+			],
+			"mission_allies": [
+				{
+					"card": "Moon Knight - Marc Spector",
+					"owner_hero_id": 1
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "other",
+			"value": "wait_a_bit"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"owner": 1,
+					"hero": "56001a"
+				}
+			}
+		],
+		"board": {
+			"discard_villain": [],
+			"villain": [
+				{
+					"card": "Iron Man - 1 #56059",
+					"tokens": {
+						"tough": 1
+					}
+				}
+			],
+			"schemes": [
+				{
+					"card": "Cut Off Support - 1B #56063b",
+					"tokens": {
+						"__player_token1": 1,
+						"__player_token2": 1,
+						"__player_token3": 1,
+						"__player_token4": 1
+					}
+				}
+			],
+			"set_aside": [
+				{
+					"card": "The Hood #56024"
+				},
+				{
+					"card": "Criminal Underworld #56025"
+				},
+				{
+					"card": "The Hood's Mantle #56026"
+				},
+				{
+					"card": "Madame Masque #56027"
+				},
+				{
+					"card": "Jigsaw #56028",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Iron Man - 2 #56060"
+				},
+				{
+					"card": "Pro-Registration Tactics - 2A #56064a"
+				},
+				{
+					"card": "Negative Zone Prison - 2B #56064b"
+				}
+			],
+			"removed_from_game": [
+				{
+					"card": "Superhero Registration Act - 1A #56063a",
+					"owner_hero_id": 0
+				}
+			],
+			"deck1": [
+				{
+					"card": "Savage Strike #56017",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Assess the situation",
+					"owner_hero_id": 1
+				}
+			],
+			"discard1": [],
+			"identity1": [
+				{
+					"card": "Tigra #56001a"
+				}
+			],
+			"upgrade_support1": [],
+			"others": [
+				{
+					"card": "Arc Reactor #56068",
+					"owner_hero_id": 0,
+					"host": "56059"
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Mighty Avengers #56076"
+				},
+				{
+					"card": "In Too Deep"
+				},
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Hydra Mercenary"
+				}
+			],
+			"enemies1": [],
+			"allies1": [],
+			"hand1": [],
+			"mission_schemes": [
+				{
+					"card": "Evacuate Survivors #45167a",
+					"tokens": {
+						"threat": 4
+					}
+				}
+			],
+			"mission_allies": [
+				{
+					"card": "Moon Knight - Marc Spector",
+					"owner_hero_id": 1
+				}
+			]
+		}
+	},
+	"additional_checks": [
+		{
+			"func_name": "count_cards==0",
+			"func_params": {
+				"subject": "boardseek",
+				"subject_count": "all",
+				"filter_state_seek": [
+					{
+						"filter_group": "group_allies"
+					}
+				]
+			}
+		},
+		{
+			"func_name": "count_cards==1",
+			"func_params": {
+				"subject": "boardseek",
+				"subject_count": "all",
+				"filter_state_seek": [
+					{
+						"filter_group": "group_mission_allies"
+					}
+				]
+			}
+		},
+		{
+			"func_name": "count_cards==1",
+			"func_params": {
+				"subject": "boardseek",
+				"subject_count": "all",
+				"filter_state_seek": [
+					{
+						"filter_group": "group_mission_schemes"
+					}
+				]
+			}
+		},
+		{
+			"func_name": "count_cards==1",
+			"func_params": {
+				"subject": "boardseek",
+				"subject_count": "all",
+				"filter_state_seek": [
+					{
+						"filter_group": "group_schemes"
+					}
+				]
+			}
+		}
+	]
+}

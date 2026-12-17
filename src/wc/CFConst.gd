@@ -606,6 +606,10 @@ const MISSION_GRID_LAYOUT := {
 	"scale": 0.3,
 	"max_width": 300,
 	"max_height": 250,
+	#a rounded background behind the whole area (BoardOrganizer)
+	"bg_color": Color(0.30, 0.1, 0.40, 0.40),
+	"bg_corner_radius": 12,
+	"bg_margin": 8,
 	"children": [
 		{
 			"name": "mission_top",

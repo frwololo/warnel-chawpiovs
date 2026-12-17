@@ -19,6 +19,13 @@ var my_absolute_position: Vector2
 var my_size:= Vector2(1,1)
 var my_scale: float = 1
 
+#a background drawn behind the whole box (the def's "bg_color", with
+#"bg_corner_radius" and "bg_margin" in pixels), e.g. the mission area
+var bg_color = null
+var bg_corner_radius := 12
+var bg_margin := 8
+var _bg_panel: Panel = null
+
 #to compute scale
 var max_size: Vector2
 var min_size: Vector2
@@ -43,6 +50,10 @@ func setup(def:Dictionary, hero_id, _scale = 0):
 	spacer = Vector2(50,50) *  cfc.hardcoded_positions_modifier.x
 	
 	box_type = string_to_box_type(def.get("type", "horizontal"))
+	if def.has("bg_color"):
+		bg_color = Color(def["bg_color"])
+		bg_corner_radius = def.get("bg_corner_radius", bg_corner_radius)
+		bg_margin = def.get("bg_margin", bg_margin)
 	var x = def.get("x", 0)
 	var y = def.get("y", 0)
 	my_absolute_position = Vector2(x, y)
@@ -372,6 +383,7 @@ func organize():
 	rescale()
 	reposition_children()
 	display_new_positions()
+	_update_background()
 	#taken after the piles are placed, so that it holds where they ended up
 	_last_layout_signature = _layout_signature()
 
@@ -398,6 +410,37 @@ func _layout_signature() -> Array:
 		else: #this is a hbox/vbox entiry
 			result.append(child._layout_signature())
 	return result
+
+#the background panel covers the grids and piles of this box, plus a margin
+func _update_background():
+	if bg_color == null:
+		return
+	var bounds = null
+	for item_data in get_item_nodes():
+		var item = item_data["item"]
+		var rect
+		if item as BoardPlacementGrid:
+			if !item.visible:
+				continue
+			rect = Rect2(item.rect_position, item.rect_size * item.rect_scale)
+		else:
+			rect = Rect2(item.position, item.card_size * item.scale)
+		bounds = rect if bounds == null else bounds.merge(rect)
+	if bounds == null:
+		return
+	if !is_instance_valid(_bg_panel):
+		_bg_panel = Panel.new()
+		_bg_panel.name = "bg_" + str(my_name)
+		_bg_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var style = StyleBoxFlat.new()
+		style.bg_color = bg_color
+		style.set_corner_radius_all(bg_corner_radius)
+		_bg_panel.add_stylebox_override("panel", style)
+		cfc.NMAP.board.add_child(_bg_panel)
+		#drawn first: behind the grids and cards
+		cfc.NMAP.board.move_child(_bg_panel, 0)
+	_bg_panel.rect_position = bounds.position - Vector2(bg_margin, bg_margin)
+	_bg_panel.rect_size = bounds.size + Vector2(bg_margin, bg_margin) * 2
 
 #the piles and grids laid out by this organizer and its sub boxes:
 #[{"name": "allies2", "item": node}, ...]

@@ -2462,6 +2462,72 @@ func exhaust_card(script: ScriptTask) -> int:
 		retcode = card.exhaustme(false, true, costs_dry_run(), tags)
 	return(retcode)
 
+#Age of Apocalypse: resolves a mission attempt, after its cards were
+#discarded from the top of the deck (the script's subjects, e.g. a saved
+#variable: the ones no longer in a discard pile or a deck, e.g. attached to
+#Abyss, don't count; a deck emptied by the discard gets its discard pile
+#shuffled back into it). Each card is assigned to a different ally at the mission,
+#which participates if a resource icon matches (wild matches any icon):
+#the assignment with the most participants (then the most ATK + THW) is
+#used. The participants' ATK is dealt to the enemies at the mission one at
+#a time (the Overseer last), their THW removed from the MISSION scheme
+func mission_attempt(script: ScriptTask) -> int:
+	if costs_dry_run():
+		return CFConst.ReturnCode.CHANGED
+	var cards = []
+	for card in script.subjects:
+		if !is_instance_valid(card) or !card.get_parent():
+			continue
+		var pile_name = card.get_parent().get_name().to_lower()
+		if pile_name.begins_with("discard") or pile_name.begins_with("deck"):
+			cards.append(card)
+	var tree = cfc.get_tree()
+	var allies = tree.get_nodes_in_group("group_mission_allies")
+	#an Overseer (Mister Sinister): each resource icon used once
+	var unique_icons = false
+	for card in tree.get_nodes_in_group("group_mission"):
+		if card.get_property("mission_unique_resource_icons", 0):
+			unique_icons = true
+	var best = preload("res://src/wc/mission/MissionAttempt.gd").best_assignment(cards, allies, unique_icons)
+	var attack = 0
+	var thwart = 0
+	var participants = []
+	for ally in best:
+		participants.append(ally)
+		attack += int(ally.get_property("attack", 0))
+		thwart += int(ally.get_property("thwart", 0))
+
+	#damage, one enemy at a time, the Overseer last
+	var enemies = tree.get_nodes_in_group("group_mission_enemies")
+	var others = []
+	var overseers = []
+	for enemy in enemies:
+		if enemy.get_property("card_set_code", "") == "overseer":
+			overseers.append(enemy)
+		else:
+			others.append(enemy)
+	var pool = attack
+	for enemy in others + overseers:
+		if pool <= 0:
+			break
+		var remaining = enemy.get_property("health", 0) - enemy.tokens.get_token_count("damage")
+		var amount = min(pool, remaining) if remaining > 0 else pool
+		pool -= amount
+		_add_task_on_stack(script, {"name": "deal_damage", "amount": amount, "tags": ["mission_attempt"]}, [enemy])
+	var schemes = tree.get_nodes_in_group("group_mission_schemes")
+	if thwart and schemes:
+		_add_task_on_stack(script, {"name": "remove_threat", "amount": thwart, "tags": ["mission_attempt"]}, [schemes[0]])
+
+	var details = {"participants": participants, "attack": attack, "thwart": thwart, "discarded": cards, "assignment": best}
+	cfc.NMAP.board.show_mission_window(details)
+	scripting_bus.emit_signal_on_stack("mission_attempt_resolved", script.owner, details)
+	return CFConst.ReturnCode.CHANGED
+
+func _add_task_on_stack(script: ScriptTask, definition: Dictionary, subjects: Array):
+	var task = ScriptTask.new(script.owner, definition, script.owner, script.trigger_details)
+	task.set_subjects(subjects)
+	gameData.theStack.add_script(SimplifiedStackScript.new(task))
+
 func discard(script: ScriptTask):
 	if !script.subjects and !script.script_definition.has("subject"):
 		script.subjects = [script.owner]
@@ -2505,7 +2571,8 @@ func discard(script: ScriptTask):
 				"amount": script.subjects.size(),
 				"source": from_top_of_deck.get_name().to_lower(),
 				"deck_owner":  controller_hero,
-				"player_deck": (controller_hero != null)
+				"player_deck": (controller_hero != null),
+				"tags": script.get_property(SP.KEY_TAGS, []),
 			}
 			scripting_bus.emit_signal_on_stack("cards_discarded_from_top_of_deck", script.subjects[0],	signal_details)
 		return CFConst.ReturnCode.CHANGED	

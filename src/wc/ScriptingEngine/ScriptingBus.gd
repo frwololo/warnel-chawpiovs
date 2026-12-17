@@ -13,6 +13,11 @@ signal card_discarded_from_top_of_deck(card,details)
 # warning-ignore:unused_signal
 signal cards_discarded_from_top_of_deck(card,details)
 
+#Age of Apocalypse: a mission attempt was resolved (the MISSION side
+#schemes' Forced Response). details: "participants", "attack", "thwart"
+# warning-ignore:unused_signal
+signal mission_attempt_resolved(card,details)
+
 # warning-ignore:unused_signal
 signal card_selected(selection_window, details)
 # warning-ignore:unused_signal

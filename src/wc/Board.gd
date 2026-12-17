@@ -776,6 +776,21 @@ func init_board_organizers(current_hero_id):
 
 	
 
+#Age of Apocalypse: the zoomed in view of the mission area (one at a time),
+#with the result of a mission attempt when given
+const MissionWindowScene = preload("res://src/wc/mission/MissionWindow.tscn")
+var _mission_window = null
+
+func show_mission_window(attempt_details: Dictionary = {}):
+	#not while tests run (nothing would close it)
+	if gameData.testSuite or gameData.run_auto_tests or cfc.is_test_worker():
+		return
+	if is_instance_valid(_mission_window):
+		_mission_window.queue_free()
+	_mission_window = MissionWindowScene.instance()
+	add_child(_mission_window)
+	_mission_window.setup(attempt_details)
+
 func post_cards_moved_load():
 	hide_all_hands()
 	gameData.assign_starting_hero()

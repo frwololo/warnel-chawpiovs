@@ -2755,6 +2755,9 @@ func execute_scripts(
 	if ! get_potential_scripts(trigger):
 		if trigger == "manual" and run_type == CFInt.RunType.NORMAL:
 			_log_click("no manual script")
+			#a card at the mission: the zoomed in view of the mission area
+			if is_in_mission_area():
+				cfc.NMAP.board.show_mission_window()
 		return null
 
 	#from this point we work on a copy of the passed trigger_details,

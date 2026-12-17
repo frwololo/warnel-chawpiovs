@@ -5043,20 +5043,65 @@
 		}
 	},
 	"Mission Team": {
-		"TODO": "campaign mode not supported",
+		"_comments": "Front side (45171a). Only the mission attempt for now (no choice):  the top cards of your deck (1 per ally at the mission) are discarded, then the attempt is resolved (mission_attempt) once their responses are done (the Overseers' Mission Response). TODO the cost reduction for the next ally played to the mission, the back side (45171b), cannot be discarded",
 		"manual": {
 			"board": [
-				{
-					"name": "exhaust_card",
-					"is_cost": true,
-					"subject": "self"
-				},
 				{
 					"name": "constraints",
 					"is_cost": true,
 					"tags": [
 						"action_ability"
 					]
+				},
+				{
+					"name": "exhaust_card",
+					"is_cost": true,
+					"subject": "self"
+				},
+				{
+					"name": "discard",
+					"subject": "index",
+					"subject_index": "top",
+					"src_container": "deck_my_hero",
+					"subject_count": {
+						"func_name": "count_cards",
+						"func_params": {
+							"subject": "boardseek",
+							"subject_count": "all",
+							"filter_state_seek": [
+								{
+									"filter_group": "group_mission_allies"
+								}
+							]
+						}
+					},
+					"tags": [
+						"mission_attempt",
+						"immediate"
+					]
+				},
+				{
+					"name": "save_variable",
+					"var_name": "mission_discarded",
+					"var_type": "subject",
+					"value": "previous"
+				},
+				{
+					"name": "sequence",
+					"sequence_ability": "do_mission_attempt",
+					"delay_until_no_activity": true
+				}
+			]
+		},
+		"do_mission_attempt": {
+			"board": [
+				{
+					"name": "mission_attempt",
+					"subject": "mission_discarded"
+				},
+				{
+					"name": "forget_variable",
+					"var_name": "mission_discarded"
 				}
 			]
 		}

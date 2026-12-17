@@ -1102,7 +1102,10 @@ func heroes_container_update(hero_id, slot):
 
 #enables/disables some scenarios depending on current state of the selection
 #e.g. if some specific heroes are selected, vilains of the same name cannot be chosen
+const ENABLE_SAME_NAME_VILLAIN = false
 func scenarios_availability_update():
+	if ENABLE_SAME_NAME_VILLAIN:
+		return
 	var shortnames = []
 	for i in HERO_COUNT:
 		var hero_data: HeroDeckData = team[i]

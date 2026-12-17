@@ -523,6 +523,7 @@
 			]
 		},
 		"interrupt_remove_threat": {
+			"display_section": "paragraph_1",
 			"event_filters": {
 				"subject": "self",
 				"filter_state_actual_source": [

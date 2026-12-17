@@ -57,38 +57,40 @@
 			"__name__": "_burstein"
 		},
 		"manual": {
-			"board": [
-				{
-					"name": "constraints",
-					"is_cost": true,
-					"tags": [
-						"action_ability"
-					]
-				},
-				{
-					"name": "mod_tokens",
-					"token_name": "_burstein",
-					"modification": -1,
-					"subject": "self",
-					"is_cost": true
-				},
-				{
-					"name": "move_card_to_container",
-					"subject": "tutor",
-					"src_container": [
-						"deck",
-						"discard"
-					],
-					"dest_container": "hand",
-					"filter_state_tutor": [
-						"Burstein Process"
-					]
-				},
-				{
-					"name": "shuffle_container",
-					"dest_container": "deck"
-				}
-			]
+			"board": {
+				"Burstein Process": [
+					{
+						"name": "constraints",
+						"is_cost": true,
+						"tags": [
+							"action_ability"
+						]
+					},
+					{
+						"name": "mod_tokens",
+						"token_name": "_burstein",
+						"modification": -1,
+						"subject": "self",
+						"is_cost": true
+					},
+					{
+						"name": "move_card_to_container",
+						"subject": "tutor",
+						"src_container": [
+							"deck",
+							"discard"
+						],
+						"dest_container": "hand",
+						"filter_state_tutor": [
+							"Burstein Process"
+						]
+					},
+					{
+						"name": "shuffle_container",
+						"dest_container": "deck"
+					}
+				]
+			}
 		}
 	},
 	"Jessica Jones": {

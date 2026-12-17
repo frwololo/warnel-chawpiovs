@@ -444,7 +444,7 @@
 									}
 								}
 							],
-							"summary": "{hero} is dealt 1 of them, facedown"
+							"summary": "{hero} is dealt Black Tom Cassidy or Creeping willow, facedown"
 						}
 					]
 				},
@@ -666,20 +666,29 @@
 					"summary": "Earned campaign environments are put into play"
 				},
 				{
-					"name": "mod_tokens",
-					"token_name": "threat",
-					"subject": "boardseek",
-					"modification": {
-						"campaign_value": "earned_environments"
-					},
-					"multiplier_modification": "count_players",
-					"filter_state_seek": [
-						{
-							"filter_properties": {
-								"Name": "Stryfe's Grasp"
-							}
+					"name": "campaign_rule",
+					"rule": {
+						"card_moved_to_board": {
+							"filter_state_trigger": [
+								{
+									"filter_properties": {
+										"Name": "Stryfe's Grasp"
+									}
+								}
+							],
+							"all": [
+								{
+									"name": "mod_tokens",
+									"token_name": "threat",
+									"subject": "trigger",
+									"modification": {
+										"campaign_value": "earned_environments"
+									},
+									"multiplier_modification": "count_players"
+								}
+							]
 						}
-					],
+					},
 					"summary": "1 threat per player on Stryfe's Grasp per earned environment in play"
 				},
 				{

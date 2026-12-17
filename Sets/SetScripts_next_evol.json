@@ -2758,8 +2758,8 @@
 		"additional_cards_set_aside": [
 			{
 				"card": "Geared Up #40192b"
-			},		
-		],		
+			}
+		],
 		"alterants": {
 			"board": [
 				{
@@ -4173,11 +4173,6 @@
 					]
 				},
 				{
-					"name": "exhaust_card",
-					"is_cost": true,
-					"subject": "my_hero"
-				},
-				{
 					"name": "pay_cost",
 					"cost": {
 						"physical": 2
@@ -4712,7 +4707,7 @@
 				{
 					"filter_properties": {
 						"type_code": "villain",
-						"use_printed_property": true,
+						"use_printed_property": true
 					}
 				}
 			],
@@ -5155,12 +5150,13 @@
 		}
 	},
 	"Malice": {
+		"_surge": {},
 		"card_defeated": {
 			"trigger": "self",
 			"all": [
 				{
 					"name": "attach_to_card",
-					"subject" :"boardseek",
+					"subject": "boardseek",
 					"subject_count": 1,
 					"sort_by": "function",
 					"sort_name": "get_subject_int_printed_property",
@@ -5175,10 +5171,10 @@
 							},
 							"filter_properties2": {
 								"trait_psionic": 0
-							}							
+							}
 						}
 					]
-				}, 
+				}
 			]
 		},
 		"card_attached": {
@@ -5219,7 +5215,7 @@
 					"subject": "host"
 				}
 			]
-		}			
+		}
 	},
 	"Manufactured Drama": {
 		"card_moved_to_board": {
@@ -5774,7 +5770,11 @@
 					"name": "move_card_to_board",
 					"grid_name": "villain_misc",
 					"subject": "self"
-				},
+				}
+			]
+		},
+		"self_moved_to_board": {
+			"board": [
 				{
 					"name": "mod_tokens",
 					"token_name": "prep",
@@ -6260,7 +6260,7 @@
 				{
 					"filter_properties": {
 						"type_code": "villain",
-						"use_printed_property": true,
+						"use_printed_property": true
 					}
 				}
 			],
@@ -6645,6 +6645,9 @@
 				},
 				"Discard 1 resource card": [
 					{
+						"name": "surge"
+					},
+					{
 						"name": "discard",
 						"subject": "tutor",
 						"src_container": "hand_my_hero",
@@ -6664,6 +6667,9 @@
 					}
 				],
 				"Take 2 damage": [
+					{
+						"name": "surge"
+					},
 					{
 						"name": "deal_damage",
 						"amount": 2,
@@ -9552,12 +9558,12 @@
 					"name": "move_card_to_board",
 					"grid_name": "villain_misc",
 					"subject": "self"
-				},
+				}
 			]
 		},
 		"self_moved_to_board": {
 			"board": [
-						{
+				{
 					"name": "mod_tokens",
 					"token_name": "assembly",
 					"modification": 1,
@@ -10853,6 +10859,7 @@
 		}
 	},
 	"Under Pressure": {
+		"_surge": {},
 		"boost": {
 			"all": [
 				{
@@ -10860,8 +10867,7 @@
 					"subject": "villain"
 				}
 			]
-		},
-		"_comments": "Boost: the villain gets 1 additional boost card for this activation"
+		}
 	},
 	"Vanisher": {
 		"reveal": {

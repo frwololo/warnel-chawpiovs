@@ -9,6 +9,10 @@ var script_definition:= {}
 # var b = "text"
 
 func set_values(_parent_script, _script: Dictionary):
+	if _parent_script and typeof (_parent_script) != TYPE_OBJECT:
+		var _error = 1
+		_parent_script = null
+		cfc.LOG("{obj_type} Incorrect object type in GameObserverItem.set_values", true) 
 	parent_script = _parent_script
 	script_definition = precompute_script_values(_script)
 

@@ -81,6 +81,8 @@ func _get_script_sceng(trigger, script = null, run_bg_cost_check = true):
 func _remove_all_children():
 	for removal_condition in removal_conditions:
 			var object = removal_condition["object"]
+			if !is_instance_valid(object):
+				continue
 			_objects.erase(object)
 			remove_child(object)
 			object.queue_free()
@@ -274,7 +276,7 @@ func export_to_json():
 		for override in overrides:
 			_overrides[key].append(
 				{
-					"owner_guid": override.owner.get_guid(),
+					"owner_guid": guidMaster.get_guid(override.owner),
 					"override": override.override
 				}
 			)
@@ -289,7 +291,7 @@ func export_to_json():
 		_removal_conditions.append({
 			"event": removal_condition.event,
 			"filters": removal_condition.filters,
-			"object_guid": removal_condition.object.get_guid()
+			"object_guid": guidMaster.get_guid(removal_condition.object)
 		})
 	
 
@@ -299,7 +301,7 @@ func export_to_json():
 		_extra_script_removal_conditions.append({
 			"event": extra_script_removal_condition.event,
 			"event_filters": extra_script_removal_condition.event_filters,
-			"card_guid": extra_script_removal_condition.card.get_guid(), 
+			"card_guid": guidMaster.get_guid(extra_script_removal_condition.card), 
 			"script_id": extra_script_removal_condition.script_id
 		})	
 

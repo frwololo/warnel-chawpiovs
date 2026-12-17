@@ -402,12 +402,13 @@ func init_properties(script: ScriptTask) -> int:
 	return(retcode)
 
 func shuffle_container(script) -> int:
-	var dest_container_array = script.get_property(SP.KEY_DEST_CONTAINER, "").to_lower()
+	var dest_container_array = script.get_property(SP.KEY_DEST_CONTAINER, "")
 	if typeof(dest_container_array) == TYPE_STRING:
 		dest_container_array = [dest_container_array]
-	
+		
 	var result = CFConst.ReturnCode.FAILED
 	for dest_container_str in dest_container_array:
+		dest_container_str = dest_container_str.to_lower()
 		var dest_container: CardContainer = cfc.get_container(dest_container_str)
 		if dest_container:
 			result = CFConst.ReturnCode.CHANGED

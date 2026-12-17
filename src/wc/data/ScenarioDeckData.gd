@@ -594,6 +594,8 @@ func _add_campaign_setup():
 				var cards = task.get("cards", [])
 				if typeof(cards) == TYPE_ARRAY:
 					_campaign_set_aside += cards
+				else: #string. We retrieve a group from the campaign state
+					_campaign_set_aside += gameData.campaign.get_value(cards)
 			"campaign_remove_villains":
 				var removed = task.get("cards", [])
 				if typeof(removed) == TYPE_ARRAY:

@@ -5155,7 +5155,71 @@
 		}
 	},
 	"Malice": {
-		"TODO": "When Defeated: Malice attaches to the highest cost non-Psionic ally, which engages its controller as a Possessed minion: not supported yet (Surge works)"
+		"card_defeated": {
+			"trigger": "self",
+			"all": [
+				{
+					"name": "attach_to_card",
+					"subject" :"boardseek",
+					"subject_count": 1,
+					"sort_by": "function",
+					"sort_name": "get_subject_int_printed_property",
+					"func_params": {
+						"property": "cost"
+					},
+					"sort_descending": true,
+					"filter_state_seek": [
+						{
+							"filter_properties": {
+								"type_code": "ally"
+							},
+							"filter_properties2": {
+								"trait_psionic": 0
+							}							
+						}
+					]
+				}, 
+			]
+		},
+		"card_attached": {
+			"trigger": "self",
+			"board": [
+				{
+					"name": "move_card_to_board",
+					"tags": [
+						"facedown",
+						"Init"
+					],
+					"set_properties": {
+						"type_code": "minion",
+						"shortname": "Possessed",
+						"trait_possessed": 1,
+						"attack": {
+							"func_name": "get_subject_int_printed_property",
+							"func_params": {
+								"property": "attack",
+								"subject": "host"
+							}
+						},
+						"scheme": {
+							"func_name": "get_subject_int_printed_property",
+							"func_params": {
+								"property": "thwart",
+								"subject": "host"
+							}
+						},
+						"health": {
+							"func_name": "get_subject_int_printed_property",
+							"func_params": {
+								"property": "health",
+								"subject": "host"
+							}
+						}
+					},
+					"subject": "host"
+				}
+			]
+		}			
 	},
 	"Manufactured Drama": {
 		"card_moved_to_board": {

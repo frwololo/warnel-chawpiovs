@@ -1,0 +1,86 @@
+{
+	"_comments": "Campaign (NeXt Evolution) Juggernaut Setup bug: no black Tom cassidy/willow given to player 1",
+	"init_campaign": {
+		"campaign_id": "next_evol",
+		"current_node": "juggernaut",
+		"group": {
+			"earned_environments": [
+				"40190b",
+				"40192b"
+			],
+			"chosen_schemes": [
+				"40190a",
+				"40192a",
+				"40194a"
+			],
+			"scheme_encounter_cards": [
+				"40199",
+				"40203",
+				"40198"
+			],
+			"current_scheme": [
+				"40194a"
+			]
+		}
+	},
+	"init": {
+		"phase": "GAME_NOT_STARTED",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "She-Hulk"
+				}
+			}
+		]
+	},
+	"actions": [
+		{
+			"type": "other",
+			"value": "wait_a_lot"
+		},
+		{
+			"type": "select",
+			"value": "cancel",
+			"_comments": "No mulligan"
+		},
+		{
+			"type": "other",
+			"value": "wait_a_bit"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"board": {
+			"schemes": [
+				{
+					"card": "The Unstoppable Juggernaut"
+				},
+				{
+					"card": "Practice Maneuvers",
+					"tokens": {
+						"threat": 4
+					}
+				}
+			],
+			"encounters_facedown1": [
+				{
+					"card": "Creeping Willow"
+				},			
+			],
+			"allies1": [
+				{
+					"card": "Hope summers",
+				}
+			],
+			"villain_misc": [
+				{
+					"card": "team assembled"
+				},			
+				{
+					"card": "geared up"
+				},
+
+			]
+		}
+	}
+}

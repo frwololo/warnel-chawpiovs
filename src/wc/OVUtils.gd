@@ -156,6 +156,19 @@ func get_subjects(script: ScriptObject, _subject_request, _stored_integer : int 
 		var hero_card = gameData.get_identity_card(int(hero_id))
 		results.append(hero_card)	
 		return results	
+
+	#anything that starts with "campaign_", we retrieve the matching campaign log data
+	#and convert it to cards
+	if _subject_request.begins_with("campaign_"):
+		var campaign_key = _subject_request.replace("campaign_", "")
+		var campaign_data = gameData.campaign.get_value(campaign_key)
+		if typeof(campaign_data) == TYPE_ARRAY:
+			for key in campaign_data:
+				var card = cfc.NMAP.board.find_card_by_name(key, false, true)
+				if card:
+					results.append(card)	
+			return results
+		return []	
 	
 	var owner:WCCard = script.owner
 	

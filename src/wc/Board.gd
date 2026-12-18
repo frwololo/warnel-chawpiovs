@@ -629,6 +629,8 @@ func grid_setup():
 				grid.set_bg_color(bg_color)
 				set_groups(grid, grid_info.get("groups", []))
 
+	#a new board: the zones are back where their layout puts them
+	moved_organizer_positions = {}
 	init_board_organizers(1)
 #	board_organizer.organize()
 	villain_displacement(gameData.scenario.villain_displacement_x)
@@ -730,6 +732,17 @@ func prepare_hero_grid_layout(hero_id):
 	return grid_layout
 
 
+#where the player dragged movable zones (BoardOrganizer.position_key ->
+#position): kept when the organizers are built again (e.g. when the shown
+#hero changes), until the next board setup
+var moved_organizer_positions := {}
+
+#a zone dragged by the player stays where it was dropped
+func _apply_moved_position(board_organizer):
+	var key = board_organizer.position_key()
+	if moved_organizer_positions.has(key):
+		board_organizer.set_absolute_position(moved_organizer_positions[key])
+
 func init_board_organizers(current_hero_id):
 	#the backgrounds of the previous organizers (the mission area of the
 	#previous game, e.g. between two tests)
@@ -767,6 +780,7 @@ func init_board_organizers(current_hero_id):
 		var board_organizer = BoardOrganizer.new()
 		board_organizer.setup(grid_layout,hero_id, scale)
 		board_organizer.set_absolute_position(Vector2(start_x, start_y))
+		_apply_moved_position(board_organizer)
 		board_organizers.append(board_organizer)
 		board_organizer.organize()
 	#the mission area (Age of Apocalypse), when the scenario has one
@@ -775,6 +789,7 @@ func init_board_organizers(current_hero_id):
 		var mission_organizer = BoardOrganizer.new()
 		mission_organizer.setup(mission_layout, 0)
 		mission_organizer.set_absolute_position(Vector2(mission_layout["x"], mission_layout["y"]) * overall_scale)
+		_apply_moved_position(mission_organizer)
 		board_organizers.append(mission_organizer)
 		mission_organizer.organize()
 
@@ -995,9 +1010,16 @@ func run_campaign_setup():
 	var first = gameData.first_player_hero_id()
 	for i in get_team_size():
 		var hero_id = (first - 1 + i) % get_team_size() + 1
+		#that player is the one playing during their tasks (as for a priority
+		#script with override_hero_id, GameData): a decision of theirs is
+		#only authorized while they're the current local hero (2 heroes on
+		#one client: hero 2's choice waited for a remote decision)
+		gameData.force_current_playing_hero(hero_id)
 		func_return = _run_campaign_setup_rule("campaign_setup_player" + str(hero_id), {"override_hero_id": hero_id})
 		if func_return is GDScriptFunctionState && func_return.is_valid():
 			yield(func_return, "completed")
+		gameData.reset_forced_current_playing_hero(hero_id)
+	gameData.select_current_playing_hero(first)
 
 func _run_campaign_setup_rule(trigger: String, trigger_details := {}):
 	for scriptable in gameData.theGameObserver.get_children():

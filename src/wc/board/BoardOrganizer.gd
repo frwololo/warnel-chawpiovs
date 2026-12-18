@@ -602,6 +602,10 @@ func _on_move_icon_gui_input(event):
 			_bg_panel.rect_position = _drag_bg_start + delta
 		_move_icon.accept_event()
 
+#identifies the zone across rebuilds of the organizers
+func position_key() -> String:
+	return str(my_name) + "_" + str(my_hero_id)
+
 func _drag_target() -> Vector2:
 	return cfc.NMAP.board.get_local_mouse_position() - _drag_offset
 
@@ -629,6 +633,8 @@ func _start_drag():
 func _end_drag():
 	_dragging = false
 	my_absolute_position = _drag_target()
+	#kept when the organizers are built again (Board.init_board_organizers)
+	cfc.NMAP.board.moved_organizer_positions[position_key()] = my_absolute_position
 	for node in _drag_hidden:
 		if is_instance_valid(node):
 			node.visible = true

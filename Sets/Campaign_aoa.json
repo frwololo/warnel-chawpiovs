@@ -103,1317 +103,395 @@
 			"label": "Campaign ally (Find Lost Mutants)"
 		}
 	},
+	"_macros": {
+		"mission_scenario_setup": [
+			{
+				"name": "campaign_set_aside",
+				"cards": "available_missions"
+			},
+			{
+				"name": "move_card_to_board",
+				"subject": "campaign_available_missions",
+				"sort_by": "random",
+				"subject_count": 1,
+				"grid_name": "mission_schemes",
+				"summary": "An available MISSION side scheme, at random, is put into the mission area (its own Setup runs when it enters play)"
+			},
+			{
+				"common_scenario_setup": {}
+			},
+			{
+				"name": "for_each_player",
+				"as_player": true,
+				"tasks": [
+					{
+						"name": "move_card_to_container",
+						"subject": "tutor",
+						"subject_count": "all",
+						"src_container": "deck_my_hero",
+						"dest_container": "hand_my_hero",
+						"needs_selection": true,
+						"selection_count": 1,
+						"selection_type": "equal",
+						"selection_optional": false,
+						"filter_state_tutor": [
+							{
+								"filter_properties": {
+									"type_code": "ally"
+								}
+							}
+						],
+						"summary": "{hero} searches their deck for an ally and adds it to their hand"
+					},
+					{
+						"name": "shuffle_container",
+						"dest_container": "deck_my_hero"
+					}
+				]
+			}
+		],
+		"common_scenario_setup": [
+			{
+				"name": "campaign_set_aside",
+				"cards": "available_overseers"
+			},
+			{
+				"name": "move_card_to_board",
+				"subject": "campaign_available_overseers",
+				"sort_by": "random",
+				"subject_count": 1,
+				"grid_name": "mission_enemies",
+				"summary": "An available Overseer, at random, is put into the mission area"
+			},
+			{
+				"name": "campaign_load_cards",
+				"cards": [
+					"45171a"
+				],
+				"dest_container": "set_aside"
+			},
+			{
+				"name": "move_card_to_board",
+				"subject": "tutor",
+				"src_container": "set_aside",
+				"grid_name": "upgrade_support_first_player",
+				"filter_state_tutor": [
+					{
+						"filter_properties": {
+							"Name": "Mission Team"
+						}
+					}
+				],
+				"summary": "The first player takes control of Mission Team"
+			},
+			{
+				"name": "if",
+				"condition": {
+					"campaign_value": "desperate_measures",
+					"comparison": "ge",
+					"value": 1
+				},
+				"then": [
+					{
+						"name": "campaign_load_cards",
+						"cards": [
+							"45176"
+						],
+						"dest_container": "deck1",
+						"owner_hero_id": 1
+					},
+					{
+						"name": "campaign_load_cards",
+						"cards": [
+							"45176"
+						],
+						"dest_container": "deck2",
+						"owner_hero_id": 2
+					},
+					{
+						"name": "campaign_load_cards",
+						"cards": [
+							"45176"
+						],
+						"dest_container": "deck3",
+						"owner_hero_id": 3
+					},
+					{
+						"name": "campaign_load_cards",
+						"cards": [
+							"45176"
+						],
+						"dest_container": "deck4",
+						"owner_hero_id": 4
+					}
+				]
+			},
+			{
+				"name": "if",
+				"condition": {
+					"campaign_value": "panicked_refugees",
+					"comparison": "ge",
+					"value": 1
+				},
+				"then": [
+					{
+						"name": "campaign_load_cards",
+						"cards": [
+							"45178"
+						],
+						"dest_container": "deck1",
+						"owner_hero_id": 1
+					},
+					{
+						"name": "campaign_load_cards",
+						"cards": [
+							"45178"
+						],
+						"dest_container": "deck2",
+						"owner_hero_id": 2
+					},
+					{
+						"name": "campaign_load_cards",
+						"cards": [
+							"45178"
+						],
+						"dest_container": "deck3",
+						"owner_hero_id": 3
+					},
+					{
+						"name": "campaign_load_cards",
+						"cards": [
+							"45178"
+						],
+						"dest_container": "deck4",
+						"owner_hero_id": 4
+					}
+				]
+			},
+			{
+				"name": "if",
+				"condition": {
+					"campaign_value": "sea_wall",
+					"comparison": "ge",
+					"value": 1
+				},
+				"then": [
+					{
+						"name": "campaign_load_cards",
+						"cards": [
+							"45177"
+						],
+						"dest_container": "deck_villain"
+					}
+				]
+			},
+			{
+				"name": "shuffle_container",
+				"dest_container": [
+					"deck1",
+					"deck2",
+					"deck3",
+					"deck4",
+					"deck_villain"
+				]
+			}
+		],
+		"mission_scenario_victory": [
+			{
+				"name": "if",
+				"condition": {
+					"campaign_has_card": "45166a",
+					"key": "current_mission"
+				},
+				"then": [
+					{
+						"name": "if",
+						"condition": {
+							"campaign_has_card": "45166a",
+							"key": "missions_defeated"
+						},
+						"then": [
+							{
+								"name": "campaign_log",
+								"op": "set",
+								"key": "desperate_measures",
+								"value": true
+							}
+						],
+						"else": []
+					}
+				]
+			},
+			{
+				"name": "if",
+				"condition": {
+					"campaign_has_card": "45167a",
+					"key": "current_mission"
+				},
+				"then": [
+					{
+						"name": "if",
+						"condition": {
+							"campaign_has_card": "45167a",
+							"key": "missions_defeated"
+						},
+						"then": [
+							{
+								"name": "step",
+								"step": "choose_upgrade"
+							}
+						],
+						"else": [
+							{
+								"name": "campaign_log",
+								"op": "set",
+								"key": "panicked_refugees",
+								"value": true
+							}
+						]
+					}
+				]
+			},
+			{
+				"name": "if",
+				"condition": {
+					"campaign_has_card": "45168a",
+					"key": "current_mission"
+				},
+				"then": [
+					{
+						"name": "if",
+						"condition": {
+							"campaign_has_card": "45168a",
+							"key": "missions_defeated"
+						},
+						"then": [
+							{
+								"name": "step",
+								"step": "choose_support"
+							}
+						],
+						"else": [
+							{
+								"name": "campaign_log",
+								"op": "set",
+								"key": "sea_wall",
+								"value": true
+							}
+						]
+					}
+				]
+			},
+			{
+				"name": "if",
+				"condition": {
+					"campaign_has_card": "45169a",
+					"key": "current_mission"
+				},
+				"then": [
+					{
+						"name": "if",
+						"condition": {
+							"campaign_has_card": "45169a",
+							"key": "missions_defeated"
+						},
+						"then": [
+							{
+								"name": "step",
+								"step": "choose_campaign_ally"
+							}
+						],
+						"else": []
+					}
+				]
+			},
+			{
+				"name": "campaign_log",
+				"op": "set",
+				"key": "current_mission",
+				"value": [],
+				"_comments": "the MISSION side scheme of this scenario is done (struck from the log when it entered play)"
+			}
+		],
+		"mission_scenario_expert_setup": [
+			{
+				"name": "if",
+				"condition": {
+					"campaign_value": "heal_acceleration",
+					"comparison": "ge",
+					"value": 1
+				},
+				"then": [
+					{
+						"name": "add_threat",
+						"subject": "boardseek",
+						"filter_state_seek": [
+							{
+								"filter_group": "group_mission_schemes"
+							}
+						],
+						"amount": {
+							"campaign_value": "heal_acceleration"
+						},
+						"summary": "Expert campaign: {value:heal_acceleration} threat on the MISSION side scheme for the heroes healed before this scenario"
+					}
+				]
+			}
+		]
+	},
 	"scenarios": {
 		"unus": {
 			"name": "Unus",
 			"scheme_id": "45062",
 			"set_code": "unus",
-			"setup": [
-				{
-					"name": "campaign_set_aside",
-					"cards": "available_missions"
-				},
-				{
-					"name": "move_card_to_board",
-					"subject": "campaign_available_missions",
-					"sort_by": "random",
-					"subject_count": 1,
-					"grid_name": "mission_schemes",
-					"summary": "An available MISSION side scheme, at random, is put into the mission area (its own Setup runs when it enters play)"
-				},
-				{
-					"name": "campaign_set_aside",
-					"cards": "available_overseers"
-				},
-				{
-					"name": "move_card_to_board",
-					"subject": "campaign_available_overseers",
-					"sort_by": "random",
-					"subject_count": 1,
-					"grid_name": "mission_enemies",
-					"summary": "An available Overseer, at random, is put into the mission area"
-				},
-				{
-					"name": "campaign_load_cards",
-					"cards": [
-						"45171a"
-					],
-					"dest_container": "set_aside"
-				},
-				{
-					"name": "move_card_to_board",
-					"subject": "tutor",
-					"src_container": "set_aside",
-					"grid_name": "upgrade_support_first_player",
-					"filter_state_tutor": [
-						{
-							"filter_properties": {
-								"Name": "Mission Team"
-							}
-						}
-					],
-					"summary": "The first player takes control of Mission Team"
-				},
-				{
-					"name": "if",
-					"condition": {
-						"campaign_value": "desperate_measures",
-						"comparison": "ge",
-						"value": 1
-					},
-					"then": [
-						{
-							"name": "campaign_load_cards",
-							"cards": [
-								"45176"
-							],
-							"dest_container": "deck1",
-							"owner_hero_id": 1
-						},
-						{
-							"name": "campaign_load_cards",
-							"cards": [
-								"45176"
-							],
-							"dest_container": "deck2",
-							"owner_hero_id": 2
-						},
-						{
-							"name": "campaign_load_cards",
-							"cards": [
-								"45176"
-							],
-							"dest_container": "deck3",
-							"owner_hero_id": 3
-						},
-						{
-							"name": "campaign_load_cards",
-							"cards": [
-								"45176"
-							],
-							"dest_container": "deck4",
-							"owner_hero_id": 4
-						}
-					]
-				},
-				{
-					"name": "if",
-					"condition": {
-						"campaign_value": "panicked_refugees",
-						"comparison": "ge",
-						"value": 1
-					},
-					"then": [
-						{
-							"name": "campaign_load_cards",
-							"cards": [
-								"45178"
-							],
-							"dest_container": "deck1",
-							"owner_hero_id": 1
-						},
-						{
-							"name": "campaign_load_cards",
-							"cards": [
-								"45178"
-							],
-							"dest_container": "deck2",
-							"owner_hero_id": 2
-						},
-						{
-							"name": "campaign_load_cards",
-							"cards": [
-								"45178"
-							],
-							"dest_container": "deck3",
-							"owner_hero_id": 3
-						},
-						{
-							"name": "campaign_load_cards",
-							"cards": [
-								"45178"
-							],
-							"dest_container": "deck4",
-							"owner_hero_id": 4
-						}
-					]
-				},
-				{
-					"name": "if",
-					"condition": {
-						"campaign_value": "sea_wall",
-						"comparison": "ge",
-						"value": 1
-					},
-					"then": [
-						{
-							"name": "campaign_load_cards",
-							"cards": [
-								"45177"
-							],
-							"dest_container": "deck_villain"
-						}
-					]
-				},
-				{
-					"name": "shuffle_container",
-					"dest_container": [
-						"deck1",
-						"deck2",
-						"deck3",
-						"deck4",
-						"deck_villain"
-					]
-				},
-				{
-					"name": "for_each_player",
-					"as_player": true,
-					"tasks": [
-						{
-							"name": "move_card_to_container",
-							"subject": "tutor",
-							"subject_count": "all",
-							"src_container": "deck_my_hero",
-							"dest_container": "hand_my_hero",
-							"needs_selection": true,
-							"selection_count": 1,
-							"selection_type": "equal",
-							"selection_optional": false,
-							"filter_state_tutor": [
-								{
-									"filter_properties": {
-										"type_code": "ally"
-									}
-								}
-							],
-							"summary": "{hero} searches their deck for an ally and adds it to their hand"
-						},
-						{
-							"name": "shuffle_container",
-							"dest_container": "deck_my_hero"
-						}
-					]
-				}
-			],
-			"victory": [
-				{
-					"name": "if",
-					"condition": {
-						"campaign_has_card": "45166a",
-						"key": "current_mission"
-					},
-					"then": [
-						{
-							"name": "if",
-							"condition": {
-								"campaign_has_card": "45166a",
-								"key": "missions_defeated"
-							},
-							"then": [
-								{
-									"name": "campaign_log",
-									"op": "set",
-									"key": "desperate_measures",
-									"value": true
-								}
-							],
-							"else": []
-						}
-					]
-				},
-				{
-					"name": "if",
-					"condition": {
-						"campaign_has_card": "45167a",
-						"key": "current_mission"
-					},
-					"then": [
-						{
-							"name": "if",
-							"condition": {
-								"campaign_has_card": "45167a",
-								"key": "missions_defeated"
-							},
-							"then": [
-								{
-									"name": "step",
-									"step": "choose_upgrade"
-								}
-							],
-							"else": [
-								{
-									"name": "campaign_log",
-									"op": "set",
-									"key": "panicked_refugees",
-									"value": true
-								}
-							]
-						}
-					]
-				},
-				{
-					"name": "if",
-					"condition": {
-						"campaign_has_card": "45168a",
-						"key": "current_mission"
-					},
-					"then": [
-						{
-							"name": "if",
-							"condition": {
-								"campaign_has_card": "45168a",
-								"key": "missions_defeated"
-							},
-							"then": [
-								{
-									"name": "step",
-									"step": "choose_support"
-								}
-							],
-							"else": [
-								{
-									"name": "campaign_log",
-									"op": "set",
-									"key": "sea_wall",
-									"value": true
-								}
-							]
-						}
-					]
-				},
-				{
-					"name": "if",
-					"condition": {
-						"campaign_has_card": "45169a",
-						"key": "current_mission"
-					},
-					"then": [
-						{
-							"name": "if",
-							"condition": {
-								"campaign_has_card": "45169a",
-								"key": "missions_defeated"
-							},
-							"then": [
-								{
-									"name": "step",
-									"step": "choose_campaign_ally"
-								}
-							],
-							"else": []
-						}
-					]
-				},
-				{
-					"name": "campaign_log",
-					"op": "set",
-					"key": "current_mission",
-					"value": [],
-					"_comments": "the MISSION side scheme of this scenario is done (struck from the log when it entered play)"
-				}
-			]
+			"setup": {
+				"mission_scenario_setup": {}
+			},
+			"victory": {
+				"mission_scenario_victory": {}
+			}
 		},
 		"four_horsemen": {
 			"name": "Four Horsemen",
 			"scheme_id": "45085",
 			"set_code": "four_horsemen",
-			"setup": [
-				{
-					"name": "campaign_set_aside",
-					"cards": "available_missions"
-				},
-				{
-					"name": "move_card_to_board",
-					"subject": "campaign_available_missions",
-					"sort_by": "random",
-					"subject_count": 1,
-					"grid_name": "mission_schemes",
-					"summary": "An available MISSION side scheme, at random, is put into the mission area (its own Setup runs when it enters play)"
-				},
-				{
-					"name": "campaign_set_aside",
-					"cards": "available_overseers"
-				},
-				{
-					"name": "move_card_to_board",
-					"subject": "campaign_available_overseers",
-					"sort_by": "random",
-					"subject_count": 1,
-					"grid_name": "mission_enemies",
-					"summary": "An available Overseer, at random, is put into the mission area"
-				},
-				{
-					"name": "campaign_load_cards",
-					"cards": [
-						"45171a"
-					],
-					"dest_container": "set_aside"
-				},
-				{
-					"name": "move_card_to_board",
-					"subject": "tutor",
-					"src_container": "set_aside",
-					"grid_name": "upgrade_support_first_player",
-					"filter_state_tutor": [
-						{
-							"filter_properties": {
-								"Name": "Mission Team"
-							}
-						}
-					],
-					"summary": "The first player takes control of Mission Team"
-				},
-				{
-					"name": "if",
-					"condition": {
-						"campaign_value": "desperate_measures",
-						"comparison": "ge",
-						"value": 1
-					},
-					"then": [
-						{
-							"name": "campaign_load_cards",
-							"cards": [
-								"45176"
-							],
-							"dest_container": "deck1",
-							"owner_hero_id": 1
-						},
-						{
-							"name": "campaign_load_cards",
-							"cards": [
-								"45176"
-							],
-							"dest_container": "deck2",
-							"owner_hero_id": 2
-						},
-						{
-							"name": "campaign_load_cards",
-							"cards": [
-								"45176"
-							],
-							"dest_container": "deck3",
-							"owner_hero_id": 3
-						},
-						{
-							"name": "campaign_load_cards",
-							"cards": [
-								"45176"
-							],
-							"dest_container": "deck4",
-							"owner_hero_id": 4
-						}
-					]
-				},
-				{
-					"name": "if",
-					"condition": {
-						"campaign_value": "panicked_refugees",
-						"comparison": "ge",
-						"value": 1
-					},
-					"then": [
-						{
-							"name": "campaign_load_cards",
-							"cards": [
-								"45178"
-							],
-							"dest_container": "deck1",
-							"owner_hero_id": 1
-						},
-						{
-							"name": "campaign_load_cards",
-							"cards": [
-								"45178"
-							],
-							"dest_container": "deck2",
-							"owner_hero_id": 2
-						},
-						{
-							"name": "campaign_load_cards",
-							"cards": [
-								"45178"
-							],
-							"dest_container": "deck3",
-							"owner_hero_id": 3
-						},
-						{
-							"name": "campaign_load_cards",
-							"cards": [
-								"45178"
-							],
-							"dest_container": "deck4",
-							"owner_hero_id": 4
-						}
-					]
-				},
-				{
-					"name": "if",
-					"condition": {
-						"campaign_value": "sea_wall",
-						"comparison": "ge",
-						"value": 1
-					},
-					"then": [
-						{
-							"name": "campaign_load_cards",
-							"cards": [
-								"45177"
-							],
-							"dest_container": "deck_villain"
-						}
-					]
-				},
-				{
-					"name": "shuffle_container",
-					"dest_container": [
-						"deck1",
-						"deck2",
-						"deck3",
-						"deck4",
-						"deck_villain"
-					]
-				},
-				{
-					"name": "for_each_player",
-					"as_player": true,
-					"tasks": [
-						{
-							"name": "move_card_to_container",
-							"subject": "tutor",
-							"subject_count": "all",
-							"src_container": "deck_my_hero",
-							"dest_container": "hand_my_hero",
-							"needs_selection": true,
-							"selection_count": 1,
-							"selection_type": "equal",
-							"selection_optional": false,
-							"filter_state_tutor": [
-								{
-									"filter_properties": {
-										"type_code": "ally"
-									}
-								}
-							],
-							"summary": "{hero} searches their deck for an ally and adds it to their hand"
-						},
-						{
-							"name": "shuffle_container",
-							"dest_container": "deck_my_hero"
-						}
-					]
-				}
-			],
-			"victory": [
-				{
-					"name": "if",
-					"condition": {
-						"campaign_has_card": "45166a",
-						"key": "current_mission"
-					},
-					"then": [
-						{
-							"name": "if",
-							"condition": {
-								"campaign_has_card": "45166a",
-								"key": "missions_defeated"
-							},
-							"then": [
-								{
-									"name": "campaign_log",
-									"op": "set",
-									"key": "desperate_measures",
-									"value": true
-								}
-							],
-							"else": []
-						}
-					]
-				},
-				{
-					"name": "if",
-					"condition": {
-						"campaign_has_card": "45167a",
-						"key": "current_mission"
-					},
-					"then": [
-						{
-							"name": "if",
-							"condition": {
-								"campaign_has_card": "45167a",
-								"key": "missions_defeated"
-							},
-							"then": [
-								{
-									"name": "step",
-									"step": "choose_upgrade"
-								}
-							],
-							"else": [
-								{
-									"name": "campaign_log",
-									"op": "set",
-									"key": "panicked_refugees",
-									"value": true
-								}
-							]
-						}
-					]
-				},
-				{
-					"name": "if",
-					"condition": {
-						"campaign_has_card": "45168a",
-						"key": "current_mission"
-					},
-					"then": [
-						{
-							"name": "if",
-							"condition": {
-								"campaign_has_card": "45168a",
-								"key": "missions_defeated"
-							},
-							"then": [
-								{
-									"name": "step",
-									"step": "choose_support"
-								}
-							],
-							"else": [
-								{
-									"name": "campaign_log",
-									"op": "set",
-									"key": "sea_wall",
-									"value": true
-								}
-							]
-						}
-					]
-				},
-				{
-					"name": "if",
-					"condition": {
-						"campaign_has_card": "45169a",
-						"key": "current_mission"
-					},
-					"then": [
-						{
-							"name": "if",
-							"condition": {
-								"campaign_has_card": "45169a",
-								"key": "missions_defeated"
-							},
-							"then": [
-								{
-									"name": "step",
-									"step": "choose_campaign_ally"
-								}
-							],
-							"else": []
-						}
-					]
-				},
-				{
-					"name": "campaign_log",
-					"op": "set",
-					"key": "current_mission",
-					"value": [],
-					"_comments": "the MISSION side scheme of this scenario is done (struck from the log when it entered play)"
-				}
-			],
-			"expert_setup": [
-				{
-					"name": "if",
-					"condition": {
-						"campaign_value": "heal_acceleration",
-						"comparison": "ge",
-						"value": 1
-					},
-					"then": [
-						{
-							"name": "add_threat",
-							"subject": "boardseek",
-							"filter_state_seek": [
-								{
-									"filter_group": "group_mission_schemes"
-								}
-							],
-							"amount": {
-								"campaign_value": "heal_acceleration"
-							},
-							"summary": "Expert campaign: {value:heal_acceleration} threat on the MISSION side scheme for the heroes healed before this scenario"
-						}
-					]
-				}
-			]
+			"setup": {
+				"mission_scenario_setup": {}
+			},
+			"victory": {
+				"mission_scenario_victory": {}
+			},
+			"expert_setup": {
+				"mission_scenario_expert_setup": {}
+			}
 		},
 		"apocalypse": {
 			"name": "Apocalypse",
 			"scheme_id": "45103",
 			"set_code": "apocalypse",
-			"setup": [
-				{
-					"name": "campaign_set_aside",
-					"cards": "available_missions"
-				},
-				{
-					"name": "move_card_to_board",
-					"subject": "campaign_available_missions",
-					"sort_by": "random",
-					"subject_count": 1,
-					"grid_name": "mission_schemes",
-					"summary": "An available MISSION side scheme, at random, is put into the mission area (its own Setup runs when it enters play)"
-				},
-				{
-					"name": "campaign_set_aside",
-					"cards": "available_overseers"
-				},
-				{
-					"name": "move_card_to_board",
-					"subject": "campaign_available_overseers",
-					"sort_by": "random",
-					"subject_count": 1,
-					"grid_name": "mission_enemies",
-					"summary": "An available Overseer, at random, is put into the mission area"
-				},
-				{
-					"name": "campaign_load_cards",
-					"cards": [
-						"45171a"
-					],
-					"dest_container": "set_aside"
-				},
-				{
-					"name": "move_card_to_board",
-					"subject": "tutor",
-					"src_container": "set_aside",
-					"grid_name": "upgrade_support_first_player",
-					"filter_state_tutor": [
-						{
-							"filter_properties": {
-								"Name": "Mission Team"
-							}
-						}
-					],
-					"summary": "The first player takes control of Mission Team"
-				},
-				{
-					"name": "if",
-					"condition": {
-						"campaign_value": "desperate_measures",
-						"comparison": "ge",
-						"value": 1
-					},
-					"then": [
-						{
-							"name": "campaign_load_cards",
-							"cards": [
-								"45176"
-							],
-							"dest_container": "deck1",
-							"owner_hero_id": 1
-						},
-						{
-							"name": "campaign_load_cards",
-							"cards": [
-								"45176"
-							],
-							"dest_container": "deck2",
-							"owner_hero_id": 2
-						},
-						{
-							"name": "campaign_load_cards",
-							"cards": [
-								"45176"
-							],
-							"dest_container": "deck3",
-							"owner_hero_id": 3
-						},
-						{
-							"name": "campaign_load_cards",
-							"cards": [
-								"45176"
-							],
-							"dest_container": "deck4",
-							"owner_hero_id": 4
-						}
-					]
-				},
-				{
-					"name": "if",
-					"condition": {
-						"campaign_value": "panicked_refugees",
-						"comparison": "ge",
-						"value": 1
-					},
-					"then": [
-						{
-							"name": "campaign_load_cards",
-							"cards": [
-								"45178"
-							],
-							"dest_container": "deck1",
-							"owner_hero_id": 1
-						},
-						{
-							"name": "campaign_load_cards",
-							"cards": [
-								"45178"
-							],
-							"dest_container": "deck2",
-							"owner_hero_id": 2
-						},
-						{
-							"name": "campaign_load_cards",
-							"cards": [
-								"45178"
-							],
-							"dest_container": "deck3",
-							"owner_hero_id": 3
-						},
-						{
-							"name": "campaign_load_cards",
-							"cards": [
-								"45178"
-							],
-							"dest_container": "deck4",
-							"owner_hero_id": 4
-						}
-					]
-				},
-				{
-					"name": "if",
-					"condition": {
-						"campaign_value": "sea_wall",
-						"comparison": "ge",
-						"value": 1
-					},
-					"then": [
-						{
-							"name": "campaign_load_cards",
-							"cards": [
-								"45177"
-							],
-							"dest_container": "deck_villain"
-						}
-					]
-				},
-				{
-					"name": "shuffle_container",
-					"dest_container": [
-						"deck1",
-						"deck2",
-						"deck3",
-						"deck4",
-						"deck_villain"
-					]
-				},
-				{
-					"name": "for_each_player",
-					"as_player": true,
-					"tasks": [
-						{
-							"name": "move_card_to_container",
-							"subject": "tutor",
-							"subject_count": "all",
-							"src_container": "deck_my_hero",
-							"dest_container": "hand_my_hero",
-							"needs_selection": true,
-							"selection_count": 1,
-							"selection_type": "equal",
-							"selection_optional": false,
-							"filter_state_tutor": [
-								{
-									"filter_properties": {
-										"type_code": "ally"
-									}
-								}
-							],
-							"summary": "{hero} searches their deck for an ally and adds it to their hand"
-						},
-						{
-							"name": "shuffle_container",
-							"dest_container": "deck_my_hero"
-						}
-					]
-				}
-			],
-			"victory": [
-				{
-					"name": "if",
-					"condition": {
-						"campaign_has_card": "45166a",
-						"key": "current_mission"
-					},
-					"then": [
-						{
-							"name": "if",
-							"condition": {
-								"campaign_has_card": "45166a",
-								"key": "missions_defeated"
-							},
-							"then": [
-								{
-									"name": "campaign_log",
-									"op": "set",
-									"key": "desperate_measures",
-									"value": true
-								}
-							],
-							"else": []
-						}
-					]
-				},
-				{
-					"name": "if",
-					"condition": {
-						"campaign_has_card": "45167a",
-						"key": "current_mission"
-					},
-					"then": [
-						{
-							"name": "if",
-							"condition": {
-								"campaign_has_card": "45167a",
-								"key": "missions_defeated"
-							},
-							"then": [
-								{
-									"name": "step",
-									"step": "choose_upgrade"
-								}
-							],
-							"else": [
-								{
-									"name": "campaign_log",
-									"op": "set",
-									"key": "panicked_refugees",
-									"value": true
-								}
-							]
-						}
-					]
-				},
-				{
-					"name": "if",
-					"condition": {
-						"campaign_has_card": "45168a",
-						"key": "current_mission"
-					},
-					"then": [
-						{
-							"name": "if",
-							"condition": {
-								"campaign_has_card": "45168a",
-								"key": "missions_defeated"
-							},
-							"then": [
-								{
-									"name": "step",
-									"step": "choose_support"
-								}
-							],
-							"else": [
-								{
-									"name": "campaign_log",
-									"op": "set",
-									"key": "sea_wall",
-									"value": true
-								}
-							]
-						}
-					]
-				},
-				{
-					"name": "if",
-					"condition": {
-						"campaign_has_card": "45169a",
-						"key": "current_mission"
-					},
-					"then": [
-						{
-							"name": "if",
-							"condition": {
-								"campaign_has_card": "45169a",
-								"key": "missions_defeated"
-							},
-							"then": [
-								{
-									"name": "step",
-									"step": "choose_campaign_ally"
-								}
-							],
-							"else": []
-						}
-					]
-				},
-				{
-					"name": "campaign_log",
-					"op": "set",
-					"key": "current_mission",
-					"value": [],
-					"_comments": "the MISSION side scheme of this scenario is done (struck from the log when it entered play)"
-				}
-			],
-			"expert_setup": [
-				{
-					"name": "if",
-					"condition": {
-						"campaign_value": "heal_acceleration",
-						"comparison": "ge",
-						"value": 1
-					},
-					"then": [
-						{
-							"name": "add_threat",
-							"subject": "boardseek",
-							"filter_state_seek": [
-								{
-									"filter_group": "group_mission_schemes"
-								}
-							],
-							"amount": {
-								"campaign_value": "heal_acceleration"
-							},
-							"summary": "Expert campaign: {value:heal_acceleration} threat on the MISSION side scheme for the heroes healed before this scenario"
-						}
-					]
-				}
-			]
+			"setup": {
+				"mission_scenario_setup": {}
+			},
+			"victory": {
+				"mission_scenario_victory": {}
+			},
+			"expert_setup": {
+				"mission_scenario_expert_setup": {}
+			}
 		},
 		"dark_beast": {
 			"name": "Dark Beast",
 			"scheme_id": "45121",
 			"set_code": "dark_beast",
-			"setup": [
-				{
-					"name": "campaign_set_aside",
-					"cards": "available_missions"
-				},
-				{
-					"name": "move_card_to_board",
-					"subject": "campaign_available_missions",
-					"sort_by": "random",
-					"subject_count": 1,
-					"grid_name": "mission_schemes",
-					"summary": "An available MISSION side scheme, at random, is put into the mission area (its own Setup runs when it enters play)"
-				},
-				{
-					"name": "campaign_set_aside",
-					"cards": "available_overseers"
-				},
-				{
-					"name": "move_card_to_board",
-					"subject": "campaign_available_overseers",
-					"sort_by": "random",
-					"subject_count": 1,
-					"grid_name": "mission_enemies",
-					"summary": "An available Overseer, at random, is put into the mission area"
-				},
-				{
-					"name": "campaign_load_cards",
-					"cards": [
-						"45171a"
-					],
-					"dest_container": "set_aside"
-				},
-				{
-					"name": "move_card_to_board",
-					"subject": "tutor",
-					"src_container": "set_aside",
-					"grid_name": "upgrade_support_first_player",
-					"filter_state_tutor": [
-						{
-							"filter_properties": {
-								"Name": "Mission Team"
-							}
-						}
-					],
-					"summary": "The first player takes control of Mission Team"
-				},
-				{
-					"name": "if",
-					"condition": {
-						"campaign_value": "desperate_measures",
-						"comparison": "ge",
-						"value": 1
-					},
-					"then": [
-						{
-							"name": "campaign_load_cards",
-							"cards": [
-								"45176"
-							],
-							"dest_container": "deck1",
-							"owner_hero_id": 1
-						},
-						{
-							"name": "campaign_load_cards",
-							"cards": [
-								"45176"
-							],
-							"dest_container": "deck2",
-							"owner_hero_id": 2
-						},
-						{
-							"name": "campaign_load_cards",
-							"cards": [
-								"45176"
-							],
-							"dest_container": "deck3",
-							"owner_hero_id": 3
-						},
-						{
-							"name": "campaign_load_cards",
-							"cards": [
-								"45176"
-							],
-							"dest_container": "deck4",
-							"owner_hero_id": 4
-						}
-					]
-				},
-				{
-					"name": "if",
-					"condition": {
-						"campaign_value": "panicked_refugees",
-						"comparison": "ge",
-						"value": 1
-					},
-					"then": [
-						{
-							"name": "campaign_load_cards",
-							"cards": [
-								"45178"
-							],
-							"dest_container": "deck1",
-							"owner_hero_id": 1
-						},
-						{
-							"name": "campaign_load_cards",
-							"cards": [
-								"45178"
-							],
-							"dest_container": "deck2",
-							"owner_hero_id": 2
-						},
-						{
-							"name": "campaign_load_cards",
-							"cards": [
-								"45178"
-							],
-							"dest_container": "deck3",
-							"owner_hero_id": 3
-						},
-						{
-							"name": "campaign_load_cards",
-							"cards": [
-								"45178"
-							],
-							"dest_container": "deck4",
-							"owner_hero_id": 4
-						}
-					]
-				},
-				{
-					"name": "if",
-					"condition": {
-						"campaign_value": "sea_wall",
-						"comparison": "ge",
-						"value": 1
-					},
-					"then": [
-						{
-							"name": "campaign_load_cards",
-							"cards": [
-								"45177"
-							],
-							"dest_container": "deck_villain"
-						}
-					]
-				},
-				{
-					"name": "shuffle_container",
-					"dest_container": [
-						"deck1",
-						"deck2",
-						"deck3",
-						"deck4",
-						"deck_villain"
-					]
-				},
-				{
-					"name": "for_each_player",
-					"as_player": true,
-					"tasks": [
-						{
-							"name": "move_card_to_container",
-							"subject": "tutor",
-							"subject_count": "all",
-							"src_container": "deck_my_hero",
-							"dest_container": "hand_my_hero",
-							"needs_selection": true,
-							"selection_count": 1,
-							"selection_type": "equal",
-							"selection_optional": false,
-							"filter_state_tutor": [
-								{
-									"filter_properties": {
-										"type_code": "ally"
-									}
-								}
-							],
-							"summary": "{hero} searches their deck for an ally and adds it to their hand"
-						},
-						{
-							"name": "shuffle_container",
-							"dest_container": "deck_my_hero"
-						}
-					]
-				}
-			],
-			"victory": [
-				{
-					"name": "if",
-					"condition": {
-						"campaign_has_card": "45166a",
-						"key": "current_mission"
-					},
-					"then": [
-						{
-							"name": "if",
-							"condition": {
-								"campaign_has_card": "45166a",
-								"key": "missions_defeated"
-							},
-							"then": [
-								{
-									"name": "campaign_log",
-									"op": "set",
-									"key": "desperate_measures",
-									"value": true
-								}
-							],
-							"else": []
-						}
-					]
-				},
-				{
-					"name": "if",
-					"condition": {
-						"campaign_has_card": "45167a",
-						"key": "current_mission"
-					},
-					"then": [
-						{
-							"name": "if",
-							"condition": {
-								"campaign_has_card": "45167a",
-								"key": "missions_defeated"
-							},
-							"then": [
-								{
-									"name": "step",
-									"step": "choose_upgrade"
-								}
-							],
-							"else": [
-								{
-									"name": "campaign_log",
-									"op": "set",
-									"key": "panicked_refugees",
-									"value": true
-								}
-							]
-						}
-					]
-				},
-				{
-					"name": "if",
-					"condition": {
-						"campaign_has_card": "45168a",
-						"key": "current_mission"
-					},
-					"then": [
-						{
-							"name": "if",
-							"condition": {
-								"campaign_has_card": "45168a",
-								"key": "missions_defeated"
-							},
-							"then": [
-								{
-									"name": "step",
-									"step": "choose_support"
-								}
-							],
-							"else": [
-								{
-									"name": "campaign_log",
-									"op": "set",
-									"key": "sea_wall",
-									"value": true
-								}
-							]
-						}
-					]
-				},
-				{
-					"name": "if",
-					"condition": {
-						"campaign_has_card": "45169a",
-						"key": "current_mission"
-					},
-					"then": [
-						{
-							"name": "if",
-							"condition": {
-								"campaign_has_card": "45169a",
-								"key": "missions_defeated"
-							},
-							"then": [
-								{
-									"name": "step",
-									"step": "choose_campaign_ally"
-								}
-							],
-							"else": []
-						}
-					]
-				},
-				{
-					"name": "campaign_log",
-					"op": "set",
-					"key": "current_mission",
-					"value": [],
-					"_comments": "the MISSION side scheme of this scenario is done (struck from the log when it entered play)"
-				}
-			],
-			"expert_setup": [
-				{
-					"name": "if",
-					"condition": {
-						"campaign_value": "heal_acceleration",
-						"comparison": "ge",
-						"value": 1
-					},
-					"then": [
-						{
-							"name": "add_threat",
-							"subject": "boardseek",
-							"filter_state_seek": [
-								{
-									"filter_group": "group_mission_schemes"
-								}
-							],
-							"amount": {
-								"campaign_value": "heal_acceleration"
-							},
-							"summary": "Expert campaign: {value:heal_acceleration} threat on the MISSION side scheme for the heroes healed before this scenario"
-						}
-					]
-				}
-			]
+			"setup": {
+				"mission_scenario_setup": {}
+			},
+			"victory": {
+				"mission_scenario_victory": {}
+			},
+			"expert_setup": {
+				"mission_scenario_expert_setup": {}
+			}
 		},
 		"en_sabah_nur": {
 			"name": "En Sabah Nur",
@@ -1451,148 +529,7 @@
 					"summary": "Protect the Professor is put into the mission area"
 				},
 				{
-					"name": "campaign_set_aside",
-					"cards": "available_overseers"
-				},
-				{
-					"name": "move_card_to_board",
-					"subject": "campaign_available_overseers",
-					"sort_by": "random",
-					"subject_count": 1,
-					"grid_name": "mission_enemies",
-					"summary": "An available Overseer, at random, is put into the mission area"
-				},
-				{
-					"name": "campaign_load_cards",
-					"cards": [
-						"45171a"
-					],
-					"dest_container": "set_aside"
-				},
-				{
-					"name": "move_card_to_board",
-					"subject": "tutor",
-					"src_container": "set_aside",
-					"grid_name": "upgrade_support_first_player",
-					"filter_state_tutor": [
-						{
-							"filter_properties": {
-								"Name": "Mission Team"
-							}
-						}
-					],
-					"summary": "The first player takes control of Mission Team"
-				},
-				{
-					"name": "if",
-					"condition": {
-						"campaign_value": "desperate_measures",
-						"comparison": "ge",
-						"value": 1
-					},
-					"then": [
-						{
-							"name": "campaign_load_cards",
-							"cards": [
-								"45176"
-							],
-							"dest_container": "deck1",
-							"owner_hero_id": 1
-						},
-						{
-							"name": "campaign_load_cards",
-							"cards": [
-								"45176"
-							],
-							"dest_container": "deck2",
-							"owner_hero_id": 2
-						},
-						{
-							"name": "campaign_load_cards",
-							"cards": [
-								"45176"
-							],
-							"dest_container": "deck3",
-							"owner_hero_id": 3
-						},
-						{
-							"name": "campaign_load_cards",
-							"cards": [
-								"45176"
-							],
-							"dest_container": "deck4",
-							"owner_hero_id": 4
-						}
-					]
-				},
-				{
-					"name": "if",
-					"condition": {
-						"campaign_value": "panicked_refugees",
-						"comparison": "ge",
-						"value": 1
-					},
-					"then": [
-						{
-							"name": "campaign_load_cards",
-							"cards": [
-								"45178"
-							],
-							"dest_container": "deck1",
-							"owner_hero_id": 1
-						},
-						{
-							"name": "campaign_load_cards",
-							"cards": [
-								"45178"
-							],
-							"dest_container": "deck2",
-							"owner_hero_id": 2
-						},
-						{
-							"name": "campaign_load_cards",
-							"cards": [
-								"45178"
-							],
-							"dest_container": "deck3",
-							"owner_hero_id": 3
-						},
-						{
-							"name": "campaign_load_cards",
-							"cards": [
-								"45178"
-							],
-							"dest_container": "deck4",
-							"owner_hero_id": 4
-						}
-					]
-				},
-				{
-					"name": "if",
-					"condition": {
-						"campaign_value": "sea_wall",
-						"comparison": "ge",
-						"value": 1
-					},
-					"then": [
-						{
-							"name": "campaign_load_cards",
-							"cards": [
-								"45177"
-							],
-							"dest_container": "deck_villain"
-						}
-					]
-				},
-				{
-					"name": "shuffle_container",
-					"dest_container": [
-						"deck1",
-						"deck2",
-						"deck3",
-						"deck4",
-						"deck_villain"
-					]
+					"common_scenario_setup": {}
 				},
 				{
 					"name": "if",
@@ -1679,31 +616,9 @@
 					]
 				}
 			],
-			"expert_setup": [
-				{
-					"name": "if",
-					"condition": {
-						"campaign_value": "heal_acceleration",
-						"comparison": "ge",
-						"value": 1
-					},
-					"then": [
-						{
-							"name": "add_threat",
-							"subject": "boardseek",
-							"filter_state_seek": [
-								{
-									"filter_group": "group_mission_schemes"
-								}
-							],
-							"amount": {
-								"campaign_value": "heal_acceleration"
-							},
-							"summary": "Expert campaign: {value:heal_acceleration} threat on the MISSION side scheme for the heroes healed before this scenario"
-						}
-					]
-				}
-			]
+			"expert_setup": {
+				"mission_scenario_expert_setup": {}
+			}
 		}
 	},
 	"steps": {

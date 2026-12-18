@@ -735,7 +735,14 @@ static func replace_one_macro(script_definition, macro_key, macro_value):
 		TYPE_ARRAY:	
 			result = []
 			for value in script_definition:
-				result.append(replace_one_macro(value, macro_key, macro_value))
+				var replaced = replace_one_macro(value, macro_key, macro_value)
+				#an array macro as an element of an array ({"macro": {}} in a
+				#list of tasks): its elements take its place
+				if typeof(value) == TYPE_DICTIONARY and value.size() == 1 and value.has(macro_key) \
+						and typeof(replaced) == TYPE_ARRAY:
+					result += replaced
+				else:
+					result.append(replaced)
 		_:
 			result = script_definition
 	return result;	

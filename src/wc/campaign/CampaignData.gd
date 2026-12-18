@@ -27,6 +27,13 @@ static func _load():
 			var data = WCUtils.read_json_file_with_user_override(filename)
 			if typeof(data) != TYPE_DICTIONARY or !data:
 				continue
+			#the file's "_macros": {"name": value}, used as {"name": {}} (an
+			#array macro in a list of tasks is inserted in it). In the file's
+			#order: a macro can use the ones defined after it
+			var macros = data.get("_macros", {})
+			data.erase("_macros")
+			for macro_key in macros:
+				data = WCUtils.replace_one_macro(data, macro_key, macros[macro_key])
 			#JSON numbers are floats: the filters compare integers (a float
 			#is compared as a string: "trait_experimental": 0 with "gt"
 			#matched no card), as for the SetScripts

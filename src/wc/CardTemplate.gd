@@ -992,6 +992,9 @@ func execute_before_scripts(
 		trigger: String = "manual",
 		trigger_details: Dictionary = {},
 		run_type := CFInt.RunType.NORMAL):
+	#a duplicate (display only: focus view, pile popup) is not scripted
+	if is_duplicate_of:
+		return null
 	return execute_scripts(trigger_card, "before_" + trigger, trigger_details, run_type) 
 
 func _class_specific_ready():

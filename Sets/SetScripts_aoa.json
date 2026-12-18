@@ -3617,8 +3617,23 @@
 		"boost": {
 			"all": [
 				{
-					"name": "move_card_to_board",
-					"subject": "self"
+					"name": "attach_to_card",
+					"subject": "boardseek",
+					"subject_count": "all",
+					"needs_selection": true,
+					"selection_count": 1,
+					"selection_type": "equal",
+					"filter_state_seek": [
+						{
+							"filter_properties": {
+								"type_code": "minion"
+							},
+							"filter_properties2": {
+								"trait_infinite": 1,
+								"comparison": "ge"
+							}
+						}
+					]
 				}
 			]
 		}

@@ -44,7 +44,13 @@ onready var panel_container := get_node("%PanelContainer")
 onready var _opacity_tween := $OpacityTween
 onready var _tween := $Tween
 var on_empty_modulate = 1.0
-var pre_sorted_order: Array
+#the popup shows duplicates of the cards: the cards themselves stay in the
+#pile (scripts looking for them there, e.g. a mission attempt's discarded
+#cards, still find them while a player looks at the pile). card -> duplicate
+var _popup_duplicates := {}
+#the pile's z_index before its popup opened: the open popup is drawn above
+#the cards on the board and the stack display (Z_INDEX_ANNOUNCER)
+var _z_index_before_popup = null
 
 var is_shuffling:= false
 # Animation-only randomness, for local stuff that shouldn't impact multiplayer RND
@@ -156,29 +162,35 @@ func _on_ViewPopup_popup_hide() -> void:
 			Tween.TRANS_EXPO, Tween.EASE_OUT)
 	$ViewPopup/Tween.start()
 	yield($ViewPopup/Tween, "tween_all_completed")
-	for card in pre_sorted_order:
-		# For each card we have hosted, we check if it's hosted in the popup.
-		# If it is, we move it to the root.
-#		print_debug(card.canonical_name, card.get_parent().name)
-		if "CardPopUpSlot" in card.get_parent().name:
-			card.get_parent().remove_child(card)
-			add_child(card)
-			# We need to remember that cards in piles should be left invisible
-			# and at default scale
-			card.scale = Vector2(1,1)
-			# We ensure that that closing popups reset card faceup to
-			# whatever is the default for the pile
-			if card.is_faceup != faceup_cards:
-				card.set_is_faceup(faceup_cards,true)
-			else:
-				card.ensure_proper()
-			card.set_state(card.CardState.IN_PILE)
+	_clear_popup_duplicates()
+	#the pile's top card may have been put in VIEWED_IN_PILE while the popup
+	#was open (the mouse over the pile, behind the popup, or the keyboard
+	#focus given back to the pile when the popup closed): it would stay
+	#there, asking the focus view for its preview every frame
+	_mouse_was_over = false
+	lose_focus()
+	if _z_index_before_popup != null:
+		z_index = _z_index_before_popup
+		_z_index_before_popup = null
 	reorganize_stack()
 	if show_manipulation_buttons:
 		manipulation_buttons.visible = true
 	emit_signal("popup_closed")
-	enable_pile_activity_signals()
 	is_popup_open = false
+
+func _clear_popup_duplicates() -> void:
+	for card in _popup_duplicates:
+		_free_popup_duplicate(_popup_duplicates[card])
+	_popup_duplicates.clear()
+
+func _free_popup_duplicate(dupe) -> void:
+	if !is_instance_valid(dupe):
+		return
+	var slot = dupe.get_parent()
+	if slot:
+		slot.remove_child(dupe)
+		slot.queue_free()
+	dupe.queue_free()
 
 
 func disable_pile_activity_signals():
@@ -195,14 +207,16 @@ func populate_popup(sorted:= sorted_popup) -> void:
 	# We set the size of the grid to hold slightly scaled-down cards
 	var card_array := get_all_cards(false)
 	card_array.invert()
-	pre_sorted_order = get_all_cards()
 	if sorted:
 		card_array.sort_custom(CFUtils, "sort_scriptables_by_name")
-	disable_pile_activity_signals()
+	#the top card stops being viewed: the popup shows the cards
+	lose_focus()
+	_clear_popup_duplicates()
 	for card in card_array:
-		# We remove the card to rehost it in the popup grid container
-		remove_child(card)
 		_slot_card_into_popup(card)
+	if _z_index_before_popup == null:
+		_z_index_before_popup = z_index
+	z_index = CFConst.Z_INDEX_ANNOUNCER + 1
 	# Finally we Pop the Up :)
 	_popup_close_button.icon = gamepadHandler.get_icon_for_action("ui_cancel")
 	$ViewPopup.popup_centered()
@@ -237,35 +251,33 @@ func set_pile_name(value: String) -> void:
 # Also checks if the popup window is currently open, and puts the card
 # directly there in that case.
 func add_child(node, _legible_unique_name=false) -> void:
-	if not $ViewPopup.visible:
-		var current_top_card = get_top_card()
-		.add_child(node)
-		if node as Card:
-			#TODO there might be cases where this node was explicitly disabled for focus,
-			#and this overrides that. Might lead to bugs ?
-			enable_focus_mode()
-			_has_cards = true
-			# By raising the $Control every time a card is added
-			# we ensure it's always drawn on top of the card objects
-			$Control.raise()
-			if CFConst.HIDE_PILE_DETAILS:
-				panel_container.visible = true			
-			# If this was the first card which enterred this pile
-			# We hide the pile "floor" by making it transparent
-			if get_card_count() == 1:
-				_opacity_tween.remove_all()
-				if not _opacity_tween.is_active():
-					_opacity_tween.remove($Control,'self_modulate:a')
-					_opacity_tween.interpolate_property($Control,'self_modulate:a',
-							$Control.self_modulate.a, on_empty_modulate,1 ,
-							Tween.TRANS_SINE, Tween.EASE_OUT)
-					_opacity_tween.start()
-			card_count_label.text = str(get_card_count())
-		check_top_card(current_top_card)
-	elif node as Card: # This triggers if the ViewPopup node is active
-		# When the player adds card while the viewpopup is active
-		# we move them automatically to the viewpopup grid.
+	var current_top_card = get_top_card()
+	.add_child(node)
+	# a card added while the popup is open is shown there too
+	if $ViewPopup.visible and node as Card:
 		_slot_card_into_popup(node)
+	if node as Card:
+		#TODO there might be cases where this node was explicitly disabled for focus,
+		#and this overrides that. Might lead to bugs ?
+		enable_focus_mode()
+		_has_cards = true
+		# By raising the $Control every time a card is added
+		# we ensure it's always drawn on top of the card objects
+		$Control.raise()
+		if CFConst.HIDE_PILE_DETAILS:
+			panel_container.visible = true			
+		# If this was the first card which enterred this pile
+		# We hide the pile "floor" by making it transparent
+		if get_card_count() == 1:
+			_opacity_tween.remove_all()
+			if not _opacity_tween.is_active():
+				_opacity_tween.remove($Control,'self_modulate:a')
+				_opacity_tween.interpolate_property($Control,'self_modulate:a',
+						$Control.self_modulate.a, on_empty_modulate,1 ,
+						Tween.TRANS_SINE, Tween.EASE_OUT)
+				_opacity_tween.start()
+		card_count_label.text = str(get_card_count())
+	check_top_card(current_top_card)
 
 func check_top_card(last_checked):
 	_wake_edge_cards()
@@ -296,6 +308,10 @@ func _wake_edge_cards():
 func remove_child(node, _legible_unique_name=false) -> void:
 	var current_top_card = get_top_card()
 	.remove_child(node)
+	# a card leaving the pile leaves the popup too
+	if _popup_duplicates.has(node):
+		_free_popup_duplicate(_popup_duplicates[node])
+		_popup_duplicates.erase(node)
 	card_count_label.text = str(get_card_count())
 	# When we put the first card in the pile, we make sure the
 	# Panel is made transparent so that the card backs are seen instead
@@ -371,10 +387,7 @@ func move_card_to_top(card: Card) -> void:
 # Overrides [CardContainer] function to include cards in the popup window
 # Returns an array with all children nodes which are of Card class
 func get_all_cards(_scanViewPopup := true) -> Array:
-	if is_popup_open:
-		return(pre_sorted_order)
-	else:
-		return(.get_all_cards())
+	return(.get_all_cards())
 
 
 # A wrapper for the CardContainer's get_last_card()
@@ -401,30 +414,31 @@ func _shift_x() -> float:
 func _shift_y() -> float:
 	return(1 - 0.0022 * get_card_count())
 
-# Prepares a [Card] object to be added to the popup grid
+# Shows a duplicate of a [Card] in the popup grid (display only: it
+# can't be dragged and isn't scripted, the card itself stays in the pile)
 func _slot_card_into_popup(card: Card) -> void:
-	# We need to make the cards visible as they're by default invisible in piles
-	#card.modulate[3] = 1
-	# We also scale-down the cards to be able to see more at the same time.
+	var dupe = card.get_duplicate_no_cache()
+	dupe.disable_dragging_from_pile = true
+	_popup_duplicates[card] = dupe
+	# We scale-down the cards to be able to see more at the same time.
 	# We need to do it before we add the card object to the control temp,
 	# otherwise it will default to the pre-scaled size
-	card.scale = Vector2(0.75,0.75)
+	dupe.scale = Vector2(0.75,0.75)
 	# The grid container will only grid control objects
 	# and the card nodes have an Area2D as a root
 	# Therefore we instantatiate a new Control container
 	# in which to put the card objects.
 	var card_slot := Control.new()
 	card_slot.set_name("CardPopUpSlot")
-	# We set the control container size to be equal
-	# to the card size to which the card will scale.
-	card_slot.rect_min_size = card.get_node("Control").rect_min_size * card.scale
+	card_slot.rect_min_size = card.get_node("Control").rect_min_size * dupe.scale
 	_popup_grid.add_child(card_slot)
-	# Finally, the card is added to the temporary control node parent.
-	card_slot.add_child(card)
+	card_slot.add_child(dupe)
+	dupe.visible = true
+	dupe.modulate.a = 1
 	# warning-ignore:return_value_discarded
-	card.set_is_faceup(true,true)
-	card.position = Vector2(0,0)
-	card.set_state(card.CardState.IN_POPUP)
+	dupe.set_is_faceup(true,true)
+	dupe.position = Vector2(0,0)
+	dupe.set_state(dupe.CardState.IN_POPUP)
 
 
 
@@ -629,6 +643,9 @@ func _on_Control_focus_entered():
 	gain_focus()
 
 func gain_focus():
+	#while the popup is open, its duplicates are shown, not the pile
+	if is_popup_open:
+		return
 	if !gamepadHandler.is_mouse_input():
 		$Control/Highlight.set_highlight(true, CFConst.FOCUS_COLOUR_ACTIVE)
 	var top_card = get_top_card()

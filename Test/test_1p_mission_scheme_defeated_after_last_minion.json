@@ -1,0 +1,305 @@
+{
+	"test_conditions": {
+		"ignore_order": [
+			"discard1",
+			"deck1",
+			"removed_from_game"
+		]
+	},
+	"_comments": [
+		"MISSION side scheme defeat blocked while a minion is at the mission (cannot_leave_play), then automatic once it leaves: the attempt removes Liberate the Seattle Core's 2 threat and deals 3 damage to Agent of Apocalypse (2 damage already). Whichever comes first, the scheme is defeated once the Agent is defeated: the allies are shuffled into Tigra's deck, Mission Team flips, the scheme flips (defeated: Desperate Measures, campaign only) and is removed from the game",
+		"Agent of Apocalypse has 3 hit points. Where the cards end up (and whether the scheme's after-attempt response runs first) is a guess: check the board diff"
+	],
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"owner": 1,
+					"hero": "56001a"
+				}
+			}
+		],
+		"board": {
+			"discard_villain": [],
+			"villain": [
+				{
+					"card": "Iron Man - 1 #56059",
+					"tokens": {
+						"tough": 1
+					}
+				}
+			],
+			"schemes": [
+				{
+					"card": "Cut Off Support - 1B #56063b",
+					"tokens": {
+						"__player_token1": 1,
+						"__player_token2": 1,
+						"__player_token3": 1,
+						"__player_token4": 1
+					}
+				}
+			],
+			"set_aside": [
+				{
+					"card": "The Hood #56024"
+				},
+				{
+					"card": "Criminal Underworld #56025"
+				},
+				{
+					"card": "The Hood's Mantle #56026"
+				},
+				{
+					"card": "Madame Masque #56027"
+				},
+				{
+					"card": "Jigsaw #56028",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Iron Man - 2 #56060"
+				},
+				{
+					"card": "Pro-Registration Tactics - 2A #56064a"
+				},
+				{
+					"card": "Negative Zone Prison - 2B #56064b"
+				}
+			],
+			"removed_from_game": [
+				{
+					"card": "Superhero Registration Act - 1A #56063a",
+					"owner_hero_id": 0
+				}
+			],
+			"deck1": [
+				{
+					"card": "Assess the situation",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Strength",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Genius",
+					"owner_hero_id": 1
+				}
+			],
+			"discard1": [],
+			"identity1": [
+				{
+					"card": "Tigra #56001a"
+				}
+			],
+			"upgrade_support1": [
+				{
+					"card": "Mission Team #45171a",
+					"owner_hero_id": 1
+				}
+			],
+			"others": [
+				{
+					"card": "Arc Reactor #56068",
+					"owner_hero_id": 0,
+					"host": "56059"
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Mighty Avengers #56076"
+				},
+				{
+					"card": "In Too Deep"
+				},
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Hydra Mercenary"
+				}
+			],
+			"enemies1": [],
+			"allies1": [],
+			"hand1": [],
+			"mission_schemes": [
+				{
+					"card": "Liberate the Seattle Core #45166a",
+					"tokens": {
+						"threat": 2
+					}
+				}
+			],
+			"mission_allies": [
+				{
+					"card": "Daredevil #01058",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Maria Hill #01067",
+					"owner_hero_id": 1
+				}
+			],
+			"mission_enemies": [
+				{
+					"card": "Agent of Apocalypse",
+					"tokens": {
+						"damage": 2
+					}
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "activate",
+			"value": "Mission Team"
+		},
+		{
+			"type": "choose",
+			"value": "Make a mission attempt"
+		},
+		{
+			"type": "other",
+			"value": "wait_a_lot"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"owner": 1,
+					"hero": "56001a"
+				}
+			}
+		],
+		"board": {
+			"discard_villain": [
+				{
+					"card": "Agent of Apocalypse"
+				}
+			],
+			"villain": [
+				{
+					"card": "Iron Man - 1 #56059",
+					"tokens": {
+						"tough": 1
+					}
+				}
+			],
+			"schemes": [
+				{
+					"card": "Cut Off Support - 1B #56063b",
+					"tokens": {
+						"__player_token1": 1,
+						"__player_token2": 1,
+						"__player_token3": 1,
+						"__player_token4": 1
+					}
+				}
+			],
+			"set_aside": [
+				{
+					"card": "The Hood #56024"
+				},
+				{
+					"card": "Criminal Underworld #56025"
+				},
+				{
+					"card": "The Hood's Mantle #56026"
+				},
+				{
+					"card": "Madame Masque #56027"
+				},
+				{
+					"card": "Jigsaw #56028",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Iron Man - 2 #56060"
+				},
+				{
+					"card": "Pro-Registration Tactics - 2A #56064a"
+				},
+				{
+					"card": "Negative Zone Prison - 2B #56064b"
+				}
+			],
+			"removed_from_game": [
+				{
+					"card": "Superhero Registration Act - 1A #56063a",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Liberate the Seattle Core #45166b"
+				}
+			],
+			"deck1": [
+				{
+					"card": "Assess the situation",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Daredevil #01058",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Maria Hill #01067",
+					"owner_hero_id": 1
+				}
+			],
+			"discard1": [
+				{
+					"card": "Strength",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Genius",
+					"owner_hero_id": 1
+				}
+			],
+			"identity1": [
+				{
+					"card": "Tigra #56001a"
+				}
+			],
+			"upgrade_support1": [
+				{
+					"card": "Mission Team #45171b",
+					"owner_hero_id": 1,
+					"exhausted": true
+				}
+			],
+			"others": [
+				{
+					"card": "Arc Reactor #56068",
+					"owner_hero_id": 0,
+					"host": "56059"
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Mighty Avengers #56076"
+				},
+				{
+					"card": "In Too Deep"
+				},
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Hydra Mercenary"
+				}
+			],
+			"enemies1": [],
+			"allies1": [],
+			"hand1": [],
+			"mission_schemes": [],
+			"mission_allies": [],
+			"mission_enemies": []
+		}
+	}
+}

@@ -75,6 +75,27 @@ static func set_in_tasks(script, task_name:String, key:String, value):
 					set_in_tasks(item, task_name, key, value)
 	return script
 
+#adds tag to the "tags" of every task of a script (array or choice
+#dictionary of tasks). Returns the script
+static func add_tag_in_tasks(script, tag:String):
+	match typeof(script):
+		TYPE_ARRAY:
+			for item in script:
+				add_tag_in_tasks(item, tag)
+		TYPE_DICTIONARY:
+			if script.has("name"):
+				var tags = script.get("tags", [])
+				if typeof(tags) != TYPE_ARRAY:
+					tags = [tags]
+				if !(tag in tags):
+					tags.append(tag)
+				script["tags"] = tags
+			else:
+				for item in script.values():
+					if typeof(item) in [TYPE_ARRAY, TYPE_DICTIONARY]:
+						add_tag_in_tasks(item, tag)
+	return script
+
 static func debug_message(msg):
 	if OS.has_feature("debug") and not cfc.is_testing:
 		print_debug(msg)

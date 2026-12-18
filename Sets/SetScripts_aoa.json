@@ -15,7 +15,17 @@
 		}
 	},
 	"Abyss #45181a": {
-		"TODO": "campaign mode not supported"
+		"_comments": "Overseer (in the mission area). Cannot take damage while another minion is at the mission: the mission attempt deals its damage to the other minions first (ScriptingEngine.mission_attempt). Mission Response (ScriptingEngine.mission_discard)",
+		"mission_response": {
+			"icon": "wild",
+			"target": "cards",
+			"task": {
+				"name": "host_card",
+				"tags": [
+					"facedown"
+				]
+			}
+		}
 	},
 	"Abyss #45181b": {
 		"self_moved_to_board": {
@@ -146,7 +156,49 @@
 		}
 	},
 	"Agent of Apocalypse": {
-		"TODO": "campaign mode not supported"
+		"reveal": {
+			"all": {
+				"_rules": {
+					"forced": true
+				},
+				"Add Agent of Apocalypse to the mission area": [
+					{
+						"name": "move_card_to_board",
+						"subject": "self",
+						"grid_name": "mission_enemies"
+					}
+				],
+				"It activates against you": [
+					{
+						"name": "enemy_activates_against_you",
+						"subject": "self"
+					}
+				]
+			}
+		},
+		"boost": {
+			"all": [
+				{
+					"subject": "boardseek",
+					"subject_count": 1,
+					"filter_state_seek": [
+						{
+							"filter_group": "group_mission_allies"
+						}
+					],
+					"needs_selection": true,
+					"selection_count": 1,
+					"selection_type": "equal",
+					"name": "deal_damage",
+					"amount": 1
+				},
+				{
+					"name": "draw_boost_card",
+					"subject": "villain"
+				}
+			]
+		},
+		"_comments": "TODO the additional boost card goes to the villain, not the activating enemy"
 	},
 	"Ahab": {
 		"reveal": {
@@ -2559,8 +2611,170 @@
 			]
 		}
 	},
-	"Evacuate Survivors": {
-		"TODO": "campaign mode not supported"
+	"Evacuate Survivors #45167a": {
+		"_comments": "MISSION side scheme (in the mission area). After a mission attempt: 1 attempt counter, 1 damage to each ally at the mission, at 4 counters it flips (not defeated: its back side removes Mission Team). Cannot be defeated while a minion is at the mission (cannot_leave_play: defeated as soon as the last one leaves, at 0 threat). When Defeated: the player cards at the mission are shuffled into their owners' decks, Mission Team and this card flip (__mission_defeated)",
+		"mission_attempt_resolved": {
+			"board": [
+				{
+					"name": "mod_tokens",
+					"token_name": "attempt",
+					"modification": 1,
+					"subject": "self"
+				},
+				{
+					"subject": "boardseek",
+					"subject_count": "all",
+					"filter_state_seek": [
+						{
+							"filter_group": "group_mission_allies"
+						}
+					],
+					"name": "deal_damage",
+					"amount": 1
+				},
+				{
+					"name": "if",
+					"func_name": "count_tokens==4",
+					"func_params": {
+						"subject": "self",
+						"token_name": "attempt"
+					},
+					"then": [
+						{
+							"name": "flip_doublesided_card",
+							"subject": "self"
+						}
+					]
+				}
+			]
+		},
+		"interrupt_card_dies": {
+			"trigger": "self",
+			"board": [
+				{
+					"name": "prevent",
+					"subject": "interrupted_event"
+				},
+				{
+					"subject": "boardseek",
+					"subject_count": "all",
+					"filter_state_seek": [
+						{
+							"filter_group": "group_mission_allies"
+						}
+					],
+					"name": "shuffle_into_owner_deck"
+				},
+				{
+					"name": "mod_tokens",
+					"token_name": "__mission_defeated",
+					"modification": 1,
+					"subject": "self",
+					"set_to_mod": true
+				},
+				{
+					"subject": "boardseek",
+					"filter_state_seek": [
+						{
+							"filter_properties": {
+								"Name": "Mission Team"
+							}
+						}
+					],
+					"name": "flip_doublesided_card"
+				},
+				{
+					"name": "flip_doublesided_card",
+					"subject": "self"
+				}
+			]
+		},
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "cannot_leave_play",
+					"trigger": "self",
+					"per_boardseek": {
+						"subject": "boardseek",
+						"subject_count": "all",
+						"filter_state_seek": [
+							{
+								"filter_group": "group_mission_enemies"
+							}
+						]
+					},
+					"alteration": "per_boardseek"
+				}
+			]
+		}
+	},
+	"Evacuate Survivors #45167b": {
+		"_comments": "MISSION side scheme flipped: its outcome (defeated: __mission_defeated), then each card in the mission area is removed from the game",
+		"reveal": {
+			"all": [
+				{
+					"name": "if",
+					"func_name": "count_tokens",
+					"func_params": {
+						"subject": "self",
+						"token_name": "__mission_defeated"
+					},
+					"then": [
+						{
+							"name": "move_card_to_container",
+							"for_each_player": true,
+							"subject": "tutor",
+							"subject_count": "all",
+							"src_container": [
+								"deck_my_hero",
+								"discard_my_hero"
+							],
+							"dest_container": "hand_my_hero",
+							"needs_selection": true,
+							"selection_count": 1,
+							"selection_type": "equal",
+							"selection_optional": false,
+							"filter_state_tutor": [
+								{}
+							]
+						}
+					],
+					"else": [
+						{
+							"subject": "boardseek",
+							"filter_state_seek": [
+								{
+									"filter_properties": {
+										"Name": "Mission Team"
+									}
+								}
+							],
+							"name": "remove_card_from_game"
+						},
+						{
+							"name": "deal_encounter",
+							"for_each_player": true,
+							"subject": "my_identity"
+						}
+					]
+				},
+				{
+					"subject": "boardseek",
+					"subject_count": "all",
+					"filter_state_seek": [
+						{
+							"filter_group": "group_mission"
+						}
+					],
+					"name": "remove_card_from_game"
+				},
+				{
+					"name": "remove_card_from_game",
+					"subject": "self"
+				}
+			]
+		}
 	},
 	"Evil Alliance": {
 		"reveal": {
@@ -2902,8 +3116,179 @@
 			}
 		}
 	},
+	"Find Lost Mutants #45169b": {
+		"_comments": "MISSION side scheme flipped: its outcome (defeated: __mission_defeated), then each card in the mission area is removed from the game",
+		"reveal": {
+			"all": [
+				{
+					"name": "if",
+					"func_name": "count_tokens",
+					"func_params": {
+						"subject": "self",
+						"token_name": "__mission_defeated"
+					},
+					"then": [
+						{
+							"name": "move_card_to_container",
+							"for_each_player": true,
+							"subject": "tutor",
+							"subject_count": "all",
+							"src_container": "set_aside",
+							"dest_container": "hand_my_hero",
+							"needs_selection": true,
+							"selection_count": 1,
+							"selection_type": "equal",
+							"selection_optional": false,
+							"filter_state_tutor": [
+								{
+									"filter_properties": {
+										"type_code": "ally",
+										"card_set_code": "aoa_basic_campaign"
+									}
+								}
+							],
+							"_comments": "TODO campaign allies set aside: villain owned"
+						}
+					],
+					"else": [
+						{
+							"subject": "boardseek",
+							"filter_state_seek": [
+								{
+									"filter_properties": {
+										"Name": "Mission Team"
+									}
+								}
+							],
+							"name": "remove_card_from_game"
+						},
+						{
+							"name": "discard",
+							"for_each_player": true,
+							"subject": "tutor",
+							"src_container": "hand_my_hero",
+							"subject_count": "all",
+							"needs_selection": true,
+							"selection_count": 1,
+							"selection_type": "equal",
+							"selection_optional": false
+						}
+					]
+				},
+				{
+					"subject": "boardseek",
+					"subject_count": "all",
+					"filter_state_seek": [
+						{
+							"filter_group": "group_mission"
+						}
+					],
+					"name": "remove_card_from_game"
+				},
+				{
+					"name": "remove_card_from_game",
+					"subject": "self"
+				}
+			]
+		}
+	},
 	"Find Lost Mutants": {
-		"TODO": "campaign mode not supported"
+		"_comments": "MISSION side scheme (in the mission area). After a mission attempt: 1 attempt counter, 1 damage to each ally at the mission, at 4 counters it flips (not defeated: its back side removes Mission Team). Cannot be defeated while a minion is at the mission (cannot_leave_play: defeated as soon as the last one leaves, at 0 threat). When Defeated: the player cards at the mission are shuffled into their owners' decks, Mission Team and this card flip (__mission_defeated)",
+		"mission_attempt_resolved": {
+			"board": [
+				{
+					"name": "mod_tokens",
+					"token_name": "attempt",
+					"modification": 1,
+					"subject": "self"
+				},
+				{
+					"subject": "boardseek",
+					"subject_count": "all",
+					"filter_state_seek": [
+						{
+							"filter_group": "group_mission_allies"
+						}
+					],
+					"name": "deal_damage",
+					"amount": 1
+				},
+				{
+					"name": "if",
+					"func_name": "count_tokens==4",
+					"func_params": {
+						"subject": "self",
+						"token_name": "attempt"
+					},
+					"then": [
+						{
+							"name": "flip_doublesided_card",
+							"subject": "self"
+						}
+					]
+				}
+			]
+		},
+		"interrupt_card_dies": {
+			"trigger": "self",
+			"board": [
+				{
+					"name": "prevent",
+					"subject": "interrupted_event"
+				},
+				{
+					"subject": "boardseek",
+					"subject_count": "all",
+					"filter_state_seek": [
+						{
+							"filter_group": "group_mission_allies"
+						}
+					],
+					"name": "shuffle_into_owner_deck"
+				},
+				{
+					"name": "mod_tokens",
+					"token_name": "__mission_defeated",
+					"modification": 1,
+					"subject": "self",
+					"set_to_mod": true
+				},
+				{
+					"subject": "boardseek",
+					"filter_state_seek": [
+						{
+							"filter_properties": {
+								"Name": "Mission Team"
+							}
+						}
+					],
+					"name": "flip_doublesided_card"
+				},
+				{
+					"name": "flip_doublesided_card",
+					"subject": "self"
+				}
+			]
+		},
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "cannot_leave_play",
+					"trigger": "self",
+					"per_boardseek": {
+						"subject": "boardseek",
+						"subject_count": "all",
+						"filter_state_seek": [
+							{
+								"filter_group": "group_mission_enemies"
+							}
+						]
+					},
+					"alteration": "per_boardseek"
+				}
+			]
+		}
 	},
 	"Full-Body Charge": {
 		"manual": {
@@ -4493,8 +4878,184 @@
 			]
 		}
 	},
+	"Liberate the Seattle Core #45166b": {
+		"_comments": "MISSION side scheme flipped: its outcome (defeated: __mission_defeated), then each card in the mission area is removed from the game",
+		"reveal": {
+			"all": [
+				{
+					"name": "if",
+					"func_name": "count_tokens",
+					"func_params": {
+						"subject": "self",
+						"token_name": "__mission_defeated"
+					},
+					"then": [
+						{
+							"name": "campaign_load_cards",
+							"cards": [
+								"45176"
+							],
+							"dest_container": "hand1",
+							"owner_hero_id": 1
+						},
+						{
+							"name": "campaign_load_cards",
+							"cards": [
+								"45176"
+							],
+							"dest_container": "hand2",
+							"owner_hero_id": 2
+						},
+						{
+							"name": "campaign_load_cards",
+							"cards": [
+								"45176"
+							],
+							"dest_container": "hand3",
+							"owner_hero_id": 3
+						},
+						{
+							"name": "campaign_load_cards",
+							"cards": [
+								"45176"
+							],
+							"dest_container": "hand4",
+							"owner_hero_id": 4
+						}
+					],
+					"else": [
+						{
+							"subject": "boardseek",
+							"filter_state_seek": [
+								{
+									"filter_properties": {
+										"Name": "Mission Team"
+									}
+								}
+							],
+							"name": "remove_card_from_game"
+						},
+						{
+							"name": "add_threat",
+							"amount": "2p",
+							"subject": "main_scheme"
+						}
+					]
+				},
+				{
+					"subject": "boardseek",
+					"subject_count": "all",
+					"filter_state_seek": [
+						{
+							"filter_group": "group_mission"
+						}
+					],
+					"name": "remove_card_from_game"
+				},
+				{
+					"name": "remove_card_from_game",
+					"subject": "self"
+				}
+			]
+		}
+	},
 	"Liberate the Seattle Core": {
-		"TODO": "campaign mode not supported"
+		"_comments": "MISSION side scheme (in the mission area). After a mission attempt: 1 attempt counter, 1 damage to each ally at the mission, at 4 counters it flips (not defeated: its back side removes Mission Team). Cannot be defeated while a minion is at the mission (cannot_leave_play: defeated as soon as the last one leaves, at 0 threat). When Defeated: the player cards at the mission are shuffled into their owners' decks, Mission Team and this card flip (__mission_defeated)",
+		"mission_attempt_resolved": {
+			"board": [
+				{
+					"name": "mod_tokens",
+					"token_name": "attempt",
+					"modification": 1,
+					"subject": "self"
+				},
+				{
+					"subject": "boardseek",
+					"subject_count": "all",
+					"filter_state_seek": [
+						{
+							"filter_group": "group_mission_allies"
+						}
+					],
+					"name": "deal_damage",
+					"amount": 1
+				},
+				{
+					"name": "if",
+					"func_name": "count_tokens==4",
+					"func_params": {
+						"subject": "self",
+						"token_name": "attempt"
+					},
+					"then": [
+						{
+							"name": "flip_doublesided_card",
+							"subject": "self"
+						}
+					]
+				}
+			]
+		},
+		"interrupt_card_dies": {
+			"trigger": "self",
+			"board": [
+				{
+					"name": "prevent",
+					"subject": "interrupted_event"
+				},
+				{
+					"subject": "boardseek",
+					"subject_count": "all",
+					"filter_state_seek": [
+						{
+							"filter_group": "group_mission_allies"
+						}
+					],
+					"name": "shuffle_into_owner_deck"
+				},
+				{
+					"name": "mod_tokens",
+					"token_name": "__mission_defeated",
+					"modification": 1,
+					"subject": "self",
+					"set_to_mod": true
+				},
+				{
+					"subject": "boardseek",
+					"filter_state_seek": [
+						{
+							"filter_properties": {
+								"Name": "Mission Team"
+							}
+						}
+					],
+					"name": "flip_doublesided_card"
+				},
+				{
+					"name": "flip_doublesided_card",
+					"subject": "self"
+				}
+			]
+		},
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "cannot_leave_play",
+					"trigger": "self",
+					"per_boardseek": {
+						"subject": "boardseek",
+						"subject_count": "all",
+						"filter_state_seek": [
+							{
+								"filter_group": "group_mission_enemies"
+							}
+						]
+					},
+					"alteration": "per_boardseek"
+				}
+			]
+		}
 	},
 	"Limbo": {
 		"response_step_started": {
@@ -5019,7 +5580,15 @@
 		}
 	},
 	"Mikhail Rasputin #45183a": {
-		"TODO": "campaign mode not supported"
+		"_comments": "Overseer (in the mission area). Cannot take damage while another minion is at the mission: the mission attempt deals its damage to the other minions first (ScriptingEngine.mission_attempt). Mission Response (ScriptingEngine.mission_discard): the damage goes to the ally with the most hit points left",
+		"mission_response": {
+			"icon": "energy",
+			"target": "mission_ally",
+			"task": {
+				"name": "deal_damage",
+				"amount": 1
+			}
+		}
 	},
 	"Mikhail Rasputin #45183b": {
 		"self_moved_to_board": {
@@ -5042,56 +5611,93 @@
 			]
 		}
 	},
-	"Mission Team": {
-		"_comments": "Front side (45171a). Only the mission attempt for now (no choice):  the top cards of your deck (1 per ally at the mission) are discarded, then the attempt is resolved (mission_attempt) once their responses are done (the Overseers' Mission Response). TODO the cost reduction for the next ally played to the mission, the back side (45171b), cannot be discarded",
+	"Mission Team #45171b": {
 		"manual": {
-			"board": [
-				{
-					"name": "constraints",
-					"is_cost": true,
-					"tags": [
-						"action_ability"
-					]
+			"board": {
+				"_rules": {
+					"forced": true
 				},
-				{
-					"name": "exhaust_card",
-					"is_cost": true,
-					"subject": "self"
-				},
-				{
-					"name": "discard",
-					"subject": "index",
-					"subject_index": "top",
-					"src_container": "deck_my_hero",
-					"subject_count": {
-						"func_name": "count_cards",
-						"func_params": {
-							"subject": "boardseek",
-							"subject_count": "all",
-							"filter_state_seek": [
-								{
-									"filter_group": "group_mission_allies"
-								}
-							]
-						}
+				"Choose a player to draw 1 card": [
+					{
+						"name": "constraints",
+						"is_cost": true,
+						"tags": [
+							"action_ability"
+						]
 					},
-					"tags": [
-						"mission_attempt",
-						"immediate"
-					]
-				},
-				{
-					"name": "save_variable",
-					"var_name": "mission_discarded",
-					"var_type": "subject",
-					"value": "previous"
-				},
-				{
-					"name": "sequence",
-					"sequence_ability": "do_mission_attempt",
-					"delay_until_no_activity": true
-				}
-			]
+					{
+						"name": "exhaust_card",
+						"is_cost": true,
+						"subject": "self"
+					},
+					{
+						"name": "draw_cards",
+						"amount": 1,
+						"subject": "boardseek",
+						"needs_selection": true,
+						"selection_count": 1,
+						"selection_type": "equal",
+						"filter_state_seek": [
+							{
+								"filter_group": "group_identities"
+							}
+						]
+					}
+				]
+			}
+		}
+	},
+	"Mission Team": {
+		"_comments": "Front side (45171a). The discount: a token on Mission Team, used by the next ally played to the mission this phase (tag to_mission). TODO cannot be discarded",
+		"manual": {
+			"board": {
+				"Reduce the cost of the next ally played to the mission by 2": [
+					{
+						"name": "constraints",
+						"is_cost": true,
+						"tags": [
+							"action_ability"
+						]
+					},
+					{
+						"name": "exhaust_card",
+						"is_cost": true,
+						"subject": "self"
+					},
+					{
+						"name": "mod_tokens",
+						"token_name": "__mission_discount",
+						"modification": 1,
+						"subject": "self",
+						"set_to_mod": true
+					}
+				],
+				"Make a mission attempt": [
+					{
+						"name": "constraints",
+						"is_cost": true,
+						"tags": [
+							"action_ability"
+						]
+					},
+					{
+						"name": "exhaust_card",
+						"is_cost": true,
+						"subject": "self"
+					},
+					{
+						"name": "mission_discard",
+						"tags": [
+							"mission_attempt"
+						]
+					},
+					{
+						"name": "sequence",
+						"sequence_ability": "do_mission_attempt",
+						"delay_until_no_activity": true
+					}
+				]
+			}
 		},
 		"do_mission_attempt": {
 			"board": [
@@ -5102,6 +5708,76 @@
 				{
 					"name": "forget_variable",
 					"var_name": "mission_discarded"
+				}
+			]
+		},
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "cost",
+					"alteration": -2,
+					"filter_tags": [
+						"to_mission"
+					],
+					"filter_state_trigger": [
+						{
+							"filter_properties": {
+								"type_code": "ally"
+							}
+						}
+					],
+					"filter_state_self": [
+						{
+							"filter_tokens": [
+								{
+									"filter_token_name": "__mission_discount",
+									"filter_count": 1,
+									"comparison": "ge"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		"card_moved_to_board": {
+			"filter_state_trigger": [
+				{
+					"filter_group": "group_mission_allies"
+				}
+			],
+			"board": [
+				{
+					"name": "mod_tokens",
+					"token_name": "__mission_discount",
+					"modification": 0,
+					"subject": "self",
+					"set_to_mod": true
+				}
+			]
+		},
+		"phase_ended": {
+			"board": [
+				{
+					"name": "mod_tokens",
+					"token_name": "__mission_discount",
+					"modification": 0,
+					"subject": "self",
+					"set_to_mod": true
+				}
+			]
+		}
+	},
+	"Mister Sinister #45179a": {
+		"_comments": "Overseer (in the mission area). Cannot take damage while another minion is at the mission: the mission attempt deals its damage to the other minions first (ScriptingEngine.mission_attempt). Each resource icon assigned once per mission attempt (mission_unique_resource_icons)",
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "mission_unique_resource_icons",
+					"alteration": 1,
+					"trigger": "self"
 				}
 			]
 		}
@@ -5801,8 +6477,172 @@
 			]
 		}
 	},
+	"Protect the Professor #45170b": {
+		"_comments": "MISSION side scheme flipped: its outcome (defeated: __mission_defeated), then each card in the mission area is removed from the game",
+		"reveal": {
+			"all": [
+				{
+					"name": "if",
+					"func_name": "count_tokens",
+					"func_params": {
+						"subject": "self",
+						"token_name": "__mission_defeated"
+					},
+					"then": [
+						{
+							"name": "move_card_to_container",
+							"for_each_player": true,
+							"subject": "tutor",
+							"subject_count": "all",
+							"src_container": [
+								"deck_my_hero",
+								"discard_my_hero"
+							],
+							"dest_container": "hand_my_hero",
+							"needs_selection": true,
+							"selection_count": 1,
+							"selection_type": "equal",
+							"selection_optional": false,
+							"filter_state_tutor": [
+								{
+									"filter_properties": {
+										"type_code": "ally"
+									}
+								}
+							]
+						}
+					],
+					"else": [
+						{
+							"subject": "boardseek",
+							"filter_state_seek": [
+								{
+									"filter_properties": {
+										"Name": "Mission Team"
+									}
+								}
+							],
+							"name": "remove_card_from_game"
+						},
+						{
+							"name": "defeat"
+						}
+					]
+				},
+				{
+					"subject": "boardseek",
+					"subject_count": "all",
+					"filter_state_seek": [
+						{
+							"filter_group": "group_mission"
+						}
+					],
+					"name": "remove_card_from_game"
+				},
+				{
+					"name": "remove_card_from_game",
+					"subject": "self"
+				}
+			]
+		}
+	},
 	"Protect the Professor": {
-		"TODO": "campaign mode not supported"
+		"_comments": "MISSION side scheme (in the mission area). After a mission attempt: 1 attempt counter, 1 damage to each ally at the mission, at 4 counters it flips (not defeated: its back side removes Mission Team). Cannot be defeated while a minion is at the mission (cannot_leave_play: defeated as soon as the last one leaves, at 0 threat). When Defeated: the player cards at the mission are shuffled into their owners' decks, Mission Team and this card flip (__mission_defeated)",
+		"mission_attempt_resolved": {
+			"board": [
+				{
+					"name": "mod_tokens",
+					"token_name": "attempt",
+					"modification": 1,
+					"subject": "self"
+				},
+				{
+					"subject": "boardseek",
+					"subject_count": "all",
+					"filter_state_seek": [
+						{
+							"filter_group": "group_mission_allies"
+						}
+					],
+					"name": "deal_damage",
+					"amount": 1
+				},
+				{
+					"name": "if",
+					"func_name": "count_tokens==4",
+					"func_params": {
+						"subject": "self",
+						"token_name": "attempt"
+					},
+					"then": [
+						{
+							"name": "flip_doublesided_card",
+							"subject": "self"
+						}
+					]
+				}
+			]
+		},
+		"interrupt_card_dies": {
+			"trigger": "self",
+			"board": [
+				{
+					"name": "prevent",
+					"subject": "interrupted_event"
+				},
+				{
+					"subject": "boardseek",
+					"subject_count": "all",
+					"filter_state_seek": [
+						{
+							"filter_group": "group_mission_allies"
+						}
+					],
+					"name": "shuffle_into_owner_deck"
+				},
+				{
+					"name": "mod_tokens",
+					"token_name": "__mission_defeated",
+					"modification": 1,
+					"subject": "self",
+					"set_to_mod": true
+				},
+				{
+					"subject": "boardseek",
+					"filter_state_seek": [
+						{
+							"filter_properties": {
+								"Name": "Mission Team"
+							}
+						}
+					],
+					"name": "flip_doublesided_card"
+				},
+				{
+					"name": "flip_doublesided_card",
+					"subject": "self"
+				}
+			]
+		},
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "cannot_leave_play",
+					"trigger": "self",
+					"per_boardseek": {
+						"subject": "boardseek",
+						"subject_count": "all",
+						"filter_state_seek": [
+							{
+								"filter_group": "group_mission_enemies"
+							}
+						]
+					},
+					"alteration": "per_boardseek"
+				}
+			]
+		}
 	},
 	"Psynapse": {
 		"teamwork": {
@@ -6180,8 +7020,193 @@
 			]
 		}
 	},
+	"Sabotage the Sea Wall #45168b": {
+		"_comments": "MISSION side scheme flipped: its outcome (defeated: __mission_defeated), then each card in the mission area is removed from the game",
+		"reveal": {
+			"all": [
+				{
+					"name": "if",
+					"func_name": "count_tokens",
+					"func_params": {
+						"subject": "self",
+						"token_name": "__mission_defeated"
+					},
+					"then": [
+						{
+							"name": "remove_card_from_game",
+							"subject": "tutor",
+							"src_container": [
+								"set_aside",
+								"deck_villain",
+								"discard_villain"
+							],
+							"filter_state_tutor": [
+								{
+									"filter_properties": {
+										"Name": "North American Sea Wall"
+									}
+								}
+							]
+						},
+						{
+							"name": "deal_damage",
+							"for_each_player": true,
+							"amount": 3,
+							"subject": "boardseek",
+							"needs_selection": true,
+							"selection_count": 1,
+							"selection_type": "equal",
+							"filter_state_seek": [
+								{
+									"filter_group": "group_enemies"
+								}
+							]
+						}
+					],
+					"else": [
+						{
+							"subject": "boardseek",
+							"filter_state_seek": [
+								{
+									"filter_properties": {
+										"Name": "Mission Team"
+									}
+								}
+							],
+							"name": "remove_card_from_game"
+						},
+						{
+							"name": "reveal_encounter",
+							"subject": "tutor",
+							"src_container": [
+								"set_aside",
+								"deck_villain",
+								"discard_villain"
+							],
+							"filter_state_tutor": [
+								{
+									"filter_properties": {
+										"Name": "North American Sea Wall"
+									}
+								}
+							]
+						}
+					]
+				},
+				{
+					"subject": "boardseek",
+					"subject_count": "all",
+					"filter_state_seek": [
+						{
+							"filter_group": "group_mission"
+						}
+					],
+					"name": "remove_card_from_game"
+				},
+				{
+					"name": "remove_card_from_game",
+					"subject": "self"
+				}
+			]
+		}
+	},
 	"Sabotage the Sea Wall": {
-		"TODO": "campaign mode not supported"
+		"_comments": "MISSION side scheme (in the mission area). After a mission attempt: 1 attempt counter, 1 damage to each ally at the mission, at 4 counters it flips (not defeated: its back side removes Mission Team). Cannot be defeated while a minion is at the mission (cannot_leave_play: defeated as soon as the last one leaves, at 0 threat). When Defeated: the player cards at the mission are shuffled into their owners' decks, Mission Team and this card flip (__mission_defeated)",
+		"mission_attempt_resolved": {
+			"board": [
+				{
+					"name": "mod_tokens",
+					"token_name": "attempt",
+					"modification": 1,
+					"subject": "self"
+				},
+				{
+					"subject": "boardseek",
+					"subject_count": "all",
+					"filter_state_seek": [
+						{
+							"filter_group": "group_mission_allies"
+						}
+					],
+					"name": "deal_damage",
+					"amount": 1
+				},
+				{
+					"name": "if",
+					"func_name": "count_tokens==4",
+					"func_params": {
+						"subject": "self",
+						"token_name": "attempt"
+					},
+					"then": [
+						{
+							"name": "flip_doublesided_card",
+							"subject": "self"
+						}
+					]
+				}
+			]
+		},
+		"interrupt_card_dies": {
+			"trigger": "self",
+			"board": [
+				{
+					"name": "prevent",
+					"subject": "interrupted_event"
+				},
+				{
+					"subject": "boardseek",
+					"subject_count": "all",
+					"filter_state_seek": [
+						{
+							"filter_group": "group_mission_allies"
+						}
+					],
+					"name": "shuffle_into_owner_deck"
+				},
+				{
+					"name": "mod_tokens",
+					"token_name": "__mission_defeated",
+					"modification": 1,
+					"subject": "self",
+					"set_to_mod": true
+				},
+				{
+					"subject": "boardseek",
+					"filter_state_seek": [
+						{
+							"filter_properties": {
+								"Name": "Mission Team"
+							}
+						}
+					],
+					"name": "flip_doublesided_card"
+				},
+				{
+					"name": "flip_doublesided_card",
+					"subject": "self"
+				}
+			]
+		},
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "cannot_leave_play",
+					"trigger": "self",
+					"per_boardseek": {
+						"subject": "boardseek",
+						"subject_count": "all",
+						"filter_state_seek": [
+							{
+								"filter_group": "group_mission_enemies"
+							}
+						]
+					},
+					"alteration": "per_boardseek"
+				}
+			]
+		}
 	},
 	"Scarab": {
 		"interrupt_card_dies": {
@@ -6786,7 +7811,15 @@
 		}
 	},
 	"Sugar Man #45182a": {
-		"TODO": "campaign mode not supported"
+		"_comments": "Overseer (in the mission area). Cannot take damage while another minion is at the mission: the mission attempt deals its damage to the other minions first (ScriptingEngine.mission_attempt). Mission Response (ScriptingEngine.mission_discard)",
+		"mission_response": {
+			"icon": "physical",
+			"target": "self",
+			"task": {
+				"name": "heal",
+				"amount": 3
+			}
+		}
 	},
 	"Sugar Man #45182b": {
 		"self_moved_to_board": {
@@ -7696,7 +8729,15 @@
 		}
 	},
 	"The Shadow King #45180a": {
-		"TODO": "campaign mode not supported"
+		"_comments": "Overseer (in the mission area). Cannot take damage while another minion is at the mission: the mission attempt deals its damage to the other minions first (ScriptingEngine.mission_attempt). Mission Response (ScriptingEngine.mission_discard)",
+		"mission_response": {
+			"icon": "mental",
+			"target": "mission_scheme",
+			"task": {
+				"name": "add_threat",
+				"amount": 2
+			}
+		}
 	},
 	"The Shadow King #45180b": {
 		"self_moved_to_board": {
@@ -8686,7 +9727,55 @@
 		}
 	},
 	"Worldwide Crisis": {
-		"TODO": "campaign mode not supported"
+		"reveal": {
+			"all": {
+				"_rules": {
+					"forced": true
+				},
+				"Place 3 threat on the MISSION side scheme": [
+					{
+						"subject": "boardseek",
+						"filter_state_seek": [
+							{
+								"filter_group": "group_mission_schemes"
+							}
+						],
+						"name": "add_threat",
+						"amount": 3,
+						"is_cost": true
+					}
+				],
+				"Take 1 damage, this card gains surge": [
+					{
+						"name": "deal_damage",
+						"amount": 1,
+						"subject": "my_identity"
+					},
+					{
+						"name": "surge"
+					}
+				]
+			}
+		},
+		"boost": {
+			"all": [
+				{
+					"subject": "boardseek",
+					"filter_state_seek": [
+						{
+							"filter_group": "group_mission_schemes"
+						}
+					],
+					"name": "add_threat",
+					"amount": 1
+				},
+				{
+					"name": "draw_boost_card",
+					"subject": "villain"
+				}
+			]
+		},
+		"_comments": "TODO the additional boost card goes to the villain, not the activating enemy"
 	},
 	"X-23 - Laura Kinney": {
 		"enemy_died": {

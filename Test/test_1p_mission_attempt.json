@@ -5,8 +5,8 @@
 		]
 	},
 	"_comments": [
-		"Mission attempt (Age of Apocalypse): Mission Team discards the top 2 cards of Tigra's deck (3 cards: not emptied, no reshuffle) (2 allies at the mission): Strength (physical) goes to Daredevil, Genius (mental) to Maria Hill, both participate: 3 damage (2 + 1) to The Shadow King, 4 threat (2 + 2) removed from Evacuate Survivors",
-		"The MISSION scheme's and the Overseer's own abilities aren't scripted yet. The order of the discard pile is a guess"
+		"Mission attempt (Age of Apocalypse): Mission Team discards the top 2 cards of Tigra's deck (3 cards: not emptied, no reshuffle) (2 allies at the mission): Strength (physical) goes to Daredevil, Genius (mental) to Maria Hill, both participate: 3 damage (2 + 1) to The Shadow King, 4 threat (2 + 2) removed from Evacuate Survivors. The Shadow King's Mission Response first adds 2 threat for Genius (mental): 6 + 2 - 4 = 4",
+		"Evacuate Survivors' Forced Response: 1 attempt counter, 1 damage to each ally at the mission"
 	],
 	"init": {
 		"phase": "PLAYER_TURN",
@@ -153,6 +153,10 @@
 			"value": "Mission Team"
 		},
 		{
+			"type": "choose",
+			"value": "Make a mission attempt"
+		},
+		{
 			"type": "other",
 			"value": "wait_a_lot"
 		}
@@ -277,18 +281,25 @@
 				{
 					"card": "Evacuate Survivors #45167a",
 					"tokens": {
-						"threat": 2
+						"threat": 4,
+						"attempt": 1
 					}
 				}
 			],
 			"mission_allies": [
 				{
 					"card": "Daredevil #01058",
-					"owner_hero_id": 1
+					"owner_hero_id": 1,
+					"tokens": {
+						"damage": 1
+					}
 				},
 				{
 					"card": "Maria Hill #01067",
-					"owner_hero_id": 1
+					"owner_hero_id": 1,
+					"tokens": {
+						"damage": 1
+					}
 				}
 			],
 			"mission_enemies": [

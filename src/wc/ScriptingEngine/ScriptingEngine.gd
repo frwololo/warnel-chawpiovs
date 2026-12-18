@@ -2523,6 +2523,92 @@ func mission_attempt(script: ScriptTask) -> int:
 	scripting_bus.emit_signal_on_stack("mission_attempt_resolved", script.owner, details)
 	return CFConst.ReturnCode.CHANGED
 
+#Age of Apocalypse: the discard of a mission attempt: the top cards of the
+#deck of the hero making it, 1 per ally at the mission, saved on the owner
+#(Mission Team) as the subject variable "mission_discarded" (for
+#mission_attempt). Then the Mission Response of each Overseer at the
+#mission, from its script's "mission_response" (data, not a trigger):
+#  {"icon": "mental", "task": {definition}, "target": ...}
+#the task runs once per card discarded with that icon on the target:
+#"mission_scheme", "self", "mission_ally" (the ally at the mission with the
+#most hit points left), or "cards" (the cards with that icon themselves,
+#e.g. Abyss attaching them facedown)
+func mission_discard(script: ScriptTask) -> int:
+	if costs_dry_run():
+		return CFConst.ReturnCode.CHANGED
+	var tree = cfc.get_tree()
+	var count = tree.get_nodes_in_group("group_mission_allies").size()
+	var hero_id = script.owner.get_controller_hero_id()
+	var override_hero_id = cfc.ov_utils.script_override_hero_id(script.trigger_details)
+	if override_hero_id:
+		hero_id = override_hero_id
+	var deck = cfc.NMAP.get("deck" + str(hero_id), null)
+	var cards = []
+	if deck:
+		var deck_cards = deck.get_all_cards()
+		for i in range(min(count, deck_cards.size())):
+			cards.append(deck_cards[deck_cards.size() - 1 - i])
+	for card in cards:
+		card.discard()
+	script.owner.script_variables["mission_discarded"] = cards
+	for overseer in tree.get_nodes_in_group("group_mission_enemies"):
+		var response = cfc.set_scripts.get(overseer.canonical_id, {}).get("mission_response", {})
+		if !response:
+			continue
+		var icon = "resource_" + str(response.get("icon", ""))
+		var matching = []
+		for card in cards:
+			if int(card.get_property(icon, 0)) > 0:
+				matching.append(card)
+		if !matching:
+			continue
+		var target = response.get("target", "self")
+		var definition = response.get("task", {})
+		if target == "cards":
+			_add_task_on_stack_as(overseer, script, definition, matching)
+			continue
+		var subjects = [overseer]
+		match target:
+			"mission_scheme":
+				subjects = tree.get_nodes_in_group("group_mission_schemes").slice(0, 0)
+			"mission_ally":
+				var allies = tree.get_nodes_in_group("group_mission_allies")
+				var best = null
+				for ally in allies:
+					if !best or _health_left(ally) > _health_left(best):
+						best = ally
+				subjects = [best] if best else []
+		if !subjects or !subjects[0]:
+			continue
+		for _i in range(matching.size()):
+			_add_task_on_stack_as(overseer, script, definition, subjects)
+	return CFConst.ReturnCode.CHANGED
+
+static func _health_left(card) -> int:
+	return int(card.get_property("health", 0)) - card.tokens.get_token_count("damage")
+
+#each subject goes into its owner's deck, then those decks are shuffled
+#(Age of Apocalypse: the player cards at the mission when it is defeated)
+func shuffle_into_owner_deck(script: ScriptTask) -> int:
+	if costs_dry_run():
+		return CFConst.ReturnCode.CHANGED
+	var decks = []
+	for card in script.subjects:
+		var deck = cfc.NMAP.get("deck" + str(card.get_owner_hero_id()), null)
+		if !deck:
+			continue
+		card.move_to(deck)
+		if !(deck in decks):
+			decks.append(deck)
+	for deck in decks:
+		deck.shuffle_cards()
+	return CFConst.ReturnCode.CHANGED
+
+func _add_task_on_stack_as(owner_card, script: ScriptTask, definition: Dictionary, subjects: Array):
+	var task = ScriptTask.new(owner_card, definition, owner_card, script.trigger_details)
+	task.set_subjects(subjects)
+	gameData.theStack.add_script(SimplifiedStackScript.new(task))
+
 func _add_task_on_stack(script: ScriptTask, definition: Dictionary, subjects: Array):
 	var task = ScriptTask.new(script.owner, definition, script.owner, script.trigger_details)
 	task.set_subjects(subjects)

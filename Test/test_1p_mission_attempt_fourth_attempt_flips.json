@@ -1,0 +1,301 @@
+{
+	"test_conditions": {
+		"ignore_order": [
+			"discard1",
+			"removed_from_game"
+		]
+	},
+	"_comments": [
+		"Mission attempt (Age of Apocalypse), the 4th one: Evacuate Survivors (3 attempt counters, 9 threat) isn't defeated, gets its 4th counter and flips: Mission Team is removed from the game, each player is dealt a facedown encounter card (not defeated), each card in the mission area is removed from the game",
+		"Sugar Man's Mission Response: Strength (physical) heals 3 (no damage). The end board (where the removed cards and the encounter card go) is a guess: check the board diff"
+	],
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"owner": 1,
+					"hero": "56001a"
+				}
+			}
+		],
+		"board": {
+			"discard_villain": [],
+			"villain": [
+				{
+					"card": "Iron Man - 1 #56059",
+					"tokens": {
+						"tough": 1
+					}
+				}
+			],
+			"schemes": [
+				{
+					"card": "Cut Off Support - 1B #56063b",
+					"tokens": {
+						"__player_token1": 1,
+						"__player_token2": 1,
+						"__player_token3": 1,
+						"__player_token4": 1
+					}
+				}
+			],
+			"set_aside": [
+				{
+					"card": "The Hood #56024"
+				},
+				{
+					"card": "Criminal Underworld #56025"
+				},
+				{
+					"card": "The Hood's Mantle #56026"
+				},
+				{
+					"card": "Madame Masque #56027"
+				},
+				{
+					"card": "Jigsaw #56028",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Iron Man - 2 #56060"
+				},
+				{
+					"card": "Pro-Registration Tactics - 2A #56064a"
+				},
+				{
+					"card": "Negative Zone Prison - 2B #56064b"
+				}
+			],
+			"removed_from_game": [
+				{
+					"card": "Superhero Registration Act - 1A #56063a",
+					"owner_hero_id": 0
+				}
+			],
+			"deck1": [
+				{
+					"card": "Assess the situation",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Strength",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Genius",
+					"owner_hero_id": 1
+				}
+			],
+			"discard1": [],
+			"identity1": [
+				{
+					"card": "Tigra #56001a"
+				}
+			],
+			"upgrade_support1": [
+				{
+					"card": "Mission Team #45171a",
+					"owner_hero_id": 1
+				}
+			],
+			"others": [
+				{
+					"card": "Arc Reactor #56068",
+					"owner_hero_id": 0,
+					"host": "56059"
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Mighty Avengers #56076"
+				},
+				{
+					"card": "In Too Deep"
+				},
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Hydra Mercenary"
+				}
+			],
+			"enemies1": [],
+			"allies1": [],
+			"hand1": [],
+			"mission_schemes": [
+				{
+					"card": "Evacuate Survivors #45167a",
+					"tokens": {
+						"threat": 9,
+						"attempt": 3
+					}
+				}
+			],
+			"mission_allies": [
+				{
+					"card": "Daredevil #01058",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Maria Hill #01067",
+					"owner_hero_id": 1
+				}
+			],
+			"mission_enemies": [
+				{
+					"card": "Sugar Man #45182a"
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "activate",
+			"value": "Mission Team"
+		},
+		{
+			"type": "choose",
+			"value": "Make a mission attempt"
+		},
+		{
+			"type": "other",
+			"value": "wait_a_lot"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"owner": 1,
+					"hero": "56001a"
+				}
+			}
+		],
+		"board": {
+			"discard_villain": [],
+			"villain": [
+				{
+					"card": "Iron Man - 1 #56059",
+					"tokens": {
+						"tough": 1
+					}
+				}
+			],
+			"schemes": [
+				{
+					"card": "Cut Off Support - 1B #56063b",
+					"tokens": {
+						"__player_token1": 1,
+						"__player_token2": 1,
+						"__player_token3": 1,
+						"__player_token4": 1
+					}
+				}
+			],
+			"set_aside": [
+				{
+					"card": "The Hood #56024"
+				},
+				{
+					"card": "Criminal Underworld #56025"
+				},
+				{
+					"card": "The Hood's Mantle #56026"
+				},
+				{
+					"card": "Madame Masque #56027"
+				},
+				{
+					"card": "Jigsaw #56028",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Iron Man - 2 #56060"
+				},
+				{
+					"card": "Pro-Registration Tactics - 2A #56064a"
+				},
+				{
+					"card": "Negative Zone Prison - 2B #56064b"
+				}
+			],
+			"removed_from_game": [
+				{
+					"card": "Superhero Registration Act - 1A #56063a",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Mission Team #45171a",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Sugar Man #45182a"
+				},
+				{
+					"card": "Daredevil #01058",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Maria Hill #01067",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Evacuate Survivors #45167b"
+				}
+			],
+			"deck1": [
+				{
+					"card": "Assess the situation",
+					"owner_hero_id": 1
+				}
+			],
+			"discard1": [
+				{
+					"card": "Strength",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Genius",
+					"owner_hero_id": 1
+				}
+			],
+			"identity1": [
+				{
+					"card": "Tigra #56001a"
+				}
+			],
+			"upgrade_support1": [],
+			"others": [
+				{
+					"card": "Arc Reactor #56068",
+					"owner_hero_id": 0,
+					"host": "56059"
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Mighty Avengers #56076"
+				},
+				{
+					"card": "In Too Deep"
+				},
+				{
+					"card": "Hydra Mercenary"
+				}
+			],
+			"enemies1": [],
+			"allies1": [],
+			"hand1": [],
+			"mission_schemes": [],
+			"mission_allies": [],
+			"mission_enemies": [],
+			"encounters_facedown1": [
+				{
+					"card": "Hydra Mercenary"
+				}
+			]
+		}
+	}
+}

@@ -652,6 +652,14 @@ func is_lethal(script = null) -> bool:
 func needs_automated_death() -> bool:
 	if _died_signal_sent:
 		return false
+	#a scheme whose defeat at 0 threat was blocked by "cannot_leave_play"
+	#(a MISSION side scheme while a minion is at the mission): defeated as
+	#soon as nothing blocks it
+	if _scheme_defeat_blocked_by:
+		if _cache_refresh_needed:
+			refresh_cache()
+		return is_onboard() and get_current_threat() <= 0 \
+				and !get_property("cannot_leave_play", 0, true)
 	#no "no damage, no death" shortcut: a character can enter play with
 	#0 health (Wasp - Janet Van Dyne #13012)
 	if !is_character():
@@ -666,6 +674,12 @@ func needs_automated_death() -> bool:
 
 func check_death(script = null) -> bool:
 	if _died_signal_sent:
+		return true
+	if !script and _scheme_defeat_blocked_by:
+		var blocked_by = _scheme_defeat_blocked_by
+		_scheme_defeat_blocked_by = null
+		if is_instance_valid(blocked_by.owner):
+			check_scheme_defeat(blocked_by)
 		return true
 	#if no script is passed, this is an automated check (during _process), we only perform
 	#it for character cards that are on the board, and with an empty stack to avoid a race condition
@@ -2385,7 +2399,9 @@ func retrieve_scripts(trigger: String, filters := {}) -> Dictionary:
 		result = result.duplicate(true)
 		result["hand"] = {
 			"Play": result["hand"],
-			"Play to the mission": WCUtils.set_in_tasks(result["hand"].duplicate(true), "play_card", "to_mission", true),
+			#tagged "to_mission": Mission Team's cost reduction
+			"Play to the mission": WCUtils.add_tag_in_tasks(
+				WCUtils.set_in_tasks(result["hand"].duplicate(true), "play_card", "to_mission", true), "to_mission"),
 		}
 
 	var engine_addons = retrieve_engine_scripts(trigger, filters)
@@ -3429,11 +3445,17 @@ func add_threat(threat : int):
 func get_current_threat():
 	return tokens.get_token_count("threat")
 
+#the threat removal whose scheme defeat "cannot_leave_play" blocked: the
+#automated check defeats the scheme once nothing blocks it (still at 0)
+var _scheme_defeat_blocked_by = null
+
 func check_scheme_defeat(script):
 	if get_current_threat() <= 0:
 	#card.die(script)
 		if get_property("cannot_leave_play", 0, true):
+			_scheme_defeat_blocked_by = script
 			return
+		_scheme_defeat_blocked_by = null
 
 		if get_property("permanent", 0):
 			var set_code = get_property("card_set_code", "")

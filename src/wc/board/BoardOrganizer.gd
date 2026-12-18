@@ -42,6 +42,15 @@ var _drag_bg_start := Vector2()
 var _drag_icon_start := Vector2()
 var _drag_hidden := []
 
+#"tooltip": "text" (bbcode) in the def: a question mark icon (HELP_ICON),
+#left of the move icon, showing the text in a panel while hovered
+const HELP_ICON := "res://assets/icons/question.png"
+const HELP_PANEL_WIDTH := 420
+var tooltip := ""
+var _help_icon: TextureRect = null
+var _help_panel: PanelContainer = null
+var _drag_help_start := Vector2()
+
 #to compute scale
 var max_size: Vector2
 var min_size: Vector2
@@ -71,6 +80,7 @@ func setup(def:Dictionary, hero_id, _scale = 0):
 		bg_corner_radius = def.get("bg_corner_radius", bg_corner_radius)
 		bg_margin = def.get("bg_margin", bg_margin)
 	movable = def.get("movable", false)
+	tooltip = def.get("tooltip", "")
 	var x = def.get("x", 0)
 	var y = def.get("y", 0)
 	my_absolute_position = Vector2(x, y)
@@ -389,6 +399,7 @@ func organize():
 	if _dragging:
 		return
 	_update_move_icon()
+	_update_help_icon()
 	#nothing to do while the layout inputs are unchanged (checked first:
 	#are_cards_still_animating goes through the whole board)
 	var signature = _layout_signature()
@@ -498,13 +509,82 @@ func _update_move_icon():
 		#freed with the backgrounds (Board.init_board_organizers)
 		_move_icon.add_to_group("board_organizer_bg")
 		cfc.NMAP.board.add_child(_move_icon)
-	var size = Vector2(MOVE_ICON_SIZE, MOVE_ICON_SIZE) * cfc.hardcoded_positions_modifier.x
-	_move_icon.rect_size = size
+	var slot = _icon_slot()
+	_move_icon.rect_size = slot["size"]
+	_move_icon.visible = slot["visible"]
+	_move_icon.rect_position = slot["position"]
+
+func _icon_size() -> Vector2:
+	return Vector2(MOVE_ICON_SIZE, MOVE_ICON_SIZE) * cfc.hardcoded_positions_modifier.x
+
+#where the move icon goes (the help icon goes on its left): at the top right
+#of the box's cards, outside the background's corner (no card over it)
+func _icon_slot() -> Dictionary:
+	var size = _icon_size()
 	var bounds = _content_bounds()
-	_move_icon.visible = bounds != null or _dragging
 	var top_left = bounds.position + Vector2(bounds.size.x + bg_corner_radius, MOVE_ICON_SIZE) if bounds != null else my_absolute_position
-	#outside the background's corner: no card over it
-	_move_icon.rect_position = top_left - Vector2(bg_margin, bg_margin) - size
+	return {"size": size, "visible": bounds != null or _dragging,
+		"position": top_left - Vector2(bg_margin, bg_margin) - size}
+
+func _update_help_icon():
+	if !tooltip:
+		return
+	if !is_instance_valid(_help_icon):
+		_help_icon = TextureRect.new()
+		_help_icon.name = "help_" + str(my_name)
+		if ResourceLoader.exists(HELP_ICON):
+			_help_icon.texture = load(HELP_ICON)
+			if bg_color:
+				_help_icon.modulate = bg_color + Color(0.1,0.1,0.1)
+		_help_icon.expand = true
+		_help_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		_help_icon.mouse_filter = Control.MOUSE_FILTER_STOP
+		_help_icon.mouse_default_cursor_shape = Control.CURSOR_HELP
+		# warning-ignore:return_value_discarded
+		_help_icon.connect("mouse_entered", self, "_show_help_panel")
+		# warning-ignore:return_value_discarded
+		_help_icon.connect("mouse_exited", self, "_hide_help_panel")
+		_help_icon.add_to_group("board_organizer_bg")
+		cfc.NMAP.board.add_child(_help_icon)
+	var slot = _icon_slot()
+	_help_icon.rect_size = slot["size"]
+	_help_icon.visible = slot["visible"]
+	var position = slot["position"]
+	#left of the move icon, when there is one
+	if movable:
+		position.x -= slot["size"].x * 1.25
+	_help_icon.rect_position = position
+
+func _show_help_panel():
+	if !is_instance_valid(_help_panel):
+		_help_panel = PanelContainer.new()
+		_help_panel.name = "help_panel_" + str(my_name)
+		_help_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var text = RichTextLabel.new()
+		text.bbcode_enabled = true
+		text.bbcode_text = tooltip
+		text.fit_content_height = true
+		text.scroll_active = false
+		text.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		text.rect_min_size.x = HELP_PANEL_WIDTH * cfc.hardcoded_positions_modifier.x
+		_help_panel.add_child(text)
+		_help_panel.add_to_group("board_organizer_bg")
+		cfc.NMAP.board.add_child(_help_panel)
+	#drawn above the board's other nodes
+	cfc.NMAP.board.move_child(_help_panel, cfc.NMAP.board.get_child_count() - 1)
+	_help_panel.visible = true
+	_help_panel.rect_size = Vector2()
+	#below the icon, kept inside the board
+	var position = _help_icon.rect_position + Vector2(0, _help_icon.rect_size.y)
+	var board_size = cfc.NMAP.board.rect_size
+	var panel_size = _help_panel.get_combined_minimum_size()
+	position.x = clamp(position.x + _help_icon.rect_size.x - panel_size.x, 0, max(0, board_size.x - panel_size.x))
+	position.y = clamp(position.y, 0, max(0, board_size.y - panel_size.y))
+	_help_panel.rect_position = position
+
+func _hide_help_panel():
+	if is_instance_valid(_help_panel):
+		_help_panel.visible = false
 
 func _on_move_icon_gui_input(event):
 	if event is InputEventMouseButton and event.button_index == BUTTON_LEFT:
@@ -516,6 +596,8 @@ func _on_move_icon_gui_input(event):
 	elif event is InputEventMouseMotion and _dragging:
 		var delta = _drag_target() - _drag_start
 		_move_icon.rect_position = _drag_icon_start + delta
+		if is_instance_valid(_help_icon):
+			_help_icon.rect_position = _drag_help_start + delta
 		if is_instance_valid(_bg_panel):
 			_bg_panel.rect_position = _drag_bg_start + delta
 		_move_icon.accept_event()
@@ -528,6 +610,8 @@ func _start_drag():
 	_drag_start = my_absolute_position
 	_drag_offset = cfc.NMAP.board.get_local_mouse_position() - my_absolute_position
 	_drag_icon_start = _move_icon.rect_position
+	if is_instance_valid(_help_icon):
+		_drag_help_start = _help_icon.rect_position
 	if is_instance_valid(_bg_panel):
 		_drag_bg_start = _bg_panel.rect_position
 	_drag_hidden = []

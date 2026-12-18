@@ -603,6 +603,8 @@ const MISSION_GRID_LAYOUT := {
 	"type": "vertical",
 	#dragged with its move icon (BoardOrganizer)
 	"movable": true,
+	#hovering its question mark icon shows this (BoardOrganizer, bbcode)
+	"tooltip": "[b]Mission Attempt[/b]\n1. Discard X cards from the top of your deck, where X is the number of allies at the mission.\n2. Assign each discarded card to a different ally at the mission.\nIf a resource icon on the ally matches a resource icon on the assigned card, that ally participates in the mission attempt.\nWild resource icons can match any resource icon.\nReturn the discarded cards to their discard pile after determining which allies participate.\n3. Gather X damage tokens into a damage pool, where X equals the total ATK of all participating allies.\n4. Deal damage from this pool to enemies at the mission, one at a time, until no damage remains or no enemies remain.\n5. Remove X threat from the Mission side scheme, where X equals the total THW of all participating allies.",
 	"x": 1200,
 	"y": 250,
 	"scale": 0.3,

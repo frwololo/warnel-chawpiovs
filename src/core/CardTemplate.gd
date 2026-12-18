@@ -877,6 +877,12 @@ func get_property(property: String, default = null, force_alterant_check = false
 # * alteration: The  full dictionary returned by
 #	CFScriptUtils.get_altered_value() but including details about
 #	temp_properties_modifiers
+#the tags of the script asking for a property, given to the alterants
+#("tags", for "filter_tags"): set while a cost is paid
+#(WCCard.pay_regular_cost_replacement: Mission Team's discount for an ally
+#played to the mission, tag "to_mission")
+var alterant_context_tags := []
+
 func get_property_and_alterants(property: String,
 		use_global_temp_mods := false, default = null) -> Dictionary:
 
@@ -918,7 +924,7 @@ func get_property_and_alterants(property: String,
 			alteration = CFScriptUtils.get_altered_value(
 				self,
 				"get_property",
-				{SP.KEY_PROPERTY_NAME: property,},
+				{SP.KEY_PROPERTY_NAME: property, SP.KEY_TAGS: alterant_context_tags},
 				properties.get(property, default))
 			if alteration is GDScriptFunctionState:
 				alteration = yield(alteration, "completed")

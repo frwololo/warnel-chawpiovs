@@ -4317,7 +4317,10 @@ func pay_regular_cost_replacement(script, trigger_details) -> Dictionary:
 				if !subject:
 					var _error = 1
 					subject = self			
+		#the cost alterants see the tags of the script paying it
+		subject.alterant_context_tags = script.get_property(SP.KEY_TAGS, [])
 		var int_cost = subject.get_property("cost")
+		subject.alterant_context_tags = []
 	
 		var requirements = subject.get_property("play_cost_requirements", {} )
 		if requirements:

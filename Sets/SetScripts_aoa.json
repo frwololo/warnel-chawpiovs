@@ -206,11 +206,10 @@
 				},
 				{
 					"name": "draw_boost_card",
-					"subject": "villain"
+					"subject": "host"
 				}
 			]
 		},
-		"_comments": "TODO the additional boost card goes to the villain, not the activating enemy"
 	},
 	"Ahab": {
 		"reveal": {
@@ -1032,7 +1031,19 @@
 		}
 	},
 	"Blink - Clarice Ferguson": {
-		"TODO": "campaign mode not supported"
+		"card_moved_to_hand": {
+			"trigger": "self",
+			"display_section": "response",
+			"is_optional_hand": true,
+			"hand": [
+				{
+					"name": "deal_damage",
+					"amount": 2,
+					"subject": "villain"
+				}
+			]
+		},
+		"_comments": "Response: after Blink enters your hand"
 	},
 	"Blood Rage": {
 		"response_enemy_died": {
@@ -2285,10 +2296,50 @@
 		}
 	},
 	"Desperate Measures": {
-		"TODO": "campaign mode not supported"
+		"attach_upgrade_to_ally_max_1": {},
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "attack",
+					"trigger": "host",
+					"alteration": 1
+				},
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "thwart",
+					"trigger": "host",
+					"alteration": 1
+				},
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "health",
+					"trigger": "host",
+					"alteration": 1
+				},
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "resource_wild",
+					"trigger": "host",
+					"alteration": 1
+				}
+			]
+		}
 	},
 	"Destiny - Irene Adler": {
-		"TODO": "campaign mode not supported"
+		"card_moved_to_hand": {
+			"trigger": "self",
+			"display_section": "response",
+			"is_optional_hand": true,
+			"hand": [
+				{
+					"name": "remove_threat",
+					"amount": 2,
+					"subject": "main_scheme"
+				}
+			]
+		},
+		"_comments": "Response: after Destiny enters your hand"
 	},
 	"Drawing Near": {
 		"self_moved_to_board": {
@@ -5809,8 +5860,18 @@
 			}
 		}
 	},
-	"Mission Team": {
-		"_comments": "Front side (45171a). The discount: a token on Mission Team, used by the next ally played to the mission this phase (tag to_mission). TODO cannot be discarded",
+	"Mission Team #45171a": {
+		"on_load": {
+			"all": [
+				{
+					"name": "init_properties",
+					"subject": "self",
+					"set_properties": {
+						"permanent": 1
+					}
+				}
+			]
+		},		
 		"manual": {
 			"board": {
 				"Reduce the cost of the next ally played to the mission by 2": [
@@ -6003,7 +6064,20 @@
 		}
 	},
 	"Morph - Kevin Sydney": {
-		"TODO": "campaign mode not supported"
+		"card_moved_to_hand": {
+			"trigger": "self",
+			"display_section": "response",
+			"is_optional_hand": true,
+			"hand": [
+				{
+					"name": "mod_tokens",
+					"token_name": "confused",
+					"modification": 1,
+					"subject": "villain"
+				}
+			]
+		},
+		"_comments": "Response: after Morph enters your hand"
 	},
 	"Mystical Armor": {
 		"alterants": {
@@ -6096,7 +6170,26 @@
 		}
 	},
 	"North American Sea Wall": {
-		"TODO": "campaign mode not supported"
+		"_surge": {},
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "invincible",
+					"trigger": "villain",
+					"alteration": 1
+				}
+			]
+		},
+		"boost": {
+			"all": [
+				{
+					"name": "deal_encounter",
+					"subject": "self",
+					"target_identity": "current_hero_target"
+				}
+			]
+		}
 	},
 	"Nowhere is Safe": {
 		"reveal": {
@@ -6257,7 +6350,34 @@
 		}
 	},
 	"Panicked Refugees": {
-		"TODO": "campaign mode not supported"
+		"card_moved_to_hand": {
+			"trigger": "self",
+			"display_section": "forced response",
+			"hand": [
+				{
+					"name": "reveal_encounter",
+					"subject": "self"
+				},
+				{
+					"name": "draw_cards",
+					"amount": 1
+				}
+			]
+		},
+		"card_moved_to_board": {
+			"trigger": "self",
+			"board": [
+				{
+					"name": "attach_to_card",
+					"subject": "my_identity"
+				}
+			]
+		},
+		"manual": {
+			"board": {
+				"obligation_remove": {}
+			}
+		}
 	},
 	"Pestilence - A": {
 		"enemy_attack_happened": {
@@ -10028,12 +10148,10 @@
 				},
 				{
 					"name": "draw_boost_card",
-					"subject": "villain"
+					"subject": "host"
 				}
 			]
-		},
-		"_comments": "TODO the additional boost card goes to the villain, not the activating enemy"
-	},
+		},	},
 	"X-23 - Laura Kinney": {
 		"enemy_died": {
 			"display_section": "response",
@@ -10053,6 +10171,19 @@
 		}
 	},
 	"X-Man - Nate Grey": {
-		"TODO": "campaign mode not supported"
+		"card_moved_to_hand": {
+			"trigger": "self",
+			"display_section": "response",
+			"is_optional_hand": true,
+			"hand": [
+				{
+					"name": "mod_tokens",
+					"token_name": "tough",
+					"modification": 1,
+					"subject": "my_identity"
+				}
+			]
+		},
+		"_comments": "Response: after X-Man enters your hand"
 	}
 }

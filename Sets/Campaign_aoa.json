@@ -152,6 +152,17 @@
 		],
 		"common_scenario_setup": [
 			{
+				"name": "campaign_load_cards",
+				"cards": [
+					"45164",
+					"45164",
+					"45165",
+					"45165"
+				],
+				"dest_container": "deck_villain",
+				"summary": "Shuffle the Age Of Apocalypse modular set into the encounter deck"
+			},
+			{
 				"name": "campaign_set_aside",
 				"cards": "available_overseers"
 			},

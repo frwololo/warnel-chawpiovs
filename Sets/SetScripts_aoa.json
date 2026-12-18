@@ -1,4 +1,100 @@
 {
+	"_macros": {
+		"mission_scheme_attempt_resolved": {
+			"_comments": "MISSION side scheme, after a mission attempt: an attempt counter, 1 damage to each ally at the mission, flipped at 4 counters. Not if the attempt defeated it (0 threat, no minion at the mission: it is defeated instead)",
+			"board": [
+				{
+					"name": "if",
+					"func_name": "count_cards>0",
+					"func_params": {
+						"subject": "boardseek",
+						"subject_count": "all",
+						"filter_state_seek": [
+							{
+								"filter_group": "group_mission_enemies"
+							}
+						]
+					},
+					"then": [
+						{
+							"name": "mod_tokens",
+							"token_name": "attempt",
+							"modification": 1,
+							"subject": "self"
+						},
+						{
+							"subject": "boardseek",
+							"subject_count": "all",
+							"filter_state_seek": [
+								{
+									"filter_group": "group_mission_allies"
+								}
+							],
+							"name": "deal_damage",
+							"amount": 1
+						},
+						{
+							"name": "if",
+							"func_name": "count_tokens==4",
+							"func_params": {
+								"subject": "self",
+								"token_name": "attempt"
+							},
+							"then": [
+								{
+									"name": "flip_doublesided_card",
+									"subject": "self"
+								}
+							]
+						}
+					],
+					"else": [
+						{
+							"name": "if",
+							"func_name": "count_tokens>0",
+							"func_params": {
+								"subject": "self",
+								"token_name": "threat"
+							},
+							"then": [
+								{
+									"name": "mod_tokens",
+									"token_name": "attempt",
+									"modification": 1,
+									"subject": "self"
+								},
+								{
+									"subject": "boardseek",
+									"subject_count": "all",
+									"filter_state_seek": [
+										{
+											"filter_group": "group_mission_allies"
+										}
+									],
+									"name": "deal_damage",
+									"amount": 1
+								},
+								{
+									"name": "if",
+									"func_name": "count_tokens==4",
+									"func_params": {
+										"subject": "self",
+										"token_name": "attempt"
+									},
+									"then": [
+										{
+											"name": "flip_doublesided_card",
+											"subject": "self"
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
 	"A Time of Famine": {
 		"card_defeated": {
 			"trigger": "self",
@@ -209,7 +305,7 @@
 					"subject": "host"
 				}
 			]
-		},
+		}
 	},
 	"Ahab": {
 		"reveal": {
@@ -2677,39 +2773,7 @@
 	"Evacuate Survivors #45167a": {
 		"_comments": "MISSION side scheme (in the mission area). After a mission attempt: 1 attempt counter, 1 damage to each ally at the mission, at 4 counters it flips (not defeated: its back side removes Mission Team). Cannot be defeated while a minion is at the mission (cannot_leave_play: defeated as soon as the last one leaves, at 0 threat). When Defeated: the player cards at the mission are shuffled into their owners' decks, Mission Team and this card flip (__mission_defeated)",
 		"mission_attempt_resolved": {
-			"board": [
-				{
-					"name": "mod_tokens",
-					"token_name": "attempt",
-					"modification": 1,
-					"subject": "self"
-				},
-				{
-					"subject": "boardseek",
-					"subject_count": "all",
-					"filter_state_seek": [
-						{
-							"filter_group": "group_mission_allies"
-						}
-					],
-					"name": "deal_damage",
-					"amount": 1
-				},
-				{
-					"name": "if",
-					"func_name": "count_tokens==4",
-					"func_params": {
-						"subject": "self",
-						"token_name": "attempt"
-					},
-					"then": [
-						{
-							"name": "flip_doublesided_card",
-							"subject": "self"
-						}
-					]
-				}
-			]
+			"mission_scheme_attempt_resolved": {}
 		},
 		"interrupt_card_dies": {
 			"trigger": "self",
@@ -3329,39 +3393,7 @@
 	"Find Lost Mutants #45169a": {
 		"_comments": "MISSION side scheme (in the mission area). After a mission attempt: 1 attempt counter, 1 damage to each ally at the mission, at 4 counters it flips (not defeated: its back side removes Mission Team). Cannot be defeated while a minion is at the mission (cannot_leave_play: defeated as soon as the last one leaves, at 0 threat). When Defeated: the player cards at the mission are shuffled into their owners' decks, Mission Team and this card flip (__mission_defeated)",
 		"mission_attempt_resolved": {
-			"board": [
-				{
-					"name": "mod_tokens",
-					"token_name": "attempt",
-					"modification": 1,
-					"subject": "self"
-				},
-				{
-					"subject": "boardseek",
-					"subject_count": "all",
-					"filter_state_seek": [
-						{
-							"filter_group": "group_mission_allies"
-						}
-					],
-					"name": "deal_damage",
-					"amount": 1
-				},
-				{
-					"name": "if",
-					"func_name": "count_tokens==4",
-					"func_params": {
-						"subject": "self",
-						"token_name": "attempt"
-					},
-					"then": [
-						{
-							"name": "flip_doublesided_card",
-							"subject": "self"
-						}
-					]
-				}
-			]
+			"mission_scheme_attempt_resolved": {}
 		},
 		"interrupt_card_dies": {
 			"trigger": "self",
@@ -5145,39 +5177,7 @@
 	"Liberate the Seattle Core #45166a": {
 		"_comments": "MISSION side scheme (in the mission area). After a mission attempt: 1 attempt counter, 1 damage to each ally at the mission, at 4 counters it flips (not defeated: its back side removes Mission Team). Cannot be defeated while a minion is at the mission (cannot_leave_play: defeated as soon as the last one leaves, at 0 threat). When Defeated: the player cards at the mission are shuffled into their owners' decks, Mission Team and this card flip (__mission_defeated)",
 		"mission_attempt_resolved": {
-			"board": [
-				{
-					"name": "mod_tokens",
-					"token_name": "attempt",
-					"modification": 1,
-					"subject": "self"
-				},
-				{
-					"subject": "boardseek",
-					"subject_count": "all",
-					"filter_state_seek": [
-						{
-							"filter_group": "group_mission_allies"
-						}
-					],
-					"name": "deal_damage",
-					"amount": 1
-				},
-				{
-					"name": "if",
-					"func_name": "count_tokens==4",
-					"func_params": {
-						"subject": "self",
-						"token_name": "attempt"
-					},
-					"then": [
-						{
-							"name": "flip_doublesided_card",
-							"subject": "self"
-						}
-					]
-				}
-			]
+			"mission_scheme_attempt_resolved": {}
 		},
 		"interrupt_card_dies": {
 			"trigger": "self",
@@ -5871,7 +5871,7 @@
 					}
 				}
 			]
-		},		
+		},
 		"manual": {
 			"board": {
 				"Reduce the cost of the next ally played to the mission by 2": [
@@ -6774,39 +6774,7 @@
 	"Protect the Professor #45170a": {
 		"_comments": "MISSION side scheme (in the mission area). After a mission attempt: 1 attempt counter, 1 damage to each ally at the mission, at 4 counters it flips (not defeated: its back side removes Mission Team). Cannot be defeated while a minion is at the mission (cannot_leave_play: defeated as soon as the last one leaves, at 0 threat). When Defeated: the player cards at the mission are shuffled into their owners' decks, Mission Team and this card flip (__mission_defeated)",
 		"mission_attempt_resolved": {
-			"board": [
-				{
-					"name": "mod_tokens",
-					"token_name": "attempt",
-					"modification": 1,
-					"subject": "self"
-				},
-				{
-					"subject": "boardseek",
-					"subject_count": "all",
-					"filter_state_seek": [
-						{
-							"filter_group": "group_mission_allies"
-						}
-					],
-					"name": "deal_damage",
-					"amount": 1
-				},
-				{
-					"name": "if",
-					"func_name": "count_tokens==4",
-					"func_params": {
-						"subject": "self",
-						"token_name": "attempt"
-					},
-					"then": [
-						{
-							"name": "flip_doublesided_card",
-							"subject": "self"
-						}
-					]
-				}
-			]
+			"mission_scheme_attempt_resolved": {}
 		},
 		"interrupt_card_dies": {
 			"trigger": "self",
@@ -7437,39 +7405,7 @@
 	"Sabotage the Sea Wall #45168a": {
 		"_comments": "MISSION side scheme (in the mission area). After a mission attempt: 1 attempt counter, 1 damage to each ally at the mission, at 4 counters it flips (not defeated: its back side removes Mission Team). Cannot be defeated while a minion is at the mission (cannot_leave_play: defeated as soon as the last one leaves, at 0 threat). When Defeated: the player cards at the mission are shuffled into their owners' decks, Mission Team and this card flip (__mission_defeated)",
 		"mission_attempt_resolved": {
-			"board": [
-				{
-					"name": "mod_tokens",
-					"token_name": "attempt",
-					"modification": 1,
-					"subject": "self"
-				},
-				{
-					"subject": "boardseek",
-					"subject_count": "all",
-					"filter_state_seek": [
-						{
-							"filter_group": "group_mission_allies"
-						}
-					],
-					"name": "deal_damage",
-					"amount": 1
-				},
-				{
-					"name": "if",
-					"func_name": "count_tokens==4",
-					"func_params": {
-						"subject": "self",
-						"token_name": "attempt"
-					},
-					"then": [
-						{
-							"name": "flip_doublesided_card",
-							"subject": "self"
-						}
-					]
-				}
-			]
+			"mission_scheme_attempt_resolved": {}
 		},
 		"interrupt_card_dies": {
 			"trigger": "self",
@@ -10151,7 +10087,8 @@
 					"subject": "host"
 				}
 			]
-		},	},
+		}
+	},
 	"X-23 - Laura Kinney": {
 		"enemy_died": {
 			"display_section": "response",

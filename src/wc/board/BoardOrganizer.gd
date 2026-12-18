@@ -26,6 +26,22 @@ var bg_corner_radius := 12
 var bg_margin := 8
 var _bg_panel: Panel = null
 
+#"movable": true in the def: an icon (MOVE_ICON) at the top left of the
+#box, dragged to move the whole box and its cards
+const MOVE_ICON := "res://assets/icons/move.png"
+const MOVE_ICON_SIZE := 20
+var movable := false
+var _move_icon: TextureRect = null
+var _dragging := false
+var _drag_offset := Vector2()
+#while dragged, the box isn't laid out again (a full layout and every card
+#moved, each mouse motion): its cards are hidden, only its background and
+#icon follow the mouse, the box is laid out where it's dropped
+var _drag_start := Vector2()
+var _drag_bg_start := Vector2()
+var _drag_icon_start := Vector2()
+var _drag_hidden := []
+
 #to compute scale
 var max_size: Vector2
 var min_size: Vector2
@@ -54,6 +70,7 @@ func setup(def:Dictionary, hero_id, _scale = 0):
 		bg_color = Color(def["bg_color"])
 		bg_corner_radius = def.get("bg_corner_radius", bg_corner_radius)
 		bg_margin = def.get("bg_margin", bg_margin)
+	movable = def.get("movable", false)
 	var x = def.get("x", 0)
 	var y = def.get("y", 0)
 	my_absolute_position = Vector2(x, y)
@@ -369,6 +386,9 @@ func display_new_positions():
 var _last_layout_signature = null
 
 func organize():
+	if _dragging:
+		return
+	_update_move_icon()
 	#nothing to do while the layout inputs are unchanged (checked first:
 	#are_cards_still_animating goes through the whole board)
 	var signature = _layout_signature()
@@ -416,19 +436,7 @@ func _layout_signature() -> Array:
 func _update_background():
 	if bg_color == null:
 		return
-	var bounds = null
-	for item_data in get_item_nodes():
-		var item = item_data["item"]
-		var rect
-		if item as BoardPlacementGrid:
-			if !item.visible or !item.get_all_cards():
-				continue
-			rect = Rect2(item.rect_position, item.rect_size * item.rect_scale)
-		else:
-			if !item.get_card_count():
-				continue
-			rect = Rect2(item.position, item.card_size * item.scale)
-		bounds = rect if bounds == null else bounds.merge(rect)
+	var bounds = _content_bounds()
 	if bounds == null:
 		if is_instance_valid(_bg_panel):
 			_bg_panel.visible = false
@@ -449,6 +457,99 @@ func _update_background():
 	_bg_panel.visible = true
 	_bg_panel.rect_position = bounds.position - Vector2(bg_margin, bg_margin)
 	_bg_panel.rect_size = bounds.size + Vector2(bg_margin, bg_margin) * 2
+
+#the area covered by the grids holding cards and the piles of this box
+#(null when they are all empty)
+func _content_bounds():
+	var bounds = null
+	for item_data in get_item_nodes():
+		var item = item_data["item"]
+		var rect
+		if item as BoardPlacementGrid:
+			if !item.visible or !item.get_all_cards():
+				continue
+			rect = Rect2(item.rect_position, item.rect_size * item.rect_scale)
+		else:
+			if !item.get_card_count():
+				continue
+			rect = Rect2(item.position, item.card_size * item.scale)
+		bounds = rect if bounds == null else bounds.merge(rect)
+	return bounds
+
+#the move icon of a movable box: at the top left of its cards (of its
+#position when it has none), hidden when it has no cards
+func _update_move_icon():
+	if !movable:
+		return
+	if !is_instance_valid(_move_icon):
+		_move_icon = TextureRect.new()
+		_move_icon.name = "move_" + str(my_name)
+		if ResourceLoader.exists(MOVE_ICON):
+			_move_icon.texture = load(MOVE_ICON)
+			if bg_color:
+				_move_icon.modulate = bg_color + Color(0.1,0.1,0.1)
+		_move_icon.expand = true
+		_move_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		_move_icon.mouse_filter = Control.MOUSE_FILTER_STOP
+		_move_icon.mouse_default_cursor_shape = Control.CURSOR_MOVE
+		_move_icon.hint_tooltip = "Drag to move"
+		# warning-ignore:return_value_discarded
+		_move_icon.connect("gui_input", self, "_on_move_icon_gui_input")
+		#freed with the backgrounds (Board.init_board_organizers)
+		_move_icon.add_to_group("board_organizer_bg")
+		cfc.NMAP.board.add_child(_move_icon)
+	var size = Vector2(MOVE_ICON_SIZE, MOVE_ICON_SIZE) * cfc.hardcoded_positions_modifier.x
+	_move_icon.rect_size = size
+	var bounds = _content_bounds()
+	_move_icon.visible = bounds != null or _dragging
+	var top_left = bounds.position + Vector2(bounds.size.x + bg_corner_radius, MOVE_ICON_SIZE) if bounds != null else my_absolute_position
+	#outside the background's corner: no card over it
+	_move_icon.rect_position = top_left - Vector2(bg_margin, bg_margin) - size
+
+func _on_move_icon_gui_input(event):
+	if event is InputEventMouseButton and event.button_index == BUTTON_LEFT:
+		if event.pressed and !_dragging:
+			_start_drag()
+		elif !event.pressed and _dragging:
+			_end_drag()
+		_move_icon.accept_event()
+	elif event is InputEventMouseMotion and _dragging:
+		var delta = _drag_target() - _drag_start
+		_move_icon.rect_position = _drag_icon_start + delta
+		if is_instance_valid(_bg_panel):
+			_bg_panel.rect_position = _drag_bg_start + delta
+		_move_icon.accept_event()
+
+func _drag_target() -> Vector2:
+	return cfc.NMAP.board.get_local_mouse_position() - _drag_offset
+
+func _start_drag():
+	_dragging = true
+	_drag_start = my_absolute_position
+	_drag_offset = cfc.NMAP.board.get_local_mouse_position() - my_absolute_position
+	_drag_icon_start = _move_icon.rect_position
+	if is_instance_valid(_bg_panel):
+		_drag_bg_start = _bg_panel.rect_position
+	_drag_hidden = []
+	for item_data in get_item_nodes():
+		var item = item_data["item"]
+		var cards = item.get_all_cards()
+		if item as BoardPlacementGrid:
+			_drag_hidden.append(item)
+		for card in cards:
+			_drag_hidden.append(card)
+			_drag_hidden += card.attachments
+	for node in _drag_hidden:
+		node.visible = false
+
+func _end_drag():
+	_dragging = false
+	my_absolute_position = _drag_target()
+	for node in _drag_hidden:
+		if is_instance_valid(node):
+			node.visible = true
+	_drag_hidden = []
+	organize()
 
 #the piles and grids laid out by this organizer and its sub boxes:
 #[{"name": "allies2", "item": node}, ...]

@@ -601,6 +601,8 @@ const MISSION_GRID_SETUP := {
 const MISSION_GRID_LAYOUT := {
 	"name": "mission",
 	"type": "vertical",
+	#dragged with its move icon (BoardOrganizer)
+	"movable": true,
 	"x": 1200,
 	"y": 250,
 	"scale": 0.3,

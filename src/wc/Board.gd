@@ -731,6 +731,10 @@ func prepare_hero_grid_layout(hero_id):
 
 
 func init_board_organizers(current_hero_id):
+	#the backgrounds of the previous organizers (the mission area of the
+	#previous game, e.g. between two tests)
+	for bg_panel in get_tree().get_nodes_in_group("board_organizer_bg"):
+		bg_panel.queue_free()
 	board_organizers = []
 	var other_counter = 0
 	

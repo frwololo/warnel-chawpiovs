@@ -411,7 +411,8 @@ func _layout_signature() -> Array:
 			result.append(child._layout_signature())
 	return result
 
-#the background panel covers the grids and piles of this box, plus a margin
+#the background panel covers the grids holding cards and the piles of this
+#box, plus a margin; hidden when they are all empty
 func _update_background():
 	if bg_color == null:
 		return
@@ -420,13 +421,17 @@ func _update_background():
 		var item = item_data["item"]
 		var rect
 		if item as BoardPlacementGrid:
-			if !item.visible:
+			if !item.visible or !item.get_all_cards():
 				continue
 			rect = Rect2(item.rect_position, item.rect_size * item.rect_scale)
 		else:
+			if !item.get_card_count():
+				continue
 			rect = Rect2(item.position, item.card_size * item.scale)
 		bounds = rect if bounds == null else bounds.merge(rect)
 	if bounds == null:
+		if is_instance_valid(_bg_panel):
+			_bg_panel.visible = false
 		return
 	if !is_instance_valid(_bg_panel):
 		_bg_panel = Panel.new()
@@ -436,9 +441,12 @@ func _update_background():
 		style.bg_color = bg_color
 		style.set_corner_radius_all(bg_corner_radius)
 		_bg_panel.add_stylebox_override("panel", style)
+		#freed when the organizers are built again (Board.init_board_organizers)
+		_bg_panel.add_to_group("board_organizer_bg")
 		cfc.NMAP.board.add_child(_bg_panel)
 		#drawn first: behind the grids and cards
 		cfc.NMAP.board.move_child(_bg_panel, 0)
+	_bg_panel.visible = true
 	_bg_panel.rect_position = bounds.position - Vector2(bg_margin, bg_margin)
 	_bg_panel.rect_size = bounds.size + Vector2(bg_margin, bg_margin) * 2
 

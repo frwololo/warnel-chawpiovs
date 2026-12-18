@@ -1,0 +1,105 @@
+{
+	"_comments": "Campaign (Age of Apocalypse) setup of Unus, with only Sabotage the Sea Wall and The Shadow King left in the log (no random choice): the mission is in the mission area, North American Sea Wall in the encounter deck (its Setup), The Shadow King in the mission area, Mission Team in the first player's area. The player's ally search at setup: the test cancels it if it asks (check the flow)",
+	"init_campaign": {
+		"campaign_id": "aoa",
+		"current_node": "unus",
+		"group": {
+			"available_missions": [
+				"45168a"
+			],
+			"available_overseers": [
+				"45180a"
+			]
+		}
+	},
+	"init": {
+		"phase": "GAME_NOT_STARTED",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "She-Hulk"
+				}
+			}
+		]
+	},
+	"actions": [
+		{
+			"type": "other",
+			"value": "wait_a_lot"
+		},
+		{
+			"type": "select",
+			"value": "cancel",
+			"_comments": "No mulligan"
+		},
+		{
+			"type": "other",
+			"value": "wait_a_bit"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"board": {}
+	},
+	"additional_checks": [
+		{
+			"func_name": "count_cards==1",
+			"func_params": {
+				"subject": "boardseek",
+				"subject_count": "all",
+				"filter_state_seek": [
+					{
+						"filter_group": "group_mission_schemes",
+						"filter_properties": {
+							"Name": "Sabotage the Sea Wall"
+						}
+					}
+				]
+			}
+		},
+		{
+			"func_name": "count_cards==1",
+			"func_params": {
+				"subject": "boardseek",
+				"subject_count": "all",
+				"filter_state_seek": [
+					{
+						"filter_group": "group_mission_enemies",
+						"filter_properties": {
+							"Name": "The Shadow King"
+						}
+					}
+				]
+			}
+		},
+		{
+			"func_name": "count_cards==1",
+			"func_params": {
+				"subject": "boardseek",
+				"subject_count": "all",
+				"filter_state_seek": [
+					{
+						"filter_properties": {
+							"Name": "Mission Team"
+						}
+					}
+				]
+			}
+		},
+		{
+			"func_name": "count_cards==1",
+			"func_params": {
+				"subject": "tutor",
+				"subject_count": "all",
+				"src_container": "deck_villain",
+				"filter_state_tutor": [
+					{
+						"filter_properties": {
+							"Name": "North American Sea Wall"
+						}
+					}
+				]
+			}
+		}
+	]
+}

@@ -25,6 +25,18 @@
 					"facedown"
 				]
 			}
+		},
+		"card_defeated": {
+			"trigger": "self",
+			"board": [
+				{
+					"name": "campaign_log",
+					"op": "remove",
+					"key": "available_overseers",
+					"value": "self"
+				}
+			],
+			"_comments": "Campaign: a defeated Overseer is struck from the log (applied if the game is won)"
 		}
 	},
 	"Abyss #45181b": {
@@ -2707,6 +2719,65 @@
 					"alteration": "per_boardseek"
 				}
 			]
+		},
+		"card_moved_to_board": {
+			"trigger": "self",
+			"board": [
+				{
+					"name": "campaign_log",
+					"op": "add",
+					"key": "current_mission",
+					"value": "self"
+				},
+				{
+					"name": "campaign_log",
+					"op": "remove",
+					"key": "available_missions",
+					"value": "self"
+				},
+				{
+					"name": "campaign_load_cards",
+					"cards": [
+						"45178"
+					],
+					"dest_container": "deck1",
+					"owner_hero_id": 1
+				},
+				{
+					"name": "campaign_load_cards",
+					"cards": [
+						"45178"
+					],
+					"dest_container": "deck2",
+					"owner_hero_id": 2
+				},
+				{
+					"name": "campaign_load_cards",
+					"cards": [
+						"45178"
+					],
+					"dest_container": "deck3",
+					"owner_hero_id": 3
+				},
+				{
+					"name": "campaign_load_cards",
+					"cards": [
+						"45178"
+					],
+					"dest_container": "deck4",
+					"owner_hero_id": 4
+				},
+				{
+					"name": "shuffle_container",
+					"dest_container": [
+						"deck1",
+						"deck2",
+						"deck3",
+						"deck4"
+					]
+				}
+			],
+			"_comments": "Campaign: this scenario's MISSION side scheme, struck from the log (applied if the game is won), then its Setup from the campaign log"
 		}
 	},
 	"Evacuate Survivors #45167b": {
@@ -2721,6 +2792,12 @@
 						"token_name": "__mission_defeated"
 					},
 					"then": [
+						{
+							"name": "campaign_log",
+							"op": "add",
+							"key": "missions_defeated",
+							"value": "45167a"
+						},
 						{
 							"name": "move_card_to_container",
 							"for_each_player": true,
@@ -3129,6 +3206,12 @@
 					},
 					"then": [
 						{
+							"name": "campaign_log",
+							"op": "add",
+							"key": "missions_defeated",
+							"value": "45169a"
+						},
+						{
 							"name": "move_card_to_container",
 							"for_each_player": true,
 							"subject": "tutor",
@@ -3192,7 +3275,7 @@
 			]
 		}
 	},
-	"Find Lost Mutants": {
+	"Find Lost Mutants #45169a": {
 		"_comments": "MISSION side scheme (in the mission area). After a mission attempt: 1 attempt counter, 1 damage to each ally at the mission, at 4 counters it flips (not defeated: its back side removes Mission Team). Cannot be defeated while a minion is at the mission (cannot_leave_play: defeated as soon as the last one leaves, at 0 threat). When Defeated: the player cards at the mission are shuffled into their owners' decks, Mission Team and this card flip (__mission_defeated)",
 		"mission_attempt_resolved": {
 			"board": [
@@ -3288,6 +3371,34 @@
 					"alteration": "per_boardseek"
 				}
 			]
+		},
+		"card_moved_to_board": {
+			"trigger": "self",
+			"board": [
+				{
+					"name": "campaign_log",
+					"op": "add",
+					"key": "current_mission",
+					"value": "self"
+				},
+				{
+					"name": "campaign_log",
+					"op": "remove",
+					"key": "available_missions",
+					"value": "self"
+				},
+				{
+					"name": "campaign_load_cards",
+					"cards": [
+						"45172",
+						"45173",
+						"45174",
+						"45175"
+					],
+					"dest_container": "set_aside"
+				}
+			],
+			"_comments": "Campaign: this scenario's MISSION side scheme, struck from the log (applied if the game is won), then its Setup from the campaign log"
 		}
 	},
 	"Full-Body Charge": {
@@ -4891,6 +5002,12 @@
 					},
 					"then": [
 						{
+							"name": "campaign_log",
+							"op": "add",
+							"key": "missions_defeated",
+							"value": "45166a"
+						},
+						{
 							"name": "campaign_load_cards",
 							"cards": [
 								"45176"
@@ -4959,7 +5076,7 @@
 			]
 		}
 	},
-	"Liberate the Seattle Core": {
+	"Liberate the Seattle Core #45166a": {
 		"_comments": "MISSION side scheme (in the mission area). After a mission attempt: 1 attempt counter, 1 damage to each ally at the mission, at 4 counters it flips (not defeated: its back side removes Mission Team). Cannot be defeated while a minion is at the mission (cannot_leave_play: defeated as soon as the last one leaves, at 0 threat). When Defeated: the player cards at the mission are shuffled into their owners' decks, Mission Team and this card flip (__mission_defeated)",
 		"mission_attempt_resolved": {
 			"board": [
@@ -5055,6 +5172,24 @@
 					"alteration": "per_boardseek"
 				}
 			]
+		},
+		"card_moved_to_board": {
+			"trigger": "self",
+			"board": [
+				{
+					"name": "campaign_log",
+					"op": "add",
+					"key": "current_mission",
+					"value": "self"
+				},
+				{
+					"name": "campaign_log",
+					"op": "remove",
+					"key": "available_missions",
+					"value": "self"
+				}
+			],
+			"_comments": "Campaign: this scenario's MISSION side scheme, struck from the log (applied if the game is won), then its Setup from the campaign log"
 		}
 	},
 	"Limbo": {
@@ -5588,6 +5723,18 @@
 				"name": "deal_damage",
 				"amount": 1
 			}
+		},
+		"card_defeated": {
+			"trigger": "self",
+			"board": [
+				{
+					"name": "campaign_log",
+					"op": "remove",
+					"key": "available_overseers",
+					"value": "self"
+				}
+			],
+			"_comments": "Campaign: a defeated Overseer is struck from the log (applied if the game is won)"
 		}
 	},
 	"Mikhail Rasputin #45183b": {
@@ -5780,9 +5927,21 @@
 					"trigger": "self"
 				}
 			]
+		},
+		"card_defeated": {
+			"trigger": "self",
+			"board": [
+				{
+					"name": "campaign_log",
+					"op": "remove",
+					"key": "available_overseers",
+					"value": "self"
+				}
+			],
+			"_comments": "Campaign: a defeated Overseer is struck from the log (applied if the game is won)"
 		}
 	},
-	"Mister Sinister": {
+	"Mister Sinister #45179b": {
 		"self_moved_to_board": {
 			"board": [
 				{
@@ -6477,76 +6636,7 @@
 			]
 		}
 	},
-	"Protect the Professor #45170b": {
-		"_comments": "MISSION side scheme flipped: its outcome (defeated: __mission_defeated), then each card in the mission area is removed from the game",
-		"reveal": {
-			"all": [
-				{
-					"name": "if",
-					"func_name": "count_tokens",
-					"func_params": {
-						"subject": "self",
-						"token_name": "__mission_defeated"
-					},
-					"then": [
-						{
-							"name": "move_card_to_container",
-							"for_each_player": true,
-							"subject": "tutor",
-							"subject_count": "all",
-							"src_container": [
-								"deck_my_hero",
-								"discard_my_hero"
-							],
-							"dest_container": "hand_my_hero",
-							"needs_selection": true,
-							"selection_count": 1,
-							"selection_type": "equal",
-							"selection_optional": false,
-							"filter_state_tutor": [
-								{
-									"filter_properties": {
-										"type_code": "ally"
-									}
-								}
-							]
-						}
-					],
-					"else": [
-						{
-							"subject": "boardseek",
-							"filter_state_seek": [
-								{
-									"filter_properties": {
-										"Name": "Mission Team"
-									}
-								}
-							],
-							"name": "remove_card_from_game"
-						},
-						{
-							"name": "defeat"
-						}
-					]
-				},
-				{
-					"subject": "boardseek",
-					"subject_count": "all",
-					"filter_state_seek": [
-						{
-							"filter_group": "group_mission"
-						}
-					],
-					"name": "remove_card_from_game"
-				},
-				{
-					"name": "remove_card_from_game",
-					"subject": "self"
-				}
-			]
-		}
-	},
-	"Protect the Professor": {
+	"Protect the Professor #45170a": {
 		"_comments": "MISSION side scheme (in the mission area). After a mission attempt: 1 attempt counter, 1 damage to each ally at the mission, at 4 counters it flips (not defeated: its back side removes Mission Team). Cannot be defeated while a minion is at the mission (cannot_leave_play: defeated as soon as the last one leaves, at 0 threat). When Defeated: the player cards at the mission are shuffled into their owners' decks, Mission Team and this card flip (__mission_defeated)",
 		"mission_attempt_resolved": {
 			"board": [
@@ -6640,6 +6730,99 @@
 						]
 					},
 					"alteration": "per_boardseek"
+				}
+			]
+		},
+		"card_moved_to_board": {
+			"trigger": "self",
+			"board": [
+				{
+					"name": "campaign_log",
+					"op": "add",
+					"key": "current_mission",
+					"value": "self"
+				},
+				{
+					"name": "campaign_log",
+					"op": "remove",
+					"key": "available_missions",
+					"value": "self"
+				}
+			],
+			"_comments": "Campaign: this scenario's MISSION side scheme, struck from the log (applied if the game is won), then its Setup from the campaign log"
+		}
+	},
+	"Protect the Professor #45170b": {
+		"_comments": "MISSION side scheme flipped: its outcome (defeated: __mission_defeated), then each card in the mission area is removed from the game",
+		"reveal": {
+			"all": [
+				{
+					"name": "if",
+					"func_name": "count_tokens",
+					"func_params": {
+						"subject": "self",
+						"token_name": "__mission_defeated"
+					},
+					"then": [
+						{
+							"name": "campaign_log",
+							"op": "add",
+							"key": "missions_defeated",
+							"value": "45170a"
+						},
+						{
+							"name": "move_card_to_container",
+							"for_each_player": true,
+							"subject": "tutor",
+							"subject_count": "all",
+							"src_container": [
+								"deck_my_hero",
+								"discard_my_hero"
+							],
+							"dest_container": "hand_my_hero",
+							"needs_selection": true,
+							"selection_count": 1,
+							"selection_type": "equal",
+							"selection_optional": false,
+							"filter_state_tutor": [
+								{
+									"filter_properties": {
+										"type_code": "ally"
+									}
+								}
+							]
+						}
+					],
+					"else": [
+						{
+							"subject": "boardseek",
+							"filter_state_seek": [
+								{
+									"filter_properties": {
+										"Name": "Mission Team"
+									}
+								}
+							],
+							"name": "remove_card_from_game"
+						},
+						{
+							"name": "defeat"
+						}
+					]
+				},
+				{
+					"subject": "boardseek",
+					"subject_count": "all",
+					"filter_state_seek": [
+						{
+							"filter_group": "group_mission"
+						}
+					],
+					"name": "remove_card_from_game"
+				},
+				{
+					"name": "remove_card_from_game",
+					"subject": "self"
 				}
 			]
 		}
@@ -7033,6 +7216,12 @@
 					},
 					"then": [
 						{
+							"name": "campaign_log",
+							"op": "add",
+							"key": "missions_defeated",
+							"value": "45168a"
+						},
+						{
 							"name": "remove_card_from_game",
 							"subject": "tutor",
 							"src_container": [
@@ -7110,7 +7299,7 @@
 			]
 		}
 	},
-	"Sabotage the Sea Wall": {
+	"Sabotage the Sea Wall #45168a": {
 		"_comments": "MISSION side scheme (in the mission area). After a mission attempt: 1 attempt counter, 1 damage to each ally at the mission, at 4 counters it flips (not defeated: its back side removes Mission Team). Cannot be defeated while a minion is at the mission (cannot_leave_play: defeated as soon as the last one leaves, at 0 threat). When Defeated: the player cards at the mission are shuffled into their owners' decks, Mission Team and this card flip (__mission_defeated)",
 		"mission_attempt_resolved": {
 			"board": [
@@ -7206,6 +7395,35 @@
 					"alteration": "per_boardseek"
 				}
 			]
+		},
+		"card_moved_to_board": {
+			"trigger": "self",
+			"board": [
+				{
+					"name": "campaign_log",
+					"op": "add",
+					"key": "current_mission",
+					"value": "self"
+				},
+				{
+					"name": "campaign_log",
+					"op": "remove",
+					"key": "available_missions",
+					"value": "self"
+				},
+				{
+					"name": "campaign_load_cards",
+					"cards": [
+						"45177"
+					],
+					"dest_container": "deck_villain"
+				},
+				{
+					"name": "shuffle_container",
+					"dest_container": "deck_villain"
+				}
+			],
+			"_comments": "Campaign: this scenario's MISSION side scheme, struck from the log (applied if the game is won), then its Setup from the campaign log"
 		}
 	},
 	"Scarab": {
@@ -7819,6 +8037,18 @@
 				"name": "heal",
 				"amount": 3
 			}
+		},
+		"card_defeated": {
+			"trigger": "self",
+			"board": [
+				{
+					"name": "campaign_log",
+					"op": "remove",
+					"key": "available_overseers",
+					"value": "self"
+				}
+			],
+			"_comments": "Campaign: a defeated Overseer is struck from the log (applied if the game is won)"
 		}
 	},
 	"Sugar Man #45182b": {
@@ -8737,6 +8967,18 @@
 				"name": "add_threat",
 				"amount": 2
 			}
+		},
+		"card_defeated": {
+			"trigger": "self",
+			"board": [
+				{
+					"name": "campaign_log",
+					"op": "remove",
+					"key": "available_overseers",
+					"value": "self"
+				}
+			],
+			"_comments": "Campaign: a defeated Overseer is struck from the log (applied if the game is won)"
 		}
 	},
 	"The Shadow King #45180b": {

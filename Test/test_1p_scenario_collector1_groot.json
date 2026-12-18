@@ -299,9 +299,9 @@
 			"tmp_pile3": [],
 			"the_collection": [
 				{
-					"card": "16009",
+					"card": "01079",
 					"owner_hero_id": 1,
-					"_comments": "Lashing Vines"
+					"_comments": "The Power of Protection"
 				}
 			],
 			"encounters_facedown1": [],
@@ -490,11 +490,6 @@
 			"upgrade_support1": [],
 			"hand1": [
 				{
-					"card": "01079",
-					"owner_hero_id": 1,
-					"_comments": "The Power of Protection"
-				},
-				{
 					"card": "16017",
 					"owner_hero_id": 1,
 					"_comments": "Hard to Ignore"
@@ -518,6 +513,11 @@
 					"card": "09015",
 					"owner_hero_id": 1,
 					"_comments": "Desperate Defense"
+				},
+				{
+					"card": "16009",
+					"owner_hero_id": 1,
+					"_comments": "Lashing Vines"
 				}
 			]
 		}

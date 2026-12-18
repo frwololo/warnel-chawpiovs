@@ -1,0 +1,77 @@
+{
+	"_comments": "Campaign (Age of Apocalypse) setup of Unus with every MISSION side scheme and Overseer available: exactly 1 of each enters the mission area (at random), Mission Team is in the first player's area, and the hand is drawn after the campaign setup: the ally searched counts toward the hand size",
+	"init_campaign": {
+		"campaign_id": "aoa",
+		"current_node": "unus",
+		"group": {}
+	},
+	"init": {
+		"phase": "GAME_NOT_STARTED",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "She-Hulk"
+				}
+			}
+		]
+	},
+	"actions": [
+		{
+			"type": "other",
+			"value": "wait_a_lot"
+		},
+		{
+			"type": "select",
+			"value": "cancel",
+			"_comments": "No mulligan"
+		},
+		{
+			"type": "other",
+			"value": "wait_a_bit"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"board": {}
+	},
+	"additional_checks": [
+		{
+			"func_name": "count_cards==1",
+			"func_params": {
+				"subject": "boardseek",
+				"subject_count": "all",
+				"filter_state_seek": [
+					{
+						"filter_group": "group_mission_schemes"
+					}
+				]
+			}
+		},
+		{
+			"func_name": "count_cards==1",
+			"func_params": {
+				"subject": "boardseek",
+				"subject_count": "all",
+				"filter_state_seek": [
+					{
+						"filter_group": "group_mission_enemies"
+					}
+				]
+			}
+		},
+		{
+			"func_name": "count_cards==1",
+			"func_params": {
+				"subject": "boardseek",
+				"subject_count": "all",
+				"filter_state_seek": [
+					{
+						"filter_properties": {
+							"Name": "Mission Team"
+						}
+					}
+				]
+			}
+		}
+	]
+}

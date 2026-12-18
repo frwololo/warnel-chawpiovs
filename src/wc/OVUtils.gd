@@ -167,6 +167,13 @@ func get_subjects(script: ScriptObject, _subject_request, _stored_integer : int 
 				var card = cfc.NMAP.board.find_card_by_name(key, false, true)
 				if card:
 					results.append(card)	
+			#"sort_by" and "subject_count" when given (Age of Apocalypse: one
+			#available MISSION side scheme at random). Without them, all
+			if script.script_definition.has(SP.KEY_SORT_BY):
+				results = script.sort_subjects(results)
+			var count = script.script_definition.get(SP.KEY_SUBJECT_COUNT, null)
+			if typeof(count) in [TYPE_INT, TYPE_REAL] and int(count) > 0 and results.size() > int(count):
+				results = results.slice(0, int(count) - 1)
 			return results
 		return []	
 	

@@ -82,11 +82,7 @@
 		{
 			"type": "play",
 			"value": "Colleen Wing #64021"
-		},
-		{
-			"type": "pass",
-			"value": 1
-		}		
+		},	
 	],
 	"end": {
 		"phase": "PLAYER_TURN",

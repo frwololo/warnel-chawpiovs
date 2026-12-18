@@ -57,245 +57,199 @@
 			"discard_villain": [],
 			"deck_villain": [
 				{
-					"card": "01186",
-					"owner_hero_id": 0,
-					"_comments": "Advance"
+					"card": "Advance #01186",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "01144c",
-					"owner_hero_id": 0,
-					"_comments": "Android Efficiency"
+					"card": "Advance #01186",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "01148",
-					"owner_hero_id": 0,
-					"_comments": "Drone Factory"
+					"card": "Advanced Ultron Drone #01143",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "01153",
-					"owner_hero_id": 0,
-					"_comments": "Concussion Blasters"
+					"card": "Advanced Ultron Drone #01143",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "01143",
-					"owner_hero_id": 0,
-					"_comments": "Advanced Ultron Drone"
+					"card": "Advanced Ultron Drone #01143",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "01145",
-					"owner_hero_id": 0,
-					"_comments": "Rage of Ultron"
+					"card": "Affairs of State #01155",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "01142",
-					"owner_hero_id": 0,
-					"_comments": "Upgraded Drones"
+					"card": "Android Efficiency #01144a",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "01147",
-					"owner_hero_id": 0,
-					"_comments": "Swarm Attack"
+					"card": "Android Efficiency #01144b",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "01186",
-					"owner_hero_id": 0,
-					"_comments": "Advance"
+					"card": "Android Efficiency #01144c",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "01190",
-					"owner_hero_id": 0,
-					"_comments": "Shadow of the Past"
+					"card": "Assault #01187",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "01147",
-					"owner_hero_id": 0,
-					"_comments": "Swarm Attack"
+					"card": "Assault #01187",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "01146",
-					"owner_hero_id": 0,
-					"_comments": "Repair Sequence"
+					"card": "Caught Off Guard #01188",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "01143",
-					"owner_hero_id": 0,
-					"_comments": "Advanced Ultron Drone"
+					"card": "Concussion Blasters #01153",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "01143",
-					"owner_hero_id": 0,
-					"_comments": "Advanced Ultron Drone"
+					"card": "Concussive Blast #01154",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "01151",
-					"owner_hero_id": 0,
-					"_comments": "Under Attack"
+					"card": "Concussive Blast #01154",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "01189",
-					"owner_hero_id": 0,
-					"_comments": "Gang-Up"
+					"card": "Drone Factory #01148",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "01150",
-					"owner_hero_id": 0,
-					"_comments": "Ultron's Imperative"
+					"card": "Gang-Up #01189",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "01146",
-					"owner_hero_id": 0,
-					"_comments": "Repair Sequence"
+					"card": "Invasive AI #01149",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "01152",
-					"owner_hero_id": 0,
-					"_comments": "Vibranium Armor"
+					"card": "Program Transmitter #01141",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "01154",
-					"owner_hero_id": 0,
-					"_comments": "Concussive Blast"
+					"card": "Rage of Ultron #01145",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "01154",
-					"owner_hero_id": 0,
-					"_comments": "Concussive Blast"
+					"card": "Rage of Ultron #01145",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "01155",
-					"owner_hero_id": 0,
-					"_comments": "Affairs of State"
+					"card": "Repair Sequence #01146",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "01187",
-					"owner_hero_id": 0,
-					"_comments": "Assault"
+					"card": "Repair Sequence #01146",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "01149",
-					"owner_hero_id": 0,
-					"_comments": "Invasive AI"
+					"card": "Shadow of the Past #01190",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "01145",
-					"owner_hero_id": 0,
-					"_comments": "Rage of Ultron"
+					"card": "Swarm Attack #01147",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "01141",
-					"owner_hero_id": 0,
-					"_comments": "Program Transmitter"
+					"card": "Swarm Attack #01147",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "01144a",
-					"owner_hero_id": 0,
-					"_comments": "Android Efficiency"
+					"card": "Ultron's Imperative #01150",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "01144b",
-					"owner_hero_id": 0,
-					"_comments": "Android Efficiency"
+					"card": "Under Attack #01151",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "01187",
-					"owner_hero_id": 0,
-					"_comments": "Assault"
+					"card": "Upgraded Drones #01142",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "01142",
-					"owner_hero_id": 0,
-					"_comments": "Upgraded Drones"
+					"card": "Upgraded Drones #01142",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "01188",
-					"owner_hero_id": 0,
-					"_comments": "Caught Off Guard"
+					"card": "Vibranium Armor #01152",
+					"owner_hero_id": 0
 				}
 			],
 			"villain": [
 				{
-					"card": "01134",
-					"owner_hero_id": 0,
-					"_comments": "Ultron - 1"
+					"card": "Ultron - 1 #01134",
+					"owner_hero_id": 0
 				}
 			],
 			"schemes": [
 				{
-					"card": "01137b",
-					"owner_hero_id": 0,
-					"_comments": "The Crimson Cowl - 1B"
+					"card": "The Crimson Cowl - 1B #01137b",
+					"owner_hero_id": 0
 				}
 			],
 			"villain_misc": [
 				{
-					"card": "01140",
-					"owner_hero_id": 0,
-					"_comments": "Ultron Drones"
+					"card": "Ultron Drones #01140",
+					"owner_hero_id": 0
 				}
 			],
 			"victory_display": [],
 			"set_aside": [
 				{
-					"card": "01040a",
-					"owner_hero_id": 1,
-					"_comments": "Black Panther"
+					"card": "Assault on NORAD - 2A #01138a",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "01156",
-					"owner_hero_id": 0,
-					"_comments": "Usurp The Throne"
+					"card": "Assault on NORAD - 2B #01138b",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "01157",
-					"owner_hero_id": 0,
-					"_comments": "Killmonger"
+					"card": "Black Panther #01040a",
+					"owner_hero_id": 1
 				},
 				{
-					"card": "01158",
-					"owner_hero_id": 0,
-					"_comments": "Heart-Shaped Herb"
+					"card": "Countdown to Oblivion - 3A #01139a",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "01159",
-					"owner_hero_id": 0,
-					"_comments": "Ritual Combat"
+					"card": "Countdown to Oblivion - 3B #01139b",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "01159",
-					"owner_hero_id": 0,
-					"_comments": "Ritual Combat"
+					"card": "Heart-Shaped Herb #01158",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "01135",
-					"owner_hero_id": 0,
-					"_comments": "Ultron - 2"
+					"card": "Killmonger #01157",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "01138a",
-					"owner_hero_id": 0,
-					"_comments": "Assault on NORAD - 2A"
+					"card": "Ritual Combat #01159",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "01138b",
-					"owner_hero_id": 0,
-					"_comments": "Assault on NORAD - 2B"
+					"card": "Ritual Combat #01159",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "01139a",
-					"owner_hero_id": 0,
-					"_comments": "Countdown to Oblivion - 3A"
+					"card": "Ultron - 2 #01135",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "01139b",
-					"owner_hero_id": 0,
-					"_comments": "Countdown to Oblivion - 3B"
+					"card": "Usurp The Throne #01156",
+					"owner_hero_id": 0
 				}
 			],
 			"removed_from_game": [
 				{
-					"card": "01137a",
-					"owner_hero_id": 0,
-					"_comments": "The Crimson Cowl - 1A"
+					"card": "The Crimson Cowl - 1A #01137a",
+					"owner_hero_id": 0
 				}
 			],
 			"tmp_pile1": [],
@@ -305,175 +259,152 @@
 			"encounters_reveal1": [],
 			"deck1": [
 				{
-					"card": "01083",
-					"owner_hero_id": 1,
-					"_comments": "Mockingbird - Bobbi Morse"
+					"card": "Ancestral Knowledge #01042",
+					"owner_hero_id": 1
 				},
 				{
-					"card": "01082",
-					"owner_hero_id": 1,
-					"_comments": "Indomitable"
+					"card": "Armored Vest #01081",
+					"owner_hero_id": 1
 				},
 				{
-					"card": "01076",
-					"owner_hero_id": 1,
-					"_comments": "Luke Cage"
+					"card": "Armored Vest #01081",
+					"owner_hero_id": 1
 				},
 				{
-					"card": "01085",
-					"owner_hero_id": 1,
-					"_comments": "Emergency"
+					"card": "Black Widow - Natasha Romanoff #01075",
+					"owner_hero_id": 1
 				},
 				{
-					"card": "01043d",
-					"owner_hero_id": 1,
-					"_comments": "Wakanda Forever!"
+					"card": "Counter-Punch #01077",
+					"owner_hero_id": 1
 				},
 				{
-					"card": "01043a",
-					"owner_hero_id": 1,
-					"_comments": "Wakanda Forever!"
+					"card": "Emergency #01085",
+					"owner_hero_id": 1
 				},
 				{
-					"card": "01088",
-					"owner_hero_id": 1,
-					"_comments": "Energy"
+					"card": "Energy #01088",
+					"owner_hero_id": 1
 				},
 				{
-					"card": "01081",
-					"owner_hero_id": 1,
-					"_comments": "Armored Vest"
+					"card": "Genius #01089",
+					"owner_hero_id": 1
 				},
 				{
-					"card": "01084",
-					"owner_hero_id": 1,
-					"_comments": "Nick Fury"
+					"card": "Get Behind Me! #01078",
+					"owner_hero_id": 1
 				},
 				{
-					"card": "01044",
-					"owner_hero_id": 1,
-					"_comments": "Vibranium"
+					"card": "Get Behind Me! #01078",
+					"owner_hero_id": 1
 				},
 				{
-					"card": "01082",
-					"owner_hero_id": 1,
-					"_comments": "Indomitable"
+					"card": "Haymaker #01087",
+					"owner_hero_id": 1
 				},
 				{
-					"card": "01049",
-					"owner_hero_id": 1,
-					"_comments": "Vibranium Suit"
+					"card": "Helicarrier #01092",
+					"owner_hero_id": 1
 				},
 				{
-					"card": "01087",
-					"owner_hero_id": 1,
-					"_comments": "Haymaker"
+					"card": "Indomitable #01082",
+					"owner_hero_id": 1
 				},
 				{
-					"card": "01077",
-					"owner_hero_id": 1,
-					"_comments": "Counter-Punch"
+					"card": "Indomitable #01082",
+					"owner_hero_id": 1
 				},
 				{
-					"card": "01045",
-					"owner_hero_id": 1,
-					"_comments": "The Golden City"
+					"card": "Luke Cage #01076",
+					"owner_hero_id": 1
 				},
 				{
-					"card": "01043c",
+					"card": "Med Team #01080",
 					"owner_hero_id": 1,
-					"_comments": "Wakanda Forever!"
+					"script_variables": {
+						"my_all_purpose_token_name": "medical"
+					}
 				},
 				{
-					"card": "01042",
+					"card": "Med Team #01080",
 					"owner_hero_id": 1,
-					"_comments": "Ancestral Knowledge"
+					"script_variables": {
+						"my_all_purpose_token_name": "medical"
+					}
 				},
 				{
-					"card": "01044",
-					"owner_hero_id": 1,
-					"_comments": "Vibranium"
+					"card": "Mockingbird - Bobbi Morse #01083",
+					"owner_hero_id": 1
 				},
 				{
-					"card": "01092",
-					"owner_hero_id": 1,
-					"_comments": "Helicarrier"
+					"card": "Nick Fury #01084",
+					"owner_hero_id": 1
 				},
 				{
-					"card": "01047",
-					"owner_hero_id": 1,
-					"_comments": "Panther Claws"
+					"card": "Panther Claws #01047",
+					"owner_hero_id": 1
 				},
 				{
-					"card": "01078",
-					"owner_hero_id": 1,
-					"_comments": "Get Behind Me!"
+					"card": "Strength #01090",
+					"owner_hero_id": 1
 				},
 				{
-					"card": "01093",
-					"owner_hero_id": 1,
-					"_comments": "Tenacity"
+					"card": "Tactical Genius #01048",
+					"owner_hero_id": 1
 				},
 				{
-					"card": "01043d",
-					"owner_hero_id": 1,
-					"_comments": "Wakanda Forever!"
+					"card": "Tenacity #01093",
+					"owner_hero_id": 1
 				},
 				{
-					"card": "01075",
-					"owner_hero_id": 1,
-					"_comments": "Black Widow - Natasha Romanoff"
+					"card": "The Golden City #01045",
+					"owner_hero_id": 1
 				},
 				{
-					"card": "01048",
-					"owner_hero_id": 1,
-					"_comments": "Tactical Genius"
+					"card": "The Power of Protection #01079",
+					"owner_hero_id": 1
 				},
 				{
-					"card": "01081",
-					"owner_hero_id": 1,
-					"_comments": "Armored Vest"
+					"card": "The Power of Protection #01079",
+					"owner_hero_id": 1
 				},
 				{
-					"card": "01079",
-					"owner_hero_id": 1,
-					"_comments": "The Power of Protection"
+					"card": "Vibranium #01044",
+					"owner_hero_id": 1
 				},
 				{
-					"card": "01080",
-					"owner_hero_id": 1,
-					"_comments": "Med Team"
+					"card": "Vibranium #01044",
+					"owner_hero_id": 1
 				},
 				{
-					"card": "01080",
-					"owner_hero_id": 1,
-					"_comments": "Med Team"
+					"card": "Vibranium Suit #01049",
+					"owner_hero_id": 1
 				},
 				{
-					"card": "01078",
-					"owner_hero_id": 1,
-					"_comments": "Get Behind Me!"
+					"card": "Wakanda Forever! #01043a",
+					"owner_hero_id": 1
 				},
 				{
-					"card": "01090",
-					"owner_hero_id": 1,
-					"_comments": "Strength"
+					"card": "Wakanda Forever! #01043c",
+					"owner_hero_id": 1
 				},
 				{
-					"card": "01089",
-					"owner_hero_id": 1,
-					"_comments": "Genius"
+					"card": "Wakanda Forever! #01043d",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Wakanda Forever! #01043d",
+					"owner_hero_id": 1
 				}
 			],
 			"discard1": [],
 			"enemies1": [
 				{
-					"card": "01079",
+					"card": "Shuri #01041",
 					"owner_hero_id": 1,
-					"_comments": "The Power of Protection",
 					"facedown_properties": {
-						"_code": "01079",
-						"code": "01079",
+						"_code": "01041",
+						"code": "01041",
 						"attack": 0,
 						"health": 0,
 						"scheme": 0,
@@ -484,11 +415,11 @@
 					}
 				}
 			],
+			"misc_encounter1": [],
 			"identity1": [
 				{
-					"card": "01040b",
+					"card": "T'Challa #01040b",
 					"owner_hero_id": 1,
-					"_comments": "T'Challa",
 					"tokens": {
 						"__can_change_form": 1
 					}
@@ -498,39 +429,28 @@
 			"upgrade_support1": [],
 			"hand1": [
 				{
-					"card": "01043b",
-					"owner_hero_id": 1,
-					"_comments": "Wakanda Forever!"
+					"card": "First Aid #01086",
+					"owner_hero_id": 1
 				},
 				{
-					"card": "01086",
-					"owner_hero_id": 1,
-					"_comments": "First Aid"
+					"card": "Wakanda Forever! #01043b",
+					"owner_hero_id": 1
 				},
 				{
-					"card": "01046",
-					"owner_hero_id": 1,
-					"_comments": "Energy Daggers"
+					"card": "Counter-Punch #01077",
+					"owner_hero_id": 1
 				},
 				{
-					"card": "01041",
-					"owner_hero_id": 1,
-					"_comments": "Shuri"
+					"card": "Avengers Mansion #01091",
+					"owner_hero_id": 1
 				},
 				{
-					"card": "01044",
-					"owner_hero_id": 1,
-					"_comments": "Vibranium"
+					"card": "Vibranium #01044",
+					"owner_hero_id": 1
 				},
 				{
-					"card": "01077",
-					"owner_hero_id": 1,
-					"_comments": "Counter-Punch"
-				},
-				{
-					"card": "01091",
-					"owner_hero_id": 1,
-					"_comments": "Avengers Mansion"
+					"card": "Energy Daggers #01046",
+					"owner_hero_id": 1
 				}
 			]
 		}

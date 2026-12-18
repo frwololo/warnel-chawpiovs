@@ -860,14 +860,7 @@ func post_cards_moved_load():
 	#campaign mode: after the scenario's own setup (the main scheme's "setup"
 	#script, below), see run_campaign_setup
 
-	############
-	#Setup Step 14: Draw Cards. Each player draws cards from their deck
-	# until they have cards equal in number to their hand size
-	# (including modifiers), as listed near the bottom of their
-	# identity card.
-	#TODO: Needs to move after scenario setup	
-	#############
-	draw_starting_hand()	
+
 	
 	
 	#Tests
@@ -905,6 +898,15 @@ func post_cards_moved_load():
 	func_return = run_campaign_setup()
 	if func_return is GDScriptFunctionState && func_return.is_valid():
 		yield(func_return, "completed")
+
+	############
+	#Setup Step 14: Draw Cards. Each player draws cards from their deck
+	# until they have cards equal in number to their hand size
+	# (including modifiers), as listed near the bottom of their
+	# identity card.
+
+	#############
+	draw_starting_hand()	
 		
 
 #	#test printed texts output

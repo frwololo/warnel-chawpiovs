@@ -1565,6 +1565,19 @@ func get_state_exec_no_cache() -> String:
 #adds our card to group names matching its type and hero owner
 # e.g. "allies2" means allies belonging to hero 2
 # 0 is valid and represents the villain
+#the card cannot enter play: its "cannot_enter_play" property, or a name
+#containing one of the scenario option "cannot_enter_play" (a campaign
+#rule: Age of Apocalypse's En Sabah Nur, "Professor X cannot enter play")
+func cannot_enter_play() -> bool:
+	if get_property("cannot_enter_play", 0, true):
+		return true
+	var names = gameData.scenario.get_scenario_option("cannot_enter_play") if gameData.scenario else null
+	if typeof(names) == TYPE_ARRAY:
+		for name in names:
+			if str(name) in canonical_name:
+				return true
+	return false
+
 #the card is in the mission area (Age of Apocalypse): see CFConst.MISSION_GROUPS
 func is_in_mission_area() -> bool:
 	var grid = get_grid_name()

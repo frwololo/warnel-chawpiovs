@@ -87,23 +87,20 @@
 			"label": "North American Sea Wall is shuffled into the encounter deck",
 			"default": false
 		},
-		"upgrade_choice": {
-			"scope": "group",
-			"type": "flag",
-			"label": "Each player may include 1 upgrade from any aspect",
-			"default": false
+		"mission_upgrade": {
+			"scope": "player",
+			"type": "cards",
+			"label": "Upgrade from any aspect (Evacuate Survivors)"
 		},
-		"support_choice": {
-			"scope": "group",
-			"type": "flag",
-			"label": "Each player may include 1 support from any aspect",
-			"default": false
+		"mission_support": {
+			"scope": "player",
+			"type": "cards",
+			"label": "Support from any aspect (Sabotage the Sea Wall)"
 		},
-		"ally_choice": {
-			"scope": "group",
-			"type": "flag",
-			"label": "Each player may include 1 campaign ally",
-			"default": false
+		"campaign_ally": {
+			"scope": "player",
+			"type": "cards",
+			"label": "Campaign ally (Find Lost Mutants)"
 		}
 	},
 	"scenarios": {
@@ -339,10 +336,8 @@
 							},
 							"then": [
 								{
-									"name": "campaign_log",
-									"op": "set",
-									"key": "upgrade_choice",
-									"value": true
+									"name": "step",
+									"step": "choose_upgrade"
 								}
 							],
 							"else": [
@@ -371,10 +366,8 @@
 							},
 							"then": [
 								{
-									"name": "campaign_log",
-									"op": "set",
-									"key": "support_choice",
-									"value": true
+									"name": "step",
+									"step": "choose_support"
 								}
 							],
 							"else": [
@@ -403,10 +396,8 @@
 							},
 							"then": [
 								{
-									"name": "campaign_log",
-									"op": "set",
-									"key": "ally_choice",
-									"value": true
+									"name": "step",
+									"step": "choose_campaign_ally"
 								}
 							],
 							"else": []
@@ -654,10 +645,8 @@
 							},
 							"then": [
 								{
-									"name": "campaign_log",
-									"op": "set",
-									"key": "upgrade_choice",
-									"value": true
+									"name": "step",
+									"step": "choose_upgrade"
 								}
 							],
 							"else": [
@@ -686,10 +675,8 @@
 							},
 							"then": [
 								{
-									"name": "campaign_log",
-									"op": "set",
-									"key": "support_choice",
-									"value": true
+									"name": "step",
+									"step": "choose_support"
 								}
 							],
 							"else": [
@@ -718,10 +705,8 @@
 							},
 							"then": [
 								{
-									"name": "campaign_log",
-									"op": "set",
-									"key": "ally_choice",
-									"value": true
+									"name": "step",
+									"step": "choose_campaign_ally"
 								}
 							],
 							"else": []
@@ -994,10 +979,8 @@
 							},
 							"then": [
 								{
-									"name": "campaign_log",
-									"op": "set",
-									"key": "upgrade_choice",
-									"value": true
+									"name": "step",
+									"step": "choose_upgrade"
 								}
 							],
 							"else": [
@@ -1026,10 +1009,8 @@
 							},
 							"then": [
 								{
-									"name": "campaign_log",
-									"op": "set",
-									"key": "support_choice",
-									"value": true
+									"name": "step",
+									"step": "choose_support"
 								}
 							],
 							"else": [
@@ -1058,10 +1039,8 @@
 							},
 							"then": [
 								{
-									"name": "campaign_log",
-									"op": "set",
-									"key": "ally_choice",
-									"value": true
+									"name": "step",
+									"step": "choose_campaign_ally"
 								}
 							],
 							"else": []
@@ -1334,10 +1313,8 @@
 							},
 							"then": [
 								{
-									"name": "campaign_log",
-									"op": "set",
-									"key": "upgrade_choice",
-									"value": true
+									"name": "step",
+									"step": "choose_upgrade"
 								}
 							],
 							"else": [
@@ -1366,10 +1343,8 @@
 							},
 							"then": [
 								{
-									"name": "campaign_log",
-									"op": "set",
-									"key": "support_choice",
-									"value": true
+									"name": "step",
+									"step": "choose_support"
 								}
 							],
 							"else": [
@@ -1398,10 +1373,8 @@
 							},
 							"then": [
 								{
-									"name": "campaign_log",
-									"op": "set",
-									"key": "ally_choice",
-									"value": true
+									"name": "step",
+									"step": "choose_campaign_ally"
 								}
 							],
 							"else": []
@@ -1447,6 +1420,15 @@
 			"scheme_id": "45147",
 			"set_code": "en_sabah_nur",
 			"setup": [
+				{
+					"name": "campaign_rule",
+					"rule": {
+						"cannot_enter_play": [
+							"Professor X"
+						]
+					},
+					"summary": "Professor X cannot enter play"
+				},
 				{
 					"name": "campaign_load_cards",
 					"cards": [
@@ -1613,31 +1595,71 @@
 					]
 				},
 				{
-					"name": "for_each_player",
-					"as_player": true,
-					"tasks": [
+					"name": "if",
+					"condition": {
+						"expert_campaign": true
+					},
+					"then": [
 						{
-							"name": "move_card_to_container",
-							"subject": "tutor",
-							"subject_count": "all",
-							"src_container": "deck_my_hero",
-							"dest_container": "hand_my_hero",
-							"needs_selection": true,
-							"selection_count": 1,
-							"selection_type": "equal",
-							"selection_optional": false,
-							"filter_state_tutor": [
+							"name": "for_each_player",
+							"as_player": true,
+							"tasks": [
 								{
-									"filter_properties": {
-										"type_code": "ally"
-									}
+									"name": "move_card_to_container",
+									"subject": "tutor",
+									"subject_count": "all",
+									"src_container": "deck_my_hero",
+									"dest_container": "hand_my_hero",
+									"needs_selection": true,
+									"selection_count": 1,
+									"selection_type": "equal",
+									"selection_optional": false,
+									"filter_state_tutor": [
+										{
+											"filter_properties": {
+												"type_code": "ally"
+											},
+											"filter_shares_trait_with_identity": true
+										}
+									],
+									"summary": "Expert campaign: {hero} searches their deck for an ally sharing a trait with their hero and adds it to their hand"
+								},
+								{
+									"name": "shuffle_container",
+									"dest_container": "deck_my_hero"
 								}
-							],
-							"summary": "{hero} searches their deck for an ally and adds it to their hand"
-						},
+							]
+						}
+					],
+					"else": [
 						{
-							"name": "shuffle_container",
-							"dest_container": "deck_my_hero"
+							"name": "for_each_player",
+							"as_player": true,
+							"tasks": [
+								{
+									"name": "move_card_to_container",
+									"subject": "tutor",
+									"subject_count": "all",
+									"src_container": "deck_my_hero",
+									"dest_container": "hand_my_hero",
+									"needs_selection": true,
+									"selection_count": 1,
+									"selection_type": "equal",
+									"selection_optional": false,
+									"filter_state_tutor": [
+										{
+											"filter_properties": {
+												"type_code": "ally"
+											}
+										}
+									],
+									"summary": "{hero} searches their deck for an ally and adds it to their hand"
+								},
+								{
+									"name": "shuffle_container",
+									"dest_container": "deck_my_hero"
+								}
+							]
 						}
 					]
 				}
@@ -1682,6 +1704,47 @@
 					]
 				}
 			]
+		}
+	},
+	"steps": {
+		"choose_upgrade": {
+			"type": "choose_card",
+			"keep": 1,
+			"unique": false,
+			"add_to_deck": true,
+			"copies": 1,
+			"text": "Evacuate Survivors defeated: each player chooses an upgrade from any aspect, and may include 1 copy of it in their deck for the rest of the campaign (it doesn't count against the minimum deck size)",
+			"pool": "aspect_cards",
+			"card_type": "upgrade",
+			"searchable": true,
+			"log_key": "mission_upgrade"
+		},
+		"choose_support": {
+			"type": "choose_card",
+			"keep": 1,
+			"unique": false,
+			"add_to_deck": true,
+			"copies": 1,
+			"text": "Sabotage the Sea Wall defeated: each player chooses a support from any aspect, and may include 1 copy of it in their deck for the rest of the campaign (it doesn't count against the minimum deck size)",
+			"pool": "aspect_cards",
+			"card_type": "support",
+			"searchable": true,
+			"log_key": "mission_support"
+		},
+		"choose_campaign_ally": {
+			"type": "choose_card",
+			"keep": 1,
+			"unique": true,
+			"add_to_deck": true,
+			"copies": 1,
+			"text": "Find Lost Mutants defeated: each player chooses a campaign ally, and may include it in their deck for the rest of the campaign (it doesn't count against the minimum deck size)",
+			"cards": [
+				"45172",
+				"45173",
+				"45174",
+				"45175"
+			],
+			"log_key": "campaign_ally"
 		}
 	}
 }

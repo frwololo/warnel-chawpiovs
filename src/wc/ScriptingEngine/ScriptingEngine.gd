@@ -271,6 +271,9 @@ func move_card_to_board(script: ScriptTask) -> int:
 			continue
 		if is_facedown_move:
 			continue
+		if card.cannot_enter_play():
+			to_remove.append(card)
+			continue
 		if cfc.NMAP.board.unique_card_in_play(card):
 			to_remove.append(card)
 		
@@ -4774,6 +4777,9 @@ static func script_constraints(subject, params, script = null) -> int:
 					return 	CFConst.ReturnCode.FAILED	
 	
 	var board:Board = cfc.NMAP.board
+	#a card that cannot enter play (CardTemplate.cannot_enter_play)
+	if params.get("can_enter_play", false) and this_card.cannot_enter_play():
+		return CFConst.ReturnCode.FAILED
 	#Max per player rule to play
 	var max_per_hero = params.get("max_per_hero", 0)
 	if max_per_hero:

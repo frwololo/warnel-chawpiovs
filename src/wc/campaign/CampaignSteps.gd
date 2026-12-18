@@ -1064,6 +1064,9 @@ static func get_step_pool(state, step: Dictionary, player_index: int) -> Array:
 	var result = []
 	match str(step.get("pool", "cards")):
 		"aspect_cards":
+			#"card_type": only that type (Age of Apocalypse: an upgrade, a
+			#support from any aspect)
+			var card_type = str(step.get("card_type", ""))
 			var names = {}
 			var ids = cfc.card_definitions.keys()
 			ids.sort()
@@ -1072,6 +1075,8 @@ static func get_step_pool(state, step: Dictionary, player_index: int) -> Array:
 				if !(str(card.get("faction_code", "")) in ASPECTS):
 					continue
 				if !(str(card.get("type_code", "")) in PLAYER_CARD_TYPES):
+					continue
+				if card_type and str(card.get("type_code", "")) != card_type:
 					continue
 				var name = str(card.get("Name", card.get("name", "")))
 				if !name or names.has(name):

@@ -70,6 +70,10 @@ static func get_scripts(scripts: Dictionary, card_id: String, _get_modified = tr
 				}			
 		)
 		
+	#cards entering play can be kept out of it (CardTemplate.cannot_enter_play)
+	if type_code in ["ally", "upgrade", "support", "player_side_scheme"]:
+		hand_constraints.append({"name": "constraints", "is_cost": true, "can_enter_play": true})
+
 	#Max 1 per player constraints, when not hardcoded in script already	
 	var has_manual_hand = script.get("manual", {}).get("hand", {})		
 	var max_1_per_player = card.get("max 1 per player", 0)

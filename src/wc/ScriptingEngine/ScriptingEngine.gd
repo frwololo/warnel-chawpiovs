@@ -2491,11 +2491,48 @@ func mission_attempt(script: ScriptTask) -> int:
 	for card in tree.get_nodes_in_group("group_mission"):
 		if card.get_property("mission_unique_resource_icons", 0):
 			unique_icons = true
-	var best = preload("res://src/wc/mission/MissionAttempt.gd").best_assignment(cards, allies, unique_icons)
+	var MA = preload("res://src/wc/mission/MissionAttempt.gd")
+	var options = MA.options(cards, allies, unique_icons)
+	if options.size() <= 1:
+		_resolve_mission_attempt(script, cards, options[0]["assignment"] if options else {})
+		return CFConst.ReturnCode.CHANGED
+	#several results worth choosing between (more ATK or more THW): the
+	#player making the attempt chooses, a choice script on the owner
+	#("mission_choice"), each option running mission_attempt_option
+	var choices = {}
+	for i in options.size():
+		choices[MA.option_label(options[i])] = [{"name": "mission_attempt_option", "option": i}]
+	script.owner.set_meta("mission_attempt", {"cards": cards, "options": options})
+	script.owner.script_overrides["mission_choice"] = {"all": choices}
+	var sceng = script.owner.execute_scripts(script.owner, "mission_choice", script.trigger_details.duplicate())
+	if sceng is GDScriptFunctionState && sceng.is_valid():
+		yield(sceng, "completed")
+	script.owner.script_overrides.erase("mission_choice")
+	return CFConst.ReturnCode.CHANGED
+
+#the option chosen for a mission attempt (mission_attempt): "option", its
+#index in the options saved on the owner
+func mission_attempt_option(script: ScriptTask) -> int:
+	if costs_dry_run():
+		return CFConst.ReturnCode.CHANGED
+	var data = script.owner.get_meta("mission_attempt") if script.owner.has_meta("mission_attempt") else {}
+	var options = data.get("options", [])
+	var index = int(script.script_definition.get("option", 0))
+	if index < 0 or index >= options.size():
+		return CFConst.ReturnCode.FAILED
+	_resolve_mission_attempt(script, data["cards"], options[index]["assignment"])
+	return CFConst.ReturnCode.CHANGED
+
+#the allies in the assignment ({ally: card}) participate: their damage to
+#the enemies at the mission, their thwart on the MISSION scheme
+func _resolve_mission_attempt(script: ScriptTask, cards: Array, best: Dictionary) -> void:
+	var tree = cfc.get_tree()
 	var attack = 0
 	var thwart = 0
 	var participants = []
 	for ally in best:
+		if !is_instance_valid(ally):
+			continue
 		participants.append(ally)
 		attack += int(ally.get_property("attack", 0))
 		thwart += int(ally.get_property("thwart", 0))
@@ -2524,7 +2561,6 @@ func mission_attempt(script: ScriptTask) -> int:
 	var details = {"participants": participants, "attack": attack, "thwart": thwart, "discarded": cards, "assignment": best}
 	cfc.NMAP.board.show_mission_window(details)
 	scripting_bus.emit_signal_on_stack("mission_attempt_resolved", script.owner, details)
-	return CFConst.ReturnCode.CHANGED
 
 #Age of Apocalypse: the discard of a mission attempt: the top cards of the
 #deck of the hero making it, 1 per ally at the mission, saved on the owner

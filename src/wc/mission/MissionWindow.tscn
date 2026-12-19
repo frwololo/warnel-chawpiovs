@@ -21,42 +21,43 @@ anchor_bottom = 0.92
 theme = ExtResource( 3 )
 
 [node name="VBox" type="VBoxContainer" parent="Panel"]
-margin_left = 7.0
-margin_top = 7.0
-margin_right = 1017.0
-margin_bottom = 593.0
+margin_left = 2.0
+margin_top = 2.0
+margin_right = 1534.0
+margin_bottom = 905.2
 custom_constants/separation = 10
 
 [node name="Title" type="Label" parent="Panel/VBox"]
 unique_name_in_owner = true
-margin_right = 1010.0
-margin_bottom = 14.0
+margin_right = 1532.0
+margin_bottom = 30.0
 align = 1
 
 [node name="TopFan" parent="Panel/VBox" instance=ExtResource( 2 )]
 unique_name_in_owner = true
-margin_top = 24.0
-margin_right = 1010.0
-margin_bottom = 250.0
+margin_top = 40.0
+margin_right = 1532.0
+margin_bottom = 412.0
 size_flags_vertical = 3
 
 [node name="AlliesFan" parent="Panel/VBox" instance=ExtResource( 2 )]
 unique_name_in_owner = true
-margin_top = 260.0
-margin_right = 1010.0
-margin_bottom = 486.0
+margin_top = 422.0
+margin_right = 1532.0
+margin_bottom = 794.0
 size_flags_vertical = 3
 
 [node name="Status" type="Label" parent="Panel/VBox"]
 unique_name_in_owner = true
-margin_top = 496.0
-margin_right = 1010.0
-margin_bottom = 510.0
+margin_top = 804.0
+margin_right = 1532.0
+margin_bottom = 834.0
 autowrap = true
 
 [node name="Close" type="Button" parent="Panel/VBox"]
 unique_name_in_owner = true
-margin_top = 520.0
-margin_right = 1010.0
-margin_bottom = 540.0
+margin_left = 764.0
+margin_top = 844.0
+margin_right = 768.0
+margin_bottom = 903.0
 size_flags_horizontal = 4

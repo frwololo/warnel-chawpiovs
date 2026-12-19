@@ -1,6 +1,7 @@
 # Age of Apocalypse mission attempts: which ally each discarded card is
-# assigned to (ScriptingEngine.mission_attempt). The assignment is automatic:
-# the most participants, then the most ATK + THW.
+# assigned to (ScriptingEngine.mission_attempt). options(): the assignments
+# worth choosing between (one per ATK/THW result, none worse than another on
+# both); the player chooses when there is more than one.
 # A card matches an ally when they share a resource icon; a wild icon (on
 # either) matches any icon. With unique_icons (Mister Sinister at the
 # mission), each icon is used by one assignment at most
@@ -27,37 +28,54 @@ static func matching_icons(card_icons: Array, ally_icons: Array) -> Array:
 			result.append(icon)
 	return result
 
-#{ally: card} for the participating allies
-static func best_assignment(cards: Array, allies: Array, unique_icons := false) -> Dictionary:
+#the assignments a player may want, [{"assignment": {ally: card},
+#"attack": int, "thwart": int}], the most ATK first: one per ATK/THW result,
+#and none with less ATK and less THW than another (or less of one, as much
+#of the other)
+static func options(cards: Array, allies: Array, unique_icons := false) -> Array:
 	var card_icons = []
 	for card in cards:
 		card_icons.append(icons_of(card))
 	var ally_icons = []
 	for ally in allies:
 		ally_icons.append(icons_of(ally))
-	var state = {"best": {}, "best_score": [-1, -1]}
-	_search(0, cards, card_icons, allies, ally_icons, unique_icons, {}, [], state)
-	return state["best"]
+	var state = {"results": {}}
+	_collect(0, cards, card_icons, allies, ally_icons, unique_icons, {}, [], state)
+	var all = state["results"].values()
+	var result = []
+	for option in all:
+		var dominated = false
+		for other in all:
+			if other["attack"] >= option["attack"] and other["thwart"] >= option["thwart"] \
+					and (other["attack"] > option["attack"] or other["thwart"] > option["thwart"]):
+				dominated = true
+				break
+		if !dominated:
+			result.append(option)
+	result.sort_custom(MissionAttemptSorter, "by_attack")
+	return result
 
-static func _score(assignment: Dictionary) -> Array:
-	var stats = 0
+class MissionAttemptSorter:
+	static func by_attack(a, b) -> bool:
+		return a["attack"] > b["attack"]
+
+static func _stats(assignment: Dictionary) -> Dictionary:
+	var attack = 0
+	var thwart = 0
 	for ally in assignment:
-		stats += int(ally.get_property("attack", 0)) + int(ally.get_property("thwart", 0))
-	return [assignment.size(), stats]
+		attack += int(ally.get_property("attack", 0))
+		thwart += int(ally.get_property("thwart", 0))
+	return {"assignment": assignment.duplicate(), "attack": attack, "thwart": thwart}
 
-static func _better(a: Array, b: Array) -> bool:
-	return a[0] > b[0] or (a[0] == b[0] and a[1] > b[1])
-
-#tries each ally (or none) for the card at index
-static func _search(index, cards, card_icons, allies, ally_icons, unique_icons, assignment: Dictionary, used_icons: Array, state: Dictionary):
+#each possible assignment, the first one found for each ATK/THW result
+static func _collect(index, cards, card_icons, allies, ally_icons, unique_icons, assignment: Dictionary, used_icons: Array, state: Dictionary):
 	if index >= cards.size():
-		var score = _score(assignment)
-		if _better(score, state["best_score"]):
-			state["best_score"] = score
-			state["best"] = assignment.duplicate()
+		var option = _stats(assignment)
+		var key = str(option["attack"]) + "/" + str(option["thwart"])
+		if !state["results"].has(key):
+			state["results"][key] = option
 		return
-	#this card assigned to no participating ally
-	_search(index + 1, cards, card_icons, allies, ally_icons, unique_icons, assignment, used_icons, state)
+	_collect(index + 1, cards, card_icons, allies, ally_icons, unique_icons, assignment, used_icons, state)
 	for i in range(allies.size()):
 		var ally = allies[i]
 		if assignment.has(ally):
@@ -67,9 +85,19 @@ static func _search(index, cards, card_icons, allies, ally_icons, unique_icons, 
 				continue
 			assignment[ally] = cards[index]
 			used_icons.append(icon)
-			_search(index + 1, cards, card_icons, allies, ally_icons, unique_icons, assignment, used_icons, state)
+			_collect(index + 1, cards, card_icons, allies, ally_icons, unique_icons, assignment, used_icons, state)
 			used_icons.pop_back()
 			assignment.erase(ally)
 			if !unique_icons:
-				#any matching icon gives the same result
 				break
+
+#"2 ATK, 3 THW (Agent 13, Black Cat)"
+static func option_label(option: Dictionary) -> String:
+	var names = []
+	for ally in option["assignment"]:
+		names.append(ally.canonical_name)
+	names.sort()
+	var label = str(option["attack"]) + " ATK, " + str(option["thwart"]) + " THW"
+	if names:
+		label += " (" + PoolStringArray(names).join(", ") + ")"
+	return label

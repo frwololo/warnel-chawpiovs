@@ -124,7 +124,7 @@
 		},
 		"card_defeated": {
 			"trigger": "self",
-			"board": [
+			"all": [
 				{
 					"name": "campaign_log",
 					"op": "remove",
@@ -320,14 +320,7 @@
 					"is_else": true,
 					"name": "reveal_encounter",
 					"subject": "find",
-					"filter_state_tutor": [
-						{
-							"filter_properties": {
-								"shortname": "Release the Hounds"
-							},
-							"filter_faceup": true
-						}
-					]
+					"filter_state_tutor": "Release the Hounds"
 				}
 			]
 		}
@@ -5792,7 +5785,7 @@
 		},
 		"card_defeated": {
 			"trigger": "self",
-			"board": [
+			"all": [
 				{
 					"name": "campaign_log",
 					"op": "remove",
@@ -6006,7 +5999,7 @@
 		},
 		"card_defeated": {
 			"trigger": "self",
-			"board": [
+			"all": [
 				{
 					"name": "campaign_log",
 					"op": "remove",
@@ -6374,9 +6367,25 @@
 			]
 		},
 		"manual": {
-			"board": {
-				"obligation_remove": {}
-			}
+			"board": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"alter_ego_action"
+					]
+				},
+				{
+					"name": "exhaust_card",
+					"is_cost": true,
+					"subject": "my_identity"
+				},
+				{
+					"name": "move_card_to_container",
+					"dest_container": "removed_from_game",
+					"subject": "self"
+				}
+			]
 		}
 	},
 	"Pestilence - A": {
@@ -8111,7 +8120,7 @@
 		},
 		"card_defeated": {
 			"trigger": "self",
-			"board": [
+			"all": [
 				{
 					"name": "campaign_log",
 					"op": "remove",
@@ -9041,7 +9050,7 @@
 		},
 		"card_defeated": {
 			"trigger": "self",
-			"board": [
+			"all": [
 				{
 					"name": "campaign_log",
 					"op": "remove",

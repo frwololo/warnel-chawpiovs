@@ -673,7 +673,14 @@ static func _campaign_log(state, task: Dictionary):
 		if typeof(already) != TYPE_ARRAY:
 			already = []
 		var left = []
-		for card in task["random_from"]:
+		#{"campaign_cards": key}: the cards of a card list of the log (Agents
+		#of S.H.I.E.L.D.: the S.H.I.E.L.D. envelope)
+		var pool = task["random_from"]
+		if typeof(pool) == TYPE_DICTIONARY:
+			pool = state.get_value(str(pool.get("campaign_cards", "")))
+			if typeof(pool) != TYPE_ARRAY:
+				pool = []
+		for card in pool:
 			var card_id = cfc.get_corrected_card_id(str(card))
 			if card_id and !(card_id in already):
 				left.append(card_id)
@@ -814,8 +821,10 @@ static func _container_name(card) -> String:
 #      per player: the cards each player controls). Then, for one value:
 #      "count": true (how many), "sum": property (e.g. "victory"),
 #      "divide": n (rounded down), "max": n
+#      "tokens": {name: n}: only the cards with exactly n of these tokens
 #  {"from": "tokens", "subject": "main_scheme"|card name|"all" (every card in
-#      play), "token_name"}
+#      play)|[card names] (the first in play: a double-sided card's two
+#      names), "token_name"}
 #  {"from": "defeated_heroes"}: how many heroes were defeated
 #  {"from": "engaged"}: per player, engaged with an enemy (not the villain)
 #  {"from": "hero_form"}: per player, in hero form
@@ -838,7 +847,12 @@ static func collect(definition: Dictionary):
 						if is_instance_valid(card) and _container_name(card) == "board":
 							total += int(card.tokens.get_token_count(str(definition.get("token_name", ""))))
 				return total
-			if subject_name == "main_scheme":
+			if typeof(definition.get("subject")) == TYPE_ARRAY:
+				for one_name in definition["subject"]:
+					subject = _find_card_in_play(str(one_name))
+					if subject:
+						break
+			elif subject_name == "main_scheme":
 				subject = gameData.get_main_scheme()
 			else:
 				subject = _find_card_in_play(subject_name)
@@ -939,6 +953,8 @@ static func _collect_cards(definition: Dictionary, per_player: bool, team_size: 
 			continue
 		if !_matches_filters(card, definition):
 			continue
+		if !_matches_tokens(card, definition.get("tokens", {})):
+			continue
 		if per_player:
 			var hero_id = card.get_controller_hero_id()
 			if definition.get("hosted_by_identity", false):
@@ -949,6 +965,15 @@ static func _collect_cards(definition: Dictionary, per_player: bool, team_size: 
 		else:
 			group_result.append(card)
 	return result if per_player else group_result
+
+#"tokens": {name: n}: the card has exactly n of each
+static func _matches_tokens(card, tokens) -> bool:
+	if typeof(tokens) != TYPE_DICTIONARY:
+		return true
+	for token_name in tokens:
+		if int(card.tokens.get_token_count(str(token_name))) != int(tokens[token_name]):
+			return false
+	return true
 
 #every "filter_properties*" entry must match (SP.check_properties). A card
 #facedown on the board has no properties while facedown (a Captive ally

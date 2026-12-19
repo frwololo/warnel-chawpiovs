@@ -32,6 +32,16 @@ static func _load():
 			#order: a macro can use the ones defined after it
 			var macros = data.get("_macros", {})
 			data.erase("_macros")
+			#"name": "set_scripts": the macro of the box's SetScripts file (its
+			#"_macros"), shared with its card scripts (Agents of S.H.I.E.L.D.:
+			#the A.I.M. envelope of Baron Zemo's setup)
+			var set_macros = null
+			for macro_key in macros:
+				if typeof(macros[macro_key]) == TYPE_STRING and macros[macro_key] == "set_scripts":
+					if set_macros == null:
+						var set_file = WCUtils.read_json_file_with_user_override(folder + "/SetScripts_" + box_name + ".json")
+						set_macros = set_file.get("_macros", {}) if typeof(set_file) == TYPE_DICTIONARY else {}
+					macros[macro_key] = set_macros.get(macro_key, [])
 			for macro_key in macros:
 				data = WCUtils.replace_one_macro(data, macro_key, macros[macro_key])
 			#JSON numbers are floats: the filters compare integers (a float

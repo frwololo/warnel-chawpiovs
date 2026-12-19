@@ -1,0 +1,162 @@
+{
+	"_comments": "Campaign (Agents of S.H.I.E.L.D.) setup of Black Widow: the 3 Board Members in play with 2 secret counters each, the 3 A.I.M. Interference in the encounter deck, the evidence prepared: 3 cards in the A.I.M. envelope (tmp_pile1), 6 in the S.H.I.E.L.D. envelope (tmp_pile2)",
+	"init_campaign": {
+		"campaign_id": "aos",
+		"current_node": "black_widow"
+	},
+	"init": {
+		"phase": "GAME_NOT_STARTED",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "She-Hulk"
+				}
+			}
+		]
+	},
+	"actions": [
+		{
+			"type": "other",
+			"value": "wait_a_lot"
+		},
+		{
+			"type": "select",
+			"value": "A.I.M. Scientist",
+			"_comments": "pick minion to put into play"
+		},				
+		{
+			"type": "select",
+			"value": "cancel",
+			"_comments": "No mulligan"
+		},
+		{
+			"type": "other",
+			"value": "wait_a_bit"
+		}
+	],
+	"additional_checks": [
+		{
+			"func_name": "count_tokens==2",
+			"func_params": {
+				"subject": "boardseek",
+				"filter_state_seek": [
+					{
+						"filter_properties": {
+							"Name": "Chief Medical Officer"
+						}
+					}
+				],
+				"token_name": "secret"
+			}
+		},
+		{
+			"func_name": "count_tokens==2",
+			"func_params": {
+				"subject": "boardseek",
+				"filter_state_seek": [
+					{
+						"filter_properties": {
+							"Name": "Chief Surveillance Officer"
+						}
+					}
+				],
+				"token_name": "secret"
+			}
+		},
+		{
+			"func_name": "count_tokens==2",
+			"func_params": {
+				"subject": "boardseek",
+				"filter_state_seek": [
+					{
+						"filter_properties": {
+							"Name": "Chief Tactical Officer"
+						}
+					}
+				],
+				"token_name": "secret"
+			}
+		},
+		{
+			"func_name": "count_cards==3",
+			"func_params": {
+				"subject": "tutor",
+				"subject_count": "all",
+				"src_container": "deck_villain",
+				"filter_state_tutor": [
+					{
+						"filter_properties": {
+							"card_set_code": "s.h.i.e.l.d._executive_board",
+							"type_code": "treachery"
+						}
+					}
+				]
+			}
+		},
+		{
+			"func_name": "count_cards==3",
+			"func_params": {
+				"subject": "tutor",
+				"subject_count": "all",
+				"src_container": "tmp_pile1"
+			}
+		},
+		{
+			"func_name": "count_cards==6",
+			"func_params": {
+				"subject": "tutor",
+				"subject_count": "all",
+				"src_container": "tmp_pile2"
+			}
+		},
+		{
+			"func_name": "count_cards==1",
+			"func_params": {
+				"subject": "tutor",
+				"subject_count": "all",
+				"src_container": "tmp_pile1",
+				"filter_state_tutor": [
+					{
+						"filter_properties": {
+							"type_code": "evidence_means"
+						}
+					}
+				]
+			}
+		},
+		{
+			"func_name": "count_cards==1",
+			"func_params": {
+				"subject": "tutor",
+				"subject_count": "all",
+				"src_container": "tmp_pile1",
+				"filter_state_tutor": [
+					{
+						"filter_properties": {
+							"type_code": "evidence_motive"
+						}
+					}
+				]
+			}
+		},
+		{
+			"func_name": "count_cards==1",
+			"func_params": {
+				"subject": "tutor",
+				"subject_count": "all",
+				"src_container": "tmp_pile1",
+				"filter_state_tutor": [
+					{
+						"filter_properties": {
+							"type_code": "evidence_opportunity"
+						}
+					}
+				]
+			}
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"board": {}
+	}
+}

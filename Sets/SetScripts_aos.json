@@ -136,7 +136,104 @@
 					"environment"
 				]
 			}
-		]
+		],
+		"aos_aim_envelope": [
+			{
+				"name": "move_card_to_container",
+				"subject": "tutor",
+				"src_container": "__src__",
+				"dest_container": "tmp_pile1",
+				"sort_by": "random",
+				"filter_state_tutor": [
+					{
+						"filter_properties": {
+							"shortname": "Money"
+						}
+					},
+					{
+						"filter_properties": {
+							"shortname": "Blackmail"
+						}
+					},
+					{
+						"filter_properties": {
+							"shortname": "Ideology"
+						}
+					}
+				]
+			},
+			{
+				"name": "move_card_to_container",
+				"subject": "tutor",
+				"src_container": "__src__",
+				"dest_container": "tmp_pile1",
+				"sort_by": "random",
+				"filter_state_tutor": [
+					{
+						"filter_properties": {
+							"shortname": "Medical Records"
+						}
+					},
+					{
+						"filter_properties": {
+							"shortname": "Wiretap"
+						}
+					},
+					{
+						"filter_properties": {
+							"shortname": "Security Scanner"
+						}
+					}
+				]
+			},
+			{
+				"name": "move_card_to_container",
+				"subject": "tutor",
+				"src_container": "__src__",
+				"dest_container": "tmp_pile1",
+				"sort_by": "random",
+				"filter_state_tutor": [
+					{
+						"filter_properties": {
+							"shortname": "Security Clearance"
+						}
+					},
+					{
+						"filter_properties": {
+							"shortname": "Travel"
+						}
+					},
+					{
+						"filter_properties": {
+							"shortname": "Authority"
+						}
+					}
+				]
+			}
+		],
+		"__board_member_flip": {
+			"_comments": "Board Member: flips at 4 secret counters, 3 in expert mode",
+			"trigger": "self",
+			"filter_count_difference": "increased",
+			"filter_token_name": "secret",
+			"board": [
+				{
+					"name": "if",
+					"func_name": "get_scenario_option_value&&count_tokens>=3||!get_scenario_option_value&&count_tokens>=4",
+					"func_params": {
+						"option_name": "expert_mode",
+						"subject": "self",
+						"token_name": "secret"
+					},
+					"then": [
+						{
+							"name": "flip_doublesided_card",
+							"subject": "self"
+						}
+					]
+				}
+			]
+		}
 	},
 	"\"It's Alive!\"": {
 		"reveal": {
@@ -2122,42 +2219,8 @@
 		}
 	},
 	"Chief Medical Officer": {
-		"on_load": {
-			"all": [
-				{
-					"name": "save_variable",
-					"var_name": "my_threshold",
-					"var_type": "int",
-					"value": {
-						"if": {
-							"func_name": "get_scenario_option_value",
-							"func_params": {
-								"option_name": "expert_mode"
-							}
-						},
-						"then": 3,
-						"else": 4
-					}
-				}
-			]
-		},
 		"card_token_modified": {
-			"trigger": "self",
-			"filter_count_difference": "increased",
-			"filter_token_name": "secret",
-			"condition_board": {
-				"func_name": "count_tokens>=my_threshold",
-				"func_params": {
-					"subject": "self",
-					"token_name": "secret"
-				}
-			},
-			"board": [
-				{
-					"name": "flip_doublesided_card",
-					"subject": "self"
-				}
-			]
+			"__board_member_flip": {}
 		},
 		"manual": {
 			"board": [
@@ -2192,42 +2255,8 @@
 		}
 	},
 	"Chief Surveillance Officer": {
-		"on_load": {
-			"all": [
-				{
-					"name": "save_variable",
-					"var_name": "my_threshold",
-					"var_type": "int",
-					"value": {
-						"if": {
-							"func_name": "get_scenario_option_value",
-							"func_params": {
-								"option_name": "expert_mode"
-							}
-						},
-						"then": 3,
-						"else": 4
-					}
-				}
-			]
-		},
 		"card_token_modified": {
-			"trigger": "self",
-			"filter_count_difference": "increased",
-			"filter_token_name": "secret",
-			"condition_board": {
-				"func_name": "count_tokens>=my_threshold",
-				"func_params": {
-					"subject": "self",
-					"token_name": "secret"
-				}
-			},
-			"board": [
-				{
-					"name": "flip_doublesided_card",
-					"subject": "self"
-				}
-			]
+			"__board_member_flip": {}
 		},
 		"manual": {
 			"board": [
@@ -2261,42 +2290,8 @@
 		}
 	},
 	"Chief Tactical Officer": {
-		"on_load": {
-			"all": [
-				{
-					"name": "save_variable",
-					"var_name": "my_threshold",
-					"var_type": "int",
-					"value": {
-						"if": {
-							"func_name": "get_scenario_option_value",
-							"func_params": {
-								"option_name": "expert_mode"
-							}
-						},
-						"then": 3,
-						"else": 4
-					}
-				}
-			]
-		},
 		"card_token_modified": {
-			"trigger": "self",
-			"filter_count_difference": "increased",
-			"filter_token_name": "secret",
-			"condition_board": {
-				"func_name": "count_tokens>=my_threshold",
-				"func_params": {
-					"subject": "self",
-					"token_name": "secret"
-				}
-			},
-			"board": [
-				{
-					"name": "flip_doublesided_card",
-					"subject": "self"
-				}
-			]
+			"__board_member_flip": {}
 		},
 		"manual": {
 			"board": [
@@ -11383,76 +11378,9 @@
 		"post_setup": {
 			"all": [
 				{
-					"name": "move_card_to_container",
-					"subject": "tutor",
-					"src_container": "tmp_pile2",
-					"dest_container": "tmp_pile1",
-					"sort_by": "random",
-					"filter_state_tutor": [
-						{
-							"filter_properties": {
-								"shortname": "Money"
-							}
-						},
-						{
-							"filter_properties": {
-								"shortname": "Blackmail"
-							}
-						},
-						{
-							"filter_properties": {
-								"shortname": "Ideology"
-							}
-						}
-					]
-				},
-				{
-					"name": "move_card_to_container",
-					"subject": "tutor",
-					"src_container": "tmp_pile2",
-					"dest_container": "tmp_pile1",
-					"sort_by": "random",
-					"filter_state_tutor": [
-						{
-							"filter_properties": {
-								"shortname": "Medical Records"
-							}
-						},
-						{
-							"filter_properties": {
-								"shortname": "Wiretap"
-							}
-						},
-						{
-							"filter_properties": {
-								"shortname": "Security Scanner"
-							}
-						}
-					]
-				},
-				{
-					"name": "move_card_to_container",
-					"subject": "tutor",
-					"src_container": "tmp_pile2",
-					"dest_container": "tmp_pile1",
-					"sort_by": "random",
-					"filter_state_tutor": [
-						{
-							"filter_properties": {
-								"shortname": "Security Clearance"
-							}
-						},
-						{
-							"filter_properties": {
-								"shortname": "Travel"
-							}
-						},
-						{
-							"filter_properties": {
-								"shortname": "Authority"
-							}
-						}
-					]
+					"aos_aim_envelope": {
+						"__src__": "tmp_pile2"
+					}
 				},
 				{
 					"name": "mod_tokens",

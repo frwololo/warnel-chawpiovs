@@ -1,0 +1,359 @@
+{
+	"code": "aos",
+	"name": "Agents of S.H.I.E.L.D.",
+	"box": "aos",
+	"prohibited_cards": [],
+	"prohibited_modular_sets": [],
+	"_macros": {
+		"aos_board_setup": [
+			{
+				"name": "campaign_load_cards",
+				"cards": [
+					"50181a",
+					"50182a",
+					"50183a"
+				],
+				"dest_container": "set_aside",
+				"summary": "The S.H.I.E.L.D. Executive Board: each Board Member environment is put into play"
+			},
+			{
+				"name": "move_card_to_board",
+				"subject": "tutor",
+				"subject_count": "all",
+				"src_container": "set_aside",
+				"grid_name": "villain_misc",
+				"filter_state_tutor": [
+					{
+						"filter_properties": {
+							"trait_board_member": 1
+						}
+					}
+				]
+			},
+			{
+				"name": "mod_tokens",
+				"subject": "boardseek",
+				"filter_state_seek": [
+					{
+						"filter_properties": {
+							"Name": "Chief Medical Officer"
+						}
+					}
+				],
+				"token_name": "secret",
+				"modification": {
+					"campaign_value": "secrets_cmo"
+				},
+				"summary": "{value:secrets_cmo} secret counters on Chief Medical Officer (it flips at 4, 3 in expert mode)"
+			},
+			{
+				"name": "mod_tokens",
+				"subject": "boardseek",
+				"filter_state_seek": [
+					{
+						"filter_properties": {
+							"Name": "Chief Surveillance Officer"
+						}
+					}
+				],
+				"token_name": "secret",
+				"modification": {
+					"campaign_value": "secrets_cso"
+				},
+				"summary": "{value:secrets_cso} secret counters on Chief Surveillance Officer (it flips at 4, 3 in expert mode)"
+			},
+			{
+				"name": "mod_tokens",
+				"subject": "boardseek",
+				"filter_state_seek": [
+					{
+						"filter_properties": {
+							"Name": "Chief Tactical Officer"
+						}
+					}
+				],
+				"token_name": "secret",
+				"modification": {
+					"campaign_value": "secrets_cto"
+				},
+				"summary": "{value:secrets_cto} secret counters on Chief Tactical Officer (it flips at 4, 3 in expert mode)"
+			},
+			{
+				"name": "campaign_load_cards",
+				"cards": [
+					"50184a",
+					"50184b",
+					"50184c"
+				],
+				"dest_container": "deck_villain",
+				"summary": "The 3 A.I.M. Interference cards are shuffled into the encounter deck"
+			},
+			{
+				"name": "shuffle_container",
+				"dest_container": "deck_villain"
+			}
+		],
+		"aos_board_victory": [
+			{
+				"name": "campaign_log",
+				"op": "set",
+				"key": "secrets_cmo",
+				"collect": {
+					"from": "tokens",
+					"subject": [
+						"Chief Medical Officer",
+						"Medical Officer's Aid"
+					],
+					"token_name": "secret"
+				},
+				"_comments": "the secret counters on Chief Medical Officer (flipped or not)"
+			},
+			{
+				"name": "campaign_log",
+				"op": "set",
+				"key": "secrets_cso",
+				"collect": {
+					"from": "tokens",
+					"subject": [
+						"Chief Surveillance Officer",
+						"Surveillance Officer's Aid"
+					],
+					"token_name": "secret"
+				},
+				"_comments": "the secret counters on Chief Surveillance Officer (flipped or not)"
+			},
+			{
+				"name": "campaign_log",
+				"op": "set",
+				"key": "secrets_cto",
+				"collect": {
+					"from": "tokens",
+					"subject": [
+						"Chief Tactical Officer",
+						"Tactical Officer's Aid"
+					],
+					"token_name": "secret"
+				},
+				"_comments": "the secret counters on Chief Tactical Officer (flipped or not)"
+			},
+			{
+				"name": "if",
+				"condition": {
+					"collect": {
+						"from": "cards",
+						"filter_properties": {
+							"trait_board_member": 1,
+							"type_code": "environment"
+						},
+						"tokens": {
+							"secret": 0
+						},
+						"count": true
+					},
+					"comparison": "ge",
+					"value": 1
+				},
+				"then": [
+					{
+						"name": "campaign_log",
+						"op": "add",
+						"key": "evidence_gained",
+						"random_from": {
+							"campaign_cards": "shield_envelope"
+						}
+					}
+				],
+				"_comments": "a Board Member environment without secret counters: the players gain 1 evidence card from the S.H.I.E.L.D. envelope"
+			}
+		],
+		"aos_aim_envelope": "set_scripts"
+	},
+	"log": {
+		"secrets_cmo": {
+			"scope": "group",
+			"type": "counter",
+			"label": "Secret counters on Chief Medical Officer",
+			"default": 2
+		},
+		"secrets_cso": {
+			"scope": "group",
+			"type": "counter",
+			"label": "Secret counters on Chief Surveillance Officer",
+			"default": 2
+		},
+		"secrets_cto": {
+			"scope": "group",
+			"type": "counter",
+			"label": "Secret counters on Chief Tactical Officer",
+			"default": 2
+		},
+		"evidence_gained": {
+			"scope": "group",
+			"type": "cards",
+			"label": "Evidence gained"
+		},
+		"aim_envelope": {
+			"scope": "group",
+			"type": "cards",
+			"label": "A.I.M. envelope (the mole's means, motive and opportunity)",
+			"hidden": true
+		},
+		"shield_envelope": {
+			"scope": "group",
+			"type": "cards",
+			"label": "S.H.I.E.L.D. envelope",
+			"hidden": true
+		}
+	},
+	"map": {
+		"layout": "linear",
+		"start": "black_widow",
+		"nodes": {
+			"black_widow": {
+				"next": "batroc"
+			},
+			"batroc": {
+				"next": "modok"
+			},
+			"modok": {
+				"next": "thunderbolts"
+			},
+			"thunderbolts": {
+				"next": "baron_zemo"
+			},
+			"baron_zemo": {
+				"final": true
+			}
+		}
+	},
+	"expert": {
+		"lose_on_final_defeat": true
+	},
+	"scenarios": {
+		"black_widow": {
+			"name": "Black Widow",
+			"scheme_id": "50067",
+			"set_code": "black_widow_villain",
+			"setup": [
+				{
+					"aos_board_setup": {}
+				},
+				{
+					"name": "campaign_set_aside",
+					"cards": [
+						"50185",
+						"50186",
+						"50187",
+						"50188",
+						"50189",
+						"50190",
+						"50191",
+						"50192",
+						"50193"
+					],
+					"_comments": "set aside before the game: the random draw below finds them (its subjects are found when the setup script starts)"
+				},
+				{
+					"aos_aim_envelope": {
+						"__src__": "set_aside"
+					}
+				},
+				{
+					"name": "move_card_to_container",
+					"subject": "tutor",
+					"subject_count": "all",
+					"src_container": "set_aside",
+					"dest_container": "tmp_pile2",
+					"filter_state_tutor": [
+						{
+							"filter_properties": {
+								"card_set_code": "executive_board_evidence"
+							}
+						}
+					],
+					"summary": "Prepare the evidence: 1 means, 1 motive and 1 opportunity at random in the A.I.M. envelope, the 6 others in the S.H.I.E.L.D. envelope"
+				}
+			],
+			"victory": [
+				{
+					"name": "campaign_log",
+					"op": "set",
+					"key": "aim_envelope",
+					"collect": {
+						"from": "cards",
+						"containers": [
+							"tmp_pile1"
+						]
+					}
+				},
+				{
+					"name": "campaign_log",
+					"op": "set",
+					"key": "shield_envelope",
+					"collect": {
+						"from": "cards",
+						"containers": [
+							"tmp_pile2"
+						]
+					}
+				},
+				{
+					"aos_board_victory": {}
+				}
+			]
+		},
+		"batroc": {
+			"name": "Batroc",
+			"scheme_id": "50087",
+			"set_code": "batroc",
+			"setup": [
+				{
+					"aos_board_setup": {}
+				}
+			],
+			"victory": [
+				{
+					"aos_board_victory": {}
+				}
+			]
+		},
+		"modok": {
+			"name": "M.O.D.O.K.",
+			"scheme_id": "50104",
+			"set_code": "m.o.d.o.k.",
+			"setup": [
+				{
+					"aos_board_setup": {}
+				}
+			],
+			"victory": [
+				{
+					"aos_board_victory": {}
+				}
+			]
+		},
+		"thunderbolts": {
+			"name": "Thunderbolts",
+			"scheme_id": "50130",
+			"set_code": "thunderbolts",
+			"setup": [
+				{
+					"aos_board_setup": {}
+				}
+			],
+			"victory": [
+				{
+					"aos_board_victory": {}
+				}
+			]
+		},
+		"baron_zemo": {
+			"name": "Baron Zemo",
+			"scheme_id": "50167",
+			"set_code": "baron_zemo",
+			"_comments": "TODO (next patch): the envelopes and the secrets from the log, the evidence gained, the Accusation in campaign mode",
+			"setup": [],
+			"victory": []
+		}
+	}
+}

@@ -1493,7 +1493,8 @@ func can_add_card_to_deck(card_id, deck_id):
 
 func get_owner_from_pile_name(pile_name:String):
 	#exception for piles controlled by the player but where cards belong to villain
-	if pile_name.begins_with("encounters") or pile_name.begins_with("enemies"):
+	#tmp_pile1..3 are not a player's piles: their number is not a hero id
+	if pile_name.begins_with("encounters") or pile_name.begins_with("enemies") or pile_name.begins_with("tmp_pile"):
 		return 0 #villain
 		
 	for i in CFConst.MAX_TEAM_SIZE:

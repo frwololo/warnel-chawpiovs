@@ -1,0 +1,115 @@
+{
+	"_comments": "Campaign (Agents of S.H.I.E.L.D.) setup of Batroc: the secret counters recorded after Black Widow (3, 0, 4) are placed on the Board Members; Chief Tactical Officer, with 4, flips to its attachment side (Tactical Officer's Aid)",
+	"init_campaign": {
+		"campaign_id": "aos",
+		"current_node": "batroc",
+		"group": {
+			"secrets_cmo": 3,
+			"secrets_cso": 0,
+			"secrets_cto": 4
+		}
+	},
+	"init": {
+		"phase": "GAME_NOT_STARTED",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "She-Hulk"
+				}
+			}
+		]
+	},
+	"actions": [
+		{
+			"type": "other",
+			"value": "wait_a_lot"
+		},
+		{
+			"type": "select",
+			"value": "cancel",
+			"_comments": "No mulligan"
+		},
+		{
+			"type": "other",
+			"value": "wait_a_bit"
+		}
+	],
+	"additional_checks": [
+		{
+			"func_name": "count_tokens==3",
+			"func_params": {
+				"subject": "boardseek",
+				"filter_state_seek": [
+					{
+						"filter_properties": {
+							"Name": "Chief Medical Officer"
+						}
+					}
+				],
+				"token_name": "secret"
+			}
+		},
+		{
+			"func_name": "count_tokens==0",
+			"func_params": {
+				"subject": "boardseek",
+				"filter_state_seek": [
+					{
+						"filter_properties": {
+							"Name": "Chief Surveillance Officer"
+						}
+					}
+				],
+				"token_name": "secret"
+			}
+		},
+		{
+			"func_name": "count_cards==0",
+			"func_params": {
+				"subject": "boardseek",
+				"subject_count": "all",
+				"filter_state_seek": [
+					{
+						"filter_properties": {
+							"Name": "Chief Tactical Officer"
+						}
+					}
+				]
+			}
+		},
+		{
+			"func_name": "count_cards==1",
+			"func_params": {
+				"subject": "boardseek",
+				"subject_count": "all",
+				"filter_state_seek": [
+					{
+						"filter_properties": {
+							"Name": "Tactical Officer's Aid"
+						}
+					}
+				]
+			}
+		},
+		{
+			"func_name": "count_cards==3",
+			"func_params": {
+				"subject": "tutor",
+				"subject_count": "all",
+				"src_container": "deck_villain",
+				"filter_state_tutor": [
+					{
+						"filter_properties": {
+							"card_set_code": "s.h.i.e.l.d._executive_board",
+							"type_code": "treachery"
+						}
+					}
+				]
+			}
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"board": {}
+	}
+}

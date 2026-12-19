@@ -216,9 +216,6 @@
 					"tokens": {
 						"secret": 2
 					},
-					"script_variables": {
-						"my_threshold": 4
-					}
 				},
 				{
 					"card": "Chief Tactical Officer #50183a",
@@ -227,9 +224,6 @@
 					"tokens": {
 						"secret": 2
 					},
-					"script_variables": {
-						"my_threshold": 4
-					}
 				},
 				{
 					"card": "Chief Medical Officer #50181a",
@@ -238,9 +232,6 @@
 					"tokens": {
 						"secret": 2
 					},
-					"script_variables": {
-						"my_threshold": 4
-					}
 				}
 			],
 			"victory_display": [],

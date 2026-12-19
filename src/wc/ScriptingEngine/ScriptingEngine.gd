@@ -2510,6 +2510,26 @@ func mission_attempt(script: ScriptTask) -> int:
 	script.owner.script_overrides.erase("mission_choice")
 	return CFConst.ReturnCode.CHANGED
 
+#1 point of a mission attempt's damage pool, to the first enemy at the
+#mission when it resolves (the Overseer last). Nothing when none is left
+func mission_damage_point(script: ScriptTask) -> int:
+	if costs_dry_run():
+		return CFConst.ReturnCode.CHANGED
+	var target = null
+	for enemy in cfc.get_tree().get_nodes_in_group("group_mission_enemies"):
+		if !is_instance_valid(enemy):
+			continue
+		var overseer = enemy.get_property("card_set_code", "") == "overseer"
+		if target == null or (!overseer and target.get_property("card_set_code", "") == "overseer"):
+			target = enemy
+	if target == null:
+		return CFConst.ReturnCode.CHANGED
+	script.subjects = [target]
+	var result = deal_damage(script)
+	if result is GDScriptFunctionState && result.is_valid():
+		result = yield(result, "completed")
+	return result
+
 #the option chosen for a mission attempt (mission_attempt): "option", its
 #index in the options saved on the owner
 func mission_attempt_option(script: ScriptTask) -> int:
@@ -2537,26 +2557,15 @@ func _resolve_mission_attempt(script: ScriptTask, cards: Array, best: Dictionary
 		attack += int(ally.get_property("attack", 0))
 		thwart += int(ally.get_property("thwart", 0))
 
-	#damage, one enemy at a time, the Overseer last
-	var enemies = tree.get_nodes_in_group("group_mission_enemies")
-	var others = []
-	var overseers = []
-	for enemy in enemies:
-		if enemy.get_property("card_set_code", "") == "overseer":
-			overseers.append(enemy)
-		else:
-			others.append(enemy)
-	var pool = attack
-	for enemy in others + overseers:
-		if pool <= 0:
-			break
-		var remaining = enemy.get_property("health", 0) - enemy.tokens.get_token_count("damage")
-		var amount = min(pool, remaining) if remaining > 0 else pool
-		pool -= amount
-		_add_task_on_stack(script, {"name": "deal_damage", "amount": amount, "tags": ["mission_attempt"]}, [enemy])
+	#the damage pool is dealt 1 point at a time, each point to the first enemy
+	#still at the mission (mission_damage_point: a tough status stops 1 point
+	#only), the threat removed 1 point at a time too
+	for _i in range(attack):
+		_add_task_on_stack(script, {"name": "mission_damage_point", "amount": 1, "tags": ["mission_attempt"]}, [])
 	var schemes = tree.get_nodes_in_group("group_mission_schemes")
-	if thwart and schemes:
-		_add_task_on_stack(script, {"name": "remove_threat", "amount": thwart, "tags": ["mission_attempt"]}, [schemes[0]])
+	if schemes:
+		for _i in range(thwart):
+			_add_task_on_stack(script, {"name": "remove_threat", "amount": 1, "tags": ["mission_attempt"]}, [schemes[0]])
 
 	var details = {"participants": participants, "attack": attack, "thwart": thwart, "discarded": cards, "assignment": best}
 	cfc.NMAP.board.show_mission_window(details)

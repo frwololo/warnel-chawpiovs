@@ -115,7 +115,7 @@
 			]
 		}
 	},
-	"actions": [
+	"actions": [	
 		{
 			"type": "choose",
 			"value": "Each Minion Activates",

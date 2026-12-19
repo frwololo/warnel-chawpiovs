@@ -1,0 +1,318 @@
+{
+	"test_conditions": {
+		"ignore_order": [
+			"discard1"
+		]
+	},
+	"_comments": [
+		"Mission attempt damage is dealt 1 point at a time: Daredevil (Strength) and Maria Hill (Genius) participate, 3 ATK and 4 THW. The Shadow King has a tough status: it stops the first point only, the 2 others damage him",
+		"The Shadow King's Mission Response adds 2 threat for Genius (mental): 6 + 2 - 4 = 4. Evacuate Survivors' Forced Response: 1 attempt counter, 1 damage to each ally at the mission"
+	],
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"owner": 1,
+					"hero": "56001a"
+				}
+			}
+		],
+		"board": {
+			"discard_villain": [],
+			"villain": [
+				{
+					"card": "Iron Man - 1 #56059",
+					"tokens": {
+						"tough": 1
+					}
+				}
+			],
+			"schemes": [
+				{
+					"card": "Cut Off Support - 1B #56063b",
+					"tokens": {
+						"__player_token1": 1,
+						"__player_token2": 1,
+						"__player_token3": 1,
+						"__player_token4": 1
+					}
+				}
+			],
+			"set_aside": [
+				{
+					"card": "The Hood #56024"
+				},
+				{
+					"card": "Criminal Underworld #56025"
+				},
+				{
+					"card": "The Hood's Mantle #56026"
+				},
+				{
+					"card": "Madame Masque #56027"
+				},
+				{
+					"card": "Jigsaw #56028",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Iron Man - 2 #56060"
+				},
+				{
+					"card": "Pro-Registration Tactics - 2A #56064a"
+				},
+				{
+					"card": "Negative Zone Prison - 2B #56064b"
+				}
+			],
+			"removed_from_game": [
+				{
+					"card": "Superhero Registration Act - 1A #56063a",
+					"owner_hero_id": 0
+				}
+			],
+			"deck1": [
+				{
+					"card": "Assess the situation",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Strength",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Genius",
+					"owner_hero_id": 1
+				}
+			],
+			"discard1": [],
+			"identity1": [
+				{
+					"card": "Tigra #56001a"
+				}
+			],
+			"upgrade_support1": [
+				{
+					"card": "Mission Team #45171a",
+					"owner_hero_id": 1
+				}
+			],
+			"others": [
+				{
+					"card": "Arc Reactor #56068",
+					"owner_hero_id": 0,
+					"host": "56059"
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Mighty Avengers #56076"
+				},
+				{
+					"card": "In Too Deep"
+				},
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Hydra Mercenary"
+				}
+			],
+			"enemies1": [],
+			"allies1": [],
+			"hand1": [],
+			"mission_schemes": [
+				{
+					"card": "Evacuate Survivors #45167a",
+					"tokens": {
+						"threat": 6
+					}
+				}
+			],
+			"mission_allies": [
+				{
+					"card": "Daredevil #01058",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Maria Hill #01067",
+					"owner_hero_id": 1
+				}
+			],
+			"mission_enemies": [
+				{
+					"card": "The Shadow King #45180a",
+					"tokens": {
+						"tough": 1
+					}
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "activate",
+			"value": "Mission Team"
+		},
+		{
+			"type": "choose",
+			"value": "Make a mission attempt"
+		},
+		{
+			"type": "other",
+			"value": "wait_a_lot"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"owner": 1,
+					"hero": "56001a"
+				}
+			}
+		],
+		"board": {
+			"discard_villain": [],
+			"villain": [
+				{
+					"card": "Iron Man - 1 #56059",
+					"tokens": {
+						"tough": 1
+					}
+				}
+			],
+			"schemes": [
+				{
+					"card": "Cut Off Support - 1B #56063b",
+					"tokens": {
+						"__player_token1": 1,
+						"__player_token2": 1,
+						"__player_token3": 1,
+						"__player_token4": 1
+					}
+				}
+			],
+			"set_aside": [
+				{
+					"card": "The Hood #56024"
+				},
+				{
+					"card": "Criminal Underworld #56025"
+				},
+				{
+					"card": "The Hood's Mantle #56026"
+				},
+				{
+					"card": "Madame Masque #56027"
+				},
+				{
+					"card": "Jigsaw #56028",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Iron Man - 2 #56060"
+				},
+				{
+					"card": "Pro-Registration Tactics - 2A #56064a"
+				},
+				{
+					"card": "Negative Zone Prison - 2B #56064b"
+				}
+			],
+			"removed_from_game": [
+				{
+					"card": "Superhero Registration Act - 1A #56063a",
+					"owner_hero_id": 0
+				}
+			],
+			"deck1": [
+				{
+					"card": "Assess the situation",
+					"owner_hero_id": 1
+				}
+			],
+			"discard1": [
+				{
+					"card": "Strength",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Genius",
+					"owner_hero_id": 1
+				}
+			],
+			"identity1": [
+				{
+					"card": "Tigra #56001a"
+				}
+			],
+			"upgrade_support1": [
+				{
+					"card": "Mission Team #45171a",
+					"owner_hero_id": 1,
+					"exhausted": true
+				}
+			],
+			"others": [
+				{
+					"card": "Arc Reactor #56068",
+					"owner_hero_id": 0,
+					"host": "56059"
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Mighty Avengers #56076"
+				},
+				{
+					"card": "In Too Deep"
+				},
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Hydra Mercenary"
+				}
+			],
+			"enemies1": [],
+			"allies1": [],
+			"hand1": [],
+			"mission_schemes": [
+				{
+					"card": "Evacuate Survivors #45167a",
+					"tokens": {
+						"threat": 4,
+						"attempt": 1
+					}
+				}
+			],
+			"mission_allies": [
+				{
+					"card": "Daredevil #01058",
+					"owner_hero_id": 1,
+					"tokens": {
+						"damage": 1
+					}
+				},
+				{
+					"card": "Maria Hill #01067",
+					"owner_hero_id": 1,
+					"tokens": {
+						"damage": 1
+					}
+				}
+			],
+			"mission_enemies": [
+				{
+					"card": "The Shadow King #45180a",
+					"tokens": {
+						"damage": 2
+					}
+				}
+			]
+		}
+	}
+}

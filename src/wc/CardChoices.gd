@@ -116,11 +116,20 @@ func force_select_by_title(keyword: String):
 
 func select_by_title(keyword):
 	
+	var lc_keyword = keyword.to_lower()
+	var id = text_to_id.get(lc_keyword, -1)
+	
+	#if didn't find exact, try "contains"
+	if id == -1 and (lc_keyword != "cancel"): 
+		for key in text_to_id:
+			if lc_keyword in key:
+				id = text_to_id[key]
+				break
+	
 	GameRecorder.add_entry(GameRecorder.ACTIONS.CHOOSE, keyword)
 
 	var forced = rules.get("forced", false)	
 	var is_valid_entry = false
-	var id = text_to_id.get(keyword.to_lower(), -1)
 	if id >= 0:
 		is_valid_entry = true
 	else:

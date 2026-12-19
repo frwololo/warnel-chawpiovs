@@ -278,8 +278,21 @@
 				],
 				"It activates against you": [
 					{
-						"name": "enemy_activates_against_you",
-						"subject": "self"
+						"name": "add_script",
+						"subject": "self",
+						"end_condition": "enemy_activation_finished",
+						"script": {
+							"card_moved_to_board": {
+								"trigger": "self",
+								"board": [
+									{
+										"name": "enemy_activates_against_you",
+										"subject": "self"
+									}
+								]
+							}
+						},
+						"_comments": "calling enemy_attacks_you directly here doesn't work because the enemy is still in the encounters_revealed pile. So instead we make the attack once it comes into play"
 					}
 				]
 			}
@@ -9090,35 +9103,31 @@
 						},
 						"filter_state_seek": [
 							{
-								"filter_group": "group_allies_current_activation_target"
+								"filter_group": "group_allies_current_hero_target"
 							}
 						]
 					}
 				],
 				"Add Threat": [
 					{
-						"name": "nop",
-						"subject": "boardseek",
-						"subject_count": 1,
-						"sort_by": "function",
-						"sort_descending": true,
-						"sort_name": "get_subject_int_property",
-						"func_params": {
-							"property": "thwart"
-						},
-						"filter_state_seek": [
-							{
-								"filter_group": "group_allies_current_activation_target"
-							}
-						]
-					},
-					{
 						"name": "add_threat",
 						"subject": "main_scheme",
 						"amount": {
 							"func_name": "get_subject_int_property",
 							"func_params": {
-								"subject": "previous",
+								"subject": "boardseek",
+								"subject_count": 1,
+								"sort_by": "function",
+								"sort_descending": true,
+								"sort_name": "get_subject_int_property",
+								"func_params": {
+									"property": "thwart"
+								},
+								"filter_state_seek": [
+									{
+										"filter_group": "group_allies_current_hero_target"
+									}
+								],
 								"property": "thwart"
 							}
 						}

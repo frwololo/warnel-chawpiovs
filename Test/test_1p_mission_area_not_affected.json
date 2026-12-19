@@ -1,0 +1,93 @@
+{
+	"_comments": [
+		"Cards in the mission area can't be affected by card abilities that don't refer to the mission area: Ground Stomp (deal 1 damage to each enemy) damages Rhino, not The Shadow King at the mission"
+	],
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "She-Hulk"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Rhino - 1"
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b"
+				}
+			],
+			"identity1": [
+				{
+					"card": "She-Hulk"
+				}
+			],
+			"hand1": [
+				{
+					"card": "Ground Stomp"
+				},
+				{
+					"card": "Backflip"
+				},
+				{
+					"card": "Backflip"
+				}
+			],
+			"mission_schemes": [
+				{
+					"card": "Evacuate Survivors #45167a",
+					"tokens": {
+						"threat": 6
+					}
+				}
+			],
+			"mission_enemies": [
+				{
+					"card": "The Shadow King #45180a"
+				}
+			],
+			"mission_allies": []
+		}
+	},
+	"actions": [
+		{
+			"type": "play",
+			"value": "Ground Stomp"
+		},
+		{
+			"type": "other",
+			"value": "wait_a_bit"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "She-Hulk"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Rhino - 1",
+					"tokens": {
+						"damage": 1
+					}
+				}
+			],
+			"mission_enemies": [
+				{
+					"card": "The Shadow King #45180a"
+				}
+			],
+			"hand1": []
+		}
+	}
+}

@@ -2489,7 +2489,8 @@ func mission_attempt(script: ScriptTask) -> int:
 	#an Overseer (Mister Sinister): each resource icon used once
 	var unique_icons = false
 	for card in tree.get_nodes_in_group("group_mission"):
-		if card.get_property("mission_unique_resource_icons", 0):
+		#data in its script (Mister Sinister), not a card property
+		if cfc.set_scripts.get(card.canonical_id, {}).get("mission_unique_resource_icons", false):
 			unique_icons = true
 	var MA = preload("res://src/wc/mission/MissionAttempt.gd")
 	var options = MA.options(cards, allies, unique_icons)

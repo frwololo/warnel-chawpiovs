@@ -1,0 +1,135 @@
+{
+	"_comments": [
+		"Land Out of Time with The Savage Land in play: its Special discards the top 3 cards of the deck (Strength, Genius, Energy: 1 resource icon each), then 3 indirect damage (to Spider-Man, no ally)"
+	],
+	"init": {
+		"phase": "VILLAIN_REVEAL_ENCOUNTER",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Spider-Man"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Rhino - 1"
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Hydra Mercenary"
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b"
+				}
+			],
+			"villain_misc": [
+				{
+					"card": "The Savage Land"
+				}
+			],
+			"identity1": [
+				{
+					"card": "Spider-Man"
+				}
+			],
+			"encounters_facedown1": [
+				{
+					"card": "Land Out of Time"
+				}
+			],
+			"deck1": [
+				{
+					"card": "Backflip"
+				},
+				{
+					"card": "Backflip"
+				},
+				{
+					"card": "Backflip"
+				},
+				{
+					"card": "Backflip"
+				},
+				{
+					"card": "Backflip"
+				},
+				{
+					"card": "Backflip"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Genius"
+				},
+				{
+					"card": "Strength"
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "select",
+			"value": [
+				"Spider-Man",
+				"Spider-Man",
+				"Spider-Man",
+				"Spider-Man",
+				"Spider-Man",
+				"Spider-Man"
+			]
+		},
+		{
+			"type": "other",
+			"value": "wait_for_player_turn"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Spider-Man"
+				}
+			}
+		],
+		"board": {
+			"villain_misc": [
+				{
+					"card": "The Savage Land"
+				}
+			],
+			"identity1": [
+				{
+					"card": "Spider-Man",
+					"tokens": {
+						"damage": 6
+					}
+				}
+			],
+			"discard1": [
+				{
+					"card": "Strength"
+				},
+				{
+					"card": "Genius"
+				},
+				{
+					"card": "Energy"
+				}
+			],
+			"encounters_facedown1": []
+		}
+	},
+	"test_conditions": {
+		"ignore_order": [
+			"discard1"
+		]
+	}
+}

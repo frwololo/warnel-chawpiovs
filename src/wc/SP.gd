@@ -516,6 +516,20 @@ static func attack_guarded_status(card, action_character, owner_card): # , card_
 						result["is_guarded"] = other_card
 						return result
 	return result	
+#Age of Apocalypse: cards in the mission area "cannot be affected by card
+#abilities unless the ability refers to the mission area". A card in the
+#mission area is a valid subject only for a script mentioning the mission
+#(group_mission_*, mission_* tasks or tags), for its own scripts, or to
+#attach an upgrade to it (players may attach upgrades to allies there)
+static func mission_area_allows(card, card_scripts, type, owner_card) -> bool:
+	if !card.is_in_group("group_mission"):
+		return true
+	if card == owner_card:
+		return true
+	if card_scripts.get("name", "") == "attach_to_card" and owner_card.is_card_type("upgrade"):
+		return true
+	return to_json(card_scripts).find("mission") != -1
+
 # Check if the card is a valid subject or trigger, according to its state.
 static func check_validity(card, card_scripts, type := "trigger", owner_card = null, options:= {}) -> bool:
 	#for legacy reasons, if the passed card is null, we consider the card valid
@@ -528,6 +542,9 @@ static func check_validity(card, card_scripts, type := "trigger", owner_card = n
 
 	var tags = card_scripts.get("tags", [])
 	var script_name = card_scripts.get("name", "")
+
+	if !mission_area_allows(card, card_scripts, type, owner_card):
+		return false
 
 	if card_scripts.get("exclude_unique_rule", false):
 		if cfc.NMAP.board.unique_card_in_play(card):

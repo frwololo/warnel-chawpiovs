@@ -133,6 +133,25 @@
 				}
 			],
 			"_comments": "Campaign: a defeated Overseer is struck from the log (applied if the game is won)"
+		},
+		"self_moved_to_board": {
+			"_comments": "Setup: its back side (the Prelate minion 45181b) leaves the encounter deck",
+			"board": [
+				{
+					"name": "move_card_to_container",
+					"subject": "tutor",
+					"subject_count": "all",
+					"src_container": "deck_villain",
+					"dest_container": "removed_from_game",
+					"filter_state_tutor": [
+						{
+							"filter_properties": {
+								"code": "45181b"
+							}
+						}
+					]
+				}
+			]
 		}
 	},
 	"Abyss #45181b": {
@@ -270,6 +289,19 @@
 					"forced": true
 				},
 				"Add Agent of Apocalypse to the mission area": [
+					{
+						"name": "constraints",
+						"is_cost": true,
+						"constraints": [
+							{
+								"func_name": "count_cards",
+								"func_params": {
+									"subject": "boardseek",
+									"filter_state_seek": "group_mission_schemes"
+								}
+							}
+						]
+					},
 					{
 						"name": "move_card_to_board",
 						"subject": "self",
@@ -1277,12 +1309,12 @@
 			"board": [
 				{
 					"name": "sequence",
-					"sequence_ability": "do_when_scheme",
+					"sequence_ability": "do_when_activate",
 					"trigger_identity": "current_hero_target"
 				}
 			]
 		},
-		"do_when_scheme": {
+		"do_when_activate": {
 			"board": [
 				{
 					"name": "discard",
@@ -1390,7 +1422,7 @@
 			"all": [
 				{
 					"name": "sequence",
-					"sequence_ability": "do_when_scheme",
+					"sequence_ability": "do_when_activate",
 					"trigger_identity": "current_hero_target",
 					"subject": "boardseek",
 					"subject_count": "all",
@@ -1455,12 +1487,12 @@
 			"board": [
 				{
 					"name": "sequence",
-					"sequence_ability": "do_when_attack",
+					"sequence_ability": "do_when_activate",
 					"trigger_identity": "current_hero_target"
 				}
 			]
 		},
-		"do_when_attack": {
+		"do_when_activate": {
 			"board": [
 				{
 					"name": "discard",
@@ -4943,24 +4975,54 @@
 		}
 	},
 	"Land Out of Time": {
+		"_comments": "The Savage Land's Special (discard the top 3 cards of your deck) is resolved here, so that its discarded cards are this script's previous subjects",
 		"reveal": {
 			"all": [
 				{
-					"name": "sequence",
-					"sequence_ability": "special",
-					"trigger_identity": "my_identity",
-					"subject": "The Savage Land",
-					"is_cost": true
-				},
-				{
-					"is_else": true,
-					"name": "reveal_encounter",
-					"subject": "find",
-					"filter_state_tutor": [
-						{
-							"filter_properties": {
-								"shortname": "The Savage Land"
+					"name": "if",
+					"func_name": "count_cards>0",
+					"func_params": {
+						"subject": "boardseek",
+						"subject_count": "all",
+						"filter_state_seek": [
+							{
+								"filter_properties": {
+									"shortname": "The Savage Land"
+								}
 							}
+						]
+					},
+					"then": [
+						{
+							"name": "discard",
+							"subject_count": 3,
+							"up_to": true,
+							"subject": "tutor",
+							"sort_descending": true,
+							"src_container": "deck_event_source_hero"
+						},
+						{
+							"name": "indirect_damage",
+							"subject": "my_identity",
+							"amount": {
+								"func_name": "count_printed_resources",
+								"func_params": {
+									"subject": "previous"
+								}
+							}
+						}
+					],
+					"else": [
+						{
+							"name": "reveal_encounter",
+							"subject": "find",
+							"filter_state_tutor": [
+								{
+									"filter_properties": {
+										"shortname": "The Savage Land"
+									}
+								}
+							]
 						}
 					]
 				}
@@ -5807,6 +5869,25 @@
 				}
 			],
 			"_comments": "Campaign: a defeated Overseer is struck from the log (applied if the game is won)"
+		},
+		"self_moved_to_board": {
+			"_comments": "Setup: its back side (the Prelate minion 45183b) leaves the encounter deck",
+			"board": [
+				{
+					"name": "move_card_to_container",
+					"subject": "tutor",
+					"subject_count": "all",
+					"src_container": "deck_villain",
+					"dest_container": "removed_from_game",
+					"filter_state_tutor": [
+						{
+							"filter_properties": {
+								"code": "45183b"
+							}
+						}
+					]
+				}
+			]
 		}
 	},
 	"Mikhail Rasputin #45183b": {
@@ -5830,42 +5911,7 @@
 			]
 		}
 	},
-	"Mission Team #45171b": {
-		"manual": {
-			"board": {
-				"_rules": {
-					"forced": true
-				},
-				"Choose a player to draw 1 card": [
-					{
-						"name": "constraints",
-						"is_cost": true,
-						"tags": [
-							"action_ability"
-						]
-					},
-					{
-						"name": "exhaust_card",
-						"is_cost": true,
-						"subject": "self"
-					},
-					{
-						"name": "draw_cards",
-						"amount": 1,
-						"subject": "boardseek",
-						"needs_selection": true,
-						"selection_count": 1,
-						"selection_type": "equal",
-						"filter_state_seek": [
-							{
-								"filter_group": "group_identities"
-							}
-						]
-					}
-				]
-			}
-		}
-	},
+
 	"Mission Team #45171a": {
 		"on_load": {
 			"all": [
@@ -5998,18 +6044,55 @@
 			]
 		}
 	},
-	"Mister Sinister #45179a": {
-		"_comments": "Overseer (in the mission area). Cannot take damage while another minion is at the mission: the mission attempt deals its damage to the other minions first (ScriptingEngine.mission_attempt). Each resource icon assigned once per mission attempt (mission_unique_resource_icons)",
-		"alterants": {
-			"board": [
+	"Mission Team #45171b": {
+		"on_load": {
+			"all": [
 				{
-					"filter_task": "get_property",
-					"filter_property_name": "mission_unique_resource_icons",
-					"alteration": 1,
-					"trigger": "self"
+					"name": "init_properties",
+					"subject": "self",
+					"set_properties": {
+						"permanent": 1
+					}
 				}
 			]
-		},
+		},	
+		"manual": {
+			"board": {
+				"_rules": {
+					"forced": true
+				},
+				"Choose a player to draw 1 card": [
+					{
+						"name": "constraints",
+						"is_cost": true,
+						"tags": [
+							"action_ability"
+						]
+					},
+					{
+						"name": "exhaust_card",
+						"is_cost": true,
+						"subject": "self"
+					},
+					{
+						"name": "draw_cards",
+						"amount": 1,
+						"subject": "boardseek",
+						"needs_selection": true,
+						"selection_count": 1,
+						"selection_type": "equal",
+						"filter_state_seek": [
+							{
+								"filter_group": "group_identities"
+							}
+						]
+					}
+				]
+			}
+		}
+	},	
+	"Mister Sinister #45179a": {
+		"_comments": "Overseer (in the mission area). Cannot take damage while another minion is at the mission: the mission attempt deals its damage to the other minions first (ScriptingEngine.mission_attempt). Each resource icon assigned once per mission attempt (mission_unique_resource_icons: data read by ScriptingEngine.mission_attempt, not a trigger)",
 		"card_defeated": {
 			"trigger": "self",
 			"all": [
@@ -6021,7 +6104,27 @@
 				}
 			],
 			"_comments": "Campaign: a defeated Overseer is struck from the log (applied if the game is won)"
-		}
+		},
+		"self_moved_to_board": {
+			"_comments": "Setup: its back side (the Prelate minion 45179b) leaves the encounter deck",
+			"board": [
+				{
+					"name": "move_card_to_container",
+					"subject": "tutor",
+					"subject_count": "all",
+					"src_container": "deck_villain",
+					"dest_container": "removed_from_game",
+					"filter_state_tutor": [
+						{
+							"filter_properties": {
+								"code": "45179b"
+							}
+						}
+					]
+				}
+			]
+		},
+		"mission_unique_resource_icons": true
 	},
 	"Mister Sinister #45179b": {
 		"self_moved_to_board": {
@@ -8142,6 +8245,25 @@
 				}
 			],
 			"_comments": "Campaign: a defeated Overseer is struck from the log (applied if the game is won)"
+		},
+		"self_moved_to_board": {
+			"_comments": "Setup: its back side (the Prelate minion 45182b) leaves the encounter deck",
+			"board": [
+				{
+					"name": "move_card_to_container",
+					"subject": "tutor",
+					"subject_count": "all",
+					"src_container": "deck_villain",
+					"dest_container": "removed_from_game",
+					"filter_state_tutor": [
+						{
+							"filter_properties": {
+								"code": "45182b"
+							}
+						}
+					]
+				}
+			]
 		}
 	},
 	"Sugar Man #45182b": {
@@ -9072,6 +9194,25 @@
 				}
 			],
 			"_comments": "Campaign: a defeated Overseer is struck from the log (applied if the game is won)"
+		},
+		"self_moved_to_board": {
+			"_comments": "Setup: its back side (the Prelate minion 45180b) leaves the encounter deck",
+			"board": [
+				{
+					"name": "move_card_to_container",
+					"subject": "tutor",
+					"subject_count": "all",
+					"src_container": "deck_villain",
+					"dest_container": "removed_from_game",
+					"filter_state_tutor": [
+						{
+							"filter_properties": {
+								"code": "45180b"
+							}
+						}
+					]
+				}
+			]
 		}
 	},
 	"The Shadow King #45180b": {
@@ -9370,16 +9511,14 @@
 					"dest_container": "discard_villain",
 					"filter_state_grab_until": [
 						{
-							"filter_func": [
-								{
-									"func_name": "get_subject_int_property",
-									"func_params": {
-										"subject": "trigger",
-										"property": "card_set_code",
-										"expected_property": "__previous_card_set_code"
-									}
+							"filter_func": {
+								"func_name": "get_subject_int_property",
+								"func_params": {
+									"subject": "trigger",
+									"property": "card_set_code",
+									"expected_property": "__previous_card_set_code"
 								}
-							]
+							}
 						}
 					]
 				},

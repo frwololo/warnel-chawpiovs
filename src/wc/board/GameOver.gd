@@ -3,6 +3,7 @@ extends Control
 
 #"Show stats" opens the end of game summary (GameSummaryScreen)
 const GameSummaryScreen = preload("res://src/wc/board/GameSummaryScreen.gd")
+const CampaignData = preload("res://src/wc/campaign/CampaignData.gd")
 
 #"victory" or "defeat"
 var _result := ""
@@ -204,7 +205,10 @@ func _ready():
 		_show_campaign_changes()
 		get_node("%NewGameButton").visible = false
 		var campaign_over = gameData.campaign != null and gameData.campaign.is_over()
-		var retry = _result != "victory" and !campaign_over and get_node("%RetryButton").visible
+		#"retry": false (Fear No Evil: playing again makes scenarios progress,
+		#the next one is chosen on the campaign screen)
+		var allows_retry = gameData.campaign == null or bool(CampaignData.get_campaign(gameData.campaign.campaign_id).get("retry", true))
+		var retry = _result != "victory" and !campaign_over and allows_retry and get_node("%RetryButton").visible
 		get_node("%RetryButton").visible = retry
 		get_node("%CampaignButton").visible = !retry
 		#multiplayer: the host takes everyone on to the campaign screen

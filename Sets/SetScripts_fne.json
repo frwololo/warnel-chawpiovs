@@ -17,10 +17,10 @@
 							"subject": "tutor",
 							"subject_count": "all",
 							"src_container": [
-								"deck",
-								"discard"
+								"deck_my_hero",
+								"discard_my_hero"
 							],
-							"dest_container": "hand",
+							"dest_container": "hand_my_hero",
 							"needs_selection": true,
 							"selection_count": 1,
 							"selection_type": "equal",
@@ -35,7 +35,7 @@
 						},
 						{
 							"name": "shuffle_container",
-							"dest_container": "deck"
+							"dest_container": "deck_my_hero"
 						},
 						{
 							"name": "if",

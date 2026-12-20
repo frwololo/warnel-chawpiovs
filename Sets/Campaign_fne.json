@@ -2,6 +2,7 @@
 	"code": "fne",
 	"name": "Fear No Evil",
 	"box": "fne",
+	"retry": false,
 	"prohibited_cards": [],
 	"prohibited_modular_sets": [],
 	"_macros": {

@@ -764,6 +764,12 @@ static func _campaign_log(state, task: Dictionary):
 	#Reputation Score, the reputation marked)
 	if typeof(value) == TYPE_DICTIONARY and value.has("campaign_value"):
 		value = state.get_int_value(str(value["campaign_value"]), int(value.get("player", -1)))
+	#the cards of a card list of the log ({"campaign_cards": key}: Agents of
+	#S.H.I.E.L.D., the S.H.I.E.L.D. envelope is the evidence minus the A.I.M.
+	#envelope)
+	elif typeof(value) == TYPE_DICTIONARY and value.has("campaign_cards"):
+		value = state.get_value(str(value["campaign_cards"]), int(value.get("player", -1)))
+		value = value.duplicate() if typeof(value) == TYPE_ARRAY else []
 	#"random_from": [cards]: one of these cards at random, not in the list
 	#yet (an Osborn Tech recorded). None left: nothing happens
 	if task.has("random_from"):

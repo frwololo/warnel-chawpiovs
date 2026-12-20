@@ -1,5 +1,5 @@
 {
-	"_comments": "Campaign (Agents of S.H.I.E.L.D.) setup of Baron Zemo: the scenario's own evidence set is left out. The A.I.M. envelope from the log is in tmp_pile1 (Medical Records, Blackmail, Authority), the S.H.I.E.L.D. envelope minus the evidence gained in tmp_pile2 (5), Money (gained) in play, once. The secret counters come from the log (3, 1, 2) instead of 2 each",
+	"_comments": "Campaign (Agents of S.H.I.E.L.D.) setup of Baron Zemo: the scenario's own evidence set is left out. The A.I.M. envelope from the log is in tmp_pile1 (Medical Records, Blackmail, Authority), the S.H.I.E.L.D. envelope minus the evidence gained in tmp_pile2 (5), Money (gained) in play, once. The secret counters come from the log (3, 1, 2) instead of 2 each. Flying Upgrade (recorded after M.O.D.O.K.) in play, the 4 Adaptoids and Songbird's set (a surviving Thunderbolt) in the encounter deck, not Jolt",
 	"init_campaign": {
 		"campaign_id": "aos",
 		"current_node": "baron_zemo",
@@ -22,6 +22,13 @@
 			],
 			"evidence_gained": [
 				"50188"
+			],
+			"adaptoids": [
+				"50109"
+			],
+			"surviving_thunderbolts": [
+				"50143",
+				"50133"
 			]
 		}
 	},
@@ -234,6 +241,80 @@
 					}
 				],
 				"token_name": "secret"
+			}
+		},
+		{
+			"func_name": "count_cards==1",
+			"func_params": {
+				"subject": "boardseek",
+				"subject_count": "all",
+				"filter_state_seek": [
+					{
+						"filter_properties": {
+							"Name": "Flying Upgrade"
+						}
+					}
+				]
+			}
+		},
+		{
+			"func_name": "count_cards==4",
+			"func_params": {
+				"subject": "tutor",
+				"subject_count": "all",
+				"src_container": "deck_villain",
+				"filter_state_tutor": [
+					{
+						"filter_properties": {
+							"Name": "Adaptoid"
+						}
+					}
+				]
+			}
+		},
+		{
+			"func_name": "count_cards==1",
+			"func_params": {
+				"subject": "tutor",
+				"subject_count": "all",
+				"src_container": "deck_villain",
+				"filter_state_tutor": [
+					{
+						"filter_properties": {
+							"Name": "Songbird"
+						}
+					}
+				]
+			}
+		},
+		{
+			"func_name": "count_cards==2",
+			"func_params": {
+				"subject": "tutor",
+				"subject_count": "all",
+				"src_container": "deck_villain",
+				"filter_state_tutor": [
+					{
+						"filter_properties": {
+							"Name": "Hard Sound"
+						}
+					}
+				]
+			}
+		},
+		{
+			"func_name": "count_cards==0",
+			"func_params": {
+				"subject": "tutor",
+				"subject_count": "all",
+				"src_container": "deck_villain",
+				"filter_state_tutor": [
+					{
+						"filter_properties": {
+							"Name": "Jolt"
+						}
+					}
+				]
 			}
 		}
 	],

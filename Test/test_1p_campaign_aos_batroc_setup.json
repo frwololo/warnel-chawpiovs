@@ -1,5 +1,5 @@
 {
-	"_comments": "Campaign (Agents of S.H.I.E.L.D.) setup of Batroc: the secret counters recorded after Black Widow (3, 0, 4) are placed on the Board Members; Chief Tactical Officer, with 4, flips to its attachment side (Tactical Officer's Aid). Money, the evidence gained, is put into play",
+	"_comments": "Campaign (Agents of S.H.I.E.L.D.) setup of Batroc: the secret counters recorded after Black Widow (3, 0, 4) are placed on the Board Members; Chief Tactical Officer, with 4, flips to its attachment side (Tactical Officer's Aid). Money, the evidence gained, is put into play. 2 threat on the Alert Level (minions and side schemes recorded after Black Widow)",
 	"init_campaign": {
 		"campaign_id": "aos",
 		"current_node": "batroc",
@@ -9,7 +9,8 @@
 			"secrets_cto": 4,
 			"evidence_gained": [
 				"50188"
-			]
+			],
+			"alert_level": 2
 		}
 	},
 	"init": {
@@ -127,6 +128,20 @@
 						}
 					}
 				]
+			}
+		},
+		{
+			"func_name": "count_tokens==2",
+			"func_params": {
+				"subject": "boardseek",
+				"filter_state_seek": [
+					{
+						"filter_properties": {
+							"Name": "Alert Level"
+						}
+					}
+				],
+				"token_name": "threat"
 			}
 		}
 	],

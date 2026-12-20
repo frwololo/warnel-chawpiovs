@@ -200,6 +200,77 @@
 				"summary": "The evidence gained so far is put into play"
 			}
 		],
+		"aos_surviving_thunderbolt": [
+			{
+				"name": "if",
+				"condition": {
+					"campaign_has_card": "__minion__",
+					"key": "surviving_thunderbolts"
+				},
+				"then": [
+					{
+						"name": "campaign_load_cards",
+						"cards": "__cards__",
+						"dest_container": "deck_villain",
+						"summary": "__name__ (a surviving Thunderbolt) and their encounter set are shuffled into the encounter deck"
+					}
+				]
+			}
+		],
+		"aos_expert_setup": [
+			{
+				"name": "for_each_player",
+				"as_player": true,
+				"condition": {
+					"campaign_value": "heal_owed",
+					"comparison": "ge",
+					"value": 1
+				},
+				"tasks": [
+					{
+						"name": "mod_tokens",
+						"subject": "boardseek_and_choose",
+						"filter_state_seek": [
+							"trait_board_member",
+							"environment"
+						],
+						"token_name": "secret",
+						"modification": 1,
+						"summary": "Expert campaign: {hero} rejoined the campaign, adding 1 secret counter to a Board Member environment"
+					}
+				]
+			},
+			{
+				"name": "for_each_player",
+				"as_player": true,
+				"tasks": [
+					{
+						"name": "mod_tokens",
+						"subject": "boardseek_and_choose",
+						"selection_optional": true,
+						"is_cost": true,
+						"filter_state_seek": [
+							"trait_board_member",
+							"environment"
+						],
+						"token_name": "secret",
+						"modification": 1,
+						"summary": "Expert campaign: {hero} may add 1 secret counter to a Board Member environment to heal damage equal to their REC"
+					},
+					{
+						"name": "heal",
+						"subject": "my_identity",
+						"amount": {
+							"func_name": "get_subject_int_property",
+							"func_params": {
+								"subject": "current_subject",
+								"property": "recover"
+							}
+						}
+					}
+				]
+			}
+		],
 		"aos_board_secrets": "set_scripts"
 	},
 	"log": {
@@ -264,6 +335,35 @@
 			"label": "Secret counters added to Chief Tactical Officer with the evidence, this scenario",
 			"default": 0,
 			"hidden": true
+		},
+		"alert_level": {
+			"scope": "group",
+			"type": "counter",
+			"label": "Minions and side schemes in play (Black Widow)",
+			"default": 0
+		},
+		"rescued_captives": {
+			"scope": "group",
+			"type": "counter",
+			"label": "Rescued Captives (Batroc)",
+			"default": 0
+		},
+		"adaptoids": {
+			"scope": "group",
+			"type": "cards",
+			"label": "Adaptoid environments in play (M.O.D.O.K.)"
+		},
+		"surviving_thunderbolts": {
+			"scope": "group",
+			"type": "cards",
+			"label": "Surviving Thunderbolts"
+		},
+		"evidence_count": {
+			"scope": "group",
+			"type": "counter",
+			"label": "Evidence gained before the last Baron Zemo defeat",
+			"default": 0,
+			"hidden": true
 		}
 	},
 	"map": {
@@ -288,7 +388,13 @@
 		}
 	},
 	"expert": {
-		"lose_on_final_defeat": true
+		"lose_on_final_defeat": true,
+		"heal": {
+			"owed": 1,
+			"defeated_only": true,
+			"button_text": "+1 secret counter",
+			"text": "A defeated player rejoins the next scenario healed to full: at its setup, they add 1 secret counter to a Board Member environment"
+		}
 	},
 	"scenarios": {
 		"black_widow": {
@@ -339,6 +445,37 @@
 				{
 					"name": "campaign_log",
 					"op": "set",
+					"key": "alert_level",
+					"collect": {
+						"from": "cards",
+						"containers": [
+							"board"
+						],
+						"filter_properties": {
+							"type_code": "minion"
+						},
+						"count": true
+					}
+				},
+				{
+					"name": "campaign_log",
+					"op": "add",
+					"key": "alert_level",
+					"collect": {
+						"from": "cards",
+						"containers": [
+							"board"
+						],
+						"filter_properties": {
+							"type_code": "side_scheme"
+						},
+						"count": true
+					},
+					"_comments": "the minions and side schemes in play: threat on the Alert Level at Batroc's setup"
+				},
+				{
+					"name": "campaign_log",
+					"op": "set",
 					"key": "aim_envelope",
 					"collect": {
 						"from": "cards",
@@ -373,11 +510,46 @@
 			"setup": [
 				{
 					"aos_board_setup": {}
+				},
+				{
+					"name": "add_threat",
+					"subject": "boardseek",
+					"filter_state_seek": [
+						{
+							"filter_properties": {
+								"Name": "Alert Level"
+							}
+						}
+					],
+					"amount": {
+						"campaign_value": "alert_level"
+					},
+					"summary": "{value:alert_level} threat on the Alert Level (the minions and side schemes in play at the end of Black Widow)"
 				}
 			],
 			"victory": [
 				{
+					"name": "campaign_log",
+					"op": "set",
+					"key": "rescued_captives",
+					"collect": {
+						"from": "cards",
+						"containers": [
+							"board"
+						],
+						"filter_properties": {
+							"Name": "Rescued Captive"
+						},
+						"count": true
+					}
+				},
+				{
 					"aos_board_victory": {}
+				}
+			],
+			"expert_setup": [
+				{
+					"aos_expert_setup": {}
 				}
 			]
 		},
@@ -391,11 +563,51 @@
 			"setup": [
 				{
 					"aos_board_setup": {}
+				},
+				{
+					"name": "mod_tokens",
+					"subject": "boardseek",
+					"filter_state_seek": [
+						{
+							"filter_properties": {
+								"shortname": "Holding Cell"
+							}
+						}
+					],
+					"token_name": "lock",
+					"modification": {
+						"campaign_value": "rescued_captives",
+						"multiplier": -1,
+						"add": 3
+					},
+					"summary": "3 lock counters on the Holding Cell, minus {value:rescued_captives} (the Rescued Captives)"
 				}
 			],
 			"victory": [
 				{
+					"name": "campaign_log",
+					"op": "set",
+					"key": "adaptoids",
+					"collect": {
+						"from": "cards",
+						"containers": [
+							"board"
+						],
+						"filter_properties": {
+							"type_code": "environment"
+						},
+						"filter_properties2": {
+							"trait_adaptoid": 1
+						}
+					}
+				},
+				{
 					"aos_board_victory": {}
+				}
+			],
+			"expert_setup": [
+				{
+					"aos_expert_setup": {}
 				}
 			]
 		},
@@ -413,7 +625,29 @@
 			],
 			"victory": [
 				{
+					"name": "campaign_log",
+					"op": "set",
+					"key": "surviving_thunderbolts",
+					"collect": {
+						"from": "cards",
+						"containers": [
+							"board"
+						],
+						"filter_properties": {
+							"type_code": "minion"
+						},
+						"filter_properties2": {
+							"trait_thunderbolt": 1
+						}
+					}
+				},
+				{
 					"aos_board_victory": {}
+				}
+			],
+			"expert_setup": [
+				{
+					"aos_expert_setup": {}
 				}
 			]
 		},
@@ -421,7 +655,7 @@
 			"name": "Baron Zemo",
 			"scheme_id": "50167",
 			"set_code": "baron_zemo",
-			"_comments": "Its own evidence set is left out: the campaign's evidence cards are loaded from the log (the envelopes, the evidence gained). Zemo's Manipulations 1A post_setup takes the secret counters from the log (campaign_mode). TODO: the Adaptoids (scenario 3) and the surviving Thunderbolts (scenario 4)",
+			"_comments": "Its own evidence set is left out: the campaign's evidence cards are loaded from the log (the envelopes, the evidence gained). Zemo's Manipulations 1A post_setup takes the secret counters from the log (campaign_mode). Standard campaign defeat: the evidence is prepared again, with as many evidence cards gained as before",
 			"scenario_overrides": {
 				"encounter_sets": [
 					"baron_zemo",
@@ -466,9 +700,282 @@
 				},
 				{
 					"aos_evidence_in_play": {}
+				},
+				{
+					"name": "campaign_set_aside",
+					"cards": "adaptoids"
+				},
+				{
+					"name": "move_card_to_board",
+					"subject": "tutor",
+					"subject_count": "all",
+					"src_container": "set_aside",
+					"filter_state_tutor": [
+						{
+							"filter_properties": {
+								"type_code": "environment"
+							},
+							"filter_properties2": {
+								"trait_adaptoid": 1
+							}
+						}
+					],
+					"summary": "The Adaptoid environments in play at the end of M.O.D.O.K. are put into play"
+				},
+				{
+					"name": "campaign_load_cards",
+					"cards": [
+						"50113",
+						"50113",
+						"50113",
+						"50113"
+					],
+					"dest_container": "deck_villain",
+					"summary": "The Adaptoid minions are shuffled into the encounter deck"
+				},
+				{
+					"aos_surviving_thunderbolt": {
+						"__minion__": "50139",
+						"__name__": "Moonstone",
+						"__cards__": [
+							"50139",
+							"50140",
+							"50141",
+							"50141",
+							"50142",
+							"50142"
+						]
+					}
+				},
+				{
+					"aos_surviving_thunderbolt": {
+						"__minion__": "50143",
+						"__name__": "Songbird",
+						"__cards__": [
+							"50143",
+							"50144",
+							"50145",
+							"50146",
+							"50147",
+							"50147"
+						]
+					}
+				},
+				{
+					"aos_surviving_thunderbolt": {
+						"__minion__": "50148",
+						"__name__": "Black Widow",
+						"__cards__": [
+							"50148",
+							"50149",
+							"50149",
+							"50150",
+							"50151",
+							"50151"
+						]
+					}
+				},
+				{
+					"aos_surviving_thunderbolt": {
+						"__minion__": "50152",
+						"__name__": "Radioactive Man",
+						"__cards__": [
+							"50152",
+							"50153",
+							"50153",
+							"50154",
+							"50155",
+							"50155"
+						]
+					}
+				},
+				{
+					"aos_surviving_thunderbolt": {
+						"__minion__": "50156",
+						"__name__": "MACH-IV",
+						"__cards__": [
+							"50156",
+							"50157",
+							"50158",
+							"50159",
+							"50160",
+							"50160"
+						]
+					}
+				},
+				{
+					"aos_surviving_thunderbolt": {
+						"__minion__": "50161",
+						"__name__": "Batroc",
+						"__cards__": [
+							"50161",
+							"50162",
+							"50163",
+							"50163",
+							"50164",
+							"50164"
+						]
+					}
+				},
+				{
+					"name": "shuffle_container",
+					"dest_container": "deck_villain"
 				}
 			],
-			"victory": []
+			"victory": [],
+			"standard_defeat": [
+				{
+					"name": "campaign_log",
+					"op": "set",
+					"key": "evidence_count",
+					"value": {
+						"campaign_value": "evidence_gained"
+					}
+				},
+				{
+					"name": "campaign_log",
+					"op": "set",
+					"key": "aim_envelope",
+					"value": []
+				},
+				{
+					"name": "campaign_log",
+					"op": "add",
+					"key": "aim_envelope",
+					"random_from": [
+						"50185",
+						"50186",
+						"50187"
+					]
+				},
+				{
+					"name": "campaign_log",
+					"op": "add",
+					"key": "aim_envelope",
+					"random_from": [
+						"50188",
+						"50189",
+						"50190"
+					]
+				},
+				{
+					"name": "campaign_log",
+					"op": "add",
+					"key": "aim_envelope",
+					"random_from": [
+						"50191",
+						"50192",
+						"50193"
+					]
+				},
+				{
+					"name": "campaign_log",
+					"op": "set",
+					"key": "shield_envelope",
+					"value": [
+						"50185",
+						"50186",
+						"50187",
+						"50188",
+						"50189",
+						"50190",
+						"50191",
+						"50192",
+						"50193"
+					]
+				},
+				{
+					"name": "campaign_log",
+					"op": "remove",
+					"key": "shield_envelope",
+					"value": {
+						"campaign_cards": "aim_envelope"
+					}
+				},
+				{
+					"name": "campaign_log",
+					"op": "set",
+					"key": "evidence_gained",
+					"value": []
+				},
+				{
+					"name": "if",
+					"condition": {
+						"campaign_value": "evidence_count",
+						"comparison": "ge",
+						"value": 1
+					},
+					"then": [
+						{
+							"name": "campaign_log",
+							"op": "add",
+							"key": "evidence_gained",
+							"random_from": {
+								"campaign_cards": "shield_envelope"
+							}
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"campaign_value": "evidence_count",
+						"comparison": "ge",
+						"value": 2
+					},
+					"then": [
+						{
+							"name": "campaign_log",
+							"op": "add",
+							"key": "evidence_gained",
+							"random_from": {
+								"campaign_cards": "shield_envelope"
+							}
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"campaign_value": "evidence_count",
+						"comparison": "ge",
+						"value": 3
+					},
+					"then": [
+						{
+							"name": "campaign_log",
+							"op": "add",
+							"key": "evidence_gained",
+							"random_from": {
+								"campaign_cards": "shield_envelope"
+							}
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"campaign_value": "evidence_count",
+						"comparison": "ge",
+						"value": 4
+					},
+					"then": [
+						{
+							"name": "campaign_log",
+							"op": "add",
+							"key": "evidence_gained",
+							"random_from": {
+								"campaign_cards": "shield_envelope"
+							}
+						}
+					]
+				}
+			],
+			"expert_setup": [
+				{
+					"aos_expert_setup": {}
+				}
+			]
 		}
 	}
 }

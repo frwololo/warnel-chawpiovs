@@ -1671,7 +1671,13 @@ func attach_to_host(
 	if alterants_cache_refresh_needed:
 		cfc.flush_cache()
 
+	var old_parent = get_parent()
 	var result = .attach_to_host(host, is_following_previous_host, tags)
+
+	#a card tucked from a deck sends no move signal ("disable_move_signals"):
+	#an empty deck is refilled here (Zaran tucks the last card of a deck)
+	if "disable_move_signals" in tags and old_parent and old_parent != cfc.NMAP.board:
+		gameData.check_empty_decks(old_parent.name.to_lower())
 	
 	if "facedown" in tags and is_faceup:
 		set_is_faceup(false)

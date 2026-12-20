@@ -11655,7 +11655,16 @@
 					{
 						"name": "move_card_to_board",
 						"subject": "tutor",
-						"subject_count": 2,
+						"subject_count": {
+							"if": {
+								"func_name": "get_scenario_option_value",
+								"func_params": {
+									"option_name": "campaign_mode"
+								}
+							},
+							"then": 1,
+							"else": 2
+						},
 						"up_to": true,
 						"sort_by": "random",
 						"src_container": "tmp_pile2"

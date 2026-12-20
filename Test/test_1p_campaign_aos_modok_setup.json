@@ -1,0 +1,55 @@
+{
+	"_comments": "Campaign (Agents of S.H.I.E.L.D.) setup of M.O.D.O.K.: 1 Rescued Captive recorded after Batroc: the Holding Cell in play gets 3 extra lock counters minus 1 (2 + 2 = 4 in a 1 player game)",
+	"init_campaign": {
+		"campaign_id": "aos",
+		"current_node": "modok",
+		"group": {
+			"rescued_captives": 1
+		}
+	},
+	"init": {
+		"phase": "GAME_NOT_STARTED",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "She-Hulk"
+				}
+			}
+		]
+	},
+	"actions": [
+		{
+			"type": "other",
+			"value": "wait_a_lot"
+		},
+		{
+			"type": "select",
+			"value": "cancel",
+			"_comments": "No mulligan"
+		},
+		{
+			"type": "other",
+			"value": "wait_a_bit"
+		}
+	],
+	"additional_checks": [
+		{
+			"func_name": "count_tokens==4",
+			"func_params": {
+				"subject": "boardseek",
+				"filter_state_seek": [
+					{
+						"filter_properties": {
+							"shortname": "Holding Cell"
+						}
+					}
+				],
+				"token_name": "lock"
+			}
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"board": {}
+	}
+}

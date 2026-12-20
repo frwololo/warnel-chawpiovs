@@ -320,8 +320,11 @@ func _show_heal(state):
 	var panel = get_node("%HealPanel")
 	var heal_text = str(CampaignData.get_expert(state.campaign_id).get("heal", {}).get("text", "Heal to full"))
 	var any = false
+	#"defeated_only": the others heal in the game (Agents of S.H.I.E.L.D.:
+	#a secret counter for REC, at setup)
+	var defeated_only = CampaignData.get_expert(state.campaign_id).get("heal", {}).get("defeated_only", false)
 	for i in state.get_player_count():
-		if !state.is_defeated(i) and !state.is_hurt(i):
+		if !state.is_defeated(i) and (defeated_only or !state.is_hurt(i)):
 			continue
 		any = true
 		var row = HBoxContainer.new()

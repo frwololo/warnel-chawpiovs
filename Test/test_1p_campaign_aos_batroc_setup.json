@@ -1,12 +1,15 @@
 {
-	"_comments": "Campaign (Agents of S.H.I.E.L.D.) setup of Batroc: the secret counters recorded after Black Widow (3, 0, 4) are placed on the Board Members; Chief Tactical Officer, with 4, flips to its attachment side (Tactical Officer's Aid)",
+	"_comments": "Campaign (Agents of S.H.I.E.L.D.) setup of Batroc: the secret counters recorded after Black Widow (3, 0, 4) are placed on the Board Members; Chief Tactical Officer, with 4, flips to its attachment side (Tactical Officer's Aid). Money, the evidence gained, is put into play",
 	"init_campaign": {
 		"campaign_id": "aos",
 		"current_node": "batroc",
 		"group": {
 			"secrets_cmo": 3,
 			"secrets_cso": 0,
-			"secrets_cto": 4
+			"secrets_cto": 4,
+			"evidence_gained": [
+				"50188"
+			]
 		}
 	},
 	"init": {
@@ -23,6 +26,11 @@
 		{
 			"type": "other",
 			"value": "wait_a_lot"
+		},
+		{
+			"type": "choose",
+			"value": "Don't search",
+			"_comments": "Money's Setup ability: no threat added to search the deck"
 		},
 		{
 			"type": "select",
@@ -102,6 +110,20 @@
 						"filter_properties": {
 							"card_set_code": "s.h.i.e.l.d._executive_board",
 							"type_code": "treachery"
+						}
+					}
+				]
+			}
+		},
+		{
+			"func_name": "count_cards==1",
+			"func_params": {
+				"subject": "boardseek",
+				"subject_count": "all",
+				"filter_state_seek": [
+					{
+						"filter_properties": {
+							"Name": "Money"
 						}
 					}
 				]

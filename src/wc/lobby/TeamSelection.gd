@@ -1791,6 +1791,8 @@ func _on_campaign_launch_choice_hidden(dialog):
 #makes them for every player
 const CampaignLaunchPicksScene = preload("res://src/wc/campaign/CampaignLaunchPicks.tscn")
 var _launch_pick_values = null
+#the cost option index of each pick (CampaignLaunchPicks.get_paid)
+var _launch_pick_paid := []
 
 func _show_campaign_launch_picks(state) -> bool:
 	if _launch_pick_values != null:
@@ -1819,6 +1821,7 @@ func _show_campaign_launch_picks(state) -> bool:
 
 func _on_campaign_launch_picks_made(values, dialog):
 	_launch_pick_values = values
+	_launch_pick_paid = dialog.get_paid()
 	dialog.queue_free()
 	_launch_server_game()
 
@@ -1891,7 +1894,9 @@ func _campaign_start_game() -> Dictionary:
 			if _launch_pick_values and _launch_pick_values.has(i):
 				picks = _launch_pick_values[i]
 			state.apply({"op": "set", "key": picks_key, "value": picks, "player": i})
+		CampaignSteps.set_launch_pick_costs(state, _launch_pick_paid)
 	_launch_pick_values = null
+	_launch_pick_paid = []
 	state.save()
 	return {
 		"id": state.campaign_id,

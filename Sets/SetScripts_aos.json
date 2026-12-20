@@ -1,5 +1,50 @@
 {
 	"_macros": {
+		"__evidence_setup": {
+			"_comments": "Evidence Setup ability (campaign mode: the evidence gained is put into play at setup). Each player may add 1 threat to the main scheme to search their deck for a card of the evidence's aspect and type. The collection search part is a pick made when the scenario is launched (Campaign_aos.json launch_picks)",
+			"board": {
+				"_rules": {
+					"forced": true,
+					"for_each_player": true
+				},
+				"Add 1 threat to search your deck for __label__": [
+					{
+						"name": "add_threat",
+						"amount": 1,
+						"subject": "main_scheme",
+						"is_cost": true
+					},
+					{
+						"name": "move_card_to_container",
+						"subject": "tutor",
+						"subject_count": "all",
+						"src_container": "deck",
+						"dest_container": "hand",
+						"needs_selection": true,
+						"selection_count": 1,
+						"selection_type": "equal",
+						"filter_state_tutor": [
+							{
+								"filter_properties": {
+									"faction_code": "__aspect__",
+									"type_code": "__type__"
+								}
+							}
+						]
+					},
+					{
+						"name": "shuffle_container",
+						"dest_container": "deck"
+					}
+				],
+				"Don't search": [
+					{
+						"name": "nop",
+						"is_cost": true
+					}
+				]
+			}
+		},
 		"__aim_interference": {
 			"_rules": {
 				"forced": true
@@ -216,9 +261,11 @@
 			"trigger": "self",
 			"filter_count_difference": "increased",
 			"filter_token_name": "secret",
+			"_silent": true,
 			"board": [
 				{
 					"name": "if",
+					"_silent": true,
 					"func_name": "get_scenario_option_value&&count_tokens>=3||!get_scenario_option_value&&count_tokens>=4",
 					"func_params": {
 						"option_name": "expert_mode",
@@ -1451,7 +1498,13 @@
 		}
 	},
 	"Authority": {
-		"TODO": ""
+		"setup": {
+			"__evidence_setup": {
+				"__aspect__": "aggression",
+				"__type__": "support",
+				"__label__": "an Aggression support"
+			}
+		}
 	},
 	"Automated Defenses": {
 		"script_alterants": {
@@ -2167,7 +2220,13 @@
 		}
 	},
 	"Blackmail": {
-		"TODO": ""
+		"setup": {
+			"__evidence_setup": {
+				"__aspect__": "justice",
+				"__type__": "upgrade",
+				"__label__": "a Justice upgrade"
+			}
+		}
 	},
 	"Blasters": {
 		"card_moved_to_board": {
@@ -5251,7 +5310,13 @@
 		}
 	},
 	"Ideology": {
-		"TODO": ""
+		"setup": {
+			"__evidence_setup": {
+				"__aspect__": "aggression",
+				"__type__": "upgrade",
+				"__label__": "an Aggression upgrade"
+			}
+		}
 	},
 	"Infiltrate A.I.M. Island Embassy - 1A": {
 		"setup": {
@@ -6332,7 +6397,13 @@
 		}
 	},
 	"Medical Records": {
-		"TODO": ""
+		"setup": {
+			"__evidence_setup": {
+				"__aspect__": "protection",
+				"__type__": "ally",
+				"__label__": "a Protection ally"
+			}
+		}
 	},
 	"Melinda May": {
 		"response": {
@@ -6422,7 +6493,13 @@
 		}
 	},
 	"Money": {
-		"TODO": ""
+		"setup": {
+			"__evidence_setup": {
+				"__aspect__": "protection",
+				"__type__": "upgrade",
+				"__label__": "a Protection upgrade"
+			}
+		}
 	},
 	"Monica Rappaccini": {
 		"alterants": {
@@ -8432,10 +8509,22 @@
 		}
 	},
 	"Security Clearance": {
-		"TODO": ""
+		"setup": {
+			"__evidence_setup": {
+				"__aspect__": "protection",
+				"__type__": "support",
+				"__label__": "a Protection support"
+			}
+		}
 	},
 	"Security Scanner": {
-		"TODO": ""
+		"setup": {
+			"__evidence_setup": {
+				"__aspect__": "aggression",
+				"__type__": "ally",
+				"__label__": "an Aggression ally"
+			}
+		}
 	},
 	"Sky-Destroyer": {
 		"response_card_played": {
@@ -10914,7 +11003,13 @@
 		}
 	},
 	"Travel": {
-		"TODO": ""
+		"setup": {
+			"__evidence_setup": {
+				"__aspect__": "justice",
+				"__type__": "support",
+				"__label__": "a Justice support"
+			}
+		}
 	},
 	"Under Surveillance": {
 		"attach_upgrade_to_boardseek": {
@@ -11279,7 +11374,13 @@
 		}
 	},
 	"Wiretap": {
-		"TODO": ""
+		"setup": {
+			"__evidence_setup": {
+				"__aspect__": "justice",
+				"__type__": "ally",
+				"__label__": "a Justice ally"
+			}
+		}
 	},
 	"Zaran": {
 		"reveal": {

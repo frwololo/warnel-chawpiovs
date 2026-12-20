@@ -40,10 +40,24 @@ static func get_extra_deck_cards(state, hero_id: int) -> Array:
 # a card the deck already has). The campaign's "launch_picks":
 #   {"log_key": a player card list of the log (hidden), where the picks are
 #       kept until the scenario is won,
-#    "text": shown above the picks,
+#    "title": the dialog's title (default: Role-building),
+#    "text": shown above the picks. With "limits_from", one line per card of
+#        its log list, where "[limits_from]" is that card's limits key and
+#        "[<log key>:<property>]" a property of that card ("shortname"),
 #    "aspects": {"choice": a player choice of the log (role), "map": {value:
 #        [aspects]}}: the aspects a player picks from,
-#    "limits": {type_code: how many}: the types picked, and how many of each}
+#    "limits": {type_code: how many}: the types picked, and how many of each
+#        (a key may also be "<aspect> <type_code>": "protection ally"),
+#    "limits_from": {"log_key": a card list of the log, "cards": {card id:
+#        a limits key}}: more limits, one per card of the log (Agents of
+#        S.H.I.E.L.D.: each evidence gained lets each player pick a card),
+#    "unique": true: a card a player picked can't be picked by another,
+#    "keep_deck_titles": true: the titles the deck has can be picked too,
+#    "cost": {"text", "options": [{"text" ({value}: the value of the log),
+#        "value_key": a counter of the log, "below": the pick is possible
+#        while value_key + what is already paid is below it ("below_expert":
+#        in an expert campaign), "log_key": a counter of the log set to how
+#        many picks were paid with this option}]}: what each pick costs}
 # A scenario asks for them with "launch_picks": {"condition": ...} (checked
 # with the log when the game is launched)
 #
@@ -54,7 +68,65 @@ static func launch_picks_enabled(state, node_id: String) -> bool:
 	var node_picks = CampaignData.get_node_scenario(state.campaign_id, node_id).get("launch_picks", null)
 	if typeof(node_picks) != TYPE_DICTIONARY:
 		return false
-	return check_condition(state, node_picks.get("condition", {}))
+	if !check_condition(state, node_picks.get("condition", {})):
+		return false
+	for value in get_launch_pick_limits(state).values():
+		if value > 0:
+			return true
+	return false
+
+#{limits key: how many}: "limits", plus one per log card of "limits_from"
+static func get_launch_pick_limits(state) -> Dictionary:
+	var definition = CampaignData.get_launch_picks(state.campaign_id)
+	var result = definition.get("limits", {}).duplicate()
+	var from = definition.get("limits_from", {})
+	if from:
+		var cards = state.get_value(str(from.get("log_key", "")))
+		if typeof(cards) == TYPE_ARRAY:
+			for card in cards:
+				var key = from.get("cards", {}).get(str(card), "")
+				if key:
+					result[key] = int(result.get(key, 0)) + 1
+	return result
+
+#the text shown above the picks (see "text")
+static func launch_picks_text(state) -> String:
+	var definition = CampaignData.get_launch_picks(state.campaign_id)
+	var text = str(definition.get("text", ""))
+	var from = definition.get("limits_from", {})
+	if !from:
+		return text
+	var log_key = str(from.get("log_key", ""))
+	var cards = state.get_value(log_key)
+	var lines = []
+	if typeof(cards) == TYPE_ARRAY:
+		for card in cards:
+			var key = str(from.get("cards", {}).get(str(card), ""))
+			if !key:
+				continue
+			var line = text.replace("[limits_from]", key)
+			var card_id = cfc.get_corrected_card_id(str(card))
+			var properties = cfc.card_definitions.get(card_id, {})
+			var start = line.find("[" + log_key + ":")
+			while start >= 0:
+				var end = line.find("]", start)
+				if end < 0:
+					break
+				var property = line.substr(start + log_key.length() + 2, end - start - log_key.length() - 2)
+				line = line.substr(0, start) + str(properties.get(property, "")) + line.substr(end + 1)
+				start = line.find("[" + log_key + ":")
+			lines.append(line)
+	return PoolStringArray(lines).join("\n")
+
+#the limits key a card counts for ("" when none)
+static func get_launch_pick_key(state, card_id: String) -> String:
+	var card = cfc.card_definitions.get(card_id, {})
+	var type_code = str(card.get("type_code", ""))
+	var limits = get_launch_pick_limits(state)
+	for key in [str(card.get("faction_code", "")) + " " + type_code, type_code]:
+		if int(limits.get(key, 0)) > 0:
+			return key
+	return ""
 
 #
 # The choice the group makes when a scenario is launched (NeXt Evolution:
@@ -138,6 +210,30 @@ static func clear_launch_picks(state):
 	for player_index in state.get_player_count():
 		if get_launch_picks_of(state, player_index):
 			state.apply({"op": "set", "key": key, "value": [], "player": player_index})
+	set_launch_pick_costs(state, [])
+
+#the cost options of the picks (launch_picks "cost")
+static func get_launch_pick_cost_options(state) -> Array:
+	return CampaignData.get_launch_picks(state.campaign_id).get("cost", {}).get("options", [])
+
+#records the costs paid: paid, the option index of each pick
+static func set_launch_pick_costs(state, paid: Array):
+	var options = get_launch_pick_cost_options(state)
+	for i in options.size():
+		var key = str(options[i].get("log_key", ""))
+		if key:
+			state.apply({"op": "set", "key": key, "value": paid.count(i)})
+
+#the value of a cost option once the picks are paid (paid: option indexes)
+static func get_launch_pick_cost_value(state, option_index: int, paid: Array) -> int:
+	var option = get_launch_pick_cost_options(state)[option_index]
+	return state.get_int_value(str(option.get("value_key", ""))) + paid.count(option_index)
+
+#can one more pick be paid with this option
+static func launch_pick_cost_allowed(state, option_index: int, paid: Array) -> bool:
+	var option = get_launch_pick_cost_options(state)[option_index]
+	var below = option.get("below_expert", option.get("below")) if state.expert_campaign else option.get("below")
+	return below == null or get_launch_pick_cost_value(state, option_index, paid) < int(below)
 
 #the cards a player can pick: the aspect cards of the types in "limits",
 #from the aspects of their choice (role_value), one per title, minus the
@@ -145,12 +241,14 @@ static func clear_launch_picks(state):
 #campaign cards too) and the cards the campaign banned
 static func get_launch_pick_pool(state, role_value, deck_slots: Dictionary, player_index := -1) -> Array:
 	var definition = CampaignData.get_launch_picks(state.campaign_id)
+	#no "aspects": the limits keys name them ("protection ally")
 	var aspects = definition.get("aspects", {}).get("map", {}).get(str(role_value), [])
-	var limits = definition.get("limits", {})
 	var in_deck = {}
 	var deck_ids = deck_slots.keys()
 	if player_index >= 0:
 		deck_ids += state.get_campaign_cards(player_index)
+	if definition.get("keep_deck_titles", false):
+		deck_ids = []
 	for card in deck_ids:
 		var card_id = cfc.get_corrected_card_id(str(card))
 		if card_id:
@@ -162,9 +260,9 @@ static func get_launch_pick_pool(state, role_value, deck_slots: Dictionary, play
 	ids.sort()
 	for card_id in ids:
 		var card = cfc.card_definitions[card_id]
-		if !(str(card.get("faction_code", "")) in aspects):
+		if definition.has("aspects") and !(str(card.get("faction_code", "")) in aspects):
 			continue
-		if !limits.has(str(card.get("type_code", ""))):
+		if !get_launch_pick_key(state, card_id):
 			continue
 		var title = _card_title(card_id)
 		if !title or titles.has(title) or in_deck.has(title) or card_id in banned:
@@ -177,9 +275,9 @@ static func _card_title(card_id: String) -> String:
 	var card = cfc.card_definitions.get(card_id, {})
 	return str(card.get("Name", card.get("name", "")))
 
-#how many cards of a type a player may pick
-static func get_launch_pick_limit(state, type_code: String) -> int:
-	return int(CampaignData.get_launch_picks(state.campaign_id).get("limits", {}).get(type_code, 0))
+#how many cards of a limits key a player may pick
+static func get_launch_pick_limit(state, key: String) -> int:
+	return int(get_launch_pick_limits(state).get(key, 0))
 
 #cards no deck may use in this campaign any more
 static func get_banned_cards(state) -> Array:

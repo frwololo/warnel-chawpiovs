@@ -2,6 +2,61 @@
 	"code": "aos",
 	"name": "Agents of S.H.I.E.L.D.",
 	"box": "aos",
+	"scenario_overrides": {
+		"grid_setup_overrides": {
+			"villain_misc": {
+				"x": 1450,
+				"columns": 2
+			}
+		}
+	},
+	"launch_picks": {
+		"log_key": "evidence_picks",
+		"title": "Evidence setup",
+		"text": "Evidence gained ([evidence_gained:shortname]): each player may add 1 secret counter to a Board Member environment to add a [limits_from] card to their deck, for this scenario. Two players can't choose the same card.",
+		"limits_from": {
+			"log_key": "evidence_gained",
+			"cards": {
+				"50185": "protection ally",
+				"50186": "justice ally",
+				"50187": "aggression ally",
+				"50188": "protection upgrade",
+				"50189": "justice upgrade",
+				"50190": "aggression upgrade",
+				"50191": "protection support",
+				"50192": "justice support",
+				"50193": "aggression support"
+			}
+		},
+		"unique": true,
+		"keep_deck_titles": true,
+		"cost": {
+			"text": "The Board Member environment the secret counter is added to",
+			"options": [
+				{
+					"text": "Chief Medical Officer ({value} secrets)",
+					"value_key": "secrets_cmo",
+					"below": 4,
+					"below_expert": 3,
+					"log_key": "evidence_cost_cmo"
+				},
+				{
+					"text": "Chief Surveillance Officer ({value} secrets)",
+					"value_key": "secrets_cso",
+					"below": 4,
+					"below_expert": 3,
+					"log_key": "evidence_cost_cso"
+				},
+				{
+					"text": "Chief Tactical Officer ({value} secrets)",
+					"value_key": "secrets_cto",
+					"below": 4,
+					"below_expert": 3,
+					"log_key": "evidence_cost_cto"
+				}
+			]
+		}
+	},
 	"prohibited_cards": [],
 	"prohibited_modular_sets": [],
 	"_macros": {
@@ -79,6 +134,51 @@
 				"summary": "{value:secrets_cto} secret counters on Chief Tactical Officer (it flips at 4, 3 in expert mode)"
 			},
 			{
+				"name": "mod_tokens",
+				"subject": "boardseek",
+				"filter_state_seek": [
+					{
+						"filter_properties": {
+							"Name": "Chief Medical Officer"
+						}
+					}
+				],
+				"token_name": "secret",
+				"modification": {
+					"campaign_value": "evidence_cost_cmo"
+				}
+			},
+			{
+				"name": "mod_tokens",
+				"subject": "boardseek",
+				"filter_state_seek": [
+					{
+						"filter_properties": {
+							"Name": "Chief Surveillance Officer"
+						}
+					}
+				],
+				"token_name": "secret",
+				"modification": {
+					"campaign_value": "evidence_cost_cso"
+				}
+			},
+			{
+				"name": "mod_tokens",
+				"subject": "boardseek",
+				"filter_state_seek": [
+					{
+						"filter_properties": {
+							"Name": "Chief Tactical Officer"
+						}
+					}
+				],
+				"token_name": "secret",
+				"modification": {
+					"campaign_value": "evidence_cost_cto"
+				}
+			},
+			{
 				"name": "campaign_load_cards",
 				"cards": [
 					"50184a",
@@ -91,6 +191,24 @@
 			{
 				"name": "shuffle_container",
 				"dest_container": "deck_villain"
+			},
+			{
+				"name": "campaign_set_aside",
+				"cards": "evidence_gained"
+			},
+			{
+				"name": "move_card_to_board",
+				"subject": "tutor",
+				"subject_count": "all",
+				"src_container": "set_aside",
+				"filter_state_tutor": [
+					{
+						"filter_properties": {
+							"card_set_code": "executive_board_evidence"
+						}
+					}
+				],
+				"summary": "The evidence gained so far is put into play"
 			}
 		],
 		"aos_board_victory": [
@@ -203,6 +321,33 @@
 			"type": "cards",
 			"label": "S.H.I.E.L.D. envelope",
 			"hidden": true
+		},
+		"evidence_picks": {
+			"scope": "player",
+			"type": "cards",
+			"label": "Cards added to the deck with the evidence, for this scenario",
+			"hidden": true
+		},
+		"evidence_cost_cmo": {
+			"scope": "group",
+			"type": "counter",
+			"label": "Secret counters added to Chief Medical Officer with the evidence, this scenario",
+			"default": 0,
+			"hidden": true
+		},
+		"evidence_cost_cso": {
+			"scope": "group",
+			"type": "counter",
+			"label": "Secret counters added to Chief Surveillance Officer with the evidence, this scenario",
+			"default": 0,
+			"hidden": true
+		},
+		"evidence_cost_cto": {
+			"scope": "group",
+			"type": "counter",
+			"label": "Secret counters added to Chief Tactical Officer with the evidence, this scenario",
+			"default": 0,
+			"hidden": true
 		}
 	},
 	"map": {
@@ -235,9 +380,6 @@
 			"scheme_id": "50067",
 			"set_code": "black_widow_villain",
 			"setup": [
-				{
-					"aos_board_setup": {}
-				},
 				{
 					"name": "campaign_set_aside",
 					"cards": [
@@ -272,6 +414,9 @@
 						}
 					],
 					"summary": "Prepare the evidence: 1 means, 1 motive and 1 opportunity at random in the A.I.M. envelope, the 6 others in the S.H.I.E.L.D. envelope"
+				},
+				{
+					"aos_board_setup": {}
 				}
 			],
 			"victory": [
@@ -306,6 +451,9 @@
 			"name": "Batroc",
 			"scheme_id": "50087",
 			"set_code": "batroc",
+			"launch_picks": {
+				"condition": {}
+			},
 			"setup": [
 				{
 					"aos_board_setup": {}
@@ -321,6 +469,9 @@
 			"name": "M.O.D.O.K.",
 			"scheme_id": "50104",
 			"set_code": "m.o.d.o.k.",
+			"launch_picks": {
+				"condition": {}
+			},
 			"setup": [
 				{
 					"aos_board_setup": {}
@@ -336,6 +487,9 @@
 			"name": "Thunderbolts",
 			"scheme_id": "50130",
 			"set_code": "thunderbolts",
+			"launch_picks": {
+				"condition": {}
+			},
 			"setup": [
 				{
 					"aos_board_setup": {}

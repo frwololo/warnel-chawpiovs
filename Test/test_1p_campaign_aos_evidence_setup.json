@@ -1,0 +1,143 @@
+{
+	"_comments": "Campaign (Agents of S.H.I.E.L.D.) setup of Batroc with Money gained: the player picked Armored Vest (a Protection upgrade) from their collection when the scenario was launched, paid with 1 secret counter on Chief Medical Officer (2 + 1). Money's Setup ability: they add 1 threat to the main scheme to search their deck for a Protection upgrade (Armored Vest) and add it to their hand",
+	"init_campaign": {
+		"campaign_id": "aos",
+		"current_node": "batroc",
+		"group": {
+			"secrets_cmo": 2,
+			"secrets_cso": 2,
+			"secrets_cto": 2,
+			"evidence_gained": [
+				"50188"
+			],
+			"evidence_cost_cmo": 1
+		},
+		"players": [
+			{
+				"hero_id": "She-Hulk",
+				"values": {
+					"evidence_picks": [
+						"01081"
+					]
+				}
+			}
+		]
+	},
+	"init": {
+		"phase": "GAME_NOT_STARTED",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "She-Hulk"
+				}
+			}
+		]
+	},
+	"actions": [
+		{
+			"type": "other",
+			"value": "wait_a_lot"
+		},
+		{
+			"type": "choose",
+			"value": "Add 1 threat to search your deck for a Protection upgrade"
+		},
+		{
+			"type": "select",
+			"value": [
+				"Armored Vest"
+			]
+		},
+		{
+			"type": "other",
+			"value": "wait_a_bit"
+		},
+		{
+			"type": "select",
+			"value": "cancel",
+			"_comments": "No mulligan"
+		},
+		{
+			"type": "other",
+			"value": "wait_a_bit"
+		}
+	],
+	"additional_checks": [
+		{
+			"func_name": "count_tokens==3",
+			"func_params": {
+				"subject": "boardseek",
+				"filter_state_seek": [
+					{
+						"filter_properties": {
+							"Name": "Chief Medical Officer"
+						}
+					}
+				],
+				"token_name": "secret"
+			}
+		},
+		{
+			"func_name": "count_tokens==2",
+			"func_params": {
+				"subject": "boardseek",
+				"filter_state_seek": [
+					{
+						"filter_properties": {
+							"Name": "Chief Surveillance Officer"
+						}
+					}
+				],
+				"token_name": "secret"
+			}
+		},
+		{
+			"func_name": "count_cards==1",
+			"func_params": {
+				"subject": "boardseek",
+				"subject_count": "all",
+				"filter_state_seek": [
+					{
+						"filter_properties": {
+							"Name": "Money"
+						}
+					}
+				]
+			}
+		},
+		{
+			"func_name": "count_cards==1",
+			"func_params": {
+				"subject": "tutor",
+				"subject_count": "all",
+				"src_container": "hand1",
+				"filter_state_tutor": [
+					{
+						"filter_properties": {
+							"Name": "Armored Vest"
+						}
+					}
+				]
+			}
+		},
+		{
+			"func_name": "count_cards==0",
+			"func_params": {
+				"subject": "tutor",
+				"subject_count": "all",
+				"src_container": "deck1",
+				"filter_state_tutor": [
+					{
+						"filter_properties": {
+							"Name": "Armored Vest"
+						}
+					}
+				]
+			}
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"board": {}
+	}
+}

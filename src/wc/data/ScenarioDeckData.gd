@@ -565,6 +565,9 @@ func _add_campaign_setup():
 	if typeof(info) != TYPE_DICTIONARY or !info:
 		return
 	var campaign_data = load("res://src/wc/campaign/CampaignData.gd")
+	var overrides = campaign_data.get_scenario_overrides(str(info.get("id", "")), str(info.get("node", "")))
+	for key in overrides:
+		scenario_data[key] = overrides[key]
 	var tasks = campaign_data.get_node_script(str(info.get("id", "")), str(info.get("node", "")), "setup", bool(info.get("expert_campaign", false)))
 	#"if" tasks on the campaign log, one task per player... (the same on
 	#every client: they all have the campaign, GameData.receive_campaign)

@@ -137,6 +137,19 @@ static func get_node_scenario(code, node_id) -> Dictionary:
 	var result = scenarios.get(node_id, {})
 	return result if typeof(result) == TYPE_DICTIONARY else {}
 
+#keys of the scenario's _scenarios.json entry replaced in a campaign game:
+#the campaign's "scenario_overrides" (all its scenarios), then the node's
+#(Agents of S.H.I.E.L.D.: "grid_setup_overrides", 2 columns for
+#villain_misc and its Board Members)
+static func get_scenario_overrides(code, node_id) -> Dictionary:
+	var result = {}
+	for source in [get_campaign(code), get_node_scenario(code, node_id)]:
+		var overrides = source.get("scenario_overrides", {})
+		if typeof(overrides) == TYPE_DICTIONARY:
+			for key in overrides:
+				result[key] = overrides[key]
+	return result
+
 #the scheme id of a node's scenario, as the scenarios know it ("04061a")
 static func get_node_scheme_id(code, node_id) -> String:
 	var scheme_id = str(get_node_scenario(code, node_id).get("scheme_id", ""))

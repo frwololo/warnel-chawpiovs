@@ -526,8 +526,16 @@ static func mission_area_allows(card, card_scripts, type, owner_card) -> bool:
 		return true
 	if card == owner_card:
 		return true
+	if !is_instance_valid(owner_card):
+		return false
+		
+	#If the card is attached to a card in mission area, its effects apply(upgrades can be attached)	
+	if owner_card.current_host_card == card:
+		return true
 	if card_scripts.get("name", "") == "attach_to_card" and owner_card.is_card_type("upgrade"):
 		return true
+	
+	#cards that directly target the mission area are ok	
 	return to_json(card_scripts).find("mission") != -1
 
 # Check if the card is a valid subject or trigger, according to its state.

@@ -3,7 +3,10 @@
 # One row per hero: its name and role, then a search field and the cards:
 # the ones picked, then those whose name has the text searched
 # (CampaignSteps.get_launch_pick_pool). Picking more cards of a type than
-# the campaign allows ("limits") drops the oldest pick of that type.
+# the campaign allows ("limits") drops the oldest pick of that type. With
+# "unique", a card picked by a player isn't shown to the others. With a
+# "cost", each pick shows what pays it (Agents of S.H.I.E.L.D.: the Board
+# Member a secret counter is added to).
 extends ConfirmationDialog
 
 signal picks_made(values)
@@ -18,6 +21,8 @@ export var search_placeholder := "Search a card by name"
 #a player with no card to pick (no role)
 export var nothing_to_pick_text := "No card to pick"
 export var start_button_text := "Start"
+#one per limits key ("protection upgrade"), shown above a player's cards
+export var status_format := "{key}: {count}/{limit}"
 #the cards shown at most per player (picks included)
 export var search_max_shown := 8
 export var card_height := 150.0
@@ -36,6 +41,10 @@ var _picks := {}
 var _card_rows := {}
 #{player index: LineEdit}
 var _search := {}
+#{player index: Label}: what each player picked of each type, out of how many
+var _status := {}
+#{player index: {card id: cost option index}}: how each pick is paid
+var _paid := {}
 
 func _ready():
 	connect("confirmed", self, "_on_confirmed")
@@ -46,7 +55,9 @@ func _ready():
 func setup(state, heroes: Array, choices: Array):
 	_state = state
 	var definition = CampaignData.get_launch_picks(state.campaign_id)
-	intro.text = str(definition.get("text", ""))
+	if definition.has("title"):
+		window_title = str(definition["title"])
+	intro.text = CampaignSteps.launch_picks_text(state)
 	intro.visible = !intro.text.empty()
 	var choice_key = str(definition.get("aspects", {}).get("choice", ""))
 	var choice_definition = CampaignData.get_log_schema(state.campaign_id).get(choice_key, {})
@@ -56,6 +67,8 @@ func setup(state, heroes: Array, choices: Array):
 	_picks = {}
 	_card_rows = {}
 	_search = {}
+	_status = {}
+	_paid = {}
 	for i in heroes.size():
 		var choice = choices[i] if i < choices.size() else ""
 		var slots = heroes[i].get("deck_data", {}).get("slots", {})
@@ -65,6 +78,7 @@ func setup(state, heroes: Array, choices: Array):
 		var player_index = i if state.has_players() else -1
 		_pools[i] = CampaignSteps.get_launch_pick_pool(state, choice, slots, player_index)
 		_picks[i] = []
+		_paid[i] = {}
 		var row = HBoxContainer.new()
 		row.add_constant_override("separation", 20)
 		var name_label = Label.new()
@@ -77,6 +91,9 @@ func setup(state, heroes: Array, choices: Array):
 		var column = VBoxContainer.new()
 		column.size_flags_horizontal = SIZE_EXPAND_FILL
 		if _pools[i]:
+			var status = Label.new()
+			column.add_child(status)
+			_status[i] = status
 			var search = LineEdit.new()
 			search.placeholder_text = search_placeholder
 			search.rect_min_size.x = search_min_width
@@ -95,6 +112,24 @@ func setup(state, heroes: Array, choices: Array):
 			column.add_child(nothing)
 		row.add_child(column)
 		rows.add_child(row)
+	#the status of each player's picks
+	_show_all_cards()
+
+#the cost option index of each pick, all players
+func get_paid() -> Array:
+	var result = []
+	for i in _paid:
+		result += _paid[i].values()
+	return result
+
+#the cards picked by the other players ("unique")
+func _picked_by_others(player_index: int) -> Array:
+	var result = []
+	if CampaignData.get_launch_picks(_state.campaign_id).get("unique", false):
+		for i in _picks:
+			if i != player_index:
+				result += _picks[i]
+	return result
 
 #{player index: [card ids]}
 func get_values() -> Dictionary:
@@ -112,14 +147,24 @@ func _show_cards(player_index: int):
 		return
 	var shown = _picks[player_index].duplicate()
 	var text = _search[player_index].text.strip_edges().to_lower()
+	var excluded = _picked_by_others(player_index)
 	if text:
 		for card_id in _pools[player_index]:
 			if shown.size() >= search_max_shown:
 				break
-			if card_id in shown:
+			if card_id in shown or card_id in excluded:
 				continue
 			if text in cfc.get_card_name_by_id(card_id).to_lower():
 				shown.append(card_id)
+	var lines = []
+	var limits = CampaignSteps.get_launch_pick_limits(_state)
+	for key in limits:
+		var count = 0
+		for picked in _picks[player_index]:
+			if CampaignSteps.get_launch_pick_key(_state, picked) == key:
+				count += 1
+		lines.append(status_format.format({"key": key.capitalize(), "count": count, "limit": limits[key]}))
+	_status[player_index].text = PoolStringArray(lines).join("   ")
 	var cards: HBoxContainer = _card_rows[player_index]
 	for child in cards.get_children():
 		child.queue_free()
@@ -129,26 +174,74 @@ func _show_cards(player_index: int):
 		button.set_card_height(card_height)
 		button.pressed = card_id in _picks[player_index]
 		button.connect("toggled", self, "_on_card_toggled", [player_index, card_id])
-		cards.add_child(button)
+		if !_paid[player_index].has(card_id):
+			cards.add_child(button)
+			continue
+		var column = VBoxContainer.new()
+		column.add_child(button)
+		column.add_child(_cost_button(player_index, card_id))
+		cards.add_child(column)
+
+#the options paying a pick: their value once the other picks are paid,
+#the ones that can't pay it disabled
+func _cost_button(player_index: int, card_id: String) -> OptionButton:
+	var cost = CampaignData.get_launch_picks(_state.campaign_id).get("cost", {})
+	var options = CampaignSteps.get_launch_pick_cost_options(_state)
+	var chosen = _paid[player_index][card_id]
+	var others = get_paid()
+	others.erase(chosen)
+	var button = OptionButton.new()
+	button.hint_tooltip = str(cost.get("text", ""))
+	for index in options.size():
+		var value = CampaignSteps.get_launch_pick_cost_value(_state, index, others)
+		button.add_item(str(options[index].get("text", "")).format({"value": value}), index)
+		button.set_item_disabled(index, !CampaignSteps.launch_pick_cost_allowed(_state, index, others))
+	button.select(chosen)
+	button.connect("item_selected", self, "_on_cost_selected", [player_index, card_id])
+	return button
+
+func _on_cost_selected(index: int, player_index: int, card_id: String):
+	_paid[player_index][card_id] = index
+	call_deferred("_show_all_cards")
+
+func _show_all_cards():
+	for i in _card_rows:
+		_show_cards(i)
+
+#the first option that can pay one more pick, -1 when none
+func _first_cost_option() -> int:
+	var paid = get_paid()
+	for index in CampaignSteps.get_launch_pick_cost_options(_state).size():
+		if CampaignSteps.launch_pick_cost_allowed(_state, index, paid):
+			return index
+	return -1
 
 func _on_card_toggled(pressed: bool, player_index: int, card_id: String):
 	var picks: Array = _picks[player_index]
-	if pressed:
-		if !(card_id in picks):
-			picks.append(card_id)
+	var paid: Dictionary = _paid[player_index]
+	if pressed and !(card_id in picks):
 		#over the limit of its type: the oldest pick of that type goes
-		var type_code = str(cfc.card_definitions.get(card_id, {}).get("type_code", ""))
-		var limit = CampaignSteps.get_launch_pick_limit(_state, type_code)
+		var key = CampaignSteps.get_launch_pick_key(_state, card_id)
 		var same_type = []
 		for picked in picks:
-			if str(cfc.card_definitions.get(picked, {}).get("type_code", "")) == type_code:
+			if CampaignSteps.get_launch_pick_key(_state, picked) == key:
 				same_type.append(picked)
-		while same_type.size() > limit:
-			picks.erase(same_type.pop_front())
-	else:
+		while same_type and same_type.size() >= CampaignSteps.get_launch_pick_limit(_state, key):
+			var dropped = same_type.pop_front()
+			picks.erase(dropped)
+			paid.erase(dropped)
+		#a cost no option can pay any more: not picked
+		var option = _first_cost_option() if CampaignSteps.get_launch_pick_cost_options(_state) else -2
+		if option != -1:
+			picks.append(card_id)
+			if option >= 0:
+				paid[card_id] = option
+	elif !pressed:
 		picks.erase(card_id)
-	#not while the button that was clicked handles its signal
-	call_deferred("_show_cards", player_index)
+		paid.erase(card_id)
+	#not while the button that was clicked handles its signal (the other
+	#rows too: unique picks, the costs' values)
+	call_deferred("_show_all_cards")
 
 func _on_confirmed():
 	emit_signal("picks_made", get_values())

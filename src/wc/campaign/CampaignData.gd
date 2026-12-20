@@ -129,6 +129,25 @@ static func get_next_node(code, node_id) -> String:
 static func is_final_node(code, node_id) -> bool:
 	return bool(get_map_node(code, node_id).get("final", false))
 
+#"layout": "free": the group chooses the next scenario on the campaign screen
+#(Fear No Evil: any scenario not completed or failed, the final one once all
+#the others are). "linear" (default): each node's "next"
+static func is_free_layout(code) -> bool:
+	return str(get_map(code).get("layout", "linear")) == "free"
+
+#the map's "progression" (Fear No Evil): before each choice of scenario,
+#"draw" scenarios not resolved (not completed, failed or final) at random
+#progress once (twice when only one is left), failed after "fail_at"
+static func get_progression(code) -> Dictionary:
+	var result = get_map(code).get("progression", {})
+	return result if typeof(result) == TYPE_DICTIONARY else {}
+
+#the map's "unique_villains" (Fear No Evil): a scenario offering a choice of
+#villains (_scenarios.json "villains") gets one at random when it is first
+#launched, not one an other scenario of the campaign got, and keeps it
+static func has_unique_villains(code) -> bool:
+	return bool(get_map(code).get("unique_villains", false))
+
 #the scenario of a map node: {"scheme_id", "setup", "victory", "defeat", ...}
 static func get_node_scenario(code, node_id) -> Dictionary:
 	var scenarios = get_campaign(code).get("scenarios", {})

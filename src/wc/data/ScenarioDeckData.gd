@@ -770,7 +770,15 @@ func get_scenario_option(key):
 	return scenario_options.get(key, 0)
 
 func get_description():
-	var description = get_value("description")
+	return get_scheme_description(scheme_card_id, get_value("description"))
+
+#a scenario's description: its "description" (_scenarios.json), else the
+#flavor text of its main scheme's sides (the campaign screen shows it too)
+static func get_scheme_description(scheme_card_id, description = null):
+	if description == null:
+		if !primitives:
+			_load_card_scenarios()
+		description = primitives.get(str(scheme_card_id), {}).get("description", "")
 	if !description:
 		description = []
 		var a_side_code = _get_corrected_scheme_card_id(scheme_card_id)

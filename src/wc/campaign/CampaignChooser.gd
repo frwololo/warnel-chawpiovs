@@ -264,6 +264,14 @@ func _start_campaign():
 			state.apply({"op": "set", "key": key, "value": true})
 	state.save()
 	gameData.campaign = state
+	#"free" layout (Fear No Evil): the group chooses the first scenario on
+	#the campaign screen
+	if CampaignData.is_free_layout(code):
+		if gameData.is_multiplayer_game:
+			gameData.campaign_change_scene(CFConst.PATH_CUSTOM + "campaign/CampaignMenu.tscn")
+		else:
+			get_tree().change_scene(CFConst.PATH_CUSTOM + "campaign/CampaignMenu.tscn")
+		return
 	var launch = {
 		"id": code,
 		"node": state.current_node,

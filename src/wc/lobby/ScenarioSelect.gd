@@ -10,6 +10,9 @@ var scenario_id
 var is_beta = false
 var _options:= []
 var villain_id
+#the villain shown, for a scenario offering a choice of them ("": the first;
+#a campaign scenario's linked villain: Fear No Evil)
+var villain_key := ""
 var _rotation = 0
 var grayscale_tex = null
 var color_tex = null
@@ -159,7 +162,7 @@ func reload_texture():
 func attempt_load_texture():
 	if the_picture and !the_picture.texture_normal:
 		var display_name = tr(ScenarioDeckData.get_scenario_display_name(scenario_id))
-		var villain = ScenarioDeckData.get_first_villain_from_scheme(scenario_id)
+		var villain = ScenarioDeckData.get_first_villain_from_scheme(scenario_id, false, villain_key)
 		var picture_card_id = scenario_id
 		var texture
 		if (villain):
@@ -306,7 +309,7 @@ func grab_focus():
 
 func load_scenario(_scenario_id) -> bool:
 	scenario_id = _scenario_id
-	var villain = ScenarioDeckData.get_first_villain_from_scheme(scenario_id)
+	var villain = ScenarioDeckData.get_first_villain_from_scheme(scenario_id, false, villain_key)
 	if (!villain):
 		cfc.LOG("no villain defined for scenario id:" + _scenario_id)
 		return false

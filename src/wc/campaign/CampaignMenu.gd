@@ -42,6 +42,11 @@ onready var step_panel: Control = get_node("%StepPanel")
 onready var play_button: Button = get_node("%Play")
 onready var abandon_button: Button = get_node("%Abandon")
 
+const NODE_ROW_SCENE = preload("res://src/wc/campaign/CampaignNodeRow.tscn")
+const TOOLTIP_SCENE = preload("res://src/wc/campaign/CampaignTooltip.tscn")
+#a scenario's description while its title is hovered
+var _tooltip = null
+
 
 #the screen's sizes as the scene has them (see _set_step_layout)
 var _left_column_min_width := 0.0
@@ -49,6 +54,8 @@ var _log_min_height := 0.0
 var _log_size_flags := 0
 
 func _ready():
+	_tooltip = TOOLTIP_SCENE.instance()
+	add_child(_tooltip)
 	_left_column_min_width = get_node("%LeftColumn").rect_min_size.x
 	_log_min_height = log_label.rect_min_size.y
 	_log_size_flags = get_node("%LogRow").size_flags_vertical
@@ -111,6 +118,8 @@ func _human_players() -> int:
 	return int(max(1, gameData.network_players.size()))
 
 func refresh():
+	if _tooltip:
+		_tooltip.hide_text()
 	_clear(nodes_container)
 	_clear(get_node("%HealPanel"))
 	_clear(side_panels)
@@ -172,19 +181,15 @@ func _show_campaign():
 			subtitle_label.text = "Next: " + CampaignData.get_node_name(code, state.current_node)
 	var index = 1
 	for node_id in CampaignData.get_ordered_nodes(code):
-		var label = Label.new()
-		var text = str(index) + ". " + CampaignData.get_node_name(code, node_id)
-		var attempts = state.get_node_attempts(node_id)
-		if state.get_node_status(node_id) == CampaignState.STATUS_COMPLETED:
-			text = "[done] " + text
-		elif node_id == state.current_node and !state.is_over():
-			text = "> " + text
-			label.add_color_override("font_color", GameSummaryScreen.VICTORY_COLOR)
-		if attempts:
-			text += "  (" + str(attempts) + (" games" if attempts > 1 else " game") + ")"
-		label.text = text
-		nodes_container.add_child(label)
+		var row = NODE_ROW_SCENE.instance()
+		nodes_container.add_child(row)
+		row.show_node(state, node_id, index)
+		row.connect("chosen", self, "_on_node_chosen")
+		row.connect("hovered", self, "_on_node_hovered")
+		row.connect("unhovered", self, "_on_node_unhovered")
 		index += 1
+	if CampaignData.is_free_layout(code) and state.phase == CampaignState.PHASE_MAP and !state.is_over():
+		get_node("%NodesTitle").text = "SCENARIOS (click one to play it next)"
 	log_label.bbcode_text = _log_text(state)
 	_show_side_panels(state)
 
@@ -233,6 +238,31 @@ static func _value_text(definition: Dictionary, value) -> String:
 
 #the log entries with a panel of their own (PANEL_SCENES): group entries,
 #then each player's
+#"free" layout (Fear No Evil): the group picks the next scenario. Host only
+#(the campaign is the host's), shared like any change
+func _on_node_chosen(node_id: String):
+	if _is_client() or !gameData.campaign:
+		return
+	if gameData.campaign.choose_node(node_id):
+		_campaign_changed()
+
+#the hovered scenario's description, next to the mouse
+func _on_node_hovered(node_id: String):
+	var state = gameData.campaign
+	if !state:
+		return
+	var scheme_id = CampaignData.get_node_scheme_id(state.campaign_id, node_id)
+	var text = ScenarioDeckData.get_scheme_description(scheme_id) if scheme_id else ""
+	var villain = state.get_node_villain(node_id)
+	if villain:
+		text = "Villain: " + villain + ("\n\n" + text if text else "")
+	if text:
+		text = "[b]" + CampaignData.get_node_name(state.campaign_id, node_id) + "[/b]\n\n" + cfc.convert_to_bbcode(text)
+	_tooltip.show_text(text)
+
+func _on_node_unhovered(_node_id: String):
+	_tooltip.hide_text()
+
 func _show_side_panels(state):
 	var schema = CampaignData.get_log_schema(state.campaign_id)
 	for key in schema:
@@ -335,7 +365,8 @@ func _show_heal(state):
 		label.autowrap = true
 		row.add_child(label)
 		var button = Button.new()
-		button.text = "HEAL TO FULL"
+		#"button_label": the heal isn't to full (Fear No Evil: REC)
+		button.text = str(CampaignData.get_expert(state.campaign_id).get("heal", {}).get("button_label", "HEAL TO FULL"))
 		#healing may cost a currency (units)
 		var price = state.get_heal_price(i)
 		if price:
@@ -812,6 +843,12 @@ func _on_Play_pressed():
 	if !scheme_id:
 		subtitle_label.text = "This scenario could not be found"
 		return
+	#a campaign linking villains to its scenarios (Fear No Evil): the
+	#scenario's villain is drawn now, before the team selection shows it
+	var villain_choice = ScenarioDeckData.get_villain_choice(scheme_id)
+	if villain_choice:
+		CampaignSteps.link_villain(state, state.current_node, villain_choice.keys())
+		state.save()
 	var launch = {
 		"id": state.campaign_id,
 		"node": state.current_node,

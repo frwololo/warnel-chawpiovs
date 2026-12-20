@@ -25,6 +25,8 @@ const PHASE_LOST := "lost"
 
 const STATUS_OPEN := "open"
 const STATUS_COMPLETED := "completed"
+#a scenario that progressed too much (Fear No Evil): it can't be played
+const STATUS_FAILED := "failed"
 
 var campaign_id := ""
 var expert_campaign := false
@@ -56,6 +58,8 @@ static func new_campaign(code: String, expert := false, human_players := 1):
 	state._init_group()
 	for node_id in CampaignData.get_ordered_nodes(code):
 		state.nodes[node_id] = {"status": STATUS_OPEN, "attempts": 0}
+	#Fear No Evil: scenarios progress before the first choice too
+	state.run_progression()
 	return state
 
 func get_name() -> String:
@@ -423,8 +427,12 @@ func get_heal_price(player_index: int) -> Dictionary:
 		return {}
 	return {"currency": str(heal["currency"]), "price": int(heal.get("price", 1))}
 
-#the player can pay for healing
+#the player can pay for healing ("once": one heal per scenario, Fear No
+#Evil)
 func can_heal(player_index: int) -> bool:
+	var heal = CampaignData.get_expert(campaign_id).get("heal", {})
+	if heal.get("once", false) and get_heal_owed(player_index) > 0:
+		return false
 	var price = get_heal_price(player_index)
 	if !price:
 		return true
@@ -449,7 +457,19 @@ func heal_player(player_index: int) -> String:
 	if choices:
 		card_id = choices[randi() % choices.size()]
 		add_campaign_card(player_index, card_id)
-	players[player_index]["hit_points"] = -1
+	#"recover": heals as much as the hero's REC (Fear No Evil: "deal
+	#yourself a facedown encounter card to heal damage equal to your REC"),
+	#from 0 for a defeated hero
+	if CampaignData.get_expert(campaign_id).get("heal", {}).get("recover", false):
+		var base = get_base_hit_points(player_index)
+		var left = 0 if is_defeated(player_index) else get_hit_points(player_index)
+		if left < 0:
+			left = base
+		var hero = cfc.get_card_by_id(players[player_index]["hero_id"])
+		var recover = int(hero.get("recover", 0)) if hero else 0
+		players[player_index]["hit_points"] = -1 if left + recover >= base else left + recover
+	else:
+		players[player_index]["hit_points"] = -1
 	players[player_index]["defeated_last"] = false
 	return card_id
 
@@ -471,6 +491,12 @@ func get_value(key: String, player_index := -1):
 		return get_heal_acceleration(player_index)
 	if key == HEAL_OWED:
 		return get_heal_owed(player_index)
+	#the map's nodes (Fear No Evil): "progress:<node>" its marks,
+	#"completed"/"failed": how many nodes are
+	if key.begins_with("progress:"):
+		return get_node_progress(key.substr(9))
+	if key in [STATUS_COMPLETED, STATUS_FAILED]:
+		return count_nodes(key)
 	if definition.get("scope", "group") == "player":
 		if !players:
 			return _default_value(definition)
@@ -587,6 +613,115 @@ func get_node_status(node_id: String) -> String:
 func get_node_attempts(node_id: String) -> int:
 	return int(nodes.get(node_id, {}).get("attempts", 0))
 
+#a node completed or failed
+func is_node_resolved(node_id: String) -> bool:
+	return get_node_status(node_id) in [STATUS_COMPLETED, STATUS_FAILED]
+
+func count_nodes(status: String) -> int:
+	var result = 0
+	for node_id in nodes:
+		if get_node_status(node_id) == status:
+			result += 1
+	return result
+
+func _set_node_value(node_id: String, key: String, value):
+	if !nodes.has(node_id):
+		nodes[node_id] = {"status": STATUS_OPEN, "attempts": 0}
+	nodes[node_id][key] = value
+
+#
+# Fear No Evil: scenarios progress (marks in the log, failed after
+# "fail_at"), the group chooses the next one, each gets its own villain
+#
+
+func get_node_progress(node_id: String) -> int:
+	return int(nodes.get(node_id, {}).get("progress", 0))
+
+func get_fail_at() -> int:
+	return int(CampaignData.get_progression(campaign_id).get("fail_at", 3))
+
+#marks a node's progress, failed once it reaches "fail_at"
+func progress_node(node_id: String, amount := 1):
+	if !node_id or is_node_resolved(node_id):
+		return
+	var progress = get_node_progress(node_id) + amount
+	_set_node_value(node_id, "progress", progress)
+	if progress >= get_fail_at():
+		_set_node_value(node_id, "status", STATUS_FAILED)
+
+func fail_node(node_id: String):
+	_set_node_value(node_id, "status", STATUS_FAILED)
+
+#the scenarios not resolved yet, but the final one
+func get_open_nodes() -> Array:
+	var result = []
+	for node_id in CampaignData.get_ordered_nodes(campaign_id):
+		if !is_node_resolved(node_id) and !CampaignData.is_final_node(campaign_id, node_id):
+			result.append(node_id)
+	return result
+
+#before each choice of scenario: "draw" open scenarios at random progress
+#(the only one left progresses "draw" times)
+func run_progression():
+	var progression = CampaignData.get_progression(campaign_id)
+	if !progression or is_over():
+		return
+	var open = get_open_nodes()
+	var draw = int(progression.get("draw", 2))
+	randomize()
+	if open.size() == 1:
+		progress_node(open[0], draw)
+	else:
+		for _i in min(draw, open.size()):
+			progress_node(open.pop_at(randi() % open.size()))
+	pick_current_node()
+
+#can the group choose this scenario as the next one ("free" layout)
+func can_choose_node(node_id: String) -> bool:
+	if !CampaignData.is_free_layout(campaign_id) or phase != PHASE_MAP:
+		return false
+	if !nodes.has(node_id) or is_node_resolved(node_id):
+		return false
+	if CampaignData.is_final_node(campaign_id, node_id):
+		return get_open_nodes().empty()
+	return true
+
+func choose_node(node_id: String) -> bool:
+	if !can_choose_node(node_id):
+		return false
+	current_node = node_id
+	return true
+
+#"free" layout: the current scenario is still one that can be chosen (the
+#one lost is kept, to be played again), else the first that can
+func pick_current_node():
+	if !CampaignData.is_free_layout(campaign_id) or is_over():
+		return
+	if current_node and !is_node_resolved(current_node) and (current_node in get_open_nodes() or get_open_nodes().empty()):
+		return
+	var open = get_open_nodes()
+	if open:
+		current_node = open[0]
+		return
+	for node_id in CampaignData.get_ordered_nodes(campaign_id):
+		if CampaignData.is_final_node(campaign_id, node_id) and !is_node_resolved(node_id):
+			current_node = node_id
+			return
+
+func get_node_villain(node_id: String) -> String:
+	return str(nodes.get(node_id, {}).get("villain", ""))
+
+func set_node_villain(node_id: String, villain_key: String):
+	_set_node_value(node_id, "villain", villain_key)
+
+#the villains the other scenarios got
+func get_used_villains(except_node := "") -> Array:
+	var result = []
+	for node_id in nodes:
+		if node_id != except_node and get_node_villain(node_id):
+			result.append(get_node_villain(node_id))
+	return result
+
 func is_over() -> bool:
 	return phase in [PHASE_WON, PHASE_LOST]
 
@@ -605,6 +740,7 @@ func record_result(node_id: String, result: String, log_file := ""):
 	var next_node = CampaignData.get_next_node(campaign_id, node_id)
 	if next_node:
 		current_node = next_node
+	pick_current_node()
 
 #a lost final scenario of an expert campaign
 func lose_campaign():
@@ -704,6 +840,10 @@ static func from_dict(data: Dictionary):
 				"status": str(node.get("status", STATUS_OPEN)),
 				"attempts": int(node.get("attempts", 0)),
 			}
+			if node.has("progress"):
+				state.nodes[node_id]["progress"] = int(node["progress"])
+			if node.get("villain", ""):
+				state.nodes[node_id]["villain"] = str(node["villain"])
 	for node_id in CampaignData.get_ordered_nodes(state.campaign_id):
 		if !state.nodes.has(node_id):
 			state.nodes[node_id] = {"status": STATUS_OPEN, "attempts": 0}

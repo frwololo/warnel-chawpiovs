@@ -380,6 +380,9 @@ func process_loading_pipelines():
 		if ordered_scenarios:
 			var scenario_id = ordered_scenarios.pop_front()
 			var new_scenario = scenarioSelect.instance()
+			#a campaign scenario with its villain (Fear No Evil)
+			if is_campaign_mode():
+				new_scenario.villain_key = CampaignSteps.get_linked_villain(gameData.campaign, str(_campaign_launch.get("node", "")))
 			var load_success = new_scenario.load_scenario(scenario_id)
 			if load_success:
 				new_scenario.name = "scenario_" + scenario_id
@@ -1016,6 +1019,7 @@ func load_scenario_options(_scenario_id):
 		
 		if option_data.get("name") == "villain_key":
 			option_menu.connect("item_selected", self, "_scenario_villain_changed", [option_menu])
+			_campaign_villain_option(option_menu)
 	
 	#reset expert_mode button
 	expert_mode.set_pressed(false)
@@ -1033,6 +1037,19 @@ func _update_villain_stats(villain_key) -> void:
 func _on_VillainStats_pressed():
 	if _stats_villain_id:
 		StatsScreen.open_over(self, "villain", _stats_villain_id)
+
+#a campaign linking villains to its scenarios (Fear No Evil): the villain is
+#the scenario's, or one at random when the game is launched (not one another
+#scenario got), not a choice
+func _campaign_villain_option(option_menu: OptionButton):
+	if !is_campaign_mode() or !CampaignData.has_unique_villains(gameData.campaign.campaign_id):
+		return
+	var linked = CampaignSteps.get_linked_villain(gameData.campaign, str(_campaign_launch.get("node", "")))
+	option_menu.clear()
+	option_menu.add_item(linked if linked else "Random")
+	option_menu.set_item_metadata(0, linked if linked else ScenarioDeckData.RANDOM_VILLAIN_KEY)
+	option_menu.disabled = true
+	display_scenario_picture(linked if linked else ScenarioDeckData.RANDOM_VILLAIN_KEY)
 
 func _scenario_villain_changed(index, option_button):
 	var villain_key = option_button.get_selected_metadata()
@@ -1612,6 +1629,9 @@ func _launch_server_game():
 		var option_button:OptionButton =  _scenario_options[key]
 		scenario_options[key] = option_button.get_selected_metadata()
 	if scenario_options.has("villain_key"):
+		#a campaign linking villains to its scenarios: the scenario's
+		if is_campaign_mode() and CampaignData.has_unique_villains(gameData.campaign.campaign_id):
+			scenario_options["villain_key"] = CampaignSteps.link_villain(gameData.campaign, str(_campaign_launch.get("node", "")), ScenarioDeckData.get_villain_choice(_scenario).keys())
 		scenario_options["villain_key"] = ScenarioDeckData.resolve_random_villain_key(_scenario, scenario_options["villain_key"])
 	if is_campaign_mode():
 		scenario_options["campaign"] = _campaign_start_game()

@@ -1,0 +1,24 @@
+[gd_scene load_steps=2 format=2]
+
+[ext_resource path="res://src/wc/campaign/CampaignNodeRow.gd" type="Script" id=1]
+
+[node name="CampaignNodeRow" type="HBoxContainer"]
+margin_right = 600.0
+margin_bottom = 24.0
+custom_constants/separation = 12
+script = ExtResource( 1 )
+
+[node name="NodeTitle" type="Button" parent="."]
+unique_name_in_owner = true
+margin_right = 540.0
+margin_bottom = 24.0
+size_flags_horizontal = 3
+flat = true
+align = 0
+
+[node name="ProgressBoxes" type="Control" parent="."]
+unique_name_in_owner = true
+margin_left = 552.0
+margin_right = 600.0
+margin_bottom = 24.0
+mouse_filter = 2

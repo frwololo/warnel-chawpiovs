@@ -1,0 +1,1045 @@
+{
+	"code": "fne",
+	"name": "Fear No Evil",
+	"box": "fne",
+	"prohibited_cards": [],
+	"prohibited_modular_sets": [],
+	"_macros": {
+		"fne_setup": [
+			{
+				"name": "if",
+				"condition": {
+					"campaign_node": "stop_the_presses",
+					"status": "completed"
+				},
+				"then": [
+					{
+						"name": "campaign_load_cards",
+						"cards": [
+							"60153",
+							"60154",
+							"60155",
+							"60156"
+						],
+						"except_key": "removed_cards",
+						"dest_container": "set_aside",
+						"summary": "The Daily Bugle supports not removed from the campaign are set aside (Stop the Presses! completed)"
+					}
+				]
+			},
+			{
+				"name": "if",
+				"condition": {
+					"campaign_node": "art_museum_heist",
+					"status": "completed"
+				},
+				"then": [
+					{
+						"name": "campaign_set_aside",
+						"cards": [
+							"60205a"
+						]
+					},
+					{
+						"name": "move_card_to_board",
+						"subject": "tutor",
+						"src_container": "set_aside",
+						"filter_state_tutor": [
+							{
+								"filter_properties": {
+									"code": "60205a"
+								}
+							}
+						],
+						"summary": "Art Museum Heist completed: its environment is in play"
+					}
+				]
+			},
+			{
+				"name": "if",
+				"condition": {
+					"campaign_node": "art_museum_heist",
+					"status": "failed"
+				},
+				"then": [
+					{
+						"name": "campaign_set_aside",
+						"cards": [
+							"60205a"
+						]
+					},
+					{
+						"name": "move_card_to_board",
+						"subject": "tutor",
+						"src_container": "set_aside",
+						"filter_state_tutor": [
+							{
+								"filter_properties": {
+									"code": "60205a"
+								}
+							}
+						],
+						"summary": "Art Museum Heist failed: its environment is in play on its Failed side"
+					},
+					{
+						"name": "flip_doublesided_card",
+						"subject": "boardseek",
+						"filter_state_seek": [
+							{
+								"filter_properties": {
+									"code": "60205a"
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"name": "if",
+				"condition": {
+					"campaign_node": "the_getaway",
+					"status": "completed"
+				},
+				"then": [
+					{
+						"name": "campaign_set_aside",
+						"cards": [
+							"60206a"
+						]
+					},
+					{
+						"name": "move_card_to_board",
+						"subject": "tutor",
+						"src_container": "set_aside",
+						"filter_state_tutor": [
+							{
+								"filter_properties": {
+									"code": "60206a"
+								}
+							}
+						],
+						"summary": "The Getaway completed: its environment is in play"
+					}
+				]
+			},
+			{
+				"name": "if",
+				"condition": {
+					"campaign_node": "the_getaway",
+					"status": "failed"
+				},
+				"then": [
+					{
+						"name": "campaign_set_aside",
+						"cards": [
+							"60206a"
+						]
+					},
+					{
+						"name": "move_card_to_board",
+						"subject": "tutor",
+						"src_container": "set_aside",
+						"filter_state_tutor": [
+							{
+								"filter_properties": {
+									"code": "60206a"
+								}
+							}
+						],
+						"summary": "The Getaway failed: its environment is in play on its Failed side"
+					},
+					{
+						"name": "flip_doublesided_card",
+						"subject": "boardseek",
+						"filter_state_seek": [
+							{
+								"filter_properties": {
+									"code": "60206a"
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"name": "if",
+				"condition": {
+					"campaign_node": "protection_racket",
+					"status": "completed"
+				},
+				"then": [
+					{
+						"name": "campaign_set_aside",
+						"cards": [
+							"60207a"
+						]
+					},
+					{
+						"name": "move_card_to_board",
+						"subject": "tutor",
+						"src_container": "set_aside",
+						"filter_state_tutor": [
+							{
+								"filter_properties": {
+									"code": "60207a"
+								}
+							}
+						],
+						"summary": "Protection Racket completed: its environment is in play"
+					}
+				]
+			},
+			{
+				"name": "if",
+				"condition": {
+					"campaign_node": "protection_racket",
+					"status": "failed"
+				},
+				"then": [
+					{
+						"name": "campaign_set_aside",
+						"cards": [
+							"60207a"
+						]
+					},
+					{
+						"name": "move_card_to_board",
+						"subject": "tutor",
+						"src_container": "set_aside",
+						"filter_state_tutor": [
+							{
+								"filter_properties": {
+									"code": "60207a"
+								}
+							}
+						],
+						"summary": "Protection Racket failed: its environment is in play on its Failed side"
+					},
+					{
+						"name": "flip_doublesided_card",
+						"subject": "boardseek",
+						"filter_state_seek": [
+							{
+								"filter_properties": {
+									"code": "60207a"
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"name": "if",
+				"condition": {
+					"campaign_node": "the_raft_breakout",
+					"status": "completed"
+				},
+				"then": [
+					{
+						"name": "campaign_set_aside",
+						"cards": [
+							"60208a"
+						]
+					},
+					{
+						"name": "move_card_to_board",
+						"subject": "tutor",
+						"src_container": "set_aside",
+						"filter_state_tutor": [
+							{
+								"filter_properties": {
+									"code": "60208a"
+								}
+							}
+						],
+						"summary": "The Raft Breakout completed: its environment is in play"
+					}
+				]
+			},
+			{
+				"name": "if",
+				"condition": {
+					"campaign_node": "the_raft_breakout",
+					"status": "failed"
+				},
+				"then": [
+					{
+						"name": "campaign_set_aside",
+						"cards": [
+							"60208a"
+						]
+					},
+					{
+						"name": "move_card_to_board",
+						"subject": "tutor",
+						"src_container": "set_aside",
+						"filter_state_tutor": [
+							{
+								"filter_properties": {
+									"code": "60208a"
+								}
+							}
+						],
+						"summary": "The Raft Breakout failed: its environment is in play on its Failed side"
+					},
+					{
+						"name": "flip_doublesided_card",
+						"subject": "boardseek",
+						"filter_state_seek": [
+							{
+								"filter_properties": {
+									"code": "60208a"
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"name": "if",
+				"condition": {
+					"campaign_node": "stop_the_presses",
+					"status": "completed"
+				},
+				"then": [
+					{
+						"name": "campaign_set_aside",
+						"cards": [
+							"60209a"
+						]
+					},
+					{
+						"name": "move_card_to_board",
+						"subject": "tutor",
+						"src_container": "set_aside",
+						"filter_state_tutor": [
+							{
+								"filter_properties": {
+									"code": "60209a"
+								}
+							}
+						],
+						"summary": "Stop the Presses! completed: its environment is in play"
+					}
+				]
+			},
+			{
+				"name": "if",
+				"condition": {
+					"campaign_node": "stop_the_presses",
+					"status": "failed"
+				},
+				"then": [
+					{
+						"name": "campaign_set_aside",
+						"cards": [
+							"60209a"
+						]
+					},
+					{
+						"name": "move_card_to_board",
+						"subject": "tutor",
+						"src_container": "set_aside",
+						"filter_state_tutor": [
+							{
+								"filter_properties": {
+									"code": "60209a"
+								}
+							}
+						],
+						"summary": "Stop the Presses! failed: its environment is in play on its Failed side"
+					},
+					{
+						"name": "flip_doublesided_card",
+						"subject": "boardseek",
+						"filter_state_seek": [
+							{
+								"filter_properties": {
+									"code": "60209a"
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"name": "if",
+				"condition": {
+					"campaign_value": "trust_established",
+					"comparison": "ge",
+					"value": 1
+				},
+				"then": [
+					{
+						"name": "if",
+						"condition": {
+							"campaign_value": "mary_defeated",
+							"comparison": "le",
+							"value": 0
+						},
+						"then": [
+							{
+								"name": "campaign_set_aside",
+								"cards": [
+									"60210a"
+								]
+							},
+							{
+								"name": "move_card_to_board",
+								"subject": "tutor",
+								"src_container": "set_aside",
+								"filter_state_tutor": [
+									{
+										"filter_properties": {
+											"code": "60210a"
+										}
+									}
+								],
+								"grid_name": "allies1",
+								"summary": "Trust established: the Typhoid Mary ally is put into play under the first player's control"
+							}
+						]
+					}
+				]
+			}
+		],
+		"fne_expert_setup": [
+			{
+				"name": "for_each_player",
+				"as_player": true,
+				"condition": {
+					"campaign_value": "heal_owed",
+					"comparison": "ge",
+					"value": 1
+				},
+				"tasks": [
+					{
+						"name": "deal_encounter",
+						"subject": "my_hero",
+						"amount": 1,
+						"summary": "Expert campaign: {hero} healed before this scenario and is dealt 1 facedown encounter card"
+					}
+				]
+			}
+		],
+		"fne_victory": [
+			{
+				"name": "if",
+				"condition": {
+					"collect": {
+						"from": "cards",
+						"containers": [
+							"board"
+						],
+						"filter_properties": {
+							"code": "60112"
+						},
+						"tokens": {
+							"threat": {
+								"min": 2
+							}
+						},
+						"count": true
+					},
+					"comparison": "ge",
+					"value": 1
+				},
+				"then": [
+					{
+						"name": "campaign_log",
+						"op": "set",
+						"key": "trust_established",
+						"value": true
+					}
+				]
+			},
+			{
+				"name": "if",
+				"condition": {
+					"collect": {
+						"from": "cards",
+						"containers": [
+							"victory_display"
+						],
+						"filter_properties": {
+							"card_set_code": "fne_campaign"
+						},
+						"filter_properties2": {
+							"type_code": "ally"
+						},
+						"count": true
+					},
+					"comparison": "ge",
+					"value": 1
+				},
+				"then": [
+					{
+						"name": "campaign_log",
+						"op": "set",
+						"key": "mary_defeated",
+						"value": true
+					}
+				]
+			},
+			{
+				"name": "campaign_log",
+				"op": "add",
+				"key": "removed_cards",
+				"collect": {
+					"from": "cards",
+					"containers": [
+						"removed_from_game"
+					],
+					"filter_properties": {
+						"type_code": "ally"
+					},
+					"filter_properties2": {
+						"is_unique": true
+					}
+				}
+			},
+			{
+				"name": "campaign_log",
+				"op": "add",
+				"key": "removed_cards",
+				"collect": {
+					"from": "cards",
+					"containers": [
+						"removed_from_game"
+					],
+					"filter_properties": {
+						"type_code": "support"
+					},
+					"filter_properties2": {
+						"is_unique": true
+					}
+				}
+			}
+		],
+		"fne_expert_defeat": [
+			{
+				"name": "progress_node"
+			}
+		]
+	},
+	"log": {
+		"trust_established": {
+			"scope": "group",
+			"type": "flag",
+			"label": "Trust Established?",
+			"default": false
+		},
+		"mary_defeated": {
+			"scope": "group",
+			"type": "flag",
+			"label": "Mary Defeated?",
+			"default": false
+		},
+		"removed_cards": {
+			"scope": "group",
+			"type": "cards",
+			"label": "Allies/Supports removed from the campaign",
+			"banned": true
+		}
+	},
+	"map": {
+		"layout": "free",
+		"start": "art_museum_heist",
+		"unique_villains": true,
+		"progression": {
+			"draw": 2,
+			"fail_at": 3
+		},
+		"nodes": {
+			"art_museum_heist": {},
+			"the_getaway": {},
+			"protection_racket": {},
+			"the_raft_breakout": {},
+			"stop_the_presses": {},
+			"kingpin": {
+				"final": true
+			}
+		}
+	},
+	"expert": {
+		"heal": {
+			"recover": true,
+			"once": true,
+			"owed": 1,
+			"button_label": "HEAL (REC)",
+			"button_text": "1 FACEDOWN ENCOUNTER CARD AT SETUP",
+			"text": "Heal damage equal to your REC (from 0 for a defeated hero): at the next scenario's setup, you are dealt 1 facedown encounter card"
+		},
+		"lose_on_final_defeat": false
+	},
+	"scenarios": {
+		"art_museum_heist": {
+			"name": "Art Museum Heist",
+			"scheme_id": "60121",
+			"setup": [
+				{
+					"fne_setup": {}
+				},
+				{
+					"name": "if",
+					"condition": {
+						"campaign_value": "progress:art_museum_heist",
+						"comparison": "ge",
+						"value": 1
+					},
+					"then": [
+						{
+							"name": "if",
+							"condition": {
+								"expert_mode": true
+							},
+							"then": [
+								{
+									"name": "add_threat",
+									"subject": "boardseek",
+									"subject_count": "all",
+									"filter_state_seek": [
+										{
+											"filter_properties": {
+												"type_code": "main_scheme"
+											}
+										}
+									],
+									"amount": {
+										"campaign_value": "progress:art_museum_heist",
+										"multiplier": 2
+									},
+									"summary": "2 threat on each main scheme per check mark beside Art Museum Heist"
+								}
+							],
+							"else": [
+								{
+									"name": "add_threat",
+									"subject": "boardseek",
+									"subject_count": "all",
+									"filter_state_seek": [
+										{
+											"filter_properties": {
+												"type_code": "main_scheme"
+											}
+										}
+									],
+									"amount": {
+										"campaign_value": "progress:art_museum_heist",
+										"multiplier": 1
+									},
+									"summary": "1 threat on each main scheme per check mark beside Art Museum Heist"
+								}
+							]
+						}
+					]
+				}
+			],
+			"expert_setup": [
+				{
+					"fne_expert_setup": {}
+				}
+			],
+			"victory": [
+				{
+					"fne_victory": {}
+				}
+			],
+			"expert_defeat": [
+				{
+					"fne_expert_defeat": {}
+				}
+			]
+		},
+		"the_getaway": {
+			"name": "The Getaway",
+			"scheme_id": "60128",
+			"setup": [
+				{
+					"fne_setup": {}
+				},
+				{
+					"name": "if",
+					"condition": {
+						"campaign_value": "progress:the_getaway",
+						"comparison": "ge",
+						"value": 1
+					},
+					"then": [
+						{
+							"name": "deal_encounter",
+							"immediate_reveal": true,
+							"subject": "tutor",
+							"src_container": [
+								"deck_villain",
+								"set_aside"
+							],
+							"filter_state_tutor": [
+								{
+									"filter_properties": {
+										"Name": "Jackknifed Tanker Truck"
+									}
+								}
+							],
+							"summary": "Jackknifed Tanker Truck is revealed (The Getaway progressed)"
+						},
+						{
+							"name": "if",
+							"condition": {
+								"campaign_value": "progress:the_getaway",
+								"comparison": "ge",
+								"value": 2
+							},
+							"then": [
+								{
+									"name": "if",
+									"condition": {
+										"expert_mode": true
+									},
+									"then": [
+										{
+											"name": "add_threat",
+											"subject": "boardseek",
+											"filter_state_seek": [
+												{
+													"filter_properties": {
+														"Name": "Jackknifed Tanker Truck"
+													}
+												}
+											],
+											"amount": 2,
+											"summary": "2 more threat on Jackknifed Tanker Truck"
+										}
+									],
+									"else": [
+										{
+											"name": "add_threat",
+											"subject": "boardseek",
+											"filter_state_seek": [
+												{
+													"filter_properties": {
+														"Name": "Jackknifed Tanker Truck"
+													}
+												}
+											],
+											"amount": 1,
+											"summary": "1 more threat on Jackknifed Tanker Truck"
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			],
+			"expert_setup": [
+				{
+					"fne_expert_setup": {}
+				}
+			],
+			"victory": [
+				{
+					"fne_victory": {}
+				}
+			],
+			"expert_defeat": [
+				{
+					"fne_expert_defeat": {}
+				}
+			]
+		},
+		"protection_racket": {
+			"name": "Protection Racket",
+			"scheme_id": "60134",
+			"setup": [
+				{
+					"fne_setup": {}
+				},
+				{
+					"name": "if",
+					"condition": {
+						"campaign_value": "progress:protection_racket",
+						"comparison": "ge",
+						"value": 1
+					},
+					"then": [
+						{
+							"name": "if",
+							"condition": {
+								"expert_mode": true
+							},
+							"then": [
+								{
+									"name": "add_threat",
+									"subject": "boardseek",
+									"subject_count": "all",
+									"filter_state_seek": [
+										{
+											"filter_properties": {
+												"type_code": "main_scheme"
+											}
+										}
+									],
+									"amount": {
+										"campaign_value": "progress:protection_racket",
+										"multiplier": 2
+									},
+									"summary": "2 threat on each main scheme per check mark beside Protection Racket"
+								}
+							],
+							"else": [
+								{
+									"name": "add_threat",
+									"subject": "boardseek",
+									"subject_count": "all",
+									"filter_state_seek": [
+										{
+											"filter_properties": {
+												"type_code": "main_scheme"
+											}
+										}
+									],
+									"amount": {
+										"campaign_value": "progress:protection_racket",
+										"multiplier": 1
+									},
+									"summary": "1 threat on each main scheme per check mark beside Protection Racket"
+								}
+							]
+						}
+					]
+				}
+			],
+			"expert_setup": [
+				{
+					"fne_expert_setup": {}
+				}
+			],
+			"victory": [
+				{
+					"fne_victory": {}
+				}
+			],
+			"expert_defeat": [
+				{
+					"fne_expert_defeat": {}
+				}
+			]
+		},
+		"the_raft_breakout": {
+			"name": "The Raft Breakout",
+			"scheme_id": "60142",
+			"setup": [
+				{
+					"fne_setup": {}
+				},
+				{
+					"name": "if",
+					"condition": {
+						"campaign_value": "progress:the_raft_breakout",
+						"comparison": "ge",
+						"value": 1
+					},
+					"then": [
+						{
+							"name": "mod_tokens",
+							"token_name": "tough",
+							"modification": 1,
+							"subject": "boardseek",
+							"subject_count": "all",
+							"filter_state_seek": [
+								{
+									"filter_properties": {
+										"type_code": "minion",
+										"trait_prisoner": 1
+									}
+								}
+							],
+							"summary": "Each Prisoner minion in play gets a tough status card (The Raft Breakout progressed)"
+						},
+						{
+							"name": "if",
+							"condition": {
+								"campaign_value": "progress:the_raft_breakout",
+								"comparison": "ge",
+								"value": 2
+							},
+							"then": [
+								{
+									"name": "draw_boost_card",
+									"subject": "boardseek",
+									"subject_count": "all",
+									"filter_state_seek": [
+										{
+											"filter_properties": {
+												"type_code": "minion",
+												"trait_prisoner": 1
+											}
+										}
+									],
+									"summary": "Each Prisoner minion in play gets a facedown boost card"
+								}
+							]
+						}
+					]
+				}
+			],
+			"expert_setup": [
+				{
+					"fne_expert_setup": {}
+				}
+			],
+			"victory": [
+				{
+					"fne_victory": {}
+				}
+			],
+			"expert_defeat": [
+				{
+					"fne_expert_defeat": {}
+				}
+			]
+		},
+		"stop_the_presses": {
+			"name": "Stop the Presses!",
+			"scheme_id": "60151",
+			"setup": [
+				{
+					"fne_setup": {}
+				},
+				{
+					"name": "if",
+					"condition": {
+						"campaign_value": "progress:stop_the_presses",
+						"comparison": "ge",
+						"value": 1
+					},
+					"then": [
+						{
+							"name": "mod_tokens",
+							"token_name": "stamina",
+							"subject": "boardseek",
+							"subject_count": "all",
+							"filter_state_seek": [
+								{
+									"filter_properties": {
+										"type_code": "support",
+										"trait_daily_bugle": 1
+									}
+								}
+							],
+							"modification": {
+								"campaign_value": "progress:stop_the_presses",
+								"multiplier": -1
+							},
+							"summary": "1 stamina counter removed from each Daily Bugle support per check mark beside Stop the Presses!"
+						}
+					]
+				}
+			],
+			"expert_setup": [
+				{
+					"fne_expert_setup": {}
+				}
+			],
+			"victory": [
+				{
+					"fne_victory": {}
+				}
+			],
+			"expert_defeat": [
+				{
+					"fne_expert_defeat": {}
+				}
+			]
+		},
+		"kingpin": {
+			"name": "Kingpin",
+			"scheme_id": "60161",
+			"setup": [
+				{
+					"fne_setup": {}
+				},
+				{
+					"name": "if",
+					"condition": {
+						"campaign_value": "completed",
+						"comparison": "ge",
+						"value": 3
+					},
+					"then": [
+						{
+							"name": "mod_tokens",
+							"token_name": "tough",
+							"modification": 1,
+							"subject": "boardseek",
+							"subject_count": "all",
+							"filter_state_seek": [
+								{
+									"filter_properties": {
+										"type_code": "minion"
+									}
+								}
+							],
+							"summary": "{value:completed} scenarios completed: each minion in play gets a tough status card"
+						}
+					]
+				},
+				{
+					"name": "if",
+					"condition": {
+						"campaign_value": "completed",
+						"comparison": "ge",
+						"value": 4
+					},
+					"then": [
+						{
+							"name": "deal_encounter",
+							"immediate_reveal": true,
+							"subject": "tutor",
+							"src_container": [
+								"deck_villain",
+								"set_aside"
+							],
+							"filter_state_tutor": [
+								{
+									"filter_properties": {
+										"Name": "James Wesley"
+									}
+								}
+							],
+							"summary": "4 scenarios completed or more: James Wesley is revealed"
+						}
+					]
+				}
+			],
+			"expert_setup": [
+				{
+					"fne_expert_setup": {}
+				}
+			],
+			"_comments": "Standard campaign defeat: the scenario is replayed (it stays the current one). Expert campaign defeat: a completed scenario at random is failed and the scenario is replayed; none completed: the campaign is lost",
+			"expert_defeat": [
+				{
+					"name": "if",
+					"condition": {
+						"campaign_value": "completed",
+						"comparison": "ge",
+						"value": 1
+					},
+					"then": [
+						{
+							"name": "fail_node",
+							"from": "completed"
+						}
+					],
+					"else": [
+						{
+							"name": "lose_campaign"
+						}
+					]
+				}
+			]
+		}
+	}
+}

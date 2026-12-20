@@ -1,0 +1,137 @@
+{
+	"_comments": "Campaign (Fear No Evil) setup of Art Museum Heist: The Raft Breakout completed (its environment in play on its Completed side: after the mulligans, each player may search for an ally), Stop the Presses! failed (its environment on its Failed side: each player is dealt a facedown encounter card), Trust Established? checked and Mary Defeated? not (the Typhoid Mary ally in play under the first player's control)",
+	"init_campaign": {
+		"campaign_id": "fne",
+		"current_node": "art_museum_heist",
+		"group": {
+			"trust_established": true
+		},
+		"nodes": {
+			"art_museum_heist": {
+				"status": "open",
+				"attempts": 0,
+				"progress": 0
+			},
+			"the_getaway": {
+				"status": "open",
+				"attempts": 0,
+				"progress": 0
+			},
+			"protection_racket": {
+				"status": "open",
+				"attempts": 0,
+				"progress": 0
+			},
+			"the_raft_breakout": {
+				"status": "completed",
+				"attempts": 1,
+				"progress": 1
+			},
+			"stop_the_presses": {
+				"status": "failed",
+				"attempts": 0,
+				"progress": 3
+			},
+			"kingpin": {
+				"status": "open",
+				"attempts": 0
+			}
+		}
+	},
+	"init": {
+		"phase": "GAME_NOT_STARTED",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "She-Hulk"
+				}
+			}
+		]
+	},
+	"actions": [
+		{
+			"type": "other",
+			"value": "wait_a_lot"
+		},
+		{
+			"type": "select",
+			"value": "cancel",
+			"_comments": "No mulligan"
+		},
+		{
+			"type": "other",
+			"value": "wait_a_bit"
+		},
+		{
+			"type": "choose",
+			"value": "Don't search",
+			"_comments": "The Raft Breakout (Completed): no ally search"
+		},
+		{
+			"type": "other",
+			"value": "wait_a_bit"
+		}
+	],
+	"additional_checks": [
+		{
+			"func_name": "count_cards==1",
+			"func_params": {
+				"subject": "boardseek",
+				"subject_count": "all",
+				"filter_state_seek": [
+					{
+						"filter_properties": {
+							"code": "60208a"
+						}
+					}
+				]
+			}
+		},
+		{
+			"func_name": "count_cards==1",
+			"func_params": {
+				"subject": "boardseek",
+				"subject_count": "all",
+				"filter_state_seek": [
+					{
+						"filter_properties": {
+							"code": "60209b"
+						}
+					}
+				]
+			}
+		},
+		{
+			"func_name": "count_cards==1",
+			"func_params": {
+				"subject": "boardseek",
+				"subject_count": "all",
+				"filter_state_seek": [
+					{
+						"filter_properties": {
+							"code": "60210a"
+						}
+					}
+				]
+			}
+		},
+		{
+			"func_name": "count_cards==0",
+			"func_params": {
+				"subject": "boardseek",
+				"subject_count": "all",
+				"filter_state_seek": [
+					{
+						"filter_properties": {
+							"code": "60205a"
+						}
+					}
+				]
+			}
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"board": {}
+	}
+}

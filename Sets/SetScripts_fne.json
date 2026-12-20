@@ -1,4 +1,71 @@
 {
+	"_macros": {
+		"__fne_search_after_mulligan": {
+			"_comments": "Campaign environment (Completed side): after resolving mulligans, each player may search their deck and discard pile for a card of a type and add it to their hand. In expert mode, each player who did so discards 1 card from their hand",
+			"step_ended": {
+				"event_filters": {
+					"step_name": "PLAYER_MULLIGAN"
+				},
+				"board": {
+					"_rules": {
+						"forced": true,
+						"for_each_player": true
+					},
+					"Search your deck and discard pile for __label__": [
+						{
+							"name": "move_card_to_container",
+							"subject": "tutor",
+							"subject_count": "all",
+							"src_container": [
+								"deck",
+								"discard"
+							],
+							"dest_container": "hand",
+							"needs_selection": true,
+							"selection_count": 1,
+							"selection_type": "equal",
+							"filter_state_tutor": [
+								{
+									"filter_properties": {
+										"type_code": "__type__"
+									}
+								}
+							],
+							"is_cost": true
+						},
+						{
+							"name": "shuffle_container",
+							"dest_container": "deck"
+						},
+						{
+							"name": "if",
+							"func_name": "get_scenario_option_value",
+							"func_params": {
+								"option_name": "expert_mode"
+							},
+							"then": [
+								{
+									"name": "discard",
+									"subject": "tutor",
+									"subject_count": "all",
+									"src_container": "hand_my_hero",
+									"needs_selection": true,
+									"selection_type": "equal",
+									"selection_count": 1
+								}
+							]
+						}
+					],
+					"Don't search": [
+						{
+							"name": "nop",
+							"is_cost": true
+						}
+					]
+				}
+			}
+		}
+	},
 	"\"Fight.\"": {
 		"uses": {
 			"__name__": "command",
@@ -7019,7 +7086,10 @@
 		"_comments": "one main scheme per player: scenario setting main_scheme_per_player (_scenarios.json)"
 	},
 	"Protection Racket #60207a": {
-		"TODO": "campaign mode not supported"
+		"__fne_search_after_mulligan": {
+			"__type__": "support",
+			"__label__": "a support"
+		}
 	},
 	"Protection Racket #60207b": {
 		"setup": {
@@ -8929,7 +8999,39 @@
 		}
 	},
 	"Stop The Presses! #60209a": {
-		"TODO": "campaign mode not supported"
+		"_comments": "The Daily Bugle supports not removed from the campaign are set aside by the campaign setup (Campaign_fne.json)",
+		"setup": {
+			"all": [
+				{
+					"name": "sequence",
+					"sequence_ability": "do_bugle"
+				}
+			]
+		},
+		"do_bugle": {
+			"all": {
+				"_rules": {
+					"forced": true,
+					"for_each_player": true
+				},
+				"Put a Daily Bugle support into play": [
+					{
+						"name": "move_card_to_board",
+						"subject": "tutor",
+						"subject_count": "all",
+						"src_container": "set_aside",
+						"grid_name": "upgrade_support_my_hero",
+						"needs_selection": true,
+						"selection_count": 1,
+						"selection_type": "equal",
+						"filter_state_tutor": [
+							"support",
+							"trait_daily_bugle"
+						]
+					}
+				]
+			}
+		}
 	},
 	"Stop The Presses! #60209b": {
 		"setup": {
@@ -9435,10 +9537,76 @@
 		}
 	},
 	"The Getaway #60206a": {
-		"TODO": "campaign mode not supported"
+		"__fne_search_after_mulligan": {
+			"__type__": "upgrade",
+			"__label__": "an upgrade"
+		}
 	},
 	"The Getaway #60206b": {
-		"TODO": "campaign mode not supported"
+		"_comments": "TODO expert mode: attachments cannot be discarded from play during the first round",
+		"setup": {
+			"all": [
+				{
+					"name": "sequence",
+					"sequence_ability": "do_attachment"
+				}
+			]
+		},
+		"do_attachment": {
+			"all": {
+				"_rules": {
+					"forced": true,
+					"for_each_player": true
+				},
+				"Search the encounter deck for an attachment": [
+					{
+						"name": "if",
+						"func_name": "count_cards",
+						"func_params": {
+							"subject": "tutor",
+							"subject_count": "all",
+							"src_container": "deck_villain",
+							"filter_state_tutor": [
+								{
+									"filter_properties": {
+										"type_code": "attachment"
+									}
+								}
+							]
+						},
+						"then": [
+							{
+								"name": "deal_encounter",
+								"immediate_reveal": true,
+								"subject": "tutor",
+								"src_container": "deck_villain",
+								"needs_selection": true,
+								"selection_count": 1,
+								"selection_type": "equal",
+								"filter_state_tutor": [
+									{
+										"filter_properties": {
+											"type_code": "attachment"
+										}
+									}
+								]
+							},
+							{
+								"name": "shuffle_container",
+								"dest_container": "deck_villain"
+							}
+						],
+						"else": [
+							{
+								"name": "deal_encounter",
+								"subject": "my_hero",
+								"amount": 1
+							}
+						]
+					}
+				]
+			}
+		}
 	},
 	"The King's Gambit - 1A": {
 		"setup": {
@@ -9753,7 +9921,10 @@
 		}
 	},
 	"The Raft Breakout #60208a": {
-		"TODO": "campaign mode not supported"
+		"__fne_search_after_mulligan": {
+			"__type__": "ally",
+			"__label__": "an ally"
+		}
 	},
 	"The Raft Breakout #60208b": {
 		"setup": {

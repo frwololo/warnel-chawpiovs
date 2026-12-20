@@ -15,10 +15,43 @@
 #       (choose_card, upgrade_card)
 #   {"name": "if", "condition", "then": [...], "else": [...]}
 #   {"name": "lose_campaign"}
+#   {"name": "progress_node", "node" (default: the scenario played),
+#       "amount": 1}: Fear No Evil, a scenario lost in an expert campaign
+#   {"name": "fail_node", "from": "completed"}: a node of that status at
+#       random gets failed (Fear No Evil, Kingpin lost in an expert campaign)
 # "collect" reads the board, see collect()
 extends Reference
 
 const CampaignData = preload("res://src/wc/campaign/CampaignData.gd")
+
+#
+# The villain of a scenario offering a choice of them ("unique_villains":
+# Fear No Evil)
+#
+
+#the villain a node has, or "" (none yet, or the campaign doesn't link them)
+static func get_linked_villain(state, node_id: String) -> String:
+	if !state or !CampaignData.has_unique_villains(state.campaign_id):
+		return ""
+	return state.get_node_villain(node_id)
+
+#the node's villain, picked at random when it has none (not one another
+#node got) and linked to it: called when the scenario is launched
+static func link_villain(state, node_id: String, villain_keys: Array) -> String:
+	var linked = get_linked_villain(state, node_id)
+	if linked or !state or !CampaignData.has_unique_villains(state.campaign_id) or !villain_keys:
+		return linked
+	var left = []
+	var used = state.get_used_villains(node_id)
+	for key in villain_keys:
+		if !(str(key) in used):
+			left.append(str(key))
+	if !left:
+		left = villain_keys.duplicate()
+	randomize()
+	var result = str(left[randi() % left.size()])
+	state.set_node_villain(node_id, result)
+	return result
 
 #
 # Loading the decks
@@ -483,6 +516,8 @@ static func game_ended(state, node_id: String, result: String, log_file := "", p
 	if result == "victory" and !CampaignData.is_final_node(state.campaign_id, node_id):
 		run_tasks(state, track_victory_tasks(state, tracks_before), node_id)
 	state.record_result(node_id, result, log_file)
+	#Fear No Evil: scenarios progress before the next choice
+	state.run_progression()
 	#the picks are for this scenario: kept after a defeat, the scenario is
 	#played again ("try again" reloads the same team, without TeamSelection;
 	#launching from TeamSelection asks for them again)
@@ -748,6 +783,16 @@ static func run_tasks(state, tasks: Array, node_id := ""):
 					run_tasks(state, nested, node_id)
 			"lose_campaign":
 				state.lose_campaign()
+			"progress_node":
+				state.progress_node(str(task.get("node", node_id)), int(task.get("amount", 1)))
+			"fail_node":
+				var candidates = []
+				for one in CampaignData.get_ordered_nodes(state.campaign_id):
+					if state.get_node_status(one) == str(task.get("from", "completed")):
+						candidates.append(one)
+				if candidates:
+					randomize()
+					state.fail_node(candidates[randi() % candidates.size()])
 			var unknown:
 				cfc.LOG("campaign: unknown end of game task " + str(unknown))
 
@@ -830,6 +875,7 @@ static func _add_campaign_cards(state, task: Dictionary):
 #  {"campaign_has_card": card id or name, "key"}: a card list of the log has
 #      that card
 #  {"expert_campaign": true|false}
+#  {"campaign_node": node id, "status": "open"|"completed"|"failed"}
 #  {"expert_mode": true|false}: the scenario played in expert mode (context,
 #      or the game's)
 #  {"not": condition}
@@ -846,6 +892,9 @@ static func check_condition(state, condition, context := {}) -> bool:
 			return false
 	if condition.has("expert_campaign"):
 		if !state or bool(condition["expert_campaign"]) != bool(state.expert_campaign):
+			return false
+	if condition.has("campaign_node"):
+		if !state or state.get_node_status(str(condition["campaign_node"])) != str(condition.get("status", "completed")):
 			return false
 	if condition.has("card_in_play"):
 		if !_find_card_in_play(str(condition["card_in_play"])):
@@ -1075,7 +1124,12 @@ static func _matches_tokens(card, tokens) -> bool:
 	if typeof(tokens) != TYPE_DICTIONARY:
 		return true
 	for token_name in tokens:
-		if int(card.tokens.get_token_count(str(token_name))) != int(tokens[token_name]):
+		var count = int(card.tokens.get_token_count(str(token_name)))
+		#{"min": n}: at least n (Fear No Evil: Disturbed Psyche with 2 threat)
+		if typeof(tokens[token_name]) == TYPE_DICTIONARY:
+			if count < int(tokens[token_name].get("min", 0)):
+				return false
+		elif count != int(tokens[token_name]):
 			return false
 	return true
 

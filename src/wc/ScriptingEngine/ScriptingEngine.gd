@@ -1113,6 +1113,8 @@ func campaign_log(script: ScriptTask) -> int:
 #Or the cards the campaign adds to the scenario: "cards": [ids or names]
 #(The Galaxy's Most Wanted: Badoon Headhunter, the campaign side schemes,
 #set aside to be revealed)
+#"except_key": the cards of another log entry are left out (Agents of
+#S.H.I.E.L.D.: the S.H.I.E.L.D. envelope minus the evidence gained)
 func campaign_load_cards(script: ScriptTask) -> int:
 	var retcode = CFConst.ReturnCode.CHANGED
 	if costs_dry_run():
@@ -1125,6 +1127,13 @@ func campaign_load_cards(script: ScriptTask) -> int:
 		cards = state.get_value(script.get_property("key", ""))
 	if typeof(cards) != TYPE_ARRAY or !cards:
 		return retcode
+	var excepted = state.get_value(script.get_property("except_key", ""))
+	if typeof(excepted) == TYPE_ARRAY:
+		var left = []
+		for card_id in cards:
+			if !(card_id in excepted):
+				left.append(card_id)
+		cards = left
 	var dest = script.get_property(SP.KEY_DEST_CONTAINER, "")
 	if !dest or !cfc.NMAP.has(dest):
 		return CFConst.ReturnCode.FAILED

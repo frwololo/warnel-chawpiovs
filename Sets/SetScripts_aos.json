@@ -1,5 +1,100 @@
 {
 	"_macros": {
+		"aos_board_secrets": [
+			{
+				"name": "mod_tokens",
+				"subject": "boardseek",
+				"filter_state_seek": [
+					{
+						"filter_properties": {
+							"Name": "Chief Medical Officer"
+						}
+					}
+				],
+				"token_name": "secret",
+				"modification": {
+					"campaign_value": "secrets_cmo"
+				},
+				"summary": "{value:secrets_cmo} secret counters on Chief Medical Officer (it flips at 4, 3 in expert mode)"
+			},
+			{
+				"name": "mod_tokens",
+				"subject": "boardseek",
+				"filter_state_seek": [
+					{
+						"filter_properties": {
+							"Name": "Chief Surveillance Officer"
+						}
+					}
+				],
+				"token_name": "secret",
+				"modification": {
+					"campaign_value": "secrets_cso"
+				},
+				"summary": "{value:secrets_cso} secret counters on Chief Surveillance Officer (it flips at 4, 3 in expert mode)"
+			},
+			{
+				"name": "mod_tokens",
+				"subject": "boardseek",
+				"filter_state_seek": [
+					{
+						"filter_properties": {
+							"Name": "Chief Tactical Officer"
+						}
+					}
+				],
+				"token_name": "secret",
+				"modification": {
+					"campaign_value": "secrets_cto"
+				},
+				"summary": "{value:secrets_cto} secret counters on Chief Tactical Officer (it flips at 4, 3 in expert mode)"
+			},
+			{
+				"name": "mod_tokens",
+				"subject": "boardseek",
+				"filter_state_seek": [
+					{
+						"filter_properties": {
+							"Name": "Chief Medical Officer"
+						}
+					}
+				],
+				"token_name": "secret",
+				"modification": {
+					"campaign_value": "evidence_cost_cmo"
+				}
+			},
+			{
+				"name": "mod_tokens",
+				"subject": "boardseek",
+				"filter_state_seek": [
+					{
+						"filter_properties": {
+							"Name": "Chief Surveillance Officer"
+						}
+					}
+				],
+				"token_name": "secret",
+				"modification": {
+					"campaign_value": "evidence_cost_cso"
+				}
+			},
+			{
+				"name": "mod_tokens",
+				"subject": "boardseek",
+				"filter_state_seek": [
+					{
+						"filter_properties": {
+							"Name": "Chief Tactical Officer"
+						}
+					}
+				],
+				"token_name": "secret",
+				"modification": {
+					"campaign_value": "evidence_cost_cto"
+				}
+			}
+		],
 		"__evidence_setup": {
 			"_comments": "Evidence Setup ability (campaign mode: the evidence gained is put into play at setup). Each player may add 1 threat to the main scheme to search their deck for a card of the evidence's aspect and type. The collection search part is a pick made when the scenario is launched (Campaign_aos.json launch_picks)",
 			"board": {
@@ -18,7 +113,7 @@
 						"name": "move_card_to_container",
 						"subject": "tutor",
 						"subject_count": "all",
-						"src_container": "deck",
+						"src_container": "deck_my_hero",
 						"dest_container": "hand",
 						"needs_selection": true,
 						"selection_count": 1,
@@ -34,7 +129,7 @@
 					},
 					{
 						"name": "shuffle_container",
-						"dest_container": "deck"
+						"dest_container": "deck_my_hero"
 					}
 				],
 				"Don't search": [
@@ -11458,19 +11553,29 @@
 		"setup": {
 			"all": [
 				{
-					"name": "shuffle_card_into_container",
-					"dest_container": "tmp_pile2",
-					"src_container": [
-						"deck_villain",
-						"set_aside"
-					],
-					"subject": "tutor",
-					"subject_count": "all",
-					"filter_state_tutor": [
+					"name": "if",
+					"func_name": "!get_scenario_option_value",
+					"func_params": {
+						"option_name": "campaign_mode"
+					},
+					"_comments": "Campaign mode: the evidence cards are the campaign's (Campaign_aos.json)",
+					"then": [
 						{
-							"filter_properties": {
-								"card_set_code": "executive_board_evidence"
-							}
+							"name": "shuffle_card_into_container",
+							"dest_container": "tmp_pile2",
+							"src_container": [
+								"deck_villain",
+								"set_aside"
+							],
+							"subject": "tutor",
+							"subject_count": "all",
+							"filter_state_tutor": [
+								{
+									"filter_properties": {
+										"card_set_code": "executive_board_evidence"
+									}
+								}
+							]
 						}
 					]
 				}
@@ -11479,17 +11584,32 @@
 		"post_setup": {
 			"all": [
 				{
-					"aos_aim_envelope": {
-						"__src__": "tmp_pile2"
-					}
-				},
-				{
-					"name": "mod_tokens",
-					"subject": "boardseek",
-					"subject_count": "all",
-					"token_name": "secret",
-					"modification": 2,
-					"filter_state_seek": "trait_board_member"
+					"name": "if",
+					"func_name": "get_scenario_option_value",
+					"func_params": {
+						"option_name": "campaign_mode"
+					},
+					"_comments": "Campaign mode: the envelopes are already made (Campaign_aos.json), the secret counters come from the log",
+					"then": [
+						{
+							"aos_board_secrets": {}
+						}
+					],
+					"else": [
+						{
+							"aos_aim_envelope": {
+								"__src__": "tmp_pile2"
+							}
+						},
+						{
+							"name": "mod_tokens",
+							"subject": "boardseek",
+							"subject_count": "all",
+							"token_name": "secret",
+							"modification": 2,
+							"filter_state_seek": "trait_board_member"
+						}
+					]
 				},
 				{
 					"name": "flip_doublesided_card"

@@ -86,97 +86,7 @@
 				]
 			},
 			{
-				"name": "mod_tokens",
-				"subject": "boardseek",
-				"filter_state_seek": [
-					{
-						"filter_properties": {
-							"Name": "Chief Medical Officer"
-						}
-					}
-				],
-				"token_name": "secret",
-				"modification": {
-					"campaign_value": "secrets_cmo"
-				},
-				"summary": "{value:secrets_cmo} secret counters on Chief Medical Officer (it flips at 4, 3 in expert mode)"
-			},
-			{
-				"name": "mod_tokens",
-				"subject": "boardseek",
-				"filter_state_seek": [
-					{
-						"filter_properties": {
-							"Name": "Chief Surveillance Officer"
-						}
-					}
-				],
-				"token_name": "secret",
-				"modification": {
-					"campaign_value": "secrets_cso"
-				},
-				"summary": "{value:secrets_cso} secret counters on Chief Surveillance Officer (it flips at 4, 3 in expert mode)"
-			},
-			{
-				"name": "mod_tokens",
-				"subject": "boardseek",
-				"filter_state_seek": [
-					{
-						"filter_properties": {
-							"Name": "Chief Tactical Officer"
-						}
-					}
-				],
-				"token_name": "secret",
-				"modification": {
-					"campaign_value": "secrets_cto"
-				},
-				"summary": "{value:secrets_cto} secret counters on Chief Tactical Officer (it flips at 4, 3 in expert mode)"
-			},
-			{
-				"name": "mod_tokens",
-				"subject": "boardseek",
-				"filter_state_seek": [
-					{
-						"filter_properties": {
-							"Name": "Chief Medical Officer"
-						}
-					}
-				],
-				"token_name": "secret",
-				"modification": {
-					"campaign_value": "evidence_cost_cmo"
-				}
-			},
-			{
-				"name": "mod_tokens",
-				"subject": "boardseek",
-				"filter_state_seek": [
-					{
-						"filter_properties": {
-							"Name": "Chief Surveillance Officer"
-						}
-					}
-				],
-				"token_name": "secret",
-				"modification": {
-					"campaign_value": "evidence_cost_cso"
-				}
-			},
-			{
-				"name": "mod_tokens",
-				"subject": "boardseek",
-				"filter_state_seek": [
-					{
-						"filter_properties": {
-							"Name": "Chief Tactical Officer"
-						}
-					}
-				],
-				"token_name": "secret",
-				"modification": {
-					"campaign_value": "evidence_cost_cto"
-				}
+				"aos_board_secrets": {}
 			},
 			{
 				"name": "campaign_load_cards",
@@ -193,22 +103,7 @@
 				"dest_container": "deck_villain"
 			},
 			{
-				"name": "campaign_set_aside",
-				"cards": "evidence_gained"
-			},
-			{
-				"name": "move_card_to_board",
-				"subject": "tutor",
-				"subject_count": "all",
-				"src_container": "set_aside",
-				"filter_state_tutor": [
-					{
-						"filter_properties": {
-							"card_set_code": "executive_board_evidence"
-						}
-					}
-				],
-				"summary": "The evidence gained so far is put into play"
+				"aos_evidence_in_play": {}
 			}
 		],
 		"aos_board_victory": [
@@ -284,7 +179,28 @@
 				"_comments": "a Board Member environment without secret counters: the players gain 1 evidence card from the S.H.I.E.L.D. envelope"
 			}
 		],
-		"aos_aim_envelope": "set_scripts"
+		"aos_aim_envelope": "set_scripts",
+		"aos_evidence_in_play": [
+			{
+				"name": "campaign_set_aside",
+				"cards": "evidence_gained"
+			},
+			{
+				"name": "move_card_to_board",
+				"subject": "tutor",
+				"subject_count": "all",
+				"src_container": "set_aside",
+				"filter_state_tutor": [
+					{
+						"filter_properties": {
+							"card_set_code": "executive_board_evidence"
+						}
+					}
+				],
+				"summary": "The evidence gained so far is put into play"
+			}
+		],
+		"aos_board_secrets": "set_scripts"
 	},
 	"log": {
 		"secrets_cmo": {
@@ -505,8 +421,53 @@
 			"name": "Baron Zemo",
 			"scheme_id": "50167",
 			"set_code": "baron_zemo",
-			"_comments": "TODO (next patch): the envelopes and the secrets from the log, the evidence gained, the Accusation in campaign mode",
-			"setup": [],
+			"_comments": "Its own evidence set is left out: the campaign's evidence cards are loaded from the log (the envelopes, the evidence gained). Zemo's Manipulations 1A post_setup takes the secret counters from the log (campaign_mode). TODO: the Adaptoids (scenario 3) and the surviving Thunderbolts (scenario 4)",
+			"scenario_overrides": {
+				"encounter_sets": [
+					"baron_zemo",
+					"s.h.i.e.l.d._executive_board",
+					"standard",
+					"modular"
+				],
+				"expert": {
+					"encounter_sets": [
+						"baron_zemo",
+						"s.h.i.e.l.d._executive_board",
+						"standard",
+						"modular",
+						"expert"
+					],
+					"villains": [
+						"Baron Zemo - B1",
+						"Baron Zemo - B2"
+					]
+				}
+			},
+			"launch_picks": {
+				"condition": {}
+			},
+			"setup": [
+				{
+					"name": "campaign_load_cards",
+					"key": "aim_envelope",
+					"dest_container": "tmp_pile1",
+					"summary": "The A.I.M. envelope (the mole's means, motive and opportunity) is set aside"
+				},
+				{
+					"name": "campaign_load_cards",
+					"key": "shield_envelope",
+					"except_key": "evidence_gained",
+					"dest_container": "tmp_pile2",
+					"summary": "The evidence not gained yet is set aside"
+				},
+				{
+					"name": "shuffle_container",
+					"dest_container": "tmp_pile2"
+				},
+				{
+					"aos_evidence_in_play": {}
+				}
+			],
 			"victory": []
 		}
 	}

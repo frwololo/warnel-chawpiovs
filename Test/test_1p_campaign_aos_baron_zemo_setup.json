@@ -1,0 +1,244 @@
+{
+	"_comments": "Campaign (Agents of S.H.I.E.L.D.) setup of Baron Zemo: the scenario's own evidence set is left out. The A.I.M. envelope from the log is in tmp_pile1 (Medical Records, Blackmail, Authority), the S.H.I.E.L.D. envelope minus the evidence gained in tmp_pile2 (5), Money (gained) in play, once. The secret counters come from the log (3, 1, 2) instead of 2 each",
+	"init_campaign": {
+		"campaign_id": "aos",
+		"current_node": "baron_zemo",
+		"group": {
+			"secrets_cmo": 3,
+			"secrets_cso": 1,
+			"secrets_cto": 2,
+			"aim_envelope": [
+				"50185",
+				"50189",
+				"50193"
+			],
+			"shield_envelope": [
+				"50186",
+				"50187",
+				"50188",
+				"50190",
+				"50191",
+				"50192"
+			],
+			"evidence_gained": [
+				"50188"
+			]
+		}
+	},
+	"init": {
+		"phase": "GAME_NOT_STARTED",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "She-Hulk"
+				}
+			}
+		]
+	},
+	"actions": [
+		{
+			"type": "other",
+			"value": "wait_a_lot"
+		},
+		{
+			"type": "choose",
+			"value": "Don't search",
+			"_comments": "Money's Setup ability: no threat added to search the deck"
+		},
+		{
+			"type": "other",
+			"value": "wait_a_bit"
+		},
+		{
+			"type": "select",
+			"value": "cancel",
+			"_comments": "No mulligan"
+		},
+		{
+			"type": "other",
+			"value": "wait_a_bit"
+		}
+	],
+	"additional_checks": [
+		{
+			"func_name": "count_cards==3",
+			"func_params": {
+				"subject": "tutor",
+				"subject_count": "all",
+				"src_container": "tmp_pile1",
+				"filter_state_tutor": [
+					{
+						"filter_properties": {
+							"card_set_code": "executive_board_evidence"
+						}
+					}
+				]
+			}
+		},
+		{
+			"func_name": "count_cards==1",
+			"func_params": {
+				"subject": "tutor",
+				"subject_count": "all",
+				"src_container": "tmp_pile1",
+				"filter_state_tutor": [
+					{
+						"filter_properties": {
+							"Name": "Medical Records"
+						}
+					}
+				]
+			}
+		},
+		{
+			"func_name": "count_cards==1",
+			"func_params": {
+				"subject": "tutor",
+				"subject_count": "all",
+				"src_container": "tmp_pile1",
+				"filter_state_tutor": [
+					{
+						"filter_properties": {
+							"Name": "Blackmail"
+						}
+					}
+				]
+			}
+		},
+		{
+			"func_name": "count_cards==1",
+			"func_params": {
+				"subject": "tutor",
+				"subject_count": "all",
+				"src_container": "tmp_pile1",
+				"filter_state_tutor": [
+					{
+						"filter_properties": {
+							"Name": "Authority"
+						}
+					}
+				]
+			}
+		},
+		{
+			"func_name": "count_cards==5",
+			"func_params": {
+				"subject": "tutor",
+				"subject_count": "all",
+				"src_container": "tmp_pile2",
+				"filter_state_tutor": [
+					{
+						"filter_properties": {
+							"card_set_code": "executive_board_evidence"
+						}
+					}
+				]
+			}
+		},
+		{
+			"func_name": "count_cards==0",
+			"func_params": {
+				"subject": "tutor",
+				"subject_count": "all",
+				"src_container": "tmp_pile2",
+				"filter_state_tutor": [
+					{
+						"filter_properties": {
+							"Name": "Money"
+						}
+					}
+				]
+			}
+		},
+		{
+			"func_name": "count_cards==0",
+			"func_params": {
+				"subject": "tutor",
+				"subject_count": "all",
+				"src_container": "deck_villain",
+				"filter_state_tutor": [
+					{
+						"filter_properties": {
+							"card_set_code": "executive_board_evidence"
+						}
+					}
+				]
+			}
+		},
+		{
+			"func_name": "count_cards==0",
+			"func_params": {
+				"subject": "tutor",
+				"subject_count": "all",
+				"src_container": "set_aside",
+				"filter_state_tutor": [
+					{
+						"filter_properties": {
+							"card_set_code": "executive_board_evidence"
+						}
+					}
+				]
+			}
+		},
+		{
+			"func_name": "count_cards==1",
+			"func_params": {
+				"subject": "boardseek",
+				"subject_count": "all",
+				"filter_state_seek": [
+					{
+						"filter_properties": {
+							"Name": "Money"
+						}
+					}
+				]
+			}
+		},
+		{
+			"func_name": "count_tokens==3",
+			"func_params": {
+				"subject": "boardseek",
+				"filter_state_seek": [
+					{
+						"filter_properties": {
+							"Name": "Chief Medical Officer"
+						}
+					}
+				],
+				"token_name": "secret"
+			}
+		},
+		{
+			"func_name": "count_tokens==1",
+			"func_params": {
+				"subject": "boardseek",
+				"filter_state_seek": [
+					{
+						"filter_properties": {
+							"Name": "Chief Surveillance Officer"
+						}
+					}
+				],
+				"token_name": "secret"
+			}
+		},
+		{
+			"func_name": "count_tokens==2",
+			"func_params": {
+				"subject": "boardseek",
+				"filter_state_seek": [
+					{
+						"filter_properties": {
+							"Name": "Chief Tactical Officer"
+						}
+					}
+				],
+				"token_name": "secret"
+			}
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"board": {}
+	}
+}

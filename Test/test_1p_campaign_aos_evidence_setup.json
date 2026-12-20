@@ -28,7 +28,8 @@
 		"heroes": [
 			{
 				"herodeckdata": {
-					"hero": "She-Hulk"
+					"hero": "She-Hulk",
+					"deck_id": 3
 				}
 			}
 		]
@@ -37,16 +38,10 @@
 		{
 			"type": "other",
 			"value": "wait_a_lot"
-		},
+		},	
 		{
 			"type": "choose",
 			"value": "Add 1 threat to search your deck for a Protection upgrade"
-		},
-		{
-			"type": "select",
-			"value": [
-				"Armored Vest"
-			]
 		},
 		{
 			"type": "other",
@@ -55,7 +50,7 @@
 		{
 			"type": "select",
 			"value": "cancel",
-			"_comments": "No mulligan"
+			"_comments": "no mulligan"
 		},
 		{
 			"type": "other",

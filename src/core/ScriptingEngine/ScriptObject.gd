@@ -972,6 +972,10 @@ func retrieve_integer_property(property, stored_integer  = 0,root = null):
 		value = 666 #TODO hack
 	elif value_str == "count_players":
 		value =  cfc.count_players()
+	#a value of the campaign log (in a card script: Zemo's Manipulations,
+	#the secret counters recorded), 0 outside a campaign game
+	elif typeof(value) == TYPE_DICTIONARY and value.has("campaign_value") and owner.has_method("get_campaign_value"):
+		value = owner.get_campaign_value({"key": value["campaign_value"]}, self)
 	elif value_str.ends_with("p") and value_str.trim_suffix("p").is_valid_integer():
 			value = int(value_str.trim_suffix("p")) * cfc.count_players()				
 	else:

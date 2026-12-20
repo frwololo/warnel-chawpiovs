@@ -564,6 +564,9 @@ func _add_campaign_setup():
 	var info = get_scenario_option("campaign")
 	if typeof(info) != TYPE_DICTIONARY or !info:
 		return
+	#scripts tell a campaign game with get_scenario_option_value (like
+	#"expert_mode"): Zemo's Manipulations takes its setup from the log
+	set_scenario_option("campaign_mode", 1)
 	var campaign_data = load("res://src/wc/campaign/CampaignData.gd")
 	var overrides = campaign_data.get_scenario_overrides(str(info.get("id", "")), str(info.get("node", "")))
 	for key in overrides:

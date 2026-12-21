@@ -2,6 +2,8 @@
 class_name SideIcons
 extends Node2D
 
+const SHOW_SHIELDS = true
+
 onready var control = get_parent()
 onready var owner_card = get_parent().get_parent()
 var title:Label
@@ -444,7 +446,6 @@ func get_protected_effects(card) -> Array:
 	return result
 
 #shows the shields of the effects the card is protected from: true if any
-var SHOW_SHIELDS = true
 func display_shields() -> bool:
 	if !SHOW_SHIELDS:
 		return false

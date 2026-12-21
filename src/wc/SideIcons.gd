@@ -157,10 +157,10 @@ const PROTECT_ABILITIES := {
 }
 #effect -> shield color. The order: back (biggest) to front
 const PROTECT_COLORS := {
+	"confused": Color(0.45, 0.3, 0.95),	
+	"stunned": Color(0.2, 0.85, 0.3),	
+	"threat": Color(0.2, 0.45, 1.0),	
 	"damage": Color(0.9, 0.15, 0.15),
-	"threat": Color(0.2, 0.45, 1.0),
-	"stunned": Color(0.2, 0.85, 0.3),
-	"confused": Color(0.45, 0.3, 0.95),
 }
 #size of the front shield, in pixels of a CFConst.CARD_SIZE card, and how
 #much bigger each shield behind it is
@@ -169,7 +169,7 @@ var shield_size_step := 7.0
 #the shields' center, as a fraction of the card's width and height
 var shield_center := Vector2(0.5, 3.0 / 4.0)
 #the glow: modulate pulsing up to this (alpha > 1: brighter), and back
-var shield_glow_alpha := 3.0
+var shield_glow_alpha := 1.8
 var shield_pulse_time := 1.5
 var _shields: Control
 var _shield_effects := []

@@ -1,0 +1,99 @@
+{
+	"_comments": "Fear No Evil campaign, The Raft Breakout with 2 check marks: each Prisoner minion in play gets a tough status card and a facedown boost card. The minions are revealed by the main scheme's setup (a sequence): the setup flow plays it before the campaign setup step. The mulligan is offered as usual",
+	"init_campaign": {
+		"campaign_id": "fne",
+		"current_node": "the_raft_breakout",
+		"nodes": {
+			"art_museum_heist": {
+				"status": "open",
+				"attempts": 0,
+				"progress": 0
+			},
+			"the_getaway": {
+				"status": "open",
+				"attempts": 0,
+				"progress": 0
+			},
+			"protection_racket": {
+				"status": "open",
+				"attempts": 0,
+				"progress": 0
+			},
+			"the_raft_breakout": {
+				"status": "open",
+				"attempts": 0,
+				"progress": 2
+			},
+			"stop_the_presses": {
+				"status": "open",
+				"attempts": 0,
+				"progress": 0
+			},
+			"kingpin": {
+				"status": "open",
+				"attempts": 0
+			}
+		}
+	},
+	"init": {
+		"phase": "GAME_NOT_STARTED",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "She-Hulk"
+				}
+			}
+		]
+	},
+	"actions": [
+		{
+			"type": "other",
+			"value": "wait_a_lot"
+		},
+		{
+			"type": "select",
+			"value": "cancel",
+			"_comments": "No mulligan"
+		},
+		{
+			"type": "other",
+			"value": "wait_a_bit"
+		}
+	],
+	"additional_checks": [
+		{
+			"func_name": "count_cards==1",
+			"func_params": {
+				"subject": "boardseek",
+				"subject_count": "all",
+				"filter_state_seek": [
+					{
+						"filter_properties": {
+							"type_code": "minion",
+							"trait_prisoner": 1
+						}
+					}
+				]
+			}
+		},
+		{
+			"func_name": "count_tokens==1",
+			"func_params": {
+				"subject": "boardseek",
+				"filter_state_seek": [
+					{
+						"filter_properties": {
+							"type_code": "minion",
+							"trait_prisoner": 1
+						}
+					}
+				],
+				"token_name": "tough"
+			}
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"board": {}
+	}
+}

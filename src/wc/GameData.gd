@@ -191,6 +191,7 @@ var menu_command:= {}
 
 func stop_game():
 	_game_started = false
+	_setup_flow = false
 
 #TODO hack: I've had issues where a new game would start with
 #remaining bits of previous games
@@ -221,6 +222,59 @@ func start_game():
 
 func is_game_started():
 	return _game_started
+
+#
+# The setup flow: during the setup steps (Board, LOADING_STEPS SETUP_*),
+# before the game starts, the game flow plays what setup scripts start
+# (sequences, encounter cards revealed, attacks, priority scripts): the
+# rules reveal cards at setup (The Raft Breakout's Prisoner minions), and a
+# later setup step acts on them (the campaign's). No phase step: the game
+# isn't started (PhaseContainer._process)
+#
+var _setup_flow := false
+#a setup step waiting this long for the game flow goes on anyway (logged):
+#a script waiting for something that only comes once the game starts
+const SETUP_FLOW_TIMEOUT := 20.0
+
+func start_setup_flow():
+	_setup_flow = true
+
+func stop_setup_flow():
+	_setup_flow = false
+
+func is_setup_flow() -> bool:
+	return _setup_flow and !_game_started
+
+#what the setup flow still has to do ("": nothing)
+func get_setup_flow_work() -> String:
+	if !theStack.is_idle():
+		return "stack"
+	if theStack.has_local_inbox_entries():
+		return "inbox"
+	if _priority_scripts or _current_priority_script:
+		return "priority"
+	if scripted_play_sequence or scripted_play_sequence_low_priority or !_ready_for_next_sequence:
+		return "sequence"
+	if immediate_encounters or (_current_encounter and is_instance_valid(_current_encounter)):
+		return "encounter"
+	if attackers:
+		return "attackers"
+	if cfc.get_modal_menu():
+		return "menu"
+	return ""
+
+#until the game flow is done with what the setup step started
+func wait_for_setup_flow():
+	#a few frames for what the step started to reach the flow
+	for _i in 3:
+		yield(get_tree(), "idle_frame")
+	var waited := 0.0
+	while get_setup_flow_work():
+		if waited >= SETUP_FLOW_TIMEOUT:
+			cfc.LOG("{warning} setup step: the game flow still has " + get_setup_flow_work() + " work after " + str(SETUP_FLOW_TIMEOUT) + "s, going on", true)
+			return
+		yield(get_tree().create_timer(0.05), "timeout")
+		waited += 0.05
 
 func is_announce_ongoing():
 	return theAnnouncer and theAnnouncer.is_announce_ongoing()

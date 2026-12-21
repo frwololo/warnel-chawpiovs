@@ -1894,6 +1894,20 @@ func test_integrity(json_card_data) -> Array:
 	return errors
 
 
+#the modular sets of a test that doesn't choose them: the scenario's
+#recommended ones, as many as its "modular_rules" count for this team
+#(Apprehending Rogue Agents: 1 + 1 per player), the first ones, not at
+#random (tests are deterministic)
+func _default_test_modulars(scenario_data: Dictionary, hero_count: int) -> Array:
+	var defaults = scenario_data.get("modular_default", []).duplicate()
+	var rules = scenario_data.get("modular_rules", {})
+	if typeof(rules) != TYPE_DICTIONARY or !rules:
+		return defaults
+	var count = WCUtils.retrieve_integer_property("count", rules, {"hero_count": hero_count})
+	if count <= 0 or count >= defaults.size():
+		return defaults
+	return defaults.slice(0, count - 1)
+
 func load_scenario(init_state):
 	var team:= {}
 	var i = 0
@@ -1933,7 +1947,7 @@ func load_scenario(init_state):
 		"team": serialized_team,
 		"scheme_id" : ScenarioDeckData._get_corrected_scheme_card_id(scenario_data["code"]), 
 		#a test can choose the modular sets (The Hood: 7 among 9 at random)
-		"modular_encounters":scenario_load_data.get("modular_encounters", scenario_data["modular_default"]).duplicate(),
+		"modular_encounters":scenario_load_data.get("modular_encounters", _default_test_modulars(scenario_data, serialized_team.size())).duplicate(),
 		"expert_mode": false,
 		"scenario_options": scenario_options,
 		#the mission area (Age of Apocalypse) outside a campaign test

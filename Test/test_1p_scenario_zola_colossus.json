@@ -322,182 +322,149 @@
 			"encounters_reveal1": [],
 			"deck1": [
 				{
-					"card": "32013",
-					"owner_hero_id": 1,
-					"_comments": "Protective Training"
+					"card": "Armor Up #32010",
+					"owner_hero_id": 1
 				},
 				{
-					"card": "32017",
-					"owner_hero_id": 1,
-					"_comments": "Mutant Protectors"
+					"card": "Armor Up #32010",
+					"owner_hero_id": 1
 				},
 				{
-					"card": "32017",
-					"owner_hero_id": 1,
-					"_comments": "Mutant Protectors"
+					"card": "Bait and Switch #32015",
+					"owner_hero_id": 1
 				},
 				{
-					"card": "32011",
-					"owner_hero_id": 1,
-					"_comments": "Nightcrawler - Kurt Wagner"
+					"card": "Bait and Switch #32015",
+					"owner_hero_id": 1
 				},
 				{
-					"card": "32016",
-					"owner_hero_id": 1,
-					"_comments": "Perseverance"
+					"card": "Bulletproof Protector #32009",
+					"owner_hero_id": 1
 				},
 				{
-					"card": "32010",
-					"owner_hero_id": 1,
-					"_comments": "Armor Up"
+					"card": "Bulletproof Protector #32009",
+					"owner_hero_id": 1
 				},
 				{
-					"card": "32016",
-					"owner_hero_id": 1,
-					"_comments": "Perseverance"
+					"card": "Defensive Energy #32018",
+					"owner_hero_id": 1
 				},
 				{
-					"card": "32012",
-					"owner_hero_id": 1,
-					"_comments": "Polaris - Lorna Dane"
+					"card": "Defensive Energy #32018",
+					"owner_hero_id": 1
 				},
 				{
-					"card": "32004",
-					"owner_hero_id": 1,
-					"_comments": "Iron Will"
+					"card": "Energy #01088",
+					"owner_hero_id": 1
 				},
 				{
-					"card": "32021",
-					"owner_hero_id": 1,
-					"_comments": "Shadow and Steel"
+					"card": "Genius #01089",
+					"owner_hero_id": 1
 				},
 				{
-					"card": "32008",
-					"owner_hero_id": 1,
-					"_comments": "Steel Fist"
+					"card": "Iron Will #32004",
+					"owner_hero_id": 1
 				},
 				{
-					"card": "32018",
-					"owner_hero_id": 1,
-					"_comments": "Defensive Energy"
+					"card": "Made of Rage #32007",
+					"owner_hero_id": 1
 				},
 				{
-					"card": "32020",
-					"owner_hero_id": 1,
-					"_comments": "The X-Jet"
+					"card": "Made of Rage #32007",
+					"owner_hero_id": 1
 				},
 				{
-					"card": "32005",
-					"owner_hero_id": 1,
-					"_comments": "Titanium Muscles"
+					"card": "Mutant Protectors #32017",
+					"owner_hero_id": 1
 				},
 				{
-					"card": "32007",
-					"owner_hero_id": 1,
-					"_comments": "Made of Rage"
+					"card": "Mutant Protectors #32017",
+					"owner_hero_id": 1
 				},
 				{
-					"card": "32014",
-					"owner_hero_id": 1,
-					"_comments": "Powerful Punch"
+					"card": "Mutant Protectors #32017",
+					"owner_hero_id": 1
 				},
 				{
-					"card": "32013",
-					"owner_hero_id": 1,
-					"_comments": "Protective Training"
+					"card": "Nightcrawler - Kurt Wagner #32011",
+					"owner_hero_id": 1
 				},
 				{
-					"card": "32018",
-					"owner_hero_id": 1,
-					"_comments": "Defensive Energy"
+					"card": "Perseverance #32016",
+					"owner_hero_id": 1
 				},
 				{
-					"card": "01090",
-					"owner_hero_id": 1,
-					"_comments": "Strength"
+					"card": "Perseverance #32016",
+					"owner_hero_id": 1
 				},
 				{
-					"card": "32006",
-					"owner_hero_id": 1,
-					"_comments": "Organic Steel"
+					"card": "Perseverance #32016",
+					"owner_hero_id": 1
 				},
 				{
-					"card": "32010",
-					"owner_hero_id": 1,
-					"_comments": "Armor Up"
+					"card": "Piotr's Studio #32003",
+					"owner_hero_id": 1
 				},
 				{
-					"card": "01089",
-					"owner_hero_id": 1,
-					"_comments": "Genius"
+					"card": "Powerful Punch #32014",
+					"owner_hero_id": 1
 				},
 				{
-					"card": "32016",
-					"owner_hero_id": 1,
-					"_comments": "Perseverance"
+					"card": "Powerful Punch #32014",
+					"owner_hero_id": 1
 				},
 				{
-					"card": "32008",
-					"owner_hero_id": 1,
-					"_comments": "Steel Fist"
+					"card": "Professor X - Charles Xavier #32019",
+					"owner_hero_id": 1
 				},
 				{
-					"card": "32013",
-					"owner_hero_id": 1,
-					"_comments": "Protective Training"
+					"card": "Protective Training #32013",
+					"owner_hero_id": 1
 				},
 				{
-					"card": "32008",
-					"owner_hero_id": 1,
-					"_comments": "Steel Fist"
+					"card": "Protective Training #32013",
+					"owner_hero_id": 1
 				},
 				{
-					"card": "32009",
-					"owner_hero_id": 1,
-					"_comments": "Bulletproof Protector"
+					"card": "Protective Training #32013",
+					"owner_hero_id": 1
 				},
 				{
-					"card": "32015",
-					"owner_hero_id": 1,
-					"_comments": "Bait and Switch"
+					"card": "Steel Fist #32008",
+					"owner_hero_id": 1
 				},
 				{
-					"card": "32014",
-					"owner_hero_id": 1,
-					"_comments": "Powerful Punch"
+					"card": "Steel Fist #32008",
+					"owner_hero_id": 1
 				},
 				{
-					"card": "32015",
-					"owner_hero_id": 1,
-					"_comments": "Bait and Switch"
+					"card": "Strength #01090",
+					"owner_hero_id": 1
 				},
 				{
-					"card": "32007",
-					"owner_hero_id": 1,
-					"_comments": "Made of Rage"
+					"card": "The X-Jet #32020",
+					"owner_hero_id": 1
 				},
 				{
-					"card": "32014",
-					"owner_hero_id": 1,
-					"_comments": "Powerful Punch"
+					"card": "Titanium Muscles #32005",
+					"owner_hero_id": 1
 				}
 			],
 			"discard1": [],
 			"enemies1": [
 				{
-					"card": "04114",
+					"card": "Ultimate Bio-Servant #04114",
 					"owner_hero_id": 0,
-					"_comments": "Ultimate Bio-Servant",
 					"tokens": {
 						"tough": 1
 					}
 				}
 			],
+			"misc_encounter1": [],
 			"identity1": [
 				{
-					"card": "32001b",
+					"card": "Piotr Rasputin #32001b",
 					"owner_hero_id": 1,
-					"_comments": "Piotr Rasputin",
 					"tokens": {
 						"__can_change_form": 1
 					}
@@ -507,39 +474,38 @@
 			"upgrade_support1": [],
 			"hand1": [
 				{
-					"card": "01088",
-					"owner_hero_id": 1,
-					"_comments": "Energy"
+					"card": "Bait and Switch #32015",
+					"owner_hero_id": 1
 				},
 				{
-					"card": "32017",
+					"card": "Organic Steel #32006",
 					"owner_hero_id": 1,
-					"_comments": "Mutant Protectors"
+					"script_variables": {
+						"my_all_purpose_token_name": "steel"
+					}
 				},
 				{
-					"card": "32015",
-					"owner_hero_id": 1,
-					"_comments": "Bait and Switch"
+					"card": "Powerful Punch #32014",
+					"owner_hero_id": 1
 				},
 				{
-					"card": "32009",
-					"owner_hero_id": 1,
-					"_comments": "Bulletproof Protector"
+					"card": "Shadow and Steel #32021",
+					"owner_hero_id": 1
 				},
 				{
-					"card": "32019",
-					"owner_hero_id": 1,
-					"_comments": "Professor X - Charles Xavier"
+					"card": "Polaris - Lorna Dane #32012",
+					"owner_hero_id": 1
 				},
 				{
-					"card": "32003",
-					"owner_hero_id": 1,
-					"_comments": "Piotr's Studio"
+					"card": "Steel Fist #32008",
+					"owner_hero_id": 1
 				},
 				{
-					"card": "32006",
+					"card": "Organic Steel #32006",
 					"owner_hero_id": 1,
-					"_comments": "Organic Steel"
+					"script_variables": {
+						"my_all_purpose_token_name": "steel"
+					}
 				}
 			],
 			"others": [

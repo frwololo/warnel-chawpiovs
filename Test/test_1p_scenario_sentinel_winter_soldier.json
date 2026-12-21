@@ -247,14 +247,6 @@
 					}
 				},
 				{
-					"card": "32100",
-					"owner_hero_id": 0,
-					"_comments": "Abduction Protocols",
-					"tokens": {
-						"threat": 4
-					}
-				},
-				{
 					"card": "32104",
 					"owner_hero_id": 0,
 					"_comments": "Operation Zero Tolerance",
@@ -269,7 +261,15 @@
 					"tokens": {
 						"threat": 4
 					}
-				}
+				},
+				{
+					"card": "32100",
+					"owner_hero_id": 0,
+					"_comments": "Abduction Protocols",
+					"tokens": {
+						"threat": 4
+					}
+				},				
 			],
 			"villain_misc": [],
 			"victory_display": [],

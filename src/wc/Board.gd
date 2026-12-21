@@ -37,6 +37,11 @@ enum LOADING_STEPS {
 	CARDS_PRELOADED,
 	CARDS_PRELOADED_SKIP_LOAD,	
 	CARDS_MOVED,
+	#the setup steps, each one done by every client (its scripts, their
+	#reveals, sequences, choices: the setup flow) before the next one starts
+	SETUP_SCHEME,
+	SETUP_CAMPAIGN,
+	SETUP_FINISH,
 	READY_TO_START,
 	SCENARIO_DESCRIPTION,	
 	START_GAME
@@ -45,6 +50,8 @@ enum LOADING_STEPS {
 # a temporary variable to move cards after all clients have loaded them,
 # to avoid scripts triggering incorrectly
 var _post_load_move:= {}
+#the cards (sides flipped to) revealed during setup: {card: true}
+var _revealed_at_setup := {}
 var _guid_translation = {}
 var card_to_card_data := {}
 
@@ -244,8 +251,15 @@ func load_next_step(next_step):
 			post_load_move()
 			cfc._rpc(self,"ready_for_step", LOADING_STEPS.SCENARIO_DESCRIPTION)			
 		LOADING_STEPS.CARDS_MOVED:
+			gameData.start_setup_flow()
 			post_cards_moved_load()
-			#next step called from within function
+			#next steps called from within the setup functions
+		LOADING_STEPS.SETUP_SCHEME:
+			setup_scheme()
+		LOADING_STEPS.SETUP_CAMPAIGN:
+			setup_campaign()
+		LOADING_STEPS.SETUP_FINISH:
+			setup_finish()
 		LOADING_STEPS.READY_TO_START:
 			if gameData.pending_continue:
 				#a continued game (GameData.continue_game): the board went through
@@ -873,7 +887,11 @@ func post_cards_moved_load():
 	############
 	
 	#campaign mode: after the scenario's own setup (the main scheme's "setup"
-	#script, below), see run_campaign_setup
+	#script, setup_scheme), see setup_campaign
+	_end_setup_step(LOADING_STEPS.SETUP_SCHEME)
+
+#Setup Step 12 (the scenario's own setup: its main scheme's "setup" script)
+func setup_scheme():
 
 
 	
@@ -907,12 +925,19 @@ func post_cards_moved_load():
 	var func_return = scheme.execute_scripts_no_stack(scheme, "setup")
 	if func_return is GDScriptFunctionState && func_return.is_valid():
 		yield(func_return, "completed")		
+	_end_setup_step(LOADING_STEPS.SETUP_CAMPAIGN)
 
-	#Setup Step 13 (campaign mode), once the scenario is set up (its main
-	#scheme is on its playing side)
-	func_return = run_campaign_setup()
+#Setup Step 13 (campaign mode), once the scenario is set up (its main
+#scheme is on its playing side, the cards its setup revealed in play)
+func setup_campaign():
+	var func_return = run_campaign_setup()
 	if func_return is GDScriptFunctionState && func_return.is_valid():
 		yield(func_return, "completed")
+	_end_setup_step(LOADING_STEPS.SETUP_FINISH)
+
+func setup_finish():
+	var scheme = gameData.get_main_scheme()
+	var func_return = null
 
 	############
 	#Setup Step 14: Draw Cards. Each player draws cards from their deck
@@ -964,8 +989,13 @@ func post_cards_moved_load():
 
 
 	#TODO better way to do a reveal ?
+	#a villain or scheme already revealed during setup (a side it flipped to:
+	#Attack on Knowhere - 1A flips to 1B, revealed then, now that the setup
+	#flow plays its "for each player" reveal) isn't revealed again
 	var current_villain = get_villain_card()
-	if current_villain:
+	if current_villain and _revealed_at_setup.has(current_villain):
+		pass
+	elif current_villain:
 		func_return = current_villain.execute_scripts_no_stack(current_villain, "reveal")
 		if func_return is GDScriptFunctionState && func_return.is_valid():
 			yield(func_return, "completed")	
@@ -973,9 +1003,11 @@ func post_cards_moved_load():
 		var _error = 1		
 				
 
-	func_return = scheme.execute_scripts_no_stack(scheme, "reveal")
-	if func_return is GDScriptFunctionState && func_return.is_valid():
-		yield(func_return, "completed")		
+	if !_revealed_at_setup.has(scheme):
+		func_return = scheme.execute_scripts_no_stack(scheme, "reveal")
+		if func_return is GDScriptFunctionState && func_return.is_valid():
+			yield(func_return, "completed")
+	_revealed_at_setup = {}		
 
 	if !_has_victory_cards:
 		cfc.NMAP["victory_display"].visible = false
@@ -984,7 +1016,19 @@ func post_cards_moved_load():
 	#resolved, when the first step starts (see GameData.save_restart_point)
 	gameData.restart_point_pending = true
 
-	cfc._rpc(self,"ready_for_step", LOADING_STEPS.READY_TO_START)
+	_end_setup_step(LOADING_STEPS.READY_TO_START)
+
+#a setup step is over once the game flow has nothing left (the scripts it
+#started: sequences, cards revealed, choices): then this client is ready for
+#the next one. After the last one the setup flow stops (the game flow then
+#waits for the game to start)
+func _end_setup_step(next_step):
+	var func_return = gameData.wait_for_setup_flow()
+	if func_return is GDScriptFunctionState && func_return.is_valid():
+		yield(func_return, "completed")
+	if next_step == LOADING_STEPS.READY_TO_START:
+		gameData.stop_setup_flow()
+	cfc._rpc(self,"ready_for_step", next_step)
 
 #the campaign's Setup steps: a "campaign_setup" rule of the game observer
 #(ScenarioDeckData._add_campaign_setup). The cards the campaign added to the
@@ -2074,6 +2118,9 @@ func swap_card(card:WCCard, to_card_id):
 		var func_return = new_card.execute_scripts(new_card, "reveal")
 		while func_return is GDScriptFunctionState && func_return.is_valid():
 			func_return = func_return.resume()	
+		#revealed during setup: setup_finish doesn't reveal it again
+		if !gameData.is_game_started():
+			_revealed_at_setup[new_card] = true
 			
 		func_return = new_card.execute_scripts(new_card, "post_reveal")
 		while func_return is GDScriptFunctionState && func_return.is_valid():

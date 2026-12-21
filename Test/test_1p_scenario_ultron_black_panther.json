@@ -257,202 +257,252 @@
 			"tmp_pile3": [],
 			"encounters_facedown1": [],
 			"encounters_reveal1": [],
-			"deck1": [
-				{
-					"card": "Ancestral Knowledge #01042",
-					"owner_hero_id": 1
-				},
-				{
-					"card": "Armored Vest #01081",
-					"owner_hero_id": 1
-				},
-				{
-					"card": "Armored Vest #01081",
-					"owner_hero_id": 1
-				},
-				{
-					"card": "Black Widow - Natasha Romanoff #01075",
-					"owner_hero_id": 1
-				},
-				{
-					"card": "Counter-Punch #01077",
-					"owner_hero_id": 1
-				},
-				{
-					"card": "Emergency #01085",
-					"owner_hero_id": 1
-				},
-				{
-					"card": "Energy #01088",
-					"owner_hero_id": 1
-				},
-				{
-					"card": "Genius #01089",
-					"owner_hero_id": 1
-				},
-				{
-					"card": "Get Behind Me! #01078",
-					"owner_hero_id": 1
-				},
-				{
-					"card": "Get Behind Me! #01078",
-					"owner_hero_id": 1
-				},
-				{
-					"card": "Haymaker #01087",
-					"owner_hero_id": 1
-				},
-				{
-					"card": "Helicarrier #01092",
-					"owner_hero_id": 1
-				},
-				{
-					"card": "Indomitable #01082",
-					"owner_hero_id": 1
-				},
-				{
-					"card": "Indomitable #01082",
-					"owner_hero_id": 1
-				},
-				{
-					"card": "Luke Cage #01076",
-					"owner_hero_id": 1
-				},
-				{
-					"card": "Med Team #01080",
-					"owner_hero_id": 1,
-					"script_variables": {
-						"my_all_purpose_token_name": "medical"
-					}
-				},
-				{
-					"card": "Med Team #01080",
-					"owner_hero_id": 1,
-					"script_variables": {
-						"my_all_purpose_token_name": "medical"
-					}
-				},
-				{
-					"card": "Mockingbird - Bobbi Morse #01083",
-					"owner_hero_id": 1
-				},
-				{
-					"card": "Nick Fury #01084",
-					"owner_hero_id": 1
-				},
-				{
-					"card": "Panther Claws #01047",
-					"owner_hero_id": 1
-				},
-				{
-					"card": "Strength #01090",
-					"owner_hero_id": 1
-				},
-				{
-					"card": "Tactical Genius #01048",
-					"owner_hero_id": 1
-				},
-				{
-					"card": "Tenacity #01093",
-					"owner_hero_id": 1
-				},
-				{
-					"card": "The Golden City #01045",
-					"owner_hero_id": 1
-				},
-				{
-					"card": "The Power of Protection #01079",
-					"owner_hero_id": 1
-				},
-				{
-					"card": "The Power of Protection #01079",
-					"owner_hero_id": 1
-				},
-				{
-					"card": "Vibranium #01044",
-					"owner_hero_id": 1
-				},
-				{
-					"card": "Vibranium #01044",
-					"owner_hero_id": 1
-				},
-				{
-					"card": "Vibranium Suit #01049",
-					"owner_hero_id": 1
-				},
-				{
-					"card": "Wakanda Forever! #01043a",
-					"owner_hero_id": 1
-				},
-				{
-					"card": "Wakanda Forever! #01043c",
-					"owner_hero_id": 1
-				},
-				{
-					"card": "Wakanda Forever! #01043d",
-					"owner_hero_id": 1
-				},
-				{
-					"card": "Wakanda Forever! #01043d",
-					"owner_hero_id": 1
+		"deck1": [
+			{
+				"card": "Ancestral Knowledge #01042",
+				"owner_hero_id": 1,
+				
+			},
+			{
+				"card": "Armored Vest #01081",
+				"owner_hero_id": 1,
+				
+			},
+			{
+				"card": "Armored Vest #01081",
+				"owner_hero_id": 1,
+				
+			},
+			{
+				"card": "Black Widow - Natasha Romanoff #01075",
+				"owner_hero_id": 1,
+				
+			},
+			{
+				"card": "Counter-Punch #01077",
+				"owner_hero_id": 1,
+				
+			},
+			{
+				"card": "Emergency #01085",
+				"owner_hero_id": 1,
+				
+			},
+			{
+				"card": "Energy #01088",
+				"owner_hero_id": 1,
+				
+			},
+			{
+				"card": "Genius #01089",
+				"owner_hero_id": 1,
+				
+			},
+			{
+				"card": "Get Behind Me! #01078",
+				"owner_hero_id": 1,
+				
+			},
+			{
+				"card": "Get Behind Me! #01078",
+				"owner_hero_id": 1,
+				
+			},
+			{
+				"card": "Haymaker #01087",
+				"owner_hero_id": 1,
+				
+			},
+			{
+				"card": "Helicarrier #01092",
+				"owner_hero_id": 1,
+				
+			},
+			{
+				"card": "Indomitable #01082",
+				"owner_hero_id": 1,
+				
+			},
+			{
+				"card": "Indomitable #01082",
+				"owner_hero_id": 1,
+				
+			},
+			{
+				"card": "Luke Cage #01076",
+				"owner_hero_id": 1,
+				
+			},
+			{
+				"card": "Med Team #01080",
+				"owner_hero_id": 1,
+				
+				"script_variables": {
+					"my_all_purpose_token_name": "medical"
 				}
-			],
-			"discard1": [],
-			"enemies1": [
-				{
-					"card": "Shuri #01041",
-					"owner_hero_id": 1,
-					"facedown_properties": {
-						"_code": "01041",
-						"code": "01041",
-						"attack": 0,
-						"health": 0,
-						"scheme": 0,
-						"shortname": "Drone",
-						"trait_drone": 1,
-						"type_code": "minion",
-						"macro_name": "ultron_drone"
-					}
+			},
+			{
+				"card": "Med Team #01080",
+				"owner_hero_id": 1,
+				
+				"script_variables": {
+					"my_all_purpose_token_name": "medical"
 				}
-			],
-			"misc_encounter1": [],
-			"identity1": [
-				{
-					"card": "T'Challa #01040b",
-					"owner_hero_id": 1,
-					"tokens": {
-						"__can_change_form": 1
-					}
+			},
+			{
+				"card": "Mockingbird - Bobbi Morse #01083",
+				"owner_hero_id": 1,
+				
+			},
+			{
+				"card": "Nick Fury #01084",
+				"owner_hero_id": 1,
+				
+			},
+			{
+				"card": "Panther Claws #01047",
+				"owner_hero_id": 1,
+				
+			},
+			{
+				"card": "Strength #01090",
+				"owner_hero_id": 1,
+				
+			},
+			{
+				"card": "Tactical Genius #01048",
+				"owner_hero_id": 1,
+				
+			},
+			{
+				"card": "Tenacity #01093",
+				"owner_hero_id": 1,
+				
+			},
+			{
+				"card": "The Golden City #01045",
+				"owner_hero_id": 1,
+				
+			},
+			{
+				"card": "The Power of Protection #01079",
+				"owner_hero_id": 1,
+				
+			},
+			{
+				"card": "Vibranium #01044",
+				"owner_hero_id": 1,
+				
+			},
+			{
+				"card": "Vibranium #01044",
+				"owner_hero_id": 1,
+				
+			},
+			{
+				"card": "Vibranium Suit #01049",
+				"owner_hero_id": 1,
+				
+			},
+			{
+				"card": "Wakanda Forever! #01043a",
+				"owner_hero_id": 1,
+				
+			},
+			{
+				"card": "Wakanda Forever! #01043c",
+				"owner_hero_id": 1,
+				
+			},
+			{
+				"card": "Wakanda Forever! #01043d",
+				"owner_hero_id": 1,
+				
+			},
+			{
+				"card": "Wakanda Forever! #01043d",
+				"owner_hero_id": 1,
+				
+			}
+		],
+		"discard1": [
+
+		],
+		"enemies1": [
+			{
+				"card": "Shuri #01041",
+				"owner_hero_id": 1,
+				
+				"facedown_properties": {
+					"_code": "01041",
+					"code": "01041",
+					"attack": 0,
+					"health": 0,
+					"scheme": 0,
+					"shortname": "Drone",
+					"trait_drone": 1,
+					"type_code": "minion",
+					"macro_name": "ultron_drone"
 				}
-			],
-			"allies1": [],
-			"upgrade_support1": [],
-			"hand1": [
-				{
-					"card": "First Aid #01086",
-					"owner_hero_id": 1
-				},
-				{
-					"card": "Wakanda Forever! #01043b",
-					"owner_hero_id": 1
-				},
-				{
-					"card": "Counter-Punch #01077",
-					"owner_hero_id": 1
-				},
-				{
-					"card": "Avengers Mansion #01091",
-					"owner_hero_id": 1
-				},
-				{
-					"card": "Vibranium #01044",
-					"owner_hero_id": 1
-				},
-				{
-					"card": "Energy Daggers #01046",
-					"owner_hero_id": 1
+			}
+		],
+		"misc_encounter1": [
+
+		],
+		"identity1": [
+			{
+				"card": "T'Challa #01040b",
+				"owner_hero_id": 1,
+				
+				"tokens": {
+					"__can_change_form": 1
 				}
-			]
+			}
+		],
+		"allies1": [
+
+		],
+		"upgrade_support1": [
+
+		],
+		"hand1": [
+			{
+				"card": "First Aid #01086",
+				"owner_hero_id": 1,
+				
+			},
+			{
+				"card": "Wakanda Forever! #01043b",
+				"owner_hero_id": 1,
+				
+			},
+			{
+				"card": "Counter-Punch #01077",
+				"owner_hero_id": 1,
+				
+			},
+			{
+				"card": "Avengers Mansion #01091",
+				"owner_hero_id": 1,
+				
+			},
+			{
+				"card": "Vibranium #01044",
+				"owner_hero_id": 1,
+				
+			},
+			{
+				"card": "The Power of Protection #01079",
+				"owner_hero_id": 1,
+				
+			},
+			{
+				"card": "Energy Daggers #01046",
+				"owner_hero_id": 1,
+				
+			}
+		]
+
 		}
 	}
 }

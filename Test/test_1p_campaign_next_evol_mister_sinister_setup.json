@@ -54,11 +54,11 @@
 		"board": {
 			"schemes": [
 				{
-					"card": "Practice Maneuvers"
-				},
-				{
 					"card": "Bulking Up"
 				},
+				{
+					"card": "Practice Maneuvers"
+				},				
 				{
 					"card": "Teleported Away",
 					"tokens": {

@@ -291,7 +291,12 @@
 					"card": "21096",
 					"owner_hero_id": 0,
 					"_comments": "Corvus Glaive - 2"
-				}
+				},
+				{
+					"card": "21100b",
+					"owner_hero_id": 0,
+					"_comments": "Avengers Tower",
+				}				
 			],
 			"removed_from_game": [
 				{

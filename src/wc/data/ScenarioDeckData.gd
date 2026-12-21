@@ -1027,6 +1027,19 @@ func get_simple_encounter_deck(encounter_sets):
 					if code.begins_with(existing_code): #we have the more precise
 						result_deck.erase(existing_card_data)
 						set_aside.erase(existing_card_data)
+					#the two sides of a double sided card (Mutants at the Mall
+					#and Jubilee): the B side is set aside, not shuffled in the
+					#encounter deck (a card flipping takes its other side from
+					#set_aside: found in the deck, another copy was created)
+					elif _are_sides_of_one_card(card_data, existing_card_data):
+						if code.ends_with("b"):
+							add_to_encounter_deck = false
+							if !set_aside_index.has(code):
+								add_to_set_aside(card_data)
+						else:
+							result_deck.erase(existing_card_data)
+							if !set_aside_index.has(existing_code):
+								add_to_set_aside(existing_card_data)
 					else:
 						if card_data["Name"] == existing_card_data["Name"]:
 							add_to_encounter_deck = false
@@ -1042,6 +1055,10 @@ func get_simple_encounter_deck(encounter_sets):
 			if added_to_scenario:
 				get_extra_cards_aside(code)	
 	return result_deck
+
+static func _are_sides_of_one_card(card_data: Dictionary, other_data: Dictionary) -> bool:
+	return str(card_data.get("back_card_code", "")) == str(other_data.get("code", "")) \
+			or str(other_data.get("back_card_code", "")) == str(card_data.get("code", ""))
 
 func get_aside_deck():
 	if (encounter_deck.empty()):

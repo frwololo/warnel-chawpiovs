@@ -50,164 +50,132 @@
 			"discard_villain": [],
 			"deck_villain": [
 				{
-					"card": "16086",
-					"owner_hero_id": 0,
-					"_comments": "\"I Have You Now!\""
+					"card": "Servant Bot #16136",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "16124",
-					"owner_hero_id": 0,
-					"_comments": "The Beyonder's Blazer"
+					"card": "The Beyonder's Blazer #16124",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "16137",
-					"owner_hero_id": 0,
-					"_comments": "Starshark"
+					"card": "Criminal Past #04026",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "16128",
-					"owner_hero_id": 0,
-					"_comments": "Magical Teapot"
+					"card": "Crystal Ball #16130",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "01186",
-					"owner_hero_id": 0,
-					"_comments": "Advance"
+					"card": "The Poison #16125",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "01186",
-					"owner_hero_id": 0,
-					"_comments": "Advance"
+					"card": "Magical Teapot #16128",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "16137",
-					"owner_hero_id": 0,
-					"_comments": "Starshark"
+					"card": "Vandarian Power Stone #16126",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "16135",
-					"owner_hero_id": 0,
-					"_comments": "Psionic Ghost"
+					"card": "Cloak of Hercules #16122",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "16127",
-					"owner_hero_id": 0,
-					"_comments": "Hujahdarian Monarch Egg"
+					"card": "\"I Have You Now!\" #16086",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "01189",
-					"owner_hero_id": 0,
-					"_comments": "Gang-Up"
+					"card": "Servant Bot #16136",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "16130",
-					"owner_hero_id": 0,
-					"_comments": "Crystal Ball"
+					"card": "Psionic Ghost #16135",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "16086",
-					"owner_hero_id": 0,
-					"_comments": "\"I Have You Now!\""
+					"card": "\"I Have You Now!\" #16086",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "16135",
-					"owner_hero_id": 0,
-					"_comments": "Psionic Ghost"
+					"card": "Impossible Geometry #16087",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "16086",
-					"owner_hero_id": 0,
-					"_comments": "\"I Have You Now!\""
+					"card": "Impossible Geometry #16087",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "16136",
-					"owner_hero_id": 0,
-					"_comments": "Servant Bot"
+					"card": "Shadow of the Past #01190",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "04026",
-					"owner_hero_id": 0,
-					"_comments": "Criminal Past"
+					"card": "Servant Bot #16136",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "16129",
-					"owner_hero_id": 0,
-					"_comments": "Philosopher's Stone"
+					"card": "Psionic Ghost #16135",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "16135",
-					"owner_hero_id": 0,
-					"_comments": "Psionic Ghost"
+					"card": "Gang-Up #01189",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "16126",
-					"owner_hero_id": 0,
-					"_comments": "Vandarian Power Stone"
+					"card": "Starshark #16137",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "16087",
-					"owner_hero_id": 0,
-					"_comments": "Impossible Geometry"
+					"card": "Starshark #16137",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "16136",
-					"owner_hero_id": 0,
-					"_comments": "Servant Bot"
+					"card": "Hujahdarian Monarch Egg #16127",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "16135",
-					"owner_hero_id": 0,
-					"_comments": "Psionic Ghost"
+					"card": "Psionic Ghost #16135",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "16123",
-					"owner_hero_id": 0,
-					"_comments": "Obedience Potion"
+					"card": "Advance #01186",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "16125",
-					"owner_hero_id": 0,
-					"_comments": "The Poison"
+					"card": "Philosopher's Stone #16129",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "16087",
-					"owner_hero_id": 0,
-					"_comments": "Impossible Geometry"
+					"card": "Assault #01187",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "01188",
-					"owner_hero_id": 0,
-					"_comments": "Caught Off Guard"
+					"card": "Advance #01186",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "01187",
-					"owner_hero_id": 0,
-					"_comments": "Assault"
+					"card": "Assault #01187",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "01190",
-					"owner_hero_id": 0,
-					"_comments": "Shadow of the Past"
+					"card": "Psionic Ghost #16135",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "16136",
-					"owner_hero_id": 0,
-					"_comments": "Servant Bot"
+					"card": "Impossible Geometry #16087",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "16087",
-					"owner_hero_id": 0,
-					"_comments": "Impossible Geometry"
+					"card": "\"I Have You Now!\" #16086",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "16122",
-					"owner_hero_id": 0,
-					"_comments": "Cloak of Hercules"
+					"card": "Obedience Potion #16123",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "01187",
-					"owner_hero_id": 0,
-					"_comments": "Assault"
+					"card": "Caught Off Guard #01188",
+					"owner_hero_id": 0
 				}
 			],
 			"villain": [
@@ -287,19 +255,11 @@
 					"owner_hero_id": 0
 				},
 				{
-					"card": "Special Delivery #16148",
+					"card": "Museum Ship #16085b",
 					"owner_hero_id": 0
 				},
 				{
 					"card": "Cannonade #16144",
-					"owner_hero_id": 0
-				},
-				{
-					"card": "Blind Side #16145",
-					"owner_hero_id": 0
-				},
-				{
-					"card": "Rogue Vessel #16143",
 					"owner_hero_id": 0
 				},
 				{
@@ -311,11 +271,20 @@
 					"owner_hero_id": 0
 				},
 				{
-					"card": "Milano #16142",
+					"card": "Special Delivery #16148",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "Museum Ship #16085b",
+					"card": "Blind Side #16145",
 					"owner_hero_id": 0
+				},
+				{
+					"card": "Rogue Vessel #16143",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Milano #16142",
+					"owner_hero_id": 1
 				}
 			],
 			"removed_from_game": [

@@ -218,7 +218,9 @@ var _dbg_cfc_ongoing_processes_timer := 0.0
 var _process_status_msg = ""
 
 func _process(delta: float) -> void:
-	if !gameData.is_game_started():
+	#before the game starts, only the setup flow (GameData.is_setup_flow):
+	#what setup scripts start, no phase step
+	if !gameData.is_game_started() and !gameData.is_setup_flow():
 		_process_status_msg = "Game not started"
 		return
 	_log_if_phase_request_stuck()
@@ -303,6 +305,9 @@ func _process(delta: float) -> void:
 			gameData.enemy_activates(delta)
 			return
 	#"encounter" and "phase": the step's own work below
+	if !gameData.is_game_started():
+		_process_status_msg = "setup flow: no phase step"
+		return
 
 	#step 4d: nothing left but the phase step, after a new stack object
 	if work == "phase" and gameData.check_stack_idle():

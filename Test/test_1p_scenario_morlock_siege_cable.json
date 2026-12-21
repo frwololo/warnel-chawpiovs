@@ -199,7 +199,7 @@
 			],
 			"villain": [
 				{
-					"card": "Blockbuster - A #40071a",
+					"card": "Riptide - A #40075a",
 					"owner_hero_id": 0
 				}
 			],
@@ -228,11 +228,7 @@
 			"victory_display": [],
 			"set_aside": [
 				{
-					"card": "Cable #40001a",
-					"owner_hero_id": 1
-				},
-				{
-					"card": "Stryfe #40032",
+					"card": "Arclight - A #40070a",
 					"owner_hero_id": 0
 				},
 				{
@@ -240,28 +236,12 @@
 					"owner_hero_id": 0
 				},
 				{
-					"card": "Telekinetic Force Field #40034",
+					"card": "Blockbuster - A #40071a",
 					"owner_hero_id": 0
 				},
 				{
-					"card": "Mind Scan #40035",
-					"owner_hero_id": 0
-				},
-				{
-					"card": "Telekinetic Blast #40036",
-					"owner_hero_id": 0
-				},
-				{
-					"card": "Mutant Massacre - 2A #40078a",
-					"owner_hero_id": 0
-				},
-				{
-					"card": "Mutant Massacre - 2B #40078b",
-					"owner_hero_id": 0
-				},
-				{
-					"card": "Arclight - A #40070a",
-					"owner_hero_id": 0
+					"card": "Cable #40001a",
+					"owner_hero_id": 1
 				},
 				{
 					"card": "Chimera - A #40072a",
@@ -276,31 +256,55 @@
 					"owner_hero_id": 0
 				},
 				{
-					"card": "Riptide - A #40075a",
+					"card": "Hide! #40080",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Mind Scan #40035",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Morlock #40079",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Morlock #40079",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Morlock #40079",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Morlock #40079",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Mutant Massacre - 2A #40078a",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Mutant Massacre - 2B #40078b",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Routed #40081b",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Stryfe #40032",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Telekinetic Blast #40036",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Telekinetic Force Field #40034",
 					"owner_hero_id": 0
 				},
 				{
 					"card": "Vertigo - A #40076a",
-					"owner_hero_id": 0
-				},
-				{
-					"card": "Morlock #40079",
-					"owner_hero_id": 0
-				},
-				{
-					"card": "Morlock #40079",
-					"owner_hero_id": 0
-				},
-				{
-					"card": "Morlock #40079",
-					"owner_hero_id": 0
-				},
-				{
-					"card": "Morlock #40079",
-					"owner_hero_id": 0
-				},
-				{
-					"card": "Hide! #40080",
 					"owner_hero_id": 0
 				}
 			],

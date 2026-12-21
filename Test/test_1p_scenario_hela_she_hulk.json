@@ -230,62 +230,68 @@
 			"villain_misc": [],
 			"victory_display": [],
 			"set_aside": [
-				{
-					"card": "01019a",
-					"owner_hero_id": 1,
-					"_comments": "She-Hulk"
-				},
-				{
-					"card": "01161",
-					"owner_hero_id": 0,
-					"_comments": "Personal Challenge"
-				},
-				{
-					"card": "01162",
-					"owner_hero_id": 0,
-					"_comments": "Titania"
-				},
-				{
-					"card": "01163",
-					"owner_hero_id": 0,
-					"_comments": "Genetically Enhanced"
-				},
-				{
-					"card": "01164",
-					"owner_hero_id": 0,
-					"_comments": "Titania's Fury"
-				},
-				{
-					"card": "01164",
-					"owner_hero_id": 0,
-					"_comments": "Titania's Fury"
-				},
-				{
-					"card": "21136b",
-					"owner_hero_id": 0,
-					"_comments": "Hela - A2"
-				},
-				{
-					"card": "21145",
-					"owner_hero_id": 0,
-					"_comments": "Nidhogg"
-				},
-				{
-					"card": "21142",
-					"owner_hero_id": 0,
-					"_comments": "Gjallerbru"
-				},
-				{
-					"card": "21144",
-					"owner_hero_id": 0,
-					"_comments": "Skurge"
-				},
-				{
-					"card": "21141",
-					"owner_hero_id": 0,
-					"_comments": "Hall of Nastrond"
-				}
-			],
+			{
+				"card": "Genetically Enhanced #01163",
+				"owner_hero_id": 0,
+				
+			},
+			{
+				"card": "Gjallerbru #21142",
+				"owner_hero_id": 0,
+				
+			},
+			{
+				"card": "Hall of Nastrond #21141",
+				"owner_hero_id": 0,
+				
+			},
+			{
+				"card": "Hela - A2 #21136b",
+				"owner_hero_id": 0,
+				
+			},
+			{
+				"card": "Nidhogg #21145",
+				"owner_hero_id": 0,
+				
+			},
+			{
+				"card": "Odin - All-Father #21139b",
+				"owner_hero_id": 0,
+				
+			},
+			{
+				"card": "Personal Challenge #01161",
+				"owner_hero_id": 0,
+				
+			},
+			{
+				"card": "She-Hulk #01019a",
+				"owner_hero_id": 1,
+				
+			},
+			{
+				"card": "Skurge #21144",
+				"owner_hero_id": 0,
+				
+			},
+			{
+				"card": "Titania #01162",
+				"owner_hero_id": 0,
+				
+			},
+			{
+				"card": "Titania's Fury #01164",
+				"owner_hero_id": 0,
+				
+			},
+			{
+				"card": "Titania's Fury #01164",
+				"owner_hero_id": 0,
+				
+			}
+		],
+
 			"removed_from_game": [
 				{
 					"card": "21138a",

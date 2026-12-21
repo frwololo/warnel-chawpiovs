@@ -179,7 +179,7 @@
 					"owner_hero_id": 0
 				},
 				{
-					"card": "Shang-Chi #56113",
+					"card": "S.H.I.E.L.D. Soldier #56109",
 					"owner_hero_id": 0
 				},
 				{
@@ -281,9 +281,10 @@
 			"tmp_pile3": [],
 			"encounters_facedown1": [
 				{
-					"card": "S.H.I.E.L.D. Soldier #56109",
+					"card": "Shang-Chi #56113",
 					"owner_hero_id": 0
-				}
+				},			
+
 			],
 			"encounters_reveal1": [],
 			"deck1": [

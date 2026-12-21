@@ -209,17 +209,17 @@
 			],
 			"villain": [
 				{
-					"card": "27099",
-					"owner_hero_id": 0,
-					"_comments": "Vulture - 1"
-				},
-				{
 					"card": "27096",
 					"owner_hero_id": 0,
 					"_comments": "Hobgoblin - 1",
 					"tokens": {
 						"active_counter": 1
 					}
+				},
+				{
+					"card": "27099",
+					"owner_hero_id": 0,
+					"_comments": "Vulture - 1"
 				}
 			],
 			"schemes": [
@@ -243,6 +243,11 @@
 			"villain_misc": [],
 			"victory_display": [],
 			"set_aside": [
+				{
+					"card": "27102b",
+					"owner_hero_id": 0,
+					"_comments": "Light at the End",
+				},			
 				{
 					"card": "06001a",
 					"owner_hero_id": 1,

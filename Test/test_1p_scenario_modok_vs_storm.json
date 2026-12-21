@@ -189,7 +189,7 @@
 			],
 			"villain_misc": [
 				{
-					"card": "Holding Cell #50107a",
+					"card": "Holding Cell #50108a",
 					"owner_hero_id": 0,
 					"tokens": {
 						"lock": 2
@@ -199,9 +199,9 @@
 					}
 				},
 				{
-					"card": "Flying Upgrade #50109",
+					"card": "Sarah Garza Upgrade #50111",
 					"owner_hero_id": 0
-				}
+				},
 			],
 			"victory_display": [],
 			"set_aside": [
@@ -222,9 +222,9 @@
 					"owner_hero_id": 0
 				},
 				{
-					"card": "Sarah Garza Upgrade #50111",
+					"card": "Flying Upgrade #50109",
 					"owner_hero_id": 0
-				},
+				},				
 				{
 					"card": "Blizzard #36005",
 					"owner_hero_id": 1
@@ -281,14 +281,7 @@
 			"tmp_pile3": [],
 			"deck_holding_cell": [
 				{
-					"card": "Holding Cell #50105a",
-					"owner_hero_id": 0,
-					"script_variables": {
-						"my_all_purpose_token_name": "lock"
-					}
-				},
-				{
-					"card": "Holding Cell #50108a",
+					"card": "Holding Cell #50107a",
 					"owner_hero_id": 0,
 					"script_variables": {
 						"my_all_purpose_token_name": "lock"
@@ -296,6 +289,13 @@
 				},
 				{
 					"card": "Holding Cell #50106a",
+					"owner_hero_id": 0,
+					"script_variables": {
+						"my_all_purpose_token_name": "lock"
+					}
+				},
+				{
+					"card": "Holding Cell #50105a",
 					"owner_hero_id": 0,
 					"script_variables": {
 						"my_all_purpose_token_name": "lock"

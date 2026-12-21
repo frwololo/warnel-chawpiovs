@@ -957,6 +957,14 @@
 		"kingpin": {
 			"name": "Kingpin",
 			"scheme_id": "60161",
+			"scenario_overrides": {
+				"grid_setup_overrides": {
+					"villain_misc": {
+						"x": 1450,
+						"columns": 2
+					}
+				}
+			},
 			"setup": [
 				{
 					"fne_setup": {}

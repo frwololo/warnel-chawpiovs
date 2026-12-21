@@ -50,6 +50,8 @@ enum LOADING_STEPS {
 # a temporary variable to move cards after all clients have loaded them,
 # to avoid scripts triggering incorrectly
 var _post_load_move:= {}
+#the sides flipped away during setup (swap_card): no Setup for them
+var _flipped_away_at_setup := {}
 #the cards (sides flipped to) revealed during setup: {card: true}
 var _revealed_at_setup := {}
 var _guid_translation = {}
@@ -971,6 +973,8 @@ func setup_finish():
 		var has_victory = card.get_property("victory", null)
 		if has_victory != null:
 			_has_victory_cards = true
+		if _flipped_away_at_setup.has(card):
+			continue
 		if !type_code in ["side_scheme", "main_scheme", "hero", "alter_ego"]: 
 			func_return = card.execute_scripts_no_stack(card, "setup")
 			if func_return is GDScriptFunctionState && func_return.is_valid():
@@ -2105,6 +2109,11 @@ func swap_card(card:WCCard, to_card_id):
 			gameData.remove_from_game(card)
 		else:
 			gameData.set_aside(card) #is more required to remove it?		
+		#a side flipped away during setup doesn't run its Setup (setup_finish:
+		#the cards' "setup" scripts run in any pile, Art Museum Heist's
+		#Completed side, flipped to its Failed side by the campaign setup)
+		if !gameData.is_game_started():
+			_flipped_away_at_setup[card] = true
 		#new_card._determine_idle_state()
 		#new_card.move_to(cfc.NMAP.board, -1, slot)	
 		if is_instance_valid(slot):

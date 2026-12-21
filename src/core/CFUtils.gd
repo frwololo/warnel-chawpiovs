@@ -226,27 +226,17 @@ static func sort_card_containers(c1, c2) -> bool:
 # * card: The card object
 # * value: The value being compared.
 static func sort_by_card_field(c1, c2) -> bool:
-	if c1.value == null and c2.value == null:
-		return true
-	if c1.value == null:
-		match typeof(c2.value):
-			TYPE_INT:
-				c1.value = 0
-			TYPE_STRING:
-				c1.value = ""
-			_:
-				return true
-	if c2.value == null:
-		match typeof(c1.value):
-			TYPE_INT:
-				c2.value = 0
-			TYPE_STRING:
-				c2.value = ""
-			_:
-				return true	
-	if c1.value < c2.value:
-		return true
-	return(false)
+	#a strict order (sort_custom's partitioner breaks otherwise: "bad
+	#comparison function"): a missing value (null, e.g. a character with no
+	#THW for Chameleon's highest THW) comes first, never "less" than another
+	#missing one; values of different types (an int and "X") by their text
+	var v1 = c1.value
+	var v2 = c2.value
+	if v1 == null or v2 == null:
+		return v1 == null and v2 != null
+	if typeof(v1) != typeof(v2) and !(typeof(v1) in [TYPE_INT, TYPE_REAL] and typeof(v2) in [TYPE_INT, TYPE_REAL]):
+		return str(v1) < str(v2)
+	return v1 < v2
 
 
 # Returns an array of CardContainers sorted reverse order of whichever

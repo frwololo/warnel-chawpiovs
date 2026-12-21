@@ -1,0 +1,314 @@
+{
+	"_comments": "Bug: James Wesley's When Revealed gives Kingpin a facedown boost card: Public Support's interrupt (remove 1 support counter instead) wasn't offered. The boost card is its own stack event now",
+	"init": {
+		"phase": "VILLAIN_DEAL_ENCOUNTER",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "47001a"
+				}
+			}
+		],
+		"board": {
+			"discard_villain": [
+				{
+					"card": "Nanny #47024",
+					"owner_hero_id": 0
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Hard as Marble #60196",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Advance",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "James Wesley",
+					"owner_hero_id": 0
+				}
+			],
+			"villain": [
+				{
+					"card": "Kingpin - A1 #60159a",
+					"owner_hero_id": 0
+				}
+			],
+			"schemes": [
+				{
+					"card": "The King's Gambit - 1B #60161b",
+					"owner_hero_id": 0,
+					"tokens": {
+						"threat": 4
+					},
+					"script_variables": {
+						"my_stored_integer": 23
+					}
+				}
+			],
+			"villain_misc": [
+				{
+					"card": "Public Support #60163b",
+					"owner_hero_id": 0,
+					"tokens": {
+						"support": 3
+					}
+				}
+			],
+			"victory_display": [],
+			"set_aside": [
+				{
+					"card": "Jubilee #47001a",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Naughty Children #47025",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "\"Lost\" Child #47027",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "\"Lost\" Child #47027",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Kingpin - B1 #60160a",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Endgame - 2A #60162a",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Endgame - 2B #60162b",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Public Support #60163a",
+					"owner_hero_id": 0
+				}
+			],
+			"removed_from_game": [
+				{
+					"card": "The King's Gambit - 1A #60161a",
+					"owner_hero_id": 0
+				}
+			],
+			"deck1": [
+				{
+					"card": "Grand Finale",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Plasmoid Energy",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Flash of Light",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Firecracker",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Blinding Flash",
+					"owner_hero_id": 1
+				}
+			],
+			"discard1": [],
+			"enemies1": [
+				{
+					"card": "The Clown #60201",
+					"owner_hero_id": 0,
+					"tokens": {
+						"damage": 5
+					}
+				}
+			],
+			"identity1": [
+				{
+					"card": "Jubilee #47001a",
+					"owner_hero_id": 1,
+					"tokens": {
+						"__can_change_form": 1
+					}
+				}
+			],
+			"allies1": [],
+			"upgrade_support1": [],
+			"hand1": [
+				{
+					"card": "Disguise #47013",
+					"owner_hero_id": 1
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "activate",
+			"value": "Public Support #60163b"
+		},
+		{
+			"type": "other",
+			"value": "wait_for_player_turn"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "47001a"
+				}
+			}
+		],
+		"board": {
+			"discard_villain": [
+				{
+					"card": "Nanny #47024",
+					"owner_hero_id": 0
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Hard as Marble #60196",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Advance",
+					"owner_hero_id": 0
+				}
+			],
+			"villain": [
+				{
+					"card": "Kingpin - A1 #60159a",
+					"owner_hero_id": 0
+				}
+			],
+			"schemes": [
+				{
+					"card": "The King's Gambit - 1B #60161b",
+					"owner_hero_id": 0,
+					"tokens": {
+						"threat": 4
+					},
+					"script_variables": {
+						"my_stored_integer": 23
+					}
+				}
+			],
+			"villain_misc": [
+				{
+					"card": "Public Support #60163b",
+					"owner_hero_id": 0,
+					"tokens": {
+						"support": 2
+					}
+				}
+			],
+			"victory_display": [],
+			"set_aside": [
+				{
+					"card": "Jubilee #47001a",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Naughty Children #47025",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "\"Lost\" Child #47027",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "\"Lost\" Child #47027",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Kingpin - B1 #60160a",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Endgame - 2A #60162a",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Endgame - 2B #60162b",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Public Support #60163a",
+					"owner_hero_id": 0
+				}
+			],
+			"removed_from_game": [
+				{
+					"card": "The King's Gambit - 1A #60161a",
+					"owner_hero_id": 0
+				}
+			],
+			"deck1": [
+				{
+					"card": "Grand Finale",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Plasmoid Energy",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Flash of Light",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Firecracker",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Blinding Flash",
+					"owner_hero_id": 1
+				}
+			],
+			"discard1": [],
+			"enemies1": [
+				{
+					"card": "The Clown #60201",
+					"owner_hero_id": 0,
+					"tokens": {
+						"damage": 5
+					}
+				}
+			],
+			"identity1": [
+				{
+					"card": "Jubilee #47001a",
+					"owner_hero_id": 1,
+					"tokens": {
+						"__can_change_form": 1
+					}
+				}
+			],
+			"allies1": [],
+			"upgrade_support1": [],
+			"hand1": [
+				{
+					"card": "Disguise #47013",
+					"owner_hero_id": 1
+				}
+			],
+			"others": [
+				{
+					"card": "James Wesley",
+					"owner_hero_id": 0,
+					"host": "Kingpin - A1 #60159a"
+				}
+			]
+		}
+	}
+}

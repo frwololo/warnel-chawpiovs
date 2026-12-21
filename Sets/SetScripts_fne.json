@@ -1869,6 +1869,7 @@
 		}
 	},
 	"Carjacking": {
+		"_comments": "The Vehicle attachment found is revealed, or (Grab Vehicle) attached to the identity instead: it isn't revealed then (its own attachment rule would attach it to an enemy)",
 		"reveal": {
 			"all": [
 				{
@@ -1881,35 +1882,34 @@
 					]
 				},
 				{
-					"name": "reveal_encounter",
-					"subject": "index",
-					"subject_count": 1,
-					"subject_index": "retrieve_integer",
-					"src_container": "deck_villain"
-				},
-				{
-					"name": "save_variable",
-					"var_type": "subject",
-					"value": "previous",
-					"var_name": "my_vehicle"
-				},
-				{
-					"name": "sequence",
-					"sequence_ability": "do_steal_vehicle"
+					"name": "if",
+					"func_name": "!count_attachments",
+					"func_params": {
+						"subject": "current_hero_target",
+						"filter_state_attachment": [
+							"trait_vehicle",
+							"attachment"
+						]
+					},
+					"then": [
+						{
+							"name": "sequence",
+							"sequence_ability": "do_steal_vehicle"
+						}
+					],
+					"else": [
+						{
+							"name": "reveal_encounter",
+							"subject": "index",
+							"subject_count": 1,
+							"subject_index": "my_stored_integer",
+							"src_container": "deck_villain"
+						}
+					]
 				}
 			]
 		},
 		"do_steal_vehicle": {
-			"condition_all": {
-				"func_name": "!count_attachments",
-				"func_params": {
-					"subject": "current_hero_target",
-					"filter_state_attachment": [
-						"trait_vehicle",
-						"attachment"
-					]
-				}
-			},
 			"all": {
 				"Grab Vehicle": [
 					{
@@ -1923,12 +1923,20 @@
 					{
 						"name": "host_card",
 						"host": "current_hero_target",
-						"subject": "my_vehicle"
-					}
+						"subject": "index",
+						"subject_count": 1,
+						"subject_index": "my_stored_integer",
+						"src_container": "deck_villain",
+						"tags": ["skip_attach_rule"]
+					},
 				],
 				"Skip": [
 					{
-						"name": "nop"
+						"name": "reveal_encounter",
+						"subject": "index",
+						"subject_count": 1,
+						"subject_index": "my_stored_integer",
+						"src_container": "deck_villain"
 					}
 				]
 			}

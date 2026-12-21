@@ -2889,9 +2889,16 @@ func draw_boost_card(script:ScriptTask) ->int:
 
 	var src_container = script.get_property(SP.KEY_SRC_CONTAINER, "")
 	
+	#a card script giving boost cards (James Wesley's When Revealed): each
+	#one is its own event on the stack, like an enemy activation's, so it
+	#can be interrupted (Public Support). The event's own task gives it
+	var as_event = !script.get_property("_stack_event", false)
 	for card in script.subjects:
 		for i in amount:
-			card.draw_boost_card(src_container )
+			if as_event:
+				card.add_boost_card_event(src_container)
+			else:
+				card.draw_boost_card(src_container )
 			retcode = CFConst.ReturnCode.CHANGED
 	return retcode
 

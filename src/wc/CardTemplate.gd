@@ -4716,15 +4716,23 @@ func draw_boost_card(src_container = ""):
 func draw_boost_cards(action_type):
 	var amount = self.get_property("boost_cards_per_" + action_type, 1, true)
 	for i in amount:
-		var definition = {
-			"name": "draw_boost_card",
-			"_silent": true
-		}
-		var task = ScriptTask.new(self, definition, self, {})
-		task.set_subjects([self])
-		var stackEvent = SimplifiedStackScript.new(task)									
-		gameData.theStack.add_script(stackEvent)
-		#draw_boost_card()
+		add_boost_card_event()
+
+#giving this enemy a facedown boost card, as its own event on the stack, so
+#it can be interrupted (Public Support: "remove 1 support counter
+#instead"). "_stack_event": the task the event runs gives the card
+func add_boost_card_event(src_container = ""):
+	var definition = {
+		"name": "draw_boost_card",
+		"_silent": true,
+		"_stack_event": true
+	}
+	if src_container:
+		definition["src_container"] = src_container
+	var task = ScriptTask.new(self, definition, self, {})
+	task.set_subjects([self])
+	var stackEvent = SimplifiedStackScript.new(task)									
+	gameData.theStack.add_script(stackEvent)
 	#TODO if pile empty...need to reshuffle ?
 
 #returns an array of allowed triggers,

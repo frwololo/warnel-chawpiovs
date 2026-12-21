@@ -136,6 +136,42 @@ var _wildcard_partial := {}
 var _wildcard_recheck_pending := false
 var show_icons = false
 var _refresh_icon_passes = 0
+
+#
+# Protection shields: a card protected from an effect shows a shield
+# (centered, at 2/3 of the card's height), in that effect's color, glowing. Protected from
+# several: one shield per effect, one inside the other (the ones behind
+# slightly bigger, so their outline shows)
+#
+const SHIELD_TEXTURE_PATH := "res://assets/icons/shield.png"
+#ability (a property of the card, get_property(key, 0, true)) -> the effects
+#it protects from
+const PROTECT_ABILITIES := {
+	"stalwart": ["stunned", "confused"],
+	"cannot_be_stunned": ["stunned"],
+	"cannot_be_confused": ["confused"],
+	"cannot_remove_threat": ["threat"],
+	"invincible": ["damage"]
+}
+#effect -> shield color. The order: back (biggest) to front
+const PROTECT_COLORS := {
+	"damage": Color(0.9, 0.15, 0.15),
+	"threat": Color(0.2, 0.45, 1.0),
+	"stunned": Color(0.2, 0.85, 0.3),
+	"confused": Color(0.45, 0.3, 0.95),
+}
+#size of the front shield, in pixels of a CFConst.CARD_SIZE card, and how
+#much bigger each shield behind it is
+var shield_size := 64.0
+var shield_size_step := 7.0
+#the shields' center, as a fraction of the card's width and height
+var shield_center := Vector2(0.5, 3.0 / 4.0)
+#the glow: modulate pulsing up to this (alpha > 1: brighter), and back
+var shield_glow_alpha := 3.0
+var shield_pulse_time := 1.5
+var _shields: Control
+var _shield_effects := []
+var _shield_tween = null
 # Called when the node enters the scene tree for the first time.
 
 func _init():
@@ -158,6 +194,11 @@ func reinit_children():
 	for child in get_children():
 		child.queue_free()
 		remove_child(child)
+	_shields = null
+	_shield_effects = []
+	if _shield_tween:
+		_shield_tween.kill()
+		_shield_tween = null
 	icons = []
 	icons_initialized = false
 	self.visible = false		
@@ -287,10 +328,11 @@ func display_icons():
 	if !icons_initialized:
 		set_icons()
 	var traits_shown = display_traits()
+	var shields_shown = display_shields()
 	if !icons:
-		#no stat icons for this type (support, upgrade...): visible for
-		#the traits label only
-		self.visible = traits_shown
+		#no stat icons for this type (support, upgrade, schemes...): visible
+		#for the traits label and the shields only
+		self.visible = traits_shown or shields_shown
 		return
 
 	var data_source = owner_card 
@@ -387,6 +429,77 @@ func display_icons():
 			self.visible = false	
 		pass
 
+
+#the effects the card is protected from, back to front (PROTECT_COLORS order)
+func get_protected_effects(card) -> Array:
+	var protected := {}
+	for ability in PROTECT_ABILITIES:
+		if card.get_property(ability, 0, true):
+			for effect in PROTECT_ABILITIES[ability]:
+				protected[effect] = true
+	var result := []
+	for effect in PROTECT_COLORS:
+		if protected.has(effect):
+			result.append(effect)
+	return result
+
+#shows the shields of the effects the card is protected from: true if any
+var SHOW_SHIELDS = true
+func display_shields() -> bool:
+	if !SHOW_SHIELDS:
+		return false
+	var data_source = owner_card
+	if owner_card.is_duplicate_of:
+		data_source = owner_card.is_duplicate_of
+	var effects = []
+	if data_source and is_instance_valid(data_source) and owner_card.is_faceup:
+		effects = get_protected_effects(data_source)
+	if effects != _shield_effects or (effects and !is_instance_valid(_shields)):
+		_build_shields(effects)
+	if !effects:
+		return false
+	#placed each time: the card's size changes (focus, preview)
+	var ratio = owner_card.card_size / CFConst.CARD_SIZE
+	var center = control.rect_size * shield_center
+	var count = _shields.get_child_count()
+	for i in count:
+		var shield: TextureRect = _shields.get_child(i)
+		var size = (shield_size + shield_size_step * (count - 1 - i)) * ratio.x
+		shield.rect_min_size = Vector2(size, size)
+		shield.rect_size = shield.rect_min_size
+		shield.rect_position = center - shield.rect_size / 2
+	return true
+
+func _build_shields(effects: Array):
+	_shield_effects = effects
+	if _shield_tween:
+		_shield_tween.kill()
+		_shield_tween = null
+	if is_instance_valid(_shields):
+		_shields.queue_free()
+		remove_child(_shields)
+	_shields = null
+	var texture = load(SHIELD_TEXTURE_PATH) if effects and ResourceLoader.exists(SHIELD_TEXTURE_PATH) else null
+	if !texture:
+		return
+	_shields = Control.new()
+	_shields.name = "protection_shields"
+	_shields.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_shields)
+	#back (biggest) first: drawn behind
+	for effect in effects:
+		var shield = TextureRect.new()
+		shield.name = "shield_" + effect
+		shield.texture = texture
+		shield.expand = true
+		shield.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		shield.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		shield.self_modulate = PROTECT_COLORS[effect]
+		_shields.add_child(shield)
+	#the glow: the whole group's modulate pulses (alpha > 1)
+	_shield_tween = _shields.create_tween().set_loops()
+	_shield_tween.tween_property(_shields, "modulate", Color(1, 1, 1, shield_glow_alpha), shield_pulse_time).set_trans(Tween.TRANS_SINE)
+	_shield_tween.tween_property(_shields, "modulate", Color(1, 1, 1, 0), shield_pulse_time).set_trans(Tween.TRANS_SINE)
 
 func _create_traits_label():
 	traits_background = ColorRect.new()

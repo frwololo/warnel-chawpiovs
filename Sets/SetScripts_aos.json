@@ -3205,11 +3205,20 @@
 		}
 	},
 	"Destroy Evidence": {
-		"alterants": {
+		"script_alterants": {
 			"board": [
 				{
-					"filter_task": "get_property",
-					"filter_property_name": "incite",
+					"script": {
+						"reveal": {
+							"all": [
+								{
+									"name": "add_threat",
+									"amount": 1,
+									"subject": "main_scheme"
+								}
+							]
+						}
+					},
 					"filter_state_trigger": [
 						{
 							"filter_func": {
@@ -3220,10 +3229,9 @@
 							}
 						}
 					],
-					"alteration": 1
-				}
+				},
 			]
-		}
+		},	
 	},
 	"Diabolical Discs": {
 		"_surge": {},

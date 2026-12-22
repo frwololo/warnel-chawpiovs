@@ -168,7 +168,7 @@ func _all_clients_game_loaded(_details):
 
 func _manual_action_happened(_details):
 	_actions_happened_this_turn += 1
-	rollback_button.hint_tooltip = "Rollback to beginning of this round (" + str(gameData.current_round) + ")"
+	rollback_button.hint_tooltip = tr("TIP_ROLLBACK_ROUND_START").format({"round": gameData.current_round})
 	rollback_button.visible = true
 	rollback_button.modulate = Color(1.0, 1.0, 1.0)
 	
@@ -183,7 +183,7 @@ func _step_started(_trigger_object, details:Dictionary):
 				rollback_button.visible = false
 			else:
 				rollback_button.visible = true
-			rollback_button.hint_tooltip = "Rollback to previous round (" + str(current_round - 1) + ")"
+			rollback_button.hint_tooltip = tr("TIP_ROLLBACK_PREVIOUS_ROUND").format({"round": current_round - 1})
 			rollback_button.modulate =  Color(1.2, 0.7, 0.7)			
 		_:
 			rollback_button.visible = false
@@ -319,7 +319,7 @@ func scenario_description():
 				yield(cfc.get_tree(), "idle_frame")
 			var confirm = _OPTIONAL_CONFIRM_SCENE.instance()
 			cfc.add_modal_menu(confirm)
-			confirm.simple_message("Campaign setup", campaign_message)
+			confirm.simple_message(tr("TITLE_CAMPAIGN_SETUP"), campaign_message)
 			yield(confirm,"selected")
 			cfc.remove_modal_menu(confirm)
 			confirm.queue_free()
@@ -1512,7 +1512,7 @@ func unique_team_up_replace():
 			yield(cfc.get_tree(), "idle_frame")		
 		var confirm = _OPTIONAL_CONFIRM_SCENE.instance()
 		cfc.add_modal_menu(confirm)
-		confirm.simple_message("Some cards have been replaced during setup", description, "rules_1.8_teamup_replacement")
+		confirm.simple_message(tr("TITLE_CARDS_REPLACED_AT_SETUP"), description, "rules_1.8_teamup_replacement")
 		# We have to wait until the player has finished selecting an option
 		yield(confirm,"selected")
 		# Garbage cleanup

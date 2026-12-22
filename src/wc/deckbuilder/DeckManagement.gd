@@ -69,7 +69,7 @@ func grab_default_focus():
 func critical_error():
 	error_label.visible = true
 	error_label.add_color_override("font_color", Color8(255, 50,50))
-	error_label.text = "It seems there was a critical issue loading the database. Please check your network connection and your local files (settings, Sets/*, etc...)"
+	error_label.text = "MSG_DATABASE_ERROR"
 
 func _ready():
 	gameData.play_music("deck_editor*")
@@ -391,7 +391,7 @@ func process_deck_download(deck_data):
 		var label = get_node("%DeckDownloadError")
 		label.add_color_override("font_color", OK_COLOR)
 		var hero_id = json_deck_data.get("hero_code", "")
-		label.text = "Deck Downloaded:" + str(deck_data["id"]) + " for " + hero_id_to_display_name.get(hero_id, "") 
+		label.text = tr("LBL_DECK_DOWNLOADED_FOR").format({"id": deck_data["id"], "hero": hero_id_to_display_name.get(hero_id, "")}) 
 		refresh_deck_containers(json_deck_data)
 	
 
@@ -557,8 +557,8 @@ func save_local_deck(data, new_id = true):
 #deletes all decks (this will reload the default ones)	
 func ask_reset_all_decks():
 	var dialog:ConfirmationDialog = ConfirmationDialog.new()
-	dialog.window_title = "Delete All Decks?"
-	var text = "This will delete all user-created decks\nand reload the default decks.\nAre you sure?"
+	dialog.window_title = tr("TITLE_DELETE_ALL_DECKS")
+	var text = tr("MSG_DELETE_ALL_DECKS")
 
 	dialog.set_text(text)
 	dialog.connect("confirmed", self, "reset_all_decks")

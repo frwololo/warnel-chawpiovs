@@ -7,8 +7,8 @@ signal selected
 var is_accepted := false
 
 func _ready() -> void:
-	get_cancel().text = "No"
-	get_ok().text = "Yes"
+	get_cancel().text = "BTN_NO"
+	get_ok().text = "BTN_YES"
 	# warning-ignore:return_value_discarded
 	get_cancel().connect("pressed", self, "_on_OptionalConfirmation_cancelled")
 

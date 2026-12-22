@@ -5,10 +5,10 @@
 # allies at the mission below, a status line (threat, damage, the attempt)
 extends CanvasLayer
 
-export var title_text := "Mission"
+export var title_text := "TITLE_MISSION"
 export var close_text := "BTN_CLOSE"
 #{discarded} {participants} {attack} {thwart}
-export var attempt_text := "Mission attempt: {discarded} card(s) discarded, {participants} ally(ies) participating, {attack} damage, {thwart} threat removed"
+export var attempt_text := "LBL_MISSION_ATTEMPT"
 export var no_attempt_text := ""
 
 onready var title: Label = get_node("%Title")
@@ -42,7 +42,7 @@ func setup(details: Dictionary = {}):
 		else:
 			lines.append("%s: %d/%d" % [card.get_property("shortname", card.canonical_name), damage, int(card.get_property("health", 0))])
 	if details:
-		lines.append(attempt_text.format({
+		lines.append(tr(attempt_text).format({
 			"discarded": details.get("discarded", []).size(),
 			"participants": details.get("participants", []).size(),
 			"attack": details.get("attack", 0),

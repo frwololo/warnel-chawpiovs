@@ -45,12 +45,12 @@ static func ask_delete_deck(parent: Node, deck_id) -> ConfirmationDialog:
 	if !deck_id or !deck_data:
 		return null
 	var dialog = DeleteDeckDialog.new(deck_id)
-	dialog.window_title = "Delete Deck?"
-	var text = "Delete Deck : " + str(deck_data.get("name", "")) + "?"
+	dialog.window_title = TranslationServer.translate("TITLE_DELETE_DECK")
+	var text = TranslationServer.translate("MSG_DELETE_DECK").format({"name": deck_data.get("name", "")})
 	if cfc.res_deck_ids.has(deck_id):
-		text += "\n" + "Note that this is a Default deck: a clean copy will be recreated at startup"
+		text += "\n" + TranslationServer.translate("MSG_DEFAULT_DECK_NOTE")
 	else:
-		text += " This can't be undone."
+		text += " " + TranslationServer.translate("MSG_CANT_BE_UNDONE")
 	dialog.set_text(text)
 	parent.add_child(dialog)
 	dialog.popup_centered()

@@ -503,7 +503,7 @@ func _update_move_icon():
 		_move_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		_move_icon.mouse_filter = Control.MOUSE_FILTER_STOP
 		_move_icon.mouse_default_cursor_shape = Control.CURSOR_MOVE
-		_move_icon.hint_tooltip = "Drag to move"
+		_move_icon.hint_tooltip = tr("TIP_DRAG_TO_MOVE")
 		# warning-ignore:return_value_discarded
 		_move_icon.connect("gui_input", self, "_on_move_icon_gui_input")
 		#freed with the backgrounds (Board.init_board_organizers)

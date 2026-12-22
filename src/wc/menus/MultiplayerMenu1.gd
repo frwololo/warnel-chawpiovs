@@ -25,11 +25,11 @@ func _ready() -> void:
 	if cfc.game_settings.get("hide_folder_label", false):
 		v_folder_label.text = " "
 	else:
-		v_folder_label.text = "user folder:" + ProjectSettings.globalize_path("user://")
+		v_folder_label.text = tr("LBL_USER_FOLDER").format({"path": ProjectSettings.globalize_path("user://")})
 
 	if !networkManager.is_webrtc_available():
 		host_room.enabled = false
-		host_room.hint_tooltip = "WebRTC plugin missing"
+		host_room.hint_tooltip = tr("TIP_WEBRTC_MISSING")
 
 	if !networkManager.is_enet_available():
 		host_direct.visible = false

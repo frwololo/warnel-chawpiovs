@@ -78,13 +78,13 @@ func get_desc_text():
 	
 		match mode:
 			Mode.PLAYER_TURN:
-				desc_text = "Player Turn (" + hero_name + ")" 
+				desc_text = tr("LBL_PHASE_PLAYER_TURN").format({"hero": hero_name}) 
 			Mode.THREAT:
-				desc_text = "Villain adds threat on the main scheme" 			
+				desc_text = tr("LBL_PHASE_THREAT") 			
 			Mode.VILLAIN_ACTIVATES:
-				desc_text = "Villain and minions activate against " + hero_name
+				desc_text = tr("LBL_PHASE_VILLAIN_ACTIVATES").format({"hero": hero_name})
 			Mode.ENCOUNTER:
-				desc_text = hero_name + " reveals encounter(s)"
+				desc_text = tr("LBL_PHASE_ENCOUNTER").format({"hero": hero_name})
 			_:
 				#unsupported
 				desc_text = ""

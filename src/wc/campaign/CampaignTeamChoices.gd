@@ -11,7 +11,7 @@ const CampaignData = preload("res://src/wc/campaign/CampaignData.gd")
 #{hero}: the hero's name
 export var hero_label_format := "{hero}"
 #{label}: the choice's label (several heroes picked the same option)
-export var not_unique_message := "Each player needs a different {label}."
+export var not_unique_message := "MSG_DIFFERENT_CHOICE_PER_PLAYER"
 export var choice_min_width := 360
 
 onready var rows: VBoxContainer = get_node("%Rows")
@@ -85,7 +85,7 @@ func _on_confirmed():
 		for i in values:
 			var value = values[i].get(key, "")
 			if seen.has(value):
-				error_label.text = not_unique_message.format({"label": str(_choices[key].get("label", key)).to_lower()})
+				error_label.text = tr(not_unique_message).format({"label": str(_choices[key].get("label", key)).to_lower()})
 				call_deferred("popup_centered")
 				return
 			seen[value] = true

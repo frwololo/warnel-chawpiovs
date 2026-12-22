@@ -293,11 +293,11 @@ func reorganize_deck():
 			label.text += " (" +str(cards_by_type.get(type_code, 0)) +")"
 			
 	total_cards -=1 #removing hero card from count
-	stats_label.text = "Cards in deck: " + str(total_cards) +" (" +str(hero_cards)+ " hero cards, " + str(total_cards-hero_cards) + " others)"
+	stats_label.text = tr("LBL_CARDS_IN_DECK").format({"total": total_cards, "hero": hero_cards, "others": total_cards - hero_cards})
  
 	if total_cards_counted_for_cost:
 		var avg_cmc:float = stepify(float(total_cost) / float(total_cards_counted_for_cost), 0.1)
-		stats_label.text += " - AVG Cost: " + str(avg_cmc)
+		stats_label.text += tr("LBL_AVG_COST").format({"cost": avg_cmc})
 
 	return compress_needed
 

@@ -135,7 +135,7 @@ func critical_error():
 	var label =  get_node("%AdventureModeWarning")
 	label.visible = true
 	label.add_color_override("font_color", Color8(255, 50,50))
-	label.text = "It seems there was a critical issue loading the database. Please check your network connection and your local files (settings, Sets/*, etc...)"
+	label.text = "MSG_DATABASE_ERROR"
 
 func _ready():
 	# If nothing's setup, start server for Single player mode
@@ -148,22 +148,22 @@ func _ready():
 	get_node("%AdventureModeWarning").visible = adventure_mode
 	get_node("%LinkButton").visible = adventure_mode
 	if adventure_mode:
-		var suffix = " (all unlocked!)"
 		var heroes_left_to_unlock = cfc.get_locked_heroes().size()
 		if heroes_left_to_unlock:
-			suffix = " (" +str(heroes_left_to_unlock) + " left to unlock)"
-		hero_selection.set_title("1) CHOOSE UP TO 4 HEROES" + suffix)
+			hero_selection.set_title(tr("TITLE_CHOOSE_HEROES_LEFT_TO_UNLOCK").format({"n": heroes_left_to_unlock}))
+		else:
+			hero_selection.set_title(tr("TITLE_CHOOSE_HEROES_ALL_UNLOCKED"))
 
-		suffix = " (all unlocked!)"
 		var scenarios_left_to_unlock = ScenarioDeckData.get_locked_scenarios().size()
 		if scenarios_left_to_unlock:
-			suffix = " (" +str(scenarios_left_to_unlock) + " left to unlock)"
-		get_node("%ScenarioHeader").text = "3) CHOOSE VILLAIN" +  suffix
+			get_node("%ScenarioHeader").text = tr("TITLE_CHOOSE_VILLAIN_LEFT_TO_UNLOCK").format({"n": scenarios_left_to_unlock})
+		else:
+			get_node("%ScenarioHeader").text = "TITLE_CHOOSE_VILLAIN_ALL_UNLOCKED"
 	
 	if cfc.game_settings.get("hide_folder_label", false) or cfc.get_internal_setting("hide_folder_label_team_selection"):
 		v_folder_label.text = ""
 	else:
-		v_folder_label.text = "user folder:" + ProjectSettings.globalize_path("user://")
+		v_folder_label.text = tr("LBL_USER_FOLDER").format({"path": ProjectSettings.globalize_path("user://")})
 		#clip_content doesn't seem to work the way I want, so reducing the size of the string here
 		if v_folder_label.text.length() > 70:
 			v_folder_label.text = v_folder_label.text.substr(0, 67) + "..."
@@ -439,7 +439,7 @@ func resize():
 		get_node("%VBoxContainer").rect_size = Vector2(100, 100)
 		get_node("%ScenarioOptionsContainer").rect_min_size = Vector2(100, 100)
 		get_node("%ScenarioOptionsContainer").rect_size = Vector2(100, 100)					
-		get_node("%ScenarioLabel").text = "4) SCENARIO"
+		get_node("%ScenarioLabel").text = "TITLE_SCENARIO_N"
 		#get_node("%MarginContainer").add_constant_override("margin_top", 5)
 		#get_node("%MarginContainer").add_constant_override("margin_bottom", 5)
 		v_folder_label.visible = false
@@ -588,13 +588,12 @@ func display_modular_selection():
 		var _error = 1
 		nb_modulars = default_modulars.size()
 	
-	var plural = "" if nb_modulars <= 1 else "s"
 	var villain = ScenarioDeckData.get_first_villain_from_scheme(_scenario)
 	var villain_name = ""
 	if villain:
 		villain_name = villain["shortname"]
 	
-	title.text = villain_name + " -  select " + str(nb_modulars) + " modular set" + plural 
+	title.text = tr("TITLE_SELECT_MODULAR_SETS").format({"villain": villain_name, "n": nb_modulars}) 
 	title.align = Label.ALIGN_CENTER
 	title.add_font_override("font", GameSummaryScreen.title_font(MODULAR_TITLE_FONT_SIZE))
 	title.add_color_override("font_color", GameSummaryScreen.VICTORY_COLOR)
@@ -1046,7 +1045,7 @@ func _campaign_villain_option(option_menu: OptionButton):
 		return
 	var linked = CampaignSteps.get_linked_villain(gameData.campaign, str(_campaign_launch.get("node", "")))
 	option_menu.clear()
-	option_menu.add_item(linked if linked else "Random")
+	option_menu.add_item(linked if linked else tr("OPT_RANDOM"))
 	option_menu.set_item_metadata(0, linked if linked else ScenarioDeckData.RANDOM_VILLAIN_KEY)
 	option_menu.disabled = true
 	display_scenario_picture(linked if linked else ScenarioDeckData.RANDOM_VILLAIN_KEY)
@@ -1567,7 +1566,7 @@ func process_deck_download(deck_data):
 	else:
 		var label = get_node("%DeckDownloadError")
 		label.add_color_override("font_color", OK_COLOR)
-		label.text = "Deck Downloaded:" + str(deck_data["id"]) 
+		label.text = tr("LBL_DECK_DOWNLOADED").format({"id": deck_data["id"]}) 
 	
 
 func refresh_deck_containers(hero_id, decks_data):
@@ -1734,7 +1733,7 @@ func _campaign_team() -> Array:
 
 #expert campaign, a deck changed since the first scenario: shown before
 #launching. Exported: the text before the list of decks
-export var expert_deck_warning := "Just so you know, real experts keep the same deck from start to finish."
+export var expert_deck_warning := "MSG_EXPERT_DECK_WARNING"
 var _deck_warning_accepted := false
 
 func _show_campaign_deck_warning(state) -> bool:
@@ -1742,7 +1741,7 @@ func _show_campaign_deck_warning(state) -> bool:
 	if !warnings:
 		return false
 	var dialog: ConfirmationDialog = get_node("%CampaignDeckWarningDialog")
-	dialog.dialog_text = expert_deck_warning + "\n\nChanged since the first scenario:\n" + warnings
+	dialog.dialog_text = tr("MSG_CHANGED_SINCE_FIRST_SCENARIO").format({"warning": tr(expert_deck_warning), "changes": warnings})
 	dialog.popup_centered()
 	return true
 
@@ -1866,9 +1865,7 @@ func _show_campaign_problems(state) -> bool:
 	if !problems:
 		return false
 	var dialog: AcceptDialog = get_node("%CampaignProblemsDialog")
-	dialog.dialog_text = "This team can't play the campaign yet:\n\n" \
-			+ CampaignRules.describe_problems(problems, heroes) \
-			+ "\n\nChoose another deck, or edit this one."
+	dialog.dialog_text = tr("MSG_TEAM_CANT_PLAY_CAMPAIGN").format({"problems": CampaignRules.describe_problems(problems, heroes)})
 	dialog.popup_centered()
 	return true
 

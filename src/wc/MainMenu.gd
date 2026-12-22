@@ -94,7 +94,7 @@ func _ready() -> void:
 		deckbuild_button.focus_mode = Control.FOCUS_NONE
 
 	if cfc.get_internal_setting("exit_is_toggle_fullscreen"):
-		get_node("%Exit").text = "Toggle Fullscreen"
+		get_node("%Exit").text = "BTN_TOGGLE_FULLSCREEN"
 	
 	if cfc.get_internal_setting("hide_whats_new"):
 		get_node("%LinkButton").visible = false
@@ -110,9 +110,9 @@ func _ready() -> void:
 	single_player_menu.connect("closed", self, "_on_single_player_menu_closed")
 	# warning-ignore:return_value_discarded
 	resize()
-	_loading_text_prefix = "Loading Card Definitions - "
+	_loading_text_prefix = tr("LBL_LOADING_CARD_DEFINITIONS")
 	set_info_text(_loading_text_prefix)
-	main_title.text = "LOADING..."
+	main_title.text = "TITLE_LOADING"
 	get_node("%VersionLabel").text = "v. " + CFConst.GAME_VERSION
 		
 	self.connect("one_download_completed", self, "_one_download_completed")
@@ -159,8 +159,8 @@ func init_button_signals(node):
 
 func loading_error(msg):
 	if !_loading_error:
-		v_folder_label.text = "ERROR: " + msg
-	main_title.text = "SCRIPT ERROR :("
+		v_folder_label.text = tr("LBL_ERROR").format({"msg": msg})
+	main_title.text = "TITLE_SCRIPT_ERROR"
 	exit_button.text = "BTN_CLEAR_CACHE_EXIT"
 	_loading_error  = true
 	#we force deactivate fanmade mods here
@@ -171,14 +171,14 @@ func network_error(msg, high_priority = true):
 	#a high priority error is already displayed and we don't wan't to override that
 	if _network_error and !high_priority:
 		return
-	v_folder_label.text = "NETWORK ERROR: " + msg
+	v_folder_label.text = tr("LBL_NETWORK_ERROR").format({"msg": msg})
 	_network_error = msg +"(" + _current_url + ")"
 	#push_error(msg)
 
 func display_folder_info():
 	if _network_error:
 		v_folder_label.add_color_override("font_color", Color8(255, 0,0))
-		v_folder_label.text = "There was a network error while downloading game resources. Gameplay might be impacted.\n" +  _network_error
+		v_folder_label.text = tr("MSG_DOWNLOAD_NETWORK_ERROR").format({"error": _network_error})
 		return
 	var stats = fileDownloader.get_stats()
 	if "music.zip" in stats["file_name"] and stats["downloaded_percent"] < 100:	
@@ -187,7 +187,7 @@ func display_folder_info():
 	if cfc.game_settings.get("hide_folder_label", false):
 		v_folder_label.text = " "
 	else:	
-		v_folder_label.text = "user folder:" + ProjectSettings.globalize_path("user://")
+		v_folder_label.text = tr("LBL_USER_FOLDER").format({"path": ProjectSettings.globalize_path("user://")})
 
 func _set_download_completed(result, response_code, headers, body):
 	if result != HTTPRequest.RESULT_SUCCESS:
@@ -284,7 +284,7 @@ func _all_downloads_completed():
 #	texture_rect.get_parent().rect_min_size = texture_rect.rect_size * texture_rect.rect_scale
 #	texture_rect.get_parent().rect_size = texture_rect.rect_size * texture_rect.rect_scale
 	cfc.all_loaded = true
-	get_node("%VersionLabel").text = "v. " + CFConst.GAME_VERSION + " (" + str(cfc.count_unique_cards()) +" cards)"
+	get_node("%VersionLabel").text = tr("LBL_VERSION_CARDS").format({"version": CFConst.GAME_VERSION, "cards": cfc.count_unique_cards()})
 	gameData.play_music("menu")
 	check_for_new_release()
 
@@ -349,7 +349,7 @@ func _version_check_completed(result, response_code, headers, body):
 	emit_signal("release_check_completed")	
 
 func message_newer_version_available(version):
-	v_folder_label.bbcode_text = "[color=green]New Version " + version + " available. [/color][color=aqua][url=" + CFConst.GITHUB_URL + "]Download Page[/url][/color]"
+	v_folder_label.bbcode_text = "[color=green]" + tr("LBL_NEW_VERSION_AVAILABLE").format({"version": version}) + "[/color][color=aqua][url=" + CFConst.GITHUB_URL + "]" + tr("LBL_DOWNLOAD_PAGE") + "[/url][/color]"
 
 
 func create_default_folders():
@@ -422,14 +422,12 @@ func _process(delta):
 		dl_info.text = dl_stats.get("high_priority_error_msg")	
 	elif dl_stats["remaining"] > 0:
 		dl_info.visible = true
-		dl_info.text = "image downloads: " + str(dl_stats["remaining"]) +\
-		 " remaining. (OK: " + str(dl_stats["downloaded_ok"]) + ", ERR: " +\
-		  str(dl_stats["download_errors"]) + ") - " + dl_stats["current_url"]
+		dl_info.text = tr("LBL_IMAGE_DOWNLOADS").format({"remaining": dl_stats["remaining"],
+				"ok": dl_stats["downloaded_ok"], "errors": dl_stats["download_errors"], "current": dl_stats["current_url"]})
 	elif dl_stats["local_convert_remaining"] > 0:
 		dl_info.visible = true
-		dl_info.text = "local image conversion: " + str(dl_stats["local_convert_remaining"]) +\
-		 " remaining. (OK: " + str(dl_stats["local_converted_ok"]) + ", ERR: " +\
-		  str(dl_stats["local_converted_error"]) + ") - " + dl_stats["current_local_path"]	
+		dl_info.text = tr("LBL_IMAGE_CONVERSION").format({"remaining": dl_stats["local_convert_remaining"],
+				"ok": dl_stats["local_converted_ok"], "errors": dl_stats["local_converted_error"], "current": dl_stats["current_local_path"]})	
 	else:
 		dl_info.visible = false
 		dl_info.text = ""

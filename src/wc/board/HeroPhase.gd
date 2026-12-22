@@ -521,7 +521,7 @@ func get_label_text():
 #the player finished their turn: their badge is FINISHED and they chose it.
 #The badge is also FINISHED while another hero handles an interrupt
 #(GlobalScriptStack.activate_exclusive_hero deactivates the others): that
-#isn't "Ready for Villain" (a player who hadn't played yet showed it)
+#isn't "LBL_READY_FOR_VILLAIN" (a player who hadn't played yet showed it)
 func is_ready_for_villain() -> bool:
 	return current_state == State.FINISHED and chosen_state == State.FINISHED
 
@@ -530,19 +530,19 @@ func _update_labels():
 	if (gameData.can_i_play_this_hero(hero_index)):
 		if (new_hero_index == hero_index):
 			if (can_hero_pass()):
-				label.text = "PASS"
+				label.text = "LBL_PASS"
 			else:
-				label.text = "End Turn"
+				label.text = "LBL_END_TURN"
 		else:
-			label.text = "Select"
+			label.text = "LBL_SELECT"
 			if is_ready_for_villain():
-				label.text = "Ready for Villain"
+				label.text = "LBL_READY_FOR_VILLAIN"
 	else:
-		label.text = "Your Friend"
+		label.text = "LBL_YOUR_FRIEND"
 	if is_ready_for_villain():
-		label.text = "Ready for Villain"
+		label.text = "LBL_READY_FOR_VILLAIN"
 	
-	if label.text == "Ready for Villain" and gameData.phaseContainer.current_step != CFConst.PHASE_STEP.PLAYER_TURN:
+	if label.text == "LBL_READY_FOR_VILLAIN" and gameData.phaseContainer.current_step != CFConst.PHASE_STEP.PLAYER_TURN:
 		label.text = "--"					
 
 func _game_state_changed(_details:Dictionary):

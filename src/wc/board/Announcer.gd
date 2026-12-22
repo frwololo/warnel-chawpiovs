@@ -111,8 +111,8 @@ func _step_started(_trigger_object, details:Dictionary):
 	var settings = {}
 	match current_step:
 		CFConst.PHASE_STEP.PLAYER_TURN:
-			settings["text"] = "Player Phase"
-			settings["subtitle_text"] = "Round " + str(gameData.current_round)
+			settings["text"] = tr("TITLE_PLAYER_PHASE")
+			settings["subtitle_text"] = tr("LBL_ROUND_N").format({"round": gameData.current_round})
 			var my_heroes = gameData.get_my_heroes()
 			var first_player_id = gameData.first_player_hero_id()
 			var hero_to_display = 1
@@ -126,8 +126,8 @@ func _step_started(_trigger_object, details:Dictionary):
 				settings["top_texture_filename"] = filename
 			gameData.play_sfx("player_phase")
 		CFConst.PHASE_STEP.VILLAIN_THREAT:
-			settings["text"] = "Villain Phase"
-			settings["subtitle_text"] = "Round " + str(gameData.current_round)
+			settings["text"] = tr("TITLE_VILLAIN_PHASE")
+			settings["subtitle_text"] = tr("LBL_ROUND_N").format({"round": gameData.current_round})
 			var villain_card = gameData.get_villain()
 			if villain_card:
 				var filename = villain_card.get_art_filename()
@@ -657,7 +657,7 @@ func init_receive_damage(script:ScriptTask, announce:Dictionary) -> bool:
 		owner.add_child(targeting_arrow)
 		targeting_arrow.set_color_from_script(script.script_definition)		
 		storage["arrows"].append(targeting_arrow)
-		targeting_arrow.set_text(str(damage) + " DAMAGE")
+		targeting_arrow.set_text(tr("LBL_N_DAMAGE").format({"n": damage}))
 		targeting_arrow.show_me()
 		targeting_arrow.set_destination(card)
 		targeting_arrow._draw_targeting_arrow()

@@ -46,10 +46,11 @@ func _show_hero_selection():
 	if not get_tree().get_network_peer():
 		gameData.init_1player()
 	var hero_selection = get_node("%HeroSelection")
-	var title = "CHOOSE THE HERO TO DRAFT FOR"
+	var title = tr("TITLE_CHOOSE_DRAFT_HERO")
 	if cfc.is_adventure_mode():
 		var heroes_left_to_unlock = cfc.get_locked_heroes().size()
-		title += (" (" + str(heroes_left_to_unlock) + " left to unlock)") if heroes_left_to_unlock else " (all unlocked!)"
+		title = tr("TITLE_CHOOSE_DRAFT_HERO_LEFT_TO_UNLOCK").format({"n": heroes_left_to_unlock}) if heroes_left_to_unlock \
+				else tr("TITLE_CHOOSE_DRAFT_HERO_ALL_UNLOCKED")
 	hero_selection.set_title(title)
 	hero_selection.grid_size = HERO_GRID_SIZE * cfc.hardcoded_positions_modifier
 	hero_selection.connect("hero_requested", self, "_on_hero_chosen")
@@ -191,7 +192,7 @@ func add_card_to_deck(card_code):
 	
 func next_draft_step():
 	var deck_count = deck.count_cards(true)
-	card_count.text = "Cards: " + str(deck_count) + "/ 40"
+	card_count.text = tr("LBL_DRAFT_CARDS").format({"n": deck_count})
 	if deck_count >= 40:
 		select_tab("FinishedTab")
 	current_draft_step += 1

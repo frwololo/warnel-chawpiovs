@@ -27,7 +27,7 @@ func set_options_on(peer_id):
 	playerName.rset_id(peer_id, "text", playerName.text)
 
 func set_desync_msg(msg):
-	desync.text = "sync issue :" + msg
+	desync.text = tr("LBL_SYNC_ISSUE").format({"msg": msg})
 
 func set_playerName(val):
 	playerName.set_text(str(val))

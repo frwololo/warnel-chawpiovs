@@ -13,7 +13,7 @@ const CampaignCardChoiceScene = preload("res://src/wc/campaign/CampaignCardChoic
 
 export var start_button_text := "BTN_START"
 #used when the campaign file gives no title
-export var default_title := "Campaign choice"
+export var default_title := "TITLE_CAMPAIGN_CHOICE"
 export var card_height := 260.0
 
 onready var intro: Label = get_node("%Intro")
@@ -28,7 +28,7 @@ func _ready():
 
 func setup(state):
 	var definition = CampaignData.get_launch_choice(state.campaign_id)
-	window_title = str(definition.get("title", default_title))
+	window_title = tr(str(definition.get("title", default_title)))
 	intro.text = str(definition.get("text", ""))
 	intro.visible = !intro.text.empty()
 	for child in cards.get_children():

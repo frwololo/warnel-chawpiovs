@@ -84,7 +84,7 @@ func _ready() -> void:
 	if cfc.game_settings.get("hide_folder_label", false):
 		v_folder_label.text = " "
 	else:
-		v_folder_label.text = "user folder:" + ProjectSettings.globalize_path("user://")
+		v_folder_label.text = tr("LBL_USER_FOLDER").format({"path": ProjectSettings.globalize_path("user://")})
 	
 
 	
@@ -152,17 +152,17 @@ func add_log(value):
 func _room_hosted(code):
 	room_code = code
 	network_is_ready = true
-	v_folder_label.text = "Room code: " + code
+	v_folder_label.text = tr("LBL_ROOM_CODE").format({"code": code})
 	v_folder_label.add_color_override("font_color", OK_COLOR)
 	my_info.name = _get_initial_name("Player 1")
 	my_info.tests = gameData.run_auto_tests
-	_set_status("Room code: " + code + " - waiting for players...", true)
+	_set_status(tr("LBL_ROOM_CODE_WAITING").format({"code": code}), true)
 	register_self(my_info)
 
 # WebRTC client: in the room, the connections to the other players are being made
 func _room_joined(code):
 	network_is_ready = true
-	v_folder_label.text = "Room code: " + code
+	v_folder_label.text = tr("LBL_ROOM_CODE").format({"code": code})
 	my_info.name = _get_initial_name("Player " + str(cfc.get_network_unique_id()))
 	my_info.tests = gameData.run_auto_tests
 	_set_status("Connecting...", true)
@@ -195,10 +195,10 @@ func check_signal_server(result, response_code, headers, body):
 	if results and typeof(results) == TYPE_DICTIONARY:
 		var ip  = results.get("ip", "")
 		var room_name =  results.get("room_name", "")
-		v_folder_label.text	= "registered to signal server with ip:" + str(ip) + " and room name: " + str(room_name)
+		v_folder_label.text	= tr("LBL_SIGNAL_SERVER_REGISTERED").format({"ip": ip, "room": room_name})
 		v_folder_label.add_color_override("font_color", OK_COLOR)
 	else:
-		v_folder_label.text	=  "error registering with signal server"
+		v_folder_label.text	=  tr("LBL_SIGNAL_SERVER_ERROR")
 		v_folder_label.add_color_override("font_color", ERROR_COLOR)		
 		
 

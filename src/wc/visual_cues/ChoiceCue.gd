@@ -177,7 +177,7 @@ func _new_panel(peer_id: int) -> PanelContainer:
 
 	var header = Label.new()
 	header.name = "Header"
-	header.text = player_name(peer_id) + " is choosing"
+	header.text = tr("LBL_PLAYER_IS_CHOOSING").format({"player": player_name(peer_id)})
 	header.add_color_override("font_color", player_color(peer_id))
 	box.add_child(header)
 

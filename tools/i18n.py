@@ -7,6 +7,8 @@
       replaces scene texts with keys and adds the keys to the csv files
   python3 tools/i18n.py check
       keys used in scenes and scripts missing from a csv file
+  python3 tools/i18n.py code
+      English texts assigned to texts/tooltips/titles in scripts (.gd)
 
 MAPPING.json:
   {
@@ -125,6 +127,19 @@ def check():
         print("%d keys used, all in %s" % (len(used), ", ".join(map(csv_path, LANGS))))
 
 
+CODE_RE = re.compile(r'(\.(text|bbcode_text|hint_tooltip|placeholder_text|dialog_text|window_title)\s*\+?=|set_title\(|set_text\(|add_item\(|simple_message\()[^=\n]*"([^"]*[A-Za-z]{2}[^"]*)"')
+
+
+def code():
+    for f in sorted(glob.glob("src/**/*.gd", recursive=True)):
+        for i, line in enumerate(open(f, encoding="utf-8"), 1):
+            if line.strip().startswith("#"):
+                continue
+            m = CODE_RE.search(line)
+            if m and not KEY_RE.match(m.group(3)) and "tr(" not in line:
+                print("%s:%d\t%s" % (f, i, line.strip()[:150]))
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "scan"
     if cmd == "scan":
@@ -133,5 +148,7 @@ if __name__ == "__main__":
         apply(sys.argv[2])
     elif cmd == "check":
         check()
+    elif cmd == "code":
+        code()
     else:
         print(__doc__)

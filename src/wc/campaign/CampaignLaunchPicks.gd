@@ -17,9 +17,9 @@ const CampaignCardChoiceScene = preload("res://src/wc/campaign/CampaignCardChoic
 
 #{hero}: the hero's name, {choice}: what the cards depend on (the role)
 export var hero_label_format := "{hero}\n{choice}"
-export var search_placeholder := "Search a card by name"
+export var search_placeholder := "LBL_SEARCH_CARD_BY_NAME"
 #a player with no card to pick (no role)
-export var nothing_to_pick_text := "No card to pick"
+export var nothing_to_pick_text := "LBL_NO_CARD_TO_PICK"
 export var start_button_text := "BTN_START"
 #one per limits key ("protection upgrade"), shown above a player's cards
 export var status_format := "{key}: {count}/{limit}"
@@ -95,7 +95,7 @@ func setup(state, heroes: Array, choices: Array):
 			column.add_child(status)
 			_status[i] = status
 			var search = LineEdit.new()
-			search.placeholder_text = search_placeholder
+			search.placeholder_text = tr(search_placeholder)
 			search.rect_min_size.x = search_min_width
 			search.size_flags_horizontal = 0
 			search.connect("text_changed", self, "_on_search_changed", [i])

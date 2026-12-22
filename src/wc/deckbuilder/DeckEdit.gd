@@ -77,7 +77,7 @@ func grab_default_focus():
 func critical_error():
 	error_label.visible = true
 	error_label.add_color_override("font_color", Color8(255, 50,50))
-	error_label.text = "It seems there was a critical issue loading the database. Please check your network connection and your local files (settings, Sets/*, etc...)"
+	error_label.text = "MSG_DATABASE_ERROR"
 
 func _ready():
 	
@@ -387,10 +387,10 @@ func reorganize_deck():
 			label.text += " (" +str(cards_by_type.get(type_code, 0)) +")"
 			
 	total_cards -=1 #removing hero card from count
-	stats_label.text = "Cards in deck: " + str(total_cards) +" (" +str(hero_cards)+ " hero cards, " + str(total_cards-hero_cards) + " others)"
+	stats_label.text = tr("LBL_CARDS_IN_DECK").format({"total": total_cards, "hero": hero_cards, "others": total_cards - hero_cards})
  
 	var avg_cmc:float = stepify(float(total_cost) / float(total_cards_counted_for_cost), 0.1)
-	stats_label.text += " - AVG Cost: " + str(avg_cmc)
+	stats_label.text += tr("LBL_AVG_COST").format({"cost": avg_cmc})
 func resize():
 	var stretch_mode = cfc.get_screen_stretch_mode()
 
@@ -443,7 +443,7 @@ static func save_player_deck(_deck_data):
 
 func save_deck():
 	if !deck_name.text:
-		deck_name.text = "New Deck"	
+		deck_name.text = tr("LBL_NEW_DECK")	
 	deck_data["name"] = deck_name.text
 		
 	save_player_deck(deck_data)
@@ -815,9 +815,9 @@ func _on_DoneButton_pressed():
 		
 
 	var save_dialog:ConfirmationDialog = ConfirmationDialog.new()
-	save_dialog.window_title = "Deck might be invalid. Save anyway?"
-	save_dialog.get_ok().text = "Save anyway"
-	save_dialog.set_text("Your Deck has the following issues:\n" + deck_error_msg)
+	save_dialog.window_title = tr("TITLE_DECK_MIGHT_BE_INVALID")
+	save_dialog.get_ok().text = "BTN_SAVE_ANYWAY"
+	save_dialog.set_text(tr("MSG_DECK_ISSUES").format({"issues": deck_error_msg}))
 	save_dialog.connect("modal_closed", self, "_decline_save")
 	save_dialog.get_close_button().connect("pressed", self, "_decline_save")
 	save_dialog.get_cancel().connect("pressed", self, "_decline_save")
@@ -877,12 +877,12 @@ func _on_CostFilter_item_selected(index):
 
 func _on_Search_focus_entered():
 	var node = get_node("%Search")
-	if node.text in ["search.. .", "No results :("]:
+	if node.text in [tr("LBL_SEARCH_PLACEHOLDER"), tr("LBL_NO_RESULTS")]:
 		node.text = ""
 
 func reset_search_text():
 	var node = get_node("%Search")
-	node.text = "search..."
+	node.text = tr("LBL_SEARCH_PLACEHOLDER")
 
 func _on_Search_focus_exited():
 	var node = get_node("%Search")
@@ -903,7 +903,7 @@ func search_cards(text):
 		filter_collection(result)
 	else:
 		var node = get_node("%Search")
-		node.text = "No results :("
+		node.text = tr("LBL_NO_RESULTS")
 			
 
 func _on_SearchButton_pressed():

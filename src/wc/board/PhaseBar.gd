@@ -137,7 +137,7 @@ var one_hero_per_step = [
 	
 func _game_step_about_to_start(_trigger_object, details:Dictionary):
 	var current_step = details["step"]
-	get_node("%LabelRound").text = "Round " + str(gameData.current_round)
+	get_node("%LabelRound").text = tr("LBL_ROUND_N").format({"round": gameData.current_round})
 	
 	if current_step == CFConst.PHASE_STEP.VILLAIN_PASS_PLAYER_TOKEN:
 		for icon in all_phase_icons:
@@ -236,13 +236,13 @@ func set_active_icon(icon, mark_previous_as_completed = true):
 
 func refresh_desc_text():
 	if gameData.phaseContainer.current_step < CFConst.PHASE_STEP.PLAYER_TURN:
-		get_node("%LabelDesc").text = "Currently: Game Setup & Mulligan"
+		get_node("%LabelDesc").text = "LBL_CURRENTLY_SETUP"
 	else:
 		get_node("%LabelDesc").text = "--"
 		
 	for icon in all_phase_icons:
 		if icon.is_active:
-			get_node("%LabelDesc").text = "Currently: " + icon.get_desc_text()
+			get_node("%LabelDesc").text = tr("LBL_CURRENTLY").format({"desc": icon.get_desc_text()})
 			return
 
 func _encounter_would_reveal(_card, _details):

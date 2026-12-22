@@ -6,7 +6,7 @@ var number: int
 
 func _ready() -> void:
 	# warning-ignore:return_value_discarded
-	get_ok().text = "Submit"
+	get_ok().text = "BTN_SUBMIT"
 	$IntegerLineEdit.connect("int_changed_ok", self, "_switch_green")
 	# warning-ignore:return_value_discarded
 	$IntegerLineEdit.connect("int_changed_nok", self, "_switch_red")

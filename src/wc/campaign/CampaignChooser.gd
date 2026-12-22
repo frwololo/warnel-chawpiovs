@@ -46,9 +46,9 @@ func _ready():
 	_build_campaign_list()
 	cfc.buttons_grab_focus_on_mouse_entered(self)
 	if _is_client():
-		get_node("%Subtitle").text = "The host is choosing a campaign"
+		get_node("%Subtitle").text = "LBL_HOST_CHOOSING_CAMPAIGN"
 		var launch = get_node("%Launch")
-		launch.text = "WAITING FOR THE HOST..."
+		launch.text = "BTN_WAITING_FOR_HOST"
 		launch.disabled = true
 		get_node("%ExpertCampaign").disabled = true
 	_choose(_chosen)
@@ -93,7 +93,7 @@ func _build_campaign_list():
 	_buttons = {}
 	var codes = available_campaigns()
 	if !codes:
-		get_node("%Subtitle").text = "No campaign available"
+		get_node("%Subtitle").text = "LBL_NO_CAMPAIGN_AVAILABLE"
 	for code in codes:
 		var button = Button.new()
 		button.text = CampaignData.get_campaign_name(code)
@@ -237,7 +237,7 @@ func _on_Launch_pressed():
 	var existing = CampaignState.load_for(_human_players())
 	if existing:
 		var dialog: ConfirmationDialog = get_node("%ReplaceDialog")
-		dialog.dialog_text = "You already have an active campaign (" + existing.get_name() + "). You will lose progress. Continue?"
+		dialog.dialog_text = tr("MSG_REPLACE_ACTIVE_CAMPAIGN").format({"name": existing.get_name()})
 		dialog.popup_centered()
 		return
 	_start_campaign()
@@ -253,7 +253,7 @@ func _start_campaign():
 	var node_id = CampaignData.get_start_node(code)
 	var scheme_id = CampaignData.get_node_scheme_id(code, node_id)
 	if !scheme_id:
-		get_node("%Subtitle").text = "The first scenario of this campaign could not be found"
+		get_node("%Subtitle").text = "LBL_FIRST_SCENARIO_NOT_FOUND"
 		return
 	CampaignState.delete_for(players)
 	gameData.saves.clear_current_game(players, true)

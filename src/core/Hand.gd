@@ -54,8 +54,7 @@ func add_child(node, legible_unique_name=false) -> void:
 	update_card_count_text()
 	
 func update_card_count_text():
-	_counter_cards.text = "Hand: " + str(get_card_count()) \
-			+ "/" + str(hand_size)		
+	_counter_cards.text = tr("LBL_HAND_COUNT").format({"n": get_card_count(), "size": hand_size})		
 
 func remove_child(node) -> void:
 	.remove_child(node)

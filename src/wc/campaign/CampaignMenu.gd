@@ -26,7 +26,7 @@ const STEP_CARD_MIN_HEIGHT := 40
 #a "searchable" step (a pool too big to show: Aspect Advantage): the cards
 #shown at most, the text of the search field
 export var search_max_shown := 12
-export var search_placeholder := "Search a card by name"
+export var search_placeholder := "LBL_SEARCH_CARD_BY_NAME"
 
 #the current reward step: {player index: [card ids picked]}
 var _step_choices := {}
@@ -146,13 +146,13 @@ const CHOOSER_SCENE := "campaign/CampaignChooser.tscn"
 #the host (or the single player) goes to the list of campaigns, everyone
 #with it
 func _open_chooser():
-	title_label.text = "CAMPAIGN"
+	title_label.text = "TITLE_CAMPAIGN"
 	get_node("%NodesTitle").text = ""
 	log_label.bbcode_text = ""
 	abandon_button.visible = false
 	get_node("%Save").visible = false
 	if _is_client():
-		subtitle_label.text = "The host is choosing a campaign"
+		subtitle_label.text = "LBL_HOST_CHOOSING_CAMPAIGN"
 		play_button.visible = true
 		_waiting_button(play_button)
 		return
@@ -169,16 +169,16 @@ func _show_campaign():
 	var state = gameData.campaign
 	var code = state.campaign_id
 	title_label.text = state.get_title()
-	get_node("%NodesTitle").text = "SCENARIOS"
+	get_node("%NodesTitle").text = "TITLE_SCENARIOS"
 	match state.phase:
 		CampaignState.PHASE_WON:
-			subtitle_label.text = "Campaign won!"
+			subtitle_label.text = "LBL_CAMPAIGN_WON"
 		CampaignState.PHASE_LOST:
-			subtitle_label.text = "Campaign lost"
+			subtitle_label.text = "LBL_CAMPAIGN_LOST"
 		CampaignState.PHASE_STEPS:
-			subtitle_label.text = "Between two scenarios"
+			subtitle_label.text = "LBL_BETWEEN_TWO_SCENARIOS"
 		_:
-			subtitle_label.text = "Next: " + CampaignData.get_node_name(code, state.current_node)
+			subtitle_label.text = tr("LBL_NEXT_NODE").format({"name": CampaignData.get_node_name(code, state.current_node)})
 	var index = 1
 	for node_id in CampaignData.get_ordered_nodes(code):
 		var row = NODE_ROW_SCENE.instance()
@@ -189,7 +189,7 @@ func _show_campaign():
 		row.connect("unhovered", self, "_on_node_unhovered")
 		index += 1
 	if CampaignData.is_free_layout(code) and state.phase == CampaignState.PHASE_MAP and !state.is_over():
-		get_node("%NodesTitle").text = "SCENARIOS (click one to play it next)"
+		get_node("%NodesTitle").text = "TITLE_SCENARIOS_CLICK_TO_PLAY"
 	log_label.bbcode_text = _log_text(state)
 	_show_side_panels(state)
 
@@ -348,7 +348,7 @@ func _save_thumbnail():
 
 func _show_heal(state):
 	var panel = get_node("%HealPanel")
-	var heal_text = str(CampaignData.get_expert(state.campaign_id).get("heal", {}).get("text", "Heal to full"))
+	var heal_text = str(CampaignData.get_expert(state.campaign_id).get("heal", {}).get("text", tr("TIP_HEAL_TO_FULL")))
 	var any = false
 	#"defeated_only": the others heal in the game (Agents of S.H.I.E.L.D.:
 	#a secret counter for REC, at setup)
@@ -370,14 +370,14 @@ func _show_heal(state):
 		#healing may cost a currency (units)
 		var price = state.get_heal_price(i)
 		if price:
-			button.text += " (" + str(price["price"]) + " " + str(price["currency"]) + ")"
+			button.text = tr(button.text) + " (" + str(price["price"]) + " " + str(price["currency"]) + ")"
 		var acceleration = int(CampaignData.get_expert(state.campaign_id).get("heal", {}).get("acceleration", 0))
 		if acceleration:
-			button.text += " (+" + str(acceleration) + " ACCELERATION)"
+			button.text = tr(button.text) + tr("LBL_N_ACCELERATION").format({"n": acceleration})
 		#a price paid at the next setup (heal_owed): the campaign names it
 		var heal = CampaignData.get_expert(state.campaign_id).get("heal", {})
 		if heal.get("owed", 0) and heal.get("button_text"):
-			button.text += " (" + str(heal["button_text"]) + ")"
+			button.text = tr(button.text) + " (" + str(heal["button_text"]) + ")"
 		button.hint_tooltip = heal_text
 		button.rect_min_size = Vector2(250, 50)
 		button.connect("pressed", self, "_on_heal_pressed", [i])
@@ -412,7 +412,7 @@ func _heal(player_index: int):
 	var card_id = state.heal_player(player_index)
 	_campaign_changed()
 	if card_id:
-		subtitle_label.text = cfc.get_card_name_by_id(state.players[player_index]["hero_id"]) + " healed: " + cfc.get_card_name_by_id(card_id) + " added to the deck"
+		subtitle_label.text = tr("LBL_HERO_HEALED").format({"hero": cfc.get_card_name_by_id(state.players[player_index]["hero_id"]), "card": cfc.get_card_name_by_id(card_id)})
 
 #a game of the campaign left in progress (its checkpoints). Not continued
 #in multiplayer (yet): the scenario starts again
@@ -486,7 +486,7 @@ func _show_step():
 		if searchable:
 			var column = VBoxContainer.new()
 			var search = LineEdit.new()
-			search.placeholder_text = search_placeholder
+			search.placeholder_text = tr(search_placeholder)
 			search.rect_min_size = Vector2(320, 0)
 			search.size_flags_horizontal = 0
 			search.editable = _is_mine(i)
@@ -841,7 +841,7 @@ func _on_Play_pressed():
 			return
 	var scheme_id = CampaignData.get_node_scheme_id(state.campaign_id, state.current_node)
 	if !scheme_id:
-		subtitle_label.text = "This scenario could not be found"
+		subtitle_label.text = "LBL_SCENARIO_NOT_FOUND"
 		return
 	#a campaign linking villains to its scenarios (Fear No Evil): the
 	#scenario's villain is drawn now, before the team selection shows it

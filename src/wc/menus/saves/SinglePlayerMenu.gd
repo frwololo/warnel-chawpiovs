@@ -77,7 +77,7 @@ func _ready():
 func open_root() -> void:
 	kind = ""
 	_details = []
-	get_node("%Title").text = "SINGLE PLAYER"
+	get_node("%Title").text = "TITLE_SINGLE_PLAYER"
 	_show_buttons(ROOT_BUTTONS)
 	_show_details(false)
 	get_node("%Details").visible = false
@@ -110,7 +110,7 @@ func open_kind(new_kind: String, meta: Dictionary, thumbnail_path: String, summa
 	get_node("%Description").visible = false
 	get_node("%Details").visible = true
 	var campaign = kind == "campaign"
-	get_node("%Title").text = "CAMPAIGN" if campaign else "SCENARIO"
+	get_node("%Title").text = "TITLE_CAMPAIGN" if campaign else "TITLE_SCENARIO"
 	get_node("%NewButton").text = "BTN_NEW_CAMPAIGN" if campaign else "BTN_NEW_SCENARIO"
 	var has_continue = !meta.empty() or summary != ""
 	var shown = ["NewButton"]

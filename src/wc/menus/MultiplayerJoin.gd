@@ -27,7 +27,7 @@ func _ready() -> void:
 	v_join_button.disabled = true
 	if !networkManager.is_enet_available():
 		# web builds only join online rooms: from the list, or by room code
-		v_host_ip_box.placeholder_text = "Room code"
+		v_host_ip_box.placeholder_text = tr("LBL_ROOM_CODE_PLACEHOLDER")
 
 	networkManager.connect("public_rooms_received", self, "_on_public_rooms_received")
 	networkManager.connect("public_rooms_failed", self, "_on_public_rooms_failed")
@@ -44,7 +44,7 @@ func _ready() -> void:
 	if cfc.game_settings.get("hide_folder_label", false):
 		v_folder_label.text = " "
 	else:
-		v_folder_label.text = "user folder:" + ProjectSettings.globalize_path("user://")
+		v_folder_label.text = tr("LBL_USER_FOLDER").format({"path": ProjectSettings.globalize_path("user://")})
 	resize()
 	cfc.default_button_focus(v_buttons)
 	_show_kicked_message()
@@ -56,7 +56,7 @@ func _show_kicked_message():
 		return
 	cfc.set_next_scene_params({})
 	var message = Label.new()
-	message.text = "You have been kicked from the game by the host."
+	message.text = "MSG_KICKED"
 	message.align = Label.ALIGN_CENTER
 	message.add_color_override("font_color", Color(1, 0.3, 0.3))
 	v_buttons.add_child(message)
@@ -66,7 +66,7 @@ func fetch_list_rooms():
 	var rooms_list = get_node("%Rooms")
 	for child in rooms_list.get_children():
 		child.queue_free()
-	get_node("%RoomsListHeader").text = "Fetching Rooms - Please wait..."	
+	get_node("%RoomsListHeader").text = "LBL_FETCHING_ROOMS"	
 	refresh_button.visible = false
 	_pending_room_lists = 0
 	_rooms_found = 0
@@ -107,15 +107,15 @@ func _room_lists_done() -> void:
 	refresh_button.visible = true
 	var header = get_node("%RoomsListHeader")
 	if _rooms_found:
-		header.text = "MULTIPLAYER ROOMS"
+		header.text = "TITLE_MULTIPLAYER_ROOMS"
 		var rooms_list = get_node("%Rooms")
 		cfc.default_button_focus(rooms_list)
 	elif _room_list_errors:
 		signal_server_error()
 		return
 	else:
-		header.text = "No rooms right now - enter a room code or an IP address" if networkManager.is_enet_available() \
-				else "No rooms right now - enter the room code given by the host"
+		header.text = "LBL_NO_ROOMS_CODE_OR_IP" if networkManager.is_enet_available() \
+				else "LBL_NO_ROOMS_CODE"
 	show_buttons()
 
 func _on_public_rooms_received(rooms: Array) -> void:

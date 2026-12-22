@@ -59,10 +59,7 @@ func _ready() -> void:
 	
 
 	
-	#no language chosen yet (first launch): the system's language if the
-	#selector offers it (fr_FR -> fr), else English. Always set, with the
-	#selector showing it: left unset, Godot used the system's locale under
-	#an "EN" selector (French buttons, and "EN" couldn't be selected again)
+	#no language chosen yet (first launch): use English.
 	var user_locale = cfc.get_setting("lang").to_lower()
 	var options:OptionButton = get_node("%LangButton")
 	var available = []

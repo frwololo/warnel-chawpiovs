@@ -164,6 +164,12 @@
 			"board": [
 				{
 					"filter_task": "get_property",
+					"filter_property_name": "meta_warn_damage",
+					"alteration": 1,
+					"trigger": "host"
+				},
+				{
+					"filter_task": "get_property",
 					"filter_property_name": "health",
 					"alteration": 6,
 					"trigger": "host"
@@ -261,6 +267,12 @@
 		},
 		"alterants": {
 			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "meta_warn_threat",
+					"alteration": 1,
+					"trigger": "host"
+				},
 				{
 					"filter_task": "get_property",
 					"filter_property_name": "assault",

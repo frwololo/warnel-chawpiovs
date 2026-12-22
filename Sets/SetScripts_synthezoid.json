@@ -498,6 +498,17 @@
 		}
 	},
 	"Legal Practice": {
+		"on_load": {
+			"all": [
+				{
+					"name": "init_properties",
+					"subject": "self",
+					"set_properties": {
+						"meta_warn_threat": 1
+					}
+				}
+			]
+		},
 		"response": {
 			"event_name": "identity_changed_form",
 			"trigger": "my_identity",

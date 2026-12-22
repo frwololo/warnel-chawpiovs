@@ -5318,6 +5318,17 @@
 		}
 	},
 	"Relentless Robots": {
+		"on_load": {
+			"all": [
+				{
+					"name": "init_properties",
+					"subject": "self",
+					"set_properties": {
+						"meta_warn_threat": 1
+					}
+				}
+			]
+		},
 		"is_valid_target_filters": {
 			"board": {
 				"thwart": {

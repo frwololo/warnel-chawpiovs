@@ -997,6 +997,17 @@
 		}
 	},
 	"Sibling Rivalry": {
+		"on_load": {
+			"all": [
+				{
+					"name": "init_properties",
+					"subject": "self",
+					"set_properties": {
+						"meta_warn_threat": 1
+					}
+				}
+			]
+		},
 		"interrupt_remove_threat": {
 			"display_section": "generic",
 			"event_filters": {

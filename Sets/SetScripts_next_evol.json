@@ -6537,6 +6537,16 @@
 		}
 	},
 	"Out of Reach": {
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "meta_warn_damage",
+					"alteration": 1,
+					"trigger": "host"
+				}
+			]
+		},
 		"card_moved_to_board": {
 			"trigger": "self",
 			"board": [

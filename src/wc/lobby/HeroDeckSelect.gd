@@ -390,9 +390,9 @@ func _campaign_deck(deck_info):
 	var copy = CampaignRules.campaign_deck(lobby.campaign_state_for_decks(), my_index, deck_info)
 	var lines = []
 	if copy["added"]:
-		lines.append("Added by the campaign: " + _card_names(copy["added"]))
+		lines.append(tr("LBL_ADDED_BY_CAMPAIGN").format({"cards": _card_names(copy["added"])}))
 	if copy["removed"]:
-		lines.append("Removed by the campaign: " + _card_names(copy["removed"]))
+		lines.append(tr("LBL_REMOVED_BY_CAMPAIGN").format({"cards": _card_names(copy["removed"])}))
 	if !lines:
 		return deck_info
 	campaign_note.text = PoolStringArray(lines).join("\n")

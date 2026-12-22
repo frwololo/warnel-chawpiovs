@@ -286,9 +286,9 @@ func _log_text(state) -> String:
 	var schema = CampaignData.get_log_schema(state.campaign_id)
 	var lines = []
 	if state.expert_campaign:
-		lines.append("[i]Expert campaign[/i]")
+		lines.append("[i]" + tr("LBL_EXPERT_CAMPAIGN") + "[/i]")
 	if !state.has_players():
-		lines.append("The heroes chosen for the first scenario play the whole campaign.")
+		lines.append(tr("LBL_HEROES_PLAY_WHOLE_CAMPAIGN"))
 	for i in state.get_player_count():
 		var player = state.players[i]
 		lines.append("[b]" + cfc.get_card_name_by_id(player["hero_id"]) + "[/b]")

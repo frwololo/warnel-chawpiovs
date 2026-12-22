@@ -374,26 +374,26 @@ func post_initiate_checks():
 func set_window_title():
 	match selection_type:
 		"min":
-			window_title = "Select at least " + str(selection_count) + " cards."
+			window_title = tr("LBL_SELECT_AT_LEAST").format({"n": selection_count})
 		"max":
-			window_title = "Select at most " + str(selection_count) + " cards."
+			window_title = tr("LBL_SELECT_AT_MOST").format({"n": selection_count})
 		"equal":
-			window_title = "Select exactly " + str(selection_count) + " cards."
+			window_title = tr("LBL_SELECT_EXACTLY").format({"n": selection_count})
 		"as_much_as_possible":
 			if _assign_mode:
-				window_title = "Assign " + str(selection_count) + " points."
+				window_title = tr("LBL_ASSIGN_POINTS").format({"n": selection_count})
 			else:
-				window_title = "Select as many as possible, up to " + str(selection_count) + " cards."
+				window_title = tr("LBL_SELECT_AS_MANY").format({"n": selection_count})
 		"as_evenly_as_possible":
 			if _assign_mode:
-				window_title = "Assign " + str(selection_count) + " points."
+				window_title = tr("LBL_ASSIGN_POINTS").format({"n": selection_count})
 			else:
-				window_title = "Select as evenly as possible, up to " + str(selection_count) + " cards."
+				window_title = tr("LBL_SELECT_AS_EVENLY").format({"n": selection_count})
 
 		"display":
-			window_title = "Press OK to continue"
+			window_title = tr("LBL_PRESS_OK_TO_CONTINUE")
 		"all":
-			window_title = "Select all cards - order matters"			
+			window_title = tr("LBL_SELECT_ALL_ORDER")			
 	
 	if (my_script):
 		window_title = cfc.enrich_window_title(self, my_script, window_title)

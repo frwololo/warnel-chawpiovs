@@ -228,7 +228,7 @@ func _process(_delta):
 func init_info_icons():
 	health_icon = InfoIcon.new("res://assets/icons/heart.png", "Health")
 	icons_grid.add_child(health_icon)
-	hand_icon = InfoIcon.new("res://assets/icons/cards_hand.png", "Cards in hand")
+	hand_icon = InfoIcon.new("res://assets/icons/cards_hand.png", tr("TIP_CARDS_IN_HAND"))
 	icons_grid.add_child(hand_icon)
 
 #health left (hero or alter-ego) and cards in hand

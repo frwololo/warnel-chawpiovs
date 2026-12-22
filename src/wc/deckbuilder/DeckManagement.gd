@@ -645,7 +645,7 @@ func _on_CloseExportButton_pressed():
 func _on_ClipboardButton_pressed():
 	export_data.select_all() #this isn't useful but serves as a visual indication
 	OS.set_clipboard(export_data.text)
-	var message = "Deck copied to clipboard"
+	var message = tr("MSG_DECK_COPIED")
 	var msg_dialog:AcceptDialog = AcceptDialog.new()
 	msg_dialog.window_title = message
 	add_child(msg_dialog)

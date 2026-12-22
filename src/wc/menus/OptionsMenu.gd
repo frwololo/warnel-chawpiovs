@@ -185,33 +185,33 @@ func clear_cache():
 
 func message(msg, display_container):
 	var msg_dialog:AcceptDialog = AcceptDialog.new()
-	msg_dialog.window_title = msg
+	msg_dialog.window_title = tr(msg)
 	display_container.add_child(msg_dialog)
 	msg_dialog.popup_centered()		
 
 func warning(title, message, action):
 	var dialog:ConfirmationDialog = ConfirmationDialog.new()
-	dialog.window_title = title
-	dialog.set_text(message)		
+	dialog.window_title = tr(title)
+	dialog.set_text(tr(message))		
 
 	dialog.connect("confirmed", self, action)
 	add_child(dialog)
 	dialog.popup_centered()			
 
 func reset_settings():
-	warning ("reset settings", "Settings will be reset to default.\nYou might lose some game progress!!!", "confirm_reset_settings")
+	warning ("TITLE_RESET_SETTINGS", "MSG_RESET_SETTINGS", "confirm_reset_settings")
 func delete_resources():
-	warning ("delete resources", "This will delete all zip/pck resource files at next startup.\nYou might have to redownload them!!!", "confirm_delete_resources")
+	warning ("TITLE_DELETE_RESOURCES", "MSG_DELETE_RESOURCES", "confirm_delete_resources")
 func delete_images():
-	warning ("delete images", "This will delete all downloaded images, the game will re-create them at next launch", "confirm_delete_images")			
+	warning ("TITLE_DELETE_IMAGES", "MSG_DELETE_IMAGES", "confirm_delete_images")			
 func delete_all():
-	warning ("delete everything", "This will delete your entire user folder. You'll lose settings, game progress, images, etc...", "confirm_delete_all")			
+	warning ("TITLE_DELETE_EVERYTHING", "MSG_DELETE_EVERYTHING", "confirm_delete_all")			
 
 func delete_custom_gfx():
 	var result = WCUtils.delete_dir_recursive("user://Gfx", false)
-	var msg = "NOT OK - Couldn't Delete"
+	var msg = "MSG_GFX_DELETE_FAILED"
 	if result:
-		msg  = "OK - Deleted Succesfully"
+		msg  = "MSG_GFX_DELETED"
 	message(msg, $PanelContainer)	
 
 func confirm_reset_settings():

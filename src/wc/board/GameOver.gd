@@ -121,16 +121,16 @@ func victory():
 	var unlockedmsg = ""
 	if unlocked_hero_ids:
 		texture1 = cfc.get_hero_portrait(unlocked_hero_ids[0])
-		unlockedmsg = "New Hero Unlocked!"
+		unlockedmsg = tr("LBL_NEW_HERO_UNLOCKED")
 		if unlocked_hero_ids.size()> 1:
 			texture2 = cfc.get_hero_portrait(unlocked_hero_ids[1])
-			unlockedmsg = "New Heroes Unlocked!"			
+			unlockedmsg = tr("LBL_NEW_HEROES_UNLOCKED")			
 	elif unlocked_scenario_id:
 		var villain = ScenarioDeckData.get_first_villain_from_scheme(unlocked_scenario_id)
 		if (villain):
 			var display_name = villain["shortname"]
 			texture1 = cfc.get_villain_portrait(villain["_code"])			
-			unlockedmsg = "New Villain Unlocked: " + display_name
+			unlockedmsg = tr("LBL_NEW_VILLAIN_UNLOCKED").format({"villain": display_name})
 
 	if texture1:
 		var texture_rect = get_node("%TextureRect")

@@ -17,9 +17,9 @@ func _ready() -> void:
 # Prepares the window to request the integer from the player
 # in the correct range and bring the popup to the front.
 func prep(title_reference: String, min_req: int, max_req : int) -> void:
-		window_title = "Please enter number for the effect of " + title_reference
+		window_title = tr("TITLE_ENTER_NUMBER_FOR").format({"card": title_reference})
 		$IntegerLineEdit.placeholder_text = \
-				"Enter number between " + str(min_req) + " and " + str(max_req)
+				tr("LBL_ENTER_NUMBER_BETWEEN").format({"min": min_req, "max": max_req})
 		$IntegerLineEdit.minimum = min_req
 		$IntegerLineEdit.maximum = max_req
 		#$LineEdit.text = str(minimum)

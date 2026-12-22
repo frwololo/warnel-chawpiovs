@@ -221,9 +221,9 @@ func signal_server_error(error = ""):
 	var text = error
 	if !text:
 		if networkManager.is_enet_available():
-			text = "Failed to get rooms list, please use Direct IP or a room code"
+			text = tr("LBL_ROOMS_LIST_FAILED_IP")
 		else:
-			text = "Failed to get rooms list, please enter the room code given by the host"
+			text = tr("LBL_ROOMS_LIST_FAILED")
 	get_node("%RoomsListHeader").text = text		
 	show_buttons()
 	disable_rooms(false)

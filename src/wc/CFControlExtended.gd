@@ -1563,7 +1563,7 @@ func _is_deck_valid(deck) -> bool:
 		hero_code = deck.get("investigator_code", "")
 	if (not card_definitions.has(hero_code)):
 		var hero_name = deck.get("hero_name", hero_code )
-		_last_deck_error_msg= "This hero is not in our Database:" + hero_name
+		_last_deck_error_msg= tr("MSG_HERO_NOT_IN_DATABASE").format({"hero": hero_name})
 		#Note: this error is not a real one when the hero exists in a part
 		#of the database that hasn't been loaded. e.g. beta sets or fanmade sets
 		#so I deactivated the print_debug here		
@@ -1571,12 +1571,12 @@ func _is_deck_valid(deck) -> bool:
 		return false
 	var slots: Dictionary = deck["slots"]
 	if (not slots or slots.empty()):
-		_last_deck_error_msg = "invalid deck, can't find cards"	
+		_last_deck_error_msg = tr("MSG_INVALID_DECK")	
 		print_debug(_last_deck_error_msg)		
 		return false
 	for slot in slots:
 		if (not card_definitions.has(slot)):
-			_last_deck_error_msg = "We don't support at least one card in this deck (card id:" + str(slot) + ")" 
+			_last_deck_error_msg = tr("MSG_UNSUPPORTED_CARD_IN_DECK").format({"id": slot}) 
 			print_debug(_last_deck_error_msg)
 			return false		
 	return true
@@ -1642,7 +1642,7 @@ func must_restart_msg(display_container):
 	if !display_container:
 		return
 		
-	var message = "please restart the game for changes to take effect"
+	var message = tr("MSG_RESTART_FOR_CHANGES")
 	var msg_dialog:AcceptDialog = AcceptDialog.new()
 	msg_dialog.window_title = message
 	display_container.add_child(msg_dialog)
@@ -1918,27 +1918,27 @@ func enrich_window_title(selectionWindow, script, title:String) -> String:
 			var target_str = ""
 			if script.trigger_details.has(SP.TRIGGER_TARGET_HERO):
 				target_str = " " +  script.trigger_details.get(SP.TRIGGER_TARGET_HERO)
-			var suffix = "Choose 1 defender or cancel for undefended"
+			var suffix = tr("LBL_CHOOSE_DEFENDER")
 			var activity_script = gameData.get_latest_activity_script()
 			if activity_script.script_definition.has("chosen_defender"):
 				var defender = activity_script.get_property("chosen_defender")
 				var defender_name = defender.canonical_name
-				suffix = tr("Choose 1 defender.\n{defender_name} is already defending but can additionally choose to do a basic defense (cancel to skip)")
+				suffix = tr("LBL_CHOOSE_ADDITIONAL_DEFENDER")
 				suffix = suffix.replace("{defender_name}", defender_name)
-			result = owner.get_display_name() + " attacks" + target_str +". " + suffix
+			result = tr("LBL_ENEMY_ATTACKS").format({"enemy": owner.get_display_name(), "target": target_str, "prompt": suffix})
 		"pay_as_resource":
-			result = owner.get_display_name() + " - Select at least " + str(selectionWindow.selection_count) + " resources" + additional_constraints_str + "." 
+			result = tr("LBL_PAY_RESOURCES").format({"card": owner.get_display_name(), "n": selectionWindow.selection_count, "constraints": additional_constraints_str}) 
 	match forced_title:
 		"__end_phase_discard__":
 			var cancel_str = "."
 			if selectionWindow.cancel_button.visible:
-				cancel_str = " or cancel to keep your hand"
-			result = owner.get_display_name() + ": Player phase end. Choose cards to discard" +cancel_str			
+				cancel_str = tr("LBL_OR_CANCEL_KEEP_HAND")
+			result = tr("LBL_END_PHASE_DISCARD").format({"name": owner.get_display_name()}) + cancel_str			
 		"__mulligan__":
 			var cancel_str = "."
 			if selectionWindow.cancel_button.visible:
-				cancel_str = tr(" or cancel to keep your hand")
-			result = tr("{name}: Mulligan. Choose cards to discard") + cancel_str	
+				cancel_str = tr("LBL_OR_CANCEL_KEEP_HAND")
+			result = tr("LBL_MULLIGAN") + cancel_str	
 			result = result.replace("{name}", owner.get_display_name())		
 	return result;
 

@@ -142,7 +142,7 @@ func process_menu_command():
 	gameData.menu_command = {}		
 
 func set_info_text(msg):
-	v_folder_label.text = msg
+	v_folder_label.text = tr(msg)
 
 #generic function to call for random checks 
 func debug_stuff():
@@ -182,7 +182,7 @@ func display_folder_info():
 		return
 	var stats = fileDownloader.get_stats()
 	if "music.zip" in stats["file_name"] and stats["downloaded_percent"] < 100:	
-		set_info_text("Downloading Music/Sfx")
+		set_info_text("LBL_DOWNLOADING_MUSIC")
 		return		
 	if cfc.game_settings.get("hide_folder_label", false):
 		v_folder_label.text = " "
@@ -376,14 +376,14 @@ func start_images_dl():
 	#the http request would timeout because of load_pending_images blocking everything and delaying http sync
 	var needs_music_download = download_music()	
 	if needs_music_download:
-		set_info_text("Downloading Music/Sfx")
+		set_info_text("LBL_DOWNLOADING_MUSIC")
 	var dl_stats = gameData.cardImageDownloader.get_stats()
 	var remaining = dl_stats["remaining"]
 	if remaining:
 		if needs_music_download:
-			set_info_text("Downloading assets")
+			set_info_text("LBL_DOWNLOADING_ASSETS")
 		else:
-			set_info_text("Downloading images")
+			set_info_text("LBL_DOWNLOADING_IMAGES")
 #		var dialog:AcceptDialog = AcceptDialog.new()
 #		dialog.window_title = "Image Download"
 #		dialog.set_text(str(remaining) + " card images will be downloaded in the background.\nYou can play while this happens.\nMake sure you have an internet connection enabled")
@@ -397,7 +397,7 @@ func start_images_dl():
 	
 func _sets_download_completed():
 	#database download is complete, we load all sets then start the images
-	set_info_text("Loading/caching card objects. This can take a while...")
+	set_info_text("LBL_CACHING_CARDS")
 	yield(get_tree(), "idle_frame")
 	load_cards_database()
 
@@ -408,7 +408,7 @@ func load_cards_database():
 
 	if (_loading_error):
 		return	
-	set_info_text("Checking for missing images/assets...")	
+	set_info_text("LBL_CHECKING_ASSETS")	
 	yield(get_tree(), "idle_frame")	
 	start_images_dl()
 
@@ -588,7 +588,7 @@ func _continue_campaign():
 	if gameData.saves.has_current_game(1, true):
 		if gameData.continue_game(gameData.saves.get_current_game(1, true)):
 			return
-		set_info_text("Could not continue the campaign's game")
+		set_info_text("LBL_CANT_CONTINUE_CAMPAIGN_GAME")
 	# warning-ignore:return_value_discarded
 	next_scene(CFConst.PATH_CUSTOM + 'campaign/CampaignMenu.tscn')
 
@@ -596,7 +596,7 @@ func _continue_campaign():
 func _continue_single_player():
 	gameData.init_1player()
 	if !gameData.continue_game(gameData.saves.get_current_game(1)):
-		set_info_text("Could not continue the last game")
+		set_info_text("LBL_CANT_CONTINUE_LAST_GAME")
 
 #
 # LOAD: the saves of single scenarios (SaveLoadScreen.tscn, as in the
@@ -671,7 +671,7 @@ func resize():
 
 func _file_downloaded(url, filename):
 	if "music.zip" in url:
-		set_info_text("Music/Sfx Downloaded")
+		set_info_text("LBL_MUSIC_DOWNLOADED")
 	else:
 		display_folder_info()
 

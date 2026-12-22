@@ -32,13 +32,13 @@ const ROOT_BUTTONS := ["ScenarioButton", "CampaignButton", "DraftButton"]
 const KIND_BUTTONS := ["NewButton", "ContinueButton", "LoadButton"]
 
 #the single player menu's descriptions, shown beside it
-export(String, MULTILINE) var scenario_description := "Play a single game: choose up to 4 heroes and their decks, then a villain and its modular encounter sets."
-export(String, MULTILINE) var campaign_description := "Play a whole box as a campaign: its scenarios one after the other, with the same heroes.\n\nWhat happens in a scenario carries over to the next ones: rewards and upgrades for your decks, choices recorded in the campaign log."
-export(String, MULTILINE) var draft_description := "Build a deck as you play: choose a hero and an aspect, then pick one card at a time from random packs until the deck is complete.\n\nThen play your drafted deck in a scenario."
+export(String, MULTILINE) var scenario_description := "MSG_SCENARIO_DESCRIPTION"
+export(String, MULTILINE) var campaign_description := "MSG_CAMPAIGN_DESCRIPTION"
+export(String, MULTILINE) var draft_description := "MSG_DRAFT_DESCRIPTION"
 #added to the campaign's description while no campaign is available
 #(adventure mode)
-export(String, MULTILINE) var campaign_locked_description := "(Adventure) You need to unlock more villains to unlock campaign mode."
-export(String, MULTILINE) var adventure_description := "Adventure mode: you will progressively unlock heroes and villains as you win games.\n\n(If unchecked, you'll have access to all heroes and villains on the scenario selection page.)"
+export(String, MULTILINE) var campaign_locked_description := "MSG_CAMPAIGN_LOCKED"
+export(String, MULTILINE) var adventure_description := "MSG_ADVENTURE_DESCRIPTION"
 
 #"" on the single player menu, else "scenario" or "campaign"
 var kind := ""
@@ -138,10 +138,10 @@ func _show_description(button_name: String) -> void:
 	if kind:
 		return
 	var texts = {
-		"ScenarioButton": ["SCENARIO", tr(scenario_description)],
-		"CampaignButton": ["CAMPAIGN", tr(campaign_description)],
-		"DraftButton": ["DRAFT", tr(draft_description)],
-		"AdventureMode": ["ADVENTURE MODE", tr(adventure_description)],
+		"ScenarioButton": ["TITLE_SCENARIO", tr(scenario_description)],
+		"CampaignButton": ["TITLE_CAMPAIGN", tr(campaign_description)],
+		"DraftButton": ["TITLE_DRAFT", tr(draft_description)],
+		"AdventureMode": ["TITLE_ADVENTURE_MODE", tr(adventure_description)],
 	}
 	if get_node("%CampaignButton").disabled:
 		texts["CampaignButton"][1] = tr(campaign_locked_description) + "\n\n" + texts["CampaignButton"][1]

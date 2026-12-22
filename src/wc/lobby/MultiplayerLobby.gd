@@ -123,10 +123,10 @@ func _ready() -> void:
 
 	if online_room:
 		if is_master:
-			_set_status("Creating an online room...", true)
+			_set_status("LBL_CREATING_ROOM", true)
 			networkManager.host_webrtc("", params.get("public", false), params.get("room_name", ""))
 		else:
-			_set_status("Joining room " + room_code + "...", true)
+			_set_status(tr("LBL_JOINING_ROOM").format({"code": room_code}), true)
 			networkManager.join_webrtc(room_code)
 	elif is_master:
 		
@@ -165,7 +165,7 @@ func _room_joined(code):
 	v_folder_label.text = tr("LBL_ROOM_CODE").format({"code": code})
 	my_info.name = _get_initial_name("Player " + str(cfc.get_network_unique_id()))
 	my_info.tests = gameData.run_auto_tests
-	_set_status("Connecting...", true)
+	_set_status("LBL_CONNECTING", true)
 	register_self(my_info)
 
 func _network_error(message):
@@ -395,7 +395,7 @@ func _continue_game(save: Dictionary) -> bool:
 	_save_player_name()
 	gameData.init_network_players(players)
 	if !gameData.continue_game(save):
-		_set_status("Could not continue the game", false)
+		_set_status("LBL_CANT_CONTINUE_GAME", false)
 		return false
 	return true
 	
@@ -608,6 +608,7 @@ func _set_status(text, isok):
 	#TODO debug
 	if not status_msg:
 		return
+	text = tr(text)
 	if isok:
 		status_msg.set_text(text)
 	else:
@@ -637,7 +638,7 @@ func _join_as_server(port = 0):
 	
 	my_info.name = _get_initial_name("Player 1")
 	my_info.tests = gameData.run_auto_tests
-	_set_status("Waiting for players...", true)
+	_set_status("LBL_WAITING_FOR_PLAYERS", true)
 	register_self(my_info)		
 
 
@@ -655,6 +656,6 @@ func _join_as_client(host_ip, host_port = 0, own_port = 0):
 		
 	my_info.name = _get_initial_name("Player " + str(cfc.get_network_unique_id()))
 	my_info.tests = gameData.run_auto_tests
-	_set_status("Connecting...", true)
+	_set_status("LBL_CONNECTING", true)
 	network_is_ready = true
 	register_self(my_info)		

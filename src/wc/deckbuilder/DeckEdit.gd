@@ -758,7 +758,7 @@ func final_rules_check_error():
 	var slots = deck_data["slots"]
 	var total_cards = 0
 	var permanent_warning = ""
-	var permanent_str = "(permanents and identity are not counted)\n"
+	var permanent_str = tr("MSG_PERMANENTS_NOT_COUNTED") + "\n"
 	for card_id in slots:
 		var card_data = cfc.card_definitions[card_id]
 		var aspect = card_data["faction_code"]
@@ -773,10 +773,8 @@ func final_rules_check_error():
 		
 		if aspect!= "hero":
 			if quantity > quantity_limit:
-				var copy_str ="copies"
-				if quantity_limit < 2:
-					copy_str = "copy"
-				result = "Some cards have more than " + str(quantity_limit) + " " + copy_str +"\n"
+				result = (tr("MSG_TOO_MANY_COPIES").format({"n": quantity_limit}) if quantity_limit >= 2 \
+						else tr("MSG_TOO_MANY_COPIES_1")) + "\n"
 		
 		total_cards+= quantity
 	var additional_rules = {}

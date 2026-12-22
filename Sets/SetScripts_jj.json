@@ -261,13 +261,13 @@
 				{
 					"name": "ready_card",
 					"subject": "my_identity"
-				},
+				}
 			]
 		},
 		"card_played": {
 			"trigger": "self",
 			"all": [
-							{
+				{
 					"name": "shuffle_card_into_container",
 					"subject": "self",
 					"dest_container": "deck"
@@ -299,12 +299,15 @@
 				},
 				{
 					"name": "add_script",
-					"end_condition": "card_played",
+					"end_condition": {
+						"event": "card_played",
+						"event_filters": {
+							"trigger": "self"
+						}
+					},
 					"subject": "tutor_and_choose",
 					"src_container": "deck",
-					"filter_state_tutor": [
-						"ally"
-					],
+					"filter_state_tutor": "ally",
 					"script": {
 						"alterants": {
 							"all": [
@@ -319,12 +322,22 @@
 					}
 				},
 				{
-					"name": "execute_scripts",
+					"name": "add_script",
+					"end_condition": {
+						"event": "card_played",
+						"event_filters": {
+							"trigger": "self"
+						}
+					},
 					"subject": "previous",
-					"require_exec_state": "deck",
-					"exec_trigger": "manual",
-					"delayed": true,
-					"_comments": "pattern from Team-Building Exercise"
+					"fetch_script": {
+						"script_path": "*/hand",
+						"replace_to_state": "pile"
+					}
+				},
+				{
+					"name": "force_play_card",
+					"subject": "previous"
 				}
 			]
 		}
@@ -550,11 +563,13 @@
 			"board": [
 				{
 					"name": "change_form",
-					"subject": "my_identity"
+					"subject": "my_identity",
+					"is_cost": true
 				},
 				{
 					"name": "discard",
-					"subject": "self"
+					"subject": "self",
+					"is_cost": true
 				},
 				{
 					"name": "deal_damage",
@@ -2241,7 +2256,7 @@
 						"token_name": "confused",
 						"modification": 1,
 						"subject": "my_identity",
-						"is_cost": true,
+						"is_cost": true
 					},
 					{
 						"name": "discard",

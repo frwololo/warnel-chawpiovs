@@ -1548,6 +1548,19 @@ mastersync func test_finalized(result):
 		_allclients_finalized = {}
 		var _next = next_test()
 
+#converts test data in place into json format loadable by the game engine
+func format_for_game(gamestate):
+	var board_data = gamestate["board"]
+	for zone in board_data.keys():
+		var new_zone_data = []
+		var zone_data = board_data[zone]
+		for card_data in zone_data:
+			if typeof(card_data) == TYPE_STRING:
+				card_data = {"card": card_data}
+			new_zone_data.append(card_data)
+		board_data[zone] = new_zone_data
+		
+
 func force_fail_current_test(msg):
 	_force_failed = msg
 
@@ -2011,6 +2024,7 @@ func load_test(test_file)-> bool:
 	
 	announce("running test: " + test_file +"\n")	
 	initial_state = json_test_data["init"]
+	format_for_game(initial_state)
 	actions = json_test_data["actions"]
 	for action in actions:
 		var type = action.get("type", "")
@@ -2018,6 +2032,7 @@ func load_test(test_file)-> bool:
 		action["type"] = type
 		
 	end_state = json_test_data["end"]
+	format_for_game(end_state)
 	init_campaign = json_test_data.get("init_campaign", {})
 	end_campaign = json_test_data.get("end_campaign", {})
 	#a campaign test starting a scenario: by default, the campaign's

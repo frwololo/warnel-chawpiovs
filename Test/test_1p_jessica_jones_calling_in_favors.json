@@ -1,0 +1,148 @@
+{
+	"_comments": "Calling in favors reported not to work",
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Jessica Jones"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Rhino - 1"
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Hydra Mercenary"
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b"
+				}
+			],
+			"identity1": [
+				{
+					"card": "Jessica Jones #61001b"
+				}
+			],
+			"deck1": [
+				"Energy",
+				"Energy",
+				"Luke Cage #61003",
+				"Energy",
+				"Captain Marvel #61015",
+				"Energy"
+			],
+			"upgrade_support1": [
+				{
+					"card": "Alias Investigations",
+					"tokens": {
+						"evidence": 3
+					}
+				},
+				"calling in favors"
+			],
+			"hand1": [
+				"genius",
+				"strength"
+			],
+			"enemies1": [
+				{
+					"card": "Hydra Mercenary"
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "activate",
+			"value": "Calling in favors"
+		},
+		{
+			"type": "select",
+			"value": "Captain Marvel #61015"
+		},
+		{
+			"type": "select",
+			"value": "Genius"
+		},
+		{
+			"type": "choose",
+			"value": "No",
+			"_comments": "disregard Cpt Marvel's come into play ability"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Jessica Jones"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Rhino - 1"
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Hydra Mercenary"
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b"
+				}
+			],
+			"identity1": [
+				{
+					"card": "Jessica Jones #61001b"
+				}
+			],
+			"deck1": [
+				"Energy",
+				"Energy",
+				"Luke Cage #61003",
+				"Energy",
+				"Energy"
+			],
+			"upgrade_support1": [
+				{
+					"card": "Alias Investigations",
+					"tokens": {
+						"evidence": 1
+					}
+				},
+				"calling in favors"
+			],
+			"allies1": [
+				"Captain Marvel #61015"
+			],
+			"discard1": [
+				"genius"
+			],
+			"hand1": [
+				"strength"
+			],
+			"enemies1": [
+				{
+					"card": "Hydra Mercenary"
+				}
+			]
+		}
+	}
+}

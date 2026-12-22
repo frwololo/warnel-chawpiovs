@@ -168,7 +168,7 @@ const PROTECT_CHECKS := [
 #effect -> shield color. The order: back (biggest) to front
 const PROTECT_COLORS := {
 	"confused": Color(0.45, 0.3, 0.95),	
-	"stunned": Color(0.2, 0.85, 0.3),	
+	"stunned": Color(0.2, 0.65, 0.3),	
 	"threat": Color(0.2, 0.45, 1.0),	
 	"damage": Color(0.9, 0.15, 0.15),
 }

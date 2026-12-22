@@ -59,15 +59,24 @@ func _ready() -> void:
 	
 
 	
+	#no language chosen yet (first launch): the system's language if the
+	#selector offers it (fr_FR -> fr), else English. Always set, with the
+	#selector showing it: left unset, Godot used the system's locale under
+	#an "EN" selector (French buttons, and "EN" couldn't be selected again)
 	var user_locale = cfc.get_setting("lang").to_lower()
-	if user_locale:
-		var options:OptionButton = get_node("%LangButton")
-		for i in options.get_item_count():
-			if options.get_item_text(i).to_lower() == user_locale:
-				options.select(i)
-		TranslationServer.set_locale(cfc.get_setting("lang"))
-		if user_locale != "en":
-			cfc.load_card_translations()		
+	var options:OptionButton = get_node("%LangButton")
+	var available = []
+	for i in options.get_item_count():
+		available.append(options.get_item_text(i).to_lower())
+	if !user_locale:
+		var system_lang = OS.get_locale_language().to_lower()
+		user_locale = system_lang if system_lang in available else "en"
+	for i in available.size():
+		if available[i] == user_locale:
+			options.select(i)
+	TranslationServer.set_locale(user_locale)
+	if user_locale != "en":
+		cfc.load_card_translations()		
 		
 	gameData.disconnect_from_network()
 	gameData.sanity_cleanup()	

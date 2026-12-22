@@ -248,7 +248,7 @@
 		}
 	},
 	"Breakthrough": {
-		"card_token_added": {
+		"interrupt_card_token_added": {
 			"display_section": "response",
 			"event_filters": {
 				"token_name": "evidence"
@@ -1019,32 +1019,34 @@
 	},
 	"Luke Cage": {
 		"manual": {
-			"board": [
-				{
-					"name": "constraints",
-					"is_cost": true,
-					"tags": [
-						"action_ability"
-					]
-				},
-				{
-					"name": "exhaust_card",
-					"subject": "self",
-					"is_cost": true
-				},
-				{
-					"name": "deal_damage",
-					"amount": 1,
-					"subject": "self",
-					"is_cost": true
-				},
-				{
-					"name": "mod_tokens",
-					"token_name": "tough",
-					"modification": 1,
-					"subject": "self"
-				}
-			]
+			"board": {
+				"Tough": [
+					{
+						"name": "constraints",
+						"is_cost": true,
+						"tags": [
+							"action_ability"
+						]
+					},
+					{
+						"name": "exhaust_card",
+						"subject": "self",
+						"is_cost": true
+					},
+					{
+						"name": "deal_damage",
+						"amount": 1,
+						"subject": "self",
+						"is_cost": true
+					},
+					{
+						"name": "mod_tokens",
+						"token_name": "tough",
+						"modification": 1,
+						"subject": "self"
+					}
+				]
+			}
 		}
 	},
 	"Mitigated Threat": {
@@ -2233,7 +2235,8 @@
 						"name": "mod_tokens",
 						"token_name": "confused",
 						"modification": 1,
-						"subject": "my_identity"
+						"subject": "my_identity",
+						"is_cost": true,
 					},
 					{
 						"name": "discard",

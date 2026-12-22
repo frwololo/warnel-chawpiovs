@@ -371,6 +371,41 @@ func _subjects_found_by_engine() -> bool:
 	]
 
 
+#cards of the collection matching "collection_filter" (card definition
+#properties; a list is any of its values), one per name, put in
+#removed_from_game for a tutor (Armed to the Teeth: a Weapon upgrade from any
+#aspect). Owned by the script's owner, who puts them into play
+func preload_collection():
+	var filter: Dictionary = get_property("collection_filter", {})
+	var owner_id = owner.get_owner_hero_id()
+	var existing = {}
+	for card in cfc.NMAP["removed_from_game"].get_all_cards():
+		existing[card.get_property("_code")] = card
+	var names = {}
+	for code in cfc.card_definitions:
+		var definition = cfc.card_definitions[code]
+		var matches = true
+		for key in filter:
+			var value = definition.get(key)
+			var wanted = filter[key]
+			if typeof(wanted) == TYPE_ARRAY:
+				matches = value in wanted
+			else:
+				matches = (str(value) == str(wanted))
+			if !matches:
+				break
+		if !matches or names.has(definition.get("Name")):
+			continue
+		names[definition.get("Name")] = true
+		if existing.has(code):
+			continue
+		var card = cfc.instance_card(code, owner_id)
+		if card:
+			cfc.NMAP["removed_from_game"].add_child(card)
+			#its idle state and scale, as for any card put in a pile
+			#(it was shown at its full size once attached somewhere)
+			card._determine_idle_state()
+
 func preload_hero_collection():
 	var collection = gameData.globals.get("hero_collection")
 	if collection:
@@ -386,6 +421,7 @@ func preload_hero_collection():
 			continue
 		var card = cfc.instance_card(hero_id, 0)
 		cfc.NMAP["removed_from_game"].add_child(card)
+		card._determine_idle_state()
 		existing_heroes[hero_id] = card
 	
 	gameData.globals["hero_collection"] = existing_heroes
@@ -976,6 +1012,13 @@ func retrieve_integer_property(property, stored_integer  = 0,root = null):
 	#the secret counters recorded), 0 outside a campaign game
 	elif typeof(value) == TYPE_DICTIONARY and value.has("campaign_value") and owner.has_method("get_campaign_value"):
 		value = owner.get_campaign_value({"key": value["campaign_value"]}, self)
+	#the number of an earlier ask_integer (or any task storing one) of this
+	#script, when not given: "amount": "retrieve_integer" was 0 in the tasks
+	#reading their amount without it (deal_damage, thwart, attack...)
+	elif value_str == SP.VALUE_RETRIEVE_INTEGER and !stored_integer\
+			and parent_sceng and is_instance_valid(parent_sceng)\
+			and parent_sceng.has_method("get_stored_integer"):
+		value = parent_sceng.get_stored_integer(self)
 	elif value_str.ends_with("p") and value_str.trim_suffix("p").is_valid_integer():
 			value = int(value_str.trim_suffix("p")) * cfc.count_players()				
 	else:

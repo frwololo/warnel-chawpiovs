@@ -1,0 +1,131 @@
+{
+	"_comments": "Armed to the Teeth: 'Response: After you play Armed to the Teeth, search your collection for 1 [[WEAPON]] upgrade from any aspect and attach it facedown here.' The search offers one of each Weapon upgrade of the aspects (and pool), Plasma Pistol is chosen",
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Deadpool"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Rhino - 1"
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Hydra Mercenary"
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b",
+					"tokens": {
+						"threat": 5
+					}
+				}
+			],
+			"identity1": [
+				{
+					"card": "Deadpool #44001a"
+				}
+			],
+			"deck1": [
+				{
+					"card": "Energy"
+				}
+			],
+			"hand1": [
+				{
+					"card": "Armed to the Teeth"
+				},
+				{
+					"card": "Energy"
+				},
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "play",
+			"value": "Armed to the Teeth"
+		},
+		{
+			"type": "choose",
+			"value": "yes",
+			"_comments": "optional response"
+		},
+		{
+			"type": "select",
+			"value": [
+				"Plasma Pistol"
+			]
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Deadpool"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Rhino - 1"
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Hydra Mercenary"
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b",
+					"tokens": {
+						"threat": 5
+					}
+				}
+			],
+			"identity1": [
+				{
+					"card": "Deadpool #44001a"
+				}
+			],
+			"deck1": [
+				{
+					"card": "Energy"
+				}
+			],
+			"upgrade_support1": [
+				{
+					"card": "Armed to the Teeth"
+				}
+			],
+			"others": [
+				{
+					"card": "Plasma Pistol",
+					"host": "Armed to the Teeth",
+					"inactive_attachment": true
+				}
+			],
+			"discard1": [
+				{
+					"card": "Energy"
+				},
+			]
+		}
+	}
+}

@@ -148,8 +148,11 @@ func prime_ask_integer(_run_type: int) -> int:
 	#must not ask the player: the dialog kept popping up for a card with an
 	#is_cost ask_integer that the player wasn't playing (Dragon Punch).
 	#Any number in range will do, the smallest is used. Nothing is stored
-	#(the card's my_stored_integer is game state)
+	#(the card's my_stored_integer is game state): the number is only kept in
+	#this task, for the next tasks of the check ("retrieve_integer": Maximum
+	#Effort's deal_damage cost had 0 damage to deal, and couldn't be paid)
 	if _run_type == CFInt.RunType.BACKGROUND_COST_CHECK:
+		my_stored_integer = minimum
 		subjects = [minimum]
 		_set_primed()
 		return minimum

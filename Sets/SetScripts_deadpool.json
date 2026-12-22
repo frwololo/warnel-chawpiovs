@@ -208,7 +208,7 @@
 				},
 				{
 					"name": "attack",
-					"amount": "retrieve_integer",
+					"amount": "my_stored_integer",
 					"subject": "an_enemy"
 				}
 			]
@@ -276,7 +276,7 @@
 				},
 				{
 					"name": "thwart",
-					"amount": "retrieve_integer",
+					"amount": "my_stored_integer",
 					"subject": "a_scheme"
 				}
 			]
@@ -319,7 +319,94 @@
 		}
 	},
 	"Armed to the Teeth": {
-		"TODO": "search your collection for a Weapon upgrade (outside the game) and swap it"
+		"card_played": {
+			"display_section": "response",
+			"trigger": "self",
+			"is_optional_board": true,
+			"board": [
+				{
+					"name": "tuck_card_under_me",
+					"subject": "tutor",
+					"preload": "preload_collection",
+					"collection_filter": {
+						"type_code": "upgrade",
+						"trait_weapon": 1,
+						"faction_code": [
+							"aggression",
+							"justice",
+							"leadership",
+							"protection",
+							"basic",
+							"pool"
+						]
+					},
+					"src_container": "removed_from_game",
+					"subject_count": "all",
+					"needs_selection": true,
+					"selection_count": 1,
+					"selection_type": "equal",
+					"filter_state_tutor": [
+						{
+							"filter_properties": {
+								"type_code": "upgrade",
+								"trait_weapon": 1
+							}
+						}
+					],
+					"tags": [
+						"facedown"
+					],
+					"_comments": "search your collection for 1 Weapon upgrade from any aspect (preload_collection puts one of each in removed_from_game) and attach it facedown here (tucked: its abilities are inactive)"
+				}
+			]
+		},
+		"manual": {
+			"board": [
+				{
+					"name": "exhaust_card",
+					"subject": "self",
+					"is_cost": true
+				},
+				{
+					"name": "nop",
+					"subject": "boardseek_and_choose",
+					"is_cost": true,
+					"filter_state_seek": [
+						{
+							"filter_same_controller": true,
+							"filter_properties": {
+								"type_code": "upgrade",
+								"trait_weapon": 1
+							}
+						}
+					]
+				},
+				{
+					"name": "save_variable",
+					"var_type": "subject",
+					"var_name": "my_weapon_out",
+					"value": "previous"
+				},
+				{
+					"name": "move_card_to_board",
+					"subject": "attachments",
+					"attachments_host": "self",
+					"grid_name": "upgrade_support"
+				},
+				{
+					"name": "tuck_card_under_me",
+					"subject": "my_weapon_out",
+					"tags": [
+						"facedown"
+					]
+				},
+				{
+					"name": "forget_variable",
+					"var_name": "my_weapon_out"
+				}
+			],
+			"_comments": "swap the card attached here with a Weapon upgrade you control: the attached card is put into play, the chosen one attached facedown here"
+		}
 	},
 	"Deadpool's Katana": {
 		"manual": {

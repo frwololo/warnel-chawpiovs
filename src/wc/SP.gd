@@ -443,6 +443,24 @@ static func check_attachment_validity(host, hosted):
 			
 	return true	
 
+static func can_be_thwarted(card, thwarting_card, tags = []) -> bool:
+	
+	if card.get_property("cannot_be_thwarted", 0, true):
+		return false
+		
+	var action_character = thwarting_card.get_action_character() if thwarting_card else null
+	if action_character:
+		var type_code = card.get_property("type_code", "")		
+		#cannot thwart side schemes
+		if action_character.get_property("cannot_thwart_" + type_code, 0, true):
+			return false	
+					
+	#thwart is patroled and cannot proceed
+	if !thwart_unpatroled(card, action_character, thwarting_card, tags):
+		return false	
+		
+	return true
+
 static func thwart_unpatroled(card, action_character, owner_card, tags = []):
 	var result = {
 		"result": "ok",
@@ -471,6 +489,31 @@ static func thwart_unpatroled(card, action_character, owner_card, tags = []):
 					else:
 						return false
 	return result
+
+static func can_be_attacked(card, attacking_card) -> bool:
+	var owner_card = attacking_card
+	if card.get_property("cannot_be_attacked", 0, true):
+		return false
+				
+	var action_character = owner_card.get_action_character() if owner_card else null					
+	if action_character:
+		#Check for "can only attack this card" restriction (e.g. Encased in Ice)	
+		var can_only_attack =  action_character.get_property("can_only_attack_card", "")
+		if can_only_attack:
+			var valid_targets = _get_subjects_simplified(can_only_attack, action_character)
+			if not card in valid_targets:
+				return false
+		
+		var type_code = card.get_property("type_code", "")		
+		if action_character.get_property("cannot_attack_" + type_code, 0, true):
+			return false
+		
+	#attack is guarded and cannot proceed
+	var guard_status = attack_guarded_status(card, action_character, owner_card)
+	if guard_status.get("is_guarded", false):
+		return false
+		
+	return true		
 #returns false if attack is blocked by guard, a dictionary with details otherwise
 static func attack_guarded_status(card, action_character, owner_card): # , card_scripts, type := "trigger", owner_card = null):
 	var result = {
@@ -666,40 +709,15 @@ static func check_validity(card, card_scripts, type := "trigger", owner_card = n
 					
 	#check for special conditions if card is an attack
 	elif ((script_name == "attack") or ("attack" in tags)):
-		if card.get_property("cannot_be_attacked", 0, true):
+		if !can_be_attacked(card, owner_card):
 			return false
-					
-		var action_character = owner_card.get_action_character() if owner_card else null					
-		if action_character:
-			#Check for "can only attack this card" restriction (e.g. Encased in Ice)	
-			var can_only_attack =  action_character.get_property("can_only_attack_card", "")
-			if can_only_attack:
-				var valid_targets = _get_subjects_simplified(can_only_attack, action_character)
-				if not card in valid_targets:
-					return false
-					
-			if action_character.get_property("cannot_attack_" + type_code, 0, true):
-				return false
-		
-		#attack is guarded and cannot proceed
-		var guard_status = attack_guarded_status(card, action_character, owner_card)
-		if guard_status.get("is_guarded", false):
-			return false
+
 
 	#check for condition preventing thwart
 	elif ((script_name == "thwart") or ("thwart" in tags)):
-		if card.get_property("cannot_be_thwarted", 0, true):
-			return false
-			
-		var action_character = owner_card.get_action_character() if owner_card else null
-		if action_character:
-			#cannot thwart side schemes
-			if action_character.get_property("cannot_thwart_" + type_code, 0, true):
-				return false	
-						
-		#thwart is patroled and cannot proceed
-		if !thwart_unpatroled(card, action_character, owner_card, tags):
-			return false	
+		if !can_be_thwarted(card, owner_card, tags):
+			return false		
+
 
 	var card_matches = true
 	if !is_instance_valid(card):

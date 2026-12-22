@@ -304,6 +304,10 @@ func update_state(forced = false):
 		_refresh_icon_passes = 2
 
 func _process(_delta):
+	#a horizontal card turned (or not) after its icons were placed (the focus
+	#preview turns its container once shown): place them again
+	if owner_card._horizontal and show_icons and !_refresh_icon_passes and _is_turned() != _turned_applied:
+		_refresh_icon_passes = 1
 	#nothing to refresh (the usual case): return before the other checks,
 	#this runs every frame for every card
 	if _wildcard_recheck_pending and !_refresh_icon_passes and !_traits_refresh_pending:
@@ -339,6 +343,7 @@ func display_icons():
 		return	
 	if !icons_initialized:
 		set_icons()
+	_orient()
 	var traits_shown = display_traits()
 	var shields_shown = display_shields()
 	if !icons:
@@ -360,7 +365,7 @@ func display_icons():
 	
 	if !owner_card.is_faceup:
 		title.text = data_source.get_display_name()
-		title.rect_position = Vector2(control.rect_size.x/2 - title.rect_size.x/2, 10) # * owner_card.card_size / CFConst.CARD_SIZE
+		title.rect_position = Vector2(get_local_size().x/2 - title.rect_size.x/2, 10) # * owner_card.card_size / CFConst.CARD_SIZE
 		title.rect_scale =  owner_card.card_size / CFConst.CARD_SIZE	
 	for icon in icons:
 		var offset_data = offsets_by_type_code.get(data_source.get_property("type_code", ""), {})		
@@ -442,6 +447,36 @@ func display_icons():
 		pass
 
 
+#horizontal cards (_horizontal: schemes...) are laid out like the others and
+#turned 90 degrees on screen: their control on the board, or a parent (the
+#focus preview turns its container, ViewportCardFocus $VBC). The icons turn
+#back -90, in a landscape space (get_local_size), so they read upright. Not
+#turned: nothing to undo
+func _is_turned() -> bool:
+	if !owner_card._horizontal:
+		return false
+	var degrees = fposmod(rad2deg(control.get_global_transform().get_rotation()), 360.0)
+	return abs(degrees - 90.0) < 1.0
+
+#the orientation the icons were last placed for (_orient)
+var _turned_applied := false
+
+func _orient():
+	_turned_applied = _is_turned()
+	if _turned_applied:
+		rotation_degrees = -90
+		position = Vector2(0, control.rect_size.y)
+	else:
+		rotation_degrees = 0
+		position = Vector2()
+
+#the size of the space the icons are placed in: the card's, landscape for a
+#horizontal card
+func get_local_size() -> Vector2:
+	if _is_turned():
+		return Vector2(control.rect_size.y, control.rect_size.x)
+	return control.rect_size
+
 #the effects the card is protected from, back to front (PROTECT_COLORS order)
 func get_protected_effects(card) -> Array:
 	var protected := {}
@@ -495,7 +530,7 @@ func display_shields() -> bool:
 		return false
 	#placed each time: the card's size changes (focus, preview)
 	var ratio = owner_card.card_size / CFConst.CARD_SIZE
-	var center = control.rect_size * shield_center
+	var center = get_local_size() * shield_center
 	var count = _shields.get_child_count()
 	for i in count:
 		var shield: TextureRect = _shields.get_child(i)

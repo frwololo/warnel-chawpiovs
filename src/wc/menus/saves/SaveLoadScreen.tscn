@@ -57,7 +57,7 @@ margin_right = 1720.0
 margin_bottom = 78.0
 custom_colors/font_color = Color( 1, 0.831373, 0.47451, 1 )
 custom_fonts/font = SubResource( 1 )
-text = "LOAD GAME"
+text = "TITLE_LOAD_GAME"
 align = 1
 
 [node name="Subtitle" type="Label" parent="Margin/VBox"]
@@ -67,7 +67,7 @@ margin_right = 1720.0
 margin_bottom = 128.0
 custom_colors/font_color = Color( 1, 1, 1, 0.65 )
 custom_fonts/font = SubResource( 2 )
-text = "Load a save to continue where you left off."
+text = "LBL_LOAD_SAVE_HINT"
 align = 1
 
 [node name="Body" type="HBoxContainer" parent="Margin/VBox"]
@@ -106,7 +106,7 @@ margin_right = 904.0
 margin_bottom = 382.0
 custom_colors/font_color = Color( 1, 1, 1, 0.65 )
 custom_fonts/font = SubResource( 4 )
-text = "No saved games yet"
+text = "LBL_NO_SAVES"
 align = 1
 valign = 1
 
@@ -231,7 +231,7 @@ unique_name_in_owner = true
 margin_right = 706.0
 margin_bottom = 33.0
 custom_fonts/font = SubResource( 4 )
-text = "Delete this save?"
+text = "LBL_DELETE_SAVE_CONFIRM"
 align = 1
 autowrap = true
 

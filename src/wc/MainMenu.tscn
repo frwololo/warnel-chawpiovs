@@ -226,23 +226,23 @@ text = "BTN_WHATS_NEW"
 [node name="LoadingPanel" type="CenterContainer" parent="CenterContainer"]
 unique_name_in_owner = true
 visible = false
-margin_left = 871.0
+margin_left = 850.0
 margin_top = 512.0
-margin_right = 1049.0
+margin_right = 1069.0
 margin_bottom = 567.0
 
 [node name="ColorRect" type="ColorRect" parent="CenterContainer/LoadingPanel"]
-margin_left = 89.0
+margin_left = 109.0
 margin_top = 27.0
-margin_right = 89.0
+margin_right = 109.0
 margin_bottom = 27.0
 color = Color( 0, 0, 0, 0.694118 )
 
 [node name="Loading" type="Label" parent="CenterContainer/LoadingPanel"]
-margin_right = 178.0
+margin_right = 219.0
 margin_bottom = 55.0
 custom_fonts/font = SubResource( 3 )
-text = "Loading..."
+text = "LBL_LOADING"
 
 [node name="SinglePlayerMenu" parent="." instance=ExtResource( 6 )]
 unique_name_in_owner = true

@@ -63,7 +63,7 @@ margin_right = 1720.0
 margin_bottom = 78.0
 custom_colors/font_color = Color( 1, 0.831373, 0.47451, 1 )
 custom_fonts/font = SubResource( 1 )
-text = "STATS"
+text = "TITLE_STATS"
 align = 1
 
 [node name="TopBar" type="HBoxContainer" parent="Root/Margin/VBox"]
@@ -163,7 +163,7 @@ margin_right = 904.0
 margin_bottom = 407.0
 custom_colors/font_color = Color( 1, 1, 1, 0.65 )
 custom_fonts/font = SubResource( 4 )
-text = "No games recorded yet"
+text = "LBL_NO_GAMES"
 align = 1
 valign = 1
 

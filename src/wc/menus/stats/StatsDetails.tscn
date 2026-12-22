@@ -89,7 +89,7 @@ margin_right = 686.0
 margin_bottom = 237.0
 custom_colors/font_color = Color( 1, 1, 1, 0.65 )
 custom_fonts/font = SubResource( 3 )
-text = "No games recorded yet"
+text = "LBL_NO_GAMES"
 
 [node name="Grid" type="GridContainer" parent="Margin/VBox"]
 unique_name_in_owner = true
@@ -103,7 +103,7 @@ columns = 2
 [node name="GamesLabel" type="Label" parent="Margin/VBox/Grid"]
 custom_colors/font_color = Color( 1, 1, 1, 0.65 )
 custom_fonts/font = SubResource( 3 )
-text = "Games"
+text = "LBL_GAMES"
 
 [node name="GamesValue" type="Label" parent="Margin/VBox/Grid"]
 unique_name_in_owner = true
@@ -115,7 +115,7 @@ autowrap = true
 [node name="RecordLabel" type="Label" parent="Margin/VBox/Grid"]
 custom_colors/font_color = Color( 1, 1, 1, 0.65 )
 custom_fonts/font = SubResource( 3 )
-text = "Victories / defeats"
+text = "LBL_VICTORIES_DEFEATS"
 
 [node name="RecordValue" type="Label" parent="Margin/VBox/Grid"]
 unique_name_in_owner = true
@@ -127,7 +127,7 @@ autowrap = true
 [node name="RatioLabel" type="Label" parent="Margin/VBox/Grid"]
 custom_colors/font_color = Color( 1, 1, 1, 0.65 )
 custom_fonts/font = SubResource( 3 )
-text = "Victory ratio"
+text = "LBL_VICTORY_RATIO"
 
 [node name="RatioValue" type="Label" parent="Margin/VBox/Grid"]
 unique_name_in_owner = true
@@ -139,7 +139,7 @@ autowrap = true
 [node name="ExpertLabel" type="Label" parent="Margin/VBox/Grid"]
 custom_colors/font_color = Color( 1, 1, 1, 0.65 )
 custom_fonts/font = SubResource( 3 )
-text = "Expert mode"
+text = "LBL_EXPERT_MODE"
 
 [node name="ExpertValue" type="Label" parent="Margin/VBox/Grid"]
 unique_name_in_owner = true
@@ -152,7 +152,7 @@ autowrap = true
 unique_name_in_owner = true
 custom_colors/font_color = Color( 1, 1, 1, 0.65 )
 custom_fonts/font = SubResource( 3 )
-text = "Damage dealt"
+text = "LBL_DAMAGE_DEALT"
 
 [node name="FirstCountValue" type="Label" parent="Margin/VBox/Grid"]
 unique_name_in_owner = true
@@ -165,7 +165,7 @@ autowrap = true
 unique_name_in_owner = true
 custom_colors/font_color = Color( 1, 1, 1, 0.65 )
 custom_fonts/font = SubResource( 3 )
-text = "Threat removed"
+text = "LBL_THREAT_REMOVED"
 
 [node name="SecondCountValue" type="Label" parent="Margin/VBox/Grid"]
 unique_name_in_owner = true
@@ -190,7 +190,7 @@ rect_min_size = Vector2( 220, 0 )
 size_flags_vertical = 4
 custom_colors/font_color = Color( 1, 0.831373, 0.47451, 1 )
 custom_fonts/font = SubResource( 3 )
-text = "Easy prey"
+text = "LBL_EASY_PREY"
 
 [node name="EasyPreyPortrait" type="TextureRect" parent="Margin/VBox/Highlights/EasyPrey"]
 unique_name_in_owner = true
@@ -216,7 +216,7 @@ rect_min_size = Vector2( 220, 0 )
 size_flags_vertical = 4
 custom_colors/font_color = Color( 1, 0.831373, 0.47451, 1 )
 custom_fonts/font = SubResource( 3 )
-text = "Nemesis"
+text = "LBL_NEMESIS"
 
 [node name="NemesisPortrait" type="TextureRect" parent="Margin/VBox/Highlights/Nemesis"]
 unique_name_in_owner = true
@@ -242,7 +242,7 @@ rect_min_size = Vector2( 220, 0 )
 size_flags_vertical = 4
 custom_colors/font_color = Color( 1, 0.831373, 0.47451, 1 )
 custom_fonts/font = SubResource( 3 )
-text = "Best wingman"
+text = "LBL_BEST_WINGMAN"
 
 [node name="BestWingmanPortrait" type="TextureRect" parent="Margin/VBox/Highlights/BestWingman"]
 unique_name_in_owner = true

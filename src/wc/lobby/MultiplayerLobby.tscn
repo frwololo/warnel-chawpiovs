@@ -59,7 +59,7 @@ margin_top = 248.0
 margin_right = 1417.0
 margin_bottom = 462.0
 custom_fonts/font = SubResource( 2 )
-text = "Lobby"
+text = "TITLE_LOBBY"
 align = 1
 
 [node name="WaitingMsg" type="Label" parent="MainMenu/HBox/VBox"]

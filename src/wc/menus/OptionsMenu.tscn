@@ -46,7 +46,7 @@ custom_constants/separation = 26
 margin_right = 1896.0
 margin_bottom = 56.0
 custom_fonts/font = SubResource( 1 )
-text = "Options"
+text = "TITLE_OPTIONS_MENU"
 align = 1
 valign = 1
 
@@ -208,7 +208,7 @@ custom_constants/separation = 26
 margin_right = 1896.0
 margin_bottom = 56.0
 custom_fonts/font = SubResource( 1 )
-text = "gameplay"
+text = "TITLE_GAMEPLAY"
 align = 1
 valign = 1
 
@@ -221,7 +221,7 @@ margin_bottom = 122.0
 margin_top = 5.0
 margin_right = 139.0
 margin_bottom = 35.0
-text = "Notifications"
+text = "LBL_NOTIFICATIONS"
 
 [node name="NotificationsLevel" type="OptionButton" parent="PanelContainer/gameplay/VBoxContainer/HBoxContainer"]
 unique_name_in_owner = true
@@ -248,7 +248,7 @@ margin_bottom = 254.0
 margin_top = 10.0
 margin_right = 156.0
 margin_bottom = 40.0
-text = "Music volume "
+text = "LBL_MUSIC_VOLUME"
 
 [node name="CenterContainer" type="CenterContainer" parent="PanelContainer/gameplay/VBoxContainer/HBoxContainer2"]
 margin_left = 159.0
@@ -278,7 +278,7 @@ margin_bottom = 330.0
 margin_top = 10.0
 margin_right = 135.0
 margin_bottom = 40.0
-text = "SFX volume "
+text = "LBL_SFX_VOLUME"
 
 [node name="CenterContainer" type="CenterContainer" parent="PanelContainer/gameplay/VBoxContainer/HBoxContainer3"]
 margin_left = 138.0
@@ -326,7 +326,7 @@ custom_constants/separation = 50
 margin_right = 1896.0
 margin_bottom = 56.0
 custom_fonts/font = SubResource( 1 )
-text = "Advanced Settings"
+text = "TITLE_ADVANCED_SETTINGS"
 align = 1
 valign = 1
 

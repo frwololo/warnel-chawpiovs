@@ -45,7 +45,7 @@ margin_right = 747.0
 margin_bottom = 304.0
 size_flags_horizontal = 3
 custom_fonts/font = SubResource( 2 )
-text = "Get Ready!"
+text = "TITLE_GET_READY"
 align = 1
 
 [node name="Center" type="CenterContainer" parent="CenterContainer/VBox"]

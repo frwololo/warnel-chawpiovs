@@ -30,7 +30,7 @@ alignment = 1
 visible = false
 margin_right = 454.0
 margin_bottom = 94.0
-text = "Please note: Multiplayer mode is untested for the most part. It works in theory, but expect a lot of game breaking bugs"
+text = "MSG_MULTIPLAYER_UNTESTED"
 autowrap = true
 
 [node name="Label" type="Label" parent="CenterContainer/VBox"]
@@ -38,7 +38,7 @@ margin_right = 454.0
 margin_bottom = 115.0
 size_flags_horizontal = 3
 custom_fonts/font = SubResource( 1 )
-text = "Multiplayer"
+text = "TITLE_MULTIPLAYER"
 align = 1
 
 [node name="VButtons" type="VBoxContainer" parent="CenterContainer/VBox"]

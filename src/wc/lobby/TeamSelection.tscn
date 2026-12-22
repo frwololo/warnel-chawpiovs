@@ -56,7 +56,7 @@ margin_bottom = 23.0
 rect_min_size = Vector2( 1170, 0 )
 custom_colors/font_color = Color( 0.811765, 0.65098, 0.172549, 1 )
 custom_fonts/font = SubResource( 4 )
-text = "Adventure mode: you will progressively unlock heroes/villains as you win games. Don't like this? Go to settings and uncheck \"adventure mode\"."
+text = "MSG_ADVENTURE_MODE_WARNING"
 autowrap = true
 
 [node name="LinkButton" type="LinkButton" parent="MainMenu/Outercontainer/AdventureContainer"]
@@ -192,7 +192,7 @@ margin_bottom = 30.0
 [node name="Label" type="Label" parent="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel/YourTeamContainer/PanelContainerYourTeam/VBoxContainer/TheTeam"]
 margin_right = 117.0
 margin_bottom = 30.0
-text = "Your Team"
+text = "LBL_YOUR_TEAM"
 
 [node name="hero1" type="TextureRect" parent="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel/YourTeamContainer/PanelContainerYourTeam/VBoxContainer/TheTeam"]
 visible = false
@@ -313,7 +313,7 @@ custom_constants/separation = 20
 unique_name_in_owner = true
 margin_right = 1282.0
 margin_bottom = 30.0
-text = "Scenario"
+text = "LBL_SCENARIO"
 align = 1
 
 [node name="ScenarioPictureContainer" type="HBoxContainer" parent="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel/ScenarioOptionsVContainer/ScenarioOptionsContainer/VBoxContainer"]
@@ -362,7 +362,7 @@ margin_bottom = 36.0
 margin_top = 3.0
 margin_right = 91.0
 margin_bottom = 33.0
-text = "Modular"
+text = "LBL_MODULAR"
 
 [node name="ModularButton" type="Button" parent="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel/ScenarioOptionsVContainer/ScenarioOptionsContainer/VBoxContainer/VBoxContainer/HBoxContainer"]
 unique_name_in_owner = true
@@ -398,7 +398,7 @@ margin_bottom = 111.0
 margin_top = 3.0
 margin_right = 114.0
 margin_bottom = 33.0
-text = "Expert Set"
+text = "LBL_EXPERT_SET"
 
 [node name="ExpertSetOption" type="OptionButton" parent="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel/ScenarioOptionsVContainer/ScenarioOptionsContainer/VBoxContainer/VBoxContainer/ExpertSetOptions"]
 unique_name_in_owner = true
@@ -557,14 +557,14 @@ margin_bottom = 211.0
 unique_name_in_owner = true
 margin_right = 290.0
 margin_bottom = 30.0
-text = "Download MarvelCDB Deck"
+text = "LBL_DL_MARVELCDB_DECK"
 
 [node name="DLLabel2" type="Label" parent="MainMenu/DownloadMenu/DownloadDeckContainer/VBoxContainer"]
 unique_name_in_owner = true
 margin_top = 33.0
 margin_right = 290.0
 margin_bottom = 63.0
-text = "Enter Deck id: (e.g.103)"
+text = "LBL_ENTER_DECK_ID"
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MainMenu/DownloadMenu/DownloadDeckContainer/VBoxContainer"]
 margin_top = 66.0

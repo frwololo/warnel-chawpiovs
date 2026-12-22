@@ -37,7 +37,7 @@ unique_name_in_owner = true
 margin_right = 300.0
 margin_bottom = 14.0
 size_flags_horizontal = 3
-text = "TRACK"
+text = "TITLE_TRACK"
 
 [node name="TrackValue" type="Label" parent="Margin/VBox/Header"]
 unique_name_in_owner = true

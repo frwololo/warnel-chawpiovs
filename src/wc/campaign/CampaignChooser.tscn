@@ -32,7 +32,7 @@ custom_constants/separation = 16
 unique_name_in_owner = true
 margin_right = 1800.0
 margin_bottom = 14.0
-text = "NEW CAMPAIGN"
+text = "TITLE_NEW_CAMPAIGN"
 align = 1
 
 [node name="Subtitle" type="Label" parent="Margin/VBox"]
@@ -40,7 +40,7 @@ unique_name_in_owner = true
 margin_top = 30.0
 margin_right = 1800.0
 margin_bottom = 44.0
-text = "Choose a campaign"
+text = "LBL_CHOOSE_CAMPAIGN"
 align = 1
 autowrap = true
 
@@ -60,7 +60,7 @@ custom_constants/separation = 12
 [node name="CampaignsTitle" type="Label" parent="Margin/VBox/Body/LeftColumn"]
 margin_right = 520.0
 margin_bottom = 14.0
-text = "CAMPAIGNS"
+text = "TITLE_CAMPAIGNS"
 
 [node name="Scroll" type="ScrollContainer" parent="Margin/VBox/Body/LeftColumn"]
 margin_top = 26.0
@@ -110,7 +110,7 @@ custom_constants/separation = 8
 [node name="OptionsTitle" type="Label" parent="Margin/VBox/Body/RightColumn/Options"]
 margin_right = 1240.0
 margin_bottom = 14.0
-text = "OPTIONS"
+text = "TITLE_OPTIONS"
 
 [node name="ExpertCampaign" type="CheckBox" parent="Margin/VBox/Body/RightColumn/Options"]
 unique_name_in_owner = true

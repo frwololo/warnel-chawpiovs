@@ -65,7 +65,7 @@ margin_right = 806.0
 margin_bottom = 62.0
 custom_colors/font_color = Color( 1, 0.831373, 0.47451, 1 )
 custom_fonts/font = SubResource( 1 )
-text = "NEW SAVE"
+text = "TITLE_NEW_SAVE"
 align = 1
 
 [node name="Prompt" type="Label" parent="Center/Panel/Margin/VBox"]
@@ -73,7 +73,7 @@ margin_top = 92.0
 margin_right = 806.0
 margin_bottom = 122.0
 custom_fonts/font = SubResource( 2 )
-text = "Name your save:"
+text = "LBL_NAME_YOUR_SAVE"
 align = 1
 
 [node name="NameEdit" type="LineEdit" parent="Center/Panel/Margin/VBox"]

@@ -28,7 +28,7 @@ custom_constants/separation = 16
 unique_name_in_owner = true
 margin_right = 1800.0
 margin_bottom = 14.0
-text = "CAMPAIGN"
+text = "TITLE_CAMPAIGN"
 align = 1
 
 [node name="Subtitle" type="Label" parent="Margin/VBox"]
@@ -57,7 +57,7 @@ custom_constants/separation = 10
 unique_name_in_owner = true
 margin_right = 600.0
 margin_bottom = 14.0
-text = "SCENARIOS"
+text = "TITLE_SCENARIOS"
 
 [node name="Nodes" type="VBoxContainer" parent="Margin/VBox/Body/LeftColumn"]
 unique_name_in_owner = true
@@ -77,7 +77,7 @@ custom_constants/separation = 10
 unique_name_in_owner = true
 margin_right = 1160.0
 margin_bottom = 14.0
-text = "CAMPAIGN LOG"
+text = "TITLE_CAMPAIGN_LOG"
 
 [node name="LogRow" type="HBoxContainer" parent="Margin/VBox/Body/RightColumn"]
 unique_name_in_owner = true

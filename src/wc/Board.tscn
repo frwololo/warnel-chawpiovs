@@ -64,7 +64,7 @@ margin_right = 1051.0
 margin_bottom = 214.0
 size_flags_horizontal = 3
 custom_fonts/font = SubResource( 1 )
-text = "Rolling Back..."
+text = "LBL_ROLLING_BACK"
 align = 1
 
 [node name="meme" type="TextureRect" parent="Background/Loading/VBoxContainer"]
@@ -206,9 +206,7 @@ margin_top = 3.0
 margin_right = 387.0
 margin_bottom = 97.0
 custom_colors/font_color = Color( 0.854902, 0.168627, 0.168627, 1 )
-text = "Performance is Low.
-Try to enable graphics acceleration
-in your browser settings"
+text = "MSG_LOW_PERFORMANCE"
 
 [node name="ServerActivity" type="TextureRect" parent="."]
 unique_name_in_owner = true

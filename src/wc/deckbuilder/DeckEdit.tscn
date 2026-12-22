@@ -289,7 +289,7 @@ margin_top = 512.0
 margin_right = 1049.0
 margin_bottom = 567.0
 custom_fonts/font = SubResource( 1 )
-text = "Loading..."
+text = "LBL_LOADING"
 
 [connection signal="item_selected" from="MainMenu/Outercontainer/TopSection/MarginContainer/TopSectionContainer/FiltersContainer/Filters/HBoxContainer2/AspectFilter" to="." method="_on_AspectFilter_item_selected"]
 [connection signal="item_selected" from="MainMenu/Outercontainer/TopSection/MarginContainer/TopSectionContainer/FiltersContainer/Filters/HBoxContainer2/TypeFilter" to="." method="_on_TypeFilter_item_selected"]

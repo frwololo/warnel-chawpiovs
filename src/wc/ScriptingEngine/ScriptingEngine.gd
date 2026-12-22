@@ -4893,11 +4893,39 @@ static func script_constraints(subject, params, script = null) -> int:
 	var teamup = params.get("team_up", [])
 	if teamup:
 		for identity_name in teamup:
-			var my_card = board.find_card_by_name(identity_name) #TODO this should be only ally/identity
-			if !my_card:
-				return 	CFConst.ReturnCode.FAILED
-			if !my_card.considered_in_play():
-				return 	CFConst.ReturnCode.FAILED		
+			var title = identity_name.to_lower()
+			var subtitle = ""
+			if "/" in title:
+				var both = title.split("/")
+				title = both[0]
+				subtitle = both[1]
+			if subtitle:
+				var my_card = null
+				var all_cards = board.get_all_cards()
+				#search by full name first 
+				for card in all_cards:
+					if !card.considered_in_play():
+						continue						
+					var team_up_data = WCUtils.team_up_data(card)
+					if !team_up_data:
+						continue
+					if team_up_data["subtitle"]:
+						if team_up_data["subtitle"] == subtitle and team_up_data["title"] == title:
+							my_card = card
+							break
+					else:
+						if team_up_data["title"] == subtitle or team_up_data["title"] == title:
+							my_card = card							
+							break	
+				if !my_card:
+					return 	CFConst.ReturnCode.FAILED	
+			else:
+				#legacy case, most of the cases
+				var my_card = board.find_card_by_name(title) #TODO this should be only ally/identity
+				if !my_card:
+					return 	CFConst.ReturnCode.FAILED
+				if !my_card.considered_in_play():
+					return 	CFConst.ReturnCode.FAILED		
 
 
 	var constraints: Array = params.get("constraints", [])

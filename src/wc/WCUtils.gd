@@ -1059,6 +1059,31 @@ static func show_preview(card_id, large_picture):
 			.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 
 
+static func team_up_data(card):
+	var type_code = card.get_property("type_code")
+	match type_code:
+		"hero":
+			var alter_ego_id = card.get_card_back_code()
+			var alter_ego_card_data = cfc.get_card_by_id(alter_ego_id)	
+			return {
+				"subtitle" : alter_ego_card_data["shortname"].to_lower(),
+				"title": card.get_property("shortname","").to_lower()
+			}
+		"alter_ego":
+			var hero_id = card.get_card_back_code()
+			var hero_card_data = cfc.get_card_by_id(hero_id)	
+			return {
+				"subtitle" : card.get_property("shortname","").to_lower(),
+				"title":  hero_card_data["shortname"].to_lower(),
+			}		
+		"ally":
+			return {
+				"subtitle" : card.get_property("subname","").to_lower(),
+				"title": card.get_property("shortname","").to_lower()
+			}			
+		_:
+			return {}
+
 #compares titles information for two unique cards, according to MC's rules
 static func unique_cards_match(unique_card, card):
 	var title = unique_card["title"]

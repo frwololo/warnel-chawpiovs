@@ -1182,8 +1182,16 @@
 					]
 				},
 				{
-					"name": "execute_scripts",
-					"exec_trigger": "special",
+					"name": "sequence",
+					"sequence_ability": "do_specials",
+				}				
+			]
+		},
+		"do_specials": {
+			"all": [
+				{
+					"name": "sequence",
+					"sequence_ability": "special",
 					"trigger_identity": "my_identity",
 					"subject": "boardseek",
 					"subject_count": "all",
@@ -1198,7 +1206,6 @@
 				}
 			]
 		},
-		"_comments": "team_up looks cards up by name and both heroes are named Black Panther: the two identities are told apart by card_set_code (black_panther = T'Challa, black_panther_shuri = Shuri)"
 	},
 	"Build Support": {
 		"card_defeated": {

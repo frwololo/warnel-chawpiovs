@@ -361,6 +361,11 @@ const NO_STACK_BY_DEFAULT_SIGNALS:= [
 	"card_moved_to_hand",	
 	"card_moved_to_pile",
 	"card_played",
+	#on the stack when a card interrupts or responds to them (Breakthrough:
+	#"after an evidence counter is placed on Alias Investigations")
+	"card_token_added",
+	"card_token_modified",
+	"card_token_removed",
 
 	"last_threat_removed",
 		

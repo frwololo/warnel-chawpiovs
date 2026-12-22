@@ -262,7 +262,12 @@
 					"name": "ready_card",
 					"subject": "my_identity"
 				},
-				{
+			]
+		},
+		"card_played": {
+			"trigger": "self",
+			"all": [
+							{
 					"name": "shuffle_card_into_container",
 					"subject": "self",
 					"dest_container": "deck"

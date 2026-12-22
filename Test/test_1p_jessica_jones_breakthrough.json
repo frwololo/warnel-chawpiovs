@@ -1,0 +1,204 @@
+{
+	"_comments": "Breakthrough: 'Response: After an evidence counter is placed on Alias Investigations, ready your identity. Shuffle this card into your deck.' Token signals weren't on the stack: no response window. Hellcat thwarts Bomb Scare, Alias Investigations gets 2 evidence: Breakthrough readies Jessica Jones and is shuffled into the deck. The counters are kept",
+	"test_conditions": {
+		"ignore_order": [
+			"deck1"
+		]
+	},
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Jessica Jones"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Rhino - 1",
+					"tokens": {
+						"damage": 12
+					}
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Breakin' & Takin'"
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b"
+				},
+				{
+					"card": "Bomb Scare",
+					"tokens": {
+						"threat": 2
+					}
+				}
+			],
+			"identity1": [
+				{
+					"card": "Jessica Jones #61001a",
+					"exhausted": true
+				}
+			],
+			"deck1": [
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				}
+			],
+			"upgrade_support1": [
+				{
+					"card": "Alias Investigations"
+				}
+			],
+			"allies1": [
+				{
+					"card": "01020"
+				}
+			],
+			"hand1": [
+				{
+					"card": "Breakthrough"
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "activate",
+			"value": "Hellcat #01020"
+		},
+		{
+			"type": "choose",
+			"value": "thwart"
+		},
+		{
+			"type": "target",
+			"value": "Bomb Scare"
+		},
+		{
+			"type": "activate",
+			"value": "Alias Investigations",
+			"_comments": "response: side scheme defeated"
+		},
+		{
+			"type": "choose",
+			"value": "Keep the counters"
+		},		
+		{
+			"type": "activate",
+			"value": "Breakthrough",
+			"_comments": "response: evidence placed on Alias Investigations"
+		},
+		{
+			"type": "other",
+			"value": "wait_a_lot"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Jessica Jones"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Rhino - 1",
+					"tokens": {
+						"damage": 12
+					}
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Breakin' & Takin'"
+				}
+			],
+			"schemes": [
+				{
+					"card": "01097b"
+				}
+			],
+			"identity1": [
+				{
+					"card": "Jessica Jones #61001a"
+				}
+			],
+			"deck1": [
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Breakthrough"
+				}
+			],
+			"upgrade_support1": [
+				{
+					"card": "Alias Investigations",
+					"exhausted": true,
+					"tokens": {
+						"evidence": 2
+					}
+				}
+			],
+			"discard_villain": [
+				{
+					"card": "Bomb Scare"
+				}
+			],
+			"allies1": [
+				{
+					"card": "01020",
+					"exhausted": true,
+					"tokens": {
+						"damage": 1
+					}
+				}
+			]
+		}
+	}
+}

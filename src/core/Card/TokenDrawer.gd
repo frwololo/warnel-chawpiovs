@@ -249,7 +249,7 @@ func mod_token(
 		retcode = CFConst.ReturnCode.CHANGED
 		if new_value != prev_value:
 			cfc.flush_cache()
-			scripting_bus.emit_signal(
+			_emit_token_signal(
 					"card_token_modified",
 					owner_card,
 					{SP.TRIGGER_TOKEN_NAME: token.get_token_name(),
@@ -260,19 +260,28 @@ func mod_token(
 					
 			if new_value > prev_value:
 				for i in (new_value - prev_value):
-					scripting_bus.emit_signal(
+					_emit_token_signal(
 							"card_token_added",
 							owner_card,
 							{SP.TRIGGER_TOKEN_NAME: token.get_token_name(),
 							"tags": tags})	
 			elif prev_value > new_value:
 				for i in ( prev_value - new_value):
-					scripting_bus.emit_signal(
+					_emit_token_signal(
 							"card_token_removed",
 							owner_card,
 							{SP.TRIGGER_TOKEN_NAME: token.get_token_name(),
 							"tags": tags})					
 	return(retcode)
+
+#through the stack when the scripting bus offers it: the token signals are
+#stack events when a card interrupts or responds to them
+#(CFConst.NO_STACK_BY_DEFAULT_SIGNALS), emitted right away otherwise
+func _emit_token_signal(signal_name, card, details):
+	if scripting_bus.has_method("emit_signal_on_stack"):
+		scripting_bus.emit_signal_on_stack(signal_name, card, details)
+	else:
+		scripting_bus.emit_signal(signal_name, card, details)
 
 func refresh_display():
 	for token in $Drawer/VBoxContainer.get_children():

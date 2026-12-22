@@ -912,29 +912,12 @@
 				}
 			]
 		},
-		"manual": {
-			"board": [
-				{
-					"name": "constraints",
-					"is_cost": true,
-					"tags": [
-						"alter_ego_action"
-					]
-				},
-				{
-					"name": "pay_cost",
-					"cost": {
-						"mental": 1,
-						"energy": 1
-					},
-					"is_cost": true
-				},
-				{
-					"name": "move_card_to_container",
-					"dest_container": "discard_villain",
-					"subject": "self"
-				}
-			]
+		"spend_to_discard_villain": {
+			"__ability__": "alter_ego_action",
+			"__cost__": {
+				"mental": 1,
+				"energy": 1
+			}
 		}
 	},
 	"Shieldmaiden": {
@@ -1098,26 +1081,8 @@
 		}
 	},
 	"The Power of Aggression": {
-		"resource": {
-			"hand": [
-				{
-					"name": "nop",
-					"fail_cost_on_skip": true,
-					"is_cost": true,
-					"filter_state_trigger": [
-						{
-							"filter_properties": {
-								"faction_code": "aggression"
-							}
-						}
-					]
-				},
-				{
-					"name": "add_resource",
-					"amount": 2,
-					"resource_name": "wild"
-				}
-			]
+		"power_of": {
+			"__faction__": "aggression"
 		}
 	},
 	"Thor - Odinson": {

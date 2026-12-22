@@ -8969,49 +8969,13 @@
 		}
 	},
 	"The Power of Aggression": {
-		"resource": {
-			"hand": [
-				{
-					"name": "nop",
-					"fail_cost_on_skip": true,
-					"is_cost": true,
-					"filter_state_trigger": [
-						{
-							"filter_properties": {
-								"faction_code": "aggression"
-							}
-						}
-					]
-				},
-				{
-					"name": "add_resource",
-					"amount": 2,
-					"resource_name": "wild"
-				}
-			]
+		"power_of": {
+			"__faction__": "aggression"
 		}
 	},
 	"The Power of Leadership": {
-		"resource": {
-			"hand": [
-				{
-					"name": "nop",
-					"fail_cost_on_skip": true,
-					"is_cost": true,
-					"filter_state_trigger": [
-						{
-							"filter_properties": {
-								"faction_code": "leadership"
-							}
-						}
-					]
-				},
-				{
-					"name": "add_resource",
-					"amount": 2,
-					"resource_name": "wild"
-				}
-			]
+		"power_of": {
+			"__faction__": "leadership"
 		}
 	},
 	"The Ravages of War": {

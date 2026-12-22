@@ -245,20 +245,8 @@
 		}
 	},
 	"Azazel's Sword": {
-		"card_moved_to_board": {
-			"trigger": "self",
-			"board": [
-				{
-					"name": "attach_to_card",
-					"subject": "Crossfire",
-					"is_cost": true
-				},
-				{
-					"name": "attach_to_card",
-					"subject": "villain",
-					"is_else": true
-				}
-			]
+		"attach_else_villain": {
+			"__host__": "Crossfire"
 		},
 		"attacks_gain": {
 			"__trigger__": "host",
@@ -1535,26 +1523,8 @@
 		}
 	},
 	"The Power of Protection": {
-		"resource": {
-			"hand": [
-				{
-					"name": "nop",
-					"fail_cost_on_skip": true,
-					"is_cost": true,
-					"filter_state_trigger": [
-						{
-							"filter_properties": {
-								"faction_code": "protection"
-							}
-						}
-					]
-				},
-				{
-					"name": "add_resource",
-					"amount": 2,
-					"resource_name": "wild"
-				}
-			]
+		"power_of": {
+			"__faction__": "protection"
 		}
 	},
 	"Tweedledope": {

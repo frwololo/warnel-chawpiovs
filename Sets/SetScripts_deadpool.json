@@ -1251,27 +1251,11 @@
 				}
 			]
 		},
-		"manual": {
-			"board": [
-				{
-					"name": "constraints",
-					"is_cost": true,
-					"tags": [
-						"alter_ego_action"
-					]
-				},
-				{
-					"name": "pay_cost",
-					"cost": {
-						"mental": 2
-					},
-					"is_cost": true
-				},
-				{
-					"name": "discard",
-					"subject": "self"
-				}
-			]
+		"spend_to_discard": {
+			"__ability__": "alter_ego_action",
+			"__cost__": {
+				"mental": 2
+			}
 		},
 		"boost": {
 			"all": [
@@ -1419,20 +1403,8 @@
 		"_comments": "2 threat for each player who controls a 'Pool card: per player (for_each_player), play_area_my_hero"
 	},
 	"Anti-Regeneration Ray": {
-		"card_moved_to_board": {
-			"trigger": "self",
-			"board": [
-				{
-					"name": "attach_to_card",
-					"subject": "Dreadpool",
-					"is_cost": true
-				},
-				{
-					"name": "attach_to_card",
-					"subject": "villain",
-					"is_else": true
-				}
-			]
+		"attach_else_villain": {
+			"__host__": "Dreadpool"
 		},
 		"manual": {
 			"condition_board": {

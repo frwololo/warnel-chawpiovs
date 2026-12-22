@@ -1083,26 +1083,8 @@
 		}
 	},
 	"The Power in All of Us": {
-		"resource": {
-			"hand": [
-				{
-					"name": "nop",
-					"fail_cost_on_skip": true,
-					"is_cost": true,
-					"filter_state_trigger": [
-						{
-							"filter_properties": {
-								"faction_code": "basic"
-							}
-						}
-					]
-				},
-				{
-					"name": "add_resource",
-					"amount": 2,
-					"resource_name": "wild"
-				}
-			]
+		"power_of": {
+			"__faction__": "basic"
 		}
 	},
 	"Hot-Headed": {

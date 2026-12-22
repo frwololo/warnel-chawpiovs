@@ -722,27 +722,11 @@
 				}
 			]
 		},
-		"manual": {
-			"board": [
-				{
-					"name": "constraints",
-					"is_cost": true,
-					"tags": [
-						"hero_action"
-					]
-				},
-				{
-					"name": "pay_cost",
-					"cost": {
-						"unc": 2
-					},
-					"is_cost": true
-				},
-				{
-					"name": "discard",
-					"subject": "self"
-				}
-			]
+		"spend_to_discard": {
+			"__ability__": "hero_action",
+			"__cost__": {
+				"unc": 2
+			}
 		}
 	},
 	"History with the Hand": {

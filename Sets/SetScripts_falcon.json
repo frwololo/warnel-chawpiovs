@@ -1268,20 +1268,8 @@
 		"TODO": "non-scenario-specific Tech attachments that would attach to the villain attach to Fixer instead"
 	},
 	"Jet Pack": {
-		"card_moved_to_board": {
-			"trigger": "self",
-			"board": [
-				{
-					"name": "attach_to_card",
-					"subject": "Fixer",
-					"is_cost": true
-				},
-				{
-					"name": "attach_to_card",
-					"subject": "villain",
-					"is_else": true
-				}
-			]
+		"attach_else_villain": {
+			"__host__": "Fixer"
 		},
 		"alterants": {
 			"board": [
@@ -1313,20 +1301,8 @@
 		}
 	},
 	"Tech-Pac": {
-		"card_moved_to_board": {
-			"trigger": "self",
-			"board": [
-				{
-					"name": "attach_to_card",
-					"subject": "Fixer",
-					"is_cost": true
-				},
-				{
-					"name": "attach_to_card",
-					"subject": "villain",
-					"is_else": true
-				}
-			]
+		"attach_else_villain": {
+			"__host__": "Fixer"
 		},
 		"alterants": {
 			"board": [

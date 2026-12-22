@@ -92,28 +92,12 @@
 				}
 			]
 		},
-		"manual": {
-			"board": [
-				{
-					"name": "constraints",
-					"is_cost": true,
-					"tags": [
-						"action_ability"
-					]
-				},
-				{
-					"name": "pay_cost",
-					"cost": {
-						"mental": 1,
-						"physical": 1
-					},
-					"is_cost": true
-				},
-				{
-					"name": "discard",
-					"subject": "self"
-				}
-			]
+		"spend_to_discard": {
+			"__ability__": "action_ability",
+			"__cost__": {
+				"mental": 1,
+				"physical": 1
+			}
 		}
 	},
 	"Collapsing Bridge": {
@@ -437,27 +421,11 @@
 				}
 			]
 		},
-		"manual": {
-			"board": [
-				{
-					"name": "constraints",
-					"is_cost": true,
-					"tags": [
-						"hero_action"
-					]
-				},
-				{
-					"name": "pay_cost",
-					"cost": {
-						"energy": 2
-					},
-					"is_cost": true
-				},
-				{
-					"name": "discard",
-					"subject": "self"
-				}
-			]
+		"spend_to_discard": {
+			"__ability__": "hero_action",
+			"__cost__": {
+				"energy": 2
+			}
 		}
 	},
 	"Goblin Glider #02033": {
@@ -512,27 +480,11 @@
 				}
 			]
 		},
-		"manual": {
-			"board": [
-				{
-					"name": "constraints",
-					"is_cost": true,
-					"tags": [
-						"hero_action"
-					]
-				},
-				{
-					"name": "pay_cost",
-					"cost": {
-						"energy": 2
-					},
-					"is_cost": true
-				},
-				{
-					"name": "discard",
-					"subject": "self"
-				}
-			]
+		"spend_to_discard": {
+			"__ability__": "hero_action",
+			"__cost__": {
+				"energy": 2
+			}
 		}
 	},
 	"Goblin Knight": {
@@ -1033,27 +985,11 @@
 				}
 			]
 		},
-		"manual": {
-			"board": [
-				{
-					"name": "constraints",
-					"is_cost": true,
-					"tags": [
-						"hero_action"
-					]
-				},
-				{
-					"name": "pay_cost",
-					"cost": {
-						"mental": 2
-					},
-					"is_cost": true
-				},
-				{
-					"name": "discard",
-					"subject": "self"
-				}
-			]
+		"spend_to_discard": {
+			"__ability__": "hero_action",
+			"__cost__": {
+				"mental": 2
+			}
 		}
 	},
 	"I See You": {
@@ -1308,27 +1244,11 @@
 				}
 			]
 		},
-		"manual": {
-			"board": [
-				{
-					"name": "constraints",
-					"is_cost": true,
-					"tags": [
-						"alter_ego_action"
-					]
-				},
-				{
-					"name": "pay_cost",
-					"cost": {
-						"mental": 1
-					},
-					"is_cost": true
-				},
-				{
-					"name": "discard",
-					"subject": "self"
-				}
-			]
+		"spend_to_discard": {
+			"__ability__": "alter_ego_action",
+			"__cost__": {
+				"mental": 1
+			}
 		}
 	},
 	"Monster": {
@@ -1774,27 +1694,11 @@
 				}
 			]
 		},
-		"manual": {
-			"board": [
-				{
-					"name": "constraints",
-					"is_cost": true,
-					"tags": [
-						"hero_action"
-					]
-				},
-				{
-					"name": "pay_cost",
-					"cost": {
-						"physical": 2
-					},
-					"is_cost": true
-				},
-				{
-					"name": "discard",
-					"subject": "self"
-				}
-			]
+		"spend_to_discard": {
+			"__ability__": "hero_action",
+			"__cost__": {
+				"physical": 2
+			}
 		}
 	},
 	"Pumpkin Bombs #02034": {
@@ -1821,27 +1725,11 @@
 				}
 			]
 		},
-		"manual": {
-			"board": [
-				{
-					"name": "constraints",
-					"is_cost": true,
-					"tags": [
-						"hero_action"
-					]
-				},
-				{
-					"name": "pay_cost",
-					"cost": {
-						"physical": 2
-					},
-					"is_cost": true
-				},
-				{
-					"name": "discard",
-					"subject": "self"
-				}
-			]
+		"spend_to_discard": {
+			"__ability__": "hero_action",
+			"__cost__": {
+				"physical": 2
+			}
 		}
 	},
 	"Regenerative Healing": {

@@ -3692,30 +3692,13 @@
 				}
 			]
 		},
-		"manual": {
-			"board": [
-				{
-					"name": "constraints",
-					"is_cost": true,
-					"tags": [
-						"hero_action"
-					]
-				},
-				{
-					"name": "pay_cost",
-					"cost": {
-						"energy": 1,
-						"mental": 1,
-						"physical": 1
-					},
-					"is_cost": true
-				},
-				{
-					"name": "move_card_to_container",
-					"dest_container": "discard_villain",
-					"subject": "self"
-				}
-			]
+		"spend_to_discard_villain": {
+			"__ability__": "hero_action",
+			"__cost__": {
+				"energy": 1,
+				"mental": 1,
+				"physical": 1
+			}
 		}
 	},
 	"In Cold Blood": {
@@ -3900,30 +3883,13 @@
 				}
 			]
 		},
-		"manual": {
-			"board": [
-				{
-					"name": "constraints",
-					"is_cost": true,
-					"tags": [
-						"hero_action"
-					]
-				},
-				{
-					"name": "pay_cost",
-					"cost": {
-						"energy": 1,
-						"mental": 1,
-						"physical": 1
-					},
-					"is_cost": true
-				},
-				{
-					"name": "move_card_to_container",
-					"dest_container": "discard_villain",
-					"subject": "self"
-				}
-			]
+		"spend_to_discard_villain": {
+			"__ability__": "hero_action",
+			"__cost__": {
+				"energy": 1,
+				"mental": 1,
+				"physical": 1
+			}
 		}
 	},
 	"Jefferson Davis": {
@@ -9249,31 +9215,14 @@
 				}
 			]
 		},
-		"manual": {
-			"board": [
-				{
-					"name": "constraints",
-					"is_cost": true,
-					"tags": [
-						"hero_action"
-					]
-				},
-				{
-					"name": "pay_cost",
-					"cost": {
-						"energy": 1,
-						"mental": 1,
-						"physical": 1,
-						"force_printed_cost": true
-					},
-					"is_cost": true
-				},
-				{
-					"name": "move_card_to_container",
-					"dest_container": "discard_villain",
-					"subject": "self"
-				}
-			]
+		"spend_to_discard_villain": {
+			"__ability__": "hero_action",
+			"__cost__": {
+				"energy": 1,
+				"mental": 1,
+				"physical": 1,
+				"force_printed_cost": true
+			}
 		}
 	},
 	"Weakness from Within": {

@@ -1313,29 +1313,12 @@
 				}
 			]
 		},
-		"manual": {
-			"board": [
-				{
-					"name": "constraints",
-					"is_cost": true,
-					"tags": [
-						"alter_ego_action"
-					]
-				},
-				{
-					"name": "pay_cost",
-					"cost": {
-						"mental": 1,
-						"energy": 1
-					},
-					"is_cost": true
-				},
-				{
-					"name": "move_card_to_container",
-					"dest_container": "discard_villain",
-					"subject": "self"
-				}
-			]
+		"spend_to_discard_villain": {
+			"__ability__": "alter_ego_action",
+			"__cost__": {
+				"mental": 1,
+				"energy": 1
+			}
 		}
 	},
 	"Crown of the Enchantress": {

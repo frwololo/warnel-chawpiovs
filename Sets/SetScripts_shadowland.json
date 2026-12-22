@@ -1787,30 +1787,13 @@
 			],
 			"_comments": "when an enemy attacks you, it gets +1 ATK for that attack"
 		},
-		"manual": {
-			"board": [
-				{
-					"name": "constraints",
-					"is_cost": true,
-					"tags": [
-						"alter_ego_action"
-					]
-				},
-				{
-					"name": "pay_cost",
-					"cost": {
-						"energy": 1,
-						"mental": 1,
-						"physical": 1
-					},
-					"is_cost": true
-				},
-				{
-					"name": "move_card_to_container",
-					"dest_container": "discard_villain",
-					"subject": "self"
-				}
-			]
+		"spend_to_discard_villain": {
+			"__ability__": "alter_ego_action",
+			"__cost__": {
+				"energy": 1,
+				"mental": 1,
+				"physical": 1
+			}
 		},
 		"TODO": "If that attack defeats a character, place 1 threat on the main scheme. Linked: only shuffled into the encounter deck if the chosen villain is one of the listed ones (see notes)"
 	},

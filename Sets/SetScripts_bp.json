@@ -1775,20 +1775,8 @@
 		}
 	},
 	"Energy Truncheon": {
-		"card_moved_to_board": {
-			"trigger": "self",
-			"board": [
-				{
-					"name": "attach_to_card",
-					"subject": "Joystick",
-					"is_cost": true
-				},
-				{
-					"name": "attach_to_card",
-					"subject": "villain",
-					"is_else": true
-				}
-			]
+		"attach_else_villain": {
+			"__host__": "Joystick"
 		},
 		"attacks_gain": {
 			"__trigger__": "host",

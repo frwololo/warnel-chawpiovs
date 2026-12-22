@@ -989,28 +989,11 @@
 				}
 			]
 		},
-		"manual": {
-			"board": [
-				{
-					"name": "constraints",
-					"is_cost": true,
-					"tags": [
-						"hero_action"
-					]
-				},
-				{
-					"name": "pay_cost",
-					"cost": {
-						"mental": 3
-					},
-					"is_cost": true
-				},
-				{
-					"name": "move_card_to_container",
-					"dest_container": "discard_villain",
-					"subject": "self"
-				}
-			]
+		"spend_to_discard_villain": {
+			"__ability__": "hero_action",
+			"__cost__": {
+				"mental": 3
+			}
 		}
 	},
 	"Blazing Inferno": {
@@ -1393,27 +1376,11 @@
 				}
 			]
 		},
-		"manual": {
-			"board": [
-				{
-					"name": "constraints",
-					"is_cost": true,
-					"tags": [
-						"hero_action"
-					]
-				},
-				{
-					"name": "pay_cost",
-					"cost": {
-						"physical": 3
-					},
-					"is_cost": true
-				},
-				{
-					"name": "discard",
-					"subject": "self"
-				}
-			]
+		"spend_to_discard": {
+			"__ability__": "hero_action",
+			"__cost__": {
+				"physical": 3
+			}
 		}
 	},
 	"Close Call": {
@@ -2564,29 +2531,12 @@
 				}
 			]
 		},
-		"manual": {
-			"board": [
-				{
-					"name": "constraints",
-					"is_cost": true,
-					"tags": [
-						"hero_action"
-					]
-				},
-				{
-					"name": "pay_cost",
-					"cost": {
-						"mental": 1,
-						"physical": 2
-					},
-					"is_cost": true
-				},
-				{
-					"name": "move_card_to_container",
-					"dest_container": "discard_villain",
-					"subject": "self"
-				}
-			]
+		"spend_to_discard_villain": {
+			"__ability__": "hero_action",
+			"__cost__": {
+				"mental": 1,
+				"physical": 2
+			}
 		}
 	},
 	"Entangling Vines": {
@@ -3863,28 +3813,12 @@
 				}
 			]
 		},
-		"manual": {
-			"board": [
-				{
-					"name": "constraints",
-					"is_cost": true,
-					"tags": [
-						"hero_action"
-					]
-				},
-				{
-					"name": "pay_cost",
-					"cost": {
-						"unc": 3,
-						"type_constraint": "same"
-					},
-					"is_cost": true
-				},
-				{
-					"name": "discard",
-					"subject": "self"
-				}
-			]
+		"spend_to_discard": {
+			"__ability__": "hero_action",
+			"__cost__": {
+				"unc": 3,
+				"type_constraint": "same"
+			}
 		}
 	},
 	"Kree Command Ship": {
@@ -6928,51 +6862,17 @@
 				}
 			]
 		},
-		"manual": {
-			"board": [
-				{
-					"name": "constraints",
-					"is_cost": true,
-					"tags": [
-						"hero_action"
-					]
-				},
-				{
-					"name": "pay_cost",
-					"cost": {
-						"unc": 3,
-						"type_constraint": "different"
-					},
-					"is_cost": true
-				},
-				{
-					"name": "discard",
-					"subject": "self"
-				}
-			]
+		"spend_to_discard": {
+			"__ability__": "hero_action",
+			"__cost__": {
+				"unc": 3,
+				"type_constraint": "different"
+			}
 		}
 	},
 	"The Power of Protection": {
-		"resource": {
-			"hand": [
-				{
-					"name": "nop",
-					"fail_cost_on_skip": true,
-					"is_cost": true,
-					"filter_state_trigger": [
-						{
-							"filter_properties": {
-								"faction_code": "protection"
-							}
-						}
-					]
-				},
-				{
-					"name": "add_resource",
-					"amount": 2,
-					"resource_name": "wild"
-				}
-			]
+		"power_of": {
+			"__faction__": "protection"
 		}
 	},
 	"Thruster Boots": {
@@ -7210,27 +7110,11 @@
 				}
 			]
 		},
-		"manual": {
-			"board": [
-				{
-					"name": "constraints",
-					"is_cost": true,
-					"tags": [
-						"hero_action"
-					]
-				},
-				{
-					"name": "pay_cost",
-					"cost": {
-						"energy": 3
-					},
-					"is_cost": true
-				},
-				{
-					"name": "discard",
-					"subject": "self"
-				}
-			]
+		"spend_to_discard": {
+			"__ability__": "hero_action",
+			"__cost__": {
+				"energy": 3
+			}
 		}
 	},
 	"View the Cosmos": {

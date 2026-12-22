@@ -877,7 +877,7 @@
 		"_comments": "Alliance"
 	},
 	"Lay Down the Law": {
-		"identity_changed_form": {
+		"response_identity_changed_form": {
 			"display_section": "hero response",
 			"trigger": "my_hero",
 			"event_filters": {

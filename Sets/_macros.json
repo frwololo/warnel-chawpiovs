@@ -738,5 +738,110 @@
 				}
 			]
 		}
+	},
+	"spend_to_discard": {
+		"manual": {
+			"board": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"__ability__"
+					]
+				},
+				{
+					"name": "pay_cost",
+					"cost": "__cost__",
+					"is_cost": true
+				},
+				{
+					"name": "discard",
+					"subject": "self"
+				}
+			]
+		}
+	},
+	"spend_to_discard_villain": {
+		"manual": {
+			"board": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"__ability__"
+					]
+				},
+				{
+					"name": "pay_cost",
+					"cost": "__cost__",
+					"is_cost": true
+				},
+				{
+					"name": "move_card_to_container",
+					"subject": "self",
+					"dest_container": "discard_villain"
+				}
+			]
+		}
+	},
+	"power_of": {
+		"resource": {
+			"hand": [
+				{
+					"name": "nop",
+					"is_cost": true,
+					"fail_cost_on_skip": true,
+					"filter_state_trigger": [
+						{
+							"filter_properties": {
+								"faction_code": "__faction__"
+							}
+						}
+					]
+				},
+				{
+					"name": "add_resource",
+					"resource_name": "wild",
+					"amount": 2
+				}
+			]
+		}
+	},
+	"attach_else_villain": {
+		"card_moved_to_board": {
+			"trigger": "self",
+			"board": [
+				{
+					"name": "attach_to_card",
+					"subject": "__host__",
+					"is_cost": true
+				},
+				{
+					"name": "attach_to_card",
+					"subject": "villain",
+					"is_else": true
+				}
+			]
+		}
+	},
+	"redirect_damage_here": {
+		"interrupt": {
+			"event_name": "receive_damage",
+			"event_filters": {
+				"target": "__target__"
+			},
+			"board": [
+				{
+					"name": "deal_damage",
+					"subject": "self",
+					"amount": "trigger_details_amount"
+				},
+				{
+					"name": "prevent",
+					"subject": "interrupted_event",
+					"amount": "all"
+				}
+			]
+		}
 	}
 }

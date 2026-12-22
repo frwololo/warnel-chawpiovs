@@ -922,28 +922,12 @@
 			"__trigger__": "host",
 			"__tags__": "piercing"
 		},
-		"manual": {
-			"board": [
-				{
-					"name": "constraints",
-					"is_cost": true,
-					"tags": [
-						"hero_action"
-					]
-				},
-				{
-					"name": "pay_cost",
-					"cost": {
-						"mental": 1,
-						"physical": 1
-					},
-					"is_cost": true
-				},
-				{
-					"name": "discard",
-					"subject": "self"
-				}
-			]
+		"spend_to_discard": {
+			"__ability__": "hero_action",
+			"__cost__": {
+				"mental": 1,
+				"physical": 1
+			}
 		}
 	},
 	"Taskmaster's Shield": {
@@ -976,28 +960,12 @@
 				}
 			]
 		},
-		"manual": {
-			"board": [
-				{
-					"name": "constraints",
-					"is_cost": true,
-					"tags": [
-						"hero_action"
-					]
-				},
-				{
-					"name": "pay_cost",
-					"cost": {
-						"mental": 1,
-						"physical": 1
-					},
-					"is_cost": true
-				},
-				{
-					"name": "discard",
-					"subject": "self"
-				}
-			]
+		"spend_to_discard": {
+			"__ability__": "hero_action",
+			"__cost__": {
+				"mental": 1,
+				"physical": 1
+			}
 		}
 	},
 	"Mimicked Move": {
@@ -2457,20 +2425,8 @@
 		}
 	},
 	"Crescent Dart": {
-		"card_moved_to_board": {
-			"trigger": "self",
-			"board": [
-				{
-					"name": "attach_to_card",
-					"subject": "Moon Knight",
-					"is_cost": true
-				},
-				{
-					"name": "attach_to_card",
-					"subject": "villain",
-					"is_else": true
-				}
-			]
+		"attach_else_villain": {
+			"__host__": "Moon Knight"
 		},
 		"attacks_gain": {
 			"__trigger__": "host",

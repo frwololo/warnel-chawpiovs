@@ -613,26 +613,8 @@
 		}
 	},
 	"The Power of Leadership": {
-		"resource": {
-			"hand": [
-				{
-					"name": "nop",
-					"fail_cost_on_skip": true,
-					"is_cost": true,
-					"filter_state_trigger": [
-						{
-							"filter_properties": {
-								"faction_code": "leadership"
-							}
-						}
-					]
-				},
-				{
-					"name": "add_resource",
-					"amount": 2,
-					"resource_name": "wild"
-				}
-			]
+		"power_of": {
+			"__faction__": "leadership"
 		}
 	},
 	"Defensive Formation": {
@@ -1261,27 +1243,11 @@
 			],
 			"_comments": "the attacked character: target of the enemy_initiates_attack signal"
 		},
-		"manual": {
-			"board": [
-				{
-					"name": "constraints",
-					"is_cost": true,
-					"tags": [
-						"hero_action"
-					]
-				},
-				{
-					"name": "pay_cost",
-					"cost": {
-						"mental": 2
-					},
-					"is_cost": true
-				},
-				{
-					"name": "discard",
-					"subject": "self"
-				}
-			]
+		"spend_to_discard": {
+			"__ability__": "hero_action",
+			"__cost__": {
+				"mental": 2
+			}
 		}
 	},
 	"Asp": {

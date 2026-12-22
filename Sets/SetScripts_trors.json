@@ -959,29 +959,12 @@
 			"__trigger__": "host",
 			"__tags__": "piercing"
 		},
-		"manual": {
-			"board": [
-				{
-					"name": "constraints",
-					"is_cost": true,
-					"tags": [
-						"hero_action"
-					]
-				},
-				{
-					"name": "pay_cost",
-					"cost": {
-						"physical": 1,
-						"mental": 1
-					},
-					"is_cost": true
-				},
-				{
-					"name": "move_card_to_container",
-					"dest_container": "discard_villain",
-					"subject": "self"
-				}
-			]
+		"spend_to_discard_villain": {
+			"__ability__": "hero_action",
+			"__cost__": {
+				"physical": 1,
+				"mental": 1
+			}
 		}
 	},
 	"Concussion Grenade": {
@@ -1460,20 +1443,8 @@
 		}
 	},
 	"Crossfire's Rifle": {
-		"card_moved_to_board": {
-			"trigger": "self",
-			"board": [
-				{
-					"name": "attach_to_card",
-					"subject": "Crossfire",
-					"is_cost": true
-				},
-				{
-					"name": "attach_to_card",
-					"subject": "villain",
-					"is_else": true
-				}
-			]
+		"attach_else_villain": {
+			"__host__": "Crossfire"
 		},
 		"attacks_gain": {
 			"__trigger__": "host",
@@ -1793,29 +1764,12 @@
 				}
 			]
 		},
-		"manual": {
-			"board": [
-				{
-					"name": "constraints",
-					"is_cost": true,
-					"tags": [
-						"hero_action"
-					]
-				},
-				{
-					"name": "pay_cost",
-					"cost": {
-						"mental": 1,
-						"energy": 1
-					},
-					"is_cost": true
-				},
-				{
-					"name": "move_card_to_container",
-					"dest_container": "discard_villain",
-					"subject": "self"
-				}
-			]
+		"spend_to_discard_villain": {
+			"__ability__": "hero_action",
+			"__cost__": {
+				"mental": 1,
+				"energy": 1
+			}
 		}
 	},
 	"Expert Marksman": {
@@ -1907,30 +1861,13 @@
 				}
 			]
 		},
-		"manual": {
-			"board": [
-				{
-					"name": "constraints",
-					"is_cost": true,
-					"tags": [
-						"hero_action"
-					]
-				},
-				{
-					"name": "pay_cost",
-					"cost": {
-						"mental": 1,
-						"physical": 1,
-						"energy": 1
-					},
-					"is_cost": true
-				},
-				{
-					"name": "move_card_to_container",
-					"dest_container": "discard_villain",
-					"subject": "self"
-				}
-			]
+		"spend_to_discard_villain": {
+			"__ability__": "hero_action",
+			"__cost__": {
+				"mental": 1,
+				"physical": 1,
+				"energy": 1
+			}
 		}
 	},
 	"Finesse": {
@@ -2680,29 +2617,12 @@
 			"__trigger__": "host",
 			"__tags__": "ranged"
 		},
-		"manual": {
-			"board": [
-				{
-					"name": "constraints",
-					"is_cost": true,
-					"tags": [
-						"hero_action"
-					]
-				},
-				{
-					"name": "pay_cost",
-					"cost": {
-						"physical": 1,
-						"mental": 1
-					},
-					"is_cost": true
-				},
-				{
-					"name": "move_card_to_container",
-					"dest_container": "discard_villain",
-					"subject": "self"
-				}
-			]
+		"spend_to_discard_villain": {
+			"__ability__": "hero_action",
+			"__cost__": {
+				"physical": 1,
+				"mental": 1
+			}
 		}
 	},
 	"Hydra Soldier": {
@@ -3237,29 +3157,12 @@
 			"__trigger__": "host",
 			"__tags__": "ranged"
 		},
-		"manual": {
-			"board": [
-				{
-					"name": "constraints",
-					"is_cost": true,
-					"tags": [
-						"hero_action"
-					]
-				},
-				{
-					"name": "pay_cost",
-					"cost": {
-						"physical": 1,
-						"energy": 1
-					},
-					"is_cost": true
-				},
-				{
-					"name": "move_card_to_container",
-					"dest_container": "discard_villain",
-					"subject": "self"
-				}
-			]
+		"spend_to_discard_villain": {
+			"__ability__": "hero_action",
+			"__cost__": {
+				"physical": 1,
+				"energy": 1
+			}
 		}
 	},
 	"Marked for Death": {
@@ -4151,29 +4054,12 @@
 				}
 			]
 		},
-		"manual": {
-			"board": [
-				{
-					"name": "constraints",
-					"is_cost": true,
-					"tags": [
-						"hero_action"
-					]
-				},
-				{
-					"name": "pay_cost",
-					"cost": {
-						"mental": 1,
-						"physical": 1
-					},
-					"is_cost": true
-				},
-				{
-					"name": "move_card_to_container",
-					"dest_container": "discard_villain",
-					"subject": "self"
-				}
-			]
+		"spend_to_discard_villain": {
+			"__ability__": "hero_action",
+			"__cost__": {
+				"mental": 1,
+				"physical": 1
+			}
 		}
 	},
 	"Press the Advantage": {
@@ -4406,30 +4292,13 @@
 			"__trigger__": "host",
 			"__tags__": "ranged\",\"piercing"
 		},
-		"manual": {
-			"board": [
-				{
-					"name": "constraints",
-					"is_cost": true,
-					"tags": [
-						"hero_action"
-					]
-				},
-				{
-					"name": "pay_cost",
-					"cost": {
-						"mental": 1,
-						"physical": 1,
-						"energy": 1
-					},
-					"is_cost": true
-				},
-				{
-					"name": "move_card_to_container",
-					"dest_container": "discard_villain",
-					"subject": "self"
-				}
-			]
+		"spend_to_discard_villain": {
+			"__ability__": "hero_action",
+			"__cost__": {
+				"mental": 1,
+				"physical": 1,
+				"energy": 1
+			}
 		},
 		"boost": {
 			"all": [
@@ -4460,30 +4329,13 @@
 				}
 			]
 		},
-		"manual": {
-			"board": [
-				{
-					"name": "constraints",
-					"is_cost": true,
-					"tags": [
-						"hero_action"
-					]
-				},
-				{
-					"name": "pay_cost",
-					"cost": {
-						"mental": 1,
-						"physical": 1,
-						"energy": 1
-					},
-					"is_cost": true
-				},
-				{
-					"name": "move_card_to_container",
-					"dest_container": "discard_villain",
-					"subject": "self"
-				}
-			]
+		"spend_to_discard_villain": {
+			"__ability__": "hero_action",
+			"__cost__": {
+				"mental": 1,
+				"physical": 1,
+				"energy": 1
+			}
 		}
 	},
 	"Rocky Outcrop": {

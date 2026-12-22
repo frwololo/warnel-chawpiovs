@@ -385,13 +385,8 @@
 					"name": "save_variable",
 					"var_type": "subject",
 					"var_name": "my_weapon_out",
-					"value": "previous"
-				},
-				{
-					"name": "move_card_to_board",
-					"subject": "attachments",
-					"attachments_host": "self",
-					"grid_name": "upgrade_support"
+					"value": "previous",
+					"force_run_at_prime" : true,
 				},
 				{
 					"name": "tuck_card_under_me",
@@ -399,6 +394,13 @@
 					"tags": [
 						"facedown"
 					]
+				},
+				{
+					"name": "move_card_to_board",
+					"subject": "attachments",
+					"attachments_host": "self",
+					"subject_exclude": "my_weapon_out",
+					"grid_name": "upgrade_support"
 				},
 				{
 					"name": "forget_variable",

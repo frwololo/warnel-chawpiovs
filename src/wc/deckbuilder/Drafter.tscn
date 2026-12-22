@@ -102,7 +102,7 @@ align = 1
 margin_top = 33.0
 margin_right = 261.0
 margin_bottom = 92.0
-text = "Back to Game"
+text = "BTN_BACK_TO_GAME"
 
 [node name="SetupTab" type="MarginContainer" parent="MainMenu/Outercontainer/LeftRightContainer"]
 unique_name_in_owner = true
@@ -194,7 +194,7 @@ unique_name_in_owner = true
 margin_top = 645.0
 margin_right = 500.0
 margin_bottom = 704.0
-text = "START"
+text = "BTN_START"
 
 [node name="Deck" parent="MainMenu/Outercontainer/LeftRightContainer" instance=ExtResource( 3 )]
 unique_name_in_owner = true
@@ -215,7 +215,7 @@ size_flags_vertical = 10
 unique_name_in_owner = true
 margin_right = 1870.0
 margin_bottom = 59.0
-text = "Back to main menu"
+text = "BTN_BACK_TO_MAIN_MENU"
 
 [node name="MenuTween" type="Tween" parent="."]
 

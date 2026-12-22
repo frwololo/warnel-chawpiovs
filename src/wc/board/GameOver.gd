@@ -213,7 +213,7 @@ func _ready():
 		get_node("%CampaignButton").visible = !retry
 		#multiplayer: the host takes everyone on to the campaign screen
 		if gameData.is_multiplayer_game and !cfc.is_game_master():
-			get_node("%CampaignButton").text = "WAITING FOR THE HOST..."
+			get_node("%CampaignButton").text = "BTN_WAITING_FOR_HOST"
 			get_node("%CampaignButton").disabled = true
 	
 	cfc.buttons_grab_focus_on_mouse_entered(self)		

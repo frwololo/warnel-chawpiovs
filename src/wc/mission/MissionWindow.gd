@@ -6,7 +6,7 @@
 extends CanvasLayer
 
 export var title_text := "Mission"
-export var close_text := "Close"
+export var close_text := "BTN_CLOSE"
 #{discarded} {participants} {attack} {thwart}
 export var attempt_text := "Mission attempt: {discarded} card(s) discarded, {participants} ally(ies) participating, {attack} damage, {thwart} threat removed"
 export var no_attempt_text := ""

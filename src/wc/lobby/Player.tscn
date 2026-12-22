@@ -17,7 +17,7 @@ caret_blink_speed = 0.5
 margin_left = 65.0
 margin_right = 103.0
 margin_bottom = 24.0
-text = "Kick"
+text = "BTN_KICK"
 
 [node name="Desync" type="Label" parent="."]
 margin_left = 107.0

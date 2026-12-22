@@ -466,14 +466,14 @@ func enable_disable_cached_feature(feature_name):
 
 func update_mods_button_text():
 	if cfc.get_setting('enable_fanmade_sets'):
-		get_node("%EnableModsButton").text = "Disable Fanmade Sets"
+		get_node("%EnableModsButton").text = "BTN_DISABLE_FANMADE_SETS"
 	else:
-		get_node("%EnableModsButton").text = "Enable Fanmade Sets"
+		get_node("%EnableModsButton").text = "BTN_ENABLE_FANMADE_SETS"
 
 	if cfc.get_setting('enable_beta_sets'):
-		get_node("%EnableBetaButton").text = "Disable Beta Sets"
+		get_node("%EnableBetaButton").text = "BTN_DISABLE_BETA_SETS"
 	else:
-		get_node("%EnableBetaButton").text = "Enable Beta Sets"
+		get_node("%EnableBetaButton").text = "BTN_ENABLE_BETA_SETS"
 	
 func restart_game():
 	var path = gameData.saves.restart_path(gameData.get_players_count(), gameData.is_campaign_game())

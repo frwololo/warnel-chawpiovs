@@ -24,7 +24,7 @@ var _buttons := []
 
 func _ready():
 	connect("confirmed", self, "_on_confirmed")
-	get_ok().text = "Start"
+	get_ok().text = "BTN_START"
 
 #heroes: [{"hero_id"}] in seat order
 func setup(campaign_id: String, heroes: Array):

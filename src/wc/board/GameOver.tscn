@@ -146,7 +146,7 @@ alignment = 1
 unique_name_in_owner = true
 margin_right = 342.0
 margin_bottom = 59.0
-text = "SHOW STATS"
+text = "BTN_SHOW_STATS"
 
 [node name="CampaignButton" type="Button" parent="CenterContainer/MarginContainer/VBoxContainer/HBoxContainer"]
 unique_name_in_owner = true
@@ -154,28 +154,28 @@ visible = false
 margin_top = 69.0
 margin_right = 342.0
 margin_bottom = 128.0
-text = "CONTINUE CAMPAIGN"
+text = "BTN_CONTINUE_CAMPAIGN"
 
 [node name="RetryButton" type="Button" parent="CenterContainer/MarginContainer/VBoxContainer/HBoxContainer"]
 unique_name_in_owner = true
 margin_top = 69.0
 margin_right = 342.0
 margin_bottom = 128.0
-text = "TRY AGAIN"
+text = "BTN_TRY_AGAIN"
 
 [node name="NewGameButton" type="Button" parent="CenterContainer/MarginContainer/VBoxContainer/HBoxContainer"]
 unique_name_in_owner = true
 margin_top = 138.0
 margin_right = 342.0
 margin_bottom = 197.0
-text = "New Game"
+text = "BTN_NEW_GAME"
 
 [node name="OKButton" type="Button" parent="CenterContainer/MarginContainer/VBoxContainer/HBoxContainer"]
 unique_name_in_owner = true
 margin_top = 207.0
 margin_right = 342.0
 margin_bottom = 266.0
-text = "BACK TO MAIN MENU"
+text = "BTN_BACK_TO_MAIN_MENU"
 
 [connection signal="pressed" from="CenterContainer/MarginContainer/VBoxContainer/PromoLabel/Link" to="." method="_on_Link_pressed"]
 [connection signal="pressed" from="CenterContainer/MarginContainer/VBoxContainer/HBoxContainer/StatsButton" to="." method="_on_StatsButton_pressed"]

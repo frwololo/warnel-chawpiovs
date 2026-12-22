@@ -94,7 +94,7 @@ margin_left = 200.0
 margin_right = 300.0
 margin_bottom = 121.0
 rect_min_size = Vector2( 100, 0 )
-text = "OK"
+text = "BTN_OK"
 
 [node name="VerticalHighlights" type="Panel" parent="."]
 margin_right = 84.0

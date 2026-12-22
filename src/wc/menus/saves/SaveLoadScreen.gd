@@ -57,7 +57,7 @@ func open(new_mode) -> void:
 		get_node("%Title").text = tr("SAVE CAMPAIGN") if saving else tr("LOAD CAMPAIGN")
 	get_node("%Subtitle").text = tr("Save your progress, as a new save or over an existing one.") if saving \
 			else tr("Load a save to continue where you left off.")
-	get_node("%ActionButton").text = tr("OVERWRITE") if saving else tr("LOAD")
+	get_node("%ActionButton").text = "BTN_OVERWRITE" if saving else "BTN_LOAD"
 	get_node("%NewSaveButton").visible = saving
 	get_node("%NameDialog").visible = false
 	get_node("%Confirm").visible = false

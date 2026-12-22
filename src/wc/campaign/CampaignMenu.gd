@@ -111,7 +111,7 @@ func _campaign_changed():
 
 #a client waits for the host to do this
 func _waiting_button(button: Button):
-	button.text = "WAITING FOR THE HOST..."
+	button.text = "BTN_WAITING_FOR_HOST"
 	button.disabled = true
 
 func _human_players() -> int:
@@ -198,15 +198,15 @@ func _show_campaign():
 	play_button.disabled = !state.can_play()
 	var node_name = CampaignData.get_node_name(code, state.current_node).to_upper()
 	if _has_campaign_game():
-		play_button.text = "CONTINUE: " + node_name
+		play_button.text = tr("BTN_CONTINUE_NODE") % node_name
 	elif state.get_node_attempts(state.current_node):
-		play_button.text = "RETRY: " + node_name
+		play_button.text = tr("BTN_RETRY_NODE") % node_name
 	else:
-		play_button.text = "PLAY: " + node_name
+		play_button.text = tr("BTN_PLAY_NODE") % node_name
 	if state.expert_campaign and state.phase == CampaignState.PHASE_MAP:
 		_show_heal(state)
 	abandon_button.visible = true
-	abandon_button.text = "END CAMPAIGN" if state.is_over() else "ABANDON CAMPAIGN"
+	abandon_button.text = "BTN_END_CAMPAIGN" if state.is_over() else "BTN_ABANDON_CAMPAIGN"
 	#a save of the campaign (single player: loaded from Single player >
 	#Campaign > LOAD)
 	get_node("%Save").visible = !gameData.is_multiplayer_game and !state.is_over()
@@ -366,7 +366,7 @@ func _show_heal(state):
 		row.add_child(label)
 		var button = Button.new()
 		#"button_label": the heal isn't to full (Fear No Evil: REC)
-		button.text = str(CampaignData.get_expert(state.campaign_id).get("heal", {}).get("button_label", "HEAL TO FULL"))
+		button.text = str(CampaignData.get_expert(state.campaign_id).get("heal", {}).get("button_label", "BTN_HEAL_TO_FULL"))
 		#healing may cost a currency (units)
 		var price = state.get_heal_price(i)
 		if price:

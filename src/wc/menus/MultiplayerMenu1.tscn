@@ -54,7 +54,7 @@ margin_right = 454.0
 margin_bottom = 100.0
 rect_min_size = Vector2( 0, 100 )
 size_flags_horizontal = 3
-text = "Host Room"
+text = "BTN_HOST_ROOM"
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -67,7 +67,7 @@ margin_bottom = 210.0
 rect_min_size = Vector2( 0, 100 )
 hint_tooltip = "Use only if the \"Host Room\" option isn't working for you"
 size_flags_horizontal = 3
-text = "Host (Direct IP)"
+text = "BTN_HOST_DIRECT"
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -78,7 +78,7 @@ margin_right = 454.0
 margin_bottom = 320.0
 rect_min_size = Vector2( 0, 100 )
 size_flags_horizontal = 3
-text = "Join"
+text = "BTN_JOIN"
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -101,7 +101,7 @@ margin_right = 454.0
 margin_bottom = 540.0
 rect_min_size = Vector2( 0, 100 )
 size_flags_horizontal = 3
-text = "Cancel"
+text = "BTN_CANCEL"
 __meta__ = {
 "_edit_use_anchors_": false
 }

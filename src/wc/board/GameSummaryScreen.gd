@@ -115,7 +115,7 @@ func _build():
 	var bottom = HBoxContainer.new()
 	bottom.alignment = BoxContainer.ALIGN_END
 	_back_button = Button.new()
-	_back_button.text = tr("BACK")
+	_back_button.text = "BTN_BACK"
 	_back_button.rect_min_size = Vector2(220, 56)
 	_back_button.connect("pressed", self, "_on_back_pressed")
 	bottom.add_child(_back_button)

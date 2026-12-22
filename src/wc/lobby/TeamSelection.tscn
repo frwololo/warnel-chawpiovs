@@ -66,7 +66,7 @@ margin_right = 1260.0
 margin_bottom = 23.0
 custom_colors/font_color = Color( 0.811765, 0.65098, 0.172549, 1 )
 custom_fonts/font = SubResource( 4 )
-text = ">>Settings"
+text = "BTN_SETTINGS_LINK"
 
 [node name="MainContainer" type="MarginContainer" parent="MainMenu/Outercontainer"]
 unique_name_in_owner = true
@@ -385,7 +385,7 @@ unique_name_in_owner = true
 margin_top = 42.0
 margin_right = 1282.0
 margin_bottom = 72.0
-text = "Expert Mode"
+text = "BTN_EXPERT_MODE"
 
 [node name="ExpertSetOptions" type="HBoxContainer" parent="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel/ScenarioOptionsVContainer/ScenarioOptionsContainer/VBoxContainer/VBoxContainer"]
 unique_name_in_owner = true
@@ -427,7 +427,7 @@ margin_top = 220.0
 margin_right = 128.0
 margin_bottom = 279.0
 size_flags_horizontal = 9
-text = "Launch"
+text = "BTN_LAUNCH"
 
 [node name="Tween" type="Tween" parent="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab"]
 
@@ -523,7 +523,7 @@ margin_top = 36.0
 margin_right = 100.0
 margin_bottom = 95.0
 rect_min_size = Vector2( 100, 0 )
-text = "OK"
+text = "BTN_OK"
 
 [node name="DownloadMenu" type="CenterContainer" parent="MainMenu"]
 visible = false
@@ -584,7 +584,7 @@ margin_left = 91.0
 margin_right = 242.0
 margin_bottom = 48.0
 custom_fonts/font = SubResource( 1 )
-text = "Download"
+text = "BTN_DOWNLOAD"
 
 [node name="DeckDownloadError" type="Label" parent="MainMenu/DownloadMenu/DownloadDeckContainer/VBoxContainer"]
 unique_name_in_owner = true
@@ -599,7 +599,7 @@ margin_top = 150.0
 margin_right = 290.0
 margin_bottom = 209.0
 size_flags_horizontal = 4
-text = "Close"
+text = "BTN_CLOSE"
 
 [node name="MenuTween" type="Tween" parent="."]
 

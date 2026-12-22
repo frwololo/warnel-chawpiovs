@@ -11,7 +11,7 @@ const CampaignData = preload("res://src/wc/campaign/CampaignData.gd")
 const CampaignSteps = preload("res://src/wc/campaign/CampaignSteps.gd")
 const CampaignCardChoiceScene = preload("res://src/wc/campaign/CampaignCardChoice.tscn")
 
-export var start_button_text := "Start"
+export var start_button_text := "BTN_START"
 #used when the campaign file gives no title
 export var default_title := "Campaign choice"
 export var card_height := 260.0

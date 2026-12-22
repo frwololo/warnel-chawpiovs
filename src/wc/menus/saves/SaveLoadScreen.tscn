@@ -146,7 +146,7 @@ margin_right = 359.0
 margin_bottom = 76.0
 rect_min_size = Vector2( 280, 76 )
 custom_fonts/font = SubResource( 3 )
-text = "DELETE"
+text = "BTN_DELETE"
 
 [node name="ActionButton" type="Button" parent="Margin/VBox/Body/Side/Actions"]
 unique_name_in_owner = true
@@ -155,7 +155,7 @@ margin_right = 679.0
 margin_bottom = 76.0
 rect_min_size = Vector2( 280, 76 )
 custom_fonts/font = SubResource( 3 )
-text = "LOAD"
+text = "BTN_LOAD"
 
 [node name="Buttons" type="HBoxContainer" parent="Margin/VBox"]
 unique_name_in_owner = true
@@ -172,7 +172,7 @@ margin_right = 870.0
 margin_bottom = 80.0
 rect_min_size = Vector2( 360, 80 )
 custom_fonts/font = SubResource( 3 )
-text = "NEW SAVE"
+text = "BTN_NEW_SAVE"
 
 [node name="BackButton" type="Button" parent="Margin/VBox/Buttons"]
 unique_name_in_owner = true
@@ -181,7 +181,7 @@ margin_right = 1210.0
 margin_bottom = 80.0
 rect_min_size = Vector2( 280, 80 )
 custom_fonts/font = SubResource( 3 )
-text = "BACK"
+text = "BTN_BACK"
 
 [node name="NameDialog" parent="." instance=ExtResource( 6 )]
 unique_name_in_owner = true
@@ -249,7 +249,7 @@ margin_right = 323.0
 margin_bottom = 70.0
 rect_min_size = Vector2( 210, 70 )
 custom_fonts/font = SubResource( 3 )
-text = "YES"
+text = "BTN_YES"
 
 [node name="ConfirmNo" type="Button" parent="Confirm/Center/Panel/Margin/VBox/ConfirmButtons"]
 unique_name_in_owner = true
@@ -258,4 +258,4 @@ margin_right = 593.0
 margin_bottom = 70.0
 rect_min_size = Vector2( 210, 70 )
 custom_fonts/font = SubResource( 3 )
-text = "NO"
+text = "BTN_NO"

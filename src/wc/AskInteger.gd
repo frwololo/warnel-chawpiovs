@@ -20,7 +20,7 @@ func get_ok():
 	return yes_button
 
 func _ready() -> void:
-	yes_button.text = "OK"
+	yes_button.text = "BTN_OK"
 		
 	# warning-ignore:return_value_discarded	
 	yes_button.connect("pressed", self, "_on_AskInteger_confirmed")	

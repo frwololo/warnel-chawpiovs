@@ -94,7 +94,7 @@ func _ready() -> void:
 	if gamepadHandler.is_controller_input():
 		#disabling options not compatible with gamepad
 		deckbuild_button.disabled = true
-		deckbuild_button.text = "Deck Editor (not compatible with gamepad input)"
+		deckbuild_button.text = "BTN_DECK_EDITOR_NO_GAMEPAD"
 		deckbuild_button.focus_mode = Control.FOCUS_NONE
 
 	if cfc.get_internal_setting("exit_is_toggle_fullscreen"):
@@ -165,7 +165,7 @@ func loading_error(msg):
 	if !_loading_error:
 		v_folder_label.text = "ERROR: " + msg
 	main_title.text = "SCRIPT ERROR :("
-	exit_button.text = "Clear Cache & Exit"
+	exit_button.text = "BTN_CLEAR_CACHE_EXIT"
 	_loading_error  = true
 	#we force deactivate fanmade mods here
 	cfc.set_setting('enable_fanmade_sets',false)

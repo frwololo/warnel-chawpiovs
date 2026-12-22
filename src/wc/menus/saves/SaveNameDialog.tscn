@@ -99,7 +99,7 @@ margin_right = 373.0
 margin_bottom = 70.0
 rect_min_size = Vector2( 240, 70 )
 custom_fonts/font = SubResource( 4 )
-text = "SAVE"
+text = "BTN_SAVE"
 
 [node name="CancelButton" type="Button" parent="Center/Panel/Margin/VBox/Buttons"]
 unique_name_in_owner = true
@@ -108,4 +108,4 @@ margin_right = 673.0
 margin_bottom = 70.0
 rect_min_size = Vector2( 240, 70 )
 custom_fonts/font = SubResource( 4 )
-text = "CANCEL"
+text = "BTN_CANCEL"

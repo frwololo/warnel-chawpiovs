@@ -263,7 +263,7 @@ func _process(delta:float):
 	
 #we still allow launching the game in case of database desync. Player responsibility	
 	if (_multiplayer_desync):
-		launch_button.text = "New Game ? (Cards Desync)"
+		launch_button.text = "BTN_NEW_GAME_DESYNC"
 	if players_container.get_children().size()<2:
 		launch_button.disabled = true
 	get_node("%NewCampaign").disabled = launch_button.disabled or _campaign_screen_opening

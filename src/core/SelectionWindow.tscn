@@ -66,7 +66,7 @@ unique_name_in_owner = true
 margin_right = 250.0
 margin_bottom = 20.0
 rect_min_size = Vector2( 250, 0 )
-text = "OK"
+text = "BTN_OK"
 
 [node name="cancel" type="Button" parent="Panel/Margin/VBoxContainer/buttons"]
 unique_name_in_owner = true
@@ -75,7 +75,7 @@ margin_left = 35.0
 margin_right = 89.0
 margin_bottom = 20.0
 rect_min_size = Vector2( 250, 0 )
-text = "Cancel"
+text = "BTN_CANCEL"
 icon = ExtResource( 2 )
 
 [node name="alternate_ok" type="Button" parent="Panel/Margin/VBoxContainer/buttons"]
@@ -85,7 +85,7 @@ margin_left = 35.0
 margin_right = 89.0
 margin_bottom = 20.0
 rect_min_size = Vector2( 250, 0 )
-text = "Cancel"
+text = "BTN_CANCEL"
 
 [node name="Tween" type="Tween" parent="."]
 unique_name_in_owner = true

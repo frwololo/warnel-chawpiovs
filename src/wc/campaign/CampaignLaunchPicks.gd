@@ -20,7 +20,7 @@ export var hero_label_format := "{hero}\n{choice}"
 export var search_placeholder := "Search a card by name"
 #a player with no card to pick (no role)
 export var nothing_to_pick_text := "No card to pick"
-export var start_button_text := "Start"
+export var start_button_text := "BTN_START"
 #one per limits key ("protection upgrade"), shown above a player's cards
 export var status_format := "{key}: {count}/{limit}"
 #the cards shown at most per player (picks included)

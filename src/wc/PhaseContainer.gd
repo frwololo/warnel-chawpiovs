@@ -184,7 +184,7 @@ func reset(reset_phase:= true):
 	
 	#Target cancel button
 	target_cancel_button = Button.new()
-	target_cancel_button.text = "Cancel"
+	target_cancel_button.text = "BTN_CANCEL"
 	container.add_child(target_cancel_button)
 	target_cancel_button.visible = false
 	target_cancel_button.connect("pressed", self, "_on_target_cancel")

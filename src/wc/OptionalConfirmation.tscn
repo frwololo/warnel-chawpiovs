@@ -75,7 +75,7 @@ unique_name_in_owner = true
 margin_top = 104.0
 margin_right = 600.0
 margin_bottom = 134.0
-text = "Don't show this message again"
+text = "BTN_DONT_SHOW_MESSAGE_AGAIN"
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Panel/MarginContainer/VBoxContainer"]
 margin_top = 144.0
@@ -89,7 +89,7 @@ unique_name_in_owner = true
 margin_right = 250.0
 margin_bottom = 59.0
 rect_min_size = Vector2( 250, 0 )
-text = "YES"
+text = "BTN_YES"
 
 [node name="NoButton" type="Button" parent="Panel/MarginContainer/VBoxContainer/HBoxContainer"]
 unique_name_in_owner = true
@@ -97,7 +97,7 @@ margin_left = 350.0
 margin_right = 600.0
 margin_bottom = 59.0
 rect_min_size = Vector2( 250, 0 )
-text = "NO"
+text = "BTN_NO"
 
 [node name="VerticalHighlights" type="Panel" parent="."]
 margin_right = 84.0

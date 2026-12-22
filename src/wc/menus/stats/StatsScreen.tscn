@@ -79,7 +79,7 @@ margin_bottom = 50.0
 rect_min_size = Vector2( 160, 0 )
 toggle_mode = true
 custom_fonts/font = SubResource( 2 )
-text = "DECKS"
+text = "BTN_TAB_DECKS"
 
 [node name="HeroTab" type="Button" parent="Root/Margin/VBox/TopBar"]
 unique_name_in_owner = true
@@ -89,7 +89,7 @@ margin_bottom = 50.0
 rect_min_size = Vector2( 160, 0 )
 toggle_mode = true
 custom_fonts/font = SubResource( 2 )
-text = "HEROES"
+text = "BTN_TAB_HEROES"
 
 [node name="VillainTab" type="Button" parent="Root/Margin/VBox/TopBar"]
 unique_name_in_owner = true
@@ -99,7 +99,7 @@ margin_bottom = 50.0
 rect_min_size = Vector2( 160, 0 )
 toggle_mode = true
 custom_fonts/font = SubResource( 2 )
-text = "VILLAINS"
+text = "BTN_TAB_VILLAINS"
 
 [node name="ScenarioTab" type="Button" parent="Root/Margin/VBox/TopBar"]
 unique_name_in_owner = true
@@ -109,7 +109,7 @@ margin_bottom = 50.0
 rect_min_size = Vector2( 160, 0 )
 toggle_mode = true
 custom_fonts/font = SubResource( 2 )
-text = "SCENARIOS"
+text = "BTN_TAB_SCENARIOS"
 
 [node name="Spacer" type="Control" parent="Root/Margin/VBox/TopBar"]
 margin_left = 724.0
@@ -125,7 +125,7 @@ margin_right = 1720.0
 margin_bottom = 50.0
 custom_fonts/font = SubResource( 3 )
 pressed = true
-text = "My decks only"
+text = "BTN_MY_DECKS_ONLY"
 
 [node name="Body" type="HBoxContainer" parent="Root/Margin/VBox"]
 margin_top = 168.0
@@ -186,4 +186,4 @@ margin_right = 960.0
 margin_bottom = 50.0
 rect_min_size = Vector2( 200, 0 )
 custom_fonts/font = SubResource( 5 )
-text = "BACK"
+text = "BTN_BACK"

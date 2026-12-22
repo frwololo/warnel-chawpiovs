@@ -117,7 +117,7 @@ unique_name_in_owner = true
 margin_top = 22.0
 margin_right = 1240.0
 margin_bottom = 46.0
-text = "Expert campaign"
+text = "BTN_EXPERT_CAMPAIGN"
 
 [node name="CampaignOptions" type="VBoxContainer" parent="Margin/VBox/Body/RightColumn/Options"]
 unique_name_in_owner = true
@@ -140,7 +140,7 @@ margin_right = 885.0
 margin_bottom = 70.0
 rect_min_size = Vector2( 400, 70 )
 disabled = true
-text = "LAUNCH"
+text = "BTN_LAUNCH"
 
 [node name="Back" type="Button" parent="Margin/VBox/Buttons"]
 unique_name_in_owner = true
@@ -148,7 +148,7 @@ margin_left = 915.0
 margin_right = 1315.0
 margin_bottom = 70.0
 rect_min_size = Vector2( 400, 70 )
-text = "BACK"
+text = "BTN_BACK"
 
 [node name="ReplaceDialog" type="ConfirmationDialog" parent="."]
 unique_name_in_owner = true

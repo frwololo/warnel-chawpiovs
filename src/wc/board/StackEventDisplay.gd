@@ -620,14 +620,14 @@ func _display_ok_button():
 		
 	if !show_ok:
 		if gameData.is_interrupt_mode():
-			ok_button.text = "Interrupt!"
+			ok_button.text = "BTN_INTERRUPT"
 		return
 	
 		
 	show_ok = false
 	ok_button.visible = true
 	ok_button.flat = false	
-	ok_button.text = "OK"
+	ok_button.text = "BTN_OK"
 	ok_button.disabled = false
 	ok_checkbox.visible = true
 	var tooltip_data = gameData.theAnnouncer.get_ignore_list_path(owner_card, stack_event)

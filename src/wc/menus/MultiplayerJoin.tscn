@@ -82,7 +82,7 @@ visible = false
 margin_top = 29.0
 margin_right = 482.0
 margin_bottom = 119.0
-text = "Refresh"
+text = "BTN_REFRESH"
 
 [node name="HSeparator2" type="HSeparator" parent="MainMenu/VBox/Center/VButtons"]
 margin_top = 43.0
@@ -123,7 +123,7 @@ margin_right = 660.0
 margin_bottom = 59.0
 rect_min_size = Vector2( 200, 0 )
 custom_fonts/font = SubResource( 3 )
-text = "Join"
+text = "BTN_JOIN"
 
 [node name="HSeparator" type="HSeparator" parent="MainMenu/VBox/Center/VButtons"]
 margin_top = 284.0
@@ -135,7 +135,7 @@ custom_constants/separation = 115
 margin_top = 409.0
 margin_right = 660.0
 margin_bottom = 468.0
-text = "Cancel"
+text = "BTN_CANCEL"
 
 [node name="Margin2" type="MarginContainer" parent="MainMenu/VBox"]
 margin_top = 778.0

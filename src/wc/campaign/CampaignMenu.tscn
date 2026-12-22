@@ -146,7 +146,7 @@ unique_name_in_owner = true
 margin_right = 200.0
 margin_bottom = 60.0
 rect_min_size = Vector2( 200, 60 )
-text = "CONFIRM"
+text = "BTN_CONFIRM"
 
 [node name="StepSkip" type="Button" parent="Margin/VBox/Body/RightColumn/StepPanel/StepButtons"]
 unique_name_in_owner = true
@@ -154,7 +154,7 @@ margin_left = 220.0
 margin_right = 420.0
 margin_bottom = 60.0
 rect_min_size = Vector2( 200, 60 )
-text = "SKIP"
+text = "BTN_SKIP"
 
 [node name="Buttons" type="HBoxContainer" parent="Margin/VBox"]
 margin_top = 940.0
@@ -168,7 +168,7 @@ unique_name_in_owner = true
 margin_right = 400.0
 margin_bottom = 70.0
 rect_min_size = Vector2( 400, 70 )
-text = "PLAY"
+text = "BTN_PLAY"
 
 [node name="Save" type="Button" parent="Margin/VBox/Buttons"]
 unique_name_in_owner = true
@@ -176,7 +176,7 @@ visible = false
 margin_right = 400.0
 margin_bottom = 70.0
 rect_min_size = Vector2( 400, 70 )
-text = "SAVE CAMPAIGN"
+text = "BTN_SAVE_CAMPAIGN"
 
 [node name="Abandon" type="Button" parent="Margin/VBox/Buttons"]
 unique_name_in_owner = true
@@ -184,7 +184,7 @@ margin_left = 430.0
 margin_right = 830.0
 margin_bottom = 70.0
 rect_min_size = Vector2( 400, 70 )
-text = "ABANDON CAMPAIGN"
+text = "BTN_ABANDON_CAMPAIGN"
 
 [node name="Back" type="Button" parent="Margin/VBox/Buttons"]
 unique_name_in_owner = true
@@ -192,7 +192,7 @@ margin_left = 860.0
 margin_right = 1260.0
 margin_bottom = 70.0
 rect_min_size = Vector2( 400, 70 )
-text = "BACK"
+text = "BTN_BACK"
 
 [node name="AbandonDialog" type="ConfirmationDialog" parent="."]
 unique_name_in_owner = true

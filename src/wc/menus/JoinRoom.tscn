@@ -20,6 +20,6 @@ margin_right = 204.0
 margin_bottom = 1080.0
 rect_min_size = Vector2( 200, 0 )
 theme = ExtResource( 2 )
-text = "JOIN"
+text = "BTN_JOIN"
 
 [connection signal="pressed" from="Button" to="." method="_on_Button_pressed"]

@@ -118,7 +118,7 @@ unique_name_in_owner = true
 margin_left = 253.0
 margin_right = 383.0
 margin_bottom = 59.0
-text = "Search"
+text = "BTN_SEARCH"
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MainMenu/Outercontainer/TopSection/MarginContainer/TopSectionContainer/FiltersContainer/Filters"]
 margin_left = 1548.0
@@ -133,7 +133,7 @@ margin_right = 332.0
 margin_bottom = 59.0
 size_flags_horizontal = 0
 pressed = true
-text = "Enforce Deckbuilding rules"
+text = "BTN_ENFORCE_DECK_RULES"
 
 [node name="CollectionContainer" type="MarginContainer" parent="MainMenu/Outercontainer/TopSection/MarginContainer/TopSectionContainer"]
 margin_top = 95.0
@@ -220,7 +220,7 @@ unique_name_in_owner = true
 margin_right = 229.0
 margin_bottom = 34.0
 pressed = true
-text = "Show Hero cards"
+text = "BTN_SHOW_HERO_CARDS"
 
 [node name="ScrollContainer" type="ScrollContainer" parent="MainMenu/Outercontainer/BottomSection/VBoxContainer/DeckContainer/VBoxContainer"]
 unique_name_in_owner = true
@@ -244,7 +244,7 @@ unique_name_in_owner = true
 margin_right = 475.0
 margin_bottom = 59.0
 size_flags_horizontal = 0
-text = "Cancel (back to DECK List)"
+text = "BTN_CANCEL_BACK_TO_DECKS"
 
 [node name="DoneButton" type="Button" parent="MainMenu/Outercontainer/BottomSection/VBoxContainer/BottomContainer"]
 unique_name_in_owner = true
@@ -253,7 +253,7 @@ margin_right = 1863.0
 margin_bottom = 59.0
 size_flags_horizontal = 10
 size_flags_vertical = 4
-text = "Done"
+text = "BTN_DONE"
 
 [node name="MenuTween" type="Tween" parent="."]
 

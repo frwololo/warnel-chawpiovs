@@ -111,7 +111,7 @@ func open_kind(new_kind: String, meta: Dictionary, thumbnail_path: String, summa
 	get_node("%Details").visible = true
 	var campaign = kind == "campaign"
 	get_node("%Title").text = "CAMPAIGN" if campaign else "SCENARIO"
-	get_node("%NewButton").text = "NEW CAMPAIGN" if campaign else "NEW SCENARIO"
+	get_node("%NewButton").text = "BTN_NEW_CAMPAIGN" if campaign else "BTN_NEW_SCENARIO"
 	var has_continue = !meta.empty() or summary != ""
 	var shown = ["NewButton"]
 	if has_continue:

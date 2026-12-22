@@ -30,7 +30,7 @@ func get_ok():
 func _ready() -> void:
 	var no_button = get_cancel()
 	var yes_button = get_ok()
-	no_button.text = "No"
+	no_button.text = "BTN_NO"
 	
 	# warning-ignore:return_value_discarded
 	no_button.connect("pressed", self, "_on_OptionalConfirmation_cancelled")
@@ -78,12 +78,12 @@ func set_mode(mode):
 		MODES.OPTIONAL_CONFIRMATION:
 			msgbox.visible = false
 			get_checkbox().visible = false
-			get_ok().text = "Yes"
+			get_ok().text = "BTN_YES"
 		MODES.MESSAGE:
 			$Panel.rect_min_size.x = 850
 			msgbox.visible = true			
 			get_cancel().visible = false
-			get_ok().text = "  OK  "
+			get_ok().text = "BTN_OK"
 			get_checkbox().visible = (_msg_id != "")				
 
 func simple_message(title, message, msg_id = ""):
@@ -92,7 +92,7 @@ func simple_message(title, message, msg_id = ""):
 	get_node("%Title").text = title	
 	set_mode(MODES.MESSAGE)
 	if message.length() > 1200:
-		get_ok().text = "I ain't reading all that. I'm happy for U tho"
+		get_ok().text = "BTN_TLDR"
 	var msgbox = get_msgbox()	
 	msgbox.bbcode_text = message
 	cfc.NMAP.board.add_child_to_top_layer(self)		

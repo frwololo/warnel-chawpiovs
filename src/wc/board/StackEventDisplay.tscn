@@ -81,7 +81,7 @@ visible = false
 margin_top = 223.0
 margin_right = 200.0
 margin_bottom = 247.0
-text = "Don't show this tip again"
+text = "BTN_DONT_SHOW_TIP_AGAIN"
 script = ExtResource( 3 )
 
 [node name="OKButton" type="Button" parent="Control/VBoxContainer/VBoxContainer"]
@@ -90,7 +90,7 @@ margin_top = 19.0
 margin_right = 235.0
 margin_bottom = 39.0
 disabled = true
-text = "Think Fast!!"
+text = "BTN_THINK_FAST"
 flat = true
 
 [node name="Tween" type="Tween" parent="."]

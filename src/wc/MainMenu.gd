@@ -69,8 +69,7 @@ func _ready() -> void:
 	for i in options.get_item_count():
 		available.append(options.get_item_text(i).to_lower())
 	if !user_locale:
-		var system_lang = OS.get_locale_language().to_lower()
-		user_locale = system_lang if system_lang in available else "en"
+		user_locale = "en"
 	for i in available.size():
 		if available[i] == user_locale:
 			options.select(i)

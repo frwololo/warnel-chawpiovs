@@ -70,12 +70,11 @@ static func filter_trigger(
 		"ignore_boost_check": true,
 		"trigger_details": trigger_details
 	}
-	if !check_validity(trigger_card, card_scripts, "trigger", owner_card, validity_options):
-		return false
-		
-	if !check_validity(owner_card, card_scripts, "self", owner_card, validity_options):
-		return false			
-			
+	# The trigger's own filters (task, property name, tags...) first: they
+	# are cheap, and the card filters can read properties themselves. An
+	# "attack" alterant filtering on get_remaining_damage (Righteous Purpose)
+	# read the card's health, whose alterants ran that filter again before
+	# seeing it wasn't about health: stack overflow
 	var is_valid := .filter_trigger_no_validity_check(card_scripts,
 		trigger_card,
 		owner_card,
@@ -83,6 +82,12 @@ static func filter_trigger(
 
 	if !is_valid:
 		return false
+
+	if !check_validity(trigger_card, card_scripts, "trigger", owner_card, validity_options):
+		return false
+		
+	if !check_validity(owner_card, card_scripts, "self", owner_card, validity_options):
+		return false			
 	# Here we check that the trigger matches the _request_ for trigger
 	# A trigger which requires "another" card, should not trigger
 	# when itself causes the effect.

@@ -176,7 +176,7 @@ func resize():
 	if lobby and lobby.has_method("get_heroes_grid_width"):
 		grid_width = lobby.get_heroes_grid_width()
 	if screen_size.x > CFConst.LARGE_SCREEN_WIDTH:
-		var dynamic_font = cfc.get_font("res://fonts/ReggaeOne-Regular.ttf", 16)	
+		var dynamic_font = cfc.get_font("res://fonts/ReggaeOne-Regular.ttf", 12)	
 		hero_name_label.add_font_override("font", dynamic_font)	
 		hero_name_label.add_color_override("font_color", Color8(220, 220,220))			
 	else:

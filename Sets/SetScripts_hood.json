@@ -1601,6 +1601,17 @@
 									"end_condition": "enemy_activation_finished",
 									"subject": "Calvin Zabo",
 									"script": {
+										"_comments": "he takes 4 damage once his scheme is done (enemy_schemes is queued: dealt right away, he could be defeated before scheming)",
+										"enemy_activation_finished": {
+											"trigger": "self",
+											"board": [
+												{
+													"name": "deal_damage",
+													"amount": 4,
+													"subject": "self"
+												}
+											]
+										},
 										"alterants": {
 											"board": [
 												{
@@ -1615,11 +1626,6 @@
 								},
 								{
 									"name": "enemy_schemes",
-									"subject": "Calvin Zabo"
-								},
-								{
-									"name": "deal_damage",
-									"amount": 4,
 									"subject": "Calvin Zabo"
 								}
 							]

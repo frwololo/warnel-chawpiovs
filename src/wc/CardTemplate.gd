@@ -3521,9 +3521,21 @@ func check_scheme_defeat(script):
 		var task_event = SimplifiedStackScript.new( card_dies_script)
 		gameData.theStack.add_script(task_event)
 
+
+func is_threat_removal_blocked(script = null):
+	var token_name = "threat"
+	var current_tokens = tokens.get_token_count(token_name)	
+	if current_tokens == 0:
+		#not technically true but we don't "care" when there's no threat to remove
+		return false
+	
+	#try a fake removal of 1 threat
+	var attempt = remove_threat(1, script, true)	
+	return (attempt == 0)
+
 #attempts to remove threat from a card (generally a scheme)
 #returns the amount that was actually removed
-func remove_threat(modification: int, script = null) -> int:	
+func remove_threat(modification: int, script = null, check_only = false) -> int:	
 	var action_owner = null
 	if script:
 		action_owner = script.owner
@@ -3551,16 +3563,19 @@ func remove_threat(modification: int, script = null) -> int:
 					crisis = false
 			if crisis:
 				if bypass_crisis:
-					scripting_bus.emit_signal_on_stack("bypass_crisis_happened", action_owner, {"target": card})
-					card.hint("Bypassed!", Color8(50, 200, 50))
-					self.hint("Bypassed!", Color8(50, 200, 50))				
+					if !check_only:
+						scripting_bus.emit_signal_on_stack("bypass_crisis_happened", action_owner, {"target": card})
+						card.hint("Bypassed!", Color8(50, 200, 50))
+						self.hint("Bypassed!", Color8(50, 200, 50))				
 				else:
-					card.hint("Crisis!", Color8(200, 50, 50))
-					self.hint("Crisis!", Color8(200, 50, 50))
+					if !check_only:
+						card.hint("Crisis!", Color8(200, 50, 50))
+						self.hint("Crisis!", Color8(200, 50, 50))
 					return 0
 	
 	if get_property("cannot_remove_threat", 0, true):
-		self.hint("Protected!", Color8(200, 50, 50))
+		if !check_only:
+			self.hint("Protected!", Color8(200, 50, 50))
 		return 0
 					
 	var token_name = "threat"
@@ -3572,6 +3587,10 @@ func remove_threat(modification: int, script = null) -> int:
 		modification = current_tokens
 	else:
 		excess = 0
+	
+	if check_only:
+		return modification	
+		
 	var _result = tokens.mod_token(token_name,-modification)
 	
 	var new_amount = tokens.get_token_count(token_name)

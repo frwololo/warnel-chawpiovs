@@ -153,8 +153,18 @@ const PROTECT_ABILITIES := {
 	"cannot_be_stunned": ["stunned"],
 	"cannot_be_confused": ["confused"],
 	"cannot_remove_threat": ["threat"],
-	"invincible": ["damage"]
+	"invincible": ["damage"],
+	"meta_warn_threat": ["threat"],
+	"meta_warn_damage": ["damage"],		
 }
+#checks that aren't a property: a function ("SP.<name>": a static function of
+#SP, called with the card and no acting card; "<name>": a method of the
+#card), the "result" meaning the card is protected, and the effects
+const PROTECT_CHECKS := [
+	{"func": "SP.can_be_attacked", "result": false, "effects": ["damage"]},
+	{"func": "SP.can_be_thwarted", "result": false, "effects": ["threat"]},
+	{"func": "is_threat_removal_blocked", "result": true, "effects": ["threat"]},
+]
 #effect -> shield color. The order: back (biggest) to front
 const PROTECT_COLORS := {
 	"confused": Color(0.45, 0.3, 0.95),	
@@ -439,11 +449,35 @@ func get_protected_effects(card) -> Array:
 		if card.get_property(ability, 0, true):
 			for effect in PROTECT_ABILITIES[ability]:
 				protected[effect] = true
+	for check in PROTECT_CHECKS:
+		var effects = check["effects"]
+		#no need to run it: already protected from all its effects
+		var needed = false
+		for effect in effects:
+			if !protected.has(effect):
+				needed = true
+		if !needed:
+			continue
+		var value = _run_protect_check(card, check["func"])
+		#null: not available for this card (no such method)
+		if value != null and bool(value) == check["result"]:
+			for effect in effects:
+				protected[effect] = true
 	var result := []
 	for effect in PROTECT_COLORS:
 		if protected.has(effect):
 			result.append(effect)
 	return result
+
+func _run_protect_check(card, func_name: String):
+	match func_name:
+		"SP.can_be_attacked":
+			return SP.can_be_attacked(card, null)
+		"SP.can_be_thwarted":
+			return SP.can_be_thwarted(card, null)
+	if card.has_method(func_name):
+		return card.call(func_name)
+	return null
 
 #shows the shields of the effects the card is protected from: true if any
 func display_shields() -> bool:

@@ -415,6 +415,10 @@ func get_script_by_event_details(event_details):
 			var my_name = task.script_name
 			if _name and (my_name != _name):
 				continue
+			#a task that won't run can't be interrupted (Assault in hero
+			#form: its "is_else" surge, for Espionage's interrupt_surge)
+			if !is_task_on_executed_branch(task):
+				continue
 			return task		
 		return null
 	

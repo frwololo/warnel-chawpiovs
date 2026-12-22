@@ -391,17 +391,21 @@ func get_first_task(meaningful = true):
 				if typeof(token_name) == TYPE_STRING and token_name.begins_with("_"):
 					continue
 				
-			var sceng = get_sceng()
-			if sceng:
-				#trying to avoid showing "else" messages when inappropriate
-				var is_else = task.get_property("is_else", false)
-				if is_else and sceng.can_all_costs_be_paid:
-					continue
-				elif !is_else and !sceng.can_all_costs_be_paid:
-					continue	
+			#trying to avoid showing "else" messages when inappropriate
+			if !is_task_on_executed_branch(task):
+				continue
 									
 			return task
 	return null
+
+#false for a task of the branch that won't run: "is_else" tasks when the
+#costs can be paid, the others when they can't
+func is_task_on_executed_branch(task) -> bool:
+	var sceng = get_sceng()
+	if !sceng or !task.has_method("get_property"):
+		return true
+	var is_else = task.get_property("is_else", false)
+	return is_else != sceng.can_all_costs_be_paid
 
 
 static func sort_stack(a, b):

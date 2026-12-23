@@ -1,0 +1,149 @@
+{
+	"_comments": "I'll take that: card missing condition on psionic",
+	"test_conditions": {
+		"bug_type": "card_json",
+		"_comments": "card_json bug indicates the issue was found to be in the card json, not in the engine"
+	},
+	"init": {
+		"phase": "VILLAIN_DEAL_ENCOUNTER",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Colossus"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Mister Sinister - 1 #40136"
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "\"I'll take that\""
+				}
+			],
+			"schemes": [
+				{
+					"card": "Taking Off - 2B",
+					"tokens": {
+						"threat": 1
+					}
+				},
+				{
+					"card": "Teleported Away #40146",
+					"tokens": {
+						"threat": 3
+					}
+				}
+			],
+			"deck1": [
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				}
+			],
+			"identity1": [
+				{
+					"card": "Colossus",
+					"tokens": {
+						"damage": 1
+					}
+				}
+			],
+			"enemies1": [],
+			"upgrade_support1": [
+				"Combat Training",
+				"Armored Vest"
+			],
+			"others": [
+				{
+					"card": "Telepathy",
+					"host": "Mister Sinister - 1 #40136"
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "other",
+			"value": "wait_for_player_turn"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Colossus"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Mister Sinister - 1 #40136"
+				}
+			],
+			"discard_villain": [
+				{
+					"card": "\"I'll take that\""
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Hydra Mercenary"
+				}
+			],
+			"schemes": [
+				{
+					"card": "Taking Off - 2B",
+					"tokens": {
+						"threat": 1
+					}
+				},
+				{
+					"card": "Teleported Away #40146",
+					"tokens": {
+						"threat": 3
+					}
+				}
+			],
+			"deck1": [
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				}
+			],
+			"identity1": [
+				{
+					"card": "Colossus",
+					"tokens": {
+						"damage": 1
+					}
+				}
+			],
+			"discard1": [
+				"Combat Training"
+			],
+			"upgrade_support1": [
+				"Armored Vest"
+			],
+			"hand1": []
+		}
+	}
+}

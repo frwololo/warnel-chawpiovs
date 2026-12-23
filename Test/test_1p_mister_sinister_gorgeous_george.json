@@ -1,0 +1,148 @@
+{
+	"_comments": "Bug: gorgeous George should tap character before defneder selection",
+	"test_conditions": {
+		"bug_type": "card_json",
+		"_comments": "card_json bug indicates the issue was found to be in the card json, not in the engine"
+	},	
+	"init": {
+		"phase": "VILLAIN_ACTIVATES",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Colossus"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Mister Sinister - 1 #40136",
+					"tokens": {
+						"stunned": 1
+					}
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Hydra Mercenary"
+				}
+			],
+			"schemes": [
+				{
+					"card": "Taking Off - 2B",
+					"tokens": {
+						"threat": 1
+					}
+				},
+				{
+					"card": "Teleported Away #40146",
+					"tokens": {
+						"threat": 3
+					}
+				}
+			],
+			"deck1": [
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				}
+			],
+			"identity1": [
+				{
+					"card": "Colossus",
+					"tokens": {
+						"damage": 1
+					}
+				}
+			],
+			"enemies1": [
+				"gorgeous George"
+			],
+			"allies1": [],
+			"hand1": []
+		}
+	},
+	"actions": [
+		{
+			"type": "select",
+			"value": "Colossus",
+			"expected_to_fail": true,
+			"_comments": "attempt to defend but by then colossus has been exhausted by George"
+		},
+		{
+			"type": "other",
+			"value": "wait_for_player_turn"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Colossus"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Mister Sinister - 1 #40136"
+				}
+			],
+			"deck_villain": [
+				{
+					"card": "Hydra Mercenary"
+				},
+				{
+					"card": "Hydra Mercenary"
+				}
+			],
+			"schemes": [
+				{
+					"card": "Taking Off - 2B",
+					"tokens": {
+						"threat": 1
+					}
+				},
+				{
+					"card": "Teleported Away #40146",
+					"tokens": {
+						"threat": 3
+					}
+				}
+			],
+			"deck1": [
+				{
+					"card": "Energy"
+				},
+				{
+					"card": "Energy"
+				}
+			],
+			"identity1": [
+				{
+					"card": "Colossus",
+					"tokens": {
+						"damage": 3
+					}
+				}
+			],
+			"enemies1": [
+				"gorgeous George",
+				{
+					"card": "Hydra Mercenary"
+				}
+			],
+			"allies1": [],
+			"hand1": []
+		}
+	}
+}

@@ -139,28 +139,63 @@
 		"reveal": {
 			"all": [
 				{
-					"name": "discard",
-					"subject": "boardseek",
-					"subject_count": 1,
-					"is_cost": true,
-					"sort_by": "function",
-					"sort_name": "get_subject_int_printed_property",
+					"name": "if",
+					"func_name": "has_trait",
 					"func_params": {
-						"property": "cost"
+						"subject": "villain",
+						"trait": "psionic"
 					},
-					"sort_descending": true,
-					"filter_state_seek": [
+					"then": [
 						{
-							"filter_group": "group_upgrade_support_my_hero",
-							"filter_properties": {
-								"type_code": "upgrade"
-							}
+							"name": "discard",
+							"subject": "boardseek",
+							"subject_count": 1,
+							"is_cost": true,
+							"sort_by": "function",
+							"sort_name": "get_subject_int_printed_property",
+							"func_params": {
+								"property": "cost"
+							},
+							"sort_descending": true,
+							"filter_state_seek": [
+								{
+									"filter_group": "group_upgrade_support_my_hero",
+									"filter_properties": {
+										"type_code": "upgrade"
+									}
+								}
+							]
+						},
+						{
+							"name": "surge",
+							"is_else": true
+						}
+					],
+					"else": [
+						{
+							"name": "discard",
+							"subject": "boardseek",
+							"subject_count": 1,
+							"is_cost": true,
+							"sort_by": "function",
+							"sort_name": "get_subject_int_printed_property",
+							"func_params": {
+								"property": "cost"
+							},
+							"filter_state_seek": [
+								{
+									"filter_group": "group_upgrade_support_my_hero",
+									"filter_properties": {
+										"type_code": "upgrade"
+									}
+								}
+							]
+						},
+						{
+							"name": "surge",
+							"is_else": true
 						}
 					]
-				},
-				{
-					"name": "surge",
-					"is_else": true
 				}
 			]
 		}
@@ -710,7 +745,7 @@
 					}
 				}
 			]
-		},	
+		},
 		"interrupt_remove_threat": {
 			"display_section": "generic",
 			"event_filters": {
@@ -3024,17 +3059,13 @@
 		"teamwork": {
 			"__trait__": "nasty_boy"
 		},
-		"interrupt_enemy_attack": {
+		"interrupt_enemy_initiates_attack": {
 			"trigger": "self",
 			"board": [
 				{
 					"name": "exhaust_card",
-					"subject": "boardseek",
-					"subject_count": "all",
-					"selection_count": 1,
-					"needs_selection": true,
+					"subject": "boardseek_and_choose",
 					"selection_optional": false,
-					"selection_type": "equal",
 					"filter_state_seek": [
 						{
 							"filter_group": "group_friendly_current_hero_target",
@@ -3048,12 +3079,8 @@
 			"all": [
 				{
 					"name": "exhaust_card",
-					"subject": "boardseek",
-					"subject_count": "all",
-					"selection_count": 1,
-					"needs_selection": true,
+					"subject": "boardseek_and_choose",
 					"selection_optional": false,
-					"selection_type": "equal",
 					"filter_state_seek": [
 						{
 							"filter_group": "group_friendly_current_hero_target",
@@ -4442,7 +4469,7 @@
 		}
 	},
 	"Juggernaut Exposed": {
-		"interrupt_receive_damage": {
+		"interrupt_pre_receive_damage": {
 			"display_section": "juggernaut...",
 			"event_filters": {
 				"target": "host",
@@ -9667,7 +9694,7 @@
 					}
 				}
 			]
-		},	
+		},
 		"interrupt_remove_threat": {
 			"event_filters": {
 				"subject": "self",

@@ -6,6 +6,29 @@
 					"https://play.narwhalchampions.com/hd/21031a_cb",
 					"https://wololo.net/wc/images/alt_art/EN/21031a_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.75
+				},
+				"icons": {
+					"thwart": [
+						5.4,
+						71.3
+					],
+					"attack": [
+						5.4,
+						101.3
+					],
+					"defense": [
+						5.4,
+						131.2
+					],
+					"heart": [
+						5.4,
+						163.9
+					]
+				}
 			}
 		},
 		"Rose of Gondolin": {
@@ -14,6 +37,29 @@
 					"https://play.narwhalchampions.com/hd/21031a_rog",
 					"https://wololo.net/wc/images/alt_art/EN/21031a_rose_of_gondolin.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.69
+				},
+				"icons": {
+					"thwart": [
+						-3.8,
+						64.3
+					],
+					"attack": [
+						7.6,
+						80.9
+					],
+					"defense": [
+						7.6,
+						119.0
+					],
+					"heart": [
+						7.6,
+						149.0
+					]
+				}
 			}
 		}
 	},
@@ -30,8 +76,23 @@
 			"urls": {
 				"en": [
 					"https://play.narwhalchampions.com/hd/21031b_rog",
-					"https://wololo.net/wc/images/alt_art/EN/21031b_rose_of_gondolin.jpg"					
+					"https://wololo.net/wc/images/alt_art/EN/21031b_rose_of_gondolin.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 1.32
+				},
+				"icons": {
+					"recover": [
+						-0.7,
+						26.0
+					],
+					"heart": [
+						-0.7,
+						183.5
+					]
+				}
 			}
 		}
 	},
@@ -42,6 +103,29 @@
 					"https://play.narwhalchampions.com/hd/42001a_cb",
 					"https://wololo.net/wc/images/alt_art/EN/42001a_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.75
+				},
+				"icons": {
+					"thwart": [
+						4.4,
+						71.3
+					],
+					"attack": [
+						4.1,
+						101.3
+					],
+					"defense": [
+						5.4,
+						131.2
+					],
+					"heart": [
+						5.4,
+						163.9
+					]
+				}
 			}
 		},
 		"Promo Art": {
@@ -49,6 +133,29 @@
 				"en": [
 					"https://wololo.net/wc/images/alt_art/EN/42001a_promo_art.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.77
+				},
+				"icons": {
+					"thwart": [
+						6.4,
+						67.6
+					],
+					"attack": [
+						6.4,
+						98.8
+					],
+					"defense": [
+						6.4,
+						129.2
+					],
+					"heart": [
+						6.4,
+						162.7
+					]
+				}
 			}
 		},
 		"Promo Art 2": {
@@ -56,6 +163,29 @@
 				"en": [
 					"https://wololo.net/wc/images/alt_art/EN/42001a_promo_art_2.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.77
+				},
+				"icons": {
+					"thwart": [
+						6.7,
+						67.7
+					],
+					"attack": [
+						7.4,
+						98.6
+					],
+					"defense": [
+						6.7,
+						128.8
+					],
+					"heart": [
+						6.7,
+						162.3
+					]
+				}
 			}
 		}
 	},
@@ -80,6 +210,21 @@
 				"en": [
 					"https://wololo.net/wc/images/alt_art/EN/42001b_promo_art_2.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.81
+				},
+				"icons": {
+					"recover": [
+						7.9,
+						67.6
+					],
+					"heart": [
+						7.9,
+						164.3
+					]
+				}
 			}
 		}
 	},
@@ -90,6 +235,29 @@
 					"https://play.narwhalchampions.com/hd/42001c_cb",
 					"https://wololo.net/wc/images/alt_art/EN/42001c_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.76
+				},
+				"icons": {
+					"thwart": [
+						5.2,
+						71.1
+					],
+					"attack": [
+						4.2,
+						101.1
+					],
+					"defense": [
+						5.2,
+						132.0
+					],
+					"heart": [
+						5.2,
+						165.1
+					]
+				}
 			}
 		},
 		"Promo Art": {
@@ -114,6 +282,29 @@
 					"https://play.narwhalchampions.com/hd/12001a_cb",
 					"https://wololo.net/wc/images/alt_art/EN/12001a_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.75
+				},
+				"icons": {
+					"thwart": [
+						5.4,
+						71.3
+					],
+					"attack": [
+						5.4,
+						100.6
+					],
+					"defense": [
+						5.4,
+						131.2
+					],
+					"heart": [
+						5.4,
+						163.9
+					]
+				}
 			}
 		},
 		"MC4DB Promo": {
@@ -132,6 +323,21 @@
 					"https://play.narwhalchampions.com/hd/12001b_cb",
 					"https://wololo.net/wc/images/alt_art/EN/12001b_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.72
+				},
+				"icons": {
+					"recover": [
+						7.3,
+						72.5
+					],
+					"heart": [
+						7.3,
+						158.4
+					]
+				}
 			}
 		}
 	},
@@ -178,6 +384,21 @@
 					"https://play.narwhalchampions.com/hd/45001b_cb",
 					"https://wololo.net/wc/images/alt_art/EN/45001b_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.94
+				},
+				"icons": {
+					"recover": [
+						-1.5,
+						68.0
+					],
+					"heart": [
+						-1.5,
+						180.2
+					]
+				}
 			}
 		},
 		"Merlin Promo": {
@@ -186,6 +407,21 @@
 					"https://mc4db.merlindumesnil.net/bundles/cards/promo-FR/aoa/45001b.webp",
 					"https://wololo.net/wc/images/alt_art/FR/45001b_merlin_promo.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.77
+				},
+				"icons": {
+					"recover": [
+						5.4,
+						70.6
+					],
+					"heart": [
+						5.4,
+						162.5
+					]
+				}
 			}
 		}
 	},
@@ -196,6 +432,29 @@
 					"https://play.narwhalchampions.com/hd/45030a_cb",
 					"https://wololo.net/wc/images/alt_art/EN/45030a_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.75
+				},
+				"icons": {
+					"thwart": [
+						4.8,
+						71.6
+					],
+					"attack": [
+						11.8,
+						105.5
+					],
+					"defense": [
+						5.4,
+						131.2
+					],
+					"heart": [
+						5.4,
+						163.9
+					]
+				}
 			}
 		},
 		"MC4DB Promo": {
@@ -212,6 +471,29 @@
 					"https://mc4db.merlindumesnil.net/bundles/cards/promo-FR/aoa/45030a.webp",
 					"https://wololo.net/wc/images/alt_art/FR/45030a_merlin_promo.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.75
+				},
+				"icons": {
+					"thwart": [
+						5.4,
+						71.3
+					],
+					"attack": [
+						5.4,
+						101.3
+					],
+					"defense": [
+						5.4,
+						131.2
+					],
+					"heart": [
+						5.4,
+						163.9
+					]
+				}
 			}
 		},
 		"Band of Sirens": {
@@ -229,6 +511,21 @@
 					"https://play.narwhalchampions.com/hd/45030b_cb",
 					"https://wololo.net/wc/images/alt_art/EN/45030b_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.72
+				},
+				"icons": {
+					"recover": [
+						7.3,
+						72.5
+					],
+					"heart": [
+						7.3,
+						158.4
+					]
+				}
 			}
 		},
 		"MC4DB Promo": {
@@ -237,6 +534,21 @@
 					"https://mc4db.merlindumesnil.net/bundles/cards/promo-EN/aoa/45030b.webp",
 					"https://wololo.net/wc/images/alt_art/EN/45030b_mc4db_promo.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 1.07
+				},
+				"icons": {
+					"recover": [
+						0.0,
+						62.6
+					],
+					"heart": [
+						0.0,
+						190.3
+					]
+				}
 			}
 		},
 		"Merlin Promo": {
@@ -245,6 +557,21 @@
 					"https://mc4db.merlindumesnil.net/bundles/cards/promo-FR/aoa/45030b.webp",
 					"https://wololo.net/wc/images/alt_art/FR/45030b_merlin_promo.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.73
+				},
+				"icons": {
+					"recover": [
+						6.1,
+						72.3
+					],
+					"heart": [
+						6.1,
+						159.4
+					]
+				}
 			}
 		},
 		"Band of Sirens": {
@@ -280,6 +607,21 @@
 					"https://play.narwhalchampions.com/hd/50001b_cb",
 					"https://wololo.net/wc/images/alt_art/EN/50001b_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.72
+				},
+				"icons": {
+					"recover": [
+						7.3,
+						72.5
+					],
+					"heart": [
+						7.3,
+						158.4
+					]
+				}
 			}
 		},
 		"Merlin Promo": {
@@ -298,6 +640,29 @@
 					"https://play.narwhalchampions.com/hd/50034a_cb",
 					"https://wololo.net/wc/images/alt_art/EN/50034a_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.73
+				},
+				"icons": {
+					"thwart": [
+						5.8,
+						73.0
+					],
+					"attack": [
+						5.1,
+						101.6
+					],
+					"defense": [
+						5.8,
+						131.6
+					],
+					"heart": [
+						5.8,
+						163.4
+					]
+				}
 			}
 		}
 	},
@@ -318,6 +683,29 @@
 					"https://play.narwhalchampions.com/hd/08001a_cb",
 					"https://wololo.net/wc/images/alt_art/EN/08001a_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.75
+				},
+				"icons": {
+					"thwart": [
+						5.4,
+						71.6
+					],
+					"attack": [
+						3.1,
+						101.3
+					],
+					"defense": [
+						5.4,
+						131.2
+					],
+					"heart": [
+						5.4,
+						163.9
+					]
+				}
 			}
 		},
 		"Merlin Promo": {
@@ -343,6 +731,21 @@
 					"https://play.narwhalchampions.com/hd/08001b_cb",
 					"https://wololo.net/wc/images/alt_art/EN/08001b_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.72
+				},
+				"icons": {
+					"recover": [
+						7.3,
+						72.5
+					],
+					"heart": [
+						7.3,
+						158.4
+					]
+				}
 			}
 		},
 		"Merlin Promo": {
@@ -351,6 +754,21 @@
 					"https://mc4db.merlindumesnil.net/bundles/cards/promo-FR/bkw/08001b.webp",
 					"https://wololo.net/wc/images/alt_art/FR/08001b_merlin_promo.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.73
+				},
+				"icons": {
+					"recover": [
+						6.1,
+						72.3
+					],
+					"heart": [
+						6.1,
+						159.4
+					]
+				}
 			}
 		},
 		"Promo Art": {
@@ -368,6 +786,29 @@
 					"https://play.narwhalchampions.com/hd/51001a_cb",
 					"https://wololo.net/wc/images/alt_art/EN/51001a_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.75
+				},
+				"icons": {
+					"thwart": [
+						5.1,
+						72.6
+					],
+					"attack": [
+						8.1,
+						97.7
+					],
+					"defense": [
+						5.4,
+						132.2
+					],
+					"heart": [
+						5.4,
+						164.9
+					]
+				}
 			}
 		}
 	},
@@ -396,6 +837,29 @@
 					"https://mc4db.merlindumesnil.net/bundles/cards/promo-FR/cap/03001a.webp",
 					"https://wololo.net/wc/images/alt_art/FR/03001a_merlin_promo.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.75
+				},
+				"icons": {
+					"thwart": [
+						5.4,
+						71.3
+					],
+					"attack": [
+						7.1,
+						100.9
+					],
+					"defense": [
+						5.4,
+						130.9
+					],
+					"heart": [
+						5.4,
+						163.6
+					]
+				}
 			}
 		},
 		"Promo Art": {
@@ -403,6 +867,29 @@
 				"en": [
 					"https://wololo.net/wc/images/alt_art/EN/03001a_promo_art.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 1.24
+				},
+				"icons": {
+					"thwart": [
+						-3.6,
+						22.6
+					],
+					"attack": [
+						0.4,
+						90.0
+					],
+					"defense": [
+						-6.9,
+						121.2
+					],
+					"heart": [
+						-6.9,
+						175.2
+					]
+				}
 			}
 		}
 	},
@@ -438,6 +925,29 @@
 					"https://play.narwhalchampions.com/hd/01001a_cb",
 					"https://wololo.net/wc/images/alt_art/EN/01001a_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.75
+				},
+				"icons": {
+					"thwart": [
+						5.4,
+						71.6
+					],
+					"attack": [
+						5.4,
+						101.3
+					],
+					"defense": [
+						5.4,
+						131.5
+					],
+					"heart": [
+						5.4,
+						164.2
+					]
+				}
 			}
 		},
 		"MC4DB Promo": {
@@ -447,20 +957,20 @@
 				},
 				"icons": {
 					"thwart": [
-						5.6,
-						71
+						4.8,
+						71.3
 					],
 					"attack": [
-						5.6,
-						101
+						5.4,
+						101.9
 					],
 					"defense": [
-						5.6,
-						131
+						5.4,
+						131.5
 					],
 					"heart": [
-						5.6,
-						163
+						5.4,
+						164.2
 					]
 				}
 			},
@@ -477,6 +987,29 @@
 					"https://mc4db.merlindumesnil.net/bundles/cards/promo-FR/core/01001a.webp",
 					"https://wololo.net/wc/images/alt_art/FR/01001a_merlin_promo.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.76
+				},
+				"icons": {
+					"thwart": [
+						5.2,
+						71.1
+					],
+					"attack": [
+						5.2,
+						101.1
+					],
+					"defense": [
+						5.2,
+						131.7
+					],
+					"heart": [
+						5.2,
+						164.8
+					]
+				}
 			}
 		},
 		"Band of Sirens": {
@@ -484,6 +1017,29 @@
 				"en": [
 					"https://wololo.net/wc/images/alt_art/EN/01001a_band_of_sirens.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.78
+				},
+				"icons": {
+					"thwart": [
+						8.2,
+						68.3
+					],
+					"attack": [
+						8.2,
+						101.3
+					],
+					"defense": [
+						8.2,
+						130.7
+					],
+					"heart": [
+						8.2,
+						164.7
+					]
+				}
 			}
 		},
 		"Promo Art": {
@@ -501,17 +1057,36 @@
 					"https://play.narwhalchampions.com/hd/01001b_cb",
 					"https://wololo.net/wc/images/alt_art/EN/01001b_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.72
+				},
+				"icons": {
+					"recover": [
+						7.3,
+						72.5
+					],
+					"heart": [
+						7.3,
+						158.4
+					]
+				}
 			}
 		},
 		"MC4DB Promo": {
 			"_side_icons_meta": {
 				"offsets": {
-					"scale": 0.85
+					"scale": 0.84
 				},
 				"icons": {
 					"recover": [
-						3,
-						68
+						2.4,
+						67.6
+					],
+					"heart": [
+						2.4,
+						167.8
 					]
 				}
 			},
@@ -528,6 +1103,21 @@
 					"https://mc4db.merlindumesnil.net/bundles/cards/promo-FR/core/01001b.webp",
 					"https://wololo.net/wc/images/alt_art/FR/01001b_merlin_promo.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.73
+				},
+				"icons": {
+					"recover": [
+						6.1,
+						72.3
+					],
+					"heart": [
+						6.1,
+						159.4
+					]
+				}
 			}
 		},
 		"Band of Sirens": {
@@ -535,6 +1125,21 @@
 				"en": [
 					"https://wololo.net/wc/images/alt_art/EN/01001b_band_of_sirens.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.54
+				},
+				"icons": {
+					"recover": [
+						18.4,
+						76.8
+					],
+					"heart": [
+						18.4,
+						141.2
+					]
+				}
 			}
 		},
 		"Promo Art": {
@@ -560,6 +1165,29 @@
 					"https://mc4db.merlindumesnil.net/bundles/cards/promo-FR/core/01010a.webp",
 					"https://wololo.net/wc/images/alt_art/FR/01010a_merlin_promo.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.75
+				},
+				"icons": {
+					"thwart": [
+						5.4,
+						71.3
+					],
+					"attack": [
+						5.4,
+						101.3
+					],
+					"defense": [
+						5.4,
+						130.9
+					],
+					"heart": [
+						5.4,
+						163.6
+					]
+				}
 			}
 		},
 		"Band of Sirens": {
@@ -574,6 +1202,29 @@
 				"en": [
 					"https://wololo.net/wc/images/alt_art/EN/01010a_promo_art.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.77
+				},
+				"icons": {
+					"thwart": [
+						6.4,
+						69.8
+					],
+					"attack": [
+						6.4,
+						100.5
+					],
+					"defense": [
+						12.0,
+						131.2
+					],
+					"heart": [
+						12.0,
+						164.7
+					]
+				}
 			}
 		}
 	},
@@ -584,6 +1235,21 @@
 					"https://play.narwhalchampions.com/hd/01010b_cb",
 					"https://wololo.net/wc/images/alt_art/EN/01010b_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.76
+				},
+				"icons": {
+					"recover": [
+						6.6,
+						70.8
+					],
+					"heart": [
+						6.6,
+						161.5
+					]
+				}
 			}
 		},
 		"Merlin Promo": {
@@ -592,6 +1258,21 @@
 					"https://mc4db.merlindumesnil.net/bundles/cards/promo-FR/core/01010b.webp",
 					"https://wololo.net/wc/images/alt_art/FR/01010b_merlin_promo.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.77
+				},
+				"icons": {
+					"recover": [
+						5.4,
+						70.6
+					],
+					"heart": [
+						5.4,
+						162.5
+					]
+				}
 			}
 		},
 		"Band of Sirens": {
@@ -599,6 +1280,21 @@
 				"en": [
 					"https://wololo.net/wc/images/alt_art/EN/01010b_band_of_sirens.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.76
+				},
+				"icons": {
+					"recover": [
+						8.2,
+						72.0
+					],
+					"heart": [
+						8.2,
+						162.7
+					]
+				}
 			}
 		},
 		"Promo Art": {
@@ -606,6 +1302,21 @@
 				"en": [
 					"https://wololo.net/wc/images/alt_art/EN/01010b_promo_art.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.8
+				},
+				"icons": {
+					"recover": [
+						5.8,
+						68.9
+					],
+					"heart": [
+						5.8,
+						164.4
+					]
+				}
 			}
 		}
 	},
@@ -624,6 +1335,29 @@
 					"https://mc4db.merlindumesnil.net/bundles/cards/promo-FR/core/01019a.webp",
 					"https://wololo.net/wc/images/alt_art/FR/01019a_merlin_promo.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.75
+				},
+				"icons": {
+					"thwart": [
+						5.4,
+						71.3
+					],
+					"attack": [
+						5.4,
+						101.9
+					],
+					"defense": [
+						5.4,
+						131.2
+					],
+					"heart": [
+						5.4,
+						163.9
+					]
+				}
 			}
 		},
 		"Band of Sirens": {
@@ -631,6 +1365,29 @@
 				"en": [
 					"https://wololo.net/wc/images/alt_art/EN/01019a_band_of_sirens.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.73
+				},
+				"icons": {
+					"thwart": [
+						9.1,
+						72.5
+					],
+					"attack": [
+						14.1,
+						98.3
+					],
+					"defense": [
+						9.1,
+						130.6
+					],
+					"heart": [
+						9.1,
+						162.4
+					]
+				}
 			}
 		},
 		"Promo Art": {
@@ -648,6 +1405,21 @@
 					"https://play.narwhalchampions.com/hd/01019b_cb",
 					"https://wololo.net/wc/images/alt_art/EN/01019b_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.75
+				},
+				"icons": {
+					"recover": [
+						6.8,
+						71.3
+					],
+					"heart": [
+						6.8,
+						160.8
+					]
+				}
 			}
 		},
 		"Merlin Promo": {
@@ -656,6 +1428,21 @@
 					"https://mc4db.merlindumesnil.net/bundles/cards/promo-FR/core/01019b.webp",
 					"https://wololo.net/wc/images/alt_art/FR/01019b_merlin_promo.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.77
+				},
+				"icons": {
+					"recover": [
+						5.4,
+						70.6
+					],
+					"heart": [
+						5.4,
+						162.5
+					]
+				}
 			}
 		},
 		"Band of Sirens": {
@@ -663,6 +1450,21 @@
 				"en": [
 					"https://wololo.net/wc/images/alt_art/EN/01019b_band_of_sirens.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.54
+				},
+				"icons": {
+					"recover": [
+						18.4,
+						76.8
+					],
+					"heart": [
+						18.4,
+						141.2
+					]
+				}
 			}
 		},
 		"Promo Art": {
@@ -680,6 +1482,29 @@
 					"https://play.narwhalchampions.com/hd/01029a_cb",
 					"https://wololo.net/wc/images/alt_art/EN/01029a_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.75
+				},
+				"icons": {
+					"thwart": [
+						5.4,
+						71.3
+					],
+					"attack": [
+						5.4,
+						101.3
+					],
+					"defense": [
+						5.4,
+						131.2
+					],
+					"heart": [
+						5.4,
+						163.9
+					]
+				}
 			}
 		},
 		"MC4DB Promo": {
@@ -696,6 +1521,29 @@
 					"https://mc4db.merlindumesnil.net/bundles/cards/promo-FR/core/01029a.webp",
 					"https://wololo.net/wc/images/alt_art/FR/01029a_merlin_promo.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.75
+				},
+				"icons": {
+					"thwart": [
+						5.4,
+						71.3
+					],
+					"attack": [
+						5.4,
+						101.3
+					],
+					"defense": [
+						5.4,
+						130.9
+					],
+					"heart": [
+						5.4,
+						163.6
+					]
+				}
 			}
 		},
 		"Band of Sirens": {
@@ -703,6 +1551,29 @@
 				"en": [
 					"https://wololo.net/wc/images/alt_art/EN/01029a_band_of_sirens.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.73
+				},
+				"icons": {
+					"thwart": [
+						11.1,
+						72.2
+					],
+					"attack": [
+						8.5,
+						99.3
+					],
+					"defense": [
+						9.1,
+						130.6
+					],
+					"heart": [
+						9.1,
+						162.4
+					]
+				}
 			}
 		},
 		"Promo Art": {
@@ -710,6 +1581,29 @@
 				"en": [
 					"https://wololo.net/wc/images/alt_art/EN/01029a_promo_art.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.79
+				},
+				"icons": {
+					"thwart": [
+						6.7,
+						67.4
+					],
+					"attack": [
+						6.7,
+						99.9
+					],
+					"defense": [
+						6.7,
+						130.1
+					],
+					"heart": [
+						6.7,
+						164.5
+					]
+				}
 			}
 		}
 	},
@@ -728,6 +1622,21 @@
 					"https://mc4db.merlindumesnil.net/bundles/cards/promo-FR/core/01029b.webp",
 					"https://wololo.net/wc/images/alt_art/FR/01029b_merlin_promo.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.73
+				},
+				"icons": {
+					"recover": [
+						6.1,
+						72.3
+					],
+					"heart": [
+						6.1,
+						159.4
+					]
+				}
 			}
 		},
 		"Band of Sirens": {
@@ -735,6 +1644,21 @@
 				"en": [
 					"https://wololo.net/wc/images/alt_art/EN/01029b_band_of_sirens.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.86
+				},
+				"icons": {
+					"recover": [
+						17.0,
+						74.6
+					],
+					"heart": [
+						17.0,
+						177.2
+					]
+				}
 			}
 		},
 		"Promo Art": {
@@ -752,6 +1676,29 @@
 					"https://play.narwhalchampions.com/hd/01040a_cb",
 					"https://wololo.net/wc/images/alt_art/EN/01040a_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.75
+				},
+				"icons": {
+					"thwart": [
+						5.4,
+						71.3
+					],
+					"attack": [
+						5.4,
+						101.3
+					],
+					"defense": [
+						5.4,
+						131.2
+					],
+					"heart": [
+						5.4,
+						163.9
+					]
+				}
 			}
 		},
 		"Merlin Promo": {
@@ -760,6 +1707,29 @@
 					"https://mc4db.merlindumesnil.net/bundles/cards/promo-FR/core/01040a.webp",
 					"https://wololo.net/wc/images/alt_art/FR/01040a_merlin_promo.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.75
+				},
+				"icons": {
+					"thwart": [
+						5.4,
+						71.3
+					],
+					"attack": [
+						2.4,
+						99.0
+					],
+					"defense": [
+						5.4,
+						131.2
+					],
+					"heart": [
+						5.4,
+						163.9
+					]
+				}
 			}
 		},
 		"Band of Sirens": {
@@ -767,6 +1737,29 @@
 				"en": [
 					"https://wololo.net/wc/images/alt_art/EN/01040a_band_of_sirens.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.71
+				},
+				"icons": {
+					"thwart": [
+						9.2,
+						73.6
+					],
+					"attack": [
+						9.5,
+						102.6
+					],
+					"defense": [
+						13.2,
+						130.0
+					],
+					"heart": [
+						13.2,
+						160.9
+					]
+				}
 			}
 		},
 		"Promo Art": {
@@ -774,6 +1767,29 @@
 				"en": [
 					"https://wololo.net/wc/images/alt_art/EN/01040a_promo_art.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.68
+				},
+				"icons": {
+					"thwart": [
+						13.4,
+						78.5
+					],
+					"attack": [
+						8.1,
+						102.3
+					],
+					"defense": [
+						8.1,
+						132.9
+					],
+					"heart": [
+						8.1,
+						162.5
+					]
+				}
 			}
 		}
 	},
@@ -792,6 +1808,21 @@
 					"https://mc4db.merlindumesnil.net/bundles/cards/promo-FR/core/01040b.webp",
 					"https://wololo.net/wc/images/alt_art/FR/01040b_merlin_promo.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.76
+				},
+				"icons": {
+					"recover": [
+						5.6,
+						71.1
+					],
+					"heart": [
+						5.6,
+						161.8
+					]
+				}
 			}
 		},
 		"Band of Sirens": {
@@ -799,6 +1830,21 @@
 				"en": [
 					"https://wololo.net/wc/images/alt_art/EN/01040b_band_of_sirens.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.75
+				},
+				"icons": {
+					"recover": [
+						8.8,
+						72.2
+					],
+					"heart": [
+						8.8,
+						161.7
+					]
+				}
 			}
 		},
 		"Promo Art": {
@@ -826,6 +1872,21 @@
 					"https://play.narwhalchampions.com/hd/56001b_cb",
 					"https://wololo.net/wc/images/alt_art/EN/56001b_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.72
+				},
+				"icons": {
+					"recover": [
+						7.3,
+						72.5
+					],
+					"heart": [
+						7.3,
+						158.4
+					]
+				}
 			}
 		}
 	},
@@ -846,6 +1907,21 @@
 					"https://play.narwhalchampions.com/hd/56029b_cb",
 					"https://wololo.net/wc/images/alt_art/EN/56029b_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.76
+				},
+				"icons": {
+					"recover": [
+						6.6,
+						70.8
+					],
+					"heart": [
+						6.6,
+						161.5
+					]
+				}
 			}
 		}
 	},
@@ -864,6 +1940,29 @@
 					"https://mc4db.merlindumesnil.net/bundles/cards/promo-FR/cyclops/33001a.webp",
 					"https://wololo.net/wc/images/alt_art/FR/33001a_merlin_promo.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.75
+				},
+				"icons": {
+					"thwart": [
+						5.4,
+						71.3
+					],
+					"attack": [
+						5.4,
+						101.3
+					],
+					"defense": [
+						5.4,
+						131.2
+					],
+					"heart": [
+						5.4,
+						163.9
+					]
+				}
 			}
 		},
 		"Band of Sirens": {
@@ -871,6 +1970,29 @@
 				"en": [
 					"https://wololo.net/wc/images/alt_art/EN/33001a_band_of_sirens.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.77
+				},
+				"icons": {
+					"thwart": [
+						13.0,
+						69.5
+					],
+					"attack": [
+						8.4,
+						100.5
+					],
+					"defense": [
+						8.4,
+						130.8
+					],
+					"heart": [
+						8.4,
+						164.3
+					]
+				}
 			}
 		},
 		"Promo Art": {
@@ -895,6 +2017,21 @@
 					"https://play.narwhalchampions.com/hd/33001b_cb",
 					"https://wololo.net/wc/images/alt_art/EN/33001b_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.7
+				},
+				"icons": {
+					"recover": [
+						7.7,
+						76.0
+					],
+					"heart": [
+						7.7,
+						159.5
+					]
+				}
 			}
 		},
 		"Merlin Promo": {
@@ -903,6 +2040,21 @@
 					"https://mc4db.merlindumesnil.net/bundles/cards/promo-FR/cyclops/33001b.webp",
 					"https://wololo.net/wc/images/alt_art/FR/33001b_merlin_promo.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.73
+				},
+				"icons": {
+					"recover": [
+						6.1,
+						72.3
+					],
+					"heart": [
+						6.1,
+						159.4
+					]
+				}
 			}
 		},
 		"Band of Sirens": {
@@ -910,6 +2062,21 @@
 				"en": [
 					"https://wololo.net/wc/images/alt_art/EN/33001b_band_of_sirens.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.62
+				},
+				"icons": {
+					"recover": [
+						15.9,
+						29.9
+					],
+					"heart": [
+						15.9,
+						103.9
+					]
+				}
 			}
 		},
 		"Promo Art": {
@@ -924,6 +2091,21 @@
 				"en": [
 					"https://wololo.net/wc/images/alt_art/EN/33001b_promo_art_2.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.8
+				},
+				"icons": {
+					"recover": [
+						6.5,
+						67.2
+					],
+					"heart": [
+						6.5,
+						162.7
+					]
+				}
 			}
 		}
 	},
@@ -934,6 +2116,29 @@
 					"https://play.narwhalchampions.com/hd/44001a_cb",
 					"https://wololo.net/wc/images/alt_art/EN/44001a_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.75
+				},
+				"icons": {
+					"thwart": [
+						5.4,
+						71.3
+					],
+					"attack": [
+						12.8,
+						96.4
+					],
+					"defense": [
+						5.4,
+						131.2
+					],
+					"heart": [
+						5.4,
+						163.9
+					]
+				}
 			}
 		},
 		"MC4DB Promo": {
@@ -974,6 +2179,21 @@
 					"https://play.narwhalchampions.com/hd/44001b_cb",
 					"https://wololo.net/wc/images/alt_art/EN/44001b_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.74
+				},
+				"icons": {
+					"recover": [
+						6.3,
+						71.2
+					],
+					"heart": [
+						6.3,
+						159.5
+					]
+				}
 			}
 		},
 		"Merlin Promo": {
@@ -982,6 +2202,21 @@
 					"https://mc4db.merlindumesnil.net/bundles/cards/promo-FR/deadpool/44001b.webp",
 					"https://wololo.net/wc/images/alt_art/FR/44001b_merlin_promo.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.77
+				},
+				"icons": {
+					"recover": [
+						5.4,
+						70.6
+					],
+					"heart": [
+						5.4,
+						162.5
+					]
+				}
 			}
 		},
 		"Promo Art": {
@@ -1006,6 +2241,29 @@
 					"https://play.narwhalchampions.com/hd/19001a_cb",
 					"https://wololo.net/wc/images/alt_art/EN/19001a_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.75
+				},
+				"icons": {
+					"thwart": [
+						5.4,
+						71.3
+					],
+					"attack": [
+						5.4,
+						101.3
+					],
+					"defense": [
+						5.1,
+						131.2
+					],
+					"heart": [
+						5.1,
+						163.9
+					]
+				}
 			}
 		},
 		"Merlin Promo": {
@@ -1014,6 +2272,29 @@
 					"https://mc4db.merlindumesnil.net/bundles/cards/promo-FR/drax/19001a.webp",
 					"https://wololo.net/wc/images/alt_art/FR/19001a_merlin_promo.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.68
+				},
+				"icons": {
+					"thwart": [
+						6.7,
+						72.6
+					],
+					"attack": [
+						6.7,
+						102.6
+					],
+					"defense": [
+						13.1,
+						127.0
+					],
+					"heart": [
+						13.1,
+						156.6
+					]
+				}
 			}
 		}
 	},
@@ -1024,6 +2305,21 @@
 					"https://play.narwhalchampions.com/hd/19001b_cb",
 					"https://wololo.net/wc/images/alt_art/EN/19001b_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.76
+				},
+				"icons": {
+					"recover": [
+						6.6,
+						70.8
+					],
+					"heart": [
+						6.6,
+						161.5
+					]
+				}
 			}
 		},
 		"Merlin Promo": {
@@ -1032,6 +2328,21 @@
 					"https://mc4db.merlindumesnil.net/bundles/cards/promo-FR/drax/19001b.webp",
 					"https://wololo.net/wc/images/alt_art/FR/19001b_merlin_promo.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.77
+				},
+				"icons": {
+					"recover": [
+						5.4,
+						70.6
+					],
+					"heart": [
+						5.4,
+						162.5
+					]
+				}
 			}
 		}
 	},
@@ -1050,6 +2361,29 @@
 					"https://mc4db.merlindumesnil.net/bundles/cards/promo-FR/drs/09001a.webp",
 					"https://wololo.net/wc/images/alt_art/FR/09001a_merlin_promo.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.75
+				},
+				"icons": {
+					"thwart": [
+						5.4,
+						71.3
+					],
+					"attack": [
+						5.4,
+						99.6
+					],
+					"defense": [
+						5.4,
+						131.2
+					],
+					"heart": [
+						5.4,
+						163.9
+					]
+				}
 			}
 		},
 		"Promo Art": {
@@ -1075,6 +2409,21 @@
 					"https://mc4db.merlindumesnil.net/bundles/cards/promo-FR/drs/09001b.webp",
 					"https://wololo.net/wc/images/alt_art/FR/09001b_merlin_promo.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.73
+				},
+				"icons": {
+					"recover": [
+						6.1,
+						72.3
+					],
+					"heart": [
+						6.1,
+						159.4
+					]
+				}
 			}
 		},
 		"Promo Art": {
@@ -1092,6 +2441,29 @@
 					"https://play.narwhalchampions.com/hd/53001a_cb",
 					"https://wololo.net/wc/images/alt_art/EN/53001a_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.75
+				},
+				"icons": {
+					"thwart": [
+						5.4,
+						71.3
+					],
+					"attack": [
+						10.1,
+						97.0
+					],
+					"defense": [
+						4.4,
+						131.2
+					],
+					"heart": [
+						4.4,
+						163.9
+					]
+				}
 			}
 		}
 	},
@@ -1102,6 +2474,21 @@
 					"https://play.narwhalchampions.com/hd/53001b_cb",
 					"https://wololo.net/wc/images/alt_art/EN/53001b_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.72
+				},
+				"icons": {
+					"recover": [
+						7.3,
+						72.5
+					],
+					"heart": [
+						7.3,
+						158.4
+					]
+				}
 			}
 		}
 	},
@@ -1122,6 +2509,21 @@
 					"https://play.narwhalchampions.com/hd/60001b_cb",
 					"https://wololo.net/wc/images/alt_art/EN/60001b_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.73
+				},
+				"icons": {
+					"recover": [
+						6.8,
+						72.3
+					],
+					"heart": [
+						6.8,
+						159.4
+					]
+				}
 			}
 		}
 	},
@@ -1160,6 +2562,29 @@
 					"https://mc4db.merlindumesnil.net/bundles/cards/promo-FR/gam/18001a.webp",
 					"https://wololo.net/wc/images/alt_art/FR/18001a_merlin_promo.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 1.02
+				},
+				"icons": {
+					"thwart": [
+						0.3,
+						66.2
+					],
+					"attack": [
+						0.3,
+						96.1
+					],
+					"defense": [
+						4.6,
+						147.9
+					],
+					"heart": [
+						4.6,
+						192.3
+					]
+				}
 			}
 		}
 	},
@@ -1170,6 +2595,21 @@
 					"https://play.narwhalchampions.com/hd/18001b_cb",
 					"https://wololo.net/wc/images/alt_art/EN/18001b_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.73
+				},
+				"icons": {
+					"recover": [
+						6.8,
+						72.3
+					],
+					"heart": [
+						6.8,
+						159.4
+					]
+				}
 			}
 		},
 		"Merlin Promo": {
@@ -1178,6 +2618,21 @@
 					"https://mc4db.merlindumesnil.net/bundles/cards/promo-FR/gam/18001b.webp",
 					"https://wololo.net/wc/images/alt_art/FR/18001b_merlin_promo.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.73
+				},
+				"icons": {
+					"recover": [
+						6.1,
+						72.3
+					],
+					"heart": [
+						6.1,
+						159.4
+					]
+				}
 			}
 		}
 	},
@@ -1188,6 +2643,29 @@
 					"https://play.narwhalchampions.com/hd/37001a_cb",
 					"https://wololo.net/wc/images/alt_art/EN/37001a_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.76
+				},
+				"icons": {
+					"thwart": [
+						8.9,
+						71.1
+					],
+					"attack": [
+						5.2,
+						101.1
+					],
+					"defense": [
+						5.2,
+						132.0
+					],
+					"heart": [
+						5.2,
+						165.1
+					]
+				}
 			}
 		},
 		"Merlin Promo": {
@@ -1203,6 +2681,29 @@
 				"en": [
 					"https://wololo.net/wc/images/alt_art/EN/37001a_promo_art.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.76
+				},
+				"icons": {
+					"thwart": [
+						7.9,
+						67.4
+					],
+					"attack": [
+						12.2,
+						91.4
+					],
+					"defense": [
+						7.6,
+						128.4
+					],
+					"heart": [
+						7.6,
+						161.5
+					]
+				}
 			}
 		},
 		"Promo Art 2": {
@@ -1210,6 +2711,29 @@
 				"en": [
 					"https://wololo.net/wc/images/alt_art/EN/37001a_promo_art_2.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.77
+				},
+				"icons": {
+					"thwart": [
+						4.4,
+						66.7
+					],
+					"attack": [
+						1.7,
+						99.0
+					],
+					"defense": [
+						4.7,
+						128.2
+					],
+					"heart": [
+						4.7,
+						161.7
+					]
+				}
 			}
 		}
 	},
@@ -1228,6 +2752,21 @@
 					"https://mc4db.merlindumesnil.net/bundles/cards/promo-FR/gambit/37001b.webp",
 					"https://wololo.net/wc/images/alt_art/FR/37001b_merlin_promo.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.87
+				},
+				"icons": {
+					"recover": [
+						1.1,
+						71.3
+					],
+					"heart": [
+						1.1,
+						175.1
+					]
+				}
 			}
 		},
 		"Promo Art": {
@@ -1235,6 +2774,21 @@
 				"en": [
 					"https://wololo.net/wc/images/alt_art/EN/37001b_promo_art.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.81
+				},
+				"icons": {
+					"recover": [
+						3.3,
+						66.7
+					],
+					"heart": [
+						3.3,
+						163.4
+					]
+				}
 			}
 		},
 		"Promo Art 2": {
@@ -1242,6 +2796,21 @@
 				"en": [
 					"https://wololo.net/wc/images/alt_art/EN/37001b_promo_art_2.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.8
+				},
+				"icons": {
+					"recover": [
+						6.5,
+						67.2
+					],
+					"heart": [
+						6.5,
+						162.7
+					]
+				}
 			}
 		}
 	},
@@ -1252,6 +2821,29 @@
 					"https://play.narwhalchampions.com/hd/16001a_cb",
 					"https://wololo.net/wc/images/alt_art/EN/16001a_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.76
+				},
+				"icons": {
+					"thwart": [
+						5.2,
+						71.1
+					],
+					"attack": [
+						5.2,
+						101.1
+					],
+					"defense": [
+						5.9,
+						131.7
+					],
+					"heart": [
+						5.9,
+						164.8
+					]
+				}
 			}
 		},
 		"Merlin Promo": {
@@ -1260,6 +2852,29 @@
 					"https://mc4db.merlindumesnil.net/bundles/cards/promo-FR/gmw/16001a.webp",
 					"https://wololo.net/wc/images/alt_art/FR/16001a_merlin_promo.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.75
+				},
+				"icons": {
+					"thwart": [
+						5.4,
+						71.3
+					],
+					"attack": [
+						5.4,
+						101.3
+					],
+					"defense": [
+						5.4,
+						131.5
+					],
+					"heart": [
+						5.4,
+						164.2
+					]
+				}
 			}
 		}
 	},
@@ -1270,6 +2885,21 @@
 					"https://play.narwhalchampions.com/hd/16001b_cb",
 					"https://wololo.net/wc/images/alt_art/EN/16001b_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.76
+				},
+				"icons": {
+					"recover": [
+						6.6,
+						70.8
+					],
+					"heart": [
+						6.6,
+						161.5
+					]
+				}
 			}
 		},
 		"Merlin Promo": {
@@ -1278,6 +2908,21 @@
 					"https://mc4db.merlindumesnil.net/bundles/cards/promo-FR/gmw/16001b.webp",
 					"https://wololo.net/wc/images/alt_art/FR/16001b_merlin_promo.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.76
+				},
+				"icons": {
+					"recover": [
+						5.6,
+						71.1
+					],
+					"heart": [
+						5.6,
+						161.8
+					]
+				}
 			}
 		}
 	},
@@ -1296,6 +2941,29 @@
 					"https://mc4db.merlindumesnil.net/bundles/cards/promo-FR/gmw/16029a.webp",
 					"https://wololo.net/wc/images/alt_art/FR/16029a_merlin_promo.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.75
+				},
+				"icons": {
+					"thwart": [
+						5.4,
+						71.3
+					],
+					"attack": [
+						5.4,
+						101.3
+					],
+					"defense": [
+						5.4,
+						131.2
+					],
+					"heart": [
+						5.4,
+						163.9
+					]
+				}
 			}
 		}
 	},
@@ -1314,6 +2982,21 @@
 					"https://mc4db.merlindumesnil.net/bundles/cards/promo-FR/gmw/16029b.webp",
 					"https://wololo.net/wc/images/alt_art/FR/16029b_merlin_promo.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.73
+				},
+				"icons": {
+					"recover": [
+						6.1,
+						72.3
+					],
+					"heart": [
+						6.1,
+						159.4
+					]
+				}
 			}
 		}
 	},
@@ -1324,6 +3007,29 @@
 					"https://play.narwhalchampions.com/hd/59001a_cb",
 					"https://wololo.net/wc/images/alt_art/EN/59001a_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.75
+				},
+				"icons": {
+					"thwart": [
+						5.4,
+						71.3
+					],
+					"attack": [
+						3.1,
+						96.0
+					],
+					"defense": [
+						5.4,
+						130.9
+					],
+					"heart": [
+						5.4,
+						163.6
+					]
+				}
 			}
 		}
 	},
@@ -1344,6 +3050,29 @@
 					"https://play.narwhalchampions.com/hd/10001a_cb",
 					"https://wololo.net/wc/images/alt_art/EN/10001a_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.77
+				},
+				"icons": {
+					"thwart": [
+						19.0,
+						76.5
+					],
+					"attack": [
+						9.4,
+						108.0
+					],
+					"defense": [
+						5.7,
+						138.0
+					],
+					"heart": [
+						5.7,
+						171.5
+					]
+				}
 			}
 		},
 		"Merlin Promo": {
@@ -1377,6 +3106,21 @@
 					"https://mc4db.merlindumesnil.net/bundles/cards/promo-FR/hlk/10001b.webp",
 					"https://wololo.net/wc/images/alt_art/FR/10001b_merlin_promo.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.76
+				},
+				"icons": {
+					"recover": [
+						5.6,
+						71.1
+					],
+					"heart": [
+						5.6,
+						161.8
+					]
+				}
 			}
 		},
 		"Promo Art": {
@@ -1394,6 +3138,29 @@
 					"https://play.narwhalchampions.com/hd/46001a_cb",
 					"https://wololo.net/wc/images/alt_art/EN/46001a_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.75
+				},
+				"icons": {
+					"thwart": [
+						5.4,
+						71.3
+					],
+					"attack": [
+						5.4,
+						101.3
+					],
+					"defense": [
+						0.1,
+						131.2
+					],
+					"heart": [
+						0.1,
+						163.9
+					]
+				}
 			}
 		},
 		"Merlin Promo": {
@@ -1420,6 +3187,21 @@
 					"https://mc4db.merlindumesnil.net/bundles/cards/promo-FR/iceman/46001b.webp",
 					"https://wololo.net/wc/images/alt_art/FR/46001b_merlin_promo.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.77
+				},
+				"icons": {
+					"recover": [
+						5.4,
+						70.6
+					],
+					"heart": [
+						5.4,
+						162.5
+					]
+				}
 			}
 		}
 	},
@@ -1438,6 +3220,29 @@
 					"https://mc4db.merlindumesnil.net/bundles/cards/promo-FR/ironheart/29001a.webp",
 					"https://wololo.net/wc/images/alt_art/FR/29001a_merlin_promo.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.75
+				},
+				"icons": {
+					"thwart": [
+						5.4,
+						71.3
+					],
+					"attack": [
+						4.4,
+						100.3
+					],
+					"defense": [
+						5.4,
+						131.5
+					],
+					"heart": [
+						5.4,
+						164.2
+					]
+				}
 			}
 		}
 	},
@@ -1448,6 +3253,21 @@
 					"https://play.narwhalchampions.com/hd/29001b_cb",
 					"https://wololo.net/wc/images/alt_art/EN/29001b_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.72
+				},
+				"icons": {
+					"recover": [
+						7.3,
+						72.5
+					],
+					"heart": [
+						7.3,
+						158.4
+					]
+				}
 			}
 		},
 		"Merlin Promo": {
@@ -1456,6 +3276,21 @@
 					"https://mc4db.merlindumesnil.net/bundles/cards/promo-FR/ironheart/29001b.webp",
 					"https://wololo.net/wc/images/alt_art/FR/29001b_merlin_promo.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.73
+				},
+				"icons": {
+					"recover": [
+						6.1,
+						72.3
+					],
+					"heart": [
+						6.1,
+						159.4
+					]
+				}
 			}
 		}
 	},
@@ -1484,6 +3319,21 @@
 					"https://play.narwhalchampions.com/hd/29002b_cb",
 					"https://wololo.net/wc/images/alt_art/EN/29002b_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.72
+				},
+				"icons": {
+					"recover": [
+						7.3,
+						72.5
+					],
+					"heart": [
+						7.3,
+						158.4
+					]
+				}
 			}
 		},
 		"Merlin Promo": {
@@ -1492,6 +3342,21 @@
 					"https://mc4db.merlindumesnil.net/bundles/cards/promo-FR/ironheart/29002b.webp",
 					"https://wololo.net/wc/images/alt_art/FR/29002b_merlin_promo.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.73
+				},
+				"icons": {
+					"recover": [
+						6.1,
+						72.3
+					],
+					"heart": [
+						6.1,
+						159.4
+					]
+				}
 			}
 		}
 	},
@@ -1520,6 +3385,21 @@
 					"https://play.narwhalchampions.com/hd/29003b_cb",
 					"https://wololo.net/wc/images/alt_art/EN/29003b_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.72
+				},
+				"icons": {
+					"recover": [
+						7.3,
+						72.5
+					],
+					"heart": [
+						7.3,
+						158.4
+					]
+				}
 			}
 		},
 		"Merlin Promo": {
@@ -1528,6 +3408,21 @@
 					"https://mc4db.merlindumesnil.net/bundles/cards/promo-FR/ironheart/29003b.webp",
 					"https://wololo.net/wc/images/alt_art/FR/29003b_merlin_promo.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.73
+				},
+				"icons": {
+					"recover": [
+						6.1,
+						72.3
+					],
+					"heart": [
+						6.1,
+						159.4
+					]
+				}
 			}
 		}
 	},
@@ -1538,6 +3433,29 @@
 					"https://play.narwhalchampions.com/hd/61001a_cb",
 					"https://wololo.net/wc/images/alt_art/EN/61001a_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.75
+				},
+				"icons": {
+					"thwart": [
+						7.1,
+						71.0
+					],
+					"attack": [
+						5.4,
+						102.6
+					],
+					"defense": [
+						5.4,
+						131.2
+					],
+					"heart": [
+						5.4,
+						163.9
+					]
+				}
 			}
 		}
 	},
@@ -1548,6 +3466,21 @@
 					"https://play.narwhalchampions.com/hd/61001b_cb",
 					"https://wololo.net/wc/images/alt_art/EN/61001b_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.76
+				},
+				"icons": {
+					"recover": [
+						6.6,
+						70.8
+					],
+					"heart": [
+						6.6,
+						161.5
+					]
+				}
 			}
 		}
 	},
@@ -1558,6 +3491,29 @@
 					"https://play.narwhalchampions.com/hd/47001a_cb",
 					"https://wololo.net/wc/images/alt_art/EN/47001a_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.75
+				},
+				"icons": {
+					"thwart": [
+						5.4,
+						71.6
+					],
+					"attack": [
+						5.4,
+						101.3
+					],
+					"defense": [
+						5.4,
+						131.2
+					],
+					"heart": [
+						5.4,
+						163.9
+					]
+				}
 			}
 		},
 		"Band of Sirens": {
@@ -1565,6 +3521,29 @@
 				"en": [
 					"https://wololo.net/wc/images/alt_art/EN/47001a_band_of_sirens.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.73
+				},
+				"icons": {
+					"thwart": [
+						7.5,
+						72.5
+					],
+					"attack": [
+						13.8,
+						98.3
+					],
+					"defense": [
+						9.1,
+						130.6
+					],
+					"heart": [
+						9.1,
+						162.4
+					]
+				}
 			}
 		}
 	},
@@ -1582,6 +3561,21 @@
 				"en": [
 					"https://wololo.net/wc/images/alt_art/EN/47001b_band_of_sirens.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.69
+				},
+				"icons": {
+					"recover": [
+						16.6,
+						30.9
+					],
+					"heart": [
+						16.6,
+						113.2
+					]
+				}
 			}
 		}
 	},
@@ -1602,6 +3596,21 @@
 					"https://play.narwhalchampions.com/hd/62001b_cb",
 					"https://wololo.net/wc/images/alt_art/EN/62001b_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.78
+				},
+				"icons": {
+					"recover": [
+						5.5,
+						70.4
+					],
+					"heart": [
+						5.5,
+						163.5
+					]
+				}
 			}
 		}
 	},
@@ -1620,6 +3629,29 @@
 					"https://mc4db.merlindumesnil.net/bundles/cards/promo-FR/magneto/49001a.webp",
 					"https://wololo.net/wc/images/alt_art/FR/49001a_merlin_promo.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.71
+				},
+				"icons": {
+					"thwart": [
+						2.2,
+						75.6
+					],
+					"attack": [
+						6.2,
+						102.0
+					],
+					"defense": [
+						6.2,
+						132.0
+					],
+					"heart": [
+						6.2,
+						162.9
+					]
+				}
 			}
 		}
 	},
@@ -1638,6 +3670,21 @@
 					"https://mc4db.merlindumesnil.net/bundles/cards/promo-FR/magneto/49001b.webp",
 					"https://wololo.net/wc/images/alt_art/FR/49001b_merlin_promo.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.73
+				},
+				"icons": {
+					"recover": [
+						6.1,
+						72.3
+					],
+					"heart": [
+						6.1,
+						159.4
+					]
+				}
 			}
 		}
 	},
@@ -1648,6 +3695,29 @@
 					"https://play.narwhalchampions.com/hd/05001a_cb",
 					"https://wololo.net/wc/images/alt_art/EN/05001a_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.79
+				},
+				"icons": {
+					"thwart": [
+						5.0,
+						67.3
+					],
+					"attack": [
+						4.7,
+						97.2
+					],
+					"defense": [
+						4.7,
+						130.5
+					],
+					"heart": [
+						4.7,
+						164.9
+					]
+				}
 			}
 		},
 		"Merlin Promo": {
@@ -1656,6 +3726,29 @@
 					"https://mc4db.merlindumesnil.net/bundles/cards/promo-FR/msm/05001a.webp",
 					"https://wololo.net/wc/images/alt_art/FR/05001a_merlin_promo.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.75
+				},
+				"icons": {
+					"thwart": [
+						5.4,
+						71.3
+					],
+					"attack": [
+						5.4,
+						101.3
+					],
+					"defense": [
+						5.4,
+						130.9
+					],
+					"heart": [
+						5.4,
+						163.6
+					]
+				}
 			}
 		},
 		"Promo Art": {
@@ -1673,6 +3766,21 @@
 					"https://play.narwhalchampions.com/hd/05001b_cb",
 					"https://wololo.net/wc/images/alt_art/EN/05001b_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.76
+				},
+				"icons": {
+					"recover": [
+						6.6,
+						70.8
+					],
+					"heart": [
+						6.6,
+						161.5
+					]
+				}
 			}
 		},
 		"Merlin Promo": {
@@ -1681,6 +3789,21 @@
 					"https://mc4db.merlindumesnil.net/bundles/cards/promo-FR/msm/05001b.webp",
 					"https://wololo.net/wc/images/alt_art/FR/05001b_merlin_promo.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.77
+				},
+				"icons": {
+					"recover": [
+						5.4,
+						70.6
+					],
+					"heart": [
+						5.4,
+						162.5
+					]
+				}
 			}
 		},
 		"Promo Art": {
@@ -1698,6 +3821,29 @@
 					"https://play.narwhalchampions.com/hd/21001a_cb",
 					"https://wololo.net/wc/images/alt_art/EN/21001a_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.75
+				},
+				"icons": {
+					"thwart": [
+						5.4,
+						71.3
+					],
+					"attack": [
+						5.4,
+						101.3
+					],
+					"defense": [
+						5.4,
+						131.2
+					],
+					"heart": [
+						5.4,
+						163.9
+					]
+				}
 			}
 		}
 	},
@@ -1726,6 +3872,29 @@
 					"https://mc4db.merlindumesnil.net/bundles/cards/promo-FR/mut_gen/32001a.webp",
 					"https://wololo.net/wc/images/alt_art/FR/32001a_merlin_promo.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.75
+				},
+				"icons": {
+					"thwart": [
+						5.4,
+						71.3
+					],
+					"attack": [
+						11.8,
+						97.4
+					],
+					"defense": [
+						5.4,
+						130.9
+					],
+					"heart": [
+						5.4,
+						163.6
+					]
+				}
 			}
 		},
 		"Promo Art": {
@@ -1733,6 +3902,29 @@
 				"en": [
 					"https://wololo.net/wc/images/alt_art/EN/32001a_promo_art.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.77
+				},
+				"icons": {
+					"thwart": [
+						7.0,
+						66.4
+					],
+					"attack": [
+						11.0,
+						97.0
+					],
+					"defense": [
+						7.0,
+						127.9
+					],
+					"heart": [
+						7.0,
+						161.4
+					]
+				}
 			}
 		},
 		"Promo Art 2": {
@@ -1740,6 +3932,29 @@
 				"en": [
 					"https://wololo.net/wc/images/alt_art/EN/32001a_promo_art_2.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.77
+				},
+				"icons": {
+					"thwart": [
+						5.7,
+						66.7
+					],
+					"attack": [
+						5.4,
+						97.4
+					],
+					"defense": [
+						5.4,
+						127.9
+					],
+					"heart": [
+						5.4,
+						161.4
+					]
+				}
 			}
 		}
 	},
@@ -1772,6 +3987,21 @@
 				"en": [
 					"https://wololo.net/wc/images/alt_art/EN/32001b_promo_art_2.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.81
+				},
+				"icons": {
+					"recover": [
+						5.3,
+						66.1
+					],
+					"heart": [
+						5.3,
+						162.8
+					]
+				}
 			}
 		}
 	},
@@ -1782,6 +4012,29 @@
 					"https://play.narwhalchampions.com/hd/32030a_cb",
 					"https://wololo.net/wc/images/alt_art/EN/32030a_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.75
+				},
+				"icons": {
+					"thwart": [
+						5.4,
+						71.3
+					],
+					"attack": [
+						5.4,
+						101.3
+					],
+					"defense": [
+						5.4,
+						131.2
+					],
+					"heart": [
+						5.4,
+						163.9
+					]
+				}
 			}
 		},
 		"Merlin Promo": {
@@ -1790,6 +4043,29 @@
 					"https://mc4db.merlindumesnil.net/bundles/cards/promo-FR/mut_gen/32030a.webp",
 					"https://wololo.net/wc/images/alt_art/FR/32030a_merlin_promo.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.75
+				},
+				"icons": {
+					"thwart": [
+						5.8,
+						71.3
+					],
+					"attack": [
+						5.4,
+						101.3
+					],
+					"defense": [
+						5.4,
+						131.2
+					],
+					"heart": [
+						5.4,
+						163.9
+					]
+				}
 			}
 		},
 		"Promo Art": {
@@ -1797,6 +4073,29 @@
 				"en": [
 					"https://wololo.net/wc/images/alt_art/EN/32030a_promo_art.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.77
+				},
+				"icons": {
+					"thwart": [
+						7.7,
+						67.3
+					],
+					"attack": [
+						7.4,
+						98.1
+					],
+					"defense": [
+						7.7,
+						128.8
+					],
+					"heart": [
+						7.7,
+						162.3
+					]
+				}
 			}
 		},
 		"Promo Art 2": {
@@ -1804,6 +4103,29 @@
 				"en": [
 					"https://wololo.net/wc/images/alt_art/EN/32030a_promo_art_2.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.77
+				},
+				"icons": {
+					"thwart": [
+						4.4,
+						66.3
+					],
+					"attack": [
+						4.7,
+						97.4
+					],
+					"defense": [
+						4.4,
+						127.9
+					],
+					"heart": [
+						4.4,
+						161.4
+					]
+				}
 			}
 		}
 	},
@@ -1822,6 +4144,21 @@
 					"https://mc4db.merlindumesnil.net/bundles/cards/promo-FR/mut_gen/32030b.webp",
 					"https://wololo.net/wc/images/alt_art/FR/32030b_merlin_promo.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.73
+				},
+				"icons": {
+					"recover": [
+						6.1,
+						72.3
+					],
+					"heart": [
+						6.1,
+						159.4
+					]
+				}
 			}
 		},
 		"Promo Art": {
@@ -1836,6 +4173,21 @@
 				"en": [
 					"https://wololo.net/wc/images/alt_art/EN/32030b_promo_art_2.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 1.11
+				},
+				"icons": {
+					"recover": [
+						-3.8,
+						57.4
+					],
+					"heart": [
+						-3.8,
+						189.9
+					]
+				}
 			}
 		}
 	},
@@ -1854,6 +4206,29 @@
 					"https://mc4db.merlindumesnil.net/bundles/cards/promo-FR/ncrawler/48001a.webp",
 					"https://wololo.net/wc/images/alt_art/FR/48001a_merlin_promo.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.75
+				},
+				"icons": {
+					"thwart": [
+						5.4,
+						71.3
+					],
+					"attack": [
+						5.4,
+						101.3
+					],
+					"defense": [
+						5.4,
+						131.5
+					],
+					"heart": [
+						5.4,
+						164.2
+					]
+				}
 			}
 		}
 	},
@@ -1864,6 +4239,21 @@
 					"https://play.narwhalchampions.com/hd/48001b_cb",
 					"https://wololo.net/wc/images/alt_art/EN/48001b_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 1.02
+				},
+				"icons": {
+					"recover": [
+						-3.0,
+						63.2
+					],
+					"heart": [
+						-3.0,
+						184.9
+					]
+				}
 			}
 		},
 		"Merlin Promo": {
@@ -1872,6 +4262,21 @@
 					"https://mc4db.merlindumesnil.net/bundles/cards/promo-FR/ncrawler/48001b.webp",
 					"https://wololo.net/wc/images/alt_art/FR/48001b_merlin_promo.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.73
+				},
+				"icons": {
+					"recover": [
+						6.1,
+						72.3
+					],
+					"heart": [
+						6.1,
+						159.4
+					]
+				}
 			}
 		}
 	},
@@ -1882,6 +4287,29 @@
 					"https://play.narwhalchampions.com/hd/22001a_cb",
 					"https://wololo.net/wc/images/alt_art/EN/22001a_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.75
+				},
+				"icons": {
+					"thwart": [
+						5.4,
+						71.3
+					],
+					"attack": [
+						5.1,
+						101.3
+					],
+					"defense": [
+						5.4,
+						131.2
+					],
+					"heart": [
+						5.4,
+						163.9
+					]
+				}
 			}
 		}
 	},
@@ -1892,6 +4320,21 @@
 					"https://play.narwhalchampions.com/hd/22001b_cb",
 					"https://wololo.net/wc/images/alt_art/EN/22001b_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.72
+				},
+				"icons": {
+					"recover": [
+						7.3,
+						72.5
+					],
+					"heart": [
+						7.3,
+						158.4
+					]
+				}
 			}
 		}
 	},
@@ -1902,6 +4345,29 @@
 					"https://play.narwhalchampions.com/hd/40001a_cb",
 					"https://wololo.net/wc/images/alt_art/EN/40001a_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.75
+				},
+				"icons": {
+					"thwart": [
+						5.4,
+						71.3
+					],
+					"attack": [
+						5.4,
+						101.3
+					],
+					"defense": [
+						-0.6,
+						130.9
+					],
+					"heart": [
+						-0.6,
+						163.6
+					]
+				}
 			}
 		},
 		"Merlin Promo": {
@@ -1917,6 +4383,29 @@
 				"en": [
 					"https://wololo.net/wc/images/alt_art/EN/40001a_promo_art.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.77
+				},
+				"icons": {
+					"thwart": [
+						6.4,
+						65.6
+					],
+					"attack": [
+						6.0,
+						96.4
+					],
+					"defense": [
+						5.7,
+						126.9
+					],
+					"heart": [
+						5.7,
+						160.4
+					]
+				}
 			}
 		},
 		"Promo Art 2": {
@@ -1949,6 +4438,21 @@
 				"en": [
 					"https://wololo.net/wc/images/alt_art/EN/40001b_promo_art.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.81
+				},
+				"icons": {
+					"recover": [
+						4.6,
+						65.8
+					],
+					"heart": [
+						4.6,
+						162.5
+					]
+				}
 			}
 		},
 		"Promo Art 2": {
@@ -1956,6 +4460,21 @@
 				"en": [
 					"https://wololo.net/wc/images/alt_art/EN/40001b_promo_art_2.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.95
+				},
+				"icons": {
+					"recover": [
+						2.3,
+						60.5
+					],
+					"heart": [
+						2.3,
+						173.9
+					]
+				}
 			}
 		}
 	},
@@ -1966,6 +4485,29 @@
 					"https://play.narwhalchampions.com/hd/40037a_cb",
 					"https://wololo.net/wc/images/alt_art/EN/40037a_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.76
+				},
+				"icons": {
+					"thwart": [
+						5.2,
+						71.4
+					],
+					"attack": [
+						5.2,
+						101.1
+					],
+					"defense": [
+						5.2,
+						132.0
+					],
+					"heart": [
+						5.2,
+						165.1
+					]
+				}
 			}
 		},
 		"Merlin Promo": {
@@ -1981,6 +4523,29 @@
 				"en": [
 					"https://wololo.net/wc/images/alt_art/EN/40037a_promo_art.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.76
+				},
+				"icons": {
+					"thwart": [
+						6.6,
+						66.1
+					],
+					"attack": [
+						6.2,
+						96.6
+					],
+					"defense": [
+						6.6,
+						127.1
+					],
+					"heart": [
+						6.6,
+						160.2
+					]
+				}
 			}
 		},
 		"Promo Art 2": {
@@ -1998,6 +4563,21 @@
 					"https://play.narwhalchampions.com/hd/40037b_cb",
 					"https://wololo.net/wc/images/alt_art/EN/40037b_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.72
+				},
+				"icons": {
+					"recover": [
+						7.3,
+						72.5
+					],
+					"heart": [
+						7.3,
+						158.4
+					]
+				}
 			}
 		},
 		"Merlin Promo": {
@@ -2020,6 +4600,21 @@
 				"en": [
 					"https://wololo.net/wc/images/alt_art/EN/40037b_promo_art_2.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.81
+				},
+				"icons": {
+					"recover": [
+						3.9,
+						66.7
+					],
+					"heart": [
+						3.9,
+						163.4
+					]
+				}
 			}
 		}
 	},
@@ -2040,6 +4635,21 @@
 					"https://play.narwhalchampions.com/hd/28001b_cb",
 					"https://wololo.net/wc/images/alt_art/EN/28001b_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.72
+				},
+				"icons": {
+					"recover": [
+						7.3,
+						72.5
+					],
+					"heart": [
+						7.3,
+						158.4
+					]
+				}
 			}
 		}
 	},
@@ -2050,6 +4660,29 @@
 					"https://play.narwhalchampions.com/hd/34001a_cb",
 					"https://wololo.net/wc/images/alt_art/EN/34001a_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.73
+				},
+				"icons": {
+					"thwart": [
+						5.8,
+						72.7
+					],
+					"attack": [
+						5.8,
+						101.6
+					],
+					"defense": [
+						5.8,
+						131.3
+					],
+					"heart": [
+						5.8,
+						163.1
+					]
+				}
 			}
 		},
 		"Merlin Promo": {
@@ -2058,6 +4691,29 @@
 					"https://mc4db.merlindumesnil.net/bundles/cards/promo-FR/phoenix/34001a.webp",
 					"https://wololo.net/wc/images/alt_art/FR/34001a_merlin_promo.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.74
+				},
+				"icons": {
+					"thwart": [
+						5.6,
+						72.1
+					],
+					"attack": [
+						5.6,
+						101.4
+					],
+					"defense": [
+						5.6,
+						131.1
+					],
+					"heart": [
+						5.6,
+						163.3
+					]
+				}
 			}
 		},
 		"Promo Art": {
@@ -2090,6 +4746,21 @@
 					"https://mc4db.merlindumesnil.net/bundles/cards/promo-FR/phoenix/34001b.webp",
 					"https://wololo.net/wc/images/alt_art/FR/34001b_merlin_promo.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.67
+				},
+				"icons": {
+					"recover": [
+						7.3,
+						74.8
+					],
+					"heart": [
+						7.3,
+						154.7
+					]
+				}
 			}
 		},
 		"Promo Art": {
@@ -2114,6 +4785,29 @@
 					"https://play.narwhalchampions.com/hd/41001a_cb",
 					"https://wololo.net/wc/images/alt_art/EN/41001a_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.43
+				},
+				"icons": {
+					"thwart": [
+						19.8,
+						103.4
+					],
+					"attack": [
+						11.5,
+						107.3
+					],
+					"defense": [
+						11.5,
+						137.9
+					],
+					"heart": [
+						11.5,
+						156.6
+					]
+				}
 			}
 		},
 		"MC4DB Promo": {
@@ -2130,6 +4824,29 @@
 					"https://mc4db.merlindumesnil.net/bundles/cards/promo-FR/psylocke/41001a.webp",
 					"https://wololo.net/wc/images/alt_art/FR/41001a_merlin_promo.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.75
+				},
+				"icons": {
+					"thwart": [
+						5.4,
+						71.3
+					],
+					"attack": [
+						4.4,
+						101.3
+					],
+					"defense": [
+						5.4,
+						130.9
+					],
+					"heart": [
+						5.4,
+						163.6
+					]
+				}
 			}
 		},
 		"Promo Art": {
@@ -2137,6 +4854,29 @@
 				"en": [
 					"https://wololo.net/wc/images/alt_art/EN/41001a_promo_art.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.78
+				},
+				"icons": {
+					"thwart": [
+						6.2,
+						65.6
+					],
+					"attack": [
+						5.8,
+						97.1
+					],
+					"defense": [
+						5.8,
+						128.0
+					],
+					"heart": [
+						5.8,
+						162.0
+					]
+				}
 			}
 		},
 		"Promo Art 2": {
@@ -2154,6 +4894,21 @@
 					"https://play.narwhalchampions.com/hd/41001b_cb",
 					"https://wololo.net/wc/images/alt_art/EN/41001b_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.72
+				},
+				"icons": {
+					"recover": [
+						7.3,
+						72.5
+					],
+					"heart": [
+						7.3,
+						158.4
+					]
+				}
 			}
 		},
 		"Merlin Promo": {
@@ -2162,6 +4917,21 @@
 					"https://mc4db.merlindumesnil.net/bundles/cards/promo-FR/psylocke/41001b.webp",
 					"https://wololo.net/wc/images/alt_art/FR/41001b_merlin_promo.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.73
+				},
+				"icons": {
+					"recover": [
+						6.1,
+						72.3
+					],
+					"heart": [
+						6.1,
+						159.4
+					]
+				}
 			}
 		},
 		"Promo Art": {
@@ -2169,6 +4939,21 @@
 				"en": [
 					"https://wololo.net/wc/images/alt_art/EN/41001b_promo_art.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.81
+				},
+				"icons": {
+					"recover": [
+						4.6,
+						66.1
+					],
+					"heart": [
+						4.6,
+						162.8
+					]
+				}
 			}
 		}
 	},
@@ -2179,6 +4964,29 @@
 					"https://play.narwhalchampions.com/hd/14001a_cb",
 					"https://wololo.net/wc/images/alt_art/EN/14001a_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.74
+				},
+				"icons": {
+					"thwart": [
+						6.6,
+						78.7
+					],
+					"attack": [
+						13.6,
+						107.3
+					],
+					"defense": [
+						7.9,
+						137.6
+					],
+					"heart": [
+						7.9,
+						169.8
+					]
+				}
 			}
 		},
 		"Merlin Promo": {
@@ -2205,6 +5013,21 @@
 					"https://mc4db.merlindumesnil.net/bundles/cards/promo-FR/qsv/14001b.webp",
 					"https://wololo.net/wc/images/alt_art/FR/14001b_merlin_promo.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.73
+				},
+				"icons": {
+					"recover": [
+						6.1,
+						72.3
+					],
+					"heart": [
+						6.1,
+						159.4
+					]
+				}
 			}
 		}
 	},
@@ -2223,6 +5046,29 @@
 					"https://mc4db.merlindumesnil.net/bundles/cards/promo-EN/rogue/38001a.webp",
 					"https://wololo.net/wc/images/alt_art/EN/38001a_mc4db_promo.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.75
+				},
+				"icons": {
+					"thwart": [
+						5.4,
+						71.3
+					],
+					"attack": [
+						5.1,
+						97.7
+					],
+					"defense": [
+						5.4,
+						130.9
+					],
+					"heart": [
+						5.4,
+						163.6
+					]
+				}
 			}
 		},
 		"Merlin Promo": {
@@ -2245,6 +5091,29 @@
 				"en": [
 					"https://wololo.net/wc/images/alt_art/EN/38001a_promo_art_2.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.77
+				},
+				"icons": {
+					"thwart": [
+						3.7,
+						67.8
+					],
+					"attack": [
+						5.7,
+						91.6
+					],
+					"defense": [
+						4.4,
+						129.1
+					],
+					"heart": [
+						4.4,
+						162.6
+					]
+				}
 			}
 		}
 	},
@@ -2263,6 +5132,21 @@
 					"https://mc4db.merlindumesnil.net/bundles/cards/promo-EN/rogue/38001b.webp",
 					"https://wololo.net/wc/images/alt_art/EN/38001b_mc4db_promo.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 1.0
+				},
+				"icons": {
+					"recover": [
+						1.3,
+						65.6
+					],
+					"heart": [
+						1.3,
+						184.9
+					]
+				}
 			}
 		},
 		"Merlin Promo": {
@@ -2271,6 +5155,21 @@
 					"https://mc4db.merlindumesnil.net/bundles/cards/promo-FR/rogue/38001b.webp",
 					"https://wololo.net/wc/images/alt_art/FR/38001b_merlin_promo.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.73
+				},
+				"icons": {
+					"recover": [
+						6.1,
+						72.3
+					],
+					"heart": [
+						6.1,
+						159.4
+					]
+				}
 			}
 		},
 		"Promo Art": {
@@ -2278,6 +5177,21 @@
 				"en": [
 					"https://wololo.net/wc/images/alt_art/EN/38001b_promo_art.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.83
+				},
+				"icons": {
+					"recover": [
+						2.2,
+						65.7
+					],
+					"heart": [
+						2.2,
+						164.7
+					]
+				}
 			}
 		},
 		"Promo Art 2": {
@@ -2285,6 +5199,21 @@
 				"en": [
 					"https://wololo.net/wc/images/alt_art/EN/38001b_promo_art_2.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 1.06
+				},
+				"icons": {
+					"recover": [
+						3.2,
+						58.6
+					],
+					"heart": [
+						3.2,
+						185.1
+					]
+				}
 			}
 		}
 	},
@@ -2313,6 +5242,21 @@
 					"https://play.narwhalchampions.com/hd/15001b_cb",
 					"https://wololo.net/wc/images/alt_art/EN/15001b_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 1.1
+				},
+				"icons": {
+					"recover": [
+						5.8,
+						62.0
+					],
+					"heart": [
+						5.8,
+						193.3
+					]
+				}
 			}
 		},
 		"Merlin Promo": {
@@ -2321,6 +5265,21 @@
 					"https://mc4db.merlindumesnil.net/bundles/cards/promo-FR/scw/15001b.webp",
 					"https://wololo.net/wc/images/alt_art/FR/15001b_merlin_promo.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.73
+				},
+				"icons": {
+					"recover": [
+						6.1,
+						72.3
+					],
+					"heart": [
+						6.1,
+						159.4
+					]
+				}
 			}
 		}
 	},
@@ -2331,6 +5290,29 @@
 					"https://play.narwhalchampions.com/hd/52001a_cb",
 					"https://wololo.net/wc/images/alt_art/EN/52001a_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.76
+				},
+				"icons": {
+					"thwart": [
+						5.2,
+						71.1
+					],
+					"attack": [
+						5.2,
+						101.1
+					],
+					"defense": [
+						5.2,
+						132.0
+					],
+					"heart": [
+						5.2,
+						165.1
+					]
+				}
 			}
 		}
 	},
@@ -2369,6 +5351,21 @@
 					"https://play.narwhalchampions.com/hd/27001b_cb",
 					"https://wololo.net/wc/images/alt_art/EN/27001b_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.72
+				},
+				"icons": {
+					"recover": [
+						7.3,
+						72.5
+					],
+					"heart": [
+						7.3,
+						158.4
+					]
+				}
 			}
 		},
 		"Merlin Promo": {
@@ -2387,6 +5384,29 @@
 					"https://play.narwhalchampions.com/hd/27030a_cb",
 					"https://wololo.net/wc/images/alt_art/EN/27030a_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.75
+				},
+				"icons": {
+					"thwart": [
+						5.4,
+						71.3
+					],
+					"attack": [
+						11.1,
+						98.3
+					],
+					"defense": [
+						5.4,
+						131.2
+					],
+					"heart": [
+						5.4,
+						163.9
+					]
+				}
 			}
 		},
 		"Merlin Promo": {
@@ -2405,6 +5425,21 @@
 					"https://play.narwhalchampions.com/hd/27030b_cb",
 					"https://wololo.net/wc/images/alt_art/EN/27030b_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.75
+				},
+				"icons": {
+					"recover": [
+						6.8,
+						71.3
+					],
+					"heart": [
+						6.8,
+						160.8
+					]
+				}
 			}
 		},
 		"Merlin Promo": {
@@ -2413,6 +5448,21 @@
 					"https://mc4db.merlindumesnil.net/bundles/cards/promo-FR/sm/27030b.webp",
 					"https://wololo.net/wc/images/alt_art/FR/27030b_merlin_promo.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.76
+				},
+				"icons": {
+					"recover": [
+						5.6,
+						71.1
+					],
+					"heart": [
+						5.6,
+						161.8
+					]
+				}
 			}
 		}
 	},
@@ -2431,6 +5481,29 @@
 					"https://mc4db.merlindumesnil.net/bundles/cards/promo-FR/spdr/31001a.webp",
 					"https://wololo.net/wc/images/alt_art/FR/31001a_merlin_promo.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.75
+				},
+				"icons": {
+					"thwart": [
+						5.4,
+						71.3
+					],
+					"attack": [
+						5.4,
+						101.3
+					],
+					"defense": [
+						5.4,
+						131.2
+					],
+					"heart": [
+						5.4,
+						163.9
+					]
+				}
 			}
 		}
 	},
@@ -2441,6 +5514,21 @@
 					"https://play.narwhalchampions.com/hd/31002a_cb",
 					"https://wololo.net/wc/images/alt_art/EN/31002a_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.75
+				},
+				"icons": {
+					"recover": [
+						6.8,
+						71.3
+					],
+					"heart": [
+						6.8,
+						160.8
+					]
+				}
 			}
 		},
 		"Merlin Promo": {
@@ -2459,6 +5547,29 @@
 					"https://play.narwhalchampions.com/hd/30001a_cb",
 					"https://wololo.net/wc/images/alt_art/EN/30001a_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.75
+				},
+				"icons": {
+					"thwart": [
+						5.4,
+						71.3
+					],
+					"attack": [
+						11.8,
+						99.6
+					],
+					"defense": [
+						5.4,
+						131.2
+					],
+					"heart": [
+						5.4,
+						163.9
+					]
+				}
 			}
 		},
 		"Merlin Promo": {
@@ -2467,6 +5578,29 @@
 					"https://mc4db.merlindumesnil.net/bundles/cards/promo-FR/spiderham/30001a.webp",
 					"https://wololo.net/wc/images/alt_art/FR/30001a_merlin_promo.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.65
+				},
+				"icons": {
+					"thwart": [
+						3.3,
+						80.7
+					],
+					"attack": [
+						7.3,
+						103.2
+					],
+					"defense": [
+						7.3,
+						132.8
+					],
+					"heart": [
+						7.3,
+						161.1
+					]
+				}
 			}
 		}
 	},
@@ -2485,6 +5619,21 @@
 					"https://mc4db.merlindumesnil.net/bundles/cards/promo-FR/spiderham/30001b.webp",
 					"https://wololo.net/wc/images/alt_art/FR/30001b_merlin_promo.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.77
+				},
+				"icons": {
+					"recover": [
+						5.4,
+						70.6
+					],
+					"heart": [
+						5.4,
+						162.5
+					]
+				}
 			}
 		}
 	},
@@ -2503,6 +5652,29 @@
 					"https://mc4db.merlindumesnil.net/bundles/cards/promo-FR/stld/17001a.webp",
 					"https://wololo.net/wc/images/alt_art/FR/17001a_merlin_promo.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.75
+				},
+				"icons": {
+					"thwart": [
+						5.4,
+						71.3
+					],
+					"attack": [
+						5.4,
+						101.3
+					],
+					"defense": [
+						5.4,
+						130.9
+					],
+					"heart": [
+						5.4,
+						163.6
+					]
+				}
 			}
 		}
 	},
@@ -2513,6 +5685,21 @@
 					"https://play.narwhalchampions.com/hd/17001b_cb",
 					"https://wololo.net/wc/images/alt_art/EN/17001b_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.72
+				},
+				"icons": {
+					"recover": [
+						7.3,
+						72.5
+					],
+					"heart": [
+						7.3,
+						158.4
+					]
+				}
 			}
 		},
 		"Merlin Promo": {
@@ -2521,6 +5708,21 @@
 					"https://mc4db.merlindumesnil.net/bundles/cards/promo-FR/stld/17001b.webp",
 					"https://wololo.net/wc/images/alt_art/FR/17001b_merlin_promo.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.73
+				},
+				"icons": {
+					"recover": [
+						6.1,
+						72.3
+					],
+					"heart": [
+						6.1,
+						159.4
+					]
+				}
 			}
 		}
 	},
@@ -2553,6 +5755,29 @@
 				"en": [
 					"https://wololo.net/wc/images/alt_art/EN/36001a_promo_art.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.77
+				},
+				"icons": {
+					"thwart": [
+						6.7,
+						66.3
+					],
+					"attack": [
+						6.4,
+						97.4
+					],
+					"defense": [
+						6.4,
+						127.5
+					],
+					"heart": [
+						6.4,
+						161.0
+					]
+				}
 			}
 		},
 		"Promo Art 2": {
@@ -2560,6 +5785,29 @@
 				"en": [
 					"https://wololo.net/wc/images/alt_art/EN/36001a_promo_art_2.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.77
+				},
+				"icons": {
+					"thwart": [
+						5.0,
+						66.8
+					],
+					"attack": [
+						5.4,
+						97.8
+					],
+					"defense": [
+						4.7,
+						127.8
+					],
+					"heart": [
+						4.7,
+						161.3
+					]
+				}
 			}
 		}
 	},
@@ -2585,6 +5833,21 @@
 				"en": [
 					"https://wololo.net/wc/images/alt_art/EN/36001b_band_of_sirens.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.98
+				},
+				"icons": {
+					"recover": [
+						-5.0,
+						90.0
+					],
+					"heart": [
+						-5.0,
+						206.9
+					]
+				}
 			}
 		},
 		"Promo Art": {
@@ -2592,6 +5855,21 @@
 				"en": [
 					"https://wololo.net/wc/images/alt_art/EN/36001b_promo_art.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.95
+				},
+				"icons": {
+					"recover": [
+						-2.1,
+						64.5
+					],
+					"heart": [
+						-2.1,
+						177.9
+					]
+				}
 			}
 		},
 		"Promo Art 2": {
@@ -2617,6 +5895,29 @@
 					"https://mc4db.merlindumesnil.net/bundles/cards/promo-FR/thor/06001a.webp",
 					"https://wololo.net/wc/images/alt_art/FR/06001a_merlin_promo.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 1.26
+				},
+				"icons": {
+					"thwart": [
+						-15.3,
+						20.6
+					],
+					"attack": [
+						-4.3,
+						91.6
+					],
+					"defense": [
+						-4.3,
+						121.5
+					],
+					"heart": [
+						-4.3,
+						176.4
+					]
+				}
 			}
 		},
 		"Promo Art": {
@@ -2634,6 +5935,21 @@
 					"https://play.narwhalchampions.com/hd/06001b_cb",
 					"https://wololo.net/wc/images/alt_art/EN/06001b_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.76
+				},
+				"icons": {
+					"recover": [
+						6.6,
+						70.8
+					],
+					"heart": [
+						6.6,
+						161.5
+					]
+				}
 			}
 		},
 		"Merlin Promo": {
@@ -2642,6 +5958,21 @@
 					"https://mc4db.merlindumesnil.net/bundles/cards/promo-FR/thor/06001b.webp",
 					"https://wololo.net/wc/images/alt_art/FR/06001b_merlin_promo.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.77
+				},
+				"icons": {
+					"recover": [
+						5.4,
+						70.6
+					],
+					"heart": [
+						5.4,
+						162.5
+					]
+				}
 			}
 		},
 		"Promo Art": {
@@ -2649,6 +5980,21 @@
 				"en": [
 					"https://wololo.net/wc/images/alt_art/EN/06001b_promo_art.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.79
+				},
+				"icons": {
+					"recover": [
+						5.3,
+						66.8
+					],
+					"heart": [
+						5.3,
+						161.1
+					]
+				}
 			}
 		}
 	},
@@ -2659,6 +6005,29 @@
 					"https://play.narwhalchampions.com/hd/04001a_cb",
 					"https://wololo.net/wc/images/alt_art/EN/04001a_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.75
+				},
+				"icons": {
+					"thwart": [
+						5.4,
+						71.3
+					],
+					"attack": [
+						6.8,
+						101.3
+					],
+					"defense": [
+						5.4,
+						131.2
+					],
+					"heart": [
+						5.4,
+						163.9
+					]
+				}
 			}
 		},
 		"Merlin Promo": {
@@ -2667,6 +6036,29 @@
 					"https://mc4db.merlindumesnil.net/bundles/cards/promo-FR/trors/04001a.webp",
 					"https://wololo.net/wc/images/alt_art/FR/04001a_merlin_promo.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.75
+				},
+				"icons": {
+					"thwart": [
+						5.4,
+						71.3
+					],
+					"attack": [
+						5.4,
+						101.3
+					],
+					"defense": [
+						5.4,
+						130.9
+					],
+					"heart": [
+						5.4,
+						163.6
+					]
+				}
 			}
 		}
 	},
@@ -2677,6 +6069,21 @@
 					"https://play.narwhalchampions.com/hd/04001b_cb",
 					"https://wololo.net/wc/images/alt_art/EN/04001b_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.72
+				},
+				"icons": {
+					"recover": [
+						7.3,
+						72.5
+					],
+					"heart": [
+						7.3,
+						158.4
+					]
+				}
 			}
 		},
 		"Merlin Promo": {
@@ -2685,6 +6092,21 @@
 					"https://mc4db.merlindumesnil.net/bundles/cards/promo-FR/trors/04001b.webp",
 					"https://wololo.net/wc/images/alt_art/FR/04001b_merlin_promo.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.73
+				},
+				"icons": {
+					"recover": [
+						6.1,
+						72.3
+					],
+					"heart": [
+						6.1,
+						159.4
+					]
+				}
 			}
 		}
 	},
@@ -2703,6 +6125,29 @@
 					"https://mc4db.merlindumesnil.net/bundles/cards/promo-FR/trors/04031a.webp",
 					"https://wololo.net/wc/images/alt_art/FR/04031a_merlin_promo.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.75
+				},
+				"icons": {
+					"thwart": [
+						5.4,
+						71.3
+					],
+					"attack": [
+						5.4,
+						101.3
+					],
+					"defense": [
+						5.4,
+						130.9
+					],
+					"heart": [
+						5.4,
+						163.6
+					]
+				}
 			}
 		}
 	},
@@ -2721,6 +6166,21 @@
 					"https://mc4db.merlindumesnil.net/bundles/cards/promo-FR/trors/04031b.webp",
 					"https://wololo.net/wc/images/alt_art/FR/04031b_merlin_promo.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.84
+				},
+				"icons": {
+					"recover": [
+						4.0,
+						67.6
+					],
+					"heart": [
+						4.0,
+						167.8
+					]
+				}
 			}
 		}
 	},
@@ -2739,6 +6199,29 @@
 					"https://mc4db.merlindumesnil.net/bundles/cards/promo-FR/valk/25001a.webp",
 					"https://wololo.net/wc/images/alt_art/FR/25001a_merlin_promo.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.75
+				},
+				"icons": {
+					"thwart": [
+						5.4,
+						71.3
+					],
+					"attack": [
+						5.4,
+						100.6
+					],
+					"defense": [
+						5.4,
+						130.9
+					],
+					"heart": [
+						5.4,
+						163.6
+					]
+				}
 			}
 		}
 	},
@@ -2749,6 +6232,21 @@
 					"https://play.narwhalchampions.com/hd/25001b_cb",
 					"https://wololo.net/wc/images/alt_art/EN/25001b_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.79
+				},
+				"icons": {
+					"recover": [
+						7.3,
+						70.5
+					],
+					"heart": [
+						7.3,
+						164.8
+					]
+				}
 			}
 		},
 		"Merlin Promo": {
@@ -2757,6 +6255,21 @@
 					"https://mc4db.merlindumesnil.net/bundles/cards/promo-FR/valk/25001b.webp",
 					"https://wololo.net/wc/images/alt_art/FR/25001b_merlin_promo.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.76
+				},
+				"icons": {
+					"recover": [
+						5.6,
+						71.1
+					],
+					"heart": [
+						5.6,
+						161.8
+					]
+				}
 			}
 		}
 	},
@@ -2785,6 +6298,21 @@
 					"https://play.narwhalchampions.com/hd/26001b_cb",
 					"https://wololo.net/wc/images/alt_art/EN/26001b_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.73
+				},
+				"icons": {
+					"recover": [
+						6.8,
+						72.3
+					],
+					"heart": [
+						6.8,
+						159.4
+					]
+				}
 			}
 		},
 		"Merlin Promo": {
@@ -2793,6 +6321,21 @@
 					"https://mc4db.merlindumesnil.net/bundles/cards/promo-FR/vision/26001b.webp",
 					"https://wololo.net/wc/images/alt_art/FR/26001b_merlin_promo.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.73
+				},
+				"icons": {
+					"recover": [
+						6.1,
+						72.3
+					],
+					"heart": [
+						6.1,
+						159.4
+					]
+				}
 			}
 		}
 	},
@@ -2803,6 +6346,29 @@
 					"https://play.narwhalchampions.com/hd/20001a_cb",
 					"https://wololo.net/wc/images/alt_art/EN/20001a_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.76
+				},
+				"icons": {
+					"thwart": [
+						4.9,
+						71.8
+					],
+					"attack": [
+						5.6,
+						101.7
+					],
+					"defense": [
+						9.9,
+						132.6
+					],
+					"heart": [
+						9.9,
+						165.7
+					]
+				}
 			}
 		},
 		"Merlin Promo": {
@@ -2811,6 +6377,29 @@
 					"https://mc4db.merlindumesnil.net/bundles/cards/promo-FR/vnm/20001a.webp",
 					"https://wololo.net/wc/images/alt_art/FR/20001a_merlin_promo.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.75
+				},
+				"icons": {
+					"thwart": [
+						5.4,
+						71.3
+					],
+					"attack": [
+						1.4,
+						103.5
+					],
+					"defense": [
+						5.4,
+						131.2
+					],
+					"heart": [
+						5.4,
+						163.9
+					]
+				}
 			}
 		}
 	},
@@ -2821,6 +6410,21 @@
 					"https://play.narwhalchampions.com/hd/20001b_cb",
 					"https://wololo.net/wc/images/alt_art/EN/20001b_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.76
+				},
+				"icons": {
+					"recover": [
+						6.6,
+						70.8
+					],
+					"heart": [
+						6.6,
+						161.5
+					]
+				}
 			}
 		},
 		"Merlin Promo": {
@@ -2829,6 +6433,21 @@
 					"https://mc4db.merlindumesnil.net/bundles/cards/promo-FR/vnm/20001b.webp",
 					"https://wololo.net/wc/images/alt_art/FR/20001b_merlin_promo.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.77
+				},
+				"icons": {
+					"recover": [
+						5.4,
+						70.6
+					],
+					"heart": [
+						5.4,
+						162.5
+					]
+				}
 			}
 		}
 	},
@@ -2847,6 +6466,29 @@
 					"https://mc4db.merlindumesnil.net/bundles/cards/promo-FR/warm/23001a.webp",
 					"https://wololo.net/wc/images/alt_art/FR/23001a_merlin_promo.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.75
+				},
+				"icons": {
+					"thwart": [
+						5.4,
+						71.3
+					],
+					"attack": [
+						5.4,
+						101.9
+					],
+					"defense": [
+						5.4,
+						131.2
+					],
+					"heart": [
+						5.4,
+						163.9
+					]
+				}
 			}
 		}
 	},
@@ -2867,6 +6509,29 @@
 					"https://play.narwhalchampions.com/hd/54001a_cb",
 					"https://wololo.net/wc/images/alt_art/EN/54001a_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.75
+				},
+				"icons": {
+					"thwart": [
+						5.4,
+						71.3
+					],
+					"attack": [
+						8.4,
+						119.8
+					],
+					"defense": [
+						5.4,
+						131.2
+					],
+					"heart": [
+						5.4,
+						163.9
+					]
+				}
 			}
 		},
 		"Merlin Promo": {
@@ -2885,6 +6550,21 @@
 					"https://play.narwhalchampions.com/hd/54001b_cb",
 					"https://wololo.net/wc/images/alt_art/EN/54001b_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.72
+				},
+				"icons": {
+					"recover": [
+						7.3,
+						72.5
+					],
+					"heart": [
+						7.3,
+						158.4
+					]
+				}
 			}
 		},
 		"Merlin Promo": {
@@ -2893,6 +6573,21 @@
 					"https://mc4db.merlindumesnil.net/bundles/cards/promo-FR/winter/54001b.webp",
 					"https://wololo.net/wc/images/alt_art/FR/54001b_merlin_promo.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.73
+				},
+				"icons": {
+					"recover": [
+						6.1,
+						72.3
+					],
+					"heart": [
+						6.1,
+						159.4
+					]
+				}
 			}
 		}
 	},
@@ -2911,6 +6606,29 @@
 					"https://mc4db.merlindumesnil.net/bundles/cards/promo-FR/wolv/35001a.webp",
 					"https://wololo.net/wc/images/alt_art/FR/35001a_merlin_promo.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.75
+				},
+				"icons": {
+					"thwart": [
+						5.4,
+						71.3
+					],
+					"attack": [
+						3.4,
+						97.7
+					],
+					"defense": [
+						5.4,
+						130.9
+					],
+					"heart": [
+						5.4,
+						163.6
+					]
+				}
 			}
 		},
 		"Promo Art": {
@@ -2918,6 +6636,29 @@
 				"en": [
 					"https://wololo.net/wc/images/alt_art/EN/35001a_promo_art.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.77
+				},
+				"icons": {
+					"thwart": [
+						6.4,
+						67.6
+					],
+					"attack": [
+						6.7,
+						98.1
+					],
+					"defense": [
+						6.7,
+						128.8
+					],
+					"heart": [
+						6.7,
+						162.3
+					]
+				}
 			}
 		},
 		"Promo Art 2": {
@@ -2925,6 +6666,29 @@
 				"en": [
 					"https://wololo.net/wc/images/alt_art/EN/35001a_promo_art_2.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.77
+				},
+				"icons": {
+					"thwart": [
+						5.4,
+						66.7
+					],
+					"attack": [
+						2.0,
+						95.8
+					],
+					"defense": [
+						5.4,
+						128.2
+					],
+					"heart": [
+						5.4,
+						161.7
+					]
+				}
 			}
 		}
 	},
@@ -2935,6 +6699,21 @@
 					"https://mc4db.merlindumesnil.net/bundles/cards/promo-FR/wolv/35001b.webp",
 					"https://wololo.net/wc/images/alt_art/FR/35001b_merlin_promo.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.76
+				},
+				"icons": {
+					"recover": [
+						5.6,
+						71.1
+					],
+					"heart": [
+						5.6,
+						161.8
+					]
+				}
 			}
 		},
 		"Promo Art": {
@@ -2942,6 +6721,21 @@
 				"en": [
 					"https://wololo.net/wc/images/alt_art/EN/35001b_promo_art.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.81
+				},
+				"icons": {
+					"recover": [
+						21.6,
+						112.9
+					],
+					"heart": [
+						21.6,
+						209.6
+					]
+				}
 			}
 		},
 		"Promo Art 2": {
@@ -2979,6 +6773,29 @@
 					"https://play.narwhalchampions.com/hd/13001a_cb",
 					"https://wololo.net/wc/images/alt_art/EN/13001a_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.74
+				},
+				"icons": {
+					"thwart": [
+						5.6,
+						71.8
+					],
+					"attack": [
+						5.6,
+						101.4
+					],
+					"defense": [
+						2.3,
+						131.1
+					],
+					"heart": [
+						2.3,
+						163.3
+					]
+				}
 			}
 		}
 	},
@@ -2999,6 +6816,29 @@
 					"https://play.narwhalchampions.com/hd/13001c_cb",
 					"https://wololo.net/wc/images/alt_art/EN/13001c_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.79
+				},
+				"icons": {
+					"thwart": [
+						5.0,
+						67.3
+					],
+					"attack": [
+						8.3,
+						100.2
+					],
+					"defense": [
+						4.7,
+						130.1
+					],
+					"heart": [
+						4.7,
+						164.5
+					]
+				}
 			}
 		}
 	},
@@ -3009,6 +6849,29 @@
 					"https://play.narwhalchampions.com/hd/43001a_cb",
 					"https://wololo.net/wc/images/alt_art/EN/43001a_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.75
+				},
+				"icons": {
+					"thwart": [
+						5.4,
+						71.6
+					],
+					"attack": [
+						5.4,
+						101.3
+					],
+					"defense": [
+						4.8,
+						131.2
+					],
+					"heart": [
+						4.8,
+						163.9
+					]
+				}
 			}
 		},
 		"MC4DB Promo": {
@@ -3024,6 +6887,29 @@
 				"en": [
 					"https://wololo.net/wc/images/alt_art/EN/43001a_band_of_sirens.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.72
+				},
+				"icons": {
+					"thwart": [
+						9.3,
+						73.4
+					],
+					"attack": [
+						9.3,
+						101.4
+					],
+					"defense": [
+						9.3,
+						130.8
+					],
+					"heart": [
+						9.3,
+						162.1
+					]
+				}
 			}
 		},
 		"Promo Art": {
@@ -3031,6 +6917,29 @@
 				"en": [
 					"https://wololo.net/wc/images/alt_art/EN/43001a_promo_art.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.77
+				},
+				"icons": {
+					"thwart": [
+						5.7,
+						66.9
+					],
+					"attack": [
+						5.7,
+						97.9
+					],
+					"defense": [
+						5.7,
+						128.5
+					],
+					"heart": [
+						5.7,
+						162.0
+					]
+				}
 			}
 		},
 		"Promo Art 2": {
@@ -3038,6 +6947,29 @@
 				"en": [
 					"https://wololo.net/wc/images/alt_art/EN/43001a_promo_art_2.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.77
+				},
+				"icons": {
+					"thwart": [
+						6.4,
+						67.4
+					],
+					"attack": [
+						6.0,
+						98.6
+					],
+					"defense": [
+						6.4,
+						128.8
+					],
+					"heart": [
+						6.4,
+						162.3
+					]
+				}
 			}
 		}
 	},
@@ -3048,6 +6980,21 @@
 					"https://play.narwhalchampions.com/hd/43001b_cb",
 					"https://wololo.net/wc/images/alt_art/EN/43001b_corbintm.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.75
+				},
+				"icons": {
+					"recover": [
+						6.8,
+						71.3
+					],
+					"heart": [
+						6.8,
+						160.8
+					]
+				}
 			}
 		},
 		"Band of Sirens": {
@@ -3055,6 +7002,21 @@
 				"en": [
 					"https://wololo.net/wc/images/alt_art/EN/43001b_band_of_sirens.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.62
+				},
+				"icons": {
+					"recover": [
+						15.9,
+						29.9
+					],
+					"heart": [
+						15.9,
+						103.9
+					]
+				}
 			}
 		},
 		"Promo Art": {
@@ -3070,6 +7032,6 @@
 					"https://wololo.net/wc/images/alt_art/EN/43001b_promo_art_2.jpg"
 				]
 			}
-		}		
+		}
 	}
 }

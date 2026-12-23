@@ -57,6 +57,11 @@ var font_offset_by_icon:= {
 	"heart": Vector2(-2, 5)					
 }
 
+#A card's (or its alternate art's) _side_icons_meta can override these:
+# "icons": {icon: [x, y(, w, h)]} replaces the positions of icons_by_type_code
+#   for this card (icon by icon)
+# "offsets": {"x", "y", "scale"} replaces the values of offsets_by_type_code
+# "overlay": a color drawn behind the icons
 var offsets_by_type_code : = {
 	"ally": {
 		"scale" : 1.15, 
@@ -65,6 +70,8 @@ var offsets_by_type_code : = {
 }
 
 
+#_side_icons_meta "offsets" of the card shown (set_icons)
+var _offsets_override := {}
 var cache_dynamic_font = null
 var icons = []
 var icons_initialized = false
@@ -219,14 +226,21 @@ func set_icons():
 	reinit_children()
 	self.visible = false
 	_create_traits_label()
+	var side_icons_meta = owner_card.get_side_icons_meta() if owner_card.has_method("get_side_icons_meta") \
+			else owner_card.get_property("_side_icons_meta", {})
+	if typeof(side_icons_meta) != TYPE_DICTIONARY:
+		side_icons_meta = {}
 	icons = icons_by_type_code.get(owner_card.get_property("type_code", ""), {})
+	if side_icons_meta.get("icons", {}) and icons:
+		icons = icons.duplicate()
+		for icon in side_icons_meta["icons"]:
+			icons[icon] = side_icons_meta["icons"][icon]
+	_offsets_override = side_icons_meta.get("offsets", {})
 
 	if !icons:
 		icons_initialized = true
 		return
 
-	var side_icons_meta = owner_card.get_side_icons_meta() if owner_card.has_method("get_side_icons_meta") \
-			else owner_card.get_property("_side_icons_meta", {})
 	var overlay_color_str = side_icons_meta.get("overlay", "")
 	if overlay_color_str:
 		overlay = ColorRect.new()
@@ -369,7 +383,9 @@ func display_icons():
 		title.rect_position = Vector2(get_local_size().x/2 - title.rect_size.x/2, 10) # * owner_card.card_size / CFConst.CARD_SIZE
 		title.rect_scale =  owner_card.card_size / CFConst.CARD_SIZE	
 	for icon in icons:
-		var offset_data = offsets_by_type_code.get(data_source.get_property("type_code", ""), {})		
+		var offset_data = offsets_by_type_code.get(data_source.get_property("type_code", ""), {}).duplicate()
+		for key in _offsets_override:
+			offset_data[key] = _offsets_override[key]
 		var offset_y = offset_data.get("y", 0)
 		var offset_x = offset_data.get("x", 0)		
 		var offset_scale = offset_data.get("scale", 1)

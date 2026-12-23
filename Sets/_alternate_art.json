@@ -1609,6 +1609,21 @@
 	},
 	"01029b": {
 		"Corbintm": {
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.75
+				},
+				"icons": {
+					"recover": [
+						6.1,
+						71.5
+					],
+					"heart": [
+						6.1,
+						159.4
+					]
+				}
+			},
 			"urls": {
 				"en": [
 					"https://play.narwhalchampions.com/hd/01029b_cb",

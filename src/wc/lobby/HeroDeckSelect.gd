@@ -33,6 +33,9 @@ onready var hero_picture_12 := get_node("%HeroPictureMode12")
 onready var mode12_pictures := get_node("%Mode12Pictures")
 onready var alter_ego_picture_12 := get_node("%AlterEgoPictureMode12")
 onready var hero_stats_button := get_node("%HeroStats")
+#players_mode 1: switches the hero's art between its alternate arts
+#(Sets/_alternate_art.json) and back to the normal one
+var alt_art_button: TextureButton = null
 onready var lobby = find_parent("TeamSelection")
 onready var h_highlights =  get_node("%HorizontalHighlights")
 onready var v_highlights =  get_node("%VerticalHighlights")
@@ -56,6 +59,8 @@ func _ready():
 	playerName.connect("item_selected", self, "_on_owner_changed")
 	deckSelect.connect("item_selected", self, "_on_deck_changed")
 	deck_container.connect("resize_done", self, "_on_deck_container_resized")
+	_create_alt_art_button()
+	gameData.cardImageDownloader.connect("download_complete", self, "_on_alt_art_downloaded")
 	_load_players()
 	set_players_mode()
 
@@ -504,6 +509,7 @@ func _update_mode1_extras() -> void:
 	var mode1 = players_mode == 1 and hero_id
 	alter_ego_picture_12.visible = mode1 and alter_ego_picture_12.texture != null
 	hero_stats_button.visible = mode1
+	_update_alt_art_button()
 		
 func load_hero(_hero_id, _decks_data = []):
 	hero_id = _hero_id
@@ -519,6 +525,10 @@ func load_hero(_hero_id, _decks_data = []):
 		if !decks_data:
 			decks_data = cfc.get_deck_data_for_hero(hero_id)
 		reload_texture(self)
+		#its alternate arts first in the download queue
+		gameData.cardImageDownloader.add_alt_arts(hero_id, true)
+		if _alter_ego_id():
+			gameData.cardImageDownloader.add_alt_arts(_alter_ego_id(), true)
 		last_deck_id = load_last_used_deck(hero_id)
 	if (decks_data):	
 		var current_idx = 0
@@ -624,6 +634,55 @@ func _on_Stats_pressed():
 	show_current_deck_stats()
 
 #the hero's stats (all its decks; a reprint's stats are its original's)
+func _create_alt_art_button() -> void:
+	alt_art_button = TextureButton.new()
+	alt_art_button.name = "AltArt"
+	for property in ["texture_normal", "texture_hover"]:
+		var icon = "res://assets/icons/alt_art%s.png" % ("" if property == "texture_normal" else "_hover")
+		if !ResourceLoader.exists(icon):
+			icon = "res://assets/icons/stats%s.png" % ("" if property == "texture_normal" else "_hover")
+		alt_art_button.set(property, load(icon))
+	alt_art_button.expand = true
+	alt_art_button.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
+	alt_art_button.rect_min_size = hero_stats_button.rect_min_size
+	alt_art_button.rect_position = hero_stats_button.rect_position + Vector2(0, hero_stats_button.rect_size.y + 4)
+	alt_art_button.rect_size = hero_stats_button.rect_size
+	alt_art_button.visible = false
+	alt_art_button.connect("pressed", self, "_on_AltArt_pressed")
+	mode12_pictures.add_child(alt_art_button)
+
+func _alter_ego_id() -> String:
+	var card_data = cfc.get_card_by_id(hero_id) if hero_id else null
+	return str(card_data.get("linked_to_code", "")) if card_data else ""
+
+func _update_alt_art_button() -> void:
+	if !alt_art_button:
+		return
+	var shown = players_mode == 1 and hero_id and cfc.get_available_alt_arts(hero_id)
+	alt_art_button.visible = !!shown
+	if shown:
+		var current = cfc.get_selected_alt_art(hero_id)
+		alt_art_button.hint_tooltip = current if current else tr("TIP_NORMAL_ART")
+
+#next alternate art of the hero (normal art after the last one); the
+#alter-ego gets the art of the same name if it has it, else its normal art
+func _on_AltArt_pressed():
+	if !hero_id:
+		return
+	var arts = [""] + cfc.get_available_alt_arts(hero_id)
+	var idx = arts.find(cfc.get_selected_alt_art(hero_id))
+	var next_art = arts[(idx + 1) % arts.size()]
+	cfc.set_selected_alt_art(hero_id, next_art)
+	var alter_ego_id = _alter_ego_id()
+	if alter_ego_id:
+		var same = next_art if (next_art and next_art in cfc.get_available_alt_arts(alter_ego_id)) else ""
+		cfc.set_selected_alt_art(alter_ego_id, same)
+	reload_texture()
+
+func _on_alt_art_downloaded(card_id) -> void:
+	if hero_id and (card_id == hero_id or card_id == _alter_ego_id()):
+		_update_alt_art_button()
+
 func _on_HeroStats_pressed():
 	if !hero_id:
 		return

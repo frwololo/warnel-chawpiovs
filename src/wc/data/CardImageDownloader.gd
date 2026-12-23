@@ -302,6 +302,7 @@ func _process(_delta:float):
 		else:
 			var card_key =_pending_image_keys[_pending_images_idx]
 			add_card(card_key)
+			add_alt_arts(card_key)
 			_pending_images_idx += 1
 	process_next_file()
 	process_local_converter()
@@ -407,7 +408,10 @@ func process_next_file():
 func process_current_file():
 	var card_id = current_file.get("card_id","") 
 	
-	if !current_file.has("url"):
+	if current_file.has("urls"):
+		#alternate art: its own urls, tried in order
+		current_file["url"] = current_file["urls"][current_file.get("url_idx", 0)]
+	elif !current_file.has("url"):
 		current_file["url"] = get_next_image_dl_url(card_id)
 	
 	var url = current_file["url"]
@@ -474,6 +478,18 @@ func generate_dl_path(card_id, server_info):
 	return to
 	
 func retry_or_cancel_current_file():
+	if current_file.has("urls"):
+		var next_idx = current_file.get("url_idx", 0) + 1
+		if next_idx >= current_file["urls"].size():
+			FileDownloader.LOG("retry_or_cancel_current_file: final failure for " + current_file["failed_key"])
+			fail_img_download(current_file["failed_key"])
+			return
+		var retry = current_file.duplicate()
+		retry["url_idx"] = next_idx
+		retry.erase("url")
+		cards_to_download.append(retry)
+		return
+
 	var card_id = current_file.get("card_id", "")	
 	var url = get_next_image_dl_url(card_id)
 	if !url:
@@ -534,6 +550,8 @@ func _file_downloaded(url, filename):
 
 	if result:
 		tracked_urls.erase(url)
+		if current_file.has("alt_art"):
+			cfc.invalidate_card_images(current_file.get("card_id"))
 		emit_signal("download_complete",  current_file.get("card_id"))
 
 	current_file = {}
@@ -664,6 +682,10 @@ func refresh_card_destinations():
 		var to_erase = []
 		for data in arr:
 			var card_id = data["card_id"]
+			if data.has("alt_art"):
+				#queued again below for the new language
+				to_erase.append(data)
+				continue
 			var img_filename = cfc.get_img_filename(card_id)
 			if WCUtils.file_exists(img_filename):
 				to_erase.append(data)
@@ -674,6 +696,8 @@ func refresh_card_destinations():
 			data["destination"] = img_filename
 		for data in to_erase:
 			arr.erase(data)
+	for card_id in _alt_art_cards():
+		add_alt_arts(card_id)
 
 func add_card(card_id, priority = false):
 	#parallel test workers don't download (shared image folder)
@@ -698,6 +722,59 @@ func add_card(card_id, priority = false):
 	else:
 		cards_to_download.append(to_add)
 	
+	check_servers_health()
+
+#the cards that have alternate arts
+func _alt_art_cards() -> Array:
+	return cfc.get_alternate_art_data().keys()
+
+#queues the alternate arts of a card that aren't on disk yet
+func add_alt_arts(card_id, priority = false):
+	var card = cfc.get_card_by_id(card_id)
+	if !card:
+		return
+	for art_name in card.get("alt_art", {}):
+		add_alt_art(card_id, art_name, priority)
+
+#an alternate art comes from its own urls (Sets/_alternate_art.json), in the
+#download language, else in English (then stored in the English folder)
+func add_alt_art(card_id, art_name, priority = false):
+	if cfc.is_test_worker():
+		return
+	var failed_key = card_id + "|" + WCUtils.alt_art_key(art_name)
+	if is_image_download_failed(failed_key):
+		return
+	if cfc.find_alt_img_file(card_id, art_name):
+		return
+	var all_urls = cfc.get_card_by_id(card_id).get("alt_art", {}).get(art_name, {}).get("urls", {})
+	var lang = get_dl_lang()
+	var urls = all_urls.get(lang, [])
+	if !urls:
+		lang = "en"
+		urls = all_urls.get("en", [])
+	if !urls:
+		return
+	var destination = cfc.get_alt_img_filename(card_id, art_name, lang)
+	for arr in [cards_to_download, priority_cards_to_download]:
+		for data in arr:
+			if data.get("destination", "") == destination:
+				return
+	if current_file.get("destination", "") == destination:
+		return
+
+	create_img_folders(card_id)
+	var to_add = {
+		"destination": destination,
+		"card_id": card_id,
+		"alt_art": art_name,
+		"urls": urls,
+		"url_idx": 0,
+		"failed_key": failed_key,
+	}
+	if priority:
+		priority_cards_to_download.append(to_add)
+	else:
+		cards_to_download.append(to_add)
 	check_servers_health()
 
 #returns expected current download locale

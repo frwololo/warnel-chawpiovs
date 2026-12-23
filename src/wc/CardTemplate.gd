@@ -1471,6 +1471,14 @@ func get_card_back_code() -> String:
 	return back_code
 	
 
+#how SideIcons are laid out on this card's art: an alternate art shown
+#(cfc.get_selected_alt_art) has its own _side_icons_meta, replacing the card's
+func get_side_icons_meta() -> Dictionary:
+	var alt_meta = cfc.get_alt_art_side_icons_meta(get_property("_code"))
+	if alt_meta != null:
+		return alt_meta
+	return get_property("_side_icons_meta", {})
+
 func get_art_filename(force_if_facedown: = true):
 	if force_if_facedown or is_faceup:
 		if cfc.get_setting("disable_card_images"):

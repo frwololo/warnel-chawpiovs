@@ -756,6 +756,13 @@ static func replace_macros(json_card_data, local_macro_data, json_macro_data):
 	script_definitions_pre_processing(result)		
 	return result	
 
+#the file name part of an alternate art: "Rose of Gondolin" -> "rose_of_gondolin"
+static func alt_art_key(art_name) -> String:
+	var result = ""
+	for c in str(art_name).to_lower():
+		result += c if (c >= "a" and c <= "z") or (c >= "0" and c <= "9") else "_"
+	return result
+
 #does subject preprocessing in place,
 #to replace subject macros
 static func subject_pre_processing(script_definition):

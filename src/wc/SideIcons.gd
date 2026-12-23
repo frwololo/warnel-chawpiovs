@@ -225,7 +225,8 @@ func set_icons():
 		icons_initialized = true
 		return
 
-	var side_icons_meta = owner_card.get_property("_side_icons_meta", {})
+	var side_icons_meta = owner_card.get_side_icons_meta() if owner_card.has_method("get_side_icons_meta") \
+			else owner_card.get_property("_side_icons_meta", {})
 	var overlay_color_str = side_icons_meta.get("overlay", "")
 	if overlay_color_str:
 		overlay = ColorRect.new()

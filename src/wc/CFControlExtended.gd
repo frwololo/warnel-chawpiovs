@@ -677,6 +677,16 @@ func get_database_patches():
 	_database_patches = WCUtils.read_json_file_with_user_override("Sets/_cdb_patches.json")	
 	
 	return _database_patches
+
+#Sets/_alternate_art.json: card id -> {art name: {"urls": {lang: [urls]},
+#"_side_icons_meta": {...}}}, merged into the cards as "alt_art"
+var _alternate_art = null
+func get_alternate_art_data() -> Dictionary:
+	if _alternate_art == null:
+		_alternate_art = WCUtils.read_json_file_with_user_override("Sets/_alternate_art.json")
+		if !_alternate_art:
+			_alternate_art = {}
+	return _alternate_art
 	
 
 static func text_cleanup(text):
@@ -715,6 +725,10 @@ func _load_one_card_definition(card_data, box_name:= "core", fanmade = false):
 		
 	for key in patches:
 		card_data[key] = patches[key]	
+
+	var alt_art = get_alternate_art_data().get(card_id, {})
+	if alt_art:
+		card_data["alt_art"] = alt_art
 	
 	#converting "real" numbers to "int"
 	for key in card_data.keys():
@@ -1164,6 +1178,10 @@ func load_card_definitions_from_cache(the_files) -> Dictionary:
 	if !database_cache_ok:
 		return {
 			"_error": "md5 not matching for _cdb_patches"
+		}
+	if !_is_md5_equal_to_cache("Sets/_alternate_art.json"):
+		return {
+			"_error": "md5 not matching for _alternate_art"
 		}
 			
 	var md5_list = _get_set_definitions_md5_list(the_files)
@@ -1966,6 +1984,15 @@ func get_img_filename(card_id) -> String:
 		return ""
 		
 	var key = card_set + "_" + card_code
+	#the alternate art the player chose, if its image is on disk
+	var alt_art = get_selected_alt_art(card_code)
+	if alt_art:
+		var alt_key = key + "|" + alt_art
+		if !_img_filename_cache.has(alt_key):
+			_img_filename_cache[alt_key] = find_alt_img_file(card_code, alt_art)
+		if _img_filename_cache[alt_key]:
+			return _img_filename_cache[alt_key]
+
 	if _img_filename_cache.has(key):
 		return _img_filename_cache[key]
 	
@@ -1991,6 +2018,81 @@ func get_img_filename(card_id) -> String:
 	#which will direct the system to download it there
 	_img_filename_cache[key] = "user://" + filename
 	return _img_filename_cache[key] #todo return graceful fallback
+
+#where the alternate art "art_name" of a card is stored for a language:
+#user://Sets/images[_lang]/<box>/<card id>_<art key>.png
+func get_alt_img_filename(card_id, art_name, lang = "en") -> String:
+	var card = get_card_by_id(card_id)
+	if !card or !card.get("_set", ""):
+		return ""
+	var folder = "Sets/images/" if (!lang or lang == "en") else "Sets/images_" + lang + "/"
+	return "user://" + folder + card["_set"] + "/" + card["_code"] + "_" + WCUtils.alt_art_key(art_name) + ".png"
+
+#the file of an alternate art on disk: in the download language, else in
+#English. "" if not downloaded
+func find_alt_img_file(card_id, art_name) -> String:
+	var langs = [gameData.cardImageDownloader.get_dl_lang(), "en"]
+	for lang in langs:
+		var filename = get_alt_img_filename(card_id, art_name, lang)
+		if filename and WCUtils.file_exists(filename):
+			return filename
+	return ""
+
+#the alternate arts of a card (names, in the json's order)
+func get_alt_arts(card_id) -> Array:
+	var card = get_card_by_id(card_id)
+	return card.get("alt_art", {}).keys() if card else []
+
+#the alternate arts of a card whose image is on disk
+func get_available_alt_arts(card_id) -> Array:
+	var result = []
+	for art_name in get_alt_arts(card_id):
+		if find_alt_img_file(card_id, art_name):
+			result.append(art_name)
+	return result
+
+#the alternate art chosen for a card (settings "alt_art"), "" for the normal one
+func get_selected_alt_art(card_id) -> String:
+	var selection = game_settings.get("alt_art", {})
+	if typeof(selection) != TYPE_DICTIONARY:
+		return ""
+	return str(selection.get(card_id, ""))
+
+func set_selected_alt_art(card_id, art_name) -> void:
+	var selection = game_settings.get("alt_art", {})
+	if typeof(selection) != TYPE_DICTIONARY:
+		selection = {}
+	if art_name:
+		selection[card_id] = art_name
+	else:
+		selection.erase(card_id)
+	set_setting("alt_art", selection)
+	invalidate_card_images(card_id)
+
+#the _side_icons_meta of the alternate art shown for a card (it replaces the
+#card's), null if its normal art is shown
+func get_alt_art_side_icons_meta(card_id):
+	var alt_art = get_selected_alt_art(card_id)
+	if !alt_art or !find_alt_img_file(card_id, alt_art):
+		return null
+	var card = get_card_by_id(card_id)
+	return card.get("alt_art", {}).get(alt_art, {}).get("_side_icons_meta", {})
+
+#forgets the image file and textures of a card (its art changed, or was
+#downloaded)
+func invalidate_card_images(card_id) -> void:
+	var card = get_card_by_id(card_id)
+	if !card:
+		return
+	var prefix = card.get("_set", "") + "_" + card.get("_code", "")
+	for key in _img_filename_cache.keys():
+		if key == prefix or key.begins_with(prefix + "|"):
+			_img_filename_cache.erase(key)
+	var in_name = "/" + card.get("_code", "")
+	for cache in [_card_texture_cache, _cropped_texture_cache, _full_texture_cache]:
+		for key in cache.keys():
+			if in_name in str(key):
+				cache.erase(key)
 
 func change_locale(new_locale):
 	var old_locale = TranslationServer.get_locale()

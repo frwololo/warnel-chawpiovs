@@ -1,20 +1,24 @@
 #TEMPORARY tool, only created when the game runs from the Godot editor
 #(HeroDeckSelect): over the hero / alter-ego picture of the team selection,
-#positions the side icons and the portrait area of the alternate art shown,
-#and saves them in res://Sets/_alternate_art.json ("_side_icons_meta" and
-#"wc_meta"/"portrait" of that art).
+#positions the side icons, the traits and the portrait area of the art shown,
+#and saves them as "_side_icons_meta" and "wc_meta"/"portrait":
+# - alternate art: in res://Sets/_alternate_art.json, for that art
+# - normal art: in res://Sets/_cdb_patches.json, for the card (the other keys
+#   of the card's patch, e.g. "overlay", are kept)
 # - "Layout" shows the icons (drawn as SideIcons draws them, semi-transparent)
 #   and the portrait area: drag them. Mouse wheel on an icon: scale of
 #   all the icons; on the portrait: its size (shift: height only, ctrl: width
 #   only)
 # - "Save" writes the json (and updates the card data in memory): only the
-#   values that differ from the card's defaults (a value moved back to its
+#   values that differ from the defaults (normal art: the type's defaults;
+#   alternate art: the type's defaults, except the portrait: the card's) (a value moved back to its
 #   default is removed)
 #Icons are in SideIcons units (a CFConst.CARD_SIZE card), the portrait in
 #pixels of the image.
 extends Control
 
 const JSON_PATH := "res://Sets/_alternate_art.json"
+const PATCHES_PATH := "res://Sets/_cdb_patches.json"
 const PORTRAIT_COLOR := Color(1, 1, 1, 0.25)
 const ICON_SIZE := 38.0
 
@@ -79,8 +83,11 @@ func refresh(_card_id) -> void:
 	var default_traits = side_icons.get_default_traits_center(type_code)
 	_traits_font_height = side_icons.traits_font_height
 	side_icons.free()
-	var art = card.get("alt_art", {}).get(art_name, {}) if art_name else {}
+	#what is edited: the alternate art's values, or the card's (normal art)
+	var art = card.get("alt_art", {}).get(art_name, {}) if art_name else card
 	var meta = art.get("_side_icons_meta", {})
+	if typeof(meta) != TYPE_DICTIONARY:
+		meta = {}
 	icons = {}
 	_icon_sizes = {}
 	for icon in defaults:
@@ -92,7 +99,8 @@ func refresh(_card_id) -> void:
 	icon_scale = float(offsets.get("scale", default_scale))
 	icon_offset = Vector2(offsets.get("x", default_offsets.get("x", 0)), offsets.get("y", default_offsets.get("y", 0)))
 	var default_area = Rect2(60, 40, 170, 180) if type_code in ["hero", "alter_ego"] else Rect2(65, 45, 155, 155)
-	var card_portrait = _area(card.get("wc_meta", {}).get("portrait", {}), default_area)
+	#an alternate art's portrait defaults to the card's, the card's to the type's
+	var card_portrait = _area(card.get("wc_meta", {}).get("portrait", {}), default_area) if art_name else default_area
 	portrait = _area(art.get("wc_meta", {}).get("portrait", {}), card_portrait)
 	var t = meta.get("traits", {})
 	traits_center = Vector2(t.get("x", default_traits.x), t.get("y", default_traits.y))
@@ -102,7 +110,6 @@ func refresh(_card_id) -> void:
 	_defaults = {
 		"icons": default_icons,
 		"scale": float(default_scale),
-		#the card's own portrait area (_cdb_patches), else the default one
 		"portrait": card_portrait,
 		"traits": default_traits,
 	}
@@ -211,7 +218,7 @@ func _place_handles() -> void:
 	handles["portrait"].rect_position = r.position + portrait.position * k
 	handles["portrait"].rect_size = portrait.size * k
 	_info.text = "%s %s - icons scale %.2f - portrait %d,%d %dx%d - traits %d,%d" % [card_id,
-			art_name if art_name else "(normal art: not saved)", icon_scale, portrait.position.x,
+			art_name if art_name else "(normal art)", icon_scale, portrait.position.x,
 			portrait.position.y, portrait.size.x, portrait.size.y, traits_center.x, traits_center.y]
 
 func _on_handle_input(event, name) -> void:
@@ -260,17 +267,18 @@ func _on_layout_toggled() -> void:
 	_info.visible = on
 
 func _on_save() -> void:
-	if !art_name:
-		_info.text = "normal art shown: choose an alternate art to save"
-		return
-	var data = WCUtils.read_json_file(JSON_PATH)
+	var path = JSON_PATH if art_name else PATCHES_PATH
+	var data = WCUtils.read_json_file(path)
 	if typeof(data) != TYPE_DICTIONARY:
 		data = {}
 	if !data.has(card_id):
 		data[card_id] = {}
-	if !data[card_id].has(art_name):
-		data[card_id][art_name] = {}
-	var art: Dictionary = data[card_id][art_name]
+	#the alternate art's entry, or the card's patch (normal art)
+	var art: Dictionary = data[card_id]
+	if art_name:
+		if !art.has(art_name):
+			art[art_name] = {}
+		art = art[art_name]
 	#only what differs from the defaults is written (and a value moved back
 	#to its default is removed)
 	var meta: Dictionary = art.get("_side_icons_meta", {})
@@ -294,9 +302,11 @@ func _on_save() -> void:
 	_set_or_erase(wc_meta, "portrait", {"x": int(rounded.position.x), "y": int(rounded.position.y),
 			"w": int(rounded.size.x), "h": int(rounded.size.y)}, rounded == Rect2(_defaults["portrait"].position.round(), _defaults["portrait"].size.round()))
 	_set_or_erase(art, "wc_meta", wc_meta, wc_meta.empty())
+	if !art_name and art.empty():
+		data.erase(card_id)
 	var file = File.new()
-	if file.open(JSON_PATH, File.WRITE) != OK:
-		_info.text = "could not write " + JSON_PATH
+	if file.open(path, File.WRITE) != OK:
+		_info.text = "could not write " + path
 		return
 	#[x, y] on one line, as the other tools write them
 	var one_line = RegEx.new()
@@ -305,8 +315,11 @@ func _on_save() -> void:
 	file.close()
 	#the card data in memory too (SideIcons, portraits)
 	var card = cfc.get_card_by_id(card_id)
-	if card:
+	if card and art_name:
 		if !card.has("alt_art"):
 			card["alt_art"] = {}
 		card["alt_art"][art_name] = art
-	_info.text = "saved %s %s" % [card_id, art_name]
+	elif card:
+		for key in ["_side_icons_meta", "wc_meta"]:
+			_set_or_erase(card, key, art.get(key), !art.has(key))
+	_info.text = "saved %s %s" % [card_id, art_name if art_name else "(normal art)"]

@@ -298,6 +298,10 @@ const Z_INDEX_ANNOUNCER := 1000
 #Modal menus (in the top menu, Z_INDEX_TOP_MENU) are above them anyway
 const Z_INDEX_STACK_DISPLAY_ARROWS := Z_INDEX_ANNOUNCER - 1
 const Z_INDEX_STACK_DISPLAY_SUBJECTS := Z_INDEX_ANNOUNCER
+#an arrow choosing a target (TargetingArrow, while targeting): above
+#everything on the board, the raised subjects of a stack display included,
+#below the top menus
+const Z_INDEX_TARGETING_ARROW := Z_INDEX_ANNOUNCER + 1
 const Z_INDEX_HAND_CARDS_NORMAL :=200
 	
 #signals that will be sent only if cards register for them

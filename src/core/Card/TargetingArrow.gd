@@ -248,11 +248,21 @@ func initiate_targeting(_valid_targets, _script_definition:Dictionary = {}, emit
 	if !_script_definition.get("is_optional_target", true):
 		is_optional = false
 	is_targeting = true
+	_set_targeting_z_index(true)
 	show_me()
 	emit_signal("initiated_targeting")
 	if emit_signal:
 		scripting_bus.emit_signal("initiated_targeting", owner_object)
 
+
+#while choosing a target, the arrow is drawn above everything on the board
+#(CFConst.Z_INDEX_TARGETING_ARROW), whatever the z_index of its card; the
+#arrows of a stack display (SHADOW) keep theirs
+func _set_targeting_z_index(targeting: bool) -> void:
+	if display_mode != DISPLAY_MODE.NORMAL:
+		return
+	z_as_relative = !targeting
+	z_index = CFConst.Z_INDEX_TARGETING_ARROW if targeting else CFConst.Z_INDEX_BOARD_CARDS_ABOVE + 1
 
 func cancel_targeting() -> void:
 	#TODO send another signal
@@ -264,6 +274,7 @@ func cancel_targeting() -> void:
 	
 	reset_destination()		
 	is_targeting = false
+	_set_targeting_z_index(false)
 	clear_points()
 	hide_me()	
 	emit_signal("target_selected",target_object)
@@ -293,6 +304,7 @@ func complete_targeting() -> void:
 	target_object = tc
 	reset_destination()	
 	is_targeting = false
+	_set_targeting_z_index(false)
 	clear_points()
 	hide_me()
 

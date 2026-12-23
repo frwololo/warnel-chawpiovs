@@ -1204,8 +1204,8 @@
 			},
 			"wc_meta": {
 				"portrait": {
-					"x": 59,
-					"y": 69,
+					"x": 57,
+					"y": 71,
 					"w": 160,
 					"h": 170
 				}
@@ -10259,6 +10259,438 @@
 					"w": 170,
 					"h": 180
 				}
+			}
+		}
+	},
+	"02001a": {
+		"Promo Art": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/02001a_promo_art.jpg"
+				]
+			}
+		}
+	},
+	"02001b": {
+		"Promo Art": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/02001b_promo_art.jpg"
+				]
+			}
+		}
+	},
+	"02002a": {
+		"Promo Art": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/02002a_promo_art.jpg"
+				]
+			}
+		}
+	},
+	"02002b": {
+		"Promo Art": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/02002b_promo_art.jpg"
+				]
+			}
+		}
+	},
+	"02003a": {
+		"Promo Art": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/02003a_promo_art.jpg"
+				]
+			}
+		}
+	},
+	"02003b": {
+		"Promo Art": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/02003b_promo_art.jpg"
+				]
+			}
+		}
+	},
+	"03015": {
+		"Promo Art": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/03015_promo_art.jpg"
+				]
+			}
+		}
+	},
+	"05015": {
+		"Promo Art": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/05015_promo_art.jpg"
+				]
+			}
+		}
+	},
+	"07047": {
+		"Promo Art": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/07047_promo_art.jpg"
+				]
+			}
+		}
+	},
+	"08013": {
+		"Promo Art": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/08013_promo_art.jpg"
+				]
+			}
+		}
+	},
+	"09015": {
+		"Promo Art": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/09015_promo_art.jpg"
+				]
+			}
+		}
+	},
+	"10014": {
+		"Promo Art": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/10014_promo_art.jpg"
+				]
+			}
+		}
+	},
+	"32060": {
+		"Promo Art": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/32060_promo_art.jpg"
+				]
+			}
+		}
+	},
+	"32061": {
+		"Promo Art": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/32061_promo_art.jpg"
+				]
+			}
+		}
+	},
+	"32084": {
+		"Promo Art": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/32084_promo_art.jpg"
+				]
+			}
+		}
+	},
+	"32085": {
+		"Promo Art": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/32085_promo_art.jpg"
+				]
+			}
+		}
+	},
+	"32109": {
+		"Promo Art": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/32109_promo_art.jpg"
+				]
+			}
+		}
+	},
+	"32110": {
+		"Promo Art": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/32110_promo_art.jpg"
+				]
+			}
+		}
+	},
+	"32121a": {
+		"Promo Art": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/32121a_promo_art.jpg"
+				]
+			}
+		}
+	},
+	"32121b": {
+		"Promo Art": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/32121b_promo_art.jpg"
+				]
+			}
+		}
+	},
+	"32122a": {
+		"Promo Art": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/32122a_promo_art.jpg"
+				]
+			}
+		}
+	},
+	"32122b": {
+		"Promo Art": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/32122b_promo_art.jpg"
+				]
+			}
+		}
+	},
+	"32123a": {
+		"Promo Art": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/32123a_promo_art.jpg"
+				]
+			}
+		}
+	},
+	"32123b": {
+		"Promo Art": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/32123b_promo_art.jpg"
+				]
+			}
+		}
+	},
+	"32124a": {
+		"Promo Art": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/32124a_promo_art.jpg"
+				]
+			}
+		}
+	},
+	"32124b": {
+		"Promo Art": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/32124b_promo_art.jpg"
+				]
+			}
+		}
+	},
+	"32138": {
+		"Promo Art": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/32138_promo_art.jpg"
+				]
+			}
+		}
+	},
+	"32139": {
+		"Promo Art": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/32139_promo_art.jpg"
+				]
+			}
+		}
+	},
+	"40070a": {
+		"Promo Art": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/40070a_promo_art.jpg"
+				]
+			}
+		}
+	},
+	"40070b": {
+		"Promo Art": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/40070b_promo_art.jpg"
+				]
+			}
+		}
+	},
+	"40071a": {
+		"Promo Art": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/40071a_promo_art.jpg"
+				]
+			}
+		}
+	},
+	"40071b": {
+		"Promo Art": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/40071b_promo_art.jpg"
+				]
+			}
+		}
+	},
+	"40072a": {
+		"Promo Art": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/40072a_promo_art.jpg"
+				]
+			}
+		}
+	},
+	"40072b": {
+		"Promo Art": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/40072b_promo_art.jpg"
+				]
+			}
+		}
+	},
+	"40073a": {
+		"Promo Art": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/40073a_promo_art.jpg"
+				]
+			}
+		}
+	},
+	"40073b": {
+		"Promo Art": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/40073b_promo_art.jpg"
+				]
+			}
+		}
+	},
+	"40074a": {
+		"Promo Art": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/40074a_promo_art.jpg"
+				]
+			}
+		}
+	},
+	"40074b": {
+		"Promo Art": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/40074b_promo_art.jpg"
+				]
+			}
+		}
+	},
+	"40075a": {
+		"Promo Art": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/40075a_promo_art.jpg"
+				]
+			}
+		}
+	},
+	"40075b": {
+		"Promo Art": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/40075b_promo_art.jpg"
+				]
+			}
+		}
+	},
+	"40076a": {
+		"Promo Art": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/40076a_promo_art.jpg"
+				]
+			}
+		}
+	},
+	"40076b": {
+		"Promo Art": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/40076b_promo_art.jpg"
+				]
+			}
+		}
+	},
+	"40118": {
+		"Promo Art": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/40118_promo_art.jpg"
+				]
+			}
+		}
+	},
+	"40119": {
+		"Promo Art": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/40119_promo_art.jpg"
+				]
+			}
+		}
+	},
+	"40136": {
+		"Promo Art": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/40136_promo_art.jpg"
+				]
+			}
+		}
+	},
+	"40137": {
+		"Promo Art": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/40137_promo_art.jpg"
+				]
+			}
+		}
+	},
+	"40163": {
+		"Promo Art": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/40163_promo_art.jpg"
+				]
+			}
+		}
+	},
+	"40164": {
+		"Promo Art": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/40164_promo_art.jpg"
+				]
 			}
 		}
 	}

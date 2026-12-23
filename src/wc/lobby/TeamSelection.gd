@@ -97,6 +97,7 @@ onready var s_tab = get_node("%ScenarioSelectionTab")
 onready var team_panel = get_node("%TeamPanel")
 onready var expert_set_block = get_node("%ExpertSetOptions")
 onready var expert_set_options:OptionButton = get_node("%ExpertSetOption")
+onready var stats_button:TextureButton = get_node("%VillainStats")
 
 #campaign mode (gameData.campaign_launch): the scenario is the campaign's,
 #and after the first scenario the heroes are the campaign's
@@ -183,6 +184,8 @@ func _ready():
 
 	fileDownloader.connect("file_downloaded", self, "_file_downloaded")
 	fileDownloader.connect("download_error", self, "_download_error")
+	_create_villain_alt_art_button()
+	gameData.cardImageDownloader.connect("download_complete", self, "_on_villain_alt_art_downloaded")
 
 	cfc.buttons_grab_focus_on_mouse_entered(self)
 	disable_launch_button()
@@ -937,9 +940,19 @@ func _show_scenario(scenario_id):
 #shown, at its stage 1 (the stats' villain id), "" for none
 var _stats_villain_id := ""
 
+#the villain picture's arguments, to redraw it after an alternate art change
+var _shown_villain_key = ""
+var _shown_expert_mode := false
+#the villain shown (alternate art button's tooltip), "" for none
+var _shown_villain_id := ""
+
 func display_scenario_picture(villain_key = "", is_expert_mode = false):
+	_shown_villain_key = villain_key
+	_shown_expert_mode = is_expert_mode
 	_update_villain_stats(villain_key)
 	var villain = ScenarioDeckData.get_first_villain_from_scheme(_scenario, is_expert_mode, villain_key)
+	_shown_villain_id = str(villain["code"]) if villain else ""
+	_update_villain_alt_art_button(true)
 	if !villain:
 		var _error = 1
 		return
@@ -1031,7 +1044,84 @@ func _update_villain_stats(villain_key) -> void:
 		var stage_1 = ScenarioDeckData.get_first_villain_from_scheme(_scenario, false, villain_key)
 		if stage_1:
 			_stats_villain_id = str(stage_1.get("_code", stage_1.get("code", "")))
-	get_node("%VillainStats").visible = _stats_villain_id != ""
+	stats_button.visible = _stats_villain_id != ""
+
+#the alternate art button, under the villain stats icon: one choice for the
+#whole scenario, applied to all stages of all its villains (a villain or a
+#stage without that art keeps its normal art)
+var villain_alt_art_button: TextureButton = null
+
+func _create_villain_alt_art_button() -> void:
+	var column = VBoxContainer.new()
+	column.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	column.add_constant_override("separation", 4)
+	var container = stats_button.get_parent()
+	container.add_child_below_node(stats_button, column)
+	container.remove_child(stats_button)
+	column.add_child(stats_button)
+	villain_alt_art_button = TextureButton.new()
+	villain_alt_art_button.name = "VillainAltArt"
+	for property in ["texture_normal", "texture_hover"]:
+		var suffix = "" if property == "texture_normal" else "_hover"
+		var icon = "res://assets/icons/alt_art%s.png" % suffix
+		if !ResourceLoader.exists(icon):
+			icon = "res://assets/icons/stats%s.png" % suffix
+		villain_alt_art_button.set(property, load(icon))
+	villain_alt_art_button.expand = true
+	villain_alt_art_button.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
+	villain_alt_art_button.rect_min_size = stats_button.rect_min_size
+	villain_alt_art_button.visible = false
+	villain_alt_art_button.connect("pressed", self, "_on_VillainAltArt_pressed")
+	column.add_child(villain_alt_art_button)
+
+#the alternate arts of the scenario: those of any of its villain cards
+func _villain_alt_arts() -> Array:
+	var arts = []
+	if _scenario:
+		for villain_id in ScenarioDeckData.get_all_villain_ids(_scenario):
+			for art_name in cfc.get_available_alt_arts(villain_id):
+				if !(art_name in arts):
+					arts.append(art_name)
+	return arts
+
+#the scenario's choice: the art of the villain shown, else of any of its
+#villain cards ("" for the normal art)
+func _selected_villain_alt_art(arts: Array) -> String:
+	var ids = ScenarioDeckData.get_all_villain_ids(_scenario) if _scenario else []
+	if _shown_villain_id:
+		ids.push_front(_shown_villain_id)
+	for villain_id in ids:
+		var art_name = cfc.get_selected_alt_art(villain_id)
+		if art_name in arts: #else chosen in another language
+			return art_name
+	return ""
+
+func _update_villain_alt_art_button(download := false) -> void:
+	if !villain_alt_art_button:
+		return
+	if download and _scenario:
+		for villain_id in ScenarioDeckData.get_all_villain_ids(_scenario):
+			gameData.cardImageDownloader.add_alt_arts(villain_id, true)
+	var arts = _villain_alt_arts()
+	villain_alt_art_button.visible = !arts.empty()
+	if !arts.empty():
+		var current = _selected_villain_alt_art(arts)
+		villain_alt_art_button.hint_tooltip = current if current else tr("TIP_NORMAL_ART")
+
+#next alternate art of the scenario (normal art after the last one), for
+#every villain card that has it, the normal art for the others
+func _on_VillainAltArt_pressed():
+	var arts = [""] + _villain_alt_arts()
+	var idx = max(0, arts.find(_selected_villain_alt_art(arts)))
+	var next_art = arts[(idx + 1) % arts.size()]
+	for villain_id in ScenarioDeckData.get_all_villain_ids(_scenario):
+		var art_name = next_art if (next_art and next_art in cfc.get_available_alt_arts(villain_id)) else ""
+		cfc.set_selected_alt_art(villain_id, art_name)
+	display_scenario_picture(_shown_villain_key, _shown_expert_mode)
+
+func _on_villain_alt_art_downloaded(card_id) -> void:
+	if _scenario and card_id in ScenarioDeckData.get_all_villain_ids(_scenario):
+		_update_villain_alt_art_button()
 
 func _on_VillainStats_pressed():
 	if _stats_villain_id:

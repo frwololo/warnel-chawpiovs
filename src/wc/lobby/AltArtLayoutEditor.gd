@@ -7,7 +7,9 @@
 #   and the portrait area: drag them. Mouse wheel on an icon: scale of
 #   all the icons; on the portrait: its size (shift: height only, ctrl: width
 #   only)
-# - "Save" writes the json (and updates the card data in memory)
+# - "Save" writes the json (and updates the card data in memory): only the
+#   values that differ from the card's defaults (a value moved back to its
+#   default is removed)
 #Icons are in SideIcons units (a CFConst.CARD_SIZE card), the portrait in
 #pixels of the image.
 extends Control
@@ -23,6 +25,11 @@ var icons := {}        # icon -> Vector2 (card units)
 var icon_scale := 1.0
 var portrait := Rect2()  # image pixels
 var icon_offset := Vector2()  # offsets_by_type_code / _side_icons_meta "offsets" x, y
+var traits_center := Vector2()  # SideIcons reference pixels (TRAITS_REFERENCE_SIZE)
+#the values without this art's overrides: what is saved only when it differs
+var _defaults := {}
+var _traits_font_height := 11.0
+const TRAITS_SAMPLE := "AVENGER. WEB-WARRIOR."
 var handles := {}
 var _dragging := ""
 var _drag_offset := Vector2()
@@ -69,6 +76,8 @@ func refresh(_card_id) -> void:
 	var defaults: Dictionary = side_icons.icons_by_type_code.get(type_code, {})
 	var default_offsets: Dictionary = side_icons.offsets_by_type_code.get(type_code, {})
 	var default_scale = default_offsets.get("scale", 1.0)
+	var default_traits = side_icons.get_default_traits_center(type_code)
+	_traits_font_height = side_icons.traits_font_height
 	side_icons.free()
 	var art = card.get("alt_art", {}).get(art_name, {}) if art_name else {}
 	var meta = art.get("_side_icons_meta", {})
@@ -82,15 +91,49 @@ func refresh(_card_id) -> void:
 	var offsets = meta.get("offsets", {})
 	icon_scale = float(offsets.get("scale", default_scale))
 	icon_offset = Vector2(offsets.get("x", default_offsets.get("x", 0)), offsets.get("y", default_offsets.get("y", 0)))
-	var p = cfc.get_wc_meta(card_id).get("portrait", {})
 	var default_area = Rect2(60, 40, 170, 180) if type_code in ["hero", "alter_ego"] else Rect2(65, 45, 155, 155)
-	portrait = Rect2(p.get("x", default_area.position.x), p.get("y", default_area.position.y),
-			p.get("w", default_area.size.x), p.get("h", default_area.size.y))
+	var card_portrait = _area(card.get("wc_meta", {}).get("portrait", {}), default_area)
+	portrait = _area(art.get("wc_meta", {}).get("portrait", {}), card_portrait)
+	var t = meta.get("traits", {})
+	traits_center = Vector2(t.get("x", default_traits.x), t.get("y", default_traits.y))
+	var default_icons = {}
+	for icon in defaults:
+		default_icons[icon] = Vector2(defaults[icon][0], defaults[icon][1])
+	_defaults = {
+		"icons": default_icons,
+		"scale": float(default_scale),
+		#the card's own portrait area (_cdb_patches), else the default one
+		"portrait": card_portrait,
+		"traits": default_traits,
+	}
 	handles["portrait"] = _handle("portrait", PORTRAIT_COLOR)
+	handles["traits"] = _traits_handle()
 	for icon in icons:
 		handles[icon] = _icon_handle(icon)
 	_on_layout_toggled()
 	_place_handles()
+
+func _area(p: Dictionary, default_area: Rect2) -> Rect2:
+	return Rect2(p.get("x", default_area.position.x), p.get("y", default_area.position.y),
+			p.get("w", default_area.size.x), p.get("h", default_area.size.y))
+
+#the traits label with a sample text, in SideIcons' font, on a
+#semi-transparent background
+func _traits_handle() -> ColorRect:
+	var h = ColorRect.new()
+	h.color = Color(1, 1, 1, 0.45)
+	h.mouse_filter = MOUSE_FILTER_STOP
+	h.hint_tooltip = "traits"
+	var l = Label.new()
+	l.name = "Label"
+	l.text = TRAITS_SAMPLE
+	l.add_font_override("font", load("res://src/wc/SideIcons.gd").get_traits_font())
+	l.add_color_override("font_color", Color(0, 0, 0))
+	l.mouse_filter = MOUSE_FILTER_IGNORE
+	h.add_child(l)
+	h.connect("gui_input", self, "_on_handle_input", ["traits"])
+	add_child(h)
+	return h
 
 func _handle(name, color) -> ColorRect:
 	var h = ColorRect.new()
@@ -153,11 +196,23 @@ func _place_handles() -> void:
 		handles[icon].rect_position = r.position + (icons[icon] + icon_offset) * u
 		handles[icon].rect_min_size = _icon_size(icon) * icon_scale * u
 		handles[icon].rect_size = handles[icon].rect_min_size
+	#traits: as SideIcons._update_traits_label, centered on traits_center
+	var t = handles["traits"]
+	var l: Label = t.get_node("Label")
+	var font = l.get_font("font")
+	var text_size = font.get_string_size(TRAITS_SAMPLE)
+	var ref_scale = _traits_font_height / max(1.0, font.get_height())
+	var k_traits = r.size / load("res://src/wc/SideIcons.gd").TRAITS_REFERENCE_SIZE
+	l.rect_size = text_size
+	l.rect_scale = Vector2.ONE * ref_scale * k_traits
+	t.rect_size = text_size * ref_scale * k_traits
+	t.rect_position = r.position + traits_center * k_traits - t.rect_size / 2
 	var k = _pixels_to_screen()
 	handles["portrait"].rect_position = r.position + portrait.position * k
 	handles["portrait"].rect_size = portrait.size * k
-	_info.text = "%s %s - icons scale %.2f - portrait %d,%d %dx%d" % [card_id, art_name if art_name else "(normal art: not saved)",
-			icon_scale, portrait.position.x, portrait.position.y, portrait.size.x, portrait.size.y]
+	_info.text = "%s %s - icons scale %.2f - portrait %d,%d %dx%d - traits %d,%d" % [card_id,
+			art_name if art_name else "(normal art: not saved)", icon_scale, portrait.position.x,
+			portrait.position.y, portrait.size.x, portrait.size.y, traits_center.x, traits_center.y]
 
 func _on_handle_input(event, name) -> void:
 	if event is InputEventMouseButton:
@@ -166,7 +221,9 @@ func _on_handle_input(event, name) -> void:
 			_drag_offset = handles[name].get_local_mouse_position()
 		elif event.pressed and event.button_index in [BUTTON_WHEEL_UP, BUTTON_WHEEL_DOWN]:
 			var step = 1 if event.button_index == BUTTON_WHEEL_UP else -1
-			if name == "portrait":
+			if name == "traits":
+				pass
+			elif name == "portrait":
 				var d = Vector2(0 if event.control else 2, 0 if event.shift else 2) * step
 				portrait.size += d
 				portrait.position -= d / 2
@@ -181,10 +238,19 @@ func _on_handle_input(event, name) -> void:
 		var pos = get_local_mouse_position() - _drag_offset - _image_rect().position
 		if name == "portrait":
 			portrait.position = pos / _pixels_to_screen()
+		elif name == "traits":
+			var k_traits = _image_rect().size / load("res://src/wc/SideIcons.gd").TRAITS_REFERENCE_SIZE
+			traits_center = (pos + handles["traits"].rect_size / 2) / k_traits
 		else:
 			icons[name] = pos / _units_to_screen() - icon_offset
 		_place_handles()
 		accept_event()
+
+func _set_or_erase(dict: Dictionary, key, value, erase: bool) -> void:
+	if erase:
+		dict.erase(key)
+	else:
+		dict[key] = value
 
 func _on_layout_toggled() -> void:
 	var on = _layout_button.pressed
@@ -205,21 +271,29 @@ func _on_save() -> void:
 	if !data[card_id].has(art_name):
 		data[card_id][art_name] = {}
 	var art: Dictionary = data[card_id][art_name]
+	#only what differs from the defaults is written (and a value moved back
+	#to its default is removed)
 	var meta: Dictionary = art.get("_side_icons_meta", {})
 	var offsets: Dictionary = meta.get("offsets", {})
-	offsets["scale"] = stepify(icon_scale, 0.01)
-	meta["offsets"] = offsets
+	_set_or_erase(offsets, "scale", stepify(icon_scale, 0.01), abs(icon_scale - _defaults["scale"]) < 0.005)
+	_set_or_erase(meta, "offsets", offsets, offsets.empty())
 	var saved_icons = {}
+	var icons_moved = abs(icon_scale - _defaults["scale"]) >= 0.005
 	for icon in icons:
 		saved_icons[icon] = [stepify(icons[icon].x, 0.1), stepify(icons[icon].y, 0.1)]
 		if _icon_sizes.has(icon):
 			saved_icons[icon] += [_icon_sizes[icon].x, _icon_sizes[icon].y]
-	meta["icons"] = saved_icons
-	art["_side_icons_meta"] = meta
+		if icons[icon].distance_to(_defaults["icons"].get(icon, Vector2(-999, -999))) >= 0.05:
+			icons_moved = true
+	_set_or_erase(meta, "icons", saved_icons, !icons_moved)
+	_set_or_erase(meta, "traits", {"x": stepify(traits_center.x, 0.1), "y": stepify(traits_center.y, 0.1)},
+			traits_center.distance_to(_defaults["traits"]) < 0.05)
+	_set_or_erase(art, "_side_icons_meta", meta, meta.empty())
 	var wc_meta: Dictionary = art.get("wc_meta", {})
-	wc_meta["portrait"] = {"x": int(round(portrait.position.x)), "y": int(round(portrait.position.y)),
-			"w": int(round(portrait.size.x)), "h": int(round(portrait.size.y))}
-	art["wc_meta"] = wc_meta
+	var rounded = Rect2(portrait.position.round(), portrait.size.round())
+	_set_or_erase(wc_meta, "portrait", {"x": int(rounded.position.x), "y": int(rounded.position.y),
+			"w": int(rounded.size.x), "h": int(rounded.size.y)}, rounded == Rect2(_defaults["portrait"].position.round(), _defaults["portrait"].size.round()))
+	_set_or_erase(art, "wc_meta", wc_meta, wc_meta.empty())
 	var file = File.new()
 	if file.open(JSON_PATH, File.WRITE) != OK:
 		_info.text = "could not write " + JSON_PATH

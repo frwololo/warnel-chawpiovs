@@ -62,6 +62,8 @@ var font_offset_by_icon:= {
 #   for this card (icon by icon)
 # "offsets": {"x", "y", "scale"} replaces the values of offsets_by_type_code
 # "overlay": a color drawn behind the icons
+# "traits": {"x", "y"} the center of the traits label, in pixels of a
+#   TRAITS_REFERENCE_SIZE card picture (default: traits_y_by_type_code...)
 var offsets_by_type_code : = {
 	"ally": {
 		"scale" : 1.15, 
@@ -588,6 +590,22 @@ func _build_shields(effects: Array):
 	_shield_tween.tween_property(_shields, "modulate", Color(1, 1, 1, shield_glow_alpha), shield_pulse_time).set_trans(Tween.TRANS_SINE)
 	_shield_tween.tween_property(_shields, "modulate", Color(1, 1, 1, 0), shield_pulse_time).set_trans(Tween.TRANS_SINE)
 
+#where the traits label is centered on a card of this type, in pixels of a
+#TRAITS_REFERENCE_SIZE picture, without the card's _side_icons_meta
+func get_default_traits_center(type_code) -> Vector2:
+	return Vector2(TRAITS_REFERENCE_SIZE.x / 2 + traits_x_offset_by_type_code.get(type_code, 0.0),
+			traits_y_by_type_code.get(type_code, traits_default_y))
+
+#with the card's (or its alternate art's) _side_icons_meta "traits"
+func get_traits_center(type_code) -> Vector2:
+	var center = get_default_traits_center(type_code)
+	var meta = owner_card.get_side_icons_meta() if owner_card.has_method("get_side_icons_meta") \
+			else owner_card.get_property("_side_icons_meta", {})
+	if typeof(meta) == TYPE_DICTIONARY and typeof(meta.get("traits")) == TYPE_DICTIONARY:
+		center.x = float(meta["traits"].get("x", center.x))
+		center.y = float(meta["traits"].get("y", center.y))
+	return center
+
 func _create_traits_label():
 	traits_background = ColorRect.new()
 	traits_background.name = "traits_background"
@@ -827,8 +845,9 @@ func display_traits() -> bool:
 	if text_size.x * ref_scale > traits_max_width:
 		ref_scale = traits_max_width / text_size.x
 	var label_ref_size = text_size * ref_scale
-	var center_x = TRAITS_REFERENCE_SIZE.x / 2 + traits_x_offset_by_type_code.get(type_code, 0.0)
-	var center_y = traits_y_by_type_code.get(type_code, traits_default_y)
+	var center = get_traits_center(type_code)
+	var center_x = center.x
+	var center_y = center.y
 	var label_ref_position = Vector2(center_x, center_y) - label_ref_size / 2
 
 	traits_label.rect_size = text_size

@@ -684,7 +684,8 @@ func _on_AltArt_pressed():
 	if !hero_id:
 		return
 	var arts = [""] + cfc.get_available_alt_arts(hero_id)
-	var idx = arts.find(cfc.get_selected_alt_art(hero_id))
+	#an art chosen in another language isn't shown (normal art): next is the first art
+	var idx = max(0, arts.find(cfc.get_selected_alt_art(hero_id)))
 	var next_art = arts[(idx + 1) % arts.size()]
 	cfc.set_selected_alt_art(hero_id, next_art)
 	var alter_ego_id = _alter_ego_id()

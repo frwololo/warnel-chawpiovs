@@ -709,7 +709,9 @@ func is_boost_trigger_accepted(
 					if 	!"boost" in trigger_chain:
 						return false			
 			else:
-				if trigger_card!= owner_card:
+				#its own events, and the events it caused (Out for Blood as a
+				#boost: card_defeated of the character it damaged, to repeat)
+				if trigger_card!= owner_card and !owner_card.is_own_event(_trigger_details):
 					return false	
 	
 	return true

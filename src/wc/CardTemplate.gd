@@ -2715,11 +2715,16 @@ func execute_scripts(
 			#if this trigger doesn't match, we try one above, this is for specific
 			#cases where a card calls a script within another e.g. execute_scripts for a boost
 			# e.g. For Whom the Bell Tolls
+			# Also a sequence step this card started on itself (it could only
+			# start it from a script it was allowed to run: Out for Blood's
+			# "boost": sequence do_blood), and an event this card caused
+			# (Out for Blood as a boost: "If that character is defeated this
+			# way, repeat this effect", card_defeated whose source is the card)
 			var parent_script = orig_trigger_details.get("parent_script", null)
-			if !parent_script:
-				return null
-			var parent_trigger = parent_script.trigger
-			if !(parent_trigger in (can_i_run)):
+			var parent_trigger = parent_script.trigger if parent_script else ""
+			var own_sequence_step = orig_trigger_details.get("triggered_by_card", null) == self \
+					and orig_trigger_details.get("additional_script_definition", {}).get("is_sequence", false)
+			if !(parent_trigger in (can_i_run)) and !own_sequence_step and !is_own_event(orig_trigger_details):
 				return null
 
 	#Force execute some previously selected scripts, bypassing the rest of the process
@@ -4761,6 +4766,14 @@ func add_boost_card_event(src_container = ""):
 	var stackEvent = SimplifiedStackScript.new(task)									
 	gameData.theStack.add_script(stackEvent)
 	#TODO if pile empty...need to reshuffle ?
+
+#the event of these trigger details comes from this card ("source": this
+#card or its guid, as check_death sets it)
+func is_own_event(trigger_details: Dictionary) -> bool:
+	var source = trigger_details.get("source", null)
+	if typeof(source) == TYPE_STRING:
+		return source != "" and source != "guid_unknown" and source == guidMaster.get_guid(self)
+	return typeof(source) == TYPE_OBJECT and source == self
 
 #returns an array of allowed triggers,
 # or "true" if all scripts allowed

@@ -1,0 +1,124 @@
+{
+	"_comments": "Out for Blood as a boost card, repeat: Hercules (ally, 1 hit point left) takes the 1 damage and is defeated, so the effect repeats on Iron Fist. Rhino attacks (undefended, 2 damage): Iron Fist ends with 3 damage. The card_defeated trigger was refused while Out for Blood was still a boost card",
+	"test_conditions": {
+		"ignore_order": [
+			"discard_villain"
+		]
+	},
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Iron Fist"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				"Rhino - 1"
+			],
+			"deck_villain": [
+				"Advance #01186",
+				"Hydra Mercenary",
+				"Out for Blood"
+			],
+			"schemes": [
+				{
+					"card": "01097b",
+					"tokens": {
+						"threat": 0
+					}
+				}
+			],
+			"identity1": [
+				"Iron Fist #64001a"
+			],
+			"deck1": [
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy"
+			],
+			"allies1": [
+				{
+					"card": "Hercules #06011",
+					"tokens": {
+						"damage": 3
+					}
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "next_phase",
+			"value": "1"
+		},
+		{
+			"type": "select",
+			"value": "cancel",
+			"_comments": "Rhino attacks: undefended (Out for Blood is his boost card)"
+		},
+		{
+			"type": "other",
+			"value": "wait_for_player_turn"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Iron Fist"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				"Rhino - 1"
+			],
+			"deck_villain": [
+				"Advance #01186"
+			],
+			"schemes": [
+				{
+					"card": "01097b",
+					"tokens": {
+						"threat": 1
+					}
+				}
+			],
+			"identity1": [
+				{
+					"card": "Iron Fist #64001a",
+					"tokens": {
+						"damage": 3
+					}
+				}
+			],
+			"deck1": [
+				"Energy"
+			],
+			"discard_villain": [
+				"Out for Blood"
+			],
+			"hand1": [
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy"
+			],
+			"enemies1": [
+				"Hydra Mercenary"
+			],
+			"allies1": [],
+			"discard1": [
+				"Hercules #06011"
+			]
+		}
+	}
+}

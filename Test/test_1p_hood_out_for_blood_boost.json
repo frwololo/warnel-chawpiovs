@@ -1,0 +1,112 @@
+{
+	"_comments": "Out for Blood as a boost card: 'Boost: Resolve this card's When Revealed ability' (Deal 1 damage to the friendly character with the fewest remaining hit points). Rhino attacks (undefended, 2 damage), Out for Blood is his boost: Iron Fist takes 1 more damage. The boost's sequence step (do_blood) was refused while the card was still a boost card (can_execute_scripts only allows 'boost'): no damage",
+	"test_conditions": {
+		"ignore_order": [
+			"discard_villain"
+		]
+	},
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Iron Fist"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				"Rhino - 1"
+			],
+			"deck_villain": [
+				"Advance #01186",
+				"Hydra Mercenary",
+				"Out for Blood"
+			],
+			"schemes": [
+				{
+					"card": "01097b",
+					"tokens": {
+						"threat": 0
+					}
+				}
+			],
+			"identity1": [
+				"Iron Fist #64001a"
+			],
+			"deck1": [
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy"
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "next_phase",
+			"value": "1"
+		},
+		{
+			"type": "select",
+			"value": "cancel",
+			"_comments": "Rhino attacks: undefended (Out for Blood is his boost card)"
+		},
+		{
+			"type": "other",
+			"value": "wait_for_player_turn"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Iron Fist"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				"Rhino - 1"
+			],
+			"deck_villain": [
+				"Advance #01186"
+			],
+			"schemes": [
+				{
+					"card": "01097b",
+					"tokens": {
+						"threat": 1
+					}
+				}
+			],
+			"identity1": [
+				{
+					"card": "Iron Fist #64001a",
+					"tokens": {
+						"damage": 3
+					}
+				}
+			],
+			"deck1": [
+				"Energy"
+			],
+			"discard_villain": [
+				"Out for Blood"
+			],
+			"hand1": [
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy"
+			],
+			"enemies1": [
+				"Hydra Mercenary"
+			]
+		}
+	}
+}

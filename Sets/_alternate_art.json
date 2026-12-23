@@ -765,6 +765,26 @@
 				"en": [
 					"https://wololo.net/wc/images/alt_art/EN/01001a_promo_art.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"icons": {
+					"thwart": [0.9, 66.7],
+					"attack": [0.9, 96.9],
+					"defense": [-0.9, 127.6],
+					"heart": [0, 165.3]
+				},
+				"traits": {
+					"x": 166.8,
+					"y": 32.6
+				}
+			},
+			"wc_meta": {
+				"portrait": {
+					"x": 92,
+					"y": 90,
+					"w": 142,
+					"h": 152
+				}
 			}
 		}
 	},
@@ -841,6 +861,24 @@
 				"en": [
 					"https://wololo.net/wc/images/alt_art/EN/01001b_promo_art.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"icons": {
+					"recover": [0.9, 65.7],
+					"heart": [4.7, 145]
+				},
+				"traits": {
+					"x": 87.2,
+					"y": 338.4
+				}
+			},
+			"wc_meta": {
+				"portrait": {
+					"x": 88,
+					"y": 33,
+					"w": 154,
+					"h": 164
+				}
 			}
 		}
 	},

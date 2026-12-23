@@ -1,5 +1,6 @@
 #TEMPORARY tool, only created when the game runs from the Godot editor
-#(HeroDeckSelect): over the hero / alter-ego picture of the team selection,
+#(HeroDeckSelect, TeamSelection): over the hero / alter-ego picture and the
+#scenario's villain picture of the team selection,
 #positions the side icons, the traits and the portrait area of the art shown,
 #and saves them as "_side_icons_meta" and "wc_meta"/"portrait":
 # - alternate art: in res://Sets/_alternate_art.json, for that art
@@ -64,7 +65,8 @@ func _button(text, pos, method) -> Button:
 	add_child(b)
 	return b
 
-#the card shown changed (HeroDeckSelect.reload_texture)
+#the card shown changed (HeroDeckSelect.reload_texture,
+#TeamSelection.display_scenario_picture)
 func refresh(_card_id) -> void:
 	card_id = str(_card_id) if _card_id else ""
 	art_name = cfc.get_selected_alt_art(card_id) if card_id else ""

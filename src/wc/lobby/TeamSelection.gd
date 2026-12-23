@@ -185,6 +185,13 @@ func _ready():
 	fileDownloader.connect("file_downloaded", self, "_file_downloaded")
 	fileDownloader.connect("download_error", self, "_download_error")
 	_create_villain_alt_art_button()
+	#editor only: positions the villain's side icons and traits
+	#(AltArtLayoutEditor, as in HeroDeckSelect)
+	if OS.has_feature("editor"):
+		var picture = get_node("%ScenarioTexture")
+		_villain_layout_editor = load("res://src/wc/lobby/AltArtLayoutEditor.gd").new()
+		picture.add_child(_villain_layout_editor)
+		_villain_layout_editor.setup(picture)
 	gameData.cardImageDownloader.connect("download_complete", self, "_on_villain_alt_art_downloaded")
 
 	cfc.buttons_grab_focus_on_mouse_entered(self)
@@ -945,6 +952,7 @@ var _shown_villain_key = ""
 var _shown_expert_mode := false
 #the villain shown (alternate art button's tooltip), "" for none
 var _shown_villain_id := ""
+var _villain_layout_editor = null
 
 func display_scenario_picture(villain_key = "", is_expert_mode = false):
 	_shown_villain_key = villain_key
@@ -954,6 +962,8 @@ func display_scenario_picture(villain_key = "", is_expert_mode = false):
 	_shown_villain_id = str(villain["code"]) if villain else ""
 	_update_villain_alt_art_button(true)
 	if !villain:
+		if _villain_layout_editor:
+			_villain_layout_editor.refresh("")
 		var _error = 1
 		return
 	var villain_id = villain["code"]
@@ -966,6 +976,8 @@ func display_scenario_picture(villain_key = "", is_expert_mode = false):
 		if (imgtex):
 			scenario_picture.texture = imgtex
 			resize()
+	if _villain_layout_editor:
+		_villain_layout_editor.refresh(_shown_villain_id)
 			
 #		"options": [
 #			{

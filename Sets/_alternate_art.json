@@ -10394,6 +10394,28 @@
 				"en": [
 					"https://wololo.net/wc/images/alt_art/EN/32084_promo_art.jpg"
 				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.87
+				},
+				"icons": {
+					"scheme": [3.5, 43.9],
+					"attack": [3.1, 75.2],
+					"heart": [3, 137.8]
+				},
+				"traits": {
+					"x": 129.4,
+					"y": 281
+				}
+			},
+			"wc_meta": {
+				"portrait": {
+					"x": 62,
+					"y": 37,
+					"w": 133,
+					"h": 133
+				}
 			}
 		}
 	},

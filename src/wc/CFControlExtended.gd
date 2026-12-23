@@ -679,7 +679,7 @@ func get_database_patches():
 	return _database_patches
 
 #Sets/_alternate_art.json: card id -> {art name: {"urls": {lang: [urls]},
-#"_side_icons_meta": {...}}}, merged into the cards as "alt_art"
+#"_side_icons_meta": {...}, "wc_meta": {...}}}, merged into the cards as "alt_art"
 var _alternate_art = null
 func get_alternate_art_data() -> Dictionary:
 	if _alternate_art == null:
@@ -2078,6 +2078,24 @@ func get_alt_art_side_icons_meta(card_id):
 	var card = get_card_by_id(card_id)
 	return card.get("alt_art", {}).get(alt_art, {}).get("_side_icons_meta", {})
 
+#the card's wc_meta (_cdb_patches: portrait area...), with the keys of the
+#alternate art shown replacing the card's: its "wc_meta" in
+#_alternate_art.json, e.g. {"portrait": {"x", "y", "w", "h"}} when the face
+#is elsewhere on that art
+func get_wc_meta(card_id) -> Dictionary:
+	var card = get_card_by_id(card_id)
+	if !card:
+		return {}
+	var result: Dictionary = card.get("wc_meta", {})
+	var alt_art = get_selected_alt_art(card_id)
+	if alt_art:
+		var alt_meta = card.get("alt_art", {}).get(alt_art, {}).get("wc_meta", {})
+		if alt_meta and find_alt_img_file(card_id, alt_art):
+			result = result.duplicate()
+			for key in alt_meta:
+				result[key] = alt_meta[key]
+	return result
+
 #forgets the image file and textures of a card (its art changed, or was
 #downloaded)
 func invalidate_card_images(card_id) -> void:
@@ -2129,7 +2147,7 @@ func get_villain_portrait(card_id, callback_owner = null) -> Texture:
 	var area = default_area
 	
 	var card_data = get_card_by_id(card_id)
-	var meta_info = card_data.get("wc_meta", {}).get("portrait", {}) if card_data else {}
+	var meta_info = get_wc_meta(card_id).get("portrait", {}) if card_data else {}
 	if meta_info:
 		area = Rect2(
 			meta_info.get("x", default_area.position.x),
@@ -2188,7 +2206,7 @@ func get_hero_portrait(card_id, callback_owner = null) -> Texture:
 	var area = default_area
 	var card_data = get_card_by_id(card_id)
 
-	var meta_info = card_data.get("wc_meta", {}).get("portrait", {}) if card_data else {}
+	var meta_info = get_wc_meta(card_id).get("portrait", {}) if card_data else {}
 	if meta_info:
 		area = Rect2(
 			meta_info.get("x", default_area.position.x),

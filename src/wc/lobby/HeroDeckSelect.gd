@@ -36,6 +36,7 @@ onready var hero_stats_button := get_node("%HeroStats")
 #players_mode 1: switches the hero's art between its alternate arts
 #(Sets/_alternate_art.json) and back to the normal one
 var alt_art_button: TextureButton = null
+var _layout_editors := []
 onready var lobby = find_parent("TeamSelection")
 onready var h_highlights =  get_node("%HorizontalHighlights")
 onready var v_highlights =  get_node("%VerticalHighlights")
@@ -60,6 +61,13 @@ func _ready():
 	deckSelect.connect("item_selected", self, "_on_deck_changed")
 	deck_container.connect("resize_done", self, "_on_deck_container_resized")
 	_create_alt_art_button()
+	#TEMPORARY: alternate art layout tool, from the Godot editor only
+	if OS.has_feature("editor"):
+		for picture in [hero_picture_12, alter_ego_picture_12]:
+			var layout_editor = load("res://src/wc/lobby/AltArtLayoutEditor.gd").new()
+			picture.add_child(layout_editor)
+			layout_editor.setup(picture)
+			_layout_editors.append(layout_editor)
 	gameData.cardImageDownloader.connect("download_complete", self, "_on_alt_art_downloaded")
 	_load_players()
 	set_players_mode()
@@ -490,6 +498,9 @@ func reload_texture(callback_owner = null):
 		hero_picture_12.texture = null	
 		alter_ego_picture_12.texture = null
 	_update_mode1_extras()
+	if _layout_editors:
+		_layout_editors[0].refresh(hero_id)
+		_layout_editors[1].refresh(_alter_ego_id())
 
 #the hero card's other side (its alter-ego), the whole card as for the hero
 func _alter_ego_texture() -> Texture:

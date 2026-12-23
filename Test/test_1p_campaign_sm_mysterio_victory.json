@@ -18,29 +18,19 @@
 		],
 		"board": {
 			"deck1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Masterful Mirage"
-				}
+				"Energy",
+				"Masterful Mirage"
 			],
 			"identity1": [
-				{
-					"card": "She-Hulk"
-				}
+				"She-Hulk"
 			],
 			"upgrade_support1": [],
 			"enemies1": [
-				{
-					"card": "Hydra Bomber"
-				}
+				"Hydra Bomber"
 			],
 			"allies1": [],
 			"hand1": [
-				{
-					"card": "Strength"
-				}
+				"Strength"
 			],
 			"villain": [
 				{
@@ -51,15 +41,9 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Advance"
-				}
+				"Hydra Regular",
+				"Hydra Mercenary",
+				"Advance"
 			],
 			"schemes": [
 				{
@@ -70,9 +54,7 @@
 				}
 			],
 			"discard1": [
-				{
-					"card": "Masterful Mirage"
-				}
+				"Masterful Mirage"
 			]
 		}
 	},

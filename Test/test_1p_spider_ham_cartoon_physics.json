@@ -11,25 +11,15 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Mister sinister - 1"
-				}
+				"Mister sinister - 1"
 			],
 			"schemes": [
-				{
-					"card": "Taking Off - 2B"
-				}
+				"Taking Off - 2B"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Regular"
-				}
+				"Advance",
+				"Hydra Mercenary",
+				"Hydra Regular"
 			],
 			"others": [
 				{
@@ -38,24 +28,16 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Ham"
-				}
+				"Spider-Ham"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Cartoon Physics"
-				}
+				"Cartoon Physics"
 			],
 			"hand1": [
-				{
-					"card": "Making an entrance"
-				}
+				"Making an entrance"
 			]
 		}
 	},
@@ -90,24 +72,16 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Mister sinister - 1"
-				}
+				"Mister sinister - 1"
 			],
 			"schemes": [
-				{
-					"card": "Taking Off - 2B"
-				}
+				"Taking Off - 2B"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				}
+				"Advance"
 			],
 			"discard_villain": [
-				{
-					"card": "Hydra Regular"
-				}
+				"Hydra Regular"
 			],
 			"others": [
 				{
@@ -116,9 +90,7 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"identity1": [
 				{
@@ -130,19 +102,13 @@
 				}
 			],
 			"discard1": [
-				{
-					"card": "Cartoon Physics"
-				}
+				"Cartoon Physics"
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary"
 			],
 			"hand1": [
-				{
-					"card": "Making an entrance"
-				}
+				"Making an entrance"
 			]
 		}
 	}

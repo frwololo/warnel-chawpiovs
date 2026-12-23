@@ -16,62 +16,32 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"deck_villain":[
-				{
-					"card": "Hydra Mercenary"
-				},	
-				{
-					"card": "Hydra Mercenary"
-				},					
-				{
-					"card": "Hydra Mercenary"
-				},	
-				{
-					"card": "False Alarm"
-				},	
-				{
-					"card": "False Alarm"
-				},					
-				{
-					"card": "False Alarm"
-				},					
-				{
-					"card": "False Alarm"
-				},	
-				{
-					"card": "False Alarm"
-				},	
-				{
-					"card": "Hydra Mercenary"
-				},					
+				"Hydra Mercenary",	
+				"Hydra Mercenary",					
+				"Hydra Mercenary",	
+				"False Alarm",	
+				"False Alarm",					
+				"False Alarm",					
+				"False Alarm",	
+				"False Alarm",	
+				"Hydra Mercenary",					
 			
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "01002"
-				}
+				"Mockingbird",
+				"01002"
 			],
 			"identity2": [
 				{
@@ -80,12 +50,8 @@
 				}
 			],
 			"hand2": [
-				{
-					"card": "Energy Absorption"
-				},
-				{
-					"card": "Hawkeye - Clint Barton"
-				}
+				"Energy Absorption",
+				"Hawkeye - Clint Barton"
 			]			
 		}
 	},
@@ -111,53 +77,29 @@
 		],
 		"board": {
 			"deck_villain":[
-				{
-					"card": "Hydra Mercenary"
-				},	
-				{
-					"card": "Hydra Mercenary"
-				}				
+				"Hydra Mercenary",	
+				"Hydra Mercenary"				
 			
 			],
 			"discard_villain": [
-				{
-					"card": "False Alarm"
-				},	
-				{
-					"card": "False Alarm"
-				},					
-				{
-					"card": "False Alarm"
-				},					
-				{
-					"card": "False Alarm"
-				},	
-				{
-					"card": "False Alarm"
-				},
+				"False Alarm",	
+				"False Alarm",					
+				"False Alarm",					
+				"False Alarm",	
+				"False Alarm",
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "01002"
-				}
+				"Mockingbird",
+				"01002"
 			],
 			"identity2": [
 				{
@@ -166,12 +108,8 @@
 				}
 			],
 			"hand2": [
-				{
-					"card": "Energy Absorption"
-				},
-				{
-					"card": "Hawkeye - Clint Barton"
-				}
+				"Energy Absorption",
+				"Hawkeye - Clint Barton"
 			]			
 		}
 	}

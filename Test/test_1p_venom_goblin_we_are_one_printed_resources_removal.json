@@ -11,14 +11,10 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Venom Goblin - 1"
-				}
+				"Venom Goblin - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Symbiotic Thrall"
-				}
+				"Symbiotic Thrall"
 			],
 			"schemes": [
 				{
@@ -28,12 +24,8 @@
 						"glider": 1
 					}
 				},
-				{
-					"card": "Midtown Manhattan - C"
-				},
-				{
-					"card": "Upper Manhattan - D"
-				}
+				"Midtown Manhattan - C",
+				"Upper Manhattan - D"
 			],
 			"others": [
 				{
@@ -42,25 +34,15 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Web-Shot"
-				},
-				{
-					"card": "Jefferson Davis"
-				},
-				{
-					"card": "Ganke Lee"
-				}
+				"Web-Shot",
+				"Jefferson Davis",
+				"Ganke Lee"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man #27030a"
-				}
+				"Spider-Man #27030a"
 			],
 			"allies1": [
-				{
-					"card": "Jessica Jones"
-				}
+				"Jessica Jones"
 			]
 		}
 	},
@@ -82,14 +64,10 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Venom Goblin - 1"
-				}
+				"Venom Goblin - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Symbiotic Thrall"
-				}
+				"Symbiotic Thrall"
 			],
 			"schemes": [
 				{
@@ -99,12 +77,8 @@
 						"glider": 1
 					}
 				},
-				{
-					"card": "Midtown Manhattan - C"
-				},
-				{
-					"card": "Upper Manhattan - D"
-				}
+				"Midtown Manhattan - C",
+				"Upper Manhattan - D"
 			],
 			"others": [
 				{
@@ -113,25 +87,15 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Web-Shot"
-				},
-				{
-					"card": "Jefferson Davis"
-				},
-				{
-					"card": "Ganke Lee"
-				}
+				"Web-Shot",
+				"Jefferson Davis",
+				"Ganke Lee"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man #27030a"
-				}
+				"Spider-Man #27030a"
 			],
 			"allies1": [
-				{
-					"card": "Jessica Jones"
-				}
+				"Jessica Jones"
 			]
 		}
 	}

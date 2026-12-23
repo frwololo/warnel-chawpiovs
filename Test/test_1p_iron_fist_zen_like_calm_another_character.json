@@ -15,22 +15,14 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary",
+				"Hydra Mercenary"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"identity1": [
 				{
@@ -41,24 +33,12 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				}
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy"
 			],
 			"allies1": [
 				{
@@ -69,9 +49,7 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Zen-Like Calm"
-				}
+				"Zen-Like Calm"
 			]
 		}
 	},
@@ -97,22 +75,14 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary",
+				"Hydra Mercenary"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"identity1": [
 				{
@@ -124,24 +94,12 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				}
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy"
 			],
 			"allies1": [
 				{
@@ -153,9 +111,7 @@
 			],
 			"hand1": [],
 			"discard1": [
-				{
-					"card": "Zen-Like Calm"
-				}
+				"Zen-Like Calm"
 			]
 		}
 	}

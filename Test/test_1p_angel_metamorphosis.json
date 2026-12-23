@@ -12,15 +12,9 @@
 		"board": {
 			"discard_villain": [],
 			"deck_villain": [
-				{
-					"card": "Atlantean Guard #56165"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Ruler of Atlantis #56164"
-				}
+				"Atlantean Guard #56165",
+				"Hydra Mercenary",
+				"Ruler of Atlantis #56164"
 			],
 			"villain": [
 				{
@@ -31,9 +25,7 @@
 				}
 			],
 			"schemes": [
-				{
-					"card": "Gathering Support - 1B #56141b"
-				},
+				"Gathering Support - 1B #56141b",
 				{
 					"card": "Fearless Determination #56149",
 					"tokens": {
@@ -42,74 +34,34 @@
 				}
 			],
 			"set_aside": [
-				{
-					"card": "Archangel #42001c"
-				},
-				{
-					"card": "Angel #42001a"
-				},
-				{
-					"card": "Harpoon #42025"
-				},
-				{
-					"card": "Hook, Line, and Sinker #42026"
-				},
-				{
-					"card": "Harpoon's Harpoon #42027"
-				},
-				{
-					"card": "Spear Shot #42028"
-				},
-				{
-					"card": "Spear Shot #42028"
-				},
-				{
-					"card": "Captain America - 2 #56138"
-				},
-				{
-					"card": "Resistance Tactics - 2A #56142a"
-				},
-				{
-					"card": "Secret Avengers - 2B #56142b"
-				},
-				{
-					"card": "Fighting Dirty #56208"
-				},
-				{
-					"card": "The People's Hero #56210"
-				},
-				{
-					"card": "Recruited by Cap #56209"
-				},
-				{
-					"card": "No, You Move! #56207"
-				}
+				"Archangel #42001c",
+				"Angel #42001a",
+				"Harpoon #42025",
+				"Hook, Line, and Sinker #42026",
+				"Harpoon's Harpoon #42027",
+				"Spear Shot #42028",
+				"Spear Shot #42028",
+				"Captain America - 2 #56138",
+				"Resistance Tactics - 2A #56142a",
+				"Secret Avengers - 2B #56142b",
+				"Fighting Dirty #56208",
+				"The People's Hero #56210",
+				"Recruited by Cap #56209",
+				"No, You Move! #56207"
 			],
 			"removed_from_game": [
-				{
-					"card": "Superhero Resistance - 1A #56141a"
-				}
+				"Superhero Resistance - 1A #56141a"
 			],
 			"deck1": [
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Taunt #42016"
-				}
+				"Strength",
+				"Taunt #42016"
 			],
 			"identity1": [
-				{
-					"card": "Warren Worthington III"
-				}
+				"Warren Worthington III"
 			],
 			"hand1": [
-				{
-					"card": "Metamorphosis"
-				},
-				{
-					"card": "The Power of Flight"
-				}
+				"Metamorphosis",
+				"The Power of Flight"
 			],
 			"others": [
 				{
@@ -160,15 +112,9 @@
 		"board": {
 			"discard_villain": [],
 			"deck_villain": [
-				{
-					"card": "Atlantean Guard #56165"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Ruler of Atlantis #56164"
-				}
+				"Atlantean Guard #56165",
+				"Hydra Mercenary",
+				"Ruler of Atlantis #56164"
 			],
 			"villain": [
 				{
@@ -179,9 +125,7 @@
 				}
 			],
 			"schemes": [
-				{
-					"card": "Gathering Support - 1B #56141b"
-				},
+				"Gathering Support - 1B #56141b",
 				{
 					"card": "Fearless Determination #56149",
 					"tokens": {
@@ -190,76 +134,36 @@
 				}
 			],
 			"set_aside": [
-				{
-					"card": "Archangel #42001c"
-				},
-				{
-					"card": "Angel #42001a"
-				},
-				{
-					"card": "Harpoon #42025"
-				},
-				{
-					"card": "Hook, Line, and Sinker #42026"
-				},
-				{
-					"card": "Harpoon's Harpoon #42027"
-				},
-				{
-					"card": "Spear Shot #42028"
-				},
-				{
-					"card": "Spear Shot #42028"
-				},
-				{
-					"card": "Captain America - 2 #56138"
-				},
-				{
-					"card": "Resistance Tactics - 2A #56142a"
-				},
-				{
-					"card": "Secret Avengers - 2B #56142b"
-				},
-				{
-					"card": "Fighting Dirty #56208"
-				},
-				{
-					"card": "The People's Hero #56210"
-				},
-				{
-					"card": "Recruited by Cap #56209"
-				},
-				{
-					"card": "No, You Move! #56207"
-				}
+				"Archangel #42001c",
+				"Angel #42001a",
+				"Harpoon #42025",
+				"Hook, Line, and Sinker #42026",
+				"Harpoon's Harpoon #42027",
+				"Spear Shot #42028",
+				"Spear Shot #42028",
+				"Captain America - 2 #56138",
+				"Resistance Tactics - 2A #56142a",
+				"Secret Avengers - 2B #56142b",
+				"Fighting Dirty #56208",
+				"The People's Hero #56210",
+				"Recruited by Cap #56209",
+				"No, You Move! #56207"
 			],
 			"removed_from_game": [
-				{
-					"card": "Superhero Resistance - 1A #56141a"
-				}
+				"Superhero Resistance - 1A #56141a"
 			],
 			"discard1": [
-				{
-					"card": "The Power of Flight"
-				},
-				{
-					"card": "Metamorphosis"
-				}
+				"The Power of Flight",
+				"Metamorphosis"
 			],
 			"deck1": [
-				{
-					"card": "Strength"
-				}
+				"Strength"
 			],
 			"identity1": [
-				{
-					"card": "Angel #42001a"
-				}
+				"Angel #42001a"
 			],
 			"hand1": [
-				{
-					"card": "Taunt #42016"
-				}
+				"Taunt #42016"
 			],
 			"others": [
 				{

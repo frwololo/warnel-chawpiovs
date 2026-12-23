@@ -11,20 +11,12 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "hydra mercenary"
-				},
-				{
-					"card": "advance"
-				},
-				{
-					"card": "Hydra Bomber"
-				}
+				"hydra mercenary",
+				"advance",
+				"Hydra Bomber"
 			],
 			"schemes": [
 				{
@@ -35,28 +27,16 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"hand1": [
-				{
-					"card": "Great Responsibility"
-				},
-				{
-					"card": "Heroic Intuition"
-				},
-				{
-					"card": "Mockingbird #01083"
-				},
-				{
-					"card": "Spider-Man #27049"
-				}
+				"Great Responsibility",
+				"Heroic Intuition",
+				"Mockingbird #01083",
+				"Spider-Man #27049"
 			]
 		}
 	},
@@ -77,20 +57,12 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "hydra mercenary"
-				},
-				{
-					"card": "advance"
-				},
-				{
-					"card": "Hydra Bomber"
-				}
+				"hydra mercenary",
+				"advance",
+				"Hydra Bomber"
 			],
 			"schemes": [
 				{
@@ -101,28 +73,16 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"hand1": [
-				{
-					"card": "Great Responsibility"
-				},
-				{
-					"card": "Heroic Intuition"
-				},
-				{
-					"card": "Mockingbird #01083"
-				},
-				{
-					"card": "Spider-Man #27049"
-				}
+				"Great Responsibility",
+				"Heroic Intuition",
+				"Mockingbird #01083",
+				"Spider-Man #27049"
 			]
 		}
 	}

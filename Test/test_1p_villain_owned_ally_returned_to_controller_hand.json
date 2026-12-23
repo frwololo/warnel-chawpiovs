@@ -16,50 +16,26 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance #01186"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Advance #01186"
-				}
+				"Advance #01186",
+				"Hydra Mercenary",
+				"Advance #01186"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"identity1": [
-				{
-					"card": "Luke Cage #62001a"
-				}
+				"Luke Cage #62001a"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				}
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy"
 			],
 			"allies1": [
 				{
@@ -71,9 +47,7 @@
 				}
 			],
 			"upgrade_support1": [
-				{
-					"card": "Regroup"
-				}
+				"Regroup"
 			]
 		}
 	},
@@ -114,66 +88,38 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance #01186"
-				}
+				"Advance #01186"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"identity1": [
-				{
-					"card": "Luke Cage #62001a"
-				}
+				"Luke Cage #62001a"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"discard_villain": [
-				{
-					"card": "Advance #01186"
-				}
+				"Advance #01186"
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary"
 			],
 			"allies1": [],
 			"hand1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Wolfsbane - Rahne Sinclair #32092"
-				}
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy",
+				"Wolfsbane - Rahne Sinclair #32092"
 			],
 			"upgrade_support1": [],
 			"discard1": [
-				{
-					"card": "Regroup"
-				}
+				"Regroup"
 			]
 		}
 	}

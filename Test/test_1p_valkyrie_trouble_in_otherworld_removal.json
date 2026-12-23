@@ -19,56 +19,28 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Trouble in Otherworld"
-				}
+				"Advance",
+				"Hydra Soldier",
+				"Hydra Mercenary",
+				"Trouble in Otherworld"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"set_aside": [
-				{
-					"card": "Brunnhilde"
-				}
+				"Brunnhilde"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Visit Valhalla"
-				},
-				{
-					"card": "Tenacity"
-				},
-				{
-					"card": "Chooser of the Slain"
-				},
-				{
-					"card": "ShieldMaiden"
-				},
-				{
-					"card": "Dragonfang"
-				},
-				{
-					"card": "Genius"
-				}
+				"Energy",
+				"Visit Valhalla",
+				"Tenacity",
+				"Chooser of the Slain",
+				"ShieldMaiden",
+				"Dragonfang",
+				"Genius"
 			],
 			"identity1": [
-				{
-					"card": "Valkyrie #25001a"
-				}
+				"Valkyrie #25001a"
 			],
 			"upgrade_support1": [],
 			"enemies1": [
@@ -88,12 +60,8 @@
 			],
 			"allies1": [],
 			"hand1": [
-				{
-					"card": "Aragorn"
-				},
-				{
-					"card": "Annabelle Riggs"
-				}
+				"Aragorn",
+				"Annabelle Riggs"
 			]
 		}
 	},
@@ -179,37 +147,23 @@
 				}
 			],
 			"removed_from_game": [
-				{
-					"card": "Trouble in Otherworld"
-				}
+				"Trouble in Otherworld"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Soldier"
-				}
+				"Advance",
+				"Hydra Soldier"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"set_aside": [
-				{
-					"card": "Brunnhilde"
-				}
+				"Brunnhilde"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Valkyrie #25001a"
-				}
+				"Valkyrie #25001a"
 			],
 			"upgrade_support1": [],
 			"enemies1": [
@@ -219,9 +173,7 @@
 						"damage": 3
 					}
 				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary"
 			],
 			"others": [
 				{
@@ -230,32 +182,16 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Genius"
-				},
-				{
-					"card": "Dragonfang"
-				},
-				{
-					"card": "ShieldMaiden"
-				},
-				{
-					"card": "Chooser of the Slain"
-				},
-				{
-					"card": "Tenacity"
-				},
-				{
-					"card": "Visit Valhalla"
-				}
+				"Genius",
+				"Dragonfang",
+				"ShieldMaiden",
+				"Chooser of the Slain",
+				"Tenacity",
+				"Visit Valhalla"
 			],
 			"discard1": [
-				{
-					"card": "Annabelle Riggs"
-				},
-				{
-					"card": "Aragorn"
-				}
+				"Annabelle Riggs",
+				"Aragorn"
 			]
 		}
 	}

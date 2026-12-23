@@ -15,9 +15,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Black Widow - 1 #50064"
-				}
+				"Black Widow - 1 #50064"
 			],
 			"schemes": [
 				{
@@ -28,28 +26,16 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Grappling Hook #50069"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Advance",
+				"Hydra Regular",
+				"Grappling Hook #50069",
+				"Hydra Mercenary"
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"identity1": [
-				{
-					"card": "Maria Hill"
-				}
+				"Maria Hill"
 			],
 			"others": [
 				{
@@ -58,9 +44,7 @@
 				}
 			],
 			"allies1": [
-				{
-					"card": "Nick Fury #50002"
-				}
+				"Nick Fury #50002"
 			],
 			"upgrade_support1": [
 				{
@@ -77,18 +61,10 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "The douglass"
-				},
-				{
-					"card": "Organizational Support"
-				},
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Super Spies"
-				}
+				"The douglass",
+				"Organizational Support",
+				"Strength",
+				"Super Spies"
 			]
 		}
 	},
@@ -118,12 +94,8 @@
 		],
 		"board": {
 			"discard_villain": [
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Black Widow's Gauntlet #50068"
-				}
+				"Hydra Mercenary",
+				"Black Widow's Gauntlet #50068"
 			],
 			"villain": [
 				{
@@ -142,20 +114,12 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Grappling Hook #50069"
-				}
+				"Advance",
+				"Hydra Regular",
+				"Grappling Hook #50069"
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"identity1": [
 				{
@@ -166,9 +130,7 @@
 				}
 			],
 			"allies1": [
-				{
-					"card": "Nick Fury #50002"
-				}
+				"Nick Fury #50002"
 			],
 			"upgrade_support1": [
 				{
@@ -185,18 +147,10 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "The douglass"
-				},
-				{
-					"card": "Organizational Support"
-				},
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Super Spies"
-				}
+				"The douglass",
+				"Organizational Support",
+				"Strength",
+				"Super Spies"
 			]
 		}
 	}

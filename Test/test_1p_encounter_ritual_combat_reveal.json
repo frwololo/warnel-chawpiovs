@@ -11,25 +11,15 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Armored Guard"
-				},
-				{
-					"card": "Ritual Combat"
-				}
+				"Hydra Mercenary",
+				"Armored Guard",
+				"Ritual Combat"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				},
+				"01097b",
 				{
 					"card": "Bomb scare",
 					"tokens": {
@@ -38,24 +28,16 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "Black Panther"
-				}
+				"Black Panther"
 			],
 			"allies1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"hand1": [
-				{
-					"card": "01002"
-				}
+				"01002"
 			]
 		}
 	},
@@ -80,27 +62,17 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"discard_villain": [
-				{
-					"card": "Armored Guard"
-				},
-				{
-					"card": "Ritual Combat"
-				}
+				"Armored Guard",
+				"Ritual Combat"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				},
+				"01097b",
 				{
 					"card": "Bomb scare",
 					"tokens": {
@@ -109,9 +81,7 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
 				{
@@ -122,14 +92,10 @@
 				}
 			],
 			"allies1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"hand1": [
-				{
-					"card": "01002"
-				}
+				"01002"
 			]
 		}
 	}

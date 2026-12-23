@@ -14,32 +14,16 @@
 		"board": {
 			"discard_villain": [],
 			"deck_villain": [
-				{
-					"card": "Plugged In #45154"
-				},
-				{
-					"card": "Celestial Armor"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Celestial Weapon"
-				},
-				{
-					"card": "Staggering Strength"
-				},
-				{
-					"card": "Advance #01186"
-				},
-				{
-					"card": "Technological Interface"
-				}
+				"Plugged In #45154",
+				"Celestial Armor",
+				"Hydra Mercenary",
+				"Celestial Weapon",
+				"Staggering Strength",
+				"Advance #01186",
+				"Technological Interface"
 			],
 			"villain": [
-				{
-					"card": "Apocalypse - 1 #45184a"
-				}
+				"Apocalypse - 1 #45184a"
 			],
 			"schemes": [
 				{
@@ -57,45 +41,25 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Captain Britain - Brian Braddock #41012"
-				},
-				{
-					"card": "Psionic Redirect"
-				}
+				"Captain Britain - Brian Braddock #41012",
+				"Psionic Redirect"
 			],
 			"identity1": [
-				{
-					"card": "Psylocke #41001a"
-				}
+				"Psylocke #41001a"
 			],
 			"set_aside": [
-				{
-					"card": "Apocalypse - 1 #45184b"
-				},
-				{
-					"card": "Apocalypse - 1 #45184c"
-				},				
-				{
-					"card": "The Rise of Apocalypse - 2A"
-				},
-				{
-					"card": "The Rise of Apocalypse - 2B"
-				}
+				"Apocalypse - 1 #45184b",
+				"Apocalypse - 1 #45184c",				
+				"The Rise of Apocalypse - 2A",
+				"The Rise of Apocalypse - 2B"
 			],
 			"enemies1": [],
 			"allies1": [
-				{
-					"card": "Cypher - Doug Ramsey"
-				}
+				"Cypher - Doug Ramsey"
 			],
 			"upgrade_support1": [
-				{
-					"card": "psi-knife"
-				},
-				{
-					"card": "psi-katana"
-				}
+				"psi-knife",
+				"psi-katana"
 			]
 		}
 	},
@@ -118,33 +82,19 @@
 		],
 		"board": {
 			"discard_villain": [
-				{
-					"card": "Advance #01186"
-				},			
-				{
-					"card": "Technological Interface"
-				}
+				"Advance #01186",			
+				"Technological Interface"
 			],
 			"deck_villain": [
-				{
-					"card": "Plugged In #45154"
-				},
-				{
-					"card": "Celestial Armor"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Celestial Weapon"
-				},
+				"Plugged In #45154",
+				"Celestial Armor",
+				"Hydra Mercenary",
+				"Celestial Weapon",
 
 
 			],
 			"villain": [
-				{
-					"card": "Apocalypse - 1 #45184c"
-				}
+				"Apocalypse - 1 #45184c"
 			],
 			"schemes": [
 				{
@@ -153,34 +103,20 @@
 						"threat": 6
 					}
 				},			
-				{
-					"card": "The Rise of Apocalypse - 2B"
-				},
+				"The Rise of Apocalypse - 2B",
 
 			],
 			"deck1": [
-				{
-					"card": "Captain Britain - Brian Braddock #41012"
-				},
-				{
-					"card": "Psionic Redirect"
-				}
+				"Captain Britain - Brian Braddock #41012",
+				"Psionic Redirect"
 			],
 			"identity1": [
-				{
-					"card": "Psylocke #41001a"
-				}
+				"Psylocke #41001a"
 			],
 			"set_aside": [
-				{
-					"card": "Apocalypse - 1 #45184a"
-				},
-				{
-					"card": "En Sabah Nur's Pyramid - 1B #45147b",
-				},				
-				{
-					"card": "Apocalypse - 1 #45184b"
-				},				
+				"Apocalypse - 1 #45184a",
+				"En Sabah Nur's Pyramid - 1B #45147b",				
+				"Apocalypse - 1 #45184b",				
 			],
 			"others": [
 							{
@@ -190,17 +126,11 @@
 			],
 			"enemies1": [],
 			"allies1": [
-				{
-					"card": "Cypher - Doug Ramsey"
-				}
+				"Cypher - Doug Ramsey"
 			],
 			"upgrade_support1": [
-				{
-					"card": "psi-knife"
-				},
-				{
-					"card": "psi-katana"
-				}
+				"psi-knife",
+				"psi-katana"
 			]
 		}
 	}

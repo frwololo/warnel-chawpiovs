@@ -16,9 +16,7 @@
 					"card": "Gang-Up #01189",
 					"owner_hero_id": 0
 				},
-				{
-					"card": "Hydra Mercenary"
-				},
+				"Hydra Mercenary",
 				{
 					"card": "Advance #01186",
 					"owner_hero_id": 0
@@ -29,9 +27,7 @@
 				}
 			],
 			"villain": [
-				{
-					"card": "Magneto - 1 #32138"
-				}
+				"Magneto - 1 #32138"
 			],
 			"schemes": [
 				{
@@ -94,8 +90,7 @@
 					}
 				}
 			],
-			"allies1": [{
-			"card": "Mockingbird"}
+			"allies1": ["Mockingbird"
 			],
 			"upgrade_support1": [
 				{
@@ -135,27 +130,21 @@
 		],
 		"board": {
 			"discard_villain": [
-				{
-					"card": "Delgado",
-				}
+				"Delgado"
 			],
 			"deck_villain": [
 				{
 					"card": "Gang-Up #01189",
 					"owner_hero_id": 0
 				},
-				{
-					"card": "Hydra Mercenary"
-				},
+				"Hydra Mercenary",
 				{
 					"card": "Advance #01186",
 					"owner_hero_id": 0
 				}
 			],
 			"villain": [
-				{
-					"card": "Magneto - 1 #32138"
-				}
+				"Magneto - 1 #32138"
 			],
 			"others": [
 				{
@@ -217,8 +206,7 @@
 					}
 				}
 			],
-			"allies1": [{
-			"card": "Mockingbird"}
+			"allies1": ["Mockingbird"
 			],
 			"upgrade_support1": [
 				{

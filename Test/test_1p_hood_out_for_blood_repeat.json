@@ -15,19 +15,13 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"identity1": [
 				{
@@ -46,29 +40,15 @@
 				}
 			],
 			"encounters_facedown1": [
-				{
-					"card": "Out for Blood"
-				}
+				"Out for Blood"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				}
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy"
 			]
 		}
 	},
@@ -89,22 +69,14 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				},
-				{
-					"card": "Out for Blood"
-				}
+				"01097b",
+				"Out for Blood"
 			],
 			"identity1": [
 				{
@@ -116,9 +88,7 @@
 			],
 			"allies1": [],
 			"discard1": [
-				{
-					"card": "Hercules #06011"
-				}
+				"Hercules #06011"
 			],
 			"encounters_facedown1": []
 		}

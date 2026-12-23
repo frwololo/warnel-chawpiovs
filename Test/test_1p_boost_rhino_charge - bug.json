@@ -12,36 +12,22 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"deck_villain":[
-				{
-					"card": "hydra mercenary"
-				},				
-				{
-					"card": "hydra mercenary"
-				},			
-				{
-					"card": "charge"
-				},
+				"hydra mercenary",				
+				"hydra mercenary",			
+				"charge",
 			
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Jessica Jones"
-				}			
+				"Jessica Jones"			
 			],
 			"identity1": [
-				{
-					"card": "Captain Marvel"
-				}
+				"Captain Marvel"
 			]
 		}
 	},
@@ -67,35 +53,23 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094",
-				}				
+				"01094"				
 			],		
 			"discard_villain":[		
-				{
-					"card": "charge"
-				},
+				"charge",
 			
 			],
 			"deck_villain":[
-				{
-					"card": "hydra mercenary"
-				},
+				"hydra mercenary",
 			],			
 			"schemes": [
-				{
-					"card": "01097b",
-				}
+				"01097b"
 			],
 			"enemies1":[
-				{
-					"card": "hydra mercenary"
-				},
+				"hydra mercenary",
 			],
 			"deck1": [
-				{
-					"card": "Jessica Jones"
-				}				
+				"Jessica Jones"				
 			],
 			"identity1": [
 				{

@@ -11,40 +11,24 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Absorbing Man - 1"
-				}
+				"Absorbing Man - 1"
 			],
 			"schemes": [
-				{
-					"card": "None shall Pass"
-				}
+				"None shall Pass"
 			],
 			"deck1": [
-				{
-					"card": "Explosive Arrow"
-				}
+				"Explosive Arrow"
 			],
 			"identity1": [
-				{
-					"card": "Hawkeye #04001a"
-				}
+				"Hawkeye #04001a"
 			],
 			"upgrade_support1":[
-				{
-					"card" : "Expert Marksman",
-				},
-				{
-					"card" : "Hawkeye's Bow",
-				}				
+				"Expert Marksman",
+				"Hawkeye's Bow"				
 			],
 			"hand1": [
-				{
-					"card": "Sonic Arrow"
-				},
-				{
-					"card": "The Power of Justice"
-				},
+				"Sonic Arrow",
+				"The Power of Justice",
 			]
 		}
 	},
@@ -76,19 +60,13 @@
 				}
 			],
 			"schemes": [
-				{
-					"card": "None shall Pass"
-				}
+				"None shall Pass"
 			],
 			"deck1": [
-				{
-					"card": "Explosive Arrow"
-				}
+				"Explosive Arrow"
 			],
 			"identity1": [
-				{
-					"card": "Hawkeye #04001a"
-				}
+				"Hawkeye #04001a"
 			],
 			"upgrade_support1":[
 				{
@@ -101,12 +79,8 @@
 				}					
 			],
 			"discard1": [
-				{
-					"card": "The Power of Justice"
-				},			
-				{
-					"card": "Sonic Arrow"
-				},
+				"The Power of Justice",			
+				"Sonic Arrow",
 			]
 		}
 	}

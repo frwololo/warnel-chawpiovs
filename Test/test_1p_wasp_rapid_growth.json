@@ -11,53 +11,33 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Advance",
+				"Hydra Mercenary"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Wasp #13001a"
-				}
+				"Wasp #13001a"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Combat Training"
-				}
+				"Combat Training"
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Regular"
-				}
+				"Hydra Regular"
 			],
 			"allies1": [
 
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Rapid Growth #13005"
-				}
+				"Mockingbird",
+				"Rapid Growth #13005"
 			]
 		}
 	},
@@ -100,48 +80,30 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Advance",
+				"Hydra Mercenary"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Wasp #13001c"
-				}
+				"Wasp #13001c"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Combat Training"
-				}
+				"Combat Training"
 			],
 			"discard_villain": [
-				{
-					"card": "Hydra Regular"
-				}
+				"Hydra Regular"
 			],
 			"allies1": [
 
 			],
 			"discard1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Rapid Growth #13005"
-				}
+				"Mockingbird",
+				"Rapid Growth #13005"
 			]
 		}
 	}

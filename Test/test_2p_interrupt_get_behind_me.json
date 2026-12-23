@@ -16,60 +16,34 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"deck_villain":[
-				{
-					"card": "hydra soldier"
-				},			
-				{
-					"card": "hydra mercenary"
-				},	
-				{
-					"card": "armored guard"
-				},					
-				{
-					"card": "advance"
-				},
+				"hydra soldier",			
+				"hydra mercenary",	
+				"armored guard",					
+				"advance",
 			
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "01002"
-				}
+				"Mockingbird",
+				"01002"
 			],
 			"identity2": [
-				{
-					"card": "Black Panther"
-				}
+				"Black Panther"
 			],
 			"hand2": [
-				{
-					"card": "get behind me!"
-				},
-				{
-					"card": "Armored Vest"
-				},				
+				"get behind me!",
+				"Armored Vest",				
 			]			
 		}
 	},
@@ -107,52 +81,32 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"deck_villain":[
-				{
-					"card": "hydra soldier"
-				},
+				"hydra soldier",
 			],
 			"discard_villain": [
 
-				{
-					"card": "hydra mercenary"
-				},					
-				{
-					"card": "advance"
-				},
+				"hydra mercenary",					
+				"advance",
 			
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "01002"
-				}
+				"Mockingbird",
+				"01002"
 			],
 			"enemies2": [
-				{
-					"card": "armored guard"
-				},	
+				"armored guard",	
 			],
 			"identity2": [
 				{
@@ -161,12 +115,8 @@
 				}
 			],
 			"discard2": [
-				{
-					"card": "Armored Vest"
-				},				
-				{
-					"card": "get behind me!"
-				},
+				"Armored Vest",				
+				"get behind me!",
 			]			
 		}
 	}

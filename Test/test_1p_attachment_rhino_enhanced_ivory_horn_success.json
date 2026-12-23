@@ -11,50 +11,28 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"deck_villain":[			
-				{
-					"card": "Enhanced Ivory Horn"
-				},
+				"Enhanced Ivory Horn",
 			
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "For Justice!"
-				},
-				{
-					"card": "Aunt May"
-				},
-				{
-					"card": "Spider-Tracer"
-				},				
+				"Mockingbird",
+				"Strength",
+				"Energy",
+				"For Justice!",
+				"Aunt May",
+				"Spider-Tracer",				
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"allies1": [
-				{
-					"card": "Jessica Jones",
-				}
+				"Jessica Jones"
 			]
 		}
 	},
@@ -83,51 +61,29 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"discard_villain":[			
-				{
-					"card": "Enhanced Ivory Horn"
-				},
+				"Enhanced Ivory Horn",
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"discard1": [
-				{
-					"card": "Strength"
-				},			
-				{
-					"card": "Mockingbird"
-				},
+				"Strength",			
+				"Mockingbird",
 			],
 			"hand1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "For Justice!"
-				},
-				{
-					"card": "Aunt May"
-				},
-				{
-					"card": "Spider-Tracer"
-				},				
+				"Energy",
+				"For Justice!",
+				"Aunt May",
+				"Spider-Tracer",				
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"allies1": [
-				{
-					"card": "Jessica Jones",
-				}
+				"Jessica Jones"
 			]
 		}
 	}

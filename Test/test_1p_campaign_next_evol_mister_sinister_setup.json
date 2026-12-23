@@ -53,12 +53,8 @@
 		"phase": "PLAYER_TURN",
 		"board": {
 			"schemes": [
-				{
-					"card": "Bulking Up"
-				},
-				{
-					"card": "Practice Maneuvers"
-				},				
+				"Bulking Up",
+				"Practice Maneuvers",				
 				{
 					"card": "Teleported Away",
 					"tokens": {
@@ -81,9 +77,7 @@
 						"assembly": 1
 					}
 				},
-				{
-					"card": "geared up"
-				}
+				"geared up"
 			]
 		}
 	}

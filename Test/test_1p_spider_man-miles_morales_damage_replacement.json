@@ -11,9 +11,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Venom - 1"
-				}
+				"Venom - 1"
 			],
 			"schemes": [
 				{
@@ -24,49 +22,27 @@
 				}
 			],
 			"villain_misc": [
-				{
-					"card": "Bell Tower"
-				}
+				"Bell Tower"
 			],
 			"deck_villain": [
-				{
-					"card": "Friends and Family"
-				},
-				{
-					"card": "Caught Off guard"
-				},
-				{
-					"card": "Loose Ends"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Sandman"
-				},
-				{
-					"card": "Guard the Bell Tower"
-				}
+				"Friends and Family",
+				"Caught Off guard",
+				"Loose Ends",
+				"Hydra Mercenary",
+				"Sandman",
+				"Guard the Bell Tower"
 			],
 			"deck1": [
-				{
-					"card": "Strength"
-				}
+				"Strength"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Power Within"
-				}
+				"Power Within"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man #27030a"
-				}
+				"Spider-Man #27030a"
 			],
 			"hand1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			]
 		}
 	},
@@ -132,44 +108,24 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Friends and Family"
-				},
-				{
-					"card": "Caught Off guard"
-				},
-				{
-					"card": "Loose Ends"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Sandman"
-				},
-				{
-					"card": "Guard the Bell Tower"
-				}
+				"Friends and Family",
+				"Caught Off guard",
+				"Loose Ends",
+				"Hydra Mercenary",
+				"Sandman",
+				"Guard the Bell Tower"
 			],
 			"deck1": [
-				{
-					"card": "Strength"
-				}
+				"Strength"
 			],
 			"discard1": [
-				{
-					"card": "Power Within"
-				}
+				"Power Within"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man #27030a"
-				}
+				"Spider-Man #27030a"
 			],
 			"hand1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			]
 		}
 	}

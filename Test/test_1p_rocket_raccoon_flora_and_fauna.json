@@ -11,20 +11,12 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Armored Guard"
-				}				
+				"Hydra Soldier",
+				"Hydra Mercenary",
+				"Armored Guard"				
 			],
 			"villain": [
-				{
-					"card": "Drang - 1"
-				}
+				"Drang - 1"
 			],
 			"schemes": [
 				{
@@ -33,22 +25,14 @@
 				}
 			],
 			"identity1": [
-				{
-					"card": "Rocket Raccoon #16029a"
-				}
+				"Rocket Raccoon #16029a"
 			],
 			"deck1": [
-				{
-					"card": "the Power of Aggression"
-				},
-				{
-					"card": "Mockingbird"
-				}					
+				"the Power of Aggression",
+				"Mockingbird"					
 			],
 			"allies1": [
-				{
-					"card": "Groot #16047"
-				}
+				"Groot #16047"
 			],
 			"upgrade_support1": [
 				{
@@ -57,12 +41,8 @@
 				}
 			],			
 			"hand1": [
-				{
-					"card": "Flora and Fauna",
-				},
-				{
-					"card": "Chase them down",
-				}				
+				"Flora and Fauna",
+				"Chase them down"				
 			],
 			"villain_misc": [
 				{
@@ -105,15 +85,9 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Armored Guard"
-				}				
+				"Hydra Soldier",
+				"Hydra Mercenary",
+				"Armored Guard"				
 			],
 			"villain": [
 				{
@@ -128,22 +102,14 @@
 				}
 			],
 			"identity1": [
-				{
-					"card": "Rocket Raccoon #16029a"
-				}
+				"Rocket Raccoon #16029a"
 			],
 			"deck1": [
-				{
-					"card": "the Power of Aggression"
-				},
-				{
-					"card": "Mockingbird"
-				}					
+				"the Power of Aggression",
+				"Mockingbird"					
 			],
 			"allies1": [
-				{
-					"card": "Groot #16047"
-				}
+				"Groot #16047"
 			],
 			"upgrade_support1": [
 				{
@@ -153,12 +119,8 @@
 				}
 			],			
 			"discard1": [
-				{
-					"card": "Chase them down",
-				},			
-				{
-					"card": "Flora and Fauna",
-				},
+				"Chase them down",			
+				"Flora and Fauna",
 				
 			],
 			"villain_misc": [

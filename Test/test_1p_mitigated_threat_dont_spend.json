@@ -21,12 +21,8 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary",
+				"Hydra Mercenary"
 			],
 			"schemes": [
 				{
@@ -104,9 +100,7 @@
 		],
 		"board": {
 			"discard1": [
-				{
-					"card": "Mitigated Threat"
-				}
+				"Mitigated Threat"
 			]
 		}
 	}

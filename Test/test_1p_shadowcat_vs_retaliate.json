@@ -12,18 +12,10 @@
 		"board": {
 			"discard_villain": [],
 			"deck_villain": [
-				{
-					"card": "Stun Beam #32116"
-				},
-				{
-					"card": "Sentinel Mark VIII #32114"
-				},
-				{
-					"card": "Advance #01186"
-				},
-				{
-					"card": "Insert Virus Program #32120"
-				}
+				"Stun Beam #32116",
+				"Sentinel Mark VIII #32114",
+				"Advance #01186",
+				"Insert Virus Program #32120"
 			],
 			"villain": [
 				{
@@ -57,37 +49,23 @@
 			],
 			"discard1": [],
 			"enemies1": [
-				{
-					"card": "Badoon Sentry"
-				}
+				"Badoon Sentry"
 			],
 			"identity1": [
-				{
-					"card": "Shadowcat #32030a"
-				}
+				"Shadowcat #32030a"
 			],
 			"allies1": [
-				{
-					"card": "Wolverine #32041"
-				}
+				"Wolverine #32041"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Solid #32031a"
-				}
+				"Solid #32031a"
 			],
 			"hand1": [
-				{
-					"card": "Team Strike"
-				},
-				{
-					"card": "Acute control"
-				}
+				"Team Strike",
+				"Acute control"
 			],
 			"set_aside": [
-				{
-					"card": "Phased #32031b"
-				}
+				"Phased #32031b"
 			]
 		}
 	},
@@ -122,18 +100,10 @@
 		"board": {
 			"discard_villain": [],
 			"deck_villain": [
-				{
-					"card": "Stun Beam #32116"
-				},
-				{
-					"card": "Sentinel Mark VIII #32114"
-				},
-				{
-					"card": "Advance #01186"
-				},
-				{
-					"card": "Insert Virus Program #32120"
-				}
+				"Stun Beam #32116",
+				"Sentinel Mark VIII #32114",
+				"Advance #01186",
+				"Insert Virus Program #32120"
 			],
 			"villain": [
 				{
@@ -183,27 +153,17 @@
 				}
 			],
 			"allies1": [
-				{
-					"card": "Wolverine #32041"
-				}
+				"Wolverine #32041"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Phased #32031b"
-				}
+				"Phased #32031b"
 			],
 			"hand1": [
-				{
-					"card": "Team Strike"
-				},
-				{
-					"card": "Acute control"
-				}
+				"Team Strike",
+				"Acute control"
 			],
 			"set_aside": [
-				{
-					"card": "Solid #32031a"
-				}
+				"Solid #32031a"
 			]
 		}
 	}

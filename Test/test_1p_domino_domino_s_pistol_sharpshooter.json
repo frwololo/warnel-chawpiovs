@@ -19,15 +19,9 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Back in Action"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Regular",
+				"Back in Action",
+				"Hydra Mercenary"
 			],
 			"others": [
 				{
@@ -45,42 +39,24 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Diamondback #40038"
-				},
-				{
-					"card": "Lucky and Good"
-				}
+				"Energy",
+				"Diamondback #40038",
+				"Lucky and Good"
 			],
 			"identity1": [
-				{
-					"card": "Domino"
-				}
+				"Domino"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Domino's Pistol"
-				},
-				{
-					"card": "Sharpshooter"
-				}
+				"Domino's Pistol",
+				"Sharpshooter"
 			],
 			"enemies1": [
-				{
-					"card": "Riptide #40099"
-				}
+				"Riptide #40099"
 			],
 			"allies1": [],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Strength"
-				}
+				"Mockingbird",
+				"Strength"
 			]
 		}
 	},
@@ -118,15 +94,9 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Back in Action"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Regular",
+				"Back in Action",
+				"Hydra Mercenary"
 			],
 			"others": [
 				{
@@ -144,44 +114,26 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Domino"
-				}
+				"Domino"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Domino's Pistol"
-				},
-				{
-					"card": "Sharpshooter"
-				}
+				"Domino's Pistol",
+				"Sharpshooter"
 			],
 			"enemies1": [
-				{
-					"card": "Riptide #40099"
-				}
+				"Riptide #40099"
 			],
 			"discard1": [
-				{
-					"card": "Lucky and Good"
-				},			
-				{
-					"card": "Diamondback #40038"
-				},
+				"Lucky and Good",			
+				"Diamondback #40038",
 
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Strength"
-				}
+				"Mockingbird",
+				"Strength"
 			]
 		}
 	}

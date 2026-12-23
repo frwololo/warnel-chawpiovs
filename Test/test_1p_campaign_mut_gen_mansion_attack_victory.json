@@ -23,19 +23,13 @@
 		],
 		"board": {
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "She-Hulk"
-				}
+				"She-Hulk"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Coup de Grâce #32176"
-				}
+				"Coup de Grâce #32176"
 			],
 			"enemies1": [],
 			"allies1": [
@@ -45,9 +39,7 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Strength"
-				}
+				"Strength"
 			],
 			"villain": [
 				{
@@ -59,31 +51,17 @@
 				}
 			],
 			"schemes": [
-				{
-					"card": "32126"
-				}
+				"32126"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Nimrod"
-				}
+				"Hydra Regular",
+				"Hydra Mercenary",
+				"Advance",
+				"Nimrod"
 			],
 			"victory_display": [
-				{
-					"card": "32122a"
-				},
-				{
-					"card": "32174b"
-				}
+				"32122a",
+				"32174b"
 			]
 		}
 	},

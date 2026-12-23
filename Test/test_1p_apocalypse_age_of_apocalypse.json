@@ -13,18 +13,10 @@
 		"board": {
 			"discard_villain": [],
 			"deck_villain": [
-				{
-					"card": "Wolf Among Sheep #45110"
-				},
-				{
-					"card": "Biomorphing #45107"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Advance #01186"
-				}
+				"Wolf Among Sheep #45110",
+				"Biomorphing #45107",
+				"Hydra Mercenary",
+				"Advance #01186"
 			],
 			"villain": [
 				{
@@ -55,76 +47,32 @@
 				}
 			],
 			"set_aside": [
-				{
-					"card": "Ironheart #29002a"
-				},
-				{
-					"card": "Ironheart #29003a"
-				},
-				{
-					"card": "Riri Williams #29002b"
-				},
-				{
-					"card": "Riri Williams #29003b"
-				},
-				{
-					"card": "Ironheart #29001a"
-				},
-				{
-					"card": "Rule by Force #29029"
-				},
-				{
-					"card": "Lucia von Bardas #29030"
-				},
-				{
-					"card": "Cyborg Tech #29031"
-				},
-				{
-					"card": "Political Retribution #29032"
-				},
-				{
-					"card": "Political Retribution #29032"
-				},
-				{
-					"card": "Apocalypse - 3 #45102a"
-				},
-				{
-					"card": "Apocalypse - IV #45102b"
-				},
-				{
-					"card": "The Towering Citadel #45104b"
-				},
-				{
-					"card": "Abyss #45181b"
-				},
-				{
-					"card": "Sugar Man #45182b"
-				},
-				{
-					"card": "No Longer Worthy #45105b"
-				},
-				{
-					"card": "Mikhail Rasputin #45183b"
-				},
-				{
-					"card": "Mister Sinister #45179b"
-				},
-				{
-					"card": "The Tyrant's Throne #45105a"
-				}
+				"Ironheart #29002a",
+				"Ironheart #29003a",
+				"Riri Williams #29002b",
+				"Riri Williams #29003b",
+				"Ironheart #29001a",
+				"Rule by Force #29029",
+				"Lucia von Bardas #29030",
+				"Cyborg Tech #29031",
+				"Political Retribution #29032",
+				"Political Retribution #29032",
+				"Apocalypse - 3 #45102a",
+				"Apocalypse - IV #45102b",
+				"The Towering Citadel #45104b",
+				"Abyss #45181b",
+				"Sugar Man #45182b",
+				"No Longer Worthy #45105b",
+				"Mikhail Rasputin #45183b",
+				"Mister Sinister #45179b",
+				"The Tyrant's Throne #45105a"
 			],
 			"removed_from_game": [
-				{
-					"card": "The Age of Apocalypse - 1A #45103a"
-				}
+				"The Age of Apocalypse - 1A #45103a"
 			],
 			"deck1": [
-				{
-					"card": "Push Ahead #29018"
-				},
-				{
-					"card": "Ingenuity #29027"
-				}
+				"Push Ahead #29018",
+				"Ingenuity #29027"
 			],
 			"discard1": [],
 			"enemies1": [
@@ -176,17 +124,11 @@
 		],
 		"board": {
 			"discard_villain": [
-				{
-					"card": "Advance #01186"
-				}
+				"Advance #01186"
 			],
 			"deck_villain": [
-				{
-					"card": "Wolf Among Sheep #45110"
-				},
-				{
-					"card": "Biomorphing #45107"
-				}
+				"Wolf Among Sheep #45110",
+				"Biomorphing #45107"
 			],
 			"villain": [
 				{
@@ -217,76 +159,32 @@
 				}
 			],
 			"set_aside": [
-				{
-					"card": "Ironheart #29002a"
-				},
-				{
-					"card": "Ironheart #29003a"
-				},
-				{
-					"card": "Riri Williams #29002b"
-				},
-				{
-					"card": "Riri Williams #29003b"
-				},
-				{
-					"card": "Ironheart #29001a"
-				},
-				{
-					"card": "Rule by Force #29029"
-				},
-				{
-					"card": "Lucia von Bardas #29030"
-				},
-				{
-					"card": "Cyborg Tech #29031"
-				},
-				{
-					"card": "Political Retribution #29032"
-				},
-				{
-					"card": "Political Retribution #29032"
-				},
-				{
-					"card": "Apocalypse - IV #45102b"
-				},
-				{
-					"card": "The Towering Citadel #45104b"
-				},
-				{
-					"card": "Abyss #45181b"
-				},
-				{
-					"card": "Sugar Man #45182b"
-				},
-				{
-					"card": "No Longer Worthy #45105b"
-				},
-				{
-					"card": "Mikhail Rasputin #45183b"
-				},
-				{
-					"card": "Mister Sinister #45179b"
-				},
-				{
-					"card": "The Tyrant's Throne #45105a"
-				},
-				{
-					"card": "Apocalypse - 2 #45101b"
-				},				
+				"Ironheart #29002a",
+				"Ironheart #29003a",
+				"Riri Williams #29002b",
+				"Riri Williams #29003b",
+				"Ironheart #29001a",
+				"Rule by Force #29029",
+				"Lucia von Bardas #29030",
+				"Cyborg Tech #29031",
+				"Political Retribution #29032",
+				"Political Retribution #29032",
+				"Apocalypse - IV #45102b",
+				"The Towering Citadel #45104b",
+				"Abyss #45181b",
+				"Sugar Man #45182b",
+				"No Longer Worthy #45105b",
+				"Mikhail Rasputin #45183b",
+				"Mister Sinister #45179b",
+				"The Tyrant's Throne #45105a",
+				"Apocalypse - 2 #45101b",				
 			],
 			"removed_from_game": [
-				{
-					"card": "The Age of Apocalypse - 1A #45103a"
-				}
+				"The Age of Apocalypse - 1A #45103a"
 			],
 			"deck1": [
-				{
-					"card": "Push Ahead #29018"
-				},
-				{
-					"card": "Ingenuity #29027"
-				}
+				"Push Ahead #29018",
+				"Ingenuity #29027"
 			],
 			"discard1": [],
 			"enemies1": [
@@ -296,9 +194,7 @@
 						"tough": 1,
 					}
 				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary"
 			],
 			"identity1": [
 				{

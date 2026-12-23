@@ -11,18 +11,10 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Armored Guard"
-				},
-				{
-					"card": "Swinging Stone"
-				}
+				"Hydra Soldier",
+				"Hydra Mercenary",
+				"Armored Guard",
+				"Swinging Stone"
 			],
 			"villain": [
 				{
@@ -41,27 +33,17 @@
 				}
 			],
 			"identity1": [
-				{
-					"card": "Hawkeye #04001a"
-				}
+				"Hawkeye #04001a"
 			],
 			"hand1": [
-				{
-					"card": "the Power of Aggression"
-				},
-				{
-					"card": "Mockingbird"
-				}
+				"the Power of Aggression",
+				"Mockingbird"
 			],
 			"deck1": [
-				{
-					"card": "01056"
-				}
+				"01056"
 			],
 			"villain_misc": [
-				{
-					"card": "Rocky Outcrop"
-				}
+				"Rocky Outcrop"
 			]
 		}
 	},
@@ -88,20 +70,12 @@
 		],
 		"board": {
 			"discard_villain": [
-				{
-					"card": "Armored Guard"
-				},			
-				{
-					"card": "Swinging Stone"
-				},
+				"Armored Guard",			
+				"Swinging Stone",
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Soldier",
+				"Hydra Mercenary"
 			],
 			"villain": [
 				{
@@ -128,22 +102,14 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "the Power of Aggression"
-				},
-				{
-					"card": "Mockingbird"
-				}
+				"the Power of Aggression",
+				"Mockingbird"
 			],
 			"deck1": [
-				{
-					"card": "01056"
-				}
+				"01056"
 			],
 			"villain_misc": [
-				{
-					"card": "Rocky Outcrop"
-				}
+				"Rocky Outcrop"
 			]
 		}
 	}

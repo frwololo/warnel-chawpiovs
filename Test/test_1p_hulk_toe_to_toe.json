@@ -11,50 +11,30 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Advance"
-				}
+				"Hydra Mercenary",
+				"Hydra Regular",
+				"Advance"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Hulk"
-				}
+				"Hulk"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Combat Training"
-				}
+				"Combat Training"
 			],
 			"enemies1": [],
 			"allies1": [],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Toe to Toe #10015"
-				}
+				"Mockingbird",
+				"Toe to Toe #10015"
 			]
 		}
 	},
@@ -95,27 +75,17 @@
 				}
 			],
 			"discard_villain": [
-				{
-					"card": "Advance"
-				}
+				"Advance"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Regular"
-				}
+				"Hydra Mercenary",
+				"Hydra Regular"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
 				{
@@ -126,19 +96,13 @@
 				}
 			],
 			"upgrade_support1": [
-				{
-					"card": "Combat Training"
-				}
+				"Combat Training"
 			],
 			"enemies1": [],
 			"allies1": [],
 			"discard1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Toe to Toe #10015"
-				}
+				"Mockingbird",
+				"Toe to Toe #10015"
 			]
 		}
 	}

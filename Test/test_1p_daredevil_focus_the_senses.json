@@ -111,12 +111,8 @@
 				}
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Regular"
-				}
+				"Hydra Mercenary",
+				"Hydra Regular"
 			],
 			"upgrade_support1": [
 				{
@@ -320,12 +316,8 @@
 				}
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Regular"
-				}
+				"Hydra Mercenary",
+				"Hydra Regular"
 			],
 			"upgrade_support1": [
 				{

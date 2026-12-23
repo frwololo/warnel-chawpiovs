@@ -11,37 +11,23 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Sabretooth - 1"
-				}
+				"Sabretooth - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Advance",
+				"Hydra Mercenary"
 			],
 			"schemes": [
-				{
-					"card": "Stalked by Sabretooth - 1A #32063a"
-				}
+				"Stalked by Sabretooth - 1A #32063a"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Combat Training"
-				}
+				"Combat Training"
 			],
 			"enemies1": [
 				{
@@ -52,14 +38,10 @@
 				}
 			],
 			"allies1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"hand1": [
-				{
-					"card": "Strength"
-				}
+				"Strength"
 			]
 		}
 	},
@@ -100,37 +82,23 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Sabretooth - 1"
-				}
+				"Sabretooth - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Advance",
+				"Hydra Mercenary"
 			],
 			"schemes": [
-				{
-					"card": "Stalked by Sabretooth - 1A #32063a"
-				}
+				"Stalked by Sabretooth - 1A #32063a"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Combat Training"
-				}
+				"Combat Training"
 			],
 			"enemies1": [
 				{
@@ -150,9 +118,7 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Strength"
-				}
+				"Strength"
 			]
 		}
 	}

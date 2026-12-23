@@ -11,37 +11,23 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Advance",
+				"Hydra Mercenary"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Valkyrie #25001a"
-				}
+				"Valkyrie #25001a"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Dragonfang #25006"
-				}
+				"Dragonfang #25006"
 			],
 			"enemies1": [
 				{
@@ -59,12 +45,8 @@
 			],
 			"allies1": [],
 			"hand1": [
-				{
-					"card": "Quick Strike"
-				},
-				{
-					"card": "Strength"
-				}
+				"Quick Strike",
+				"Strength"
 			]
 		}
 	},
@@ -89,32 +71,20 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"discard_villain": [
-				{
-					"card": "Enchantress #25029"
-				}
+				"Enchantress #25029"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Advance",
+				"Hydra Mercenary"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
 				{
@@ -123,24 +93,16 @@
 				}
 			],
 			"upgrade_support1": [
-				{
-					"card": "Dragonfang #25006"
-				}
+				"Dragonfang #25006"
 			],
 			"enemies1": [],
 			"set_aside": [
-				{
-					"card": "Death-Glow"
-				}
+				"Death-Glow"
 			],
 			"allies1": [],
 			"discard1": [
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Quick Strike"
-				}
+				"Strength",
+				"Quick Strike"
 			]
 		}
 	}

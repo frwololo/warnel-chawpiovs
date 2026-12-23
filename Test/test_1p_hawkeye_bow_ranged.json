@@ -11,19 +11,13 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Zola - 1"
-				}
+				"Zola - 1"
 			],
 			"schemes": [
-				{
-					"card": "The Island of Dr. Zola"
-				}
+				"The Island of Dr. Zola"
 			],
 			"deck1": [
-				{
-					"card": "Explosive Arrow"
-				}
+				"Explosive Arrow"
 			],
 			"identity1": [
 				{
@@ -32,20 +26,12 @@
 				}
 			],
 			"upgrade_support1":[
-				{
-					"card" : "Expert Marksman",
-				},
-				{
-					"card" : "Hawkeye's Bow",
-				}				
+				"Expert Marksman",
+				"Hawkeye's Bow"				
 			],
 			"hand1": [
-				{
-					"card": "Sonic Arrow"
-				},
-				{
-					"card": "The Power of Justice"
-				},
+				"Sonic Arrow",
+				"The Power of Justice",
 			]
 		}
 	},
@@ -70,19 +56,13 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Zola - 1"
-				}
+				"Zola - 1"
 			],
 			"schemes": [
-				{
-					"card": "The Island of Dr. Zola"
-				}
+				"The Island of Dr. Zola"
 			],
 			"deck1": [
-				{
-					"card": "Explosive Arrow"
-				}
+				"Explosive Arrow"
 			],
 			"identity1": [
 				{
@@ -101,12 +81,8 @@
 				}					
 			],
 			"discard1": [
-				{
-					"card": "The Power of Justice"
-				},			
-				{
-					"card": "Sonic Arrow"
-				},
+				"The Power of Justice",			
+				"Sonic Arrow",
 			]
 		}
 	}

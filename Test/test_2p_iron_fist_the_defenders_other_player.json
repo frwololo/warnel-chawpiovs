@@ -16,84 +16,44 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary",
+				"Hydra Mercenary"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"identity1": [
-				{
-					"card": "Iron Fist #64001a"
-				}
+				"Iron Fist #64001a"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				}
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy"
 			],
 			"allies1": [
-				{
-					"card": "Luke Cage #64022"
-				},
-				{
-					"card": "Misty Knight #62013"
-				}
+				"Luke Cage #64022",
+				"Misty Knight #62013"
 			],
 			"hand1": [
-				{
-					"card": "The Defenders #64033"
-				},
-				{
-					"card": "Energy"
-				}
+				"The Defenders #64033",
+				"Energy"
 			],
 			"identity2": [
-				{
-					"card": "Luke Cage #62001a"
-				}
+				"Luke Cage #62001a"
 			],
 			"deck2": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				}
+				"Energy",
+				"Energy"
 			],
 			"hand2": [
-				{
-					"card": "Jessica Jones #62002"
-				},
-				{
-					"card": "Energy"
-				}
+				"Jessica Jones #62002",
+				"Energy"
 			]
 		}
 	},
@@ -127,88 +87,48 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary",
+				"Hydra Mercenary"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"identity1": [
-				{
-					"card": "Iron Fist #64001a"
-				}
+				"Iron Fist #64001a"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				}
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy"
 			],
 			"allies1": [
-				{
-					"card": "Luke Cage #64022"
-				},
-				{
-					"card": "Misty Knight #62013"
-				}
+				"Luke Cage #64022",
+				"Misty Knight #62013"
 			],
 			"hand1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"discard1": [
-				{
-					"card": "The Defenders #64033"
-				}
+				"The Defenders #64033"
 			],
 			"identity2": [
-				{
-					"card": "Luke Cage #62001a"
-				}
+				"Luke Cage #62001a"
 			],
 			"deck2": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				}
+				"Energy",
+				"Energy"
 			],
 			"hand2": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"allies2": [
-				{
-					"card": "Jessica Jones #62002"
-				}
+				"Jessica Jones #62002"
 			]
 		}
 	}

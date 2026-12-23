@@ -11,18 +11,10 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Armored Guard"
-				},
-				{
-					"card": "Captured by Hydra"
-				}
+				"Hydra Soldier",
+				"Hydra Mercenary",
+				"Armored Guard",
+				"Captured by Hydra"
 			],
 			"villain": [
 				{
@@ -41,28 +33,16 @@
 				}
 			],
 			"identity1": [
-				{
-					"card": "Spider-Woman"
-				}
+				"Spider-Woman"
 			],
 			"hand1": [
-				{
-					"card": "Shang-Chi #04098"
-				},
-				{
-					"card": "The Power of Justice"
-				}
+				"Shang-Chi #04098",
+				"The Power of Justice"
 			],
 			"deck1": [
-				{
-					"card": "Heroic Intuition"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "The Power of Aggression"
-				}
+				"Heroic Intuition",
+				"Energy",
+				"The Power of Aggression"
 			]
 		}
 	},
@@ -91,18 +71,10 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Armored Guard"
-				},
-				{
-					"card": "Captured by Hydra"
-				}
+				"Hydra Soldier",
+				"Hydra Mercenary",
+				"Armored Guard",
+				"Captured by Hydra"
 			],
 			"villain": [
 				{
@@ -122,30 +94,18 @@
 				}
 			],
 			"identity1": [
-				{
-					"card": "Spider-Woman"
-				}
+				"Spider-Woman"
 			],
 			"allies1": [
-				{
-					"card": "Shang-Chi #04098"
-				}
+				"Shang-Chi #04098"
 			],
 			"discard1": [
-				{
-					"card": "The Power of Justice"
-				}
+				"The Power of Justice"
 			],
 			"deck1": [
-				{
-					"card": "Heroic Intuition"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "The Power of Aggression"
-				}
+				"Heroic Intuition",
+				"Energy",
+				"The Power of Aggression"
 			]
 		}
 	}

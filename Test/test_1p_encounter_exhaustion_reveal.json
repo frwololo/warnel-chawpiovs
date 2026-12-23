@@ -11,44 +11,26 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"deck_villain":[
-				{
-					"card": "advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},				
-				{
-					"card": "Exhaustion"
-				},
+				"advance",
+				"Hydra Mercenary",				
+				"Exhaustion",
 			
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "01002"
-				}
+				"Mockingbird",
+				"01002"
 			]
 		}
 	},
@@ -69,49 +51,31 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"discard_villain":[			
-				{
-					"card": "Exhaustion"
-				},
+				"Exhaustion",
 			
 			],			
 			"deck_villain":[
-				{
-					"card": "advance"
-				},
+				"advance",
 			
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary"
 			],			
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "01002"
-				}
+				"Mockingbird",
+				"01002"
 			]
 		}
 	}

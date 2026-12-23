@@ -26,50 +26,26 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary",
+				"Hydra Mercenary"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"identity1": [
-				{
-					"card": "Luke Cage #62001a"
-				}
+				"Luke Cage #62001a"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				}
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy"
 			],
 			"hand1": [
-				{
-					"card": "Size Advantage"
-				},
-				{
-					"card": "Energy"
-				},
+				"Size Advantage",
+				"Energy",
 			]
 		}
 	},
@@ -102,51 +78,27 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary",
+				"Hydra Mercenary"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"identity1": [
-				{
-					"card": "Luke Cage #62001a"
-				}
+				"Luke Cage #62001a"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				}
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy"
 			],
 			"hand1": [],
 			"discard1": [
-				{
-					"card": "Energy"
-				},			
-				{
-					"card": "Size Advantage"
-				},
+				"Energy",			
+				"Size Advantage",
 
 			]
 		}

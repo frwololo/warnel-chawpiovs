@@ -16,14 +16,10 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"set_aside": [
 				{
@@ -32,34 +28,22 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "Peter Parker"
-				}
+				"Peter Parker"
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"deck2": [
-				{
-					"card": "Honey Badger"
-				}
+				"Honey Badger"
 			],
 			"identity2": [
-				{
-					"card": "Laura Kinney #43001b"
-				}
+				"Laura Kinney #43001b"
 			],
 			"hand2": [
-				{
-					"card": "Sisterly Bond"
-				}
+				"Sisterly Bond"
 			]
 		}
 	},
@@ -73,9 +57,7 @@
 		"phase": "PLAYER_TURN",
 		"board": {
 			"upgrade_support2": [
-				{
-					"card": "X-23's Claws"
-				}
+				"X-23's Claws"
 			]
 		}
 	}

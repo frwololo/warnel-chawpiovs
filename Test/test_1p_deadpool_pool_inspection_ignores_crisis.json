@@ -18,17 +18,11 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary",
+				"Hydra Mercenary"
 			],
 			"schemes": [
 				{
@@ -45,43 +39,21 @@
 				}
 			],
 			"identity1": [
-				{
-					"card": "Deadpool #44001a"
-				}
+				"Deadpool #44001a"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				}
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy"
 			],
 			"hand1": [
-				{
-					"card": "'Pool Inspection"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Genius"
-				},
-				{
-					"card": "Strength"
-				}
+				"'Pool Inspection",
+				"Energy",
+				"Genius",
+				"Strength"
 			]
 		}
 	},
@@ -102,17 +74,11 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary",
+				"Hydra Mercenary"
 			],
 			"schemes": [
 				{
@@ -129,44 +95,22 @@
 				}
 			],
 			"identity1": [
-				{
-					"card": "Deadpool #44001a"
-				}
+				"Deadpool #44001a"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				}
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy"
 			],
 			"hand1": [],
 			"discard1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Genius"
-				},
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "'Pool Inspection"
-				}
+				"Energy",
+				"Genius",
+				"Strength",
+				"'Pool Inspection"
 			]
 		}
 	}

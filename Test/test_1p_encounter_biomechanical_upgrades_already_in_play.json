@@ -15,20 +15,12 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"deck_villain": [
-				{
-					"card": "advance"
-				},
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "biomechanical upgrades"
-				}
+				"advance",
+				"Hydra Soldier",
+				"biomechanical upgrades"
 			],
 			"others": [
 				{
@@ -37,32 +29,20 @@
 				}
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary"
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "01002"
-				}
+				"Mockingbird",
+				"01002"
 			]
 		}
 	},
@@ -83,19 +63,13 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"discard_villain": [
-				{
-					"card": "biomechanical upgrades"
-				}
+				"biomechanical upgrades"
 			],
 			"deck_villain": [
-				{
-					"card": "advance"
-				}
+				"advance"
 			],
 			"others": [
 				{
@@ -104,35 +78,21 @@
 				}
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Soldier"
-				}
+				"Hydra Mercenary",
+				"Hydra Soldier"
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "01002"
-				}
+				"Mockingbird",
+				"01002"
 			]
 		}
 	}

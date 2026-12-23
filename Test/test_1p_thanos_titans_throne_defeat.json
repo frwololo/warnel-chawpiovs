@@ -11,44 +11,30 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				}
+				"Hydra Soldier"
 			],
 			"villain": [
-				{
-					"card": "Thanos - 1"
-				}
+				"Thanos - 1"
 			],
 			"schemes": [
-				{
-					"card": "The Infinity Stones"
-				},
+				"The Infinity Stones",
 				{
 					"card": "The Titan's Throne",
 					"tokens": {"threat": 1}
 				},			
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"villain_misc": [
-				{
-					"card": "Soul Stone"
-				}
+				"Soul Stone"
 			
 			],
 			"identity1": [
-				{
-					"card": "Spectrum #21001a",
-				}
+				"Spectrum #21001a"
 			],
 			"hand1": [
-				{
-					"card": "Strength"
-				}
+				"Strength"
 			]
 		}
 	},
@@ -77,44 +63,28 @@
 		],
 		"board": {
 			"discard_infinity_stone": [
-				{
-					"card": "Soul Stone"
-				}			
+				"Soul Stone"			
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				}
+				"Hydra Soldier"
 			],
 			"villain": [
-				{
-					"card": "Thanos - 1"
-				}
+				"Thanos - 1"
 			],
 			"schemes": [
-				{
-					"card": "The Infinity Stones"
-				},		
+				"The Infinity Stones",		
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"discard_villain": [
-				{
-					"card": "The Titan's Throne",
-				},				
+				"The Titan's Throne",				
 			],
 			"identity1": [
-				{
-					"card": "Spectrum #21001a",
-				}
+				"Spectrum #21001a"
 			],
 			"hand1": [
-				{
-					"card": "Strength"
-				}
+				"Strength"
 			]
 		}
 	}

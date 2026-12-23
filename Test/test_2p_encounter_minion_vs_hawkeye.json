@@ -16,37 +16,21 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"deck_villain":[
-				{
-					"card": "shocker"
-				},		
-				{
-					"card": "false alarm"
-				},
-				{
-					"card": "false alarm"
-				},		
-				{
-					"card": "hydra mercenary"
-				},	
-				{
-					"card": "hydra mercenary"
-				},							
+				"shocker",		
+				"false alarm",
+				"false alarm",		
+				"hydra mercenary",	
+				"hydra mercenary",							
 		
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"allies2": [
 				{
@@ -55,27 +39,17 @@
 				}
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "01002"
-				}
+				"Mockingbird",
+				"01002"
 			],
 			"identity2": [
-				{
-					"card": "Captain Marvel"
-				}
+				"Captain Marvel"
 			],
 			"hand2": [
-				{
-					"card": "Energy Absorption"
-				}
+				"Energy Absorption"
 			]			
 		}
 	},
@@ -120,39 +94,23 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"deck_villain": [
-				{
-					"card": "shocker"
-				},				
+				"shocker",				
 			],
 			"discard_villain":[	
-				{
-					"card": "hydra mercenary"
-				},	
-				{
-					"card": "hydra mercenary"
-				},				
-				{
-					"card": "false alarm"
-				},
-				{
-					"card": "false alarm"
-				},							
+				"hydra mercenary",	
+				"hydra mercenary",				
+				"false alarm",
+				"false alarm",							
 		
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"allies2": [
 				{
@@ -161,27 +119,17 @@
 				}
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "01002"
-				}
+				"Mockingbird",
+				"01002"
 			],
 			"identity2": [
-				{
-					"card": "Captain Marvel"
-				}
+				"Captain Marvel"
 			],
 			"hand2": [
-				{
-					"card": "Energy Absorption"
-				}
+				"Energy Absorption"
 			]			
 		}
 	}

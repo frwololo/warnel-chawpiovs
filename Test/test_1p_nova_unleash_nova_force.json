@@ -14,14 +14,10 @@
 		"board": {
 			"discard_villain": [],
 			"deck_villain": [
-				{
-					"card": "Down but Not Out #50137",
-				}
+				"Down but Not Out #50137"
 			],
 			"villain": [
-				{
-					"card": "Citizen V - A #50129a"
-				}
+				"Citizen V - A #50129a"
 			],
 			"schemes": [
 				{
@@ -32,9 +28,7 @@
 				}
 			],
 			"villain_misc": [
-				{
-					"card": "Thunderbolt Backup #50131b",
-				}
+				"Thunderbolt Backup #50131b"
 			],
 			"victory_display": [],
 			"set_aside": [
@@ -91,9 +85,7 @@
 				}
 			],
 			"enemies1": [
-				{
-					"card": "Songbird #50143"
-				}
+				"Songbird #50143"
 			],
 			"identity1": [
 				{
@@ -105,14 +97,10 @@
 			],
 			"allies1": [],
 			"upgrade_support1": [
-				{
-					"card": "Supernova Helmet #28009"
-				}
+				"Supernova Helmet #28009"
 			],
 			"hand1": [
-				{
-					"card": "Unleash Nova Force"
-				}
+				"Unleash Nova Force"
 			],
 			"others": [
 				{
@@ -176,15 +164,10 @@
 		"board": {
 			"discard_villain": [],
 			"deck_villain": [
-				{
-					"card": "Down but Not Out #50137",
-				}
+				"Down but Not Out #50137"
 			],
 			"villain": [
-				{
-					"card": "Citizen V - A #50129a",
-				
-				}
+				"Citizen V - A #50129a"
 			],
 			"schemes": [
 				{
@@ -195,9 +178,7 @@
 				}
 			],
 			"villain_misc": [
-				{
-					"card": "Thunderbolt Backup #50131b",
-				}
+				"Thunderbolt Backup #50131b"
 			],
 			"victory_display": [],
 			"set_aside": [
@@ -249,9 +230,7 @@
 					"card": "Everyday Hero #28019",
 					"owner_hero_id": 1
 				},
-				{
-					"card": "Unleash Nova Force"
-				}				
+				"Unleash Nova Force"				
 			],
 			"enemies1": [
 				{
@@ -271,9 +250,7 @@
 			],
 			"allies1": [],
 			"upgrade_support1": [
-				{
-					"card": "Supernova Helmet #28009"
-				}
+				"Supernova Helmet #28009"
 			],
 			"hand1": [
 				{

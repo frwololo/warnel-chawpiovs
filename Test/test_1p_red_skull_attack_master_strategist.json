@@ -11,9 +11,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Red Skull - 1"
-				}
+				"Red Skull - 1"
 			],
 			"others": [
 				{
@@ -22,57 +20,31 @@
 				},			
 			],
 			"deck_villain": [
-				{
-					"card": "advance"
-				},
-				{
-					"card": "hydra soldier"
-				},					
-				{
-					"card": "hydra mercenary"
-				},			
-				{
-					"card": "Caught off guard"
-				}				
+				"advance",
+				"hydra soldier",					
+				"hydra mercenary",			
+				"Caught off guard"				
 			],			
 			"schemes": [
-				{
-					"card": "The Rise of Red Skull"
-				},
+				"The Rise of Red Skull",
 				{
 					"card": "Prison Camps",
 					"tokens": {"threat": 3}
 				}				
 			],
 			"deck1": [
-				{
-					"card": "Hawkeye - Clint Barton",
-				},
-				{
-					"card": "Make the call"
-				},
-				{
-					"card": "Lead from the front"
-				},
-				{
-					"card": "The Triskelion"
-				},
-				{
-					"card": "Maria Hill"
-				},					
+				"Hawkeye - Clint Barton",
+				"Make the call",
+				"Lead from the front",
+				"The Triskelion",
+				"Maria Hill",					
 			],		
 			"identity1": [
-				{
-					"card": "Black Panther",
-				}				
+				"Black Panther"				
 			],
 			"hand1": [
-				{
-					"card": "Jessica Jones"
-				},
-				{
-					"card": "Nick Fury"
-				}
+				"Jessica Jones",
+				"Nick Fury"
 			]
 		}
 	},
@@ -98,56 +70,32 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Red Skull - 1"
-				}
+				"Red Skull - 1"
 			],
 			"discard_villain": [
-				{
-					"card": "Master Strategist"
-				},				
-				{
-					"card": "Caught off guard"
-				},				
-				{
-					"card": "hydra mercenary"
-				},				
+				"Master Strategist",				
+				"Caught off guard",				
+				"hydra mercenary",				
 			],
 			"deck_villain": [
-				{
-					"card": "advance"
-				},							
+				"advance",							
 			],			
 			"schemes": [
-				{
-					"card": "The Rise of Red Skull"
-				},
+				"The Rise of Red Skull",
 				{
 					"card": "Prison Camps",
 					"tokens": {"threat": 3}
 				}				
 			],
 			"deck1": [
-				{
-					"card": "Hawkeye - Clint Barton",
-				},
-				{
-					"card": "Make the call"
-				},
-				{
-					"card": "Lead from the front"
-				},
-				{
-					"card": "The Triskelion"
-				},
-				{
-					"card": "Maria Hill"
-				},					
+				"Hawkeye - Clint Barton",
+				"Make the call",
+				"Lead from the front",
+				"The Triskelion",
+				"Maria Hill",					
 			],	
 			"enemies1": [
-				{
-					"card": "hydra soldier"
-				},						
+				"hydra soldier",						
 			],
 			"identity1": [
 				{
@@ -156,12 +104,8 @@
 				}				
 			],
 			"hand1": [
-				{
-					"card": "Jessica Jones"
-				},
-				{
-					"card": "Nick Fury"
-				}
+				"Jessica Jones",
+				"Nick Fury"
 			]
 		}
 	}

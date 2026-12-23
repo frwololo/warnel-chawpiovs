@@ -11,20 +11,12 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Armored Guard"
-				}
+				"Hydra Soldier",
+				"Hydra Mercenary",
+				"Armored Guard"
 			],
 			"villain": [
-				{
-					"card": "Drang - 1"
-				}
+				"Drang - 1"
 			],
 			"schemes": [
 				{
@@ -35,22 +27,14 @@
 				}
 			],
 			"identity1": [
-				{
-					"card": "Rocket Raccoon #16029a"
-				}
+				"Rocket Raccoon #16029a"
 			],
 			"deck1": [
-				{
-					"card": "the Power of Aggression"
-				},
-				{
-					"card": "Mockingbird"
-				}
+				"the Power of Aggression",
+				"Mockingbird"
 			],
 			"hand1": [
-				{
-					"card": "01056"
-				}
+				"01056"
 			],
 			"villain_misc": [
 				{
@@ -59,9 +43,7 @@
 						"barrage": 1
 					}
 				},
-				{
-					"card": "Rogue Vessel"
-				}
+				"Rogue Vessel"
 			]
 		}
 	},
@@ -83,17 +65,11 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Soldier",
+				"Hydra Mercenary"
 			],
 			"villain": [
-				{
-					"card": "Drang - 1"
-				}
+				"Drang - 1"
 			],
 			"schemes": [
 				{
@@ -112,22 +88,14 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "the Power of Aggression"
-				},
-				{
-					"card": "Mockingbird"
-				}
+				"the Power of Aggression",
+				"Mockingbird"
 			],
 			"enemies1": [
-				{
-					"card": "Armored Guard"
-				}
+				"Armored Guard"
 			],
 			"hand1": [
-				{
-					"card": "01056"
-				}
+				"01056"
 			],
 			"villain_misc": [
 				{
@@ -136,9 +104,7 @@
 						"barrage": 1
 					}
 				},
-				{
-					"card": "Rogue Vessel"
-				}
+				"Rogue Vessel"
 			]
 		}
 	}

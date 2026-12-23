@@ -16,62 +16,36 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"deck_villain":[
-				{
-					"card": "Hydra Mercenary"
-				},		
-				{
-					"card": "highway robbery"
-				},
+				"Hydra Mercenary",		
+				"highway robbery",
 			
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"allies1": [
-				{
-					"card": "Jessica Jones"
-				},
-				{
-					"card": "Maria Hill"
-				},
+				"Jessica Jones",
+				"Maria Hill",
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "01002"
-				}
+				"Mockingbird",
+				"01002"
 			],
 			"identity2": [
-				{
-					"card": "Captain Marvel"
-				}
+				"Captain Marvel"
 			],
 			"hand2": [
-				{
-					"card": "Energy Absorption"
-				},
-				{
-					"card": "Hawkeye - Clint Barton"
-				}
+				"Energy Absorption",
+				"Hawkeye - Clint Barton"
 			]			
 		}
 	},
@@ -137,63 +111,37 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"discard_villain":[	
-				{
-					"card": "highway robbery"
-				},
+				"highway robbery",
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				},				
+				"01097b",				
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"allies1": [
-				{
-					"card": "Jessica Jones"
-				},
-				{
-					"card": "Maria Hill"
-				},
+				"Jessica Jones",
+				"Maria Hill",
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"hand1": [			
-				{
-					"card": "01002"
-				},		
-				{
-					"card": "Mockingbird"
-				},				
+				"01002",		
+				"Mockingbird",				
 			],
 			"identity2": [
-				{
-					"card": "Captain Marvel"
-				}
+				"Captain Marvel"
 			],
 			"enemies2": [
-				{
-					"card": "Hydra Mercenary"
-				}			
+				"Hydra Mercenary"			
 			],
 			"hand2": [
-				{
-					"card": "Energy Absorption"
-				},				
-				{
-					"card": "Hawkeye - Clint Barton"
-				},
+				"Energy Absorption",				
+				"Hawkeye - Clint Barton",
 				
 			]			
 		}

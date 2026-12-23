@@ -11,20 +11,12 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Venom Goblin - 1"
-				}
+				"Venom Goblin - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Symbiotic Thrall"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},				
-					{
-					"card": "Advance"
-				},			
+				"Symbiotic Thrall",
+				"Hydra Mercenary",				
+					"Advance",			
 			],
 			"schemes": [
 				{
@@ -54,20 +46,12 @@
 				},				
 			],		
 			"hand1": [
-				{
-					"card": "Web-Shot"
-				},
-				{
-					"card": "Jefferson Davis"
-				},
-				{
-					"card": "Ganke Lee"
-				}
+				"Web-Shot",
+				"Jefferson Davis",
+				"Ganke Lee"
 			],
 			"identity1": [
-				{
-					"card": "Miles Morales"
-				}
+				"Miles Morales"
 			],
 		}
 	},
@@ -96,24 +80,16 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Venom Goblin - 1"
-				}
+				"Venom Goblin - 1"
 			],
 			"discard_villain": [
-				{
-					"card": "Advance"
-				},				
+				"Advance",				
 			],
 			"deck_villain": [
-				{
-					"card": "Symbiotic Thrall"
-				},				
+				"Symbiotic Thrall",				
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Mercenary"
-				},
+				"Hydra Mercenary",
 			],
 			"schemes": [
 				{
@@ -137,25 +113,15 @@
 				},				
 			],
 			"villain_misc": [
-				{
-					"card": "Lower Manhattan #27117b"
-				},
+				"Lower Manhattan #27117b",
 			],			
 			"hand1": [
-				{
-					"card": "Web-Shot"
-				},
-				{
-					"card": "Jefferson Davis"
-				},
-				{
-					"card": "Ganke Lee"
-				}
+				"Web-Shot",
+				"Jefferson Davis",
+				"Ganke Lee"
 			],
 			"identity1": [
-				{
-					"card": "Miles Morales"
-				}
+				"Miles Morales"
 			],
 		}
 	}

@@ -11,20 +11,12 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Shocker"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Stampede"
-				}
+				"Shocker",
+				"Hydra Mercenary",
+				"Stampede"
 			],
 			"villain": [
-				{
-					"card": "01113"
-				}
+				"01113"
 			],
 			"schemes": [
 				{
@@ -41,25 +33,15 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Moment of Triumph"
-				},
-				{
-					"card": "Supersonic Punch"
-				},
-				{
-					"card": "Strength"
-				}
+				"Moment of Triumph",
+				"Supersonic Punch",
+				"Strength"
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Regular"
-				}
+				"Hydra Regular"
 			],
 			"upgrade_suport1": [
-				{
-					"card": "Combat Training"
-				}
+				"Combat Training"
 			],
 			"identity1": [
 				{
@@ -70,21 +52,11 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Relentless Assault"
-				},
-				{
-					"card": "Tac Team"
-				},
-				{
-					"card": "Combat Training"
-				},
-				{
-					"card": "Uppercut"
-				},
-				{
-					"card": "Chase Them down"
-				}
+				"Relentless Assault",
+				"Tac Team",
+				"Combat Training",
+				"Uppercut",
+				"Chase Them down"
 			]
 		}
 	},
@@ -117,25 +89,15 @@
 		],
 		"board": {
 			"discard_villain": [
-				{
-					"card": "Hydra Regular"
-				}
+				"Hydra Regular"
 			],
 			"deck_villain": [
-				{
-					"card": "Shocker"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Stampede"
-				}
+				"Shocker",
+				"Hydra Mercenary",
+				"Stampede"
 			],
 			"villain": [
-				{
-					"card": "01113"
-				}
+				"01113"
 			],
 			"schemes": [
 				{
@@ -152,15 +114,9 @@
 				}
 			],
 			"discard1": [
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Supersonic Punch"
-				},
-				{
-					"card": "Moment of Triumph"
-				}
+				"Strength",
+				"Supersonic Punch",
+				"Moment of Triumph"
 			],
 			"identity1": [
 				{
@@ -171,21 +127,11 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Relentless Assault"
-				},
-				{
-					"card": "Tac Team"
-				},
-				{
-					"card": "Combat Training"
-				},
-				{
-					"card": "Uppercut"
-				},
-				{
-					"card": "Chase Them down"
-				}
+				"Relentless Assault",
+				"Tac Team",
+				"Combat Training",
+				"Uppercut",
+				"Chase Them down"
 			]
 		}
 	}

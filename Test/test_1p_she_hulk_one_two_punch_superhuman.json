@@ -11,47 +11,29 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				}
+				"Hydra Soldier"
 			],
 			"villain": [
-				{
-					"card": "Thanos - 1"
-				}
+				"Thanos - 1"
 			],
 			"schemes": [
-				{
-					"card": "The Infinity Stones"
-				}
+				"The Infinity Stones"
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Superhuman Strength"
-				}
+				"Superhuman Strength"
 			],
 			"identity1": [
-				{
-					"card": "She-Hulk"
-				}
+				"She-Hulk"
 			],
 			"hand1": [
-				{
-					"card": "One-Two Punch"
-				},
-				{
-					"card": "Mockingbird"
-				}
+				"One-Two Punch",
+				"Mockingbird"
 			]
 		}
 	},
@@ -84,34 +66,22 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				}
+				"Hydra Soldier"
 			],
 			"villain": [
-				{
-					"card": "Thanos - 1"
-				}
+				"Thanos - 1"
 			],
 			"schemes": [
-				{
-					"card": "The Infinity Stones"
-				}
+				"The Infinity Stones"
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"discard_villain": [
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Superhuman Strength"
-				}
+				"Superhuman Strength"
 			],
 			"identity1": [
 				{
@@ -120,12 +90,8 @@
 				}
 			],
 			"discard1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "One-Two Punch"
-				}
+				"Mockingbird",
+				"One-Two Punch"
 			]
 		}
 	}

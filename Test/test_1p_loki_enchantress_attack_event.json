@@ -11,40 +11,24 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Seduced"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},					
-				{
-					"card": "Enchantress"
-				},					
+				"Hydra Soldier",
+				"Seduced",
+				"Hydra Mercenary",					
+				"Enchantress",					
 			],
 			"set_aside": [
-				{
-					"card": "Loki - 1 #21160",				
-				},				
+				"Loki - 1 #21160",				
 			],
 			"villain": [
-				{
-					"card": "Loki - 1 #21161"
-				}
+				"Loki - 1 #21161"
 			],
 			"schemes": [
-				{
-					"card": "All Hail King Loki"
-				},						
+				"All Hail King Loki",						
 			],
 			"victory_display": [			
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"identity1": [
 				{
@@ -53,15 +37,9 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Cosmic Ward"
-				},	
-				{
-					"card": "Mystic Senses"
-				},					
-				{
-					"card": "Karmic Blast"
-				},				
+				"Cosmic Ward",	
+				"Mystic Senses",					
+				"Karmic Blast",				
 			]
 		}
 	},
@@ -98,27 +76,17 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},										
+				"Hydra Soldier",
+				"Hydra Mercenary",										
 			],
 			"set_aside": [
-				{
-					"card": "Loki - 1 #21160",				
-				},				
+				"Loki - 1 #21160",				
 			],
 			"villain": [
-				{
-					"card": "Loki - 1 #21161"
-				}
+				"Loki - 1 #21161"
 			],
 			"schemes": [
-				{
-					"card": "All Hail King Loki"
-				},						
+				"All Hail King Loki",						
 			],
 			"others": [
 				{
@@ -127,9 +95,7 @@
 				},
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"identity1": [
 				{
@@ -138,20 +104,12 @@
 				}
 			],
 			"enemies1": [
-				{
-					"card": "Enchantress"
-				},
+				"Enchantress",
 			],
 			"hand1": [
-				{
-					"card": "Cosmic Ward"
-				},	
-				{
-					"card": "Mystic Senses"
-				},	
-				{
-					"card": "Karmic Blast"
-				},				
+				"Cosmic Ward",	
+				"Mystic Senses",	
+				"Karmic Blast",				
 			]
 		}
 	}

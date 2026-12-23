@@ -11,20 +11,12 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Armored Guard"
-				}				
+				"Hydra Soldier",
+				"Hydra Mercenary",
+				"Armored Guard"				
 			],
 			"villain": [
-				{
-					"card": "Absorbing Man - 1",
-				}
+				"Absorbing Man - 1"
 			],
 			"schemes": [
 				{
@@ -33,32 +25,20 @@
 				}
 			],
 			"identity1": [
-				{
-					"card": "Hawkeye #04001a"
-				}
+				"Hawkeye #04001a"
 			],
 			"hand1": [
-				{
-					"card": "the Power of Aggression"
-				},
-				{
-					"card": "Mockingbird"
-				}					
+				"the Power of Aggression",
+				"Mockingbird"					
 			],
 			"deck1": [
-				{
-					"card": "01056",
-				}
+				"01056"
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Regular"
-				}
+				"Hydra Regular"
 			],
 			"villain_misc": [
-				{
-					"card": "Dense Forest",
-				}
+				"Dense Forest"
 			]
 		}
 	},
@@ -95,19 +75,13 @@
 		],
 		"board": {
 			"discard_villain": [
-				{
-					"card": "Armored Guard"
-				}	
+				"Armored Guard"	
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},		
+				"Hydra Soldier",		
 			],
 			"villain": [
-				{
-					"card": "Absorbing Man - 1"
-				}
+				"Absorbing Man - 1"
 			],
 			"schemes": [
 				{
@@ -116,12 +90,8 @@
 				}
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Regular"
-				},			
-				{
-					"card": "Hydra Mercenary"
-				},
+				"Hydra Regular",			
+				"Hydra Mercenary",
 			],
 			"identity1": [
 				{
@@ -130,22 +100,14 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "the Power of Aggression"
-				},
-				{
-					"card": "Mockingbird"
-				}					
+				"the Power of Aggression",
+				"Mockingbird"					
 			],
 			"deck1": [
-				{
-					"card": "01056",
-				}
+				"01056"
 			],
 			"villain_misc": [
-				{
-					"card": "Dense Forest",
-				}
+				"Dense Forest"
 			]
 		}
 	}

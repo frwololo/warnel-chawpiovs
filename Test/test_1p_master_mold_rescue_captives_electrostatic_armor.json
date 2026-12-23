@@ -17,41 +17,23 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hard to Keep Down #01104"
-				}
+				"Hydra Mercenary",
+				"Hard to Keep Down #01104"
 			],
 			"villain_misc": [],
 			"victory_display": [],
 			"deck1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				}
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man #01001a"
-				}
+				"Spider-Man #01001a"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Electrostatic Armor #10031"
-				}
+				"Electrostatic Armor #10031"
 			],
 			"villain": [
 				{
@@ -85,9 +67,7 @@
 			],
 			"allies1": [],
 			"hand1": [
-				{
-					"card": "Aunt May"
-				}
+				"Aunt May"
 			],
 			"discard1": [],
 			"discard_villain": [],
@@ -157,74 +137,42 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary"
 			],
 			"villain_misc": [],
 			"victory_display": [],
 			"deck1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				}
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man #01001a"
-				}
+				"Spider-Man #01001a"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Electrostatic Armor #10031"
-				}
+				"Electrostatic Armor #10031"
 			],
 			"villain": [
-				{
-					"card": "Master Mold - 1"
-				}
+				"Master Mold - 1"
 			],
 			"schemes": [
-				{
-					"card": "The Sentinel Factory - 1B"
-				},
-				{
-					"card": "Rescue Captives #32173b"
-				}
+				"The Sentinel Factory - 1B",
+				"Rescue Captives #32173b"
 			],
 			"enemies1": [],
 			"allies1": [
-				{
-					"card": "Agent Coulson"
-				}
+				"Agent Coulson"
 			],
 			"hand1": [],
 			"discard1": [
-				{
-					"card": "Webbed-Up #01009"
-				},
-				{
-					"card": "Aunt May"
-				}
+				"Webbed-Up #01009",
+				"Aunt May"
 			],
 			"discard_villain": [
-				{
-					"card": "Sentinel Mark II #32101"
-				},
-				{
-					"card": "Hard to Keep Down #01104"
-				}
+				"Sentinel Mark II #32101",
+				"Hard to Keep Down #01104"
 			]
 		}
 	}

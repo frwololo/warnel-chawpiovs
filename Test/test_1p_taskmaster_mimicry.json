@@ -11,18 +11,10 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Armored Guard"
-				},
-				{
-					"card": "Mimicry"
-				}
+				"Hydra Soldier",
+				"Hydra Mercenary",
+				"Armored Guard",
+				"Mimicry"
 			],
 			"villain": [
 				{
@@ -41,29 +33,15 @@
 				}
 			],
 			"identity1": [
-				{
-					"card": "Spider-Woman"
-				}
+				"Spider-Woman"
 			],
 			"deck1": [
-				{
-					"card": "Spider-Man - Peter Parker"
-				},
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "The Power of Aggression"
-				},
-				{
-					"card": "Heroic Intuition"
-				},
-				{
-					"card": "Press the Advantage"
-				}
+				"Spider-Man - Peter Parker",
+				"Strength",
+				"Energy",
+				"The Power of Aggression",
+				"Heroic Intuition",
+				"Press the Advantage"
 			]
 		}
 	},
@@ -95,20 +73,12 @@
 		],
 		"board": {
 			"discard_villain": [
-				{
-					"card": "Armored Guard"
-				},			
-				{
-					"card": "Mimicry"
-				},
+				"Armored Guard",			
+				"Mimicry",
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Soldier",
+				"Hydra Mercenary"
 			],
 			"villain": [
 				{
@@ -135,26 +105,14 @@
 				}
 			],
 			"discard1": [
-				{
-					"card": "Press the Advantage"
-				},			
-				{
-					"card": "Heroic Intuition"
-				},
-				{
-					"card": "The Power of Aggression"
-				},				
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Strength"
-				},
+				"Press the Advantage",			
+				"Heroic Intuition",
+				"The Power of Aggression",				
+				"Energy",
+				"Strength",
 			],
 			"deck1": [
-				{
-					"card": "Spider-Man - Peter Parker"
-				}
+				"Spider-Man - Peter Parker"
 			]
 		}
 	}

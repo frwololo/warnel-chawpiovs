@@ -16,19 +16,13 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
 				{
@@ -37,30 +31,18 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Energy Absorption"
-				}
+				"Mockingbird",
+				"Energy Absorption"
 			],
 			"deck2": [
-				{
-					"card": "Hawkeye - Clint Barton"
-				}
+				"Hawkeye - Clint Barton"
 			],
 			"identity2": [
-				{
-					"card": "Captain Marvel"
-				}
+				"Captain Marvel"
 			],
 			"hand2": [
-				{
-					"card": "Jessica Jones"
-				},
-				{
-					"card": "Strength"
-				}
+				"Jessica Jones",
+				"Strength"
 			]
 		}
 	},
@@ -87,19 +69,13 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
 				{
@@ -108,30 +84,18 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Energy Absorption"
-				}
+				"Mockingbird",
+				"Energy Absorption"
 			],
 			"deck2": [
-				{
-					"card": "Hawkeye - Clint Barton"
-				}
+				"Hawkeye - Clint Barton"
 			],
 			"identity2": [
-				{
-					"card": "Captain Marvel"
-				}
+				"Captain Marvel"
 			],
 			"hand2": [
-				{
-					"card": "Jessica Jones"
-				},
-				{
-					"card": "Strength"
-				}
+				"Jessica Jones",
+				"Strength"
 			]
 		}
 	}

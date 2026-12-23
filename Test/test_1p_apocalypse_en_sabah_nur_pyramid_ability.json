@@ -18,32 +18,16 @@
 		"board": {
 			"discard_villain": [],
 			"deck_villain": [
-				{
-					"card": "Plugged In #45154"
-				},
-				{
-					"card": "Celestial Armor"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Celestial Weapon"
-				},
-				{
-					"card": "Staggering Strength"
-				},
-				{
-					"card": "Advance #01186"
-				},
-				{
-					"card": "Ozymandias"
-				}
+				"Plugged In #45154",
+				"Celestial Armor",
+				"Hydra Mercenary",
+				"Celestial Weapon",
+				"Staggering Strength",
+				"Advance #01186",
+				"Ozymandias"
 			],
 			"villain": [
-				{
-					"card": "Apocalypse - 1 #45184a"
-				}
+				"Apocalypse - 1 #45184a"
 			],
 			"schemes": [
 				{
@@ -60,36 +44,22 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Captain Britain - Brian Braddock #41012"
-				},
-				{
-					"card": "Psionic Redirect"
-				}
+				"Captain Britain - Brian Braddock #41012",
+				"Psionic Redirect"
 			],
 			"identity1": [
-				{
-					"card": "Psylocke #41001a"
-				}
+				"Psylocke #41001a"
 			],
 			"set_aside": [
-				{
-					"card": "Apocalypse - 1 #45184c"
-				}
+				"Apocalypse - 1 #45184c"
 			],
 			"enemies1": [],
 			"allies1": [
-				{
-					"card": "Cypher - Doug Ramsey"
-				}
+				"Cypher - Doug Ramsey"
 			],
 			"upgrade_support1": [
-				{
-					"card": "psi-knife"
-				},
-				{
-					"card": "psi-katana"
-				}
+				"psi-knife",
+				"psi-katana"
 			]
 		}
 	},
@@ -121,36 +91,20 @@
 		],
 		"board": {
 			"discard_villain": [
-				{
-					"card": "Ozymandias"
-				},
-				{
-					"card": "Advance #01186"
-				},
-				{
-					"card": "Celestial Weapon"
-				},
-				{
-					"card": "Staggering Strength"
-				}
+				"Ozymandias",
+				"Advance #01186",
+				"Celestial Weapon",
+				"Staggering Strength"
 			],
 			"deck_villain": [
-				{
-					"card": "Plugged In #45154"
-				},
-				{
-					"card": "Celestial Armor"
-				}
+				"Plugged In #45154",
+				"Celestial Armor"
 			],
 			"set_aside": [
-				{
-					"card": "Apocalypse - 1 #45184a"
-				}
+				"Apocalypse - 1 #45184a"
 			],
 			"villain": [
-				{
-					"card": "Apocalypse - 1 #45184c"
-				}
+				"Apocalypse - 1 #45184c"
 			],
 			"schemes": [
 				{
@@ -168,12 +122,8 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Captain Britain - Brian Braddock #41012"
-				},
-				{
-					"card": "Psionic Redirect"
-				}
+				"Captain Britain - Brian Braddock #41012",
+				"Psionic Redirect"
 			],
 			"identity1": [
 				{
@@ -185,22 +135,14 @@
 				}
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary"
 			],
 			"allies1": [
-				{
-					"card": "Cypher - Doug Ramsey"
-				}
+				"Cypher - Doug Ramsey"
 			],
 			"upgrade_support1": [
-				{
-					"card": "psi-knife"
-				},
-				{
-					"card": "psi-katana"
-				}
+				"psi-knife",
+				"psi-katana"
 			]
 		}
 	}

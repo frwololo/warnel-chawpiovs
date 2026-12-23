@@ -24,100 +24,48 @@
 				}
 			],
 			"set_aside": [
-				{
-					"card": "Rhino - 2"
-				}
+				"Rhino - 2"
 			],
 			"deck_villain": [
-				{
-					"card": "advance"
-				},
-				{
-					"card": "hydra mercenary"
-				},
-				{
-					"card": "hydra soldier"
-				},
-				{
-					"card": "Caught off guard"
-				},
-				{
-					"card": "Breakin' & Takin'"
-				},
-				{
-					"card": "Gang-Up"
-				}
+				"advance",
+				"hydra mercenary",
+				"hydra soldier",
+				"Caught off guard",
+				"Breakin' & Takin'",
+				"Gang-Up"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				},
-				{
-					"card": "Black Cat"
-				},
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Energy"
-				}
+				"Backflip",
+				"Black Cat",
+				"Strength",
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy Absorption"
-				},
-				{
-					"card": "Swinging Web Kick"
-				},
-				{
-					"card": "Swinging Web Kick"
-				}
+				"Mockingbird",
+				"Energy",
+				"Energy Absorption",
+				"Swinging Web Kick",
+				"Swinging Web Kick"
 			],
 			"deck2": [
-				{
-					"card": "Hawkeye - Clint Barton"
-				},
-				{
-					"card": "Make the call"
-				},
-				{
-					"card": "Lead from the front"
-				},
-				{
-					"card": "The Triskelion"
-				},
-				{
-					"card": "Maria Hill"
-				}
+				"Hawkeye - Clint Barton",
+				"Make the call",
+				"Lead from the front",
+				"The Triskelion",
+				"Maria Hill"
 			],
 			"identity2": [
-				{
-					"card": "Captain Marvel"
-				}
+				"Captain Marvel"
 			],
 			"hand2": [
-				{
-					"card": "Jessica Jones"
-				},
-				{
-					"card": "Nick Fury"
-				}
+				"Jessica Jones",
+				"Nick Fury"
 			]
 		}
 	},
@@ -195,59 +143,33 @@
 			"discard_villain": [
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				},
-				{
-					"card": "Breakin' & Takin'"
-				}
+				"01097b",
+				"Breakin' & Takin'"
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man",
-				}
+				"Spider-Man"
 			],
 			"deck2": [
-				{
-					"card": "Hawkeye - Clint Barton"
-				}
+				"Hawkeye - Clint Barton"
 			],
 			"enemies2": [
 			],
 			"identity2": [
-				{
-					"card": "Captain Marvel",
-				}
+				"Captain Marvel"
 			],
 			"discard1": [
-			{
-				"card": "Energy Absorption",
-			},
-			{
-				"card": "Swinging Web Kick",
-			},
-			{
-				"card": "Energy",
-			},
-			{
-				"card": "Mockingbird - Bobbi Morse",
-			},
-			{
-				"card": "Swinging Web Kick",
-			}
+			"Energy Absorption",
+			"Swinging Web Kick",
+			"Energy",
+			"Mockingbird - Bobbi Morse",
+			"Swinging Web Kick"
 			],
 			"hand2": [
-				{
-					"card": "Jessica Jones"
-				},
-				{
-					"card": "Nick Fury"
-				}
+				"Jessica Jones",
+				"Nick Fury"
 			]
 		}
 	}

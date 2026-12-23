@@ -27,12 +27,8 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary",
+				"Hydra Mercenary"
 			],
 			"schemes": [
 				{
@@ -150,12 +146,8 @@
 			],
 			"hand1": [],
 			"discard1": [
-				{
-					"card": "Living Lie Detector #60010"
-				},
-				{
-					"card": "Foggy Nelson"
-				}
+				"Living Lie Detector #60010",
+				"Foggy Nelson"
 			],
 			"hand2": []
 		}

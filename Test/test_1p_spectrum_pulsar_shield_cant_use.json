@@ -11,77 +11,43 @@
 		],
 		"board": {
 			"deck_infinity_stone": [
-				{
-					"card": "Time Stone"
-				},
-				{
-					"card": "Power Stone #21131"
-				}
+				"Time Stone",
+				"Power Stone #21131"
 			],
 			"deck_villain": [
-				{
-					"card": "\"I Am Inevitable\""
-				},
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"\"I Am Inevitable\"",
+				"Advance",
+				"Hydra Soldier",
+				"Hydra Mercenary"
 			],
 			"villain": [
-				{
-					"card": "Thanos - 3"
-				}
+				"Thanos - 3"
 			],
 			"villain_misc": [
-				{
-					"card": "Soul Stone"
-				}
+				"Soul Stone"
 			],
 			"schemes": [
-				{
-					"card": "The Infinity Stones"
-				}
+				"The Infinity Stones"
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"identity1": [
-				{
-					"card": "Spectrum #21001a"
-				}
+				"Spectrum #21001a"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Gamma"
-				}
+				"Gamma"
 			],
 			"set_aside": [
-				{
-					"card": "Pulsar"
-				},
-				{
-					"card": "Photon"
-				}
+				"Pulsar",
+				"Photon"
 			],
 			"allies1": [
-				{
-					"card": "Jessica Jones"
-				}
+				"Jessica Jones"
 			],
 			"hand1": [
-				{
-					"card": "Pulsar Shield"
-				},
-				{
-					"card": "Gamma Blast"
-				}
+				"Pulsar Shield",
+				"Gamma Blast"
 			]
 		}
 	},
@@ -114,81 +80,47 @@
 		],
 		"board": {
 			"deck_infinity_stone": [
-				{
-					"card": "Time Stone"
-				},
-				{
-					"card": "Power Stone #21131"
-				}
+				"Time Stone",
+				"Power Stone #21131"
 			],
 			"deck_villain": [
-				{
-					"card": "\"I Am Inevitable\""
-				},
-				{
-					"card": "Advance"
-				}
+				"\"I Am Inevitable\"",
+				"Advance"
 			],
 			"discard_villain": [
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary"
 			],
 			"villain": [
-				{
-					"card": "Thanos - 3"
-				}
+				"Thanos - 3"
 			],
 			"villain_misc": [
-				{
-					"card": "Soul Stone"
-				}
+				"Soul Stone"
 			],
 			"schemes": [
-				{
-					"card": "The Infinity Stones"
-				}
+				"The Infinity Stones"
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"identity1": [
-				{
-					"card": "Spectrum #21001a"
-				}
+				"Spectrum #21001a"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Gamma"
-				}
+				"Gamma"
 			],
 			"set_aside": [
-				{
-					"card": "Pulsar"
-				},
-				{
-					"card": "Photon"
-				}
+				"Pulsar",
+				"Photon"
 			],
 			"discard1": [
-				{
-					"card": "Jessica Jones"
-				}
+				"Jessica Jones"
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Soldier"
-				}
+				"Hydra Soldier"
 			],
 			"hand1": [
-				{
-					"card": "Pulsar Shield"
-				},
-				{
-					"card": "Gamma Blast"
-				}
+				"Pulsar Shield",
+				"Gamma Blast"
 			]
 		}
 	}

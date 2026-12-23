@@ -16,22 +16,14 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				},
-				{
-					"card": "Jessica Jones"
-				},				
+				"Backflip",
+				"Jessica Jones",				
 			],
 			"identity1": [
 				{
@@ -40,14 +32,10 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Web-Shooter"
-				}				
+				"Web-Shooter"				
 			],
 			"deck2": [
-				{
-					"card": "Hawkeye - Clint Barton"
-				}
+				"Hawkeye - Clint Barton"
 			],
 			"identity2": [
 				{
@@ -56,12 +44,8 @@
 				}
 			],
 			"hand2": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Nick Fury"
-				}
+				"Mockingbird",
+				"Nick Fury"
 			]
 		}
 	},
@@ -114,52 +98,32 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [			
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"upgrade_support1":[
-				{
-					"card": "Web-Shooter"
-				}
+				"Web-Shooter"
 			],
 			"hand1": [
-				{
-					"card": "Jessica Jones"
-				}
+				"Jessica Jones"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"deck2": [
-				{
-					"card": "Hawkeye - Clint Barton"
-				}
+				"Hawkeye - Clint Barton"
 			],
 			"identity2": [
-				{
-					"card": "Carol Danvers"
-				}
+				"Carol Danvers"
 			],
 			"hand2": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Nick Fury"
-				}
+				"Mockingbird",
+				"Nick Fury"
 			]
 		}
 	}

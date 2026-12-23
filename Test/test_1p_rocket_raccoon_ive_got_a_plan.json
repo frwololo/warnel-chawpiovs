@@ -11,20 +11,12 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Armored Guard"
-				}
+				"Hydra Soldier",
+				"Hydra Mercenary",
+				"Armored Guard"
 			],
 			"villain": [
-				{
-					"card": "Drang - 1"
-				}
+				"Drang - 1"
 			],
 			"schemes": [
 				{
@@ -35,26 +27,16 @@
 				}
 			],
 			"identity1": [
-				{
-					"card": "Rocket Raccoon #16029a"
-				}
+				"Rocket Raccoon #16029a"
 			],
 			"deck1": [
-				{
-					"card": "the Power of Aggression"
-				},
-				{
-					"card": "Mockingbird"
-				}
+				"the Power of Aggression",
+				"Mockingbird"
 			],
 			"upgrade_support1": [],
 			"hand1": [
-				{
-					"card": "I've got a plan"
-				},
-				{
-					"card": "Follow Through"
-				}
+				"I've got a plan",
+				"Follow Through"
 			],
 			"villain_misc": [
 				{
@@ -107,20 +89,12 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Armored Guard"
-				}
+				"Hydra Soldier",
+				"Hydra Mercenary",
+				"Armored Guard"
 			],
 			"villain": [
-				{
-					"card": "Drang - 1"
-				}
+				"Drang - 1"
 			],
 			"schemes": [
 				{
@@ -131,26 +105,16 @@
 				}
 			],
 			"identity1": [
-				{
-					"card": "Rocket Raccoon #16029a"
-				}
+				"Rocket Raccoon #16029a"
 			],
 			"deck1": [
-				{
-					"card": "the Power of Aggression"
-				},
-				{
-					"card": "Mockingbird"
-				}
+				"the Power of Aggression",
+				"Mockingbird"
 			],
 			"upgrade_support1": [],
 			"discard1": [
-				{
-					"card": "Follow Through"
-				},
-				{
-					"card": "I've got a plan"
-				}
+				"Follow Through",
+				"I've got a plan"
 			],
 			"villain_misc": [
 				{

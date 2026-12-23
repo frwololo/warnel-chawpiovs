@@ -11,9 +11,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Unus - 1"
-				}
+				"Unus - 1"
 			],
 			"schemes": [
 				{
@@ -30,45 +28,23 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Infinite Hunter"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Advance"
-				}
+				"Infinite Hunter",
+				"Hydra Mercenary",
+				"Advance"
 			],
 			"discard1": [
-				{
-					"card": "Stored Energy"
-				},
-				{
-					"card": "Advanced Suit"
-				}
+				"Stored Energy",
+				"Advanced Suit"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Bishop's Uniform"
-				}
+				"Bishop's Uniform"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Team Training"
-				},
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Randall"
-				},
-				{
-					"card": "Genius"
-				}
+				"Energy",
+				"Team Training",
+				"Mockingbird",
+				"Randall",
+				"Genius"
 			],
 			"identity1": [
 				{
@@ -79,12 +55,8 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Stored Energy"
-				},
-				{
-					"card": "Side-by-Side"
-				}
+				"Stored Energy",
+				"Side-by-Side"
 			]
 		}
 	},
@@ -120,9 +92,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Unus - 1"
-				}
+				"Unus - 1"
 			],
 			"schemes": [
 				{
@@ -139,46 +109,26 @@
 				}
 			],
 			"discard_villain": [
-				{
-					"card": "Advance"
-				}
+				"Advance"
 			],
 			"deck_villain": [
-				{
-					"card": "Infinite Hunter"
-				}
+				"Infinite Hunter"
 			],
 			"discard1": [
-				{
-					"card": "Stored Energy"
-				},
-				{
-					"card": "Advanced Suit"
-				},
-				{
-					"card": "Randall"
-				}
+				"Stored Energy",
+				"Advanced Suit",
+				"Randall"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Bishop's Uniform"
-				}
+				"Bishop's Uniform"
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Team Training"
-				},
-				{
-					"card": "Mockingbird"
-				}
+				"Energy",
+				"Team Training",
+				"Mockingbird"
 			],
 			"identity1": [
 				{
@@ -189,15 +139,9 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Stored Energy"
-				},
-				{
-					"card": "Side-by-Side"
-				},
-				{
-					"card": "Genius"
-				}
+				"Stored Energy",
+				"Side-by-Side",
+				"Genius"
 			]
 		}
 	}

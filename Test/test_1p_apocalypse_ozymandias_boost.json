@@ -14,28 +14,16 @@
 		"board": {
 			"discard_villain": [],
 			"deck_villain": [
-				{
-					"card": "Plugged In #45154"
-				},
-				{
-					"card": "Advance #01186"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Ozymandias"
-				}
+				"Plugged In #45154",
+				"Advance #01186",
+				"Hydra Mercenary",
+				"Ozymandias"
 			],
 			"villain": [
-				{
-					"card": "Apocalypse - 1 #45184a"
-				}
+				"Apocalypse - 1 #45184a"
 			],
 			"schemes": [
-				{
-					"card": "En Sabah Nur's Pyramid - 1B #45147b"
-				},
+				"En Sabah Nur's Pyramid - 1B #45147b",
 				{
 					"card": "Ancient Ritual #45163",
 					"tokens": {
@@ -44,31 +32,19 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Captain Britain - Brian Braddock #41012"
-				},
-				{
-					"card": "Psionic Redirect"
-				}
+				"Captain Britain - Brian Braddock #41012",
+				"Psionic Redirect"
 			],
 			"identity1": [
-				{
-					"card": "Psylocke #41001a"
-				}
+				"Psylocke #41001a"
 			],
 			"enemies1": [],
 			"allies1": [
-				{
-					"card": "Cypher - Doug Ramsey"
-				}
+				"Cypher - Doug Ramsey"
 			],
 			"upgrade_support1": [
-							{
-					"card": "psi-knife"
-				},
-							{
-					"card": "psi-katana"
-				}				
+							"psi-knife",
+							"psi-katana"				
 			]
 		}
 	},
@@ -104,27 +80,17 @@
 		],
 		"board": {
 			"discard_villain": [
-				{
-					"card": "Ozymandias"
-				}
+				"Ozymandias"
 			],
 			"deck_villain": [
-				{
-					"card": "Plugged In #45154"
-				},
-				{
-					"card": "Advance #01186"
-				}
+				"Plugged In #45154",
+				"Advance #01186"
 			],
 			"villain": [
-				{
-					"card": "Apocalypse - 1 #45184a"
-				}
+				"Apocalypse - 1 #45184a"
 			],
 			"schemes": [
-				{
-					"card": "En Sabah Nur's Pyramid - 1B #45147b"
-				},
+				"En Sabah Nur's Pyramid - 1B #45147b",
 				{
 					"card": "Ancient Ritual #45163",
 					"tokens": {
@@ -133,12 +99,8 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Captain Britain - Brian Braddock #41012"
-				},
-				{
-					"card": "Psionic Redirect"
-				}
+				"Captain Britain - Brian Braddock #41012",
+				"Psionic Redirect"
 			],
 			"identity1": [
 				{
@@ -149,22 +111,14 @@
 				}
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary"
 			],
 			"allies1": [
-				{
-					"card": "Cypher - Doug Ramsey"
-				}
+				"Cypher - Doug Ramsey"
 			],
 			"upgrade_support1": [
-							{
-					"card": "psi-knife"
-				},
-							{
-					"card": "psi-katana"
-				}				
+							"psi-knife",
+							"psi-katana"				
 			]
 		}
 	}

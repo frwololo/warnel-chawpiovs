@@ -11,9 +11,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"schemes": [
 				{
@@ -24,12 +22,8 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Advance #01186"
-				},
-				{
-					"card": "Vulture #01167"
-				}
+				"Advance #01186",
+				"Vulture #01167"
 			],
 			"deck1": [
 				{
@@ -109,9 +103,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"schemes": [
 				{
@@ -122,9 +114,7 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Advance #01186"
-				}
+				"Advance #01186"
 			],
 			"identity1": [
 				{

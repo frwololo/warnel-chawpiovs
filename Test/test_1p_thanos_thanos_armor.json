@@ -11,14 +11,10 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				}
+				"Hydra Soldier"
 			],
 			"villain": [
-				{
-					"card": "Thanos - 1"
-				}
+				"Thanos - 1"
 			],
 			"others": [
 				{
@@ -27,42 +23,28 @@
 				}
 			],
 			"schemes": [
-				{
-					"card": "The Infinity Stones"
-				},
+				"The Infinity Stones",
 				{
 					"card": "The Titan's Throne",
 					"tokens": {"threat": 1}
 				},			
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"villain_misc": [
-				{
-					"card": "Soul Stone"
-				}
+				"Soul Stone"
 			
 			],
 			"identity1": [
-				{
-					"card": "Spectrum #21001a",
-				}
+				"Spectrum #21001a"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Gamma",
-				}
+				"Gamma"
 			],
 			"hand1": [
-				{
-					"card": "Pulsar shield"
-				},
-				{
-					"card": "Gamma Blast"
-				},				
+				"Pulsar shield",
+				"Gamma Blast",				
 			]
 		}
 	},
@@ -95,14 +77,10 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				}
+				"Hydra Soldier"
 			],
 			"discard_villain": [
-				{
-					"card": "Thanos's Armor",
-				}
+				"Thanos's Armor"
 			],
 			"villain": [
 				{
@@ -111,42 +89,28 @@
 				}
 			],
 			"schemes": [
-				{
-					"card": "The Infinity Stones"
-				},
+				"The Infinity Stones",
 				{
 					"card": "The Titan's Throne",
 					"tokens": {"threat": 1}
 				},			
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"villain_misc": [
-				{
-					"card": "Soul Stone"
-				}
+				"Soul Stone"
 			
 			],
 			"identity1": [
-				{
-					"card": "Spectrum #21001a",
-				}
+				"Spectrum #21001a"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Gamma",
-				}
+				"Gamma"
 			],
 			"discard1": [
-				{
-					"card": "Gamma Blast"
-				},				
-				{
-					"card": "Pulsar shield"
-				},			
+				"Gamma Blast",				
+				"Pulsar shield",			
 			]
 		}
 	}

@@ -11,9 +11,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Unus - 2"
-				}
+				"Unus - 2"
 			],
 			"schemes": [
 				{
@@ -36,28 +34,16 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Infinite Hunter"
-				}
+				"Advance",
+				"Hydra Mercenary",
+				"Infinite Hunter"
 			],
 			"discard1": [
-				{
-					"card": "Genius"
-				}
+				"Genius"
 			],
 			"deck1": [
-				{
-					"card": "Team Training"
-				},
-				{
-					"card": "Mockingbird"
-				}
+				"Team Training",
+				"Mockingbird"
 			],
 			"identity1": [
 				{
@@ -78,21 +64,11 @@
 			"others": [
 			],
 			"hand1": [
-				{
-					"card": "Advanced suit",
-				},			
-				{
-					"card": "Stored Energy"
-				},
-				{
-					"card": "Side-by-Side"
-				},
-				{
-					"card": "The Power of Leadership"
-				},
-				{
-					"card": "Lead from the Front"
-				}
+				"Advanced suit",			
+				"Stored Energy",
+				"Side-by-Side",
+				"The Power of Leadership",
+				"Lead from the Front"
 			]
 		}
 	},
@@ -137,9 +113,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Unus - 2"
-				}
+				"Unus - 2"
 			],
 			"schemes": [
 				{
@@ -156,36 +130,20 @@
 				}
 			],
 			"discard_villain": [
-				{
-					"card": "Endless Ranks"
-				}
+				"Endless Ranks"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Infinite Hunter"
-				}
+				"Advance",
+				"Hydra Mercenary",
+				"Infinite Hunter"
 			],
 			"discard1": [
-				{
-					"card": "Genius"
-				},
-				{
-					"card": "Stored Energy"
-				}
+				"Genius",
+				"Stored Energy"
 			],
 			"deck1": [
-				{
-					"card": "Team Training"
-				},
-				{
-					"card": "Mockingbird"
-				}
+				"Team Training",
+				"Mockingbird"
 			],
 			"identity1": [
 				{
@@ -211,15 +169,9 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Side-by-Side"
-				},
-				{
-					"card": "The Power of Leadership"
-				},
-				{
-					"card": "Lead from the Front"
-				}
+				"Side-by-Side",
+				"The Power of Leadership",
+				"Lead from the Front"
 			]
 		}
 	}

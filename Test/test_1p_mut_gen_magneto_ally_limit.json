@@ -16,42 +16,26 @@
 		],
 		"board": {
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "She-Hulk"
-				}
+				"She-Hulk"
 			],
 			"upgrade_support1": [],
 			"enemies1": [],
 			"allies1": [
-				{
-					"card": "Black Cat - Felicia Hardy"
-				},
-				{
-					"card": "MockingBird - Bobbi Morse"
-				},
-				{
-					"card": "Hellcat - Patsy Walker"
-				}
+				"Black Cat - Felicia Hardy",
+				"MockingBird - Bobbi Morse",
+				"Hellcat - Patsy Walker"
 			],
 			"hand1": [
-				{
-					"card": "Strength"
-				}
+				"Strength"
 			],
 			"villain": [
-				{
-					"card": "Sentinel - 1 #32084"
-				}
+				"Sentinel - 1 #32084"
 			],
 			"schemes": [
-				{
-					"card": "Night of the Sentinels - 1B"
-				},
+				"Night of the Sentinels - 1B",
 				{
 					"card": "Enemy of My Enemy",
 					"tokens": {
@@ -60,20 +44,12 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Advance"
-				}
+				"Hydra Regular",
+				"Hydra Mercenary",
+				"Advance"
 			],
 			"set_aside": [
-				{
-					"card": "Nimrod"
-				}
+				"Nimrod"
 			]
 		}
 	},
@@ -106,64 +82,36 @@
 		],
 		"board": {
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "She-Hulk"
-				}
+				"She-Hulk"
 			],
 			"upgrade_support1": [],
 			"enemies1": [],
 			"allies1": [
-				{
-					"card": "Black Cat - Felicia Hardy"
-				},
-				{
-					"card": "MockingBird - Bobbi Morse"
-				},
-				{
-					"card": "Hellcat - Patsy Walker"
-				},
-				{
-					"card": "Magneto - Erik Lehnsherr"
-				}
+				"Black Cat - Felicia Hardy",
+				"MockingBird - Bobbi Morse",
+				"Hellcat - Patsy Walker",
+				"Magneto - Erik Lehnsherr"
 			],
 			"hand1": [
-				{
-					"card": "Strength"
-				}
+				"Strength"
 			],
 			"villain": [
-				{
-					"card": "Sentinel - 1 #32084"
-				}
+				"Sentinel - 1 #32084"
 			],
 			"schemes": [
-				{
-					"card": "Night of the Sentinels - 1B"
-				}
+				"Night of the Sentinels - 1B"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Nimrod"
-				}
+				"Hydra Regular",
+				"Hydra Mercenary",
+				"Advance",
+				"Nimrod"
 			],
 			"set_aside": [
-				{
-					"card": "Enemy of My Enemy"
-				}
+				"Enemy of My Enemy"
 			]
 		}
 	}

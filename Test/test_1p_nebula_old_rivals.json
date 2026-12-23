@@ -35,9 +35,7 @@
 					"card": "Charge #01099",
 					"owner_hero_id": 0
 				},
-				{
-					"card": "Old Rivals"
-				}
+				"Old Rivals"
 			],
 			"villain": [
 				{
@@ -119,9 +117,7 @@
 			],
 			"enemies1": [],
 			"identity1": [
-				{
-					"card": "Nebula #22001a"
-				}
+				"Nebula #22001a"
 			],
 			"allies1": [
 				{
@@ -175,9 +171,7 @@
 					"card": "Assault #01187",
 					"owner_hero_id": 0
 				},
-				{
-					"card": "Old Rivals"
-				}				
+				"Old Rivals"				
 			],
 			"deck_villain": [
 				{

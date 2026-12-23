@@ -11,14 +11,10 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Shocker",
-				},							
+				"Shocker",							
 			],
 			"villain": [
-				{
-					"card": "01113",
-				}
+				"01113"
 			],
 			"schemes": [
 				{
@@ -33,30 +29,18 @@
 			"hand1": [				
 			],			
 			"enemies1": [
-				{
-					"card": "Hydra Bomber",
-				},
+				"Hydra Bomber",
 			],
 			"discard1": [
-				{
-					"card": "the power of aggression"
-				},	
+				"the power of aggression",	
 			],
 			"identity1": [
-				{
-					"card": "Iron Man"
-				}
+				"Iron Man"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Pepper Potts",
-				},
-				{
-					"card": "Rocket Boots",
-				},
-				{
-					"card": "Mark V Helmet",
-				},	
+				"Pepper Potts",
+				"Rocket Boots",
+				"Mark V Helmet",	
 				
 			]
 		}
@@ -86,14 +70,10 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Shocker",
-				},							
+				"Shocker",							
 			],
 			"villain": [
-				{
-					"card": "01113",
-				}
+				"01113"
 			],
 			"schemes": [
 				{
@@ -108,30 +88,18 @@
 			"hand1": [				
 			],			
 			"enemies1": [
-				{
-					"card": "Hydra Bomber",
-				},
+				"Hydra Bomber",
 			],
 			"discard1": [
-				{
-					"card": "the power of aggression"
-				},	
+				"the power of aggression",	
 			],
 			"identity1": [
-				{
-					"card": "Iron Man"
-				}
+				"Iron Man"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Pepper Potts",
-				},
-				{
-					"card": "Rocket Boots",
-				},
-				{
-					"card": "Mark V Helmet",
-				},					
+				"Pepper Potts",
+				"Rocket Boots",
+				"Mark V Helmet",					
 			]
 		}
 	}

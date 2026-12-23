@@ -13,30 +13,18 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"identity1": [
-				{
-					"card": "She-Hulk"
-				}
+				"She-Hulk"
 			],
 			"hand1": [
-				{
-					"card": "Ground Stomp"
-				},
-				{
-					"card": "Backflip"
-				},
-				{
-					"card": "Backflip"
-				}
+				"Ground Stomp",
+				"Backflip",
+				"Backflip"
 			],
 			"mission_schemes": [
 				{
@@ -47,9 +35,7 @@
 				}
 			],
 			"mission_enemies": [
-				{
-					"card": "The Shadow King #45180a"
-				}
+				"The Shadow King #45180a"
 			],
 			"mission_allies": []
 		}
@@ -83,9 +69,7 @@
 				}
 			],
 			"mission_enemies": [
-				{
-					"card": "The Shadow King #45180a"
-				}
+				"The Shadow King #45180a"
 			],
 			"hand1": []
 		}

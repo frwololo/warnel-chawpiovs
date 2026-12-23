@@ -15,24 +15,16 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Make the Call"
-				}
+				"Make the Call"
 			],
 			"identity1": [
-				{
-					"card": "Nightcrawler"
-				}
+				"Nightcrawler"
 			],
 			"enemies1": [
 				{
@@ -50,12 +42,8 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Teleport Drop"
-				},
-				{
-					"card": "Strength"
-				}
+				"Teleport Drop",
+				"Strength"
 			]
 		}
 	},
@@ -89,19 +77,13 @@
 				}
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Make the Call"
-				}
+				"Make the Call"
 			],
 			"identity1": [
-				{
-					"card": "Nightcrawler"
-				}
+				"Nightcrawler"
 			],
 			"enemies1": [
 				{
@@ -112,15 +94,9 @@
 				}
 			],
 			"discard1": [
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Bamf!"
-				},				
-				{
-					"card": "Teleport Drop"
-				},
+				"Strength",
+				"Bamf!",				
+				"Teleport Drop",
 				
 			]
 		}

@@ -21,9 +21,7 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Symbiotic Thrall"
-				}
+				"Symbiotic Thrall"
 			],
 			"schemes": [
 				{
@@ -33,15 +31,9 @@
 						"glider": 1
 					}
 				},
-				{
-					"card": "Midtown Manhattan - C"
-				},
-				{
-					"card": "Upper Manhattan - D"
-				},
-				{
-					"card": "Festering Mass"
-				},				
+				"Midtown Manhattan - C",
+				"Upper Manhattan - D",
+				"Festering Mass",				
 			],
 			"enemies1": [
 				{
@@ -50,17 +42,11 @@
 				}
 			],			
 			"hand1": [
-				{
-					"card": "Web-Shot"
-				},
-				{
-					"card": "Arachnobatics"
-				},
+				"Web-Shot",
+				"Arachnobatics",
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man #27030a"
-				}
+				"Spider-Man #27030a"
 			],
 		}
 	},
@@ -91,9 +77,7 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Symbiotic Thrall"
-				}
+				"Symbiotic Thrall"
 			],
 			"schemes": [
 				{
@@ -103,15 +87,9 @@
 						"glider": 1
 					}
 				},
-				{
-					"card": "Midtown Manhattan - C"
-				},
-				{
-					"card": "Upper Manhattan - D"
-				},
-				{
-					"card": "Festering Mass"
-				},				
+				"Midtown Manhattan - C",
+				"Upper Manhattan - D",
+				"Festering Mass",				
 			],
 			"enemies1": [
 				{
@@ -120,17 +98,11 @@
 				}
 			],			
 			"discard1": [
-				{
-					"card": "Web-Shot"
-				},
-				{
-					"card": "Arachnobatics"
-				},
+				"Web-Shot",
+				"Arachnobatics",
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man #27030a"
-				}
+				"Spider-Man #27030a"
 			],
 		}
 	}

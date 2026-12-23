@@ -11,46 +11,26 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"hand1": [
-				{
-					"card": "Make the Call"
-				},		
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Swinging Web Kick"
-				}
+				"Make the Call",		
+				"Strength",
+				"Swinging Web Kick"
 			],
 			"discard1" :[
-				{
-					"card": "The Triskelion"
-				},
-				{
-					"card": "Jessica Jones"
-				},
-				{
-					"card": "Nick Fury"
-				},				
+				"The Triskelion",
+				"Jessica Jones",
+				"Nick Fury",				
 			]
 		}
 	},
@@ -81,46 +61,26 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"hand1": [	
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Swinging Web Kick"
-				}
+				"Strength",
+				"Swinging Web Kick"
 			],
 			"discard1" :[
-				{
-					"card": "The Triskelion"
-				},
-				{
-					"card": "Jessica Jones"
-				},
-				{
-					"card": "Nick Fury"
-				},					
-				{
-					"card": "Make the Call"
-				},					
+				"The Triskelion",
+				"Jessica Jones",
+				"Nick Fury",					
+				"Make the Call",					
 			]
 		}
 	}

@@ -11,39 +11,25 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "47001a"
-				}
+				"47001a"
 			],
 			"deck_villain": [
-				{
-					"card": "47027"
-				}
+				"47027"
 			],
 			"discard_villain": [],
 			"enemies1": [],
 			"allies1": [
-				{
-					"card": "47011"
-				},
-				{
-					"card": "47018"
-				}
+				"47011",
+				"47018"
 			]
 		}
 	},
@@ -64,36 +50,24 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "47001a"
-				}
+				"47001a"
 			],
 			"deck_villain": [],
 			"discard_villain": [],
 			"enemies1": [
-				{
-					"card": "47011"
-				}
+				"47011"
 			],
 			"allies1": [
-				{
-					"card": "47018"
-				}
+				"47018"
 			],
 			"others": [
 				{

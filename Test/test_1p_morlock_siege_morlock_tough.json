@@ -11,46 +11,26 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Arclight - A"
-				}
+				"Arclight - A"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},			
-				{
-					"card": "Hydra Regular"
-				},				
-				{
-					"card": "Hydra Mercenary"
-				},
+				"Advance",			
+				"Hydra Regular",				
+				"Hydra Mercenary",
 
 			],
 			"discard_villain": [
 
 			],
 			"villain_misc": [
-				{
-					"card": "Routed #40081a"
-				}
+				"Routed #40081a"
 			],
 			"set_aside": [
-				{
-					"card": "Mutant Massacre #40078a"
-				},
-				{
-					"card": "Mutant Massacre #40078b"
-				},
-				{
-					"card": "Morlock #40079"
-				},
-				{
-					"card": "Morlock #40079"
-				},
-				{
-					"card": "Hide!"
-				}				
+				"Mutant Massacre #40078a",
+				"Mutant Massacre #40078b",
+				"Morlock #40079",
+				"Morlock #40079",
+				"Hide!"				
 			],
 			"schemes": [
 				{
@@ -62,25 +42,17 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Nathan Summers"
-				}
+				"Nathan Summers"
 			],
 			"upgrade_support1": [],
 			"enemies1": [],
 			"allies1": [],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Strength"
-				}
+				"Mockingbird",
+				"Strength"
 			]
 		}
 	},
@@ -107,40 +79,26 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Arclight - A"
-				}
+				"Arclight - A"
 			],
 			"discard_villain": [
 			
-				{
-					"card": "Advance"
-				}
+				"Advance"
 			],
 			"deck_villain": [
-				{
-					"card": "Hide!"
-				},				
-				{
-					"card": "Hydra Regular"
-				},
+				"Hide!",				
+				"Hydra Regular",
 			
 			],
 			"villain_misc": [
-				{
-					"card": "Routed #40081a"
-				}
+				"Routed #40081a"
 			],
 			"removed_from_game": [
-							{
-					"card": "Mutant Massacre #40078a"
-				},
+							"Mutant Massacre #40078a",
 			],
 			"set_aside": [
 
-				{
-					"card": "Knock, Knock #40077b"
-				}
+				"Knock, Knock #40077b"
 			],
 			"schemes": [
 				{
@@ -151,9 +109,7 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
 				{
@@ -165,9 +121,7 @@
 			],
 			"upgrade_support1": [],
 			"enemies1": [
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary"
 			],
 			"allies1": [
 				{
@@ -184,12 +138,8 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Strength"
-				}
+				"Mockingbird",
+				"Strength"
 			]
 		}
 	}

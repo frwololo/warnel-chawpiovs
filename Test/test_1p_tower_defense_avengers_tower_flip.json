@@ -20,9 +20,7 @@
 					"card": "01186",
 					"_comments": "Advance"
 				},
-				{
-					"card": "Rain Fire",
-				},					
+				"Rain Fire",					
 				{
 					"card": "01188",
 					"_comments": "Caught Off Guard"
@@ -154,9 +152,7 @@
 					"card": "01188",
 					"_comments": "Caught Off Guard"
 				},
-				{
-					"card": "Rain Fire"
-				}				
+				"Rain Fire"				
 			],
 			"deck_villain": [
 				{

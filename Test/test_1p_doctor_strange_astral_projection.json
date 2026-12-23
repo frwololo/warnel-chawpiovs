@@ -11,9 +11,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"schemes": [
 				{
@@ -24,53 +22,27 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Desperate Defense"
-				},
-				{
-					"card": "Momentum Shift"
-				},
-				{
-					"card": "Med Team"
-				}
+				"Desperate Defense",
+				"Momentum Shift",
+				"Med Team"
 			],
 			"deck_invocation1": [
-				{
-					"card": "Crimson Bands of Cyttorak"
-				},
-				{
-					"card": "Images of Ikonn"
-				},
-				{
-					"card": "Seven Rings of Raggadorr"
-				},
-				{
-					"card": "Vapors of Valtorr"
-				},
-				{
-					"card": "Winds of Watoomb"
-				}
+				"Crimson Bands of Cyttorak",
+				"Images of Ikonn",
+				"Seven Rings of Raggadorr",
+				"Vapors of Valtorr",
+				"Winds of Watoomb"
 			],
 			"identity1": [
-				{
-					"card": "Doctor Strange"
-				}
+				"Doctor Strange"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Bomber"
-				},
-				{
-					"card": "Shocker"
-				}
+				"Hydra Bomber",
+				"Shocker"
 			],
 			"hand1": [
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Astral Projection"
-				}
+				"Strength",
+				"Astral Projection"
 			]
 		}
 	},
@@ -95,9 +67,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"schemes": [
 				{
@@ -108,53 +78,27 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Desperate Defense"
-				},
-				{
-					"card": "Momentum Shift"
-				},
-				{
-					"card": "Med Team"
-				}
+				"Desperate Defense",
+				"Momentum Shift",
+				"Med Team"
 			],
 			"deck_invocation1": [
-				{
-					"card": "Crimson Bands of Cyttorak"
-				},
-				{
-					"card": "Images of Ikonn"
-				},
-				{
-					"card": "Seven Rings of Raggadorr"
-				},
-				{
-					"card": "Vapors of Valtorr"
-				},
-				{
-					"card": "Winds of Watoomb"
-				}
+				"Crimson Bands of Cyttorak",
+				"Images of Ikonn",
+				"Seven Rings of Raggadorr",
+				"Vapors of Valtorr",
+				"Winds of Watoomb"
 			],
 			"identity1": [
-				{
-					"card": "Doctor Strange"
-				}
+				"Doctor Strange"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Bomber"
-				},
-				{
-					"card": "Shocker"
-				}
+				"Hydra Bomber",
+				"Shocker"
 			],
 			"discard1": [
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Astral Projection"
-				}
+				"Strength",
+				"Astral Projection"
 			]
 		}
 	}

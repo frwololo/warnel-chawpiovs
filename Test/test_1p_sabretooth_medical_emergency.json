@@ -19,26 +19,14 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary #01101"
-				},
-				{
-					"card": "Unrelenting Savage"
-				},
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Medical Emergency"
-				}
+				"Hydra Soldier",
+				"Hydra Mercenary #01101",
+				"Unrelenting Savage",
+				"Advance",
+				"Medical Emergency"
 			],
 			"schemes": [
-				{
-					"card": "Stalked by Sabretooth - 1B"
-				},
+				"Stalked by Sabretooth - 1B",
 				{
 					"card": "The Injured Senator",
 					"tokens": {
@@ -47,17 +35,11 @@
 				}
 			],
 			"villain_misc": [
-				{
-					"card": "protect the Senator"
-				}
+				"protect the Senator"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Strength"
-				}
+				"Energy",
+				"Strength"
 			],
 			"identity1": [
 				{
@@ -68,9 +50,7 @@
 				}
 			],
 			"upgrade_support1": [
-				{
-					"card": "Combat Training"
-				}
+				"Combat Training"
 			],
 			"enemies1": [],
 			"allies1": [
@@ -82,12 +62,8 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "For Justice!"
-				},
-				{
-					"card": "Genius"
-				}
+				"For Justice!",
+				"Genius"
 			]
 		}
 	},
@@ -124,23 +100,13 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary #01101"
-				},
-				{
-					"card": "Unrelenting Savage"
-				},
-				{
-					"card": "Advance"
-				}
+				"Hydra Soldier",
+				"Hydra Mercenary #01101",
+				"Unrelenting Savage",
+				"Advance"
 			],
 			"schemes": [
-				{
-					"card": "Stalked by Sabretooth - 1B"
-				},
+				"Stalked by Sabretooth - 1B",
 				{
 					"card": "The Injured Senator",
 					"tokens": {
@@ -149,22 +115,14 @@
 				}
 			],
 			"victory_display": [
-				{
-					"card": "Medical Emergency"
-				}
+				"Medical Emergency"
 			],
 			"villain_misc": [
-				{
-					"card": "protect the Senator"
-				}
+				"protect the Senator"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Strength"
-				}
+				"Energy",
+				"Strength"
 			],
 			"identity1": [
 				{
@@ -175,17 +133,11 @@
 				}
 			],
 			"upgrade_support1": [
-				{
-					"card": "Combat Training"
-				}
+				"Combat Training"
 			],
 			"discard1": [
-				{
-					"card": "Genius"
-				},			
-				{
-					"card": "For Justice!"
-				}
+				"Genius",			
+				"For Justice!"
 
 			],
 			"enemies1": [],

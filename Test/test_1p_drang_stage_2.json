@@ -15,22 +15,14 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Drang's Spear"
-				},				
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Armored Guard"
-				}				
+				"Hydra Soldier",
+				"Drang's Spear",				
+				"Hydra Mercenary",
+				"Armored Guard"				
 			],
 			"set_aside": [
 			
-			{"card": "Drang - 2"}
+			"Drang - 2"
 			],
 			"villain": [
 				{
@@ -45,27 +37,17 @@
 				}
 			],
 			"identity1": [
-				{
-					"card": "Rocket Raccoon #16029a"
-				}
+				"Rocket Raccoon #16029a"
 			],
 			"deck1": [
-				{
-					"card": "the Power of Aggression"
-				},
-				{
-					"card": "Mockingbird"
-				}					
+				"the Power of Aggression",
+				"Mockingbird"					
 			],
 			"upgrade_support1": [
-				{
-					"card": "Follow Through"
-				}
+				"Follow Through"
 			],
 			"hand1": [
-				{
-					"card": "01056",
-				}
+				"01056"
 			],
 			"villain_misc": [
 				{
@@ -100,23 +82,15 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},			
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Armored Guard"
-				}				
+				"Hydra Soldier",			
+				"Hydra Mercenary",
+				"Armored Guard"				
 			],
 			"set_aside": [
-				{
-					"card": "Drang - 1",
-				}			
+				"Drang - 1"			
 			],
 			"villain": [
-				{"card": "Drang - 2"}
+				"Drang - 2"
 			],
 			"others": [
 							{
@@ -131,27 +105,17 @@
 				}
 			],
 			"identity1": [
-				{
-					"card": "Rocket Raccoon #16029a"
-				}
+				"Rocket Raccoon #16029a"
 			],
 			"deck1": [
-				{
-					"card": "the Power of Aggression"
-				},
-				{
-					"card": "Mockingbird"
-				}					
+				"the Power of Aggression",
+				"Mockingbird"					
 			],
 			"upgrade_support1": [
-				{
-					"card": "Follow Through"
-				}
+				"Follow Through"
 			],
 			"hand1": [
-				{
-					"card": "01056",
-				}
+				"01056"
 			],
 			"villain_misc": [
 				{

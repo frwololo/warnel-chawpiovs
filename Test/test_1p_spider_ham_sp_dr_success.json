@@ -15,9 +15,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Mister sinister - 1"
-				}
+				"Mister sinister - 1"
 			],
 			"schemes": [
 				{
@@ -34,15 +32,9 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Regular"
-				}
+				"Advance",
+				"Hydra Mercenary",
+				"Hydra Regular"
 			],
 			"others": [
 				{
@@ -51,14 +43,10 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Ham"
-				}
+				"Spider-Ham"
 			],
 			"allies1": [
 				{
@@ -69,15 +57,9 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Making an entrance"
-				},
-				{
-					"card": "Spider-Man - Pavitr Prabhakar"
-				},
-				{
-					"card": "Web of Life and Destiny"
-				}
+				"Making an entrance",
+				"Spider-Man - Pavitr Prabhakar",
+				"Web of Life and Destiny"
 			]
 		}
 	},
@@ -106,9 +88,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Mister sinister - 1"
-				}
+				"Mister sinister - 1"
 			],
 			"schemes": [
 				{
@@ -125,15 +105,9 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Regular"
-				}
+				"Advance",
+				"Hydra Mercenary",
+				"Hydra Regular"
 			],
 			"others": [
 				{
@@ -142,29 +116,17 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Ham"
-				}
+				"Spider-Ham"
 			],
 			"discard1": [],
 			"hand1": [
-				{
-					"card": "Making an entrance"
-				},
-				{
-					"card": "Spider-Man - Pavitr Prabhakar"
-				},
-				{
-					"card": "Web of Life and Destiny"
-				},
-				{
-					"card": "SP//DR Peni Parker #30021"
-				}
+				"Making an entrance",
+				"Spider-Man - Pavitr Prabhakar",
+				"Web of Life and Destiny",
+				"SP//DR Peni Parker #30021"
 			]
 		}
 	}

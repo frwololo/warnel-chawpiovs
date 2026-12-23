@@ -11,52 +11,30 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra bomber"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "The Doomsday Chair"
-				}
+				"Hydra bomber",
+				"Hydra Mercenary",
+				"The Doomsday Chair"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Make the Call"
-				}
+				"Make the Call"
 			],
 			"identity1": [
-				{
-					"card": "Scarlet Witch"
-				}
+				"Scarlet Witch"
 			],
 			"enemies1": [],
 			"upgrade_support1": [
-				{
-					"card": "Scarlet Witch's Crest"
-				}
+				"Scarlet Witch's Crest"
 			],
 			"hand1": [
-				{
-					"card": "Molecular Decay"
-				},
-				{
-					"card": "Uppercut"
-				},
-				{
-					"card": "Strength"
-				}
+				"Molecular Decay",
+				"Uppercut",
+				"Strength"
 			]
 		}
 	},
@@ -97,32 +75,20 @@
 				}
 			],
 			"discard_villain": [
-				{
-					"card": "The Doomsday chair"
-				},			
-				{
-					"card": "Hydra Mercenary"
-				},
+				"The Doomsday chair",			
+				"Hydra Mercenary",
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra bomber"
-				}
+				"Hydra bomber"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Make the Call"
-				}
+				"Make the Call"
 			],
 			"identity1": [
-				{
-					"card": "Scarlet Witch"
-				}
+				"Scarlet Witch"
 			],
 			"enemies1": [],
 			"upgrade_support1": [
@@ -132,15 +98,9 @@
 				}
 			],
 			"discard1": [
-				{
-					"card": "Strength"
-				},			
-				{
-					"card": "Uppercut"
-				},
-				{
-					"card": "Molecular Decay"
-				}
+				"Strength",			
+				"Uppercut",
+				"Molecular Decay"
 			]
 		}
 	}

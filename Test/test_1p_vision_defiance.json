@@ -20,15 +20,9 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Regular"
-				}
+				"Advance",
+				"Hydra Mercenary",
+				"Hydra Regular"
 			],
 			"others": [
 				{
@@ -49,24 +43,12 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Genius"
-				},
-				{
-					"card": "Indomitable"
-				},
-				{
-					"card": "Get Behind Me!"
-				},
-				{
-					"card": "Preservation"
-				},
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Reboot"
-				}
+				"Genius",
+				"Indomitable",
+				"Get Behind Me!",
+				"Preservation",
+				"Strength",
+				"Reboot"
 			],
 			"identity1": [
 				{
@@ -77,21 +59,15 @@
 				}
 			],
 			"discard1": [
-				{
-					"card": "Side Step"
-				}
+				"Side Step"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Dense"
-				}
+				"Dense"
 			],
 			"enemies1": [],
 			"allies1": [],
 			"hand1": [
-				{
-					"card": "Defiance"
-				}
+				"Defiance"
 			]
 		}
 	},
@@ -130,14 +106,10 @@
 				}
 			],
 			"discard_villain": [
-				{
-					"card": "Hydra Regular"
-				}
+				"Hydra Regular"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				}
+				"Advance"
 			],
 			"others": [
 				{
@@ -158,24 +130,12 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Genius"
-				},
-				{
-					"card": "Indomitable"
-				},
-				{
-					"card": "Get Behind Me!"
-				},
-				{
-					"card": "Preservation"
-				},
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Reboot"
-				}
+				"Genius",
+				"Indomitable",
+				"Get Behind Me!",
+				"Preservation",
+				"Strength",
+				"Reboot"
 			],
 			"identity1": [
 				{
@@ -186,22 +146,14 @@
 				}
 			],
 			"discard1": [
-				{
-					"card": "Side Step"
-				},
-				{
-					"card": "Defiance"
-				}
+				"Side Step",
+				"Defiance"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Dense"
-				}
+				"Dense"
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary"
 			],
 			"allies1": [],
 			"hand1": []

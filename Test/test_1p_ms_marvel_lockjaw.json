@@ -11,53 +11,33 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Advance",
+				"Hydra Mercenary"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"identity1": [
-				{
-					"card": "Ms. Marvel"
-				}
+				"Ms. Marvel"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Combat Training"
-				}
+				"Combat Training"
 			],
 			"enemies1": [
 
 			],
 			"discard1": [
-							{
-					"card": "Lockjaw #05018"
-				}
+							"Lockjaw #05018"
 			],
 			"hand1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Strength"
-				},
+				"Energy",
+				"Strength",
 
 			]
 		}
@@ -97,43 +77,27 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Advance",
+				"Hydra Mercenary"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"identity1": [
-				{
-					"card": "Ms. Marvel"
-				}
+				"Ms. Marvel"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Combat Training"
-				}
+				"Combat Training"
 			],
 			"enemies1": [
 
 			],
 			"discard1": [
-				{
-					"card": "Strength"
-				},			
-				{
-					"card": "Energy"
-				},
+				"Strength",			
+				"Energy",
 			],
 			"allies1": [
 				{

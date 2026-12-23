@@ -11,31 +11,17 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Red Skull - 1"
-				}
+				"Red Skull - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Armored Guard"
-				},
-				{
-					"card": "Assault"
-				}
+				"Hydra Soldier",
+				"Hydra Regular",
+				"Armored Guard",
+				"Assault"
 			],
 			"schemes": [
-				{
-					"card": "The Red House"
-				},
-				{
-					"card": "The Sleeper Awakened"
-				}
+				"The Red House",
+				"The Sleeper Awakened"
 			],
 			"enemies1": [
 				{
@@ -46,30 +32,18 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Pheromones"
-				},
-				{
-					"card": "Finesse"
-				}
+				"Pheromones",
+				"Finesse"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Woman"
-				}
+				"Spider-Woman"
 			],
 			"upgrade_support1": [
-				{
-					"card": "skilled Investigator"
-				}
+				"skilled Investigator"
 			],
 			"hand1": [
-				{
-					"card": "Jessica Jones"
-				},
-				{
-					"card": "Clear the Area"
-				}
+				"Jessica Jones",
+				"Clear the Area"
 			]
 		}
 	},
@@ -104,62 +78,34 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Red Skull - 1"
-				}
+				"Red Skull - 1"
 			],
 			"set_aside": [
-				{
-					"card": "The Sleeper Awakened"
-				},			
-				{
-					"card": "The Sleeper"
-				},
+				"The Sleeper Awakened",			
+				"The Sleeper",
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Armored Guard"
-				},
-				{
-					"card": "Assault"
-				}
+				"Hydra Soldier",
+				"Hydra Regular",
+				"Armored Guard",
+				"Assault"
 			],
 			"schemes": [
-				{
-					"card": "The Red House"
-				}
+				"The Red House"
 			],
 			"deck1": [
-				{
-					"card": "Pheromones"
-				},
-				{
-					"card": "Finesse"
-				}				
+				"Pheromones",
+				"Finesse"				
 			],
 			"identity1": [
-				{
-					"card": "Spider-Woman"
-				},
+				"Spider-Woman",
 			],
 			"upgrade_support1": [
-				{
-					"card": "skilled Investigator"
-				}
+				"skilled Investigator"
 			],
 			"hand1": [
-				{
-					"card": "Jessica Jones"
-				},
-				{
-					"card": "Clear the Area"
-				}
+				"Jessica Jones",
+				"Clear the Area"
 			]
 		}
 	}

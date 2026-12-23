@@ -11,23 +11,13 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Venom Goblin - 1"
-				}
+				"Venom Goblin - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Symbiotic Thrall"
-				},
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},				
-				{
-					"card": "Unstable Sentience"
-				}
+				"Symbiotic Thrall",
+				"Hydra Soldier",
+				"Hydra Mercenary",				
+				"Unstable Sentience"
 			],
 			"schemes": [
 				{
@@ -37,25 +27,15 @@
 						"glider": 1
 					}
 				},
-				{
-					"card": "Midtown Manhattan - C"
-				},
-				{
-					"card": "Upper Manhattan - D"
-				}
+				"Midtown Manhattan - C",
+				"Upper Manhattan - D"
 			],
 			"hand1": [
-				{
-					"card": "Clea"
-				},
-				{
-					"card": "Enhanced Spider-Sense"
-				}
+				"Clea",
+				"Enhanced Spider-Sense"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			]
 		}
 	},
@@ -80,25 +60,15 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Venom Goblin - 1"
-				}
+				"Venom Goblin - 1"
 			],
 			"discard_villain": [
-				{
-					"card": "Unstable Sentience"
-				}			
+				"Unstable Sentience"			
 			],
 			"deck_villain": [
-				{
-					"card": "Symbiotic Thrall"
-				},
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},				
+				"Symbiotic Thrall",
+				"Hydra Soldier",
+				"Hydra Mercenary",				
 
 			],
 			"schemes": [
@@ -109,28 +79,18 @@
 						"glider": 1
 					}
 				},
-				{
-					"card": "Midtown Manhattan - C"
-				},
-				{
-					"card": "Upper Manhattan - D"
-				}
+				"Midtown Manhattan - C",
+				"Upper Manhattan - D"
 			],
 			"enemies1": [
 	
 			],
 			"discard1": [
-				{
-					"card": "Clea"
-				},
-				{
-					"card": "Enhanced Spider-Sense"
-				}
+				"Clea",
+				"Enhanced Spider-Sense"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			]
 		}
 	}

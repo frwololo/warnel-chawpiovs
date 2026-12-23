@@ -11,18 +11,10 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Pacification"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Channeling Trance"
-				}
+				"Hydra Soldier",
+				"Pacification",
+				"Hydra Mercenary",
+				"Channeling Trance"
 			],
 			"schemes": [
 				{
@@ -53,23 +45,13 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Zone of Silence"
-				},
-				{
-					"card": "Audacity"
-				},
-				{
-					"card": "Magic Attack"
-				}
+				"Zone of Silence",
+				"Audacity",
+				"Magic Attack"
 			],
 			"hand1": [
-				{
-					"card": "Cosmic Awareness"
-				},
-				{
-					"card": "Strength"
-				}
+				"Cosmic Awareness",
+				"Strength"
 			],
 			"enemies1": [
 				{
@@ -112,20 +94,12 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Pacification"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Soldier",
+				"Pacification",
+				"Hydra Mercenary"
 			],
 			"schemes": [
-				{
-					"card": "Attack on Knowhere"
-				},
+				"Attack on Knowhere",
 				{
 					"card": "Universal Church of Truth",
 					"tokens": {
@@ -152,28 +126,16 @@
 				}
 			],
 			"discard1": [
-				{
-					"card": "Cosmic Awareness"
-				}
+				"Cosmic Awareness"
 			],
 			"deck1": [
-				{
-					"card": "Zone of Silence"
-				},
-				{
-					"card": "Magic Attack"
-				},
-				{
-					"card": "Audacity"
-				},
-				{
-					"card": "Strength"
-				}
+				"Zone of Silence",
+				"Magic Attack",
+				"Audacity",
+				"Strength"
 			],
 			"encounters_facedown1": [
-				{
-					"card": "Channeling Trance"
-				}
+				"Channeling Trance"
 			],
 			"enemies1": [
 				{

@@ -15,35 +15,21 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Regular"
-				},			
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Advance"
-				},				
+				"Hydra Regular",			
+				"Hydra Mercenary",
+				"Advance",				
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Ms. Marvel"
-				}
+				"Ms. Marvel"
 			],
 			"upgrade_support1": [
 				{
@@ -57,12 +43,8 @@
 
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Strength"
-				}
+				"Mockingbird",
+				"Strength"
 			]
 		}
 	},
@@ -101,26 +83,18 @@
 				}
 			],
 			"discard_villain": [
-							{
-					"card": "Advance"
-				},	
+							"Advance",	
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Regular"
-				},			
+				"Hydra Regular",			
 
 			
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
 				{
@@ -135,20 +109,14 @@
 				}
 			],
 			"enemies1": [
-							{
-					"card": "Hydra Mercenary"
-				},
+							"Hydra Mercenary",
 			],
 			"allies1": [
 
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Strength"
-				}
+				"Mockingbird",
+				"Strength"
 			]
 		}
 	}

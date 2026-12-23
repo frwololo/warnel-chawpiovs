@@ -14,21 +14,11 @@
 		"board": {
 			"discard_villain": [],
 			"deck_villain": [
-				{
-					"card": "Down but Not Out #50137"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "caught off guard"
-				},
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hard Sound"
-				}
+				"Down but Not Out #50137",
+				"Hydra Mercenary",
+				"caught off guard",
+				"Advance",
+				"Hard Sound"
 			],
 			"villain": [
 				{
@@ -47,9 +37,7 @@
 				}
 			],
 			"villain_misc": [
-				{
-					"card": "Thunderbolt Backup #50131b"
-				}
+				"Thunderbolt Backup #50131b"
 			],
 			"victory_display": [],
 			"set_aside": [
@@ -117,9 +105,7 @@
 			],
 			"allies1": [],
 			"upgrade_support1": [
-				{
-					"card": "Supernova Helmet #28009"
-				}
+				"Supernova Helmet #28009"
 			],
 			"hand1": [],
 			"others": [
@@ -161,26 +147,16 @@
 		],
 		"board": {
 			"discard_villain": [
-				{
-					"card": "Advance"
-				},				
-				{
-					"card": "caught off guard"
-				},			
-				{
-					"card": "Hard Sound"
-				},
+				"Advance",				
+				"caught off guard",			
+				"Hard Sound",
 
 
 
 			],
 			"deck_villain": [
-				{
-					"card": "Down but Not Out #50137"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Down but Not Out #50137",
+				"Hydra Mercenary"
 			],
 			"villain": [
 				{
@@ -199,9 +175,7 @@
 				}
 			],
 			"villain_misc": [
-				{
-					"card": "Thunderbolt Backup #50131b"
-				}
+				"Thunderbolt Backup #50131b"
 			],
 			"victory_display": [],
 			"set_aside": [
@@ -278,9 +252,7 @@
 			],
 			"allies1": [],
 			"upgrade_support1": [
-				{
-					"card": "Supernova Helmet #28009"
-				}
+				"Supernova Helmet #28009"
 			],
 			"hand1": [
 			],

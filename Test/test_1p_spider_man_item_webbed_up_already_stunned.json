@@ -23,22 +23,14 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary",
+				"Hydra Mercenary"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"enemies1": [
-				{
-					"card": "Symbiotic Berserker"
-				}
+				"Symbiotic Berserker"
 			],
 			"identity1": [
 				{
@@ -49,35 +41,17 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				},			
-				{
-					"card": "Jessica Jones"
-				},
-				{
-					"card": "Nick Fury"
-				},
-				{
-					"card": "Genius"
-				},
-				{
-					"card": "Interrogation Room"
-				},
-				{
-					"card": "Combat Training"
-				}
+				"Backflip",			
+				"Jessica Jones",
+				"Nick Fury",
+				"Genius",
+				"Interrogation Room",
+				"Combat Training"
 			],
 			"hand1": [
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Webbed Up"
-				}
+				"Strength",
+				"Energy",
+				"Webbed Up"
 			]
 		}
 	},
@@ -115,19 +89,13 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"others": [
 				{
@@ -136,12 +104,8 @@
 				}
 			],
 			"enemies1": [
-				{
-					"card": "Symbiotic Berserker"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Symbiotic Berserker",
+				"Hydra Mercenary"
 			],
 			"identity1": [
 				{
@@ -152,39 +116,23 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				},			
+				"Backflip",			
 
 			],
 			"hand1": [
 
 
 
-				{
-					"card": "Combat Training"
-				},
+				"Combat Training",
 
-				{
-					"card": "Interrogation Room"
-				},				
-				{
-					"card": "Genius"
-				},				
-				{
-					"card": "Nick Fury"
-				},				
-				{
-					"card": "Jessica Jones"
-				}				
+				"Interrogation Room",				
+				"Genius",				
+				"Nick Fury",				
+				"Jessica Jones"				
 			],
 			"discard1": [
-				{
-					"card": "Energy"
-				}	,		
-				{
-					"card": "Strength"
-				},
+				"Energy"	,		
+				"Strength",
 
 			]
 		}

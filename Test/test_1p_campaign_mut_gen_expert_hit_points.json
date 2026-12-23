@@ -16,9 +16,7 @@
 		],
 		"board": {
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
 				{
@@ -32,9 +30,7 @@
 			"enemies1": [],
 			"allies1": [],
 			"hand1": [
-				{
-					"card": "Strength"
-				}
+				"Strength"
 			],
 			"villain": [
 				{
@@ -46,20 +42,12 @@
 				}
 			],
 			"schemes": [
-				{
-					"card": "Stalked by Sabretooth - 1B"
-				}
+				"Stalked by Sabretooth - 1B"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Advance"
-				}
+				"Hydra Regular",
+				"Hydra Mercenary",
+				"Advance"
 			]
 		}
 	},

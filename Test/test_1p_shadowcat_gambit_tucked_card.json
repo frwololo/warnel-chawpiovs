@@ -12,21 +12,11 @@
 		"board": {
 			"discard_villain": [],
 			"deck_villain": [
-				{
-					"card": "Stun Beam #32116"
-				},
-				{
-					"card": "Sentinel Mark VIII #32114"
-				},
-				{
-					"card": "Advance #01186"
-				},
-				{
-					"card": "Hydra Sidearm"
-				},
-				{
-					"card": "Insert Virus Program #32120"
-				}
+				"Stun Beam #32116",
+				"Sentinel Mark VIII #32114",
+				"Advance #01186",
+				"Hydra Sidearm",
+				"Insert Virus Program #32120"
 			],
 			"villain": [
 				{
@@ -61,36 +51,22 @@
 			],
 			"discard1": [],
 			"enemies1": [
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary"
 			],
 			"identity1": [
-				{
-					"card": "Shadowcat #32030a"
-				}
+				"Shadowcat #32030a"
 			],
 			"allies1": [],
 			"upgrade_support1": [
-				{
-					"card": "Phased #32031b"
-				}
+				"Phased #32031b"
 			],
 			"hand1": [
-				{
-					"card": "Gatekeeper"
-				},
-				{
-					"card": "Gambit #48021"
-				},
-				{
-					"card": "Genius"
-				}
+				"Gatekeeper",
+				"Gambit #48021",
+				"Genius"
 			],
 			"set_aside": [
-				{
-					"card": "Solid #32031a"
-				}
+				"Solid #32031a"
 			]
 		}
 	},
@@ -128,18 +104,10 @@
 		"board": {
 			"discard_villain": [],
 			"deck_villain": [
-				{
-					"card": "Stun Beam #32116"
-				},
-				{
-					"card": "Sentinel Mark VIII #32114"
-				},
-				{
-					"card": "Advance #01186"
-				},
-				{
-					"card": "Insert Virus Program #32120"
-				}
+				"Stun Beam #32116",
+				"Sentinel Mark VIII #32114",
+				"Advance #01186",
+				"Insert Virus Program #32120"
 			],
 			"villain": [
 				{
@@ -173,12 +141,8 @@
 				}
 			],
 			"discard1": [
-				{
-					"card": "Genius"
-				},			
-				{
-					"card": "Gatekeeper"
-				},
+				"Genius",			
+				"Gatekeeper",
 
 			],
 			"enemies1": [
@@ -190,9 +154,7 @@
 				}
 			],
 			"identity1": [
-				{
-					"card": "Shadowcat #32030a"
-				}
+				"Shadowcat #32030a"
 			],
 			"allies1": [
 				{
@@ -203,15 +165,11 @@
 				}
 			],
 			"upgrade_support1": [
-				{
-					"card": "Phased #32031b"
-				}
+				"Phased #32031b"
 			],
 			"hand1": [],
 			"set_aside": [
-				{
-					"card": "Solid #32031a"
-				}
+				"Solid #32031a"
 			]
 		}
 	}

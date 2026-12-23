@@ -20,15 +20,9 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Corrupted Programming"
-				}
+				"Advance",
+				"Hydra Mercenary",
+				"Corrupted Programming"
 			],
 			"others": [
 				{
@@ -45,24 +39,12 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Genius"
-				},
-				{
-					"card": "Indomitable"
-				},
-				{
-					"card": "Get Behind Me!"
-				},
-				{
-					"card": "Preservation"
-				},
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Reboot"
-				}
+				"Genius",
+				"Indomitable",
+				"Get Behind Me!",
+				"Preservation",
+				"Strength",
+				"Reboot"
 			],
 			"identity1": [
 				{
@@ -73,14 +55,10 @@
 				}
 			],
 			"discard1": [
-				{
-					"card": "Side Step"
-				}
+				"Side Step"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Dense"
-				}
+				"Dense"
 			],
 			"enemies1": [],
 			"allies1": [],
@@ -125,12 +103,8 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Advance",
+				"Hydra Mercenary"
 			],
 			"others": [
 				{
@@ -151,24 +125,12 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Genius"
-				},
-				{
-					"card": "Indomitable"
-				},
-				{
-					"card": "Get Behind Me!"
-				},
-				{
-					"card": "Preservation"
-				},
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Reboot"
-				}
+				"Genius",
+				"Indomitable",
+				"Get Behind Me!",
+				"Preservation",
+				"Strength",
+				"Reboot"
 			],
 			"identity1": [
 				{
@@ -179,14 +141,10 @@
 				}
 			],
 			"discard1": [
-				{
-					"card": "Side Step"
-				}
+				"Side Step"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Dense"
-				}
+				"Dense"
 			],
 			"enemies1": [],
 			"allies1": [],

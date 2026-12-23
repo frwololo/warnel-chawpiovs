@@ -14,25 +14,15 @@
 		"board": {
 			"discard_villain": [],
 			"deck_villain": [
-				{
-					"card": "Advance #01186"
-				},
-				{
-					"card": "The Doomsday Chair"
-				},
-				{
-					"card": "False Alarm #01112"
-				}
+				"Advance #01186",
+				"The Doomsday Chair",
+				"False Alarm #01112"
 			],
 			"villain": [
-				{
-					"card": "Rhino - 1 #01094"
-				}
+				"Rhino - 1 #01094"
 			],
 			"schemes": [
-				{
-					"card": "The Break-In! - 1B #01097b"
-				}
+				"The Break-In! - 1B #01097b"
 			],
 			"villain_misc": [],
 			"victory_display": [],
@@ -91,9 +81,7 @@
 			"discard1": [],
 			"enemies1": [],
 			"identity1": [
-				{
-					"card": "Gamora #18001b"
-				}
+				"Gamora #18001b"
 			],
 			"allies1": [],
 			"upgrade_support1": [],
@@ -137,19 +125,13 @@
 					"card": "False Alarm #01112",
 					"owner_hero_id": 0
 				},
-				{
-					"card": "The Doomsday Chair"
-				}
+				"The Doomsday Chair"
 			],
 			"villain": [
-				{
-					"card": "Rhino - 1 #01094"
-				}
+				"Rhino - 1 #01094"
 			],
 			"schemes": [
-				{
-					"card": "The Break-In! - 1B #01097b"
-				}
+				"The Break-In! - 1B #01097b"
 			],
 			"villain_misc": [],
 			"victory_display": [],
@@ -206,15 +188,11 @@
 				}
 			],
 			"discard1": [
-				{
-					"card": "Angela #18011"
-				}
+				"Angela #18011"
 			],
 			"enemies1": [],
 			"identity1": [
-				{
-					"card": "Gamora #18001b"
-				}
+				"Gamora #18001b"
 			],
 			"allies1": [],
 			"upgrade_support1": [],

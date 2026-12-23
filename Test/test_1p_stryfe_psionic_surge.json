@@ -11,31 +11,17 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Stryfe - 1"
-				}
+				"Stryfe - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Psychic Inertia"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Psionic Amnesia"
-				},
-				{
-					"card": "Psionic Surge"
-				}
+				"Advance",
+				"Psychic Inertia",
+				"Hydra Mercenary",
+				"Psionic Amnesia",
+				"Psionic Surge"
 			],
 			"schemes": [
-				{
-					"card": "Uncontrollable Power"
-				},
+				"Uncontrollable Power",
 				{
 					"card": "Stryfe's Grasp",
 					"tokens": {
@@ -44,47 +30,25 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Bishop #37011"
-				},
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Professor-X #37017"
-				},
-				{
-					"card": "Dazzler #37012"
-				}
+				"Energy",
+				"Bishop #37011",
+				"Strength",
+				"Professor-X #37017",
+				"Dazzler #37012"
 			],
 			"identity1": [
-				{
-					"card": "Gambit"
-				}
+				"Gambit"
 			],
 			"upgrade_support1": [],
 			"enemies1": [],
 			"allies1": [
-				{
-					"card": "Hope Summers"
-				}
+				"Hope Summers"
 			],
 			"hand1": [
-				{
-					"card": "Royal Flush"
-				},
-				{
-					"card": "Natural Agility"
-				},
-				{
-					"card": "Charged Card"
-				},
-				{
-					"card": "Operative Skill"
-				}
+				"Royal Flush",
+				"Natural Agility",
+				"Charged Card",
+				"Operative Skill"
 			]
 		}
 	},
@@ -105,27 +69,17 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Stryfe - 1"
-				}
+				"Stryfe - 1"
 			],
 			"discard_villain": [
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Psionic Surge"
-				}
+				"Hydra Mercenary",
+				"Psionic Surge"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				}
+				"Advance"
 			],
 			"schemes": [
-				{
-					"card": "Uncontrollable Power"
-				},
+				"Uncontrollable Power",
 				{
 					"card": "Stryfe's Grasp",
 					"tokens": {
@@ -134,33 +88,19 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Bishop #37011"
-				},
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Professor-X #37017"
-				},
-				{
-					"card": "Dazzler #37012"
-				}
+				"Energy",
+				"Bishop #37011",
+				"Strength",
+				"Professor-X #37017",
+				"Dazzler #37012"
 			],
 			"identity1": [
-				{
-					"card": "Gambit"
-				}
+				"Gambit"
 			],
 			"upgrade_support1": [],
 			"enemies1": [],
 			"allies1": [
-				{
-					"card": "Hope Summers"
-				}
+				"Hope Summers"
 			],
 			"others": [
 				{
@@ -173,18 +113,10 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Royal Flush"
-				},
-				{
-					"card": "Natural Agility"
-				},
-				{
-					"card": "Charged Card"
-				},
-				{
-					"card": "Operative Skill"
-				}
+				"Royal Flush",
+				"Natural Agility",
+				"Charged Card",
+				"Operative Skill"
 			]
 		}
 	}

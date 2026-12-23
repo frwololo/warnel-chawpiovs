@@ -11,9 +11,7 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				}
+				"Hydra Soldier"
 			],
 			"villain": [
 				{
@@ -28,19 +26,13 @@
 				}
 			],
 			"schemes": [
-				{
-					"card": "The Infinity Stones"
-				},			
+				"The Infinity Stones",			
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"villain_misc": [
-				{
-					"card": "Soul Stone"
-				}
+				"Soul Stone"
 			
 			],
 			"identity1": [
@@ -51,12 +43,8 @@
 			],
 
 			"hand1": [
-				{
-					"card": "Cosmic Ward"
-				},
-				{
-					"card": "Karmic Blast"
-				}
+				"Cosmic Ward",
+				"Karmic Blast"
 			],
 		}
 	},
@@ -89,14 +77,10 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				}
+				"Hydra Soldier"
 			],
 			"discard_villain": [
-				{
-					"card": "Thanos's Armor",
-				}
+				"Thanos's Armor"
 			],
 			"villain": [
 				{
@@ -105,19 +89,13 @@
 				}
 			],
 			"schemes": [
-				{
-					"card": "The Infinity Stones"
-				},			
+				"The Infinity Stones",			
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"villain_misc": [
-				{
-					"card": "Soul Stone"
-				}
+				"Soul Stone"
 			
 			],
 			"identity1": [
@@ -127,12 +105,8 @@
 				}
 			],
 			"discard1": [
-				{
-					"card": "Karmic Blast"
-				},			
-				{
-					"card": "Cosmic Ward"
-				},
+				"Karmic Blast",			
+				"Cosmic Ward",
 			],
 		}
 	}

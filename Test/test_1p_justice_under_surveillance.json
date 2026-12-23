@@ -11,20 +11,12 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"deck_villain": [
-				{
-					"card": "Breakin' & Takin'"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Advance"
-				}
+				"Breakin' & Takin'",
+				"Hydra Mercenary",
+				"Advance"
 			],
 			"schemes": [
 				{
@@ -35,40 +27,20 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Backflip"
-				},
-				{
-					"card": "Surveillance Team"
-				},
-				{
-					"card": "Nick Fury"
-				},
-				{
-					"card": "Genius"
-				},
-				{
-					"card": "Swinging Web Kick"
-				},
-				{
-					"card": "The power of Justice"
-				}
+				"Mockingbird",
+				"Backflip",
+				"Surveillance Team",
+				"Nick Fury",
+				"Genius",
+				"Swinging Web Kick",
+				"The power of Justice"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"hand1": [
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Under Surveillance"
-				}				
+				"Strength",
+				"Under Surveillance"				
 			]
 		}
 	},
@@ -108,19 +80,13 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"deck_villain": [
-				{
-					"card": "Breakin' & Takin'"
-				}
+				"Breakin' & Takin'"
 			],
 			"discard_villain": [
-				{
-					"card": "Advance"
-				}
+				"Advance"
 			],
 			"schemes": [
 				{
@@ -131,12 +97,8 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Backflip"
-				}
+				"Mockingbird",
+				"Backflip"
 			],
 			"others": [
 				{
@@ -154,31 +116,17 @@
 				}
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary"
 			],
 			"discard1": [
-				{
-					"card": "Strength"
-				}
+				"Strength"
 			],
 			"hand1": [
-				{
-					"card": "The power of Justice"
-				},
-				{
-					"card": "Swinging Web Kick"
-				},
-				{
-					"card": "Genius"
-				},
-				{
-					"card": "Nick Fury"
-				},
-				{
-					"card": "Surveillance Team"
-				}
+				"The power of Justice",
+				"Swinging Web Kick",
+				"Genius",
+				"Nick Fury",
+				"Surveillance Team"
 			]
 		}
 	}

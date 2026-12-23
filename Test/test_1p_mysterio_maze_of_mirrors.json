@@ -27,54 +27,26 @@
 				}
 			],
 			"set_aside": [
-				{
-					"card": "Open the Dark Dimension"
-				}
+				"Open the Dark Dimension"
 			],
 			"deck_villain": [
-				{
-					"card": "Friends and Family"
-				},
-				{
-					"card": "Caught Off guard"
-				},
-				{
-					"card": "Shifting Apparition"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Friends and Family",
+				"Caught Off guard",
+				"Shifting Apparition",
+				"Hydra Mercenary"
 			],
 			"deck1": [
-				{
-					"card": "Magic Blast"
-				},
-				{
-					"card": "Astral Projection"
-				},
-				{
-					"card": "Unflappable"
-				},
-				{
-					"card": "Masterful Mirage"
-				}
+				"Magic Blast",
+				"Astral Projection",
+				"Unflappable",
+				"Masterful Mirage"
 			],
 			"deck_invocation1": [
-				{
-					"card": "Crimson Bands of Cyttorak"
-				},
-				{
-					"card": "Images of Ikonn"
-				},
-				{
-					"card": "Seven Rings of Raggadorr"
-				},
-				{
-					"card": "Vapors of Valtorr"
-				},
-				{
-					"card": "Winds of Watoomb"
-				}
+				"Crimson Bands of Cyttorak",
+				"Images of Ikonn",
+				"Seven Rings of Raggadorr",
+				"Vapors of Valtorr",
+				"Winds of Watoomb"
 			],
 			"identity1": [
 				{
@@ -85,18 +57,10 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Clea"
-				},
-				{
-					"card": "The Power of Protection"
-				},
-				{
-					"card": "Momentum Shift"
-				},
-				{
-					"card": "Med Team"
-				}
+				"Clea",
+				"The Power of Protection",
+				"Momentum Shift",
+				"Med Team"
 			]
 		}
 	},
@@ -150,30 +114,18 @@
 				}
 			],
 			"set_aside": [
-				{
-					"card": "Open the Dark Dimension"
-				}
+				"Open the Dark Dimension"
 			],
 			"discard_villain": [
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary"
 			],
 			"deck_villain": [
-				{
-					"card": "Friends and Family"
-				},
-				{
-					"card": "Caught Off guard"
-				}
+				"Friends and Family",
+				"Caught Off guard"
 			],
 			"deck1": [
-				{
-					"card": "Magic Blast"
-				},
-				{
-					"card": "Astral Projection"
-				}
+				"Magic Blast",
+				"Astral Projection"
 			],
 			"others": [
 				{
@@ -182,26 +134,14 @@
 				}
 			],
 			"deck_invocation1": [
-				{
-					"card": "Crimson Bands of Cyttorak"
-				},
-				{
-					"card": "Images of Ikonn"
-				},
-				{
-					"card": "Seven Rings of Raggadorr"
-				},
-				{
-					"card": "Vapors of Valtorr"
-				},
-				{
-					"card": "Winds of Watoomb"
-				}
+				"Crimson Bands of Cyttorak",
+				"Images of Ikonn",
+				"Seven Rings of Raggadorr",
+				"Vapors of Valtorr",
+				"Winds of Watoomb"
 			],
 			"enemies1": [
-				{
-					"card": "Shifting Apparition"
-				}
+				"Shifting Apparition"
 			],
 			"identity1": [
 				{
@@ -212,21 +152,11 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Clea"
-				},
-				{
-					"card": "The Power of Protection"
-				},
-				{
-					"card": "Momentum Shift"
-				},
-				{
-					"card": "Med Team"
-				},
-				{
-					"card": "Unflappable"
-				}
+				"Clea",
+				"The Power of Protection",
+				"Momentum Shift",
+				"Med Team",
+				"Unflappable"
 			]
 		}
 	}

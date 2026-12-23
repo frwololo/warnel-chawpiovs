@@ -11,53 +11,33 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Advance",
+				"Hydra Mercenary"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "War Machine"
-				}
+				"War Machine"
 			],
 			"upgrade_support1": [
 
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Regular"
-				}
+				"Hydra Regular"
 			],
 			"allies1": [
-				{
-					"card": "Combat Training"
-				},
+				"Combat Training",
 			],
 			"hand1": [
-				{
-					"card": "Goliath - Bill Foster #23015"
-				},				
-				{
-					"card": "Sneak Attack #23017"
-				}
+				"Goliath - Bill Foster #23015",				
+				"Sneak Attack #23017"
 			]
 		}
 	},
@@ -79,53 +59,33 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Advance",
+				"Hydra Mercenary"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "War Machine"
-				}
+				"War Machine"
 			],
 			"upgrade_support1": [
 
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Regular"
-				}
+				"Hydra Regular"
 			],
 			"allies1": [
-				{
-					"card": "Combat Training"
-				},
+				"Combat Training",
 			],
 			"hand1": [
-				{
-					"card": "Goliath - Bill Foster #23015"
-				},				
-				{
-					"card": "Sneak Attack #23017"
-				}
+				"Goliath - Bill Foster #23015",				
+				"Sneak Attack #23017"
 			]
 		}
 	}

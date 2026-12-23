@@ -11,56 +11,30 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"deck_villain":[
-				{
-					"card": "advance"
-				},		
-				{
-					"card": "Electromagnetic backlash"
-				},
+				"advance",		
+				"Electromagnetic backlash",
 			
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Stark Tower"
-				},
-				{
-					"card": "Mark V Armor"
-				},
-				{
-					"card": "Relentless Assault"
-				},
-				{
-					"card": "Chase Them down"
-				},
-				{
-					"card": "Mark V Helmet"
-				},
-				{
-					"card": "Energy Absorption"
-				}				
+				"Stark Tower",
+				"Mark V Armor",
+				"Relentless Assault",
+				"Chase Them down",
+				"Mark V Helmet",
+				"Energy Absorption"				
 			],
 			"identity1": [
-				{
-					"card": "Iron Man"
-				}
+				"Iron Man"
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "01002"
-				}
+				"Mockingbird",
+				"01002"
 			]
 		}
 	},
@@ -81,46 +55,26 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"deck_villain":[
-				{
-					"card": "advance"
-				},		
+				"advance",		
 			],
 			"discard_villain": [
-				{
-					"card": "Electromagnetic backlash"
-				},
+				"Electromagnetic backlash",
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Stark Tower"
-				}			
+				"Stark Tower"			
 			],
 			"discard1": [
-				{
-					"card": "Energy Absorption"
-				},
-				{
-					"card": "Mark V Helmet"
-				},				
-				{
-					"card": "Chase Them down"
-				},
-				{
-					"card": "Relentless Assault"
-				},				
-				{
-					"card": "Mark V Armor"
-				},
+				"Energy Absorption",
+				"Mark V Helmet",				
+				"Chase Them down",
+				"Relentless Assault",				
+				"Mark V Armor",
 			],
 			"identity1": [
 				{
@@ -129,12 +83,8 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "01002"
-				}
+				"Mockingbird",
+				"01002"
 			]
 		}
 	}

@@ -15,26 +15,18 @@
 		],
 		"board": {
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "She-Hulk"
-				}
+				"She-Hulk"
 			],
 			"upgrade_support1": [],
 			"enemies1": [],
 			"allies1": [
-				{
-					"card": "Boom Boom - Tabitha Smith #32090"
-				}
+				"Boom Boom - Tabitha Smith #32090"
 			],
 			"hand1": [
-				{
-					"card": "Strength"
-				}
+				"Strength"
 			],
 			"villain": [
 				{
@@ -46,25 +38,15 @@
 				}
 			],
 			"schemes": [
-				{
-					"card": "Night of the Sentinels - 1B"
-				}
+				"Night of the Sentinels - 1B"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Advance"
-				}
+				"Hydra Regular",
+				"Hydra Mercenary",
+				"Advance"
 			],
 			"discard_villain": [
-				{
-					"card": "Wolfsbane - Rahne Sinclair #32092"
-				}
+				"Wolfsbane - Rahne Sinclair #32092"
 			]
 		}
 	},

@@ -15,47 +15,29 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Regular",
+				"Hydra Mercenary"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Black Widow #08001a"
-				}
+				"Black Widow #08001a"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Widow's Bite #08010"
-				}
+				"Widow's Bite #08010"
 			],
 			"enemies1": [],
 			"allies1": [],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Strength"
-				}
+				"Mockingbird",
+				"Strength"
 			]
 		}
 	},
@@ -84,49 +66,31 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"discard_villain": [
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Regular"
-				}
+				"Hydra Regular"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Black Widow #08001a"
-				}
+				"Black Widow #08001a"
 			],
 			"discard1": [
-				{
-					"card": "Widow's Bite #08010"
-				}
+				"Widow's Bite #08010"
 			],
 			"enemies1": [],
 			"allies1": [],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Strength"
-				}
+				"Mockingbird",
+				"Strength"
 			]
 		}
 	}

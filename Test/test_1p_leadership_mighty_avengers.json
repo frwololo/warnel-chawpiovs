@@ -15,48 +15,28 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Make the Call"
-				}
+				"Make the Call"
 			],
 			"identity1": [
-				{
-					"card": "Captain America"
-				}
+				"Captain America"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Mighty Avengers #21015"
-				}
+				"Mighty Avengers #21015"
 			],
 			"allies1": [
-				{
-					"card": "Falcon #03011"
-				},
-				{
-					"card": "Squirrel Girl #03013"
-				}
+				"Falcon #03011",
+				"Squirrel Girl #03013"
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird #03020"
-				},
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Shield Toss"
-				}
+				"Mockingbird #03020",
+				"Strength",
+				"Shield Toss"
 			]
 		}
 	},
@@ -114,43 +94,25 @@
 				}
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Make the Call"
-				}
+				"Make the Call"
 			],
 			"identity1": [
-				{
-					"card": "Captain America"
-				}
+				"Captain America"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Mighty Avengers #21015"
-				}
+				"Mighty Avengers #21015"
 			],
 			"allies1": [
-				{
-					"card": "Falcon #03011"
-				},
-				{
-					"card": "Squirrel Girl #03013"
-				},
-				{
-					"card": "Mockingbird #03020"
-				}
+				"Falcon #03011",
+				"Squirrel Girl #03013",
+				"Mockingbird #03020"
 			],
 			"discard1": [
-				{
-					"card": "Shield Toss"
-				},			
-				{
-					"card": "Strength"
-				},
+				"Shield Toss",			
+				"Strength",
 
 			]
 		}

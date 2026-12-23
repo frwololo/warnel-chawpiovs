@@ -11,34 +11,20 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"deck_villain":[
-				{
-					"card": "advance"
-				},			
-				{
-					"card": "assault"
-				},		
-				{
-					"card": "stampede"
-				},
+				"advance",			
+				"assault",		
+				"stampede",
 			
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Jessica Jones"
-				}				
+				"Mockingbird",
+				"Jessica Jones"				
 			],
 			"identity1": [
 				{
@@ -47,12 +33,8 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "backflip"
-				},
-				{
-					"card": "enhanced spider-sense"
-				}
+				"backflip",
+				"enhanced spider-sense"
 			]
 		}
 	},
@@ -104,33 +86,21 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"discard_villain":[	
-				{
-					"card": "assault"
-				},			
-				{
-					"card": "stampede"
-				},
+				"assault",			
+				"stampede",
 			
 			],	
 			"deck_villain":[	
-				{
-					"card": "advance"
-				},			
+				"advance",			
 			],				
 			"schemes": [
-				{
-					"card": "01097b",
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"identity1": [
 				{
@@ -139,14 +109,10 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "enhanced spider-sense"
-				},
+				"enhanced spider-sense",
 			],
 			"discard1":[
-				{
-					"card": "backflip"
-				}
+				"backflip"
 			]
 		}
 	}

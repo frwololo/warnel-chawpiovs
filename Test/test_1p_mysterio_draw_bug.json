@@ -27,43 +27,21 @@
 				}
 			],
 			"set_aside": [
-				{
-					"card": "Open the Dark Dimension"
-				}
+				"Open the Dark Dimension"
 			],
 			"deck_villain": [
-				{
-					"card": "Friends and Family"
-				},
-				{
-					"card": "Caught Off guard"
-				},
-				{
-					"card": "Shifting Apparition"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Sandman"
-				}
+				"Friends and Family",
+				"Caught Off guard",
+				"Shifting Apparition",
+				"Hydra Mercenary",
+				"Sandman"
 			],
 			"deck_invocation1": [
-				{
-					"card": "Crimson Bands of Cyttorak"
-				},
-				{
-					"card": "Images of Ikonn"
-				},
-				{
-					"card": "Seven Rings of Raggadorr"
-				},
-				{
-					"card": "Vapors of Valtorr"
-				},
-				{
-					"card": "Winds of Watoomb"
-				}
+				"Crimson Bands of Cyttorak",
+				"Images of Ikonn",
+				"Seven Rings of Raggadorr",
+				"Vapors of Valtorr",
+				"Winds of Watoomb"
 			],
 			"identity1": [
 				{
@@ -74,32 +52,16 @@
 				}
 			],
 			"discard1": [
-				{
-					"card": "Clea"
-				},
-				{
-					"card": "The Power of Protection"
-				},
-				{
-					"card": "Momentum Shift"
-				},
-				{
-					"card": "Med Team"
-				},
-				{
-					"card": "Unflappable"
-				},
-				{
-					"card": "The Night Nurse"
-				}
+				"Clea",
+				"The Power of Protection",
+				"Momentum Shift",
+				"Med Team",
+				"Unflappable",
+				"The Night Nurse"
 			],
 			"deck1": [
-				{
-					"card": "Magic Blast"
-				},
-				{
-					"card": "Astral Projection"
-				}
+				"Magic Blast",
+				"Astral Projection"
 			]
 		}
 	},
@@ -145,39 +107,21 @@
 				}
 			],
 			"set_aside": [
-				{
-					"card": "Open the Dark Dimension"
-				}
+				"Open the Dark Dimension"
 			],
 			"discard_villain": [
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary"
 			],
 			"deck_villain": [
-				{
-					"card": "Friends and Family"
-				},
-				{
-					"card": "Caught Off guard"
-				}
+				"Friends and Family",
+				"Caught Off guard"
 			],
 			"deck_invocation1": [
-				{
-					"card": "Crimson Bands of Cyttorak"
-				},
-				{
-					"card": "Images of Ikonn"
-				},
-				{
-					"card": "Seven Rings of Raggadorr"
-				},
-				{
-					"card": "Vapors of Valtorr"
-				},
-				{
-					"card": "Winds of Watoomb"
-				}
+				"Crimson Bands of Cyttorak",
+				"Images of Ikonn",
+				"Seven Rings of Raggadorr",
+				"Vapors of Valtorr",
+				"Winds of Watoomb"
 			],
 			"identity1": [
 				{
@@ -188,41 +132,21 @@
 				}
 			],
 			"enemies1": [
-				{
-					"card": "Sandman"
-				},
-				{
-					"card": "Shifting Apparition"
-				}
+				"Sandman",
+				"Shifting Apparition"
 			],
 			"discard1": [],
 			"hand1": [
-				{
-					"card": "Astral Projection"
-				},
-				{
-					"card": "Magic Blast"
-				},
-				{
-					"card": "Unflappable"
-				},
-				{
-					"card": "Med Team"
-				},
-				{
-					"card": "The Night Nurse"
-				},				
+				"Astral Projection",
+				"Magic Blast",
+				"Unflappable",
+				"Med Team",
+				"The Night Nurse",				
 			],
 			"deck1": [
-				{
-					"card": "Clea"
-				},
-				{
-					"card": "Momentum Shift"
-				},				
-				{
-					"card": "The Power of Protection"
-				},
+				"Clea",
+				"Momentum Shift",				
+				"The Power of Protection",
 
 			]
 		}

@@ -30,29 +30,15 @@
 				}
 			],
 			"set_aside": [
-				{
-					"card": "Peter Parker"
-				}
+				"Peter Parker"
 			],
 			"deck_villain": [
-				{
-					"card": "Friends and Family"
-				},
-				{
-					"card": "Caught Off guard"
-				},
-				{
-					"card": "Loose Ends"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Sandman"
-				},
-				{
-					"card": "Induced Panic"
-				}
+				"Friends and Family",
+				"Caught Off guard",
+				"Loose Ends",
+				"Hydra Mercenary",
+				"Sandman",
+				"Induced Panic"
 			],
 			"discard1": [],
 			"identity1": [
@@ -64,12 +50,8 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Swinging Web Kick"
-				},
-				{
-					"card": "The Power of Justice"
-				}
+				"Swinging Web Kick",
+				"The Power of Justice"
 			]
 		}
 	},
@@ -118,46 +100,26 @@
 				}
 			],
 			"set_aside": [
-				{
-					"card": "Peter Parker"
-				}
+				"Peter Parker"
 			],
 			"discard_villain": [
-				{
-					"card": "Induced Panic"
-				}
+				"Induced Panic"
 			],
 			"deck_villain": [
-				{
-					"card": "Friends and Family"
-				},
-				{
-					"card": "Caught Off guard"
-				},
-				{
-					"card": "Loose Ends"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Sandman"
-				}
+				"Friends and Family",
+				"Caught Off guard",
+				"Loose Ends",
+				"Hydra Mercenary",
+				"Sandman"
 			],
 			"discard1": [
-				{
-					"card": "Swinging Web Kick"
-				}
+				"Swinging Web Kick"
 			],
 			"identity1": [
-				{
-					"card": "Peter Parker"
-				}
+				"Peter Parker"
 			],
 			"hand1": [
-				{
-					"card": "The Power of Justice"
-				}
+				"The Power of Justice"
 			]
 		}
 	}

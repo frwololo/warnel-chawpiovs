@@ -12,15 +12,9 @@
 		"board": {
 			"discard_villain": [],
 			"deck_villain": [
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Advance"
-				}
+				"Hydra Regular",
+				"Hydra Mercenary",
+				"Advance"
 			],
 			"villain": [
 				{
@@ -142,9 +136,7 @@
 			"discard1": [],
 			"enemies1": [],
 			"identity1": [
-				{
-					"card": "Nadia Van Dyne #13001b"
-				}
+				"Nadia Van Dyne #13001b"
 			],
 			"allies1": [],
 			"upgrade_support1": [],
@@ -173,14 +165,10 @@
 		],
 		"board": {
 			"discard_villain": [
-				{
-					"card": "Advance"
-				}
+				"Advance"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Regular"
-				}
+				"Hydra Regular"
 			],
 			"villain": [
 				{
@@ -208,9 +196,7 @@
 					"card": "The Brotherhood Strikes! - 1B #32125b",
 					"owner_hero_id": 0
 				},
-				{
-					"card": "The Basketball Court - 2B #32128b"
-				}
+				"The Basketball Court - 2B #32128b"
 			],
 			"set_aside": [
 				{
@@ -299,14 +285,10 @@
 			],
 			"discard1": [],
 			"enemies1": [
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary"
 			],
 			"identity1": [
-				{
-					"card": "Nadia Van Dyne #13001b"
-				}
+				"Nadia Van Dyne #13001b"
 			],
 			"allies1": [],
 			"upgrade_support1": [],

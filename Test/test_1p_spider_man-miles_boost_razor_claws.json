@@ -11,20 +11,12 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Venom Goblin - 1"
-				}
+				"Venom Goblin - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Symbiotic Thrall"
-				},
-				{
-					"card": "Razor Claws"
-				}
+				"Advance",
+				"Symbiotic Thrall",
+				"Razor Claws"
 			],
 			"schemes": [
 				{
@@ -34,28 +26,16 @@
 						"glider": 1
 					}
 				},
-				{
-					"card": "Midtown Manhattan - C"
-				},
-				{
-					"card": "Upper Manhattan - D"
-				},
-				{
-					"card": "Festering Mass"
-				}
+				"Midtown Manhattan - C",
+				"Upper Manhattan - D",
+				"Festering Mass"
 			],
 			"hand1": [
-				{
-					"card": "Web-Shot"
-				},
-				{
-					"card": "Energy"
-				}
+				"Web-Shot",
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man #27030a"
-				}
+				"Spider-Man #27030a"
 			]
 		}
 	},
@@ -84,19 +64,13 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Venom Goblin - 1"
-				}
+				"Venom Goblin - 1"
 			],
 			"discard_villain": [
-				{
-					"card": "Razor Claws"
-				}
+				"Razor Claws"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				}
+				"Advance"
 			],
 			"schemes": [
 				{
@@ -112,25 +86,15 @@
 						"glider": 1
 					}					
 				},
-				{
-					"card": "Upper Manhattan - D"
-				},
-				{
-					"card": "Festering Mass"
-				}
+				"Upper Manhattan - D",
+				"Festering Mass"
 			],
 			"enemies1": [
-				{
-					"card": "Symbiotic Thrall"
-				}
+				"Symbiotic Thrall"
 			],
 			"hand1": [
-				{
-					"card": "Web-Shot"
-				},
-				{
-					"card": "Energy"
-				}
+				"Web-Shot",
+				"Energy"
 			],
 			"identity1": [
 				{

@@ -24,12 +24,8 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary",
+				"Hydra Mercenary"
 			],
 			"schemes": [
 				{
@@ -71,29 +67,15 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				}
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"hand1": []
 		}
@@ -124,15 +106,9 @@
 		],
 		"board": {
 			"enemies1": [
-				{
-					"card": "Kingpin #60061"
-				},
-				{
-					"card": "Tracksuit Bro"
-				},
-				{
-					"card": "Tracksuit Mafioso"
-				}
+				"Kingpin #60061",
+				"Tracksuit Bro",
+				"Tracksuit Mafioso"
 			],
 			"others": [
 				{

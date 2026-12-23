@@ -11,17 +11,11 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Discovered #50059"
-				},
-				{
-					"card": "Soldiers of Fortune #50102"
-				}
+				"Discovered #50059",
+				"Soldiers of Fortune #50102"
 			],
 			"villain": [
-				{
-					"card": "Batroc - A #50086a"
-				}
+				"Batroc - A #50086a"
 			],
 			"schemes": [
 				{
@@ -32,9 +26,7 @@
 				}
 			],
 			"villain_misc": [
-				{
-					"card": "Alert Level #50090a"
-				}
+				"Alert Level #50090a"
 			],
 			"set_aside": [
 				{
@@ -99,39 +91,25 @@
 				}
 			],
 			"removed_from_game": [
-				{
-					"card": "Infiltrate A.I.M. Island Embassy - 1A #50087a"
-				}
+				"Infiltrate A.I.M. Island Embassy - 1A #50087a"
 			],
 			"deck1": [
-				{
-					"card": "Under Surveillance #50053"
-				}
+				"Under Surveillance #50053"
 			],
 			"discard1": [
-				{
-					"card": "Informant #50050"
-				}
+				"Informant #50050"
 			],
 			"enemies1": [],
 			"identity1": [
-				{
-					"card": "Nick Fury #50034a"
-				}
+				"Nick Fury #50034a"
 			],
 			"allies1": [],
 			"upgrade_support1": [
-				{
-					"card": "Stealth #50035b"
-				}
+				"Stealth #50035b"
 			],
 			"hand1": [
-				{
-					"card": "Covert Surveillance #50038"
-				},
-				{
-					"card": "Under Surveillance #50053"
-				}
+				"Covert Surveillance #50038",
+				"Under Surveillance #50053"
 			]
 		}
 	},
@@ -161,17 +139,11 @@
 		"board": {
 			"discard_villain": [],
 			"deck_villain": [
-				{
-					"card": "Discovered #50059"
-				},
-				{
-					"card": "Soldiers of Fortune #50102"
-				}
+				"Discovered #50059",
+				"Soldiers of Fortune #50102"
 			],
 			"villain": [
-				{
-					"card": "Batroc - A #50086a"
-				}
+				"Batroc - A #50086a"
 			],
 			"schemes": [
 				{
@@ -182,20 +154,14 @@
 				}
 			],
 			"villain_misc": [
-				{
-					"card": "Alert Level #50090a"
-				}
+				"Alert Level #50090a"
 			],
 			"deck1": [
-				{
-					"card": "Under Surveillance #50053"
-				}
+				"Under Surveillance #50053"
 			],
 			"enemies1": [],
 			"identity1": [
-				{
-					"card": "Nick Fury #50034a"
-				}
+				"Nick Fury #50034a"
 			],
 			"allies1": [],
 			"upgrade_support1": [
@@ -207,15 +173,9 @@
 				}
 			],
 			"discard1": [
-				{
-					"card": "Informant #50050"
-				},
-				{
-					"card": "Under Surveillance #50053"
-				},
-				{
-					"card": "Covert Surveillance #50038"
-				}
+				"Informant #50050",
+				"Under Surveillance #50053",
+				"Covert Surveillance #50038"
 			]
 		}
 	}

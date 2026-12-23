@@ -11,9 +11,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"schemes": [
 				{
@@ -22,27 +20,17 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"hand1": [		
-				{
-					"card": "Lead from the Front"
-				},
-				{
-					"card": "Strength"
-				},
+				"Lead from the Front",
+				"Strength",
 			],
 			"allies1": [		
-				{
-					"card": "01083"
-				}				
+				"01083"				
 			]
 		}
 	},
@@ -88,9 +76,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"schemes": [
 				{
@@ -99,27 +85,17 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"allies1": [		
-				{
-					"card": "01083"
-				}
+				"01083"
 			],
 			"discard1": [	
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Lead from the Front"
-				}				
+				"Strength",
+				"Lead from the Front"				
 			
 			]
 		}

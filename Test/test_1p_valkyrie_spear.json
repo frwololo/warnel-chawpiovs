@@ -11,40 +11,24 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Trouble in Otherworld"
-				}
+				"Advance",
+				"Hydra Mercenary",
+				"Trouble in Otherworld"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Valkyrie #25001a"
-				}
+				"Valkyrie #25001a"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Valkyrie's Spear"
-				}
+				"Valkyrie's Spear"
 			],
 			"enemies1": [],
 			"others": [
@@ -78,29 +62,19 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"discard_villain": [
-				{
-					"card": "Trouble in Otherworld"
-				}
+				"Trouble in Otherworld"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				}
+				"Advance"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
 				{
@@ -111,14 +85,10 @@
 				}
 			],
 			"upgrade_support1": [
-				{
-					"card": "Valkyrie's Spear"
-				}
+				"Valkyrie's Spear"
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary"
 			],
 			"others": [
 				{

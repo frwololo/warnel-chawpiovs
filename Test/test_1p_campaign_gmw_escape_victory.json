@@ -15,20 +15,12 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Collector - A1"
-				}
+				"Collector - A1"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Advance"
-				}
+				"Hydra Regular",
+				"Hydra Mercenary",
+				"Advance"
 			],
 			"schemes": [
 				{
@@ -39,30 +31,20 @@
 				}
 			],
 			"victory_display": [
-				{
-					"card": "Hujahdarian Monarch Egg"
-				},
-				{
-					"card": "Magical Teapot"
-				}
+				"Hujahdarian Monarch Egg",
+				"Magical Teapot"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "She-Hulk"
-				}
+				"She-Hulk"
 			],
 			"upgrade_support1": [],
 			"enemies1": [],
 			"allies1": [],
 			"hand1": [
-				{
-					"card": "Strength"
-				}
+				"Strength"
 			]
 		}
 	},

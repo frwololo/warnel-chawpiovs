@@ -23,15 +23,9 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Back in Action"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Regular",
+				"Back in Action",
+				"Hydra Mercenary"
 			],
 			"others": [
 				{
@@ -49,36 +43,22 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Diamondback #40038"
-				}
+				"Energy",
+				"Diamondback #40038"
 			],
 			"identity1": [
-				{
-					"card": "Domino"
-				}
+				"Domino"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Probability field"
-				}
+				"Probability field"
 			],
 			"enemies1": [
-				{
-					"card": "Riptide #40099"
-				}
+				"Riptide #40099"
 			],
 			"allies1": [],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Strength"
-				}
+				"Mockingbird",
+				"Strength"
 			]
 		}
 	},
@@ -120,15 +100,9 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Back in Action"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Regular",
+				"Back in Action",
+				"Hydra Mercenary"
 			],
 			"others": [
 				{
@@ -146,37 +120,23 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Domino"
-				}
+				"Domino"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Probability field"
-				}
+				"Probability field"
 			],
 			"enemies1": [
-				{
-					"card": "Riptide #40099"
-				}
+				"Riptide #40099"
 			],
 			"discard1": [
-				{
-					"card": "Diamondback #40038"
-				}
+				"Diamondback #40038"
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Strength"
-				}
+				"Mockingbird",
+				"Strength"
 			]
 		}
 	}

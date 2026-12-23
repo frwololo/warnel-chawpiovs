@@ -11,9 +11,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"schemes": [
 				{
@@ -24,14 +22,10 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "47001a"
-				}
+				"47001a"
 			],
 			"allies1": [
 				{
@@ -95,14 +89,10 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "47001a"
-				}
+				"47001a"
 			],
 			"allies1": [
 				{

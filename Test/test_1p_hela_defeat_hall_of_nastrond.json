@@ -11,17 +11,13 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},				
+				"Hydra Soldier",				
 			],
 			"set_aside": [
 			
 			],
 			"villain": [
-				{
-					"card": "Hela - A1"
-				}
+				"Hela - A1"
 			],
 			"others": [
 				{
@@ -31,9 +27,7 @@
 				}
 			],
 			"schemes": [
-				{
-					"card": "Odin's Torment"
-				},
+				"Odin's Torment",
 				{
 					"card": "Hall of Nastrond",
 					"tokens": {"threat": 1}
@@ -41,26 +35,14 @@
 		
 			],
 			"victory_display": [
-				{
-					"card": "Garm"
-				},
-				{
-					"card": "Gnipahellir",
-				},
-				{
-					"card": "Gjallerbru",
-				},
-				{
-					"card": "Skurge",				
-				},
-				{
-					"card": "Nidhogg",				
-				},					
+				"Garm",
+				"Gnipahellir",
+				"Gjallerbru",
+				"Skurge",
+				"Nidhogg",					
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"identity1": [
 				{
@@ -69,9 +51,7 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Strength"
-				},			
+				"Strength",			
 			]
 		}
 	},
@@ -104,48 +84,28 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},				
+				"Hydra Soldier",				
 			],
 			"set_aside": [
 			
 			],
 			"villain": [
-				{
-					"card": "Hela - A1"
-				}
+				"Hela - A1"
 			],
 			"schemes": [
-				{
-					"card": "Odin's Torment"
-				},
+				"Odin's Torment",
 		
 			],
 			"victory_display": [
-				{
-					"card": "Garm"
-				},
-				{
-					"card": "Gnipahellir",
-				},
-				{
-					"card": "Gjallerbru",
-				},
-				{
-					"card": "Skurge",				
-				},
-				{
-					"card": "Nidhogg",				
-				},
-				{
-					"card": "Hall of Nastrond",
-				}				
+				"Garm",
+				"Gnipahellir",
+				"Gjallerbru",
+				"Skurge",
+				"Nidhogg",
+				"Hall of Nastrond"				
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"identity1": [
 				{
@@ -160,9 +120,7 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Strength"
-				},			
+				"Strength",			
 			]
 		}
 	}

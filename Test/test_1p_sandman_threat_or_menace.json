@@ -11,37 +11,19 @@
 		],
 		"board": {
 			"set_aside": [
-				{
-					"card": "Worried Father"
-				},
-				{
-					"card": "Gwen Stacy #27001b"
-				}
+				"Worried Father",
+				"Gwen Stacy #27001b"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Friends and Family"
-				},
-				{
-					"card": "Caught Off guard"
-				},
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "\"Threat or Menace?\""
-				}
+				"Hydra Soldier",
+				"Hydra Mercenary",
+				"Friends and Family",
+				"Caught Off guard",
+				"Advance",
+				"\"Threat or Menace?\""
 			],
 			"villain": [
-				{
-					"card": "Sandman - 1"
-				}
+				"Sandman - 1"
 			],
 			"schemes": [
 				{
@@ -60,30 +42,18 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "George Stacy"
-				}
+				"Mockingbird",
+				"George Stacy"
 			],
 			"identity1": [
-				{
-					"card": "Ghost-Spider"
-				}
+				"Ghost-Spider"
 			],
 			"allies1": [
-				{
-					"card": "Jessica Jones"
-				}
+				"Jessica Jones"
 			],
 			"hand1": [
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "For Justice!"
-				}
+				"Strength",
+				"For Justice!"
 			]
 		}
 	},
@@ -117,31 +87,17 @@
 		],
 		"board": {
 			"discard_villain": [
-				{
-					"card": "\"Threat or Menace?\""
-				}
+				"\"Threat or Menace?\""
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Friends and Family"
-				},
-				{
-					"card": "Caught Off guard"
-				},
-				{
-					"card": "Advance"
-				}
+				"Hydra Soldier",
+				"Hydra Mercenary",
+				"Friends and Family",
+				"Caught Off guard",
+				"Advance"
 			],
 			"villain": [
-				{
-					"card": "Sandman - 1"
-				}
+				"Sandman - 1"
 			],
 			"schemes": [
 				{
@@ -160,30 +116,18 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "George Stacy"
-				}
+				"Mockingbird",
+				"George Stacy"
 			],
 			"identity1": [
-				{
-					"card": "Gwen Stacy #27001b"
-				}
+				"Gwen Stacy #27001b"
 			],
 			"allies1": [
-				{
-					"card": "Jessica Jones"
-				}
+				"Jessica Jones"
 			],
 			"hand1": [
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "For Justice!"
-				}
+				"Strength",
+				"For Justice!"
 			]
 		}
 	}

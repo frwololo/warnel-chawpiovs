@@ -16,15 +16,9 @@
 		"board": {
 			"discard_villain": [],
 			"deck_villain": [
-				{
-					"card": "Stun Beam #32116"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Shields Up"
-				},				
+				"Stun Beam #32116",
+				"Hydra Mercenary",
+				"Shields Up",				
 			],
 			"villain": [
 				{
@@ -65,9 +59,7 @@
 				}
 			],
 			"enemies1": [
-							{
-					"card": "Sentinel Mark VIII #32114"
-				},
+							"Sentinel Mark VIII #32114",
 			],
 			"identity1": [
 				{
@@ -85,21 +77,15 @@
 				}
 			],
 			"upgrade_support1": [
-				{
-					"card": "Solid #32031a",
-				}			
+				"Solid #32031a"			
 		
 
 			],
 			"hand1": [
-				{
-					"card": "Quick Shift",
-				}
+				"Quick Shift"
 			],
 			"set_aside": [
-				{
-					"card": "Phased #32031b"
-				}	
+				"Phased #32031b"	
 			],			
 		}
 	},
@@ -121,17 +107,11 @@
 		],
 		"board": {
 			"discard_villain": [
-							{
-					"card": "Shields Up"
-				},
+							"Shields Up",
 			],
 			"deck_villain": [
-				{
-					"card": "Stun Beam #32116"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
+				"Stun Beam #32116",
+				"Hydra Mercenary",
 				
 			],
 			"villain": [
@@ -194,21 +174,15 @@
 				}
 			],
 			"upgrade_support1": [
-				{
-					"card": "Solid #32031a",
-				}			
+				"Solid #32031a"			
 		
 
 			],
 			"hand1": [
-				{
-					"card": "Quick Shift",
-				}
+				"Quick Shift"
 			],
 			"set_aside": [
-				{
-					"card": "Phased #32031b"
-				}	
+				"Phased #32031b"	
 			],			
 		}
 	}	

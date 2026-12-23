@@ -11,20 +11,12 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Shocker",
-				},			
-				{
-					"card": "Hydra Mercenary",
-				},
-				{
-					"card": "Stampede",
-				}				
+				"Shocker",			
+				"Hydra Mercenary",
+				"Stampede"				
 			],
 			"villain": [
-				{
-					"card": "01113",
-				}
+				"01113"
 			],
 			"schemes": [
 				{
@@ -37,30 +29,18 @@
 				}				
 			],			
 			"deck1": [		
-				{
-					"card": "Relentless Assault"
-				},			
-				{
-					"card": "Chase Them Down"
-				},			
-				{
-					"card": "Mockingbird"
-				},	
-				{
-					"card": "The Power of Aggression"
-				},					
+				"Relentless Assault",			
+				"Chase Them Down",			
+				"Mockingbird",	
+				"The Power of Aggression",					
 
 				
 			],			
 			"identity1": [
-				{
-					"card": "Iron Man"
-				}
+				"Iron Man"
 			],
 			"allies1": [
-				{
-					"card": "Hulk #01050"
-				}
+				"Hulk #01050"
 			]
 		}
 	},
@@ -89,15 +69,9 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Shocker",
-				},			
-				{
-					"card": "Hydra Mercenary",
-				},
-				{
-					"card": "Stampede",
-				}				
+				"Shocker",			
+				"Hydra Mercenary",
+				"Stampede"				
 			],
 			"villain": [
 				{
@@ -116,15 +90,9 @@
 				}				
 			],			
 			"deck1": [			
-				{
-					"card": "Relentless Assault"
-				},			
-				{
-					"card": "Chase Them Down"
-				},			
-				{
-					"card": "Mockingbird"
-				},							
+				"Relentless Assault",			
+				"Chase Them Down",			
+				"Mockingbird",							
 			],			
 			"identity1": [
 				{
@@ -133,12 +101,8 @@
 				}
 			],
 			"discard1": [
-				{
-					"card": "The Power of Aggression"
-				},			
-				{
-					"card": "Hulk #01050"
-				}
+				"The Power of Aggression",			
+				"Hulk #01050"
 			]
 		}
 	}

@@ -11,51 +11,29 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Crossbones - 2"
-				}
+				"Crossbones - 2"
 			],
 			"deck_villain": [
-				{
-					"card": "hydra regular"
-				},
-				{
-					"card": "Madame Hydra"
-				},
-				{
-					"card": "Full Auto"
-				},
-				{
-					"card": "Legions of Hydra"
-				}
+				"hydra regular",
+				"Madame Hydra",
+				"Full Auto",
+				"Legions of Hydra"
 			],
 			"schemes": [
-				{
-					"card": "Attack on Mount Athena"
-				}
+				"Attack on Mount Athena"
 			],
 			"deck1": [
-				{
-					"card": "Nick Fury"
-				}
+				"Nick Fury"
 			],
 			"hand1": [
-				{
-					"card": "Clear the Area"
-				},
-				{
-					"card": "Pheromones #04036"
-				}
+				"Clear the Area",
+				"Pheromones #04036"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Woman"
-				}
+				"Spider-Woman"
 			],
 			"allies1": [
-				{
-					"card": "Jessica Jones"
-				}
+				"Jessica Jones"
 			],
 			"others": [
 				{
@@ -85,22 +63,14 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Crossbones - 2"
-				}
+				"Crossbones - 2"
 			],
 			"deck_villain": [
-				{
-					"card": "hydra regular"
-				},
-				{
-					"card": "Full Auto"
-				}
+				"hydra regular",
+				"Full Auto"
 			],
 			"schemes": [
-				{
-					"card": "Attack on Mount Athena"
-				},
+				"Attack on Mount Athena",
 				{
 					"card": "Legions of Hydra",
 					"tokens": {
@@ -109,32 +79,20 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Nick Fury"
-				}
+				"Nick Fury"
 			],
 			"hand1": [
-				{
-					"card": "Clear the Area"
-				},
-				{
-					"card": "Pheromones #04036"
-				}
+				"Clear the Area",
+				"Pheromones #04036"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Woman"
-				}
+				"Spider-Woman"
 			],
 			"enemies1": [
-				{
-					"card": "Madame Hydra"
-				}
+				"Madame Hydra"
 			],
 			"allies1": [
-				{
-					"card": "Jessica Jones"
-				}
+				"Jessica Jones"
 			],
 			"others": [
 				{

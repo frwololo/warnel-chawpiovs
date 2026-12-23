@@ -11,20 +11,12 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Armored Guard"
-				},
+				"Hydra Soldier",
+				"Hydra Mercenary",
+				"Armored Guard",
 			],
 			"villain": [
-				{
-					"card": "Collector - 1"
-				}
+				"Collector - 1"
 			],
 			"others": [
 							{
@@ -41,46 +33,26 @@
 				}
 			],
 			"the_collection": [
-				{
-					"card": "Rocket's Pistol"
-				}
+				"Rocket's Pistol"
 			],
 			"identity1": [
-				{
-					"card": "Rocket Raccoon #16029a"
-				}
+				"Rocket Raccoon #16029a"
 			],
 			"allies1": [
-				{
-					"card": "Groot #16047"
-				}
+				"Groot #16047"
 			],
 			"upgrade_support1": [
-				{
-					"card": "hand cannon"
-				},
-				{
-					"card": "battery pack"
-				}
+				"hand cannon",
+				"battery pack"
 			],
 			"deck1": [
-				{
-					"card": "the Power of Aggression"
-				},
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Hand Cannon"
-				}
+				"the Power of Aggression",
+				"Mockingbird",
+				"Hand Cannon"
 			],
 			"hand1": [
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Energy"
-				},		
+				"Strength",
+				"Energy",		
 			]
 		}
 	},
@@ -102,20 +74,12 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Armored Guard"
-				},
+				"Hydra Soldier",
+				"Hydra Mercenary",
+				"Armored Guard",
 			],
 			"villain": [
-				{
-					"card": "Collector - 1"
-				}
+				"Collector - 1"
 			],
 			"others": [
 							{
@@ -132,46 +96,26 @@
 				}
 			],
 			"the_collection": [
-				{
-					"card": "Rocket's Pistol"
-				}
+				"Rocket's Pistol"
 			],
 			"identity1": [
-				{
-					"card": "Rocket Raccoon #16029a"
-				}
+				"Rocket Raccoon #16029a"
 			],
 			"allies1": [
-				{
-					"card": "Groot #16047"
-				}
+				"Groot #16047"
 			],
 			"upgrade_support1": [
-				{
-					"card": "hand cannon"
-				},
-				{
-					"card": "battery pack"
-				}
+				"hand cannon",
+				"battery pack"
 			],
 			"deck1": [
-				{
-					"card": "the Power of Aggression"
-				},
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Hand Cannon"
-				}
+				"the Power of Aggression",
+				"Mockingbird",
+				"Hand Cannon"
 			],
 			"hand1": [
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Energy"
-				},		
+				"Strength",
+				"Energy",		
 			]
 		}
 	}

@@ -11,22 +11,14 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Stryfe - 1"
-				}
+				"Stryfe - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Advance",
+				"Hydra Mercenary"
 			],
 			"schemes": [
-				{
-					"card": "Left to Your Fate"
-				},
+				"Left to Your Fate",
 				{
 					"card": "Living Bomb",
 					"tokens": {
@@ -35,9 +27,7 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
 				{
@@ -50,25 +40,15 @@
 			"upgrade_support1": [],
 			"enemies1": [],
 			"allies1": [
-				{
-					"card": "Hope Summers"
-				}
+				"Hope Summers"
 			],
 			"discard1": [
-				{
-					"card": "Charged Card"
-				},
-				{
-					"card": "Royal Flush"
-				}
+				"Charged Card",
+				"Royal Flush"
 			],
 			"hand1": [
-				{
-					"card": "Mutant Education"
-				},
-				{
-					"card": "Molecular Acceleration"
-				}
+				"Mutant Education",
+				"Molecular Acceleration"
 			]
 		}
 	},
@@ -100,22 +80,14 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Stryfe - 1"
-				}
+				"Stryfe - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Advance",
+				"Hydra Mercenary"
 			],
 			"schemes": [
-				{
-					"card": "Left to Your Fate"
-				},
+				"Left to Your Fate",
 				{
 					"card": "Living Bomb",
 					"tokens": {
@@ -124,15 +96,9 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Royal Flush"
-				},				
-				{
-					"card": "Charged Card"
-				},
+				"Energy",
+				"Royal Flush",				
+				"Charged Card",
 			],
 			"identity1": [
 				{
@@ -145,17 +111,11 @@
 			"upgrade_support1": [],
 			"enemies1": [],
 			"allies1": [
-				{
-					"card": "Hope Summers"
-				}
+				"Hope Summers"
 			],
 			"discard1": [
-				{
-					"card": "Molecular Acceleration"
-				},			
-				{
-					"card": "Mutant Education"
-				},
+				"Molecular Acceleration",			
+				"Mutant Education",
 
 			]
 		}

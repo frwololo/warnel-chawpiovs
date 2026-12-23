@@ -16,9 +16,7 @@
 					"card": "Gang-Up #01189",
 					"owner_hero_id": 0
 				},
-				{
-					"card": "Hydra Mercenary"
-				},
+				"Hydra Mercenary",
 				{
 					"card": "Advance #01186",
 					"owner_hero_id": 0
@@ -29,9 +27,7 @@
 				}
 			],
 			"villain": [
-				{
-					"card": "Magneto - 1 #32138"
-				}
+				"Magneto - 1 #32138"
 			],
 			"schemes": [
 				{
@@ -79,12 +75,8 @@
 				}
 			],
 			"enemies1": [
-				{
-					"card": "Unuscione"
-				},
-				{
-					"card": "Senyaka"
-				}
+				"Unuscione",
+				"Senyaka"
 			],
 			"identity1": [
 				{
@@ -131,9 +123,7 @@
 					"card": "Gang-Up #01189",
 					"owner_hero_id": 0
 				},
-				{
-					"card": "Hydra Mercenary"
-				},
+				"Hydra Mercenary",
 				{
 					"card": "Advance #01186",
 					"owner_hero_id": 0
@@ -193,12 +183,8 @@
 				}
 			],
 			"enemies1": [
-				{
-					"card": "Unuscione"
-				},
-				{
-					"card": "Senyaka"
-				}
+				"Unuscione",
+				"Senyaka"
 			],
 			"identity1": [
 				{

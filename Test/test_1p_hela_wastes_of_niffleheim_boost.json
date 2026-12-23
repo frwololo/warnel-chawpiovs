@@ -11,25 +11,15 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},	
-				{
-					"card": "Hydra Mercenary"
-				},				
-				{
-					"card": "The Wastes of Niffleheim"
-				},					
+				"Hydra Soldier",	
+				"Hydra Mercenary",				
+				"The Wastes of Niffleheim",					
 			],
 			"set_aside": [
-				{
-					"card": "Nidhogg",				
-				},				
+				"Nidhogg",				
 			],
 			"villain": [
-				{
-					"card": "Hela - A1"
-				}
+				"Hela - A1"
 			],
 			"others": [
 				{
@@ -39,29 +29,19 @@
 				}
 			],
 			"schemes": [
-				{
-					"card": "Odin's Torment"
-				},
+				"Odin's Torment",
 				{
 					"card": "Gjallerbru",
 					"tokens": {"threat": 1}		
 				},							
 			],
 			"victory_display": [
-				{
-					"card": "Garm"
-				},
-				{
-					"card": "Gnipahellir",
-				},
-				{
-					"card": "Skurge",				
-				},				
+				"Garm",
+				"Gnipahellir",
+				"Skurge",				
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"identity1": [
 				{
@@ -70,9 +50,7 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Strength"
-				},			
+				"Strength",			
 			]
 		}
 	},
@@ -98,24 +76,16 @@
 		],
 		"board": {
 			"discard_villain": [
-				{
-					"card": "The Wastes of Niffleheim"
-				},
+				"The Wastes of Niffleheim",
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},				
+				"Hydra Soldier",				
 			],
 			"set_aside": [
-				{
-					"card": "Nidhogg",				
-				},				
+				"Nidhogg",				
 			],
 			"villain": [
-				{
-					"card": "Hela - A1"
-				}
+				"Hela - A1"
 			],
 			"others": [
 				{
@@ -125,29 +95,19 @@
 				}
 			],
 			"schemes": [
-				{
-					"card": "Odin's Torment"
-				},
+				"Odin's Torment",
 				{
 					"card": "Gjallerbru",
 					"tokens": {"threat": 1}		
 				},							
 			],
 			"victory_display": [
-				{
-					"card": "Garm"
-				},
-				{
-					"card": "Gnipahellir",
-				},
-				{
-					"card": "Skurge",				
-				},				
+				"Garm",
+				"Gnipahellir",
+				"Skurge",				
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"identity1": [
 				{
@@ -157,14 +117,10 @@
 				}
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Mercenary"
-				},	
+				"Hydra Mercenary",	
 			],
 			"hand1": [
-				{
-					"card": "Strength"
-				},			
+				"Strength",			
 			]
 		}
 	}

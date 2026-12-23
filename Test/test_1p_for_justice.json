@@ -11,9 +11,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"schemes": [
 				{
@@ -22,25 +20,15 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"hand1": [		
-				{
-					"card": "For Justice!"
-				},
-				{
-					"card": "Great Responsibility"
-				},
-				{
-					"card": "Interrogation Room"
-				},				
+				"For Justice!",
+				"Great Responsibility",
+				"Interrogation Room",				
 			]
 		}
 	},
@@ -65,9 +53,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"schemes": [
 				{
@@ -76,25 +62,15 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"discard1": [	
-				{
-					"card": "Interrogation Room"
-				},
-				{
-					"card": "Great Responsibility"
-				},
-				{
-					"card": "For Justice!"
-				},				
+				"Interrogation Room",
+				"Great Responsibility",
+				"For Justice!",				
 			
 			]
 		}

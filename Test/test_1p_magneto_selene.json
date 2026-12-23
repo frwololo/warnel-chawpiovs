@@ -187,14 +187,10 @@
 				}
 			],
 			"allies1": [
-				{
-					"card": "Cyclops #49015"
-				}
+				"Cyclops #49015"
 			],
 			"enemies1": [
-				{
-					"card": "Selene #49039"
-				}
+				"Selene #49039"
 			],
 			"others": [
 				{
@@ -424,9 +420,7 @@
 				}
 			],
 			"allies1": [
-				{
-					"card": "Cyclops #49015"
-				}
+				"Cyclops #49015"
 			],
 			"enemies1": [
 				{

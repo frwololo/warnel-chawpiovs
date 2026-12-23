@@ -11,48 +11,28 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Armored Guard"
-				}				
+				"Hydra Soldier",
+				"Hydra Mercenary",
+				"Armored Guard"				
 			],
 			"villain": [
-				{
-					"card": "01134"
-				}
+				"01134"
 			],
 			"schemes": [
-				{
-					"card": "Assault on NORAD"
-				}
+				"Assault on NORAD"
 			],
 			"identity1": [
-				{
-					"card": "Iron Man"
-				}
+				"Iron Man"
 			],
 			"deck1": [
-				{
-					"card": "the Power of Aggression"
-				},
-				{
-					"card": "Mockingbird"
-				}					
+				"the Power of Aggression",
+				"Mockingbird"					
 			],
 			"hand1": [
-				{
-					"card": "01056",
-				}
+				"01056"
 			],
 			"villain_misc": [
-				{
-					"card": "Ultron Drones",
-				}
+				"Ultron Drones"
 			]
 		}
 	},
@@ -94,53 +74,33 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
+				"Hydra Soldier",
 
 			],
 			"discard_villain": [
-				{
-					"card": "Armored Guard"
-				}			
+				"Armored Guard"			
 			],
 			"villain": [
-				{
-					"card": "01134"
-				}
+				"01134"
 			],
 			"schemes": [
-				{
-					"card": "Assault on NORAD"
-				}
+				"Assault on NORAD"
 			],
 			"identity1": [
-				{
-					"card": "Iron Man"
-				}
+				"Iron Man"
 			],
 			"deck1": [
-				{
-					"card": "the Power of Aggression"
-				}				
+				"the Power of Aggression"				
 			],
 			"enemies1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},				
+				"Mockingbird",
+				"Hydra Mercenary",				
 			],
 			"hand1": [
-				{
-					"card": "01056",
-				}
+				"01056"
 			],
 			"villain_misc": [
-				{
-					"card": "Ultron Drones",
-				}
+				"Ultron Drones"
 			]
 		}
 	},

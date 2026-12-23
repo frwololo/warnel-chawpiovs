@@ -15,20 +15,12 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"deck_villain": [
-				{
-					"card": "Breakin' & Takin'"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Advance"
-				}
+				"Breakin' & Takin'",
+				"Hydra Mercenary",
+				"Advance"
 			],
 			"schemes": [
 				{
@@ -39,37 +31,19 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Backflip"
-				},
-				{
-					"card": "Surveillance Team"
-				},
-				{
-					"card": "Nick Fury"
-				},
-				{
-					"card": "Genius"
-				},
-				{
-					"card": "Swinging Web Kick"
-				},
-				{
-					"card": "The power of Justice"
-				}
+				"Mockingbird",
+				"Backflip",
+				"Surveillance Team",
+				"Nick Fury",
+				"Genius",
+				"Swinging Web Kick",
+				"The power of Justice"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"hand1": [
-				{
-					"card": "Strength"
-				},
+				"Strength",
 				{
 					"card": "Under Surveillance",
 					"properties": {
@@ -82,9 +56,7 @@
 						"nickname": "US2"
 					}
 				},
-				{
-					"card": "Genius"
-				}
+				"Genius"
 			]
 		}
 	},
@@ -114,20 +86,12 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"deck_villain": [
-				{
-					"card": "Breakin' & Takin'"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Advance"
-				}
+				"Breakin' & Takin'",
+				"Hydra Mercenary",
+				"Advance"
 			],
 			"schemes": [
 				{
@@ -138,37 +102,19 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Backflip"
-				},
-				{
-					"card": "Surveillance Team"
-				},
-				{
-					"card": "Nick Fury"
-				},
-				{
-					"card": "Genius"
-				},
-				{
-					"card": "Swinging Web Kick"
-				},
-				{
-					"card": "The power of Justice"
-				}
+				"Mockingbird",
+				"Backflip",
+				"Surveillance Team",
+				"Nick Fury",
+				"Genius",
+				"Swinging Web Kick",
+				"The power of Justice"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"discard1": [
-				{
-					"card": "Strength"
-				}
+				"Strength"
 			],
 			"others": [
 				{
@@ -177,12 +123,8 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Under Surveillance"
-				},
-				{
-					"card": "Genius"
-				}
+				"Under Surveillance",
+				"Genius"
 			]
 		}
 	}

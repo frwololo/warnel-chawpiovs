@@ -16,9 +16,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"schemes": [
 				{
@@ -27,37 +25,23 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "Peter Parker"
-				}
+				"Peter Parker"
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Bomber"
-				}
+				"Hydra Bomber"
 			],			
 			"hand1": [
-				{
-					"card": "Jessica Jones"
-				},		
-				{
-					"card": "Spider-Tracer"
-				},
+				"Jessica Jones",		
+				"Spider-Tracer",
 			],
 			"identity2": [
-				{
-					"card": "Cable"
-				}
+				"Cable"
 			],
 			"hand2": [
-				{
-					"card": "Bodyslide"
-				},		
+				"Bodyslide",		
 			],			
 		}
 	},
@@ -84,9 +68,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"schemes": [
 				{
@@ -95,37 +77,23 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "Peter Parker"
-				}
+				"Peter Parker"
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Bomber"
-				}
+				"Hydra Bomber"
 			],			
 			"hand1": [
-				{
-					"card": "Jessica Jones"
-				},		
-				{
-					"card": "Spider-Tracer"
-				},
+				"Jessica Jones",		
+				"Spider-Tracer",
 			],
 			"discard2": [
-							{
-					"card": "Bodyslide"
-				},
+							"Bodyslide",
 			],
 			"identity2": [
-				{
-					"card": "Nathan Summers"
-				}
+				"Nathan Summers"
 			],
 			"hand2": [
 		

@@ -11,25 +11,15 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Mister sinister - 1"
-				}
+				"Mister sinister - 1"
 			],
 			"schemes": [
-				{
-					"card": "Taking Off - 2B"
-				}
+				"Taking Off - 2B"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Advance",
+				"Hydra Regular",
+				"Hydra Mercenary"
 			],
 			"others": [
 				{
@@ -38,34 +28,20 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"identity1": [
-				{
-					"card": "Doctor Strange"
-				}
+				"Doctor Strange"
 			],
 			"allies1": [],
 			"upgrade_support1": [
-				{
-					"card": "Avengers Mansion"
-				},
+				"Avengers Mansion",
 			],
 			"hand1": [
-				{
-					"card": "Wong"
-				},
-				{
-					"card": "Organizational Support"
-				},
-				{
-					"card": "Sanctum Sanctorum"
-				},
-				{
-					"card": "Quinjet",
-				},			
+				"Wong",
+				"Organizational Support",
+				"Sanctum Sanctorum",
+				"Quinjet",			
 			]
 		}
 	},
@@ -98,25 +74,15 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Mister sinister - 1"
-				}
+				"Mister sinister - 1"
 			],
 			"schemes": [
-				{
-					"card": "Taking Off - 2B"
-				}
+				"Taking Off - 2B"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Advance",
+				"Hydra Regular",
+				"Hydra Mercenary"
 			],
 			"others": [
 				{
@@ -125,22 +91,14 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"identity1": [
-				{
-					"card": "Doctor Strange"
-				}
+				"Doctor Strange"
 			],
-			"allies1": [				{
-					"card": "Wong"
-				}],
+			"allies1": [				"Wong"],
 			"upgrade_support1": [
-				{
-					"card": "Avengers Mansion"
-				},			
+				"Avengers Mansion",			
 				{
 					"card": "Quinjet",
 					"exhausted": true
@@ -149,12 +107,8 @@
 			],
 			"discard1": [
 			
-				{
-					"card": "Sanctum Sanctorum"
-				},			
-				{
-					"card": "Organizational Support"
-				}
+				"Sanctum Sanctorum",			
+				"Organizational Support"
 			],
 			"hand1": [
 			]

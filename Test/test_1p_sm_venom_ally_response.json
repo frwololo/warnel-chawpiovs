@@ -11,9 +11,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"schemes": [
 				{
@@ -24,30 +22,18 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Regular"
-				},				
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Advance",
+				"Hydra Regular",				
+				"Hydra Mercenary"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "She-Hulk"
-				}
+				"She-Hulk"
 			],
 			"allies1": [
-				{
-					"card": "Venom #27190"
-				}
+				"Venom #27190"
 			],
 			"hand1": []
 		}
@@ -99,28 +85,18 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				}
+				"Advance"
 			],
 			"discard_villain": [],
 			"enemies1": [
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Regular"
-				}				
+				"Hydra Mercenary",
+				"Hydra Regular"				
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "She-Hulk"
-				}
+				"She-Hulk"
 			],
 			"allies1": [
 				{

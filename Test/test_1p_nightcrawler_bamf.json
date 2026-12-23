@@ -14,41 +14,23 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Caught Off Guard"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "advance"
-				}
+				"Caught Off Guard",
+				"Hydra Mercenary",
+				"advance"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Genius"
-				},
-				{
-					"card": "Prehensile Tail"
-				},
-				{
-					"card": "Energy"
-				}
+				"Genius",
+				"Prehensile Tail",
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Nightcrawler"
-				}
+				"Nightcrawler"
 			],
 			"enemies1": [],
 			"others": [
@@ -59,17 +41,11 @@
 				}
 			],
 			"upgrade_support1": [
-				{
-					"card": "Change of Fortune"
-				}
+				"Change of Fortune"
 			],
 			"hand1": [
-				{
-					"card": "Powerful Punch"
-				},
-				{
-					"card": "Strength"
-				}
+				"Powerful Punch",
+				"Strength"
 			]
 		}
 	},
@@ -98,35 +74,21 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"discard_villain": [
-				{
-					"card": "advance"
-				}
+				"advance"
 			],
 			"deck_villain": [
-				{
-					"card": "Caught Off Guard"
-				}
+				"Caught Off Guard"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Genius"
-				},
-				{
-					"card": "Prehensile Tail"
-				},
-				{
-					"card": "Energy"
-				}
+				"Genius",
+				"Prehensile Tail",
+				"Energy"
 			],
 			"identity1": [
 				{
@@ -138,27 +100,17 @@
 				}
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary"
 			],
 			"discard1": [
-				{
-					"card": "BAMF!"
-				}
+				"BAMF!"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Change of Fortune"
-				}
+				"Change of Fortune"
 			],
 			"hand1": [
-				{
-					"card": "Powerful Punch"
-				},
-				{
-					"card": "Strength"
-				}
+				"Powerful Punch",
+				"Strength"
 			]
 		}
 	}

@@ -15,17 +15,11 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Advance",
+				"Hydra Mercenary"
 			],
 			"schemes": [
 				{
@@ -36,37 +30,23 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Quicksilver"
-				}
+				"Quicksilver"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Combat Training"
-				}
+				"Combat Training"
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Regular"
-				}
+				"Hydra Regular"
 			],
 			"allies1": [
-				{
-					"card": "Scarlet Witch - Wanda Maximoff #14002"
-				}
+				"Scarlet Witch - Wanda Maximoff #14002"
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Strength"
-				}
+				"Mockingbird",
+				"Strength"
 			]
 		}
 	},
@@ -99,19 +79,13 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"discard_villain": [
-							{
-					"card": "Hydra Mercenary"
-				}
+							"Hydra Mercenary"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
+				"Advance",
 
 			],
 			"schemes": [
@@ -123,37 +97,23 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Quicksilver"
-				}
+				"Quicksilver"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Combat Training"
-				}
+				"Combat Training"
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Regular"
-				}
+				"Hydra Regular"
 			],
 			"allies1": [
-				{
-					"card": "Scarlet Witch - Wanda Maximoff #14002"
-				}
+				"Scarlet Witch - Wanda Maximoff #14002"
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Strength"
-				}
+				"Mockingbird",
+				"Strength"
 			]
 		}
 	}

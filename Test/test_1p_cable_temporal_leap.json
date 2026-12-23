@@ -14,20 +14,12 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Advance"
-				}
+				"Hydra Mercenary",
+				"Hydra Soldier",
+				"Advance"
 			],
 			"schemes": [
 				{
@@ -38,45 +30,27 @@
 				}
 			],
 			"victory_display": [
-				{
-					"card": "Lock and Load"
-				}
+				"Lock and Load"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Psimitar"
-				},
-				{
-					"card": "Sidearm #40030"
-				}
+				"Energy",
+				"Psimitar",
+				"Sidearm #40030"
 			],
 			"identity1": [
-				{
-					"card": "Cable"
-				}
+				"Cable"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Temporal Leap"
-				}
+				"Temporal Leap"
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Regular"
-				}
+				"Hydra Regular"
 			],
 			"allies1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"hand1": [
-				{
-					"card": "Strength"
-				}
+				"Strength"
 			]
 		}
 	},
@@ -105,22 +79,14 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"discard_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Advance"
-				}
+				"Hydra Soldier",
+				"Advance"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary"
 			],
 			"schemes": [
 				{
@@ -138,15 +104,9 @@
 			],
 			"victory_display": [],
 			"deck1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Psimitar"
-				},
-				{
-					"card": "Sidearm #40030"
-				}
+				"Energy",
+				"Psimitar",
+				"Sidearm #40030"
 			],
 			"identity1": [
 				{
@@ -155,24 +115,16 @@
 				}
 			],
 			"removed_from_game": [
-				{
-					"card": "Temporal Leap"
-				}
+				"Temporal Leap"
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Regular"
-				}
+				"Hydra Regular"
 			],
 			"allies1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"hand1": [
-				{
-					"card": "Strength"
-				}
+				"Strength"
 			]
 		}
 	}

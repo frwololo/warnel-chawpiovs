@@ -15,9 +15,7 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				}
+				"Hydra Soldier"
 			],
 			"villain": [
 				{
@@ -34,19 +32,13 @@
 				}
 			],
 			"encounters_facedown1": [
-				{
-					"card": "Chameleon"
-				}
+				"Chameleon"
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"hand1": []
 		}
@@ -68,9 +60,7 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				}
+				"Hydra Soldier"
 			],
 			"schemes": [
 				{
@@ -81,9 +71,7 @@
 				}
 			],
 			"enemies1": [
-				{
-					"card": "Chameleon"
-				}
+				"Chameleon"
 			],
 			"encounters_facedown1": []
 		}

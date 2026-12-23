@@ -11,18 +11,10 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Dense Forest"
-				},				
-				{
-					"card": "Rocky Outcrop"
-				}				
+				"Hydra Soldier",
+				"Hydra Mercenary",
+				"Dense Forest",				
+				"Rocky Outcrop"				
 			],
 			"schemes": [
 				{
@@ -37,27 +29,17 @@
 				}
 			],
 			"identity1": [
-				{
-					"card": "Hawkeye #04001a"
-				}
+				"Hawkeye #04001a"
 			],
 			"deck1": [
-				{
-					"card": "the Power of Aggression"
-				},
-				{
-					"card": "Mockingbird"
-				}					
+				"the Power of Aggression",
+				"Mockingbird"					
 			],
 			"hand1": [
-				{
-					"card": "01056",
-				}
+				"01056"
 			],
 			"villain_misc": [
-				{
-					"card": "Snowy Hillside",
-				}
+				"Snowy Hillside"
 			]
 		}
 	},
@@ -84,17 +66,11 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},		
+				"Hydra Soldier",		
 			],
 			"discard_villain": [
-				{
-					"card": "Snowy Hillside"
-				},
-				{
-					"card": "Rocky Outcrop",
-				}				
+				"Snowy Hillside",
+				"Rocky Outcrop"				
 			],
 			"villain": [
 				{
@@ -115,27 +91,17 @@
 				}
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Mercenary"
-				},
+				"Hydra Mercenary",
 			],
 			"deck1": [
-				{
-					"card": "the Power of Aggression"
-				},
-				{
-					"card": "Mockingbird"
-				}					
+				"the Power of Aggression",
+				"Mockingbird"					
 			],
 			"hand1": [
-				{
-					"card": "01056",
-				}
+				"01056"
 			],
 			"villain_misc": [
-				{
-					"card": "Dense Forest",
-				}
+				"Dense Forest"
 			]
 		}
 	}

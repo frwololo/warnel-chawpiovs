@@ -19,15 +19,9 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Back in Action"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Regular",
+				"Back in Action",
+				"Hydra Mercenary"
 			],
 			"others": [
 				{
@@ -45,40 +39,24 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Diamondback #40038"
-				},
-				{
-					"card": "Outlaw #40039"
-				}
+				"Energy",
+				"Diamondback #40038",
+				"Outlaw #40039"
 			],
 			"identity1": [
-				{
-					"card": "Domino"
-				}
+				"Domino"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Sharpshooter"
-				}
+				"Sharpshooter"
 			],
 			"enemies1": [
 			],
 			"allies1": [
-				{
-					"card": "Wolfsbane #40051"
-				}
+				"Wolfsbane #40051"
 			],
 			"hand1": [
-				{
-					"card": "sharpshooter"
-				},
-				{
-					"card": "Strength"
-				}
+				"sharpshooter",
+				"Strength"
 			]
 		}
 	},
@@ -123,15 +101,9 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Back in Action"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Regular",
+				"Back in Action",
+				"Hydra Mercenary"
 			],
 			"others": [
 				{
@@ -149,40 +121,24 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Diamondback #40038"
-				}
+				"Energy",
+				"Diamondback #40038"
 			],
 			"identity1": [
-				{
-					"card": "Domino"
-				}
+				"Domino"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Sharpshooter"
-				}
+				"Sharpshooter"
 			],
 			"enemies1": [
 			],
 			"allies1": [
-				{
-					"card": "Wolfsbane #40051"
-				}
+				"Wolfsbane #40051"
 			],
 			"hand1": [
-				{
-					"card": "sharpshooter"
-				},
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Outlaw #40039"
-				}
+				"sharpshooter",
+				"Strength",
+				"Outlaw #40039"
 			]
 		}
 	}

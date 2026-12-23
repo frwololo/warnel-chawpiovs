@@ -16,17 +16,11 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1 #01094"
-				}
+				"Rhino - 1 #01094"
 			],
 			"deck_villain": [
-				{
-					"card": "Inhibitor Collar #40092"
-				},
-				{
-					"card": "Caught Off Guard #01188"
-				}
+				"Inhibitor Collar #40092",
+				"Caught Off Guard #01188"
 			],
 			"schemes": [
 				{
@@ -43,29 +37,19 @@
 				}
 			],
 			"identity1": [
-				{
-					"card": "Storm"
-				}
+				"Storm"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity2": [
-				{
-					"card": "Nebula #22001a"
-				}
+				"Nebula #22001a"
 			],
 			"upgrade_support2": [
-				{
-					"card": "Justice Served #22014"
-				}
+				"Justice Served #22014"
 			],
 			"deck2": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			]
 		}
 	},
@@ -139,9 +123,7 @@
 			],
 			"upgrade_support2": [],
 			"discard2": [
-				{
-					"card": "Justice Served #22014"
-				}
+				"Justice Served #22014"
 			]
 		}
 	}

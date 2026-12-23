@@ -11,52 +11,28 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Sweeping Swoop"
-				}
+				"Advance",
+				"Hydra Mercenary",
+				"Sweeping Swoop"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				},
-				{
-					"card": "Black Cat"
-				},
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Energy"
-				}
+				"Backflip",
+				"Black Cat",
+				"Strength",
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Energy Absorption"
-				}
+				"Mockingbird",
+				"Energy Absorption"
 			]
 		}
 	},
@@ -87,29 +63,19 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Advance"
-				}
+				"Advance"
 			],
 			"discard_villain": [
-				{
-					"card": "Sweeping Swoop"
-				}
+				"Sweeping Swoop"
 			],
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary"
 			],
 			"identity1": [
 				{

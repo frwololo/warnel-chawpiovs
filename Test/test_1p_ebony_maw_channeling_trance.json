@@ -11,18 +11,10 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Pacification"
-				},					
-				{
-					"card": "Hydra Mercenary"
-				},			
-				{
-					"card": "Channeling Trance"
-				}				
+				"Hydra Soldier",
+				"Pacification",					
+				"Hydra Mercenary",			
+				"Channeling Trance"				
 			],
 			"schemes": [
 				{
@@ -43,15 +35,11 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Zone of Silence"
-				},
+				"Zone of Silence",
 				
 			],
 			"hand1": [
-				{
-					"card": "The Gardener"
-				}	
+				"The Gardener"	
 			],
 			"enemies1": [
 				{
@@ -83,20 +71,12 @@
 		],
 		"board": {
 			"discard_villain": [
-				{
-					"card": "Channeling Trance"
-				}	
+				"Channeling Trance"	
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Pacification"
-				},					
-				{
-					"card": "Hydra Mercenary"
-				},						
+				"Hydra Soldier",
+				"Pacification",					
+				"Hydra Mercenary",						
 			],
 			"schemes": [
 				{
@@ -117,15 +97,11 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Zone of Silence"
-				},
+				"Zone of Silence",
 				
 			],
 			"hand1": [
-				{
-					"card": "The Gardener"
-				}	
+				"The Gardener"	
 			],
 			"enemies1": [
 				{

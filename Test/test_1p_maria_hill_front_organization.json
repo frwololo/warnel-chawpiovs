@@ -11,9 +11,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Mister sinister - 1"
-				}
+				"Mister sinister - 1"
 			],
 			"schemes": [
 				{
@@ -36,18 +34,10 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Laser Strike"
-				}
+				"Advance",
+				"Hydra Regular",
+				"Hydra Mercenary",
+				"Laser Strike"
 			],
 			"others": [
 				{
@@ -56,41 +46,27 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"identity1": [
-				{
-					"card": "Maria Hill"
-				}
+				"Maria Hill"
 			],
 			"allies1": [
-				{
-					"card": "Nick Fury #50002"
-				}
+				"Nick Fury #50002"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Front Organization"
-				},
+				"Front Organization",
 				{
 					"card": "The Douglass",
 					"tokens": {
 						"operation": 1
 					}
 				},
-				{
-					"card": "S.H.I.E.L.D. Director"
-				}
+				"S.H.I.E.L.D. Director"
 			],
 			"hand1": [
-				{
-					"card": "Organizational Support"
-				},
-				{
-					"card": "Strength"
-				}
+				"Organizational Support",
+				"Strength"
 			]
 		}
 	},
@@ -115,9 +91,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Mister sinister - 1"
-				}
+				"Mister sinister - 1"
 			],
 			"schemes": [
 				{
@@ -140,20 +114,12 @@
 				}
 			],
 			"discard_villain": [
-				{
-					"card": "Laser Strike"
-				}
+				"Laser Strike"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Advance",
+				"Hydra Regular",
+				"Hydra Mercenary"
 			],
 			"others": [
 				{
@@ -162,24 +128,16 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"identity1": [
-				{
-					"card": "Maria Hill"
-				}
+				"Maria Hill"
 			],
 			"allies1": [
-				{
-					"card": "Nick Fury #50002"
-				}
+				"Nick Fury #50002"
 			],
 			"discard1": [
-				{
-					"card": "Front Organization"
-				}
+				"Front Organization"
 			],
 			"upgrade_support1": [
 				{
@@ -188,17 +146,11 @@
 						"operation": 1
 					}
 				},
-				{
-					"card": "S.H.I.E.L.D. Director"
-				}
+				"S.H.I.E.L.D. Director"
 			],
 			"hand1": [
-				{
-					"card": "Organizational Support"
-				},
-				{
-					"card": "Strength"
-				}
+				"Organizational Support",
+				"Strength"
 			]
 		}
 	}

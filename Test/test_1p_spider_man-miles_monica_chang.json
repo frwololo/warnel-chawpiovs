@@ -11,14 +11,10 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Venom Goblin - 1"
-				}
+				"Venom Goblin - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Symbiotic Thrall"
-				}
+				"Symbiotic Thrall"
 			],
 			"schemes": [
 				{
@@ -28,15 +24,9 @@
 						"glider": 1
 					}
 				},
-				{
-					"card": "Midtown Manhattan - C"
-				},
-				{
-					"card": "Upper Manhattan - D"
-				},
-				{
-					"card": "Festering Mass"
-				}
+				"Midtown Manhattan - C",
+				"Upper Manhattan - D",
+				"Festering Mass"
 			],
 			"enemies1": [
 				{
@@ -47,25 +37,15 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Genius"
-				}
+				"Genius"
 			],
 			"hand1": [
-				{
-					"card": "Monica Chang"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Surveillance Team"
-				}
+				"Monica Chang",
+				"Energy",
+				"Surveillance Team"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man #27030a"
-				}
+				"Spider-Man #27030a"
 			]
 		}
 	},
@@ -94,14 +74,10 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Venom Goblin - 1"
-				}
+				"Venom Goblin - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Symbiotic Thrall"
-				}
+				"Symbiotic Thrall"
 			],
 			"schemes": [
 				{
@@ -111,15 +87,9 @@
 						"glider": 1
 					}
 				},
-				{
-					"card": "Midtown Manhattan - C"
-				},
-				{
-					"card": "Upper Manhattan - D"
-				},
-				{
-					"card": "Festering Mass"
-				}
+				"Midtown Manhattan - C",
+				"Upper Manhattan - D",
+				"Festering Mass"
 			],
 			"enemies1": [
 				{
@@ -130,14 +100,10 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Genius"
-				}
+				"Genius"
 			],
 			"allies1": [
-				{
-					"card": "Monica Chang"
-				}
+				"Monica Chang"
 			],
 			"upgrade_support1": [
 				{
@@ -148,14 +114,10 @@
 				}
 			],
 			"discard1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man #27030a"
-				}
+				"Spider-Man #27030a"
 			]
 		}
 	}

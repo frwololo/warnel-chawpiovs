@@ -15,20 +15,12 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Advance"
-				}
+				"Hydra Regular",
+				"Hydra Mercenary",
+				"Advance"
 			],
 			"schemes": [
 				{
@@ -39,29 +31,19 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Hulk"
-				}
+				"Hulk"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Combat Training"
-				}
+				"Combat Training"
 			],
 			"enemies1": [],
 			"allies1": [],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "\"You'll Pay for That!\" #10016"
-				}
+				"Mockingbird",
+				"\"You'll Pay for That!\" #10016"
 			]
 		}
 	},
@@ -94,19 +76,13 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"discard_villain": [
-				{
-					"card": "Advance"
-				}
+				"Advance"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Regular"
-				}
+				"Hydra Regular"
 			],
 			"schemes": [
 				{
@@ -117,9 +93,7 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
 				{
@@ -130,23 +104,15 @@
 				}
 			],
 			"upgrade_support1": [
-				{
-					"card": "Combat Training"
-				}
+				"Combat Training"
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary"
 			],
 			"allies1": [],
 			"discard1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "\"You'll Pay for That!\" #10016"
-				}
+				"Mockingbird",
+				"\"You'll Pay for That!\" #10016"
 			]
 		}
 	}

@@ -20,9 +20,7 @@
 					"card": "Gang-Up #01189",
 					"owner_hero_id": 0
 				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary"
 			],
 			"villain": [
 				{
@@ -101,9 +99,7 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Arm Block"
-				}
+				"Arm Block"
 			]
 		}
 	},
@@ -134,9 +130,7 @@
 		],
 		"board": {
 			"discard_villain": [
-				{
-					"card": "M-Type Sentinel",
-				}
+				"M-Type Sentinel"
 			],
 			"deck_villain": [
 				{
@@ -149,9 +143,7 @@
 				}
 			],
 			"villain": [
-				{
-					"card": "Magneto - 1 #32138",
-				}
+				"Magneto - 1 #32138"
 			],
 			"schemes": [
 				{
@@ -193,17 +185,11 @@
 				}
 			],
 			"discard1": [
-				{
-					"card": "Deathlok - Henry Hayes #54013"
-				},
-				{
-					"card": "Arm Block"
-				}
+				"Deathlok - Henry Hayes #54013",
+				"Arm Block"
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary"
 			],
 			"identity1": [
 				{

@@ -14,28 +14,16 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Fallen Warrior"
-				}
+				"Hydra Soldier",
+				"Hydra Mercenary",
+				"Advance",
+				"Fallen Warrior"
 			],
 			"set_aside": [
-				{
-					"card": "Nidhogg"
-				}
+				"Nidhogg"
 			],
 			"villain": [
-				{
-					"card": "Hela - A1"
-				}
+				"Hela - A1"
 			],
 			"others": [
 				{
@@ -45,9 +33,7 @@
 				}
 			],
 			"schemes": [
-				{
-					"card": "Odin's Torment"
-				},
+				"Odin's Torment",
 				{
 					"card": "Gjallerbru",
 					"tokens": {
@@ -56,38 +42,18 @@
 				}
 			],
 			"victory_display": [
-				{
-					"card": "Garm"
-				},
-				{
-					"card": "Gnipahellir"
-				},
-				{
-					"card": "Skurge"
-				}
+				"Garm",
+				"Gnipahellir",
+				"Skurge"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "The Gardener"
-				},
-				{
-					"card": "Counter-Punch"
-				},
-				{
-					"card": "Shield Spell"
-				},
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Professor X #32019"
-				},
-				{
-					"card": "Genius"
-				}
+				"Energy",
+				"The Gardener",
+				"Counter-Punch",
+				"Shield Spell",
+				"Mockingbird",
+				"Professor X #32019",
+				"Genius"
 			],
 			"identity1": [
 				{
@@ -96,9 +62,7 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Strength"
-				}
+				"Strength"
 			]
 		}
 	},
@@ -143,24 +107,16 @@
 		],
 		"board": {
 			"discard_villain": [
-				{
-					"card": "Advance"
-				}
+				"Advance"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				}
+				"Hydra Soldier"
 			],
 			"set_aside": [
-				{
-					"card": "Nidhogg"
-				}
+				"Nidhogg"
 			],
 			"villain": [
-				{
-					"card": "Hela - A1"
-				}
+				"Hela - A1"
 			],
 			"others": [
 				{
@@ -174,9 +130,7 @@
 				}
 			],
 			"schemes": [
-				{
-					"card": "Odin's Torment"
-				},
+				"Odin's Torment",
 				{
 					"card": "Gjallerbru",
 					"tokens": {
@@ -185,33 +139,19 @@
 				}
 			],
 			"victory_display": [
-				{
-					"card": "Garm"
-				},
-				{
-					"card": "Gnipahellir"
-				},
-				{
-					"card": "Skurge"
-				}
+				"Garm",
+				"Gnipahellir",
+				"Skurge"
 			],
 			"discard1": [
-				{
-					"card": "Genius"
-				}
+				"Genius"
 			],
 			"enemies1": [
-				{
-					"card": "Professor X #32019"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Professor X #32019",
+				"Hydra Mercenary"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				},
+				"Energy",
 			],
 			"identity1": [
 				{
@@ -220,21 +160,11 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Shield Spell"
-				},
-				{
-					"card": "Counter-Punch"
-				},
-				{
-					"card": "The Gardener"
-				}
+				"Strength",
+				"Mockingbird",
+				"Shield Spell",
+				"Counter-Punch",
+				"The Gardener"
 			]
 		}
 	}

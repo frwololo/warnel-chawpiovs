@@ -11,9 +11,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Unus - 2"
-				}
+				"Unus - 2"
 			],
 			"schemes": [
 				{
@@ -30,34 +28,18 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Infinite Hunter"
-				}
+				"Advance",
+				"Hydra Mercenary",
+				"Infinite Hunter"
 			],
 			"discard1": [
-				{
-					"card": "Stored Energy"
-				},
-				{
-					"card": "Genius"
-				},
-				{
-					"card": "Advanced Suit"
-				}
+				"Stored Energy",
+				"Genius",
+				"Advanced Suit"
 			],
 			"deck1": [
-				{
-					"card": "Team Training"
-				},
-				{
-					"card": "Mockingbird"
-				}
+				"Team Training",
+				"Mockingbird"
 			],
 			"identity1": [
 				{
@@ -76,18 +58,10 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Sidekick"
-				},
-				{
-					"card": "Side-by-Side"
-				},
-				{
-					"card": "The Power of Leadership"
-				},
-				{
-					"card": "Lead from the Front"
-				}
+				"Sidekick",
+				"Side-by-Side",
+				"The Power of Leadership",
+				"Lead from the Front"
 			]
 		}
 	},
@@ -170,43 +144,21 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Infinite Hunter"
-				},
+				"Advance",
+				"Hydra Mercenary",
+				"Infinite Hunter",
 			],
 			"discard1": [
-				{
-					"card": "Stored Energy"
-				},
-				{
-					"card": "Genius"
-				},
-				{
-					"card": "Advanced Suit"
-				},
-				{
-					"card": "Lead from the Front"
-				},
-				{
-					"card": "The Power of Leadership"
-				},
-				{
-					"card": "Side-by-Side"
-				}					
+				"Stored Energy",
+				"Genius",
+				"Advanced Suit",
+				"Lead from the Front",
+				"The Power of Leadership",
+				"Side-by-Side"					
 			],
 			"deck1": [
-				{
-					"card": "Team Training"
-				},
-				{
-					"card": "Mockingbird"
-				},
+				"Team Training",
+				"Mockingbird",
 			
 			],
 			"identity1": [

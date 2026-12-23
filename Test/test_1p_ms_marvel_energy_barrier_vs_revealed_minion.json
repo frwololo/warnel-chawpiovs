@@ -11,35 +11,21 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Bomber"
-				}
+				"Advance",
+				"Hydra Mercenary",
+				"Hydra Bomber"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Ms. Marvel"
-				}
+				"Ms. Marvel"
 			],
 			"upgrade_support1": [
 				{
@@ -52,12 +38,8 @@
 			"enemies1": [],
 			"allies1": [],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Preemptive Strike #05014"
-				}
+				"Mockingbird",
+				"Preemptive Strike #05014"
 			]
 		}
 	},
@@ -90,27 +72,17 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Advance",
+				"Hydra Mercenary"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
 				{
@@ -138,12 +110,8 @@
 			],
 			"allies1": [],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Preemptive Strike #05014"
-				}
+				"Mockingbird",
+				"Preemptive Strike #05014"
 			]
 		}
 	}

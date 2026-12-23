@@ -11,18 +11,10 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Pacification"
-				},					
-				{
-					"card": "Hydra Mercenary"
-				},			
-				{
-					"card": "Channeling Trance"
-				}				
+				"Hydra Soldier",
+				"Pacification",					
+				"Hydra Mercenary",			
+				"Channeling Trance"				
 			],
 			"schemes": [
 				{
@@ -45,26 +37,16 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Zone of Silence"
-				},					
+				"Zone of Silence",					
 				
 			],
 			"hand1": [
-				{
-					"card": "Heroic Intuition"
-				},
-				{
-					"card": "Audacity"
-				},	
-				{
-					"card": "Magic Attack"
-				},				
+				"Heroic Intuition",
+				"Audacity",	
+				"Magic Attack",				
 			],
 			"upgrade_support1": [
-				{
-					"card": "Warlock's Cape"
-				},
+				"Warlock's Cape",
 			],			
 			"enemies1": [
 				{
@@ -123,18 +105,10 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Pacification"
-				},					
-				{
-					"card": "Hydra Mercenary"
-				},			
-				{
-					"card": "Channeling Trance"
-				}				
+				"Hydra Soldier",
+				"Pacification",					
+				"Hydra Mercenary",			
+				"Channeling Trance"				
 			],
 			"schemes": [
 				{
@@ -149,33 +123,21 @@
 				}
 			],
 			"identity1": [
-				{
-					"card": "21031a",
-				}
+				"21031a"
 			],
 			"deck1": [
-				{
-					"card": "Zone of Silence"
-				},					
+				"Zone of Silence",					
 				
 			],
 			"discard1": [
-				{
-					"card": "Heroic Intuition"
-				},
+				"Heroic Intuition",
 			],
 			"hand1": [
-				{
-					"card": "Audacity"
-				},	
-				{
-					"card": "Magic Attack"
-				},				
+				"Audacity",	
+				"Magic Attack",				
 			],
 			"upgrade_support1": [
-				{
-					"card": "Warlock's Cape"
-				},
+				"Warlock's Cape",
 			],			
 			"enemies1": [
 				{

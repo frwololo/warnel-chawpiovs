@@ -11,40 +11,24 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Trouble in Otherworld"
-				}
+				"Advance",
+				"Hydra Mercenary",
+				"Trouble in Otherworld"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Valkyrie #25001a"
-				}
+				"Valkyrie #25001a"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Dragonfang #25006"
-				}
+				"Dragonfang #25006"
 			],
 			"enemies1": [
 				{
@@ -62,9 +46,7 @@
 			],
 			"allies1": [],
 			"hand1": [
-				{
-					"card": "The Best Defense #25020"
-				}
+				"The Best Defense #25020"
 			]
 		}
 	},
@@ -110,32 +92,20 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Advance",
+				"Hydra Mercenary"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Valkyrie #25001a"
-				}
+				"Valkyrie #25001a"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Dragonfang #25006"
-				}
+				"Dragonfang #25006"
 			],
 			"enemies1": [
 				{
@@ -157,9 +127,7 @@
 			],
 			"allies1": [],
 			"hand1": [
-				{
-					"card": "The Best Defense #25020"
-				}
+				"The Best Defense #25020"
 			]
 		}
 	}

@@ -23,15 +23,9 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Symbiotic Thrall"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Advance"
-				}
+				"Symbiotic Thrall",
+				"Hydra Mercenary",
+				"Advance"
 			],
 			"schemes": [
 				{
@@ -42,17 +36,11 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Root Stomp"
-				},
-				{
-					"card": "Energy"
-				}
+				"Root Stomp",
+				"Energy"
 			],
 			"enemies1": [
-				{
-					"card": "Furnax"
-				}
+				"Furnax"
 			],
 			"identity1": [
 				{
@@ -109,14 +97,10 @@
 				}
 			],
 			"discard_villain": [
-				{
-					"card": "Advance"
-				}
+				"Advance"
 			],
 			"deck_villain": [
-				{
-					"card": "Symbiotic Thrall"
-				}
+				"Symbiotic Thrall"
 			],
 			"schemes": [
 				{
@@ -127,20 +111,12 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Root Stomp"
-				},
-				{
-					"card": "Energy"
-				}
+				"Root Stomp",
+				"Energy"
 			],
 			"enemies1": [
-				{
-					"card": "Furnax"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Furnax",
+				"Hydra Mercenary"
 			],
 			"identity1": [
 				{

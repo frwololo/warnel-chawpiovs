@@ -11,14 +11,10 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Shocker",
-				},							
+				"Shocker",							
 			],
 			"villain": [
-				{
-					"card": "01113",
-				}
+				"01113"
 			],
 			"schemes": [
 				{
@@ -27,32 +23,20 @@
 				},			
 			],			
 			"hand1": [
-				{
-					"card": "The Power of Aggression"
-				},	
-				{
-					"card": "Supersonic Punch"
-				},					
+				"The Power of Aggression",	
+				"Supersonic Punch",					
 			],
 			"discard1": [
-				{
-					"card": "Stark Tower"
-				},					
+				"Stark Tower",					
 			],				
 			"enemies1": [
-				{
-					"card": "Hydra Bomber",
-				},
+				"Hydra Bomber",
 			],
 			"identity1": [
-				{
-					"card": "Iron Man"
-				}
+				"Iron Man"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Pepper Potts",
-				}
+				"Pepper Potts"
 			]
 		}
 	},
@@ -77,14 +61,10 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Shocker",
-				},							
+				"Shocker",							
 			],
 			"villain": [
-				{
-					"card": "01113",
-				}
+				"01113"
 			],
 			"schemes": [
 				{
@@ -93,30 +73,18 @@
 				},			
 			],			
 			"discard1": [
-				{
-					"card": "Stark Tower"
-				},
-				{
-					"card": "The Power of Aggression"
-				},	
-				{
-					"card": "Supersonic Punch"
-				},					
+				"Stark Tower",
+				"The Power of Aggression",	
+				"Supersonic Punch",					
 			],				
 			"discard_villain": [
-				{
-					"card": "Hydra Bomber",
-				},
+				"Hydra Bomber",
 			],
 			"identity1": [
-				{
-					"card": "Iron Man"
-				}
+				"Iron Man"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Pepper Potts",
-				}
+				"Pepper Potts"
 			]
 		}
 	}

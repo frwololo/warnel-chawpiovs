@@ -11,20 +11,12 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Crossbones - 1"
-				}
+				"Crossbones - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Armored Guard"
-				},
-				{
-					"card": "Assault"
-				}
+				"Hydra Soldier",
+				"Armored Guard",
+				"Assault"
 			],
 			"schemes": [
 				{
@@ -35,22 +27,14 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Pheromones"
-				}
+				"Pheromones"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Woman"
-				}
+				"Spider-Woman"
 			],
 			"hand1": [
-				{
-					"card": "Captain Marvel - Carol Danvers"
-				},
-				{
-					"card": "Inconspicuous #04038"
-				}
+				"Captain Marvel - Carol Danvers",
+				"Inconspicuous #04038"
 			]
 		}
 	},
@@ -77,43 +61,25 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Crossbones - 1"
-				}
+				"Crossbones - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Armored Guard"
-				},
-				{
-					"card": "Assault"
-				}
+				"Hydra Soldier",
+				"Armored Guard",
+				"Assault"
 			],
 			"schemes": [
-				{
-					"card": "Attack on Mount Athena"
-				}
+				"Attack on Mount Athena"
 			],
 			"deck1": [
-				{
-					"card": "Pheromones"
-				}
+				"Pheromones"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Woman"
-				}
+				"Spider-Woman"
 			],
 			"discard1": [
-				{
-					"card": "Captain Marvel - Carol Danvers"
-				},
-				{
-					"card": "Inconspicuous #04038"
-				}
+				"Captain Marvel - Carol Danvers",
+				"Inconspicuous #04038"
 			]
 		}
 	}

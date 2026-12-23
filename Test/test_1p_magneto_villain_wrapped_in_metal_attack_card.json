@@ -16,9 +16,7 @@
 					"card": "Gang-Up #01189",
 					"owner_hero_id": 0
 				},
-				{
-					"card": "Hydra Mercenary"
-				},
+				"Hydra Mercenary",
 				{
 					"card": "Advance #01186",
 					"owner_hero_id": 0
@@ -74,9 +72,7 @@
 				}
 			],
 			"enemies1": [
-				{
-					"card": "Delgado"
-				}
+				"Delgado"
 			],
 			"identity1": [
 				{
@@ -137,9 +133,7 @@
 					"card": "Gang-Up #01189",
 					"owner_hero_id": 0
 				},
-				{
-					"card": "Hydra Mercenary"
-				},
+				"Hydra Mercenary",
 				{
 					"card": "Advance #01186",
 					"owner_hero_id": 0
@@ -192,9 +186,7 @@
 				}
 			],
 			"enemies1": [
-				{
-					"card": "Delgado"
-				}
+				"Delgado"
 			],
 			"others": [
 							{

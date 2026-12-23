@@ -172,24 +172,16 @@
 				}
 			],
 			"deck2": [
-				{
-					"card": "Rocket Boots #01039"
-				}
+				"Rocket Boots #01039"
 			],
 			"identity2": [
-				{
-					"card": "Tony Stark"
-				}
+				"Tony Stark"
 			],
 			"upgrade_support2": [
-				{
-					"card": "Mark V Helmet #01037"
-				}
+				"Mark V Helmet #01037"
 			],
 			"hand2": [
-				{
-					"card": "Powered Gauntlets"
-				}
+				"Powered Gauntlets"
 			]
 		}
 	},
@@ -287,9 +279,7 @@
 					"card": "SP//dr Suit #31001b",
 					"owner_hero_id": 1
 				},
-				{
-					"card": "Unleashing the Mutagen - 1B #02017b"
-				},				
+				"Unleashing the Mutagen - 1B #02017b",				
 			],
 			"removed_from_game": [
 				{
@@ -309,9 +299,7 @@
 			],
 			"discard1": [],
 			"enemies1": [
-				{
-					"card": "Goblin Knight #02022"
-				},
+				"Goblin Knight #02022",
 				{
 					"card": "Yon-Rogg",
 					"owner_hero_id": 0
@@ -363,24 +351,16 @@
 				}
 			],
 			"deck2": [
-				{
-					"card": "Rocket Boots #01039"
-				}
+				"Rocket Boots #01039"
 			],
 			"identity2": [
-				{
-					"card": "Tony Stark"
-				}
+				"Tony Stark"
 			],
 			"upgrade_support2": [
-				{
-					"card": "Mark V Helmet #01037"
-				}
+				"Mark V Helmet #01037"
 			],
 			"hand2": [
-				{
-					"card": "Powered Gauntlets"
-				}
+				"Powered Gauntlets"
 			]
 		}
 	}

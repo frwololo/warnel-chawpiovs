@@ -11,27 +11,17 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Advance",
+				"Hydra Mercenary"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
 				{
@@ -42,30 +32,18 @@
 				}
 			],
 			"upgrade_support1": [
-				{
-					"card": "Winter Rifle"
-				}
+				"Winter Rifle"
 			],
 			"enemies1": [
-				{
-					"card": "Armored Guard"
-				},
-				{
-					"card": "Weapons Runner"
-				}
+				"Armored Guard",
+				"Weapons Runner"
 			],
 			"others": [],
 			"allies1": [],
 			"hand1": [
-				{
-					"card": "S.H.I.E.L.D. Sidearm"
-				},
-				{
-					"card": "Spoiling for a fight"
-				},
-				{
-					"card": "One by One"
-				}
+				"S.H.I.E.L.D. Sidearm",
+				"Spoiling for a fight",
+				"One by One"
 			]
 		}
 	},
@@ -99,27 +77,17 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Advance",
+				"Hydra Mercenary"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
 				{
@@ -134,24 +102,14 @@
 				}
 			],
 			"enemies1": [
-				{
-					"card": "Armored Guard"
-				},
-				{
-					"card": "Weapons Runner"
-				}
+				"Armored Guard",
+				"Weapons Runner"
 			],
 			"allies1": [],
 			"hand1": [
-				{
-					"card": "S.H.I.E.L.D. Sidearm"
-				},
-				{
-					"card": "Spoiling for a fight"
-				},
-				{
-					"card": "One by One"
-				}
+				"S.H.I.E.L.D. Sidearm",
+				"Spoiling for a fight",
+				"One by One"
 			]
 		}
 	}

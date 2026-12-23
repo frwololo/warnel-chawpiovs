@@ -11,29 +11,15 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Assault"
-				},
-				{
-					"card": "Caught Off guard"
-				},
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Friends and Family"
-				}				
+				"Hydra Soldier",
+				"Hydra Mercenary",
+				"Assault",
+				"Caught Off guard",
+				"Advance",
+				"Friends and Family"				
 			],
 			"villain": [
-				{
-					"card": "Sandman - 1"
-				}
+				"Sandman - 1"
 			],
 			"schemes": [
 				{
@@ -50,27 +36,17 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"identity1": [
-				{
-					"card": "Ghost-Spider"
-				}
+				"Ghost-Spider"
 			],
 			"allies1": [
-				{
-					"card": "Jessica Jones"
-				}
+				"Jessica Jones"
 			],
 			"hand1": [
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "For Justice!"
-				}				
+				"Strength",
+				"For Justice!"				
 			]
 		}
 	},
@@ -103,26 +79,14 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Assault"
-				},
-				{
-					"card": "Caught Off guard"
-				},
-				{
-					"card": "Advance"
-				},				
+				"Hydra Soldier",
+				"Hydra Mercenary",
+				"Assault",
+				"Caught Off guard",
+				"Advance",				
 			],
 			"villain": [
-				{
-					"card": "Sandman - 1"
-				}
+				"Sandman - 1"
 			],
 			"schemes": [
 				{
@@ -145,27 +109,17 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"identity1": [
-				{
-					"card": "Ghost-Spider"
-				}
+				"Ghost-Spider"
 			],
 			"allies1": [
-				{
-					"card": "Jessica Jones"
-				}
+				"Jessica Jones"
 			],
 			"hand1": [
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "For Justice!"
-				}				
+				"Strength",
+				"For Justice!"				
 			]
 		}
 	}

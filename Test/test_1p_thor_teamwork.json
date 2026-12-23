@@ -15,33 +15,19 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "hydra mercenary"
-				},
-				{
-					"card": "Hydra Regular"
-				}
+				"hydra mercenary",
+				"Hydra Regular"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Hammer Throw"
-				},
-				{
-					"card": "Asgard"
-				},
-				{
-					"card": "God of Thunder"
-				}
+				"Hammer Throw",
+				"Asgard",
+				"God of Thunder"
 			],
 			"identity1": [
 				{
@@ -52,22 +38,14 @@
 				}
 			],
 			"upgrade_support1": [
-				{
-					"card": "Mjolnir"
-				}
+				"Mjolnir"
 			],
 			"allies1": [
-				{
-					"card": "Mockingbird #01083"
-				},
-				{
-					"card": "Vision #01068"
-				}
+				"Mockingbird #01083",
+				"Vision #01068"
 			],
 			"hand1": [
-				{
-					"card": "Teamwork #06032"
-				}
+				"Teamwork #06032"
 			]
 		}
 	},
@@ -112,28 +90,16 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "hydra mercenary"
-				},
-				{
-					"card": "Hydra Regular"
-				}
+				"hydra mercenary",
+				"Hydra Regular"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Hammer Throw"
-				},
-				{
-					"card": "Asgard"
-				},
-				{
-					"card": "God of Thunder"
-				}
+				"Hammer Throw",
+				"Asgard",
+				"God of Thunder"
 			],
 			"identity1": [
 				{
@@ -144,23 +110,17 @@
 				}
 			],
 			"upgrade_support1": [
-				{
-					"card": "Mjolnir"
-				}
+				"Mjolnir"
 			],
 			"allies1": [
-				{
-					"card": "Mockingbird #01083"
-				},
+				"Mockingbird #01083",
 				{
 					"card": "Vision #01068",
 					"exhausted": true
 				}
 			],
 			"discard1": [
-				{
-					"card": "Teamwork #06032"
-				}
+				"Teamwork #06032"
 			]
 		}
 	}

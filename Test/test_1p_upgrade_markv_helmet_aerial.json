@@ -11,20 +11,12 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Shocker",
-				},			
-				{
-					"card": "Hydra Mercenary",
-				},
-				{
-					"card": "Stampede",
-				}				
+				"Shocker",			
+				"Hydra Mercenary",
+				"Stampede"				
 			],
 			"villain": [
-				{
-					"card": "01113",
-				}
+				"01113"
 			],
 			"schemes": [
 				{
@@ -37,22 +29,14 @@
 				}				
 			],			
 			"hand1": [
-				{
-					"card": "The Power of Aggression"
-				}
+				"The Power of Aggression"
 			],			
 			"identity1": [
-				{
-					"card": "Iron Man"
-				}
+				"Iron Man"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Mark V Helmet"
-				},
-				{
-					"card": "Rocket Boots"
-				}				
+				"Mark V Helmet",
+				"Rocket Boots"				
 			]
 		}
 	},
@@ -83,20 +67,12 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Shocker",
-				},			
-				{
-					"card": "Hydra Mercenary",
-				},
-				{
-					"card": "Stampede",
-				}				
+				"Shocker",			
+				"Hydra Mercenary",
+				"Stampede"				
 			],
 			"villain": [
-				{
-					"card": "01113",
-				}
+				"01113"
 			],
 			"schemes": [
 				{
@@ -109,22 +85,14 @@
 				}					
 			],			
 			"discard1": [
-				{
-					"card": "The Power of Aggression"
-				}
+				"The Power of Aggression"
 			],			
 			"identity1": [
-				{
-					"card": "Iron Man"
-				}
+				"Iron Man"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Mark V Helmet"
-				},
-				{
-					"card": "Rocket Boots"
-				}					
+				"Mark V Helmet",
+				"Rocket Boots"					
 			]
 		}
 	}

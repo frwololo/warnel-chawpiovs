@@ -11,32 +11,20 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"hand1": [		
-				{
-					"card": "Surveillance Team"
-				},
-				{
-					"card": "The Power of Justice"
-				},
+				"Surveillance Team",
+				"The Power of Justice",
 			]
 		}
 	},
@@ -57,34 +45,22 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Surveillance Team"
-				}
+				"Surveillance Team"
 			],
 			"discard1": [	
-				{
-					"card": "The Power of Justice"
-				}				
+				"The Power of Justice"				
 			]
 		}
 	}

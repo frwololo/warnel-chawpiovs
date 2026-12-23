@@ -27,54 +27,26 @@
 				}
 			],
 			"set_aside": [
-				{
-					"card": "Open the Dark Dimension"
-				}
+				"Open the Dark Dimension"
 			],
 			"deck_villain": [
-				{
-					"card": "Friends and Family"
-				},
-				{
-					"card": "Caught Off guard"
-				},
-				{
-					"card": "Loose Ends"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Sandman"
-				},
-				{
-					"card": "Manipulated Mind"
-				}
+				"Friends and Family",
+				"Caught Off guard",
+				"Loose Ends",
+				"Hydra Mercenary",
+				"Sandman",
+				"Manipulated Mind"
 			],
 			"deck1": [
-				{
-					"card": "Magic Blast"
-				},
-				{
-					"card": "Astral Projection"
-				}
+				"Magic Blast",
+				"Astral Projection"
 			],
 			"deck_invocation1": [
-				{
-					"card": "Crimson Bands of Cyttorak"
-				},
-				{
-					"card": "Images of Ikonn"
-				},
-				{
-					"card": "Seven Rings of Raggadorr"
-				},
-				{
-					"card": "Vapors of Valtorr"
-				},
-				{
-					"card": "Winds of Watoomb"
-				}
+				"Crimson Bands of Cyttorak",
+				"Images of Ikonn",
+				"Seven Rings of Raggadorr",
+				"Vapors of Valtorr",
+				"Winds of Watoomb"
 			],
 			"identity1": [
 				{
@@ -93,23 +65,13 @@
 				}
 			],
 			"allies1": [
-				{
-					"card": "Pinpoint #29035"
-				}
+				"Pinpoint #29035"
 			],
 			"hand1": [
-				{
-					"card": "Clea"
-				},
-				{
-					"card": "The Power of Protection"
-				},
-				{
-					"card": "Momentum Shift"
-				},
-				{
-					"card": "Unflappable"
-				}
+				"Clea",
+				"The Power of Protection",
+				"Momentum Shift",
+				"Unflappable"
 			]
 		}
 	},
@@ -159,52 +121,26 @@
 				}
 			],
 			"set_aside": [
-				{
-					"card": "Open the Dark Dimension"
-				}
+				"Open the Dark Dimension"
 			],
 			"deck_villain": [
-				{
-					"card": "Friends and Family"
-				},
-				{
-					"card": "Caught Off guard"
-				},
-				{
-					"card": "Loose Ends"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Sandman"
-				},
+				"Friends and Family",
+				"Caught Off guard",
+				"Loose Ends",
+				"Hydra Mercenary",
+				"Sandman",
 
 			],
 			"deck1": [
-				{
-					"card": "Magic Blast"
-				},
-				{
-					"card": "Astral Projection"
-				}
+				"Magic Blast",
+				"Astral Projection"
 			],
 			"deck_invocation1": [
-				{
-					"card": "Crimson Bands of Cyttorak"
-				},
-				{
-					"card": "Images of Ikonn"
-				},
-				{
-					"card": "Seven Rings of Raggadorr"
-				},
-				{
-					"card": "Vapors of Valtorr"
-				},
-				{
-					"card": "Winds of Watoomb"
-				}
+				"Crimson Bands of Cyttorak",
+				"Images of Ikonn",
+				"Seven Rings of Raggadorr",
+				"Vapors of Valtorr",
+				"Winds of Watoomb"
 			],
 			"identity1": [
 				{
@@ -215,14 +151,10 @@
 				}
 			],
 			"discard1": [
-				{
-					"card": "Med Team"
-				}
+				"Med Team"
 			],
 			"enemies1": [
-				{
-					"card": "Pinpoint #29035"
-				}
+				"Pinpoint #29035"
 			],
 			"others":[
 							{
@@ -231,18 +163,10 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Clea"
-				},
-				{
-					"card": "The Power of Protection"
-				},
-				{
-					"card": "Momentum Shift"
-				},
-				{
-					"card": "Unflappable"
-				}
+				"Clea",
+				"The Power of Protection",
+				"Momentum Shift",
+				"Unflappable"
 			],
 			"others": [
 				{

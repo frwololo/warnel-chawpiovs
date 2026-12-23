@@ -11,50 +11,30 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Advance"
-				}
+				"Hydra Mercenary",
+				"Hydra Regular",
+				"Advance"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Hulk"
-				}
+				"Hulk"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Helicarrier"
-				}
+				"Helicarrier"
 			],
 			"enemies1": [],
 			"allies1": [],
 			"hand1": [
-				{
-					"card": "Toe to Toe"
-				},
-				{
-					"card": "Crushing Blow"
-				}
+				"Toe to Toe",
+				"Crushing Blow"
 			]
 		}
 	},
@@ -102,46 +82,28 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Advance"
-				}
+				"Hydra Mercenary",
+				"Hydra Regular",
+				"Advance"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Hulk"
-				}
+				"Hulk"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Helicarrier"
-				}
+				"Helicarrier"
 			],
 			"enemies1": [],
 			"hand1": [
-				{
-					"card": "Toe to Toe"
-				}
+				"Toe to Toe"
 			],
 			"discard1": [
-				{
-					"card": "Crushing Blow"
-				}
+				"Crushing Blow"
 			]
 		}
 	}

@@ -21,12 +21,8 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary",
+				"Hydra Mercenary"
 			],
 			"schemes": [
 				{
@@ -114,9 +110,7 @@
 				}
 			],
 			"discard1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			]
 		}
 	}

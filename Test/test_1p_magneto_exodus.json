@@ -191,9 +191,7 @@
 				}
 			],
 			"enemies1": [
-				{
-					"card": "Exodus #49028"
-				}
+				"Exodus #49028"
 			],
 			"others": [
 				{
@@ -401,9 +399,7 @@
 				}
 			],
 			"enemies1": [
-				{
-					"card": "Exodus #49028"
-				},
+				"Exodus #49028",
 				{
 					"card": "Hydra Mercenary",
 					"owner_hero_id": 0

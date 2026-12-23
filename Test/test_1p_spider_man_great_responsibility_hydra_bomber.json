@@ -11,20 +11,12 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "hydra mercenary"
-				},
-				{
-					"card": "advance"
-				},
-				{
-					"card": "Hydra Bomber"
-				}
+				"hydra mercenary",
+				"advance",
+				"Hydra Bomber"
 			],
 			"schemes": [
 				{
@@ -35,19 +27,13 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"hand1": [
-				{
-					"card": "Great Responsibility"
-				}
+				"Great Responsibility"
 			]
 		}
 	},
@@ -76,17 +62,11 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "hydra mercenary"
-				},
-				{
-					"card": "advance"
-				}
+				"hydra mercenary",
+				"advance"
 			],
 			"schemes": [
 				{
@@ -97,14 +77,10 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Bomber"
-				}
+				"Hydra Bomber"
 			],
 			"identity1": [
 				{
@@ -115,9 +91,7 @@
 				}
 			],
 			"discard1": [
-				{
-					"card": "Great Responsibility"
-				}
+				"Great Responsibility"
 			]
 		}
 	}

@@ -11,23 +11,13 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Zola - 1"
-				}
+				"Zola - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},	
-				{
-					"card": "Defensive Programming"
-				},					
-				{
-					"card": "Hydra Mercenary"
-				},			
-				{
-					"card": "Zola's Mutate"
-				}
+				"Advance",	
+				"Defensive Programming",					
+				"Hydra Mercenary",			
+				"Zola's Mutate"
 			],			
 			"schemes": [
 				{
@@ -36,12 +26,8 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Energy"
-				},				
+				"Strength",
+				"Energy",				
 			],
 			"enemies1": [
 				{
@@ -50,14 +36,10 @@
 				}
 			],
 			"identity1": [
-				{
-					"card": "Spider-Woman"
-				}
+				"Spider-Woman"
 			],
 			"hand1": [
-				{
-					"card": "Pheromones"
-				},
+				"Pheromones",
 			],
 		}
 	},
@@ -80,19 +62,13 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Zola - 1"
-				}
+				"Zola - 1"
 			],
 			"discard_villain": [
-				{
-					"card": "Hydra Mercenary"
-				},				
+				"Hydra Mercenary",				
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},					
+				"Advance",					
 			],			
 			"others" :[
 				{
@@ -107,31 +83,21 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Energy"
-				},				
+				"Strength",
+				"Energy",				
 			],
 			"enemies1": [
 				{
 					"card": "Ultimate Bio-Servant",
 					"tokens": {"tough" : 1}
 				},
-				{
-					"card": "Zola's Mutate"
-				}				
+				"Zola's Mutate"				
 			],
 			"identity1": [
-				{
-					"card": "Spider-Woman"
-				}
+				"Spider-Woman"
 			],
 			"hand1": [
-				{
-					"card": "Pheromones"
-				},
+				"Pheromones",
 			],
 		}
 	}

@@ -11,9 +11,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Sandman - 1"
-				}
+				"Sandman - 1"
 			],
 			"schemes": [
 				{
@@ -32,75 +30,37 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Friends and Family"
-				},
-				{
-					"card": "Caught Off guard"
-				},
-				{
-					"card": "Advance"
-				},			
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Loose Ends"
-				}
+				"Friends and Family",
+				"Caught Off guard",
+				"Advance",			
+				"Hydra Soldier",
+				"Hydra Mercenary",
+				"Loose Ends"
 			],			
 			"deck1": [
-				{
-					"card": "Desperate Defense"
-				},
-				{
-					"card": "Momentum Shift"
-				},
-				{
-					"card": "Med Team"
-				},			
+				"Desperate Defense",
+				"Momentum Shift",
+				"Med Team",			
 			],
 			"deck_invocation1": [
-				{
-					"card": "Crimson Bands of Cyttorak"
-				},	
-				{
-					"card": "Images of Ikonn"
-				},
-				{
-					"card": "Seven Rings of Raggadorr"
-				},					
-				{
-					"card": "Vapors of Valtorr"
-				},	
-				{
-					"card": "Winds of Watoomb"
-				},
+				"Crimson Bands of Cyttorak",	
+				"Images of Ikonn",
+				"Seven Rings of Raggadorr",					
+				"Vapors of Valtorr",	
+				"Winds of Watoomb",
 				
 			
 			],
 			"identity1": [
-				{
-					"card": "Doctor Strange"
-				}
+				"Doctor Strange"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Unflappable"
-				},				
+				"Unflappable",				
 			],
 			"hand1": [				
-				{
-					"card": "Strength"
-				},	
-				{
-					"card": "Clea"
-				},					
-				{
-					"card": "Magic Blast"
-				},	
+				"Strength",	
+				"Clea",					
+				"Magic Blast",	
 			
 			]
 		}
@@ -132,9 +92,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Sandman - 1"
-				}
+				"Sandman - 1"
 			],
 			"schemes": [
 				{
@@ -153,56 +111,30 @@
 				}
 			],
 			"discard_villain": [
-				{
-					"card": "Loose Ends"
-				}			
+				"Loose Ends"			
 			],
 			"deck_villain": [
-				{
-					"card": "Friends and Family"
-				},
-				{
-					"card": "Caught Off guard"
-				},
-				{
-					"card": "Advance"
-				},			
-				{
-					"card": "Hydra Soldier"
-				},
+				"Friends and Family",
+				"Caught Off guard",
+				"Advance",			
+				"Hydra Soldier",
 
 			],			
 			"deck1": [
-				{
-					"card": "Desperate Defense"
-				},
-				{
-					"card": "Momentum Shift"
-				},			
+				"Desperate Defense",
+				"Momentum Shift",			
 			],
 			"deck_invocation1": [
-				{
-					"card": "Crimson Bands of Cyttorak"
-				},	
-				{
-					"card": "Images of Ikonn"
-				},
-				{
-					"card": "Seven Rings of Raggadorr"
-				},					
-				{
-					"card": "Vapors of Valtorr"
-				},	
-				{
-					"card": "Winds of Watoomb"
-				},
+				"Crimson Bands of Cyttorak",	
+				"Images of Ikonn",
+				"Seven Rings of Raggadorr",					
+				"Vapors of Valtorr",	
+				"Winds of Watoomb",
 				
 			
 			],
 			"identity1": [
-				{
-					"card": "Doctor Strange"
-				}
+				"Doctor Strange"
 			],
 			"upgrade_support1": [
 				{
@@ -211,23 +143,13 @@
 				},				
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Mercenary"
-				},
+				"Hydra Mercenary",
 			],
 			"hand1": [				
-				{
-					"card": "Strength"
-				},	
-				{
-					"card": "Clea"
-				},					
-				{
-					"card": "Magic Blast"
-				},	
-				{
-					"card": "Med Team"
-				},			
+				"Strength",	
+				"Clea",					
+				"Magic Blast",	
+				"Med Team",			
 			]
 		}
 	}

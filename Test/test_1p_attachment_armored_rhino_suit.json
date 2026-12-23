@@ -16,30 +16,20 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"deck_villain":[			
-				{
-					"card": "Armored Rhino Suit"
-				},
+				"Armored Rhino Suit",
 			
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Jessica Jones"
-				},				
+				"Jessica Jones",				
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			]
 		}
 	},
@@ -79,24 +69,16 @@
 				}
 			],
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],			
 			"schemes": [
-				{
-					"card": "01097b",
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Jessica Jones"
-				},				
+				"Jessica Jones",				
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man",
-				}
+				"Spider-Man"
 			]
 		}
 	}

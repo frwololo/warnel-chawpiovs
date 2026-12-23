@@ -14,18 +14,10 @@
 		"board": {
 			"discard_villain": [],
 			"deck_villain": [
-				{
-					"card": "Down but Not Out #50137"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Citizen V's Sword"
-				}
+				"Down but Not Out #50137",
+				"Hydra Mercenary",
+				"Advance",
+				"Citizen V's Sword"
 			],
 			"villain": [
 				{
@@ -44,9 +36,7 @@
 				}
 			],
 			"villain_misc": [
-				{
-					"card": "Thunderbolt Backup #50131b"
-				}
+				"Thunderbolt Backup #50131b"
 			],
 			"victory_display": [],
 			"set_aside": [
@@ -116,9 +106,7 @@
 			],
 			"allies1": [],
 			"upgrade_support1": [
-				{
-					"card": "Supernova Helmet #28009"
-				}
+				"Supernova Helmet #28009"
 			],
 			"hand1": [],
 			"others": [
@@ -156,23 +144,13 @@
 		],
 		"board": {
 			"victory_display": [
-				{
-					"card": "Songbird #50143"
-				}
+				"Songbird #50143"
 			],
 			"deck_villain": [
-				{
-					"card": "Down but Not Out #50137"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Citizen V's Sword"
-				}
+				"Down but Not Out #50137",
+				"Hydra Mercenary",
+				"Advance",
+				"Citizen V's Sword"
 			],
 			"villain": [
 				{
@@ -191,9 +169,7 @@
 				}
 			],
 			"villain_misc": [
-				{
-					"card": "Thunderbolt Backup #50131b"
-				}
+				"Thunderbolt Backup #50131b"
 			],
 			"victory_display": [],
 			"set_aside": [
@@ -256,9 +232,7 @@
 			],
 			"allies1": [],
 			"upgrade_support1": [
-				{
-					"card": "Supernova Helmet #28009"
-				}
+				"Supernova Helmet #28009"
 			],
 			"hand1": [],
 			"others": [

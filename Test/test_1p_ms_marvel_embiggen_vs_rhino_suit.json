@@ -19,37 +19,23 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Advance",
+				"Hydra Mercenary"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Ms. Marvel"
-				}
+				"Ms. Marvel"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Embiggen! #05010"
-				}
+				"Embiggen! #05010"
 			],
 			"enemies1": [
-				{
-					"card": "Badoon Headhunter"
-				}
+				"Badoon Headhunter"
 			],
 			"others": [
 				{
@@ -58,12 +44,8 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Big Hands"
-				}
+				"Strength",
+				"Big Hands"
 			]
 		}
 	},
@@ -105,50 +87,30 @@
 				}
 			],
 			"discard_villain": [
-				{
-					"card": "Armored Rhino Suit"
-				}
+				"Armored Rhino Suit"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Advance",
+				"Hydra Mercenary"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Ms. Marvel"
-				}
+				"Ms. Marvel"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Embiggen! #05010"
-				}
+				"Embiggen! #05010"
 			],
 			"enemies1": [
-				{
-					"card": "Badoon Headhunter"
-				}
+				"Badoon Headhunter"
 			],
 			"discard1": [
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Big Hands"
-				}
+				"Strength",
+				"Big Hands"
 			]
 		}
 	}

@@ -19,17 +19,11 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Advance",
+				"Hydra Mercenary"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"identity1": [
 				{
@@ -38,9 +32,7 @@
 				}
 			],
 			"enemies1": [
-				{
-					"card": "Crossfire"
-				}
+				"Crossfire"
 			],
 			"allies1": [
 				{
@@ -52,24 +44,12 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				}
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy"
 			]
 		}
 	},
@@ -98,9 +78,7 @@
 				}
 			],
 			"deck_villain": [
-							{
-					"card": "Advance"
-				}
+							"Advance"
 			],
 			"discard_villain": [
 
@@ -114,18 +92,12 @@
 				}
 			],
 			"enemies1": [
-				{
-					"card": "Crossfire"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Crossfire",
+				"Hydra Mercenary"
 			],
 			"allies1": [],
 			"discard1": [
-				{
-					"card": "Hercules #06011"
-				}
+				"Hercules #06011"
 			]
 		}
 	}

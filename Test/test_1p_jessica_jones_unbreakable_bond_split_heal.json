@@ -18,17 +18,11 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary",
+				"Hydra Mercenary"
 			],
 			"schemes": [
 				{
@@ -47,29 +41,15 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				}
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Alias Investigations"
-				}
+				"Alias Investigations"
 			],
 			"allies1": [
 				{
@@ -80,12 +60,8 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Unbreakable Bond"
-				},
-				{
-					"card": "Stakeout"
-				}
+				"Unbreakable Bond",
+				"Stakeout"
 			]
 		}
 	},
@@ -114,17 +90,11 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary",
+				"Hydra Mercenary"
 			],
 			"schemes": [
 				{
@@ -143,29 +113,15 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				}
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Alias Investigations"
-				}
+				"Alias Investigations"
 			],
 			"allies1": [
 				{
@@ -177,12 +133,8 @@
 			],
 			"hand1": [],
 			"discard1": [
-				{
-					"card": "Stakeout"
-				},
-				{
-					"card": "Unbreakable Bond"
-				}
+				"Stakeout",
+				"Unbreakable Bond"
 			]
 		}
 	}

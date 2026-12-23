@@ -11,20 +11,12 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Assault #01187"
-				}
+				"Hydra Regular",
+				"Hydra Mercenary",
+				"Assault #01187"
 			],
 			"schemes": [
 				{
@@ -35,26 +27,18 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Hulk"
-				}
+				"Hulk"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Espionage"
-				}
+				"Espionage"
 			],
 			"enemies1": [],
 			"allies1": [],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
+				"Mockingbird",
 			]
 		}
 	},
@@ -79,23 +63,15 @@
 		],
 		"board": {
 			"discard_villain": [
-				{
-					"card": "Hydra Mercenary"
-				},			
-				{
-					"card": "Assault #01187"
-				},
+				"Hydra Mercenary",			
+				"Assault #01187",
 
 			],
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Regular"
-				}
+				"Hydra Regular"
 			],
 			"schemes": [
 				{
@@ -106,26 +82,18 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Hulk"
-				}
+				"Hulk"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Espionage"
-				}
+				"Espionage"
 			],
 			"enemies1": [],
 			"allies1": [],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
+				"Mockingbird",
 			]
 		}
 	}

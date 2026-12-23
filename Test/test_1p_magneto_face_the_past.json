@@ -188,14 +188,10 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Face the past"
-				}
+				"Face the past"
 			],
 			"allies1": [
-				{
-					"card": "Cyclops #49015"
-				}
+				"Cyclops #49015"
 			],
 			"others": [
 				{
@@ -373,9 +369,7 @@
 					"card": "Superhero Resistance - 1A #56172a",
 					"owner_hero_id": 0
 				},
-				{
-					"card": "Face the Past"
-				}
+				"Face the Past"
 			],
 			"deck1": [
 				{
@@ -421,9 +415,7 @@
 				}
 			],
 			"allies1": [
-				{
-					"card": "Cyclops #49015"
-				}
+				"Cyclops #49015"
 			],
 			"enemies1": [
 				{

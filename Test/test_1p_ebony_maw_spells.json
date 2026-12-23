@@ -11,15 +11,9 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},			
-				{
-					"card": "RubbleStorm"
-				}				
+				"Hydra Soldier",
+				"Hydra Mercenary",			
+				"RubbleStorm"				
 			],
 			"schemes": [
 				{
@@ -34,20 +28,14 @@
 				}
 			],
 			"identity1": [
-				{
-					"card": "Captain America"
-				}
+				"Captain America"
 			],
 			"deck1": [
-				{
-					"card": "the Power of Aggression"
-				},
+				"the Power of Aggression",
 				
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				}	
+				"Mockingbird"	
 			],
 			"enemies1": [
 				{
@@ -75,9 +63,7 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},						
+				"Hydra Soldier",						
 			],
 			"schemes": [
 				{
@@ -92,20 +78,14 @@
 				}
 			],
 			"identity1": [
-				{
-					"card": "Captain America"
-				}
+				"Captain America"
 			],
 			"deck1": [
-				{
-					"card": "the Power of Aggression"
-				},
+				"the Power of Aggression",
 				
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				}	
+				"Mockingbird"	
 			],
 			"enemies1": [
 				{
@@ -116,9 +96,7 @@
 					"card": "RubbleStorm",
 					"tokens": {"invocation": 3}
 				},
-				{
-					"card": "Hydra Mercenary"
-				},					
+				"Hydra Mercenary",					
 			]
 		}
 	}

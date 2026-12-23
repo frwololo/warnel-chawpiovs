@@ -20,28 +20,16 @@
 		],
 		"board": {
 			"set_aside": [
-				{
-					"card": "Iron Man"
-				}
+				"Iron Man"
 			],
 			"deck_villain": [
-				{
-					"card": "Shocker"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Assault"
-				},
-				{
-					"card": "Advance"
-				}
+				"Shocker",
+				"Hydra Mercenary",
+				"Assault",
+				"Advance"
 			],
 			"villain": [
-				{
-					"card": "01113"
-				}
+				"01113"
 			],
 			"schemes": [
 				{
@@ -52,20 +40,12 @@
 				}
 			],
 			"discard1": [
-				{
-					"card": "Rocket Boots"
-				},
-				{
-					"card": "Powered Gauntlets"
-				}
+				"Rocket Boots",
+				"Powered Gauntlets"
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "The Power of Aggression"
-				}
+				"Mockingbird",
+				"The Power of Aggression"
 			],
 			"identity1": [
 				{
@@ -103,25 +83,15 @@
 		],
 		"board": {
 			"set_aside": [
-				{
-					"card": "Iron Man"
-				}
+				"Iron Man"
 			],
 			"deck_villain": [
-				{
-					"card": "Shocker"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Assault"
-				}
+				"Shocker",
+				"Hydra Mercenary",
+				"Assault"
 			],
 			"villain": [
-				{
-					"card": "01113"
-				}
+				"01113"
 			],
 			"schemes": [
 				{
@@ -132,30 +102,18 @@
 				}
 			],
 			"encounters_facedown1": [
-				{
-					"card": "Advance"
-				}
+				"Advance"
 			],
 			"deck1": [
-				{
-					"card": "Rocket Boots"
-				},
-				{
-					"card": "The Power of Aggression"
-				},
-				{
-					"card": "Powered Gauntlets"
-				}
+				"Rocket Boots",
+				"The Power of Aggression",
+				"Powered Gauntlets"
 			],
 			"identity1": [
-				{
-					"card": "Tony Stark"
-				}
+				"Tony Stark"
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			]
 		}
 	}

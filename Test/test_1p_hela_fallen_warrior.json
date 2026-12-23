@@ -11,22 +11,14 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},	
-				{
-					"card": "Fallen Warrior"
-				},					
+				"Hydra Soldier",	
+				"Fallen Warrior",					
 			],
 			"set_aside": [
-				{
-					"card": "Nidhogg",				
-				},				
+				"Nidhogg",				
 			],
 			"villain": [
-				{
-					"card": "Hela - A1"
-				}
+				"Hela - A1"
 			],
 			"others": [
 				{
@@ -36,35 +28,21 @@
 				}
 			],
 			"schemes": [
-				{
-					"card": "Odin's Torment"
-				},
+				"Odin's Torment",
 				{
 					"card": "Gjallerbru",
 					"tokens": {"threat": 1}		
 				},							
 			],
 			"victory_display": [
-				{
-					"card": "Garm"
-				},
-				{
-					"card": "Gnipahellir",
-				},
-				{
-					"card": "Skurge",				
-				},				
+				"Garm",
+				"Gnipahellir",
+				"Skurge",				
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Pip the Troll"
-				},	
-				{
-					"card": "Genius"
-				},				
+				"Mockingbird",
+				"Pip the Troll",	
+				"Genius",				
 			],
 			"identity1": [
 				{
@@ -73,9 +51,7 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Strength"
-				},			
+				"Strength",			
 			]
 		}
 	},
@@ -98,19 +74,13 @@
 			"discard_villain": [
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},						
+				"Hydra Soldier",						
 			],
 			"set_aside": [
-				{
-					"card": "Nidhogg",				
-				},				
+				"Nidhogg",				
 			],
 			"villain": [
-				{
-					"card": "Hela - A1"
-				}
+				"Hela - A1"
 			],
 			"others": [
 				{
@@ -124,39 +94,25 @@
 				},					
 			],
 			"schemes": [
-				{
-					"card": "Odin's Torment"
-				},
+				"Odin's Torment",
 				{
 					"card": "Gjallerbru",
 					"tokens": {"threat": 1}		
 				},							
 			],
 			"victory_display": [
-				{
-					"card": "Garm"
-				},
-				{
-					"card": "Gnipahellir",
-				},
-				{
-					"card": "Skurge",				
-				},				
+				"Garm",
+				"Gnipahellir",
+				"Skurge",				
 			],
 			"discard1": [
-				{
-					"card": "Genius"
-				},	
+				"Genius",	
 			],
 			"enemies1": [
-				{
-					"card": "Pip the Troll"
-				}
+				"Pip the Troll"
 			],			
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"identity1": [
 				{
@@ -165,9 +121,7 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Strength"
-				},			
+				"Strength",			
 			]
 		}
 	}

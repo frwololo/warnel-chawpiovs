@@ -14,20 +14,12 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary",
+				"Hydra Mercenary",
+				"Hydra Mercenary"
 			],
 			"schemes": [
 				{
@@ -38,12 +30,8 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				}
+				"Energy",
+				"Energy"
 			],
 			"identity1": [
 				{
@@ -55,9 +43,7 @@
 			],
 			"enemies1": [],
 			"allies1": [
-				{
-					"card": "Tempus #45042"
-				}
+				"Tempus #45042"
 			],
 			"hand1": []
 		}
@@ -85,9 +71,7 @@
 				}
 			],
 			"discard1": [
-				{
-					"card": "Tempus #45042"
-				}
+				"Tempus #45042"
 			]
 		}
 	}

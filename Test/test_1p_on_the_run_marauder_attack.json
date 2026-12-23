@@ -23,15 +23,9 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Back in Action"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Regular",
+				"Back in Action",
+				"Hydra Mercenary"
 			],
 			"others": [
 				{
@@ -49,29 +43,19 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Domino"
-				}
+				"Domino"
 			],
 			"upgrade_support1": [],
 			"enemies1": [
-				{
-					"card": "Riptide #40099"
-				}
+				"Riptide #40099"
 			],
 			"allies1": [],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Strength"
-				}
+				"Mockingbird",
+				"Strength"
 			]
 		}
 	},
@@ -101,17 +85,11 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Arclight - A",
-				}
+				"Arclight - A"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Back in Action"
-				}
+				"Hydra Regular",
+				"Back in Action"
 			],
 			"others": [
 				{
@@ -129,9 +107,7 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
 				{
@@ -143,21 +119,13 @@
 			],
 			"upgrade_support1": [],
 			"enemies1": [
-				{
-					"card": "Riptide #40099"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Riptide #40099",
+				"Hydra Mercenary"
 			],
 			"allies1": [],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Strength"
-				}
+				"Mockingbird",
+				"Strength"
 			]
 		}
 	}

@@ -11,26 +11,14 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Armored Guard"
-				},
-				{
-					"card": "Swarm Attack"
-				}
+				"Hydra Soldier",
+				"Hydra Mercenary",
+				"Advance",
+				"Armored Guard",
+				"Swarm Attack"
 			],
 			"villain": [
-				{
-					"card": "01134"
-				}
+				"01134"
 			],
 			"schemes": [
 				{
@@ -41,23 +29,13 @@
 				}
 			],
 			"identity1": [
-				{
-					"card": "She-Hulk"
-				}
+				"She-Hulk"
 			],
 			"deck1": [
-				{
-					"card": "the Power of Aggression"
-				},
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Nick Fury"
-				},
-				{
-					"card": "Strength"
-				}
+				"the Power of Aggression",
+				"Mockingbird",
+				"Nick Fury",
+				"Strength"
 			],
 			"enemies1": [
 				{
@@ -75,14 +53,10 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "01056"
-				}
+				"01056"
 			],
 			"villain_misc": [
-				{
-					"card": "Ultron Drones"
-				}
+				"Ultron Drones"
 			]
 		}
 	},
@@ -108,28 +82,16 @@
 		],
 		"board": {
 			"discard_villain": [
-				{
-					"card": "Swarm Attack"
-				}
+				"Swarm Attack"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Armored Guard"
-				}
+				"Hydra Soldier",
+				"Hydra Mercenary",
+				"Advance",
+				"Armored Guard"
 			],
 			"villain": [
-				{
-					"card": "01134"
-				}
+				"01134"
 			],
 			"schemes": [
 				{
@@ -148,18 +110,10 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "the Power of Aggression"
-				},
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Nick Fury"
-				},
-				{
-					"card": "Strength"
-				}
+				"the Power of Aggression",
+				"Mockingbird",
+				"Nick Fury",
+				"Strength"
 			],
 			"enemies1": [
 				{
@@ -177,14 +131,10 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "01056"
-				}
+				"01056"
 			],
 			"villain_misc": [
-				{
-					"card": "Ultron Drones"
-				}
+				"Ultron Drones"
 			]
 		}
 	}

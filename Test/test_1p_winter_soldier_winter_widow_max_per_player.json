@@ -16,64 +16,38 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Advance",
+				"Hydra Mercenary"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Winter Soldier"
-				}
+				"Winter Soldier"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Aggressive Stance"
-				}
+				"Aggressive Stance"
 			],
 			"enemies1": [
-				{
-					"card": "Armored Guard"
-				},
-				{
-					"card": "Weapons Runner"
-				}
+				"Armored Guard",
+				"Weapons Runner"
 			],
 			"discard1": [
-				{
-					"card": "Aggressive Stance"
-				}
+				"Aggressive Stance"
 			],
 			"others": [],
 			"allies1": [
-				{
-					"card": "Black Widow #54003"
-				}
+				"Black Widow #54003"
 			],
 			"hand1": [
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Winter, Widow, Soldier, Spy"
-				}
+				"Strength",
+				"Winter, Widow, Soldier, Spy"
 			]
 		}
 	},
@@ -98,63 +72,37 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Advance",
+				"Hydra Mercenary"
 			],
 			"discard_villain": [
-				{
-					"card": "Armored Guard"
-				}
+				"Armored Guard"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Winter Soldier"
-				}
+				"Winter Soldier"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Aggressive Stance"
-				}
+				"Aggressive Stance"
 			],
 			"enemies1": [
-				{
-					"card": "Weapons Runner"
-				}
+				"Weapons Runner"
 			],
 			"allies1": [
-				{
-					"card": "Black Widow #54003"
-				}
+				"Black Widow #54003"
 			],
 			"discard1": [
-				{
-					"card": "Aggressive Stance"
-				},			
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Winter, Widow, Soldier, Spy"
-				}
+				"Aggressive Stance",			
+				"Strength",
+				"Winter, Widow, Soldier, Spy"
 			]
 		}
 	}

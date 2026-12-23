@@ -16,9 +16,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"schemes": [
 				{
@@ -29,18 +27,10 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Advance #01186"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Assault #01187"
-				},
-				{
-					"card": "Vulture #01167"
-				}
+				"Advance #01186",
+				"Hydra Mercenary",
+				"Assault #01187",
+				"Vulture #01167"
 			],
 			"deck1": [
 				{
@@ -125,18 +115,12 @@
 				}
 			],
 			"discard_villain": [
-				{
-					"card": "Assault #01187"
-				},			
-				{
-					"card": "Hydra Mercenary"
-				},
+				"Assault #01187",			
+				"Hydra Mercenary",
 
 			],
 			"deck_villain": [
-				{
-					"card": "Advance #01186"
-				}
+				"Advance #01186"
 			],
 			"enemies1": [
 				{
@@ -157,15 +141,9 @@
 			],
 			"upgrade_support1": [],
 			"discard1": [
-				{
-					"card": "For Justice!"
-				},
-				{
-					"card": "Infiltration #51015"
-				},
-				{
-					"card": "Target Spotter #51038"
-				}
+				"For Justice!",
+				"Infiltration #51015",
+				"Target Spotter #51038"
 			]
 		}
 	}

@@ -11,28 +11,16 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Red Skull - 1"
-				}
+				"Red Skull - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "advance"
-				},
-				{
-					"card": "hydra soldier"
-				},
-				{
-					"card": "hydra mercenary"
-				},
-				{
-					"card": "Bitter Rival"
-				}
+				"advance",
+				"hydra soldier",
+				"hydra mercenary",
+				"Bitter Rival"
 			],
 			"schemes": [
-				{
-					"card": "The Rise of Red Skull"
-				},
+				"The Rise of Red Skull",
 				{
 					"card": "Mass Chaos",
 					"tokens": {
@@ -47,40 +35,24 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Hawkeye - Clint Barton"
-				},
-				{
-					"card": "Make the call"
-				},
-				{
-					"card": "Lead from the front"
-				},
-				{
-					"card": "The Triskelion"
-				},
-				{
-					"card": "Maria Hill"
-				}
+				"Hawkeye - Clint Barton",
+				"Make the call",
+				"Lead from the front",
+				"The Triskelion",
+				"Maria Hill"
 			],
 			"identity1": [
-				{
-					"card": "Black Panther #01040a"
-				}
+				"Black Panther #01040a"
 			],
 			"allies1": [
-				{
-					"card": "Shuri #01041"
-				},
+				"Shuri #01041",
 				{
 					"card": "Jessica Jones",
 					"exhausted": true
 				}
 			],
 			"hand1": [
-				{
-					"card": "Nick Fury #01084"
-				}
+				"Nick Fury #01084"
 			]
 		}
 	},
@@ -109,71 +81,41 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Red Skull - 1"
-				}
+				"Red Skull - 1"
 			],
 			"discard_villain": [
-				{
-					"card": "Twisted reality"
-				}
+				"Twisted reality"
 			],
 			"deck_villain": [
-				{
-					"card": "advance"
-				},
-				{
-					"card": "hydra soldier"
-				},
-				{
-					"card": "hydra mercenary"
-				}
+				"advance",
+				"hydra soldier",
+				"hydra mercenary"
 			],
 			"schemes": [
-				{
-					"card": "The Rise of Red Skull"
-				}
+				"The Rise of Red Skull"
 			],
 			"encounters_facedown1": [
-				{
-					"card": "Bitter Rival"
-				}
+				"Bitter Rival"
 			],
 			"deck1": [
-				{
-					"card": "Hawkeye - Clint Barton"
-				},
-				{
-					"card": "Make the call"
-				},
-				{
-					"card": "Lead from the front"
-				},
-				{
-					"card": "The Triskelion"
-				},
-				{
-					"card": "Maria Hill"
-				}
+				"Hawkeye - Clint Barton",
+				"Make the call",
+				"Lead from the front",
+				"The Triskelion",
+				"Maria Hill"
 			],
 			"identity1": [
-				{
-					"card": "Black Panther #01040a"
-				}
+				"Black Panther #01040a"
 			],
 			"allies1": [
-				{
-					"card": "Shuri #01041"
-				},
+				"Shuri #01041",
 				{
 					"card": "Jessica Jones",
 					"exhausted": true
 				}
 			],
 			"hand1": [
-				{
-					"card": "Nick Fury #01084"
-				}
+				"Nick Fury #01084"
 			]
 		}
 	}

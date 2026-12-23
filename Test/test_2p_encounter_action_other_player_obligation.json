@@ -16,9 +16,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"schemes": [
 				{
@@ -29,39 +27,25 @@
 				}
 			],
 			"identity1": [
-				{
-					"card": "Tony Stark"
-				}
+				"Tony Stark"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Zola's Algorithm"
-				}
+				"Zola's Algorithm"
 			],
 			"hand1": [
-				{
-					"card": "Stark Tower"
-				}
+				"Stark Tower"
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity2": [
-				{
-					"card": "Peter Parker"
-				}
+				"Peter Parker"
 			],
 			"hand2": [
-				{
-					"card": "Enhanced Spider-Sense"
-				}
+				"Enhanced Spider-Sense"
 			],
 			"deck2": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			]
 		}
 	},
@@ -100,9 +84,7 @@
 				}
 			],
 			"discard1": [
-				{
-					"card": "Stark Tower"
-				}
+				"Stark Tower"
 			],
 			"identity2": [
 				{
@@ -111,9 +93,7 @@
 				}
 			],
 			"hand2": [
-				{
-					"card": "Enhanced Spider-Sense"
-				}
+				"Enhanced Spider-Sense"
 			]
 		}
 	}

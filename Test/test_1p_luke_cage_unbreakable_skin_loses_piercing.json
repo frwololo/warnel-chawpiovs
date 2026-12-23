@@ -18,25 +18,15 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance #01186"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Advance #01186"
-				}
+				"Advance #01186",
+				"Hydra Mercenary",
+				"Advance #01186"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"identity1": [
 				{
@@ -47,29 +37,15 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				}
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy"
 			],
 			"enemies1": [
-				{
-					"card": "Proxima Midnight #21126"
-				}
+				"Proxima Midnight #21126"
 			]
 		}
 	},
@@ -104,19 +80,13 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance #01186"
-				}
+				"Advance #01186"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"identity1": [
 				{
@@ -128,39 +98,21 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"enemies1": [
-				{
-					"card": "Proxima Midnight #21126"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Proxima Midnight #21126",
+				"Hydra Mercenary"
 			],
 			"hand1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				}
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy"
 			],
 			"discard_villain": [
-				{
-					"card": "Advance #01186"
-				}
+				"Advance #01186"
 			]
 		}
 	}

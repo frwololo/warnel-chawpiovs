@@ -11,24 +11,12 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Pacification"
-				},
-				{
-					"card": "Universal Church of Truth"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Channeling Trance"
-				},
-				{
-					"card": "Cosmic Inquisition"
-				}
+				"Hydra Soldier",
+				"Pacification",
+				"Universal Church of Truth",
+				"Hydra Mercenary",
+				"Channeling Trance",
+				"Cosmic Inquisition"
 			],
 			"schemes": [
 				{
@@ -53,23 +41,13 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Zone of Silence"
-				},
-				{
-					"card": "Audacity"
-				},
-				{
-					"card": "Magic Attack"
-				}
+				"Zone of Silence",
+				"Audacity",
+				"Magic Attack"
 			],
 			"hand1": [
-				{
-					"card": "Cosmic Awareness"
-				},
-				{
-					"card": "Strength"
-				}
+				"Cosmic Awareness",
+				"Strength"
 			],
 			"enemies1": [
 				{
@@ -104,23 +82,13 @@
 		],
 		"board": {
 			"discard_villain": [
-				{
-					"card": "Cosmic Inquisition"
-				}
+				"Cosmic Inquisition"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Pacification"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Channeling Trance"
-				}
+				"Hydra Soldier",
+				"Pacification",
+				"Hydra Mercenary",
+				"Channeling Trance"
 			],
 			"schemes": [
 				{
@@ -129,9 +97,7 @@
 						"threat": 5
 					}
 				},
-				{
-					"card": "Universal Church of Truth"
-				}
+				"Universal Church of Truth"
 			],
 			"villain": [
 				{
@@ -148,23 +114,13 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Zone of Silence"
-				},
-				{
-					"card": "Audacity"
-				},
-				{
-					"card": "Magic Attack"
-				}
+				"Zone of Silence",
+				"Audacity",
+				"Magic Attack"
 			],
 			"hand1": [
-				{
-					"card": "Cosmic Awareness"
-				},
-				{
-					"card": "Strength"
-				}
+				"Cosmic Awareness",
+				"Strength"
 			],
 			"enemies1": [
 				{

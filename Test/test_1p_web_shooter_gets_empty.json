@@ -11,24 +11,16 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"upgrade_support1":[
 				{
@@ -37,12 +29,8 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Strength"
-				},				
+				"Mockingbird",
+				"Strength",				
 			]
 		}
 	},
@@ -68,37 +56,23 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"discard1":[
-				{
-					"card": "Strength"
-				},				
-				{
-					"card" : "Web-Shooter",
-				},			
+				"Strength",				
+				"Web-Shooter",			
 			],			
 			"allies1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			]
 		}
 	}

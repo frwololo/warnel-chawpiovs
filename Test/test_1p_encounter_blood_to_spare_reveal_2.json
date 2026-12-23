@@ -11,56 +11,32 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"discard_villain": [
-				{
-					"card": "Supergiant"
-				}
+				"Supergiant"
 			],
 			"deck_villain": [
-				{
-					"card": "Black Dwarf"
-				},
-				{
-					"card": "advance"
-				},
-				{
-					"card": "stampede"
-				},
-				{
-					"card": "Blood To Spare"
-				}
+				"Black Dwarf",
+				"advance",
+				"stampede",
+				"Blood To Spare"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"enemies1": [
-				{
-					"card": "hydra mercenary"
-				}
+				"hydra mercenary"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "01002"
-				}
+				"Mockingbird",
+				"01002"
 			]
 		}
 	},
@@ -86,43 +62,25 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"discard_villain": [
-				{
-					"card": "Supergiant"
-				},
-				{
-					"card": "Blood To Spare"
-				}
+				"Supergiant",
+				"Blood To Spare"
 			],
 			"deck_villain": [
-				{
-					"card": "Black Dwarf"
-				},
-				{
-					"card": "advance"
-				},
-				{
-					"card": "stampede"
-				},
+				"Black Dwarf",
+				"advance",
+				"stampede",
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"enemies1": [
-				{
-					"card": "hydra mercenary"
-				}
+				"hydra mercenary"
 			],
 			"identity1": [
 				{
@@ -133,12 +91,8 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "01002"
-				}
+				"Mockingbird",
+				"01002"
 			]
 		}
 	}

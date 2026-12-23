@@ -15,31 +15,17 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Assault"
-				},
-				{
-					"card": "Caught Off guard"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Advance"
-				}
+				"Hydra Soldier",
+				"Assault",
+				"Caught Off guard",
+				"Hydra Mercenary",
+				"Advance"
 			],
 			"villain": [
-				{
-					"card": "Sandman - 1"
-				}
+				"Sandman - 1"
 			],
 			"schemes": [
-				{
-					"card": "Hapless Pedestrians"
-				}
+				"Hapless Pedestrians"
 			],
 			"villain_misc": [
 				{
@@ -50,9 +36,7 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"identity1": [
 				{
@@ -64,29 +48,15 @@
 				}
 			],
 			"upgrade_support1": [
-				{
-					"card": "George Stacy"
-				}
+				"George Stacy"
 			],
 			"hand1": [
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "What Doesn't Kill me"
-				},
-				{
-					"card": "Young Love"
-				},
-				{
-					"card": "Ticket to the Multiverse"
-				},
-				{
-					"card": "Phantom Flip"
-				},
-				{
-					"card": "Ghost Kick"
-				}
+				"Strength",
+				"What Doesn't Kill me",
+				"Young Love",
+				"Ticket to the Multiverse",
+				"Phantom Flip",
+				"Ghost Kick"
 			]
 		}
 	},
@@ -147,30 +117,18 @@
 		],
 		"board": {
 			"discard_villain": [
-				{
-					"card": "Advance"
-				}
+				"Advance"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Assault"
-				},
-				{
-					"card": "Caught Off guard"
-				}
+				"Hydra Soldier",
+				"Assault",
+				"Caught Off guard"
 			],
 			"villain": [
-				{
-					"card": "Sandman - 1"
-				}
+				"Sandman - 1"
 			],
 			"schemes": [
-				{
-					"card": "Hapless Pedestrians"
-				}
+				"Hapless Pedestrians"
 			],
 			"villain_misc": [
 				{
@@ -181,9 +139,7 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"identity1": [
 				{
@@ -194,36 +150,20 @@
 				}
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary"
 			],
 			"upgrade_support1": [
-				{
-					"card": "George Stacy"
-				}
+				"George Stacy"
 			],
 			"discard1": [
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "What Doesn't Kill me"
-				}
+				"Strength",
+				"What Doesn't Kill me"
 			],
 			"hand1": [
-				{
-					"card": "Young Love"
-				},
-				{
-					"card": "Ticket to the Multiverse"
-				},
-				{
-					"card": "Phantom Flip"
-				},
-				{
-					"card": "Ghost Kick"
-				}
+				"Young Love",
+				"Ticket to the Multiverse",
+				"Phantom Flip",
+				"Ghost Kick"
 			]
 		}
 	}

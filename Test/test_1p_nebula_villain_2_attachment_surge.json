@@ -21,51 +21,31 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Cutthroat Ambition #16094"
-				}				
+				"Advance",
+				"Hydra Mercenary",
+				"Cutthroat Ambition #16094"				
 			],
 			"schemes": [
-				{
-					"card": "The Art of Evasion - 1A #16091a"
-				}
+				"The Art of Evasion - 1A #16091a"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Combat Training"
-				}
+				"Combat Training"
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Regular"
-				}
+				"Hydra Regular"
 			],
 			"allies1": [
 
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Strength"
-				},
+				"Mockingbird",
+				"Strength",
 			]
 		}
 	},
@@ -86,20 +66,14 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Nebula - 2",
-				}
+				"Nebula - 2"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
+				"Advance",
 			
 			],
 			"schemes": [
-				{
-					"card": "The Art of Evasion - 1A #16091a"
-				}
+				"The Art of Evasion - 1A #16091a"
 			],
 			"others": [
 							{
@@ -108,38 +82,24 @@
 				}	
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Combat Training"
-				}
+				"Combat Training"
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},				
+				"Hydra Regular",
+				"Hydra Mercenary",				
 			],
 			"allies1": [
 
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Strength"
-				},
+				"Mockingbird",
+				"Strength",
 			]
 		}
 	}

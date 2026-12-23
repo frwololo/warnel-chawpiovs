@@ -11,9 +11,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"schemes": [
 				{
@@ -22,24 +20,16 @@
 				}				
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"enemies1": [
-				{
-					"card": "Shocker"
-				}
+				"Shocker"
 			],
 			"allies1": [
-				{
-					"card": "Daredevil #01058"
-				}				
+				"Daredevil #01058"				
 				
 			]
 		}
@@ -77,9 +67,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"schemes": [
 				{
@@ -88,14 +76,10 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"enemies1": [
 				{
@@ -104,9 +88,7 @@
 				}
 			],
 			"allies1": [
-				{
-					"card": "Daredevil #01058"
-				}
+				"Daredevil #01058"
 			]
 		}
 	}

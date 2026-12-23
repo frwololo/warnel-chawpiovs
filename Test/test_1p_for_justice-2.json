@@ -11,9 +11,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"schemes": [
 				{
@@ -22,25 +20,15 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"hand1": [		
-				{
-					"card": "For Justice!"
-				},
-				{
-					"card": "Interrogation Room"
-				},	
-				{
-					"card": "Jessica Jones"
-				},	
+				"For Justice!",
+				"Interrogation Room",	
+				"Jessica Jones",	
 			]
 		}
 	},
@@ -65,9 +53,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"schemes": [
 				{
@@ -76,25 +62,15 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"discard1": [
-				{
-					"card": "Jessica Jones"
-				},				
-				{
-					"card": "Interrogation Room"
-				},		
-				{
-					"card": "For Justice!"
-				},					
+				"Jessica Jones",				
+				"Interrogation Room",		
+				"For Justice!",					
 			]
 		}
 	}

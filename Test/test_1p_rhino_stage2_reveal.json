@@ -17,32 +17,20 @@
 				}
 			],
 			"deck_villain" : [
-				{
-					"card": "Breakin' & Takin'",
-				}		
+				"Breakin' & Takin'"		
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "01002"
-				}
+				"Mockingbird",
+				"01002"
 			]
 		}
 	},
@@ -76,36 +64,24 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 2"
-				}
+				"Rhino - 2"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				},
+				"01097b",
 				{
 					"card": "Breakin' & Takin'",
 					"tokens": {"threat" : 3}
 				}				
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "01002"
-				}
+				"Mockingbird",
+				"01002"
 			]
 		}
 	}

@@ -23,32 +23,22 @@
 		],
 		"board": {
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "She-Hulk"
-				}
+				"She-Hulk"
 			],
 			"upgrade_support1": [],
 			"enemies1": [],
 			"allies1": [],
 			"hand1": [
-				{
-					"card": "Strength"
-				}
+				"Strength"
 			],
 			"villain": [
-				{
-					"card": "Juggernaut - 1"
-				}
+				"Juggernaut - 1"
 			],
 			"schemes": [
-				{
-					"card": "The Unstoppable Juggernaut - 1B"
-				},
+				"The Unstoppable Juggernaut - 1B",
 				{
 					"card": "Assemble the Team #40190a",
 					"owner_hero_id": 1,
@@ -58,15 +48,9 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Advance"
-				}
+				"Hydra Regular",
+				"Hydra Mercenary",
+				"Advance"
 			]
 		}
 	},
@@ -99,9 +83,7 @@
 		],
 		"board": {
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
 				{
@@ -113,30 +95,18 @@
 			"enemies1": [],
 			"allies1": [],
 			"hand1": [
-				{
-					"card": "Strength"
-				}
+				"Strength"
 			],
 			"villain": [
-				{
-					"card": "Juggernaut - 1"
-				}
+				"Juggernaut - 1"
 			],
 			"schemes": [
-				{
-					"card": "The Unstoppable Juggernaut - 1B"
-				}
+				"The Unstoppable Juggernaut - 1B"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Advance"
-				}
+				"Hydra Regular",
+				"Hydra Mercenary",
+				"Advance"
 			],
 			"villain_misc": [
 				{

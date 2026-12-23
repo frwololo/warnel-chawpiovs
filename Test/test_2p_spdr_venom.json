@@ -142,24 +142,16 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Rocket Boots #01039"
-				}
+				"Rocket Boots #01039"
 			],
 			"identity1": [
-				{
-					"card": "Iron Man"
-				}
+				"Iron Man"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Mark V Helmet #01037"
-				}
+				"Mark V Helmet #01037"
 			],
 			"hand1": [
-				{
-					"card": "Powered Gauntlets"
-				}
+				"Powered Gauntlets"
 			]
 		}
 	},
@@ -356,24 +348,16 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Rocket Boots #01039"
-				}
+				"Rocket Boots #01039"
 			],
 			"identity1": [
-				{
-					"card": "Iron Man"
-				}
+				"Iron Man"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Mark V Helmet #01037"
-				}
+				"Mark V Helmet #01037"
 			],
 			"hand1": [
-				{
-					"card": "Powered Gauntlets"
-				}
+				"Powered Gauntlets"
 			]
 		}
 	}

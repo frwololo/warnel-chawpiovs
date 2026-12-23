@@ -34,31 +34,17 @@
 				}
 			],
 			"set_aside": [
-				{
-					"card": "The Hood #56024"
-				},
-				{
-					"card": "Criminal Underworld #56025"
-				},
-				{
-					"card": "The Hood's Mantle #56026"
-				},
-				{
-					"card": "Madame Masque #56027"
-				},
+				"The Hood #56024",
+				"Criminal Underworld #56025",
+				"The Hood's Mantle #56026",
+				"Madame Masque #56027",
 				{
 					"card": "Jigsaw #56028",
 					"owner_hero_id": 0
 				},
-				{
-					"card": "Iron Man - 2 #56060"
-				},
-				{
-					"card": "Pro-Registration Tactics - 2A #56064a"
-				},
-				{
-					"card": "Negative Zone Prison - 2B #56064b"
-				}
+				"Iron Man - 2 #56060",
+				"Pro-Registration Tactics - 2A #56064a",
+				"Negative Zone Prison - 2B #56064b"
 			],
 			"removed_from_game": [
 				{
@@ -78,9 +64,7 @@
 			],
 			"discard1": [],
 			"identity1": [
-				{
-					"card": "Tigra #56001a"
-				}
+				"Tigra #56001a"
 			],
 			"upgrade_support1": [],
 			"others": [
@@ -91,18 +75,10 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Mighty Avengers #56076"
-				},
-				{
-					"card": "In Too Deep"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Mighty Avengers #56076",
+				"In Too Deep",
+				"Hydra Mercenary",
+				"Hydra Mercenary"
 			],
 			"enemies1": [],
 			"allies1": [],
@@ -161,31 +137,17 @@
 				}
 			],
 			"set_aside": [
-				{
-					"card": "The Hood #56024"
-				},
-				{
-					"card": "Criminal Underworld #56025"
-				},
-				{
-					"card": "The Hood's Mantle #56026"
-				},
-				{
-					"card": "Madame Masque #56027"
-				},
+				"The Hood #56024",
+				"Criminal Underworld #56025",
+				"The Hood's Mantle #56026",
+				"Madame Masque #56027",
 				{
 					"card": "Jigsaw #56028",
 					"owner_hero_id": 0
 				},
-				{
-					"card": "Iron Man - 2 #56060"
-				},
-				{
-					"card": "Pro-Registration Tactics - 2A #56064a"
-				},
-				{
-					"card": "Negative Zone Prison - 2B #56064b"
-				}
+				"Iron Man - 2 #56060",
+				"Pro-Registration Tactics - 2A #56064a",
+				"Negative Zone Prison - 2B #56064b"
 			],
 			"removed_from_game": [
 				{
@@ -205,9 +167,7 @@
 			],
 			"discard1": [],
 			"identity1": [
-				{
-					"card": "Tigra #56001a"
-				}
+				"Tigra #56001a"
 			],
 			"upgrade_support1": [],
 			"others": [
@@ -218,18 +178,10 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Mighty Avengers #56076"
-				},
-				{
-					"card": "In Too Deep"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Mighty Avengers #56076",
+				"In Too Deep",
+				"Hydra Mercenary",
+				"Hydra Mercenary"
 			],
 			"enemies1": [],
 			"allies1": [],

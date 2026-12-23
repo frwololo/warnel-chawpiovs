@@ -11,9 +11,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"schemes": [
 				{
@@ -24,30 +22,18 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "47001a"
-				}
+				"47001a"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Jubilee's Coat"
-				}
+				"Jubilee's Coat"
 			],
 			"hand1": [
-				{
-					"card": "Flash of Light #47008a"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Genius"
-				}
+				"Flash of Light #47008a",
+				"Energy",
+				"Genius"
 			]
 		}
 	},
@@ -108,14 +94,10 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "47001a"
-				}
+				"47001a"
 			],
 			"upgrade_support1": [
 				{
@@ -124,15 +106,9 @@
 				}
 			],
 			"discard1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Genius"
-				},
-				{
-					"card": "Flash of Light #47008a"
-				}
+				"Energy",
+				"Genius",
+				"Flash of Light #47008a"
 			],
 			"hand1": []
 		}

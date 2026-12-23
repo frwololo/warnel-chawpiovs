@@ -11,39 +11,25 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"schemes": [
-				{
-					"card": "01097b",
-				},
+				"01097b",
 				{
 					"card": "Crowd Control",
 					"tokens": {"threat" : 3}
 				}				
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Jessica Jones"
-				}				
+				"Mockingbird",
+				"Strength",
+				"Jessica Jones"				
 				
 			]
 		}
@@ -77,42 +63,28 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				},
+				"01097b",
 				{
 					"card": "Crowd Control",
 					"tokens": {"threat" : 1}
 				}
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"discard1":[
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Mockingbird"
-				},
+				"Strength",
+				"Mockingbird",
 
 			],			
 			"allies1": [
-				{
-					"card": "Jessica Jones"
-				}
+				"Jessica Jones"
 			]
 		}
 	}

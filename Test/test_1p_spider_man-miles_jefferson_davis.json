@@ -23,9 +23,7 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Symbiotic Thrall"
-				}
+				"Symbiotic Thrall"
 			],
 			"schemes": [
 				{
@@ -35,15 +33,9 @@
 						"glider": 1
 					}
 				},
-				{
-					"card": "Midtown Manhattan - C"
-				},
-				{
-					"card": "Upper Manhattan - D"
-				},
-				{
-					"card": "Festering Mass"
-				}
+				"Midtown Manhattan - C",
+				"Upper Manhattan - D",
+				"Festering Mass"
 			],
 			"enemies1": [
 				{
@@ -54,14 +46,10 @@
 				}
 			],
 			"upgrade_support1": [
-				{
-					"card": "Jefferson Davis"
-				}
+				"Jefferson Davis"
 			],
 			"identity1": [
-				{
-					"card": "Miles Morales"
-				}
+				"Miles Morales"
 			]
 		}
 	},
@@ -90,9 +78,7 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Symbiotic Thrall"
-				}
+				"Symbiotic Thrall"
 			],
 			"schemes": [
 				{
@@ -102,15 +88,9 @@
 						"glider": 1
 					}
 				},
-				{
-					"card": "Midtown Manhattan - C"
-				},
-				{
-					"card": "Upper Manhattan - D"
-				},
-				{
-					"card": "Festering Mass"
-				}
+				"Midtown Manhattan - C",
+				"Upper Manhattan - D",
+				"Festering Mass"
 			],
 			"enemies1": [
 				{
@@ -121,14 +101,10 @@
 				}
 			],
 			"upgrade_support1": [
-				{
-					"card": "Jefferson Davis"
-				}
+				"Jefferson Davis"
 			],
 			"identity1": [
-				{
-					"card": "Miles Morales"
-				}
+				"Miles Morales"
 			]
 		}
 	}

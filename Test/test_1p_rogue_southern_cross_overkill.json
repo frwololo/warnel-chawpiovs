@@ -145,9 +145,7 @@
 				}
 			],
 			"enemies1": [
-				{
-					"card": "Ivan Banionis"
-				}
+				"Ivan Banionis"
 			],
 			"upgrade_support1": [
 				{
@@ -211,9 +209,7 @@
 		],
 		"board": {
 			"discard_villain": [
-				{
-					"card": "Ivan Banionis"
-				}
+				"Ivan Banionis"
 			],
 			"deck_villain": [
 				{

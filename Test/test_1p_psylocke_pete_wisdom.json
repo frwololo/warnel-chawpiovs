@@ -14,25 +14,15 @@
 		"board": {
 			"discard_villain": [],
 			"deck_villain": [
-				{
-					"card": "Plugged In #45154"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Advance #01186"
-				}
+				"Plugged In #45154",
+				"Hydra Mercenary",
+				"Advance #01186"
 			],
 			"villain": [
-				{
-					"card": "Apocalypse - 1 #45184a"
-				}
+				"Apocalypse - 1 #45184a"
 			],
 			"schemes": [
-				{
-					"card": "En Sabah Nur's Pyramid - 1B #45147b"
-				},
+				"En Sabah Nur's Pyramid - 1B #45147b",
 				{
 					"card": "Ancient Ritual #45163",
 					"tokens": {
@@ -41,14 +31,10 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Captain Britain - Brian Braddock #41012"
-				}
+				"Captain Britain - Brian Braddock #41012"
 			],
 			"identity1": [
-				{
-					"card": "Psylocke #41001a"
-				}
+				"Psylocke #41001a"
 			],
 			"allies1": [
 				{
@@ -59,12 +45,8 @@
 				}
 			],
 			"upgrade_support1": [
-				{
-					"card": "psi-knife"
-				},
-				{
-					"card": "psi-katana"
-				}
+				"psi-knife",
+				"psi-katana"
 			]
 		}
 	},
@@ -96,22 +78,14 @@
 		],
 		"board": {
 			"discard_villain": [
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Advance #01186"
-				}
+				"Hydra Mercenary",
+				"Advance #01186"
 			],
 			"deck_villain": [
-				{
-					"card": "Plugged In #45154"
-				}
+				"Plugged In #45154"
 			],
 			"villain": [
-				{
-					"card": "Apocalypse - 1 #45184a"
-				}
+				"Apocalypse - 1 #45184a"
 			],
 			"schemes": [
 				{
@@ -128,15 +102,11 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Captain Britain - Brian Braddock #41012"
-				}
+				"Captain Britain - Brian Braddock #41012"
 			],
 			"enemies1": [],
 			"identity1": [
-				{
-					"card": "Psylocke #41001a"
-				}
+				"Psylocke #41001a"
 			],
 			"allies1": [
 				{
@@ -147,12 +117,8 @@
 				}
 			],
 			"upgrade_support1": [
-				{
-					"card": "psi-knife"
-				},
-				{
-					"card": "psi-katana"
-				}
+				"psi-knife",
+				"psi-katana"
 			]
 		}
 	}

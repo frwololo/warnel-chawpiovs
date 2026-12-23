@@ -17,67 +17,33 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "The Power of Justice"
-				},
-				{
-					"card": "Backflip"
-				},
-				{
-					"card": "Vision"
-				},
-				{
-					"card": "Maria Hill"
-				},
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Hawkeye - Clint Barton"
-				},
-				{
-					"card": "Get Ready"
-				}
+				"The Power of Justice",
+				"Backflip",
+				"Vision",
+				"Maria Hill",
+				"Mockingbird",
+				"Hawkeye - Clint Barton",
+				"Get Ready"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"hand1": [
-				{
-					"card": "Make the Call"
-				},
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Energy"
-				}
+				"Make the Call",
+				"Strength",
+				"Energy"
 			],
 			"discard1": [
-				{
-					"card": "The Triskelion"
-				},
-				{
-					"card": "Jessica Jones"
-				},
-				{
-					"card": "Nick Fury #01084"
-				},
-				{
-					"card": "Black Cat"
-				}
+				"The Triskelion",
+				"Jessica Jones",
+				"Nick Fury #01084",
+				"Black Cat"
 			]
 		}
 	},
@@ -117,69 +83,35 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "The Power of Justice"
-				},
-				{
-					"card": "Backflip"
-				},
-				{
-					"card": "Vision"
-				},
-				{
-					"card": "Maria Hill"
-				}
+				"The Power of Justice",
+				"Backflip",
+				"Vision",
+				"Maria Hill"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"allies1": [
-				{
-					"card": "Nick Fury #01084"
-				}
+				"Nick Fury #01084"
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Hawkeye - Clint Barton"
-				},
-				{
-					"card": "Get Ready"
-				}
+				"Mockingbird",
+				"Hawkeye - Clint Barton",
+				"Get Ready"
 			],
 			"discard1": [
-				{
-					"card": "The Triskelion"
-				},
-				{
-					"card": "Jessica Jones"
-				},
-				{
-					"card": "Black Cat"
-				},
-				{
-					"card": "Make the Call"
-				},
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Energy"
-				}
+				"The Triskelion",
+				"Jessica Jones",
+				"Black Cat",
+				"Make the Call",
+				"Strength",
+				"Energy"
 			]
 		}
 	}

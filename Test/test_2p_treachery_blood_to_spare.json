@@ -16,32 +16,16 @@
 		],
 		"board": {
 			"discard_villain": [
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Outrider"
-				}
+				"Hydra Regular",
+				"Outrider"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Black Order Infantry"
-				},
-				{
-					"card": "Shocker"
-				},
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Blood to Spare"
-				},
-				{
-					"card": "Caught Off Guard"
-				}
+				"Advance",
+				"Black Order Infantry",
+				"Shocker",
+				"Hydra Soldier",
+				"Blood to Spare",
+				"Caught Off Guard"
 			],
 			"villain": [
 				{
@@ -66,44 +50,24 @@
 				}
 			],
 			"upgrade_support1": [
-				{
-					"card": "Jessica Drew's Apartment"
-				}
+				"Jessica Drew's Apartment"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Woman"
-				}
+				"Spider-Woman"
 			],
 			"deck1": [
-				{
-					"card": "Spider-Man - Peter Parker"
-				},
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "The Power of Aggression"
-				},
-				{
-					"card": "Heroic Intuition"
-				},
-				{
-					"card": "Press the Advantage"
-				}
+				"Spider-Man - Peter Parker",
+				"Strength",
+				"Energy",
+				"The Power of Aggression",
+				"Heroic Intuition",
+				"Press the Advantage"
 			],
 			"identity2": [
-				{
-					"card": "Ironheart"
-				}
+				"Ironheart"
 			],
 			"enemies2": [
-				{
-					"card": "Armored Guard"
-				}
+				"Armored Guard"
 			]
 		}
 	},
@@ -151,29 +115,15 @@
 		],
 		"board": {
 			"discard_villain": [
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Caught Off Guard"
-				},
-				{
-					"card": "Blood to Spare"
-				}
+				"Hydra Regular",
+				"Caught Off Guard",
+				"Blood to Spare"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Black Order Infantry"
-				},
-				{
-					"card": "Shocker"
-				},
-				{
-					"card": "Advance"
-				}
+				"Hydra Soldier",
+				"Black Order Infantry",
+				"Shocker",
+				"Advance"
 			],
 			"villain": [
 				{
@@ -198,39 +148,21 @@
 				}
 			],
 			"discard1": [
-				{
-					"card": "Jessica Drew's Apartment"
-				}
+				"Jessica Drew's Apartment"
 			],
 			"enemies1": [
-				{
-					"card": "Outrider"
-				}
+				"Outrider"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Woman"
-				}
+				"Spider-Woman"
 			],
 			"deck1": [
-				{
-					"card": "Spider-Man - Peter Parker"
-				},
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "The Power of Aggression"
-				},
-				{
-					"card": "Heroic Intuition"
-				},
-				{
-					"card": "Press the Advantage"
-				}
+				"Spider-Man - Peter Parker",
+				"Strength",
+				"Energy",
+				"The Power of Aggression",
+				"Heroic Intuition",
+				"Press the Advantage"
 			],
 			"identity2": [
 				{
@@ -241,9 +173,7 @@
 				}
 			],
 			"enemies2": [
-				{
-					"card": "Armored Guard"
-				}
+				"Armored Guard"
 			]
 		}
 	}

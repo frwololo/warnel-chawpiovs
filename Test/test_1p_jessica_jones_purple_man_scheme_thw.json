@@ -18,20 +18,12 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Advance #01186"
-				},				
+				"Hydra Mercenary",
+				"Hydra Mercenary",
+				"Advance #01186",				
 			],
 			"schemes": [
 				{
@@ -50,42 +42,22 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				}
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Alias Investigations"
-				}
+				"Alias Investigations"
 			],
 			"enemies1": [
-				{
-					"card": "Purple Man #61031"
-				}
+				"Purple Man #61031"
 			],
 			"allies1": [
-				{
-					"card": "01020"
-				}
+				"01020"
 			]
 		}
 	},
@@ -110,14 +82,10 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary"
 			],
 			"schemes": [
 				{
@@ -128,57 +96,31 @@
 				}
 			],
 			"identity1": [
-				{
-					"card": "Jessica Jones #61001b"
-				}
+				"Jessica Jones #61001b"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Alias Investigations"
-				}
+				"Alias Investigations"
 			],
 			"discard_villain": [
-				{
-					"card": "Advance #01186"
-				}
+				"Advance #01186"
 			],
 			"enemies1": [
-				{
-					"card": "Purple Man #61031"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Purple Man #61031",
+				"Hydra Mercenary"
 			],
 			"allies1": [
-				{
-					"card": "01020"
-				}
+				"01020"
 			],
 			"hand1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				}
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy"
 			]
 		}
 	}

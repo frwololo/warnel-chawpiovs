@@ -51,51 +51,25 @@
 				}			
 			],
 			"deck_villain": [
-				{
-					"card": "Friends and Family"
-				},
-				{
-					"card": "Caught Off guard"
-				},
-				{
-					"card": "Loose Ends"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Sandman"
-				},
-				{
-					"card": "Guard the Bell Tower"
-				}
+				"Friends and Family",
+				"Caught Off guard",
+				"Loose Ends",
+				"Hydra Mercenary",
+				"Sandman",
+				"Guard the Bell Tower"
 			],
 			"deck1": [
-				{
-					"card": "Magic Blast"
-				},
+				"Magic Blast",
 			],
 			"deck_invocation1": [
-				{
-					"card": "Crimson Bands of Cyttorak"
-				},
-				{
-					"card": "Images of Ikonn"
-				},
-				{
-					"card": "Seven Rings of Raggadorr"
-				},
-				{
-					"card": "Vapors of Valtorr"
-				},
-				{
-					"card": "Winds of Watoomb"
-				}
+				"Crimson Bands of Cyttorak",
+				"Images of Ikonn",
+				"Seven Rings of Raggadorr",
+				"Vapors of Valtorr",
+				"Winds of Watoomb"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Combat Training",
-				}
+				"Combat Training"
 			],
 			"identity1": [
 				{
@@ -106,9 +80,7 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Clea"
-				},
+				"Clea",
 			]
 		}
 	},
@@ -167,9 +139,7 @@
 				}
 			],
 			"discard_villain": [
-				{
-					"card": "Violent Tendencies",
-				},
+				"Violent Tendencies",
 			],
 			"others": [
 				{
@@ -182,45 +152,23 @@
 				},				
 			],
 			"deck_villain": [
-				{
-					"card": "Friends and Family"
-				},
-				{
-					"card": "Caught Off guard"
-				},
-				{
-					"card": "Loose Ends"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
+				"Friends and Family",
+				"Caught Off guard",
+				"Loose Ends",
+				"Hydra Mercenary",
 			],
 			"deck1": [
-				{
-					"card": "Magic Blast"
-				},
+				"Magic Blast",
 			],
 			"deck_invocation1": [
-				{
-					"card": "Crimson Bands of Cyttorak"
-				},
-				{
-					"card": "Images of Ikonn"
-				},
-				{
-					"card": "Seven Rings of Raggadorr"
-				},
-				{
-					"card": "Vapors of Valtorr"
-				},
-				{
-					"card": "Winds of Watoomb"
-				}
+				"Crimson Bands of Cyttorak",
+				"Images of Ikonn",
+				"Seven Rings of Raggadorr",
+				"Vapors of Valtorr",
+				"Winds of Watoomb"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Combat Training",
-				}
+				"Combat Training"
 			],			
 			"identity1": [
 				{
@@ -231,9 +179,7 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Clea"
-				},
+				"Clea",
 			]
 		}
 	}

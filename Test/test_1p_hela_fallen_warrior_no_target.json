@@ -11,25 +11,15 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Mercenary"
-				},				
-				{
-					"card": "Hydra Soldier"
-				},	
-				{
-					"card": "Fallen Warrior"
-				},					
+				"Hydra Mercenary",				
+				"Hydra Soldier",	
+				"Fallen Warrior",					
 			],
 			"set_aside": [
-				{
-					"card": "Nidhogg",				
-				},				
+				"Nidhogg",				
 			],
 			"villain": [
-				{
-					"card": "Hela - A1"
-				}
+				"Hela - A1"
 			],
 			"others": [
 				{
@@ -39,37 +29,23 @@
 				}
 			],
 			"schemes": [
-				{
-					"card": "Odin's Torment"
-				},
+				"Odin's Torment",
 				{
 					"card": "Gjallerbru",
 					"tokens": {"threat": 1}		
 				},							
 			],
 			"victory_display": [
-				{
-					"card": "Garm"
-				},
-				{
-					"card": "Gnipahellir",
-				},
-				{
-					"card": "Skurge",				
-				},				
+				"Garm",
+				"Gnipahellir",
+				"Skurge",				
 			],
 			"discard1": [
-				{
-					"card": "Pip the Troll"
-				}
+				"Pip the Troll"
 			],
 			"deck1": [
-				{
-					"card": "Karmic Blast"
-				},	
-				{
-					"card": "Genius"
-				},				
+				"Karmic Blast",	
+				"Genius",				
 			],
 			"identity1": [
 				{
@@ -78,9 +54,7 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Strength"
-				},			
+				"Strength",			
 			]
 		}
 	},
@@ -101,24 +75,16 @@
 		],
 		"board": {
 			"discard_villain": [
-				{
-					"card": "Fallen Warrior",
-				},				
+				"Fallen Warrior",				
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Mercenary"
-				},						
+				"Hydra Mercenary",						
 			],
 			"set_aside": [
-				{
-					"card": "Nidhogg",				
-				},				
+				"Nidhogg",				
 			],
 			"villain": [
-				{
-					"card": "Hela - A1"
-				}
+				"Hela - A1"
 			],
 			"others": [
 				{
@@ -128,40 +94,24 @@
 				},				
 			],
 			"schemes": [
-				{
-					"card": "Odin's Torment"
-				},
+				"Odin's Torment",
 				{
 					"card": "Gjallerbru",
 					"tokens": {"threat": 1}		
 				},							
 			],
 			"victory_display": [
-				{
-					"card": "Garm"
-				},
-				{
-					"card": "Gnipahellir",
-				},
-				{
-					"card": "Skurge",				
-				},				
+				"Garm",
+				"Gnipahellir",
+				"Skurge",				
 			],
 			"deck1": [
-				{
-					"card": "Pip the Troll"
-				},				
-				{
-					"card": "Karmic Blast"
-				},					
-				{
-					"card": "Genius"
-				},								
+				"Pip the Troll",				
+				"Karmic Blast",					
+				"Genius",								
 			],			
 			"enemies1": [
-				{
-					"card": "Hydra Soldier"
-				},						
+				"Hydra Soldier",						
 			],			
 			"identity1": [
 				{
@@ -170,9 +120,7 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Strength"
-				},			
+				"Strength",			
 			]
 		}
 	}

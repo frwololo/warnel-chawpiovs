@@ -16,27 +16,17 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Ultron - 1"
-				}
+				"Ultron - 1"
 			],
 			"villain_misc": [
-				{
-					"card": "Ultron Drones"
-				}
+				"Ultron Drones"
 			],			
 			"schemes": [
-				{
-					"card": "The Crimson Cowl"
-				}
+				"The Crimson Cowl"
 			],
 			"deck1": [
-				{
-					"card": "Shuri"
-				},			
-				{
-					"card": "Ancestral Knowledge"
-				}
+				"Shuri",			
+				"Ancestral Knowledge"
 			],
 			"enemies1": [
 				{
@@ -45,41 +35,23 @@
 				}
 			],			
 			"identity1": [
-				{
-					"card": "Black Panther"
-				}
+				"Black Panther"
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Energy Absorption"
-				}
+				"Mockingbird",
+				"Energy Absorption"
 			],
 			"deck2": [
-				{
-					"card": "Mark V Armor"
-				},
-				{
-					"card": "Chase them down"
-				},				
-				{
-					"card": "Powered Gauntlets"
-				},
-				{
-					"card": "Mark V Helmet"
-				}				
+				"Mark V Armor",
+				"Chase them down",				
+				"Powered Gauntlets",
+				"Mark V Helmet"				
 			],
 			"identity2": [
-				{
-					"card": "Iron Man"
-				}
+				"Iron Man"
 			],
 			"allies2": [
-				{
-					"card": "Hulk #01050"
-				}
+				"Hulk #01050"
 			]
 		}
 	},
@@ -116,73 +88,43 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Ultron"
-				}
+				"Ultron"
 			],
 			"villain_misc": [
-				{
-					"card": "Ultron Drones"
-				}
+				"Ultron Drones"
 			],				
 			"schemes": [
-				{
-					"card": "The Crimson Cowl"
-				}
+				"The Crimson Cowl"
 			],
 			"deck1": [
-				{
-					"card": "Shuri"
-				},
+				"Shuri",
 			],
 			"discard1": [
-				{
-					"card": "Ancestral Knowledge"
-				}
+				"Ancestral Knowledge"
 			],
 			"discard_villain": [
-				{
-					"card": "Advanced Ultron Drone",
-				}
+				"Advanced Ultron Drone"
 			],			
 			"identity1": [
-				{
-					"card": "Black Panther"
-				}
+				"Black Panther"
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Energy Absorption"
-				}
+				"Mockingbird",
+				"Energy Absorption"
 			],
 			"deck2": [
-				{
-					"card": "Mark V Armor"
-				},
-				{
-					"card": "Chase them down"
-				},			
-				{
-					"card": "Powered Gauntlets"
-				}
+				"Mark V Armor",
+				"Chase them down",			
+				"Powered Gauntlets"
 			],
 			"discard2": [
-				{
-					"card": "Mark V Helmet"
-				}				
+				"Mark V Helmet"				
 			],
 			"identity2": [
-				{
-					"card": "Iron Man"
-				}
+				"Iron Man"
 			],
 			"allies2": [
-				{
-					"card": "Hulk #01050"
-				}
+				"Hulk #01050"
 			]
 		}
 	}

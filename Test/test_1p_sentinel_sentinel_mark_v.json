@@ -15,56 +15,32 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Sentinel - 1"
-				}
+				"Sentinel - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Energy Barrier #32103"
-				},
-				{
-					"card": "Targeted for Elimination"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Sentinel Mark V"
-				}
+				"Advance",
+				"Energy Barrier #32103",
+				"Targeted for Elimination",
+				"Hydra Mercenary",
+				"Sentinel Mark V"
 			],
 			"schemes": [
-				{
-					"card": "Night of the Sentinels - 1B"
-				}
+				"Night of the Sentinels - 1B"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Combat Training"
-				}
+				"Combat Training"
 			],
 			"enemies1": [],
 			"allies1": [],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Strength"
-				}
+				"Mockingbird",
+				"Strength"
 			]
 		}
 	},
@@ -94,46 +70,28 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Sentinel - 1"
-				}
+				"Sentinel - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Energy Barrier #32103"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
+				"Advance",
+				"Energy Barrier #32103",
+				"Hydra Mercenary",
 
 			],
 			"schemes": [
-				{
-					"card": "Night of the Sentinels - 1B"
-				}
+				"Night of the Sentinels - 1B"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Combat Training"
-				}
+				"Combat Training"
 			],
 			"enemies1": [
-							{
-					"card": "Sentinel Mark V"
-				}
+							"Sentinel Mark V"
 			],
 			"others": [
 							{
@@ -143,12 +101,8 @@
 			],
 			"allies1": [],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Strength"
-				}
+				"Mockingbird",
+				"Strength"
 			]
 		}
 	}

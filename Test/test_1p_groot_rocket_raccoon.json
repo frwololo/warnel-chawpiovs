@@ -15,19 +15,13 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Ronan the Accuser - 1"
-				}
+				"Ronan the Accuser - 1"
 			],
 			"villain_misc": [
-				{
-					"card": "Kree Command Ship"
-				}
+				"Kree Command Ship"
 			],
 			"deck_villain": [
-				{
-					"card": "Symbiotic Thrall"
-				}
+				"Symbiotic Thrall"
 			],
 			"schemes": [
 				{
@@ -44,27 +38,17 @@
 				}
 			],
 			"allies1": [
-				{
-					"card": "Rocket Raccoon",
-				}
+				"Rocket Raccoon"
 			],
 			"enemies1": [
-				{
-					"card": "Hydra bomber"
-				}
+				"Hydra bomber"
 			],
 			"hand1": [
-				{
-					"card": "Root Stomp"
-				},
-				{
-					"card": "Energy"
-				}
+				"Root Stomp",
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Groot #16001a"
-				}
+				"Groot #16001a"
 			]
 		}
 	},
@@ -101,19 +85,13 @@
 				}
 			],
 			"villain_misc": [
-				{
-					"card": "Kree Command Ship"
-				}
+				"Kree Command Ship"
 			],
 			"discard_villain": [
-				{
-					"card": "Hydra bomber"
-				}
+				"Hydra bomber"
 			],
 			"deck_villain": [
-				{
-					"card": "Symbiotic Thrall"
-				}
+				"Symbiotic Thrall"
 			],
 			"schemes": [
 				{
@@ -130,22 +108,14 @@
 				}
 			],
 			"allies1": [
-				{
-					"card": "Rocket Raccoon"
-				}
+				"Rocket Raccoon"
 			],
 			"hand1": [
-				{
-					"card": "Root Stomp"
-				},
-				{
-					"card": "Energy"
-				}
+				"Root Stomp",
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Groot #16001a"
-				}
+				"Groot #16001a"
 			]
 		}
 	}

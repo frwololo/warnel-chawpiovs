@@ -12,15 +12,9 @@
 		"board": {
 			"discard_villain": [],
 			"deck_villain": [
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Advance"
-				}
+				"Hydra Regular",
+				"Hydra Mercenary",
+				"Advance"
 			],
 			"villain": [
 				{
@@ -95,32 +89,20 @@
 			"encounters_facedown1": [],
 			"encounters_reveal1": [],
 			"deck1": [
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Mockingbird"
-				}
+				"Strength",
+				"Mockingbird"
 			],
 			"discard1": [],
 			"enemies1": [],
 			"identity1": [
-				{
-					"card": "Captain Marvel"
-				}
+				"Captain Marvel"
 			],
 			"allies1": [],
 			"upgrade_support1": [],
 			"hand1": [
-				{
-					"card": "Photonic Blast"
-				},
-				{
-					"card": "Aggressive Energy"
-				},
-				{
-					"card": "Genius"
-				}
+				"Photonic Blast",
+				"Aggressive Energy",
+				"Genius"
 			]
 		}
 	},
@@ -146,15 +128,9 @@
 		"board": {
 			"discard_villain": [],
 			"deck_villain": [
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Advance"
-				}
+				"Hydra Regular",
+				"Hydra Mercenary",
+				"Advance"
 			],
 			"villain": [
 				{
@@ -232,9 +208,7 @@
 			"encounters_facedown1": [],
 			"encounters_reveal1": [],
 			"deck1": [
-				{
-					"card": "Strength"
-				}
+				"Strength"
 			],
 			"discard1": [],
 			"enemies1": [],
@@ -249,20 +223,12 @@
 			"allies1": [],
 			"upgrade_support1": [],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"discard1": [
-				{
-					"card": "Genius"
-				},
-				{
-					"card": "Aggressive Energy"
-				},
-				{
-					"card": "Photonic Blast"
-				}
+				"Genius",
+				"Aggressive Energy",
+				"Photonic Blast"
 			]
 		}
 	}

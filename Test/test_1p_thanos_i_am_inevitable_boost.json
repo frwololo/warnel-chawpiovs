@@ -11,23 +11,13 @@
 		],
 		"board": {
 			"deck_infinity_stone": [
-				{
-					"card": "Time Stone"
-				},
-				{
-					"card": "Power Stone #21131"
-				},			
+				"Time Stone",
+				"Power Stone #21131",			
 			],			
 			"deck_villain": [
-				{
-					"card": "Hydra Mercenary"
-				},			
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "\"I Am Inevitable\""
-				},
+				"Hydra Mercenary",			
+				"Hydra Soldier",
+				"\"I Am Inevitable\"",
 			],
 			"villain": [
 				{
@@ -36,35 +26,23 @@
 				}
 			],
 			"schemes": [
-				{
-					"card": "The Infinity Stones"
-				},		
+				"The Infinity Stones",		
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"villain_misc": [
-				{
-					"card": "Soul Stone"
-				}
+				"Soul Stone"
 			
 			],
 			"identity1": [
-				{
-					"card": "Spectrum #21001a",
-				}
+				"Spectrum #21001a"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Gamma",
-				}
+				"Gamma"
 			],
 			"hand1": [
-				{
-					"card": "Gamma Blast"
-				},				
+				"Gamma Blast",				
 			]
 		}
 	},
@@ -91,25 +69,17 @@
 		],
 		"board": {
 			"discard_infinity_stone": [
-				{
-					"card": "Power Stone #21131"
-				},				
+				"Power Stone #21131",				
 			],
 			"deck_infinity_stone": [
-				{
-					"card": "Time Stone"
-				},
+				"Time Stone",
 		
 			],	
 			"discard_villain": [
-				{
-					"card": "\"I Am Inevitable\""
-				},
+				"\"I Am Inevitable\"",
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Mercenary"
-				},			
+				"Hydra Mercenary",			
 
 			],
 			"villain": [
@@ -119,25 +89,17 @@
 				}
 			],
 			"schemes": [
-				{
-					"card": "The Infinity Stones"
-				},			
+				"The Infinity Stones",			
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"villain_misc": [
-				{
-					"card": "Soul Stone"
-				}
+				"Soul Stone"
 			
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Soldier"
-				},
+				"Hydra Soldier",
 			],
 			"identity1": [
 				{
@@ -146,14 +108,10 @@
 				}
 			],
 			"upgrade_support1": [
-				{
-					"card": "Gamma",
-				}
+				"Gamma"
 			],
 			"hand1": [
-				{
-					"card": "Gamma Blast"
-				},				
+				"Gamma Blast",				
 			]
 		}
 	}

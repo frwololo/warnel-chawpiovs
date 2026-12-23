@@ -27,27 +27,17 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Advance",
+				"Hydra Mercenary"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Wolverine"
-				}
+				"Wolverine"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Wolverine's claws"
-				}
+				"Wolverine's claws"
 			],
 			"enemies1": [
 				{
@@ -59,15 +49,9 @@
 			],
 			"allies1": [],
 			"hand1": [
-				{
-					"card": "Slice and Dice #35009"
-				},
-				{
-					"card": "Lunging Strike"
-				},
-				{
-					"card": "Strength"
-				}
+				"Slice and Dice #35009",
+				"Lunging Strike",
+				"Strength"
 			]
 		}
 	},
@@ -112,17 +96,11 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Advance",
+				"Hydra Mercenary"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
 				{
@@ -133,9 +111,7 @@
 				}
 			],
 			"upgrade_support1": [
-				{
-					"card": "Wolverine's claws"
-				}
+				"Wolverine's claws"
 			],
 			"enemies1": [
 				{
@@ -147,16 +123,10 @@
 			],
 			"allies1": [],
 			"discard1": [
-				{
-					"card": "Strength"
-				},			
-				{
-					"card": "Lunging Strike"
-				},
+				"Strength",			
+				"Lunging Strike",
 
-				{
-					"card": "Slice and Dice #35009"
-				}
+				"Slice and Dice #35009"
 			]
 		}
 	}

@@ -16,9 +16,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Crossbones - 1"
-				}
+				"Crossbones - 1"
 			],
 			"others": [
 				{
@@ -27,72 +25,48 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary",
+				"Hydra Mercenary",
+				"Hydra Mercenary",
+				"Hydra Mercenary",
+				"Hydra Mercenary",
+				"Hydra Mercenary"
 			],
 			"schemes": [
-				{
-					"card": "Attack on Mount Athena"
-				}
+				"Attack on Mount Athena"
 			],
 			"identity1": [
-				{
-					"card": "Tony Stark"
-				}
+				"Tony Stark"
 			],
 			"hand1": [
-				{
-					"card": "Stark Tower"
-				}
+				"Stark Tower"
 			],
 			"deck1": [
-				{"card": "Backflip"},
-				{"card": "Backflip"},
-				{"card": "Backflip"},
-				{"card": "Backflip"},
-				{"card": "Backflip"},
-				{"card": "Backflip"},
-				{"card": "Backflip"},
-				{"card": "Backflip"}
+				"Backflip",
+				"Backflip",
+				"Backflip",
+				"Backflip",
+				"Backflip",
+				"Backflip",
+				"Backflip",
+				"Backflip"
 			],
 			"identity2": [
-				{
-					"card": "Captain Marvel"
-				}
+				"Captain Marvel"
 			],
 			"hand2": [
-				{
-					"card": "Nick Fury"
-				},
-				{
-					"card": "Energy"
-				}
+				"Nick Fury",
+				"Energy"
 			],
 			"deck2": [
-				{"card": "Backflip"},
-				{"card": "Backflip"},
-				{"card": "Backflip"},
-				{"card": "Backflip"},
-				{"card": "Backflip"},
-				{"card": "Backflip"},
-				{"card": "Backflip"},
-				{"card": "Backflip"}
+				"Backflip",
+				"Backflip",
+				"Backflip",
+				"Backflip",
+				"Backflip",
+				"Backflip",
+				"Backflip",
+				"Backflip"
 			]
 		}
 	},
@@ -135,9 +109,7 @@
 		],
 		"board": {
 			"discard2": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			]
 		}
 	}

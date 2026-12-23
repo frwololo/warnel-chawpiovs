@@ -11,28 +11,16 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Red Skull - 1"
-				}
+				"Red Skull - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "advance"
-				},
-				{
-					"card": "hydra soldier"
-				},
-				{
-					"card": "hydra mercenary"
-				},
-				{
-					"card": "Hydra Jet-Trooper"
-				}
+				"advance",
+				"hydra soldier",
+				"hydra mercenary",
+				"Hydra Jet-Trooper"
 			],
 			"schemes": [
-				{
-					"card": "The Rise of Red Skull"
-				},
+				"The Rise of Red Skull",
 				{
 					"card": "Prison Camps",
 					"tokens": {
@@ -41,28 +29,16 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Make the call"
-				},
-				{
-					"card": "Lead from the front"
-				},
-				{
-					"card": "Maria Hill"
-				}
+				"Make the call",
+				"Lead from the front",
+				"Maria Hill"
 			],
 			"identity1": [
-				{
-					"card": "Hawkeye #04001a"
-				}
+				"Hawkeye #04001a"
 			],
 			"hand1": [
-				{
-					"card": "Jessica Jones"
-				},
-				{
-					"card": "Nick Fury"
-				}
+				"Jessica Jones",
+				"Nick Fury"
 			]
 		}
 	},
@@ -93,27 +69,17 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Red Skull - 1"
-				}
+				"Red Skull - 1"
 			],
 			"discard_villain": [
-				{
-					"card": "hydra Jet-Trooper"
-				}
+				"hydra Jet-Trooper"
 			],
 			"deck_villain": [
-				{
-					"card": "advance"
-				},
-				{
-					"card": "hydra soldier"
-				}
+				"advance",
+				"hydra soldier"
 			],
 			"schemes": [
-				{
-					"card": "The Rise of Red Skull"
-				},
+				"The Rise of Red Skull",
 				{
 					"card": "Prison Camps",
 					"tokens": {
@@ -122,20 +88,12 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Make the call"
-				},
-				{
-					"card": "Lead from the front"
-				},
-				{
-					"card": "Maria Hill"
-				}
+				"Make the call",
+				"Lead from the front",
+				"Maria Hill"
 			],
 			"enemies1": [
-				{
-					"card": "hydra mercenary"
-				}
+				"hydra mercenary"
 			],
 			"identity1": [
 				{
@@ -146,12 +104,8 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Jessica Jones"
-				},
-				{
-					"card": "Nick Fury"
-				}
+				"Jessica Jones",
+				"Nick Fury"
 			]
 		}
 	}

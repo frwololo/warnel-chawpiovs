@@ -21,79 +21,41 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary",
+				"Hydra Mercenary"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"identity1": [
-				{
-					"card": "Iron Fist #64001a"
-				}
+				"Iron Fist #64001a"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				}
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Thunder Dojo"
-				}
+				"Thunder Dojo"
 			],
 			"identity2": [
-				{
-					"card": "Luke Cage #62001b"
-				}
+				"Luke Cage #62001b"
 			],
 			"deck2": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				}
+				"Energy",
+				"Energy",
+				"Energy"
 			],
 			"discard2": [
-				{
-					"card": "Knuckle Sandwich"
-				},
-				{
-					"card": "Size Advantage"
-				},
-				{
-					"card": "Energy"
-				}
+				"Knuckle Sandwich",
+				"Size Advantage",
+				"Energy"
 			]
 		}
 	},
@@ -128,47 +90,25 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary",
+				"Hydra Mercenary"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"identity1": [
-				{
-					"card": "Iron Fist #64001a"
-				}
+				"Iron Fist #64001a"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				}
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy"
 			],
 			"upgrade_support1": [
 				{
@@ -177,31 +117,17 @@
 				}
 			],
 			"identity2": [
-				{
-					"card": "Luke Cage #62001b"
-				}
+				"Luke Cage #62001b"
 			],
 			"deck2": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Knuckle Sandwich"
-				},
-				{
-					"card": "Size Advantage"
-				}
+				"Energy",
+				"Energy",
+				"Energy",
+				"Knuckle Sandwich",
+				"Size Advantage"
 			],
 			"discard2": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			]
 		}
 	}

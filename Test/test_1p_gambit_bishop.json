@@ -15,27 +15,17 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Stryfe - 1"
-				}
+				"Stryfe - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Advance",
+				"Hydra Mercenary"
 			],
 			"schemes": [
-				{
-					"card": "Uncontrollable Power"
-				}
+				"Uncontrollable Power"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
 				{
@@ -46,9 +36,7 @@
 				}
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Regular"
-				}
+				"Hydra Regular"
 			],
 			"allies1": [
 				{
@@ -59,15 +47,9 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Royal Flush #37007"
-				}
+				"Mockingbird",
+				"Strength",
+				"Royal Flush #37007"
 			]
 		}
 	},
@@ -108,22 +90,14 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Advance",
+				"Hydra Mercenary"
 			],
 			"schemes": [
-				{
-					"card": "Uncontrollable Power"
-				}
+				"Uncontrollable Power"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
 				{
@@ -134,25 +108,15 @@
 				}
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Regular"
-				}
+				"Hydra Regular"
 			],
 			"allies1": [
-				{
-					"card": "Bishop #37011"
-				}
+				"Bishop #37011"
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Royal Flush #37007"
-				}
+				"Mockingbird",
+				"Strength",
+				"Royal Flush #37007"
 			]
 		}
 	}

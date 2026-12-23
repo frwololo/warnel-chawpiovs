@@ -21,18 +21,10 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Advance"
-				}				
+				"Hydra Mercenary",
+				"Hydra Mercenary",
+				"Hydra Mercenary",
+				"Advance"				
 			],
 			"schemes": [
 				{
@@ -99,20 +91,12 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary"
 			],
 			"discard_villain": [
-				{
-					"card": "Energy Gatling Gun #60089"
-				},
-				{
-					"card": "Advance"
-				},	
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Energy Gatling Gun #60089",
+				"Advance",	
+				"Hydra Mercenary"
 			]
 		}
 	}

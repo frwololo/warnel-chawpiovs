@@ -16,9 +16,7 @@
 					"card": "Gang-Up #01189",
 					"owner_hero_id": 0
 				},
-				{
-					"card": "Hydra Mercenary"
-				},
+				"Hydra Mercenary",
 				{
 					"card": "Advance #01186",
 					"owner_hero_id": 0
@@ -68,9 +66,7 @@
 			"encounters_facedown1": [],
 			"encounters_reveal1": [],
 			"deck1": [
-				{
-					"card": "MockingBird"
-				}
+				"MockingBird"
 			],
 			"hand1": [
 				{
@@ -93,9 +89,7 @@
 				}
 			],
 			"enemies1": [
-				{
-					"card": "Delgado"
-				}
+				"Delgado"
 			],
 			"identity1": [
 				{
@@ -147,18 +141,14 @@
 		],
 		"board": {
 			"discard_villain": [
-				{
-					"card": "Magneto's Helmet #32147"
-				}
+				"Magneto's Helmet #32147"
 			],
 			"deck_villain": [
 				{
 					"card": "Gang-Up #01189",
 					"owner_hero_id": 0
 				},
-				{
-					"card": "Hydra Mercenary"
-				},
+				"Hydra Mercenary",
 				{
 					"card": "Advance #01186",
 					"owner_hero_id": 0
@@ -207,9 +197,7 @@
 			"encounters_facedown1": [],
 			"encounters_reveal1": [],
 			"deck1": [
-				{
-					"card": "MockingBird"
-				}
+				"MockingBird"
 			],
 			"discard1": [
 				{
@@ -230,9 +218,7 @@
 				}
 			],
 			"enemies1": [
-				{
-					"card": "Delgado"
-				}
+				"Delgado"
 			],
 			"identity1": [
 				{

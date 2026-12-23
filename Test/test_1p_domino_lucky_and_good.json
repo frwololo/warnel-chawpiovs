@@ -11,9 +11,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"schemes": [
 				{
@@ -24,45 +22,25 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Shadow of the past"
-				}
+				"Hydra Regular",
+				"Hydra Mercenary",
+				"Advance",
+				"Shadow of the past"
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"identity1": [
-				{
-					"card": "Domino"
-				}
+				"Domino"
 			],
 			"allies1": [],
 			"upgrade_support1": [
-				{
-					"card": "Lucky and Good"
-				}
+				"Lucky and Good"
 			],
 			"hand1": [
-				{
-					"card": "Team Investigation"
-				},
-				{
-					"card": "Organizational Support"
-				},
-				{
-					"card": "Strength"
-				}
+				"Team Investigation",
+				"Organizational Support",
+				"Strength"
 			]
 		}
 	},
@@ -99,9 +77,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"schemes": [
 				{
@@ -112,27 +88,17 @@
 				}
 			],
 			"discard_villain": [
-				{
-					"card": "Shadow of the past"
-				},
-				{
-					"card": "Advance"
-				}
+				"Shadow of the past",
+				"Advance"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Regular"
-				}
+				"Hydra Regular"
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary"
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"identity1": [
 				{
@@ -150,15 +116,9 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Team Investigation"
-				},
-				{
-					"card": "Organizational Support"
-				},
-				{
-					"card": "Strength"
-				}
+				"Team Investigation",
+				"Organizational Support",
+				"Strength"
 			]
 		}
 	}

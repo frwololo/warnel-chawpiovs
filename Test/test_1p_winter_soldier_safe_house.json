@@ -11,64 +11,36 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Weapons Runner"
-				}
+				"Advance",
+				"Hydra Mercenary",
+				"Weapons Runner"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Genius"
-				}
+				"Energy",
+				"Genius"
 			],
 			"identity1": [
-				{
-					"card": "Bucky Barnes"
-				}
+				"Bucky Barnes"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Winter Rifle"
-				}
+				"Winter Rifle"
 			],
 			"enemies1": [
-				{
-					"card": "Armored Guard"
-				}
+				"Armored Guard"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Safe House #30 #54007"
-				}
+				"Safe House #30 #54007"
 			],
 			"hand1": [
-				{
-					"card": "S.H.I.E.L.D. Sidearm"
-				},
-				{
-					"card": "Spoiling for a fight"
-				},
-				{
-					"card": "One by One"
-				}
+				"S.H.I.E.L.D. Sidearm",
+				"Spoiling for a fight",
+				"One by One"
 			]
 		}
 	},
@@ -93,64 +65,36 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Advance",
+				"Hydra Mercenary"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Bucky Barnes"
-				}
+				"Bucky Barnes"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Winter Rifle"
-				}
+				"Winter Rifle"
 			],
 			"enemies1": [
-				{
-					"card": "Armored Guard"
-				},
-				{
-					"card": "Weapons Runner"
-				}
+				"Armored Guard",
+				"Weapons Runner"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Safe House #30 #54007"
-				}
+				"Safe House #30 #54007"
 			],
 			"hand1": [
-				{
-					"card": "S.H.I.E.L.D. Sidearm"
-				},
-				{
-					"card": "Spoiling for a fight"
-				},
-				{
-					"card": "One by One"
-				},
-				{
-					"card": "Genius"
-				}
+				"S.H.I.E.L.D. Sidearm",
+				"Spoiling for a fight",
+				"One by One",
+				"Genius"
 			]
 		}
 	}

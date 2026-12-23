@@ -11,24 +11,16 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Make the Call"
-				}
+				"Make the Call"
 			],
 			"identity1": [
-				{
-					"card": "Nightcrawler"
-				}
+				"Nightcrawler"
 			],
 			"enemies1": [
 				{
@@ -45,12 +37,8 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "'Port and Punch"
-				},
-				{
-					"card": "Strength"
-				}
+				"'Port and Punch",
+				"Strength"
 			]
 		}
 	},
@@ -83,19 +71,13 @@
 				}
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Make the Call"
-				}
+				"Make the Call"
 			],
 			"identity1": [
-				{
-					"card": "Nightcrawler"
-				}
+				"Nightcrawler"
 			],
 			"enemies1": [
 				{
@@ -112,12 +94,8 @@
 				}
 			],
 			"discard1": [
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "'Port and Punch"
-				}
+				"Strength",
+				"'Port and Punch"
 			]
 		}
 	}

@@ -16,63 +16,35 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"deck_villain":[
-				{
-					"card": "hydra soldier"
-				},	
-				{
-					"card": "whirlwind"
-				},	
-				{
-					"card": "hydra mercenary"
-				},	
-				{
-					"card": "masters of mayhem"
-				},				
-				{
-					"card": "armored guard"
-				},					
+				"hydra soldier",	
+				"whirlwind",	
+				"hydra mercenary",	
+				"masters of mayhem",				
+				"armored guard",					
 			
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "01002"
-				}
+				"Mockingbird",
+				"01002"
 			],
 			"identity2": [
-				{
-					"card": "Black Panther"
-				}
+				"Black Panther"
 			],
 			"hand2": [
-				{
-					"card": "indomitable"
-				},
-				{
-					"card": "Armored Vest"
-				},				
+				"indomitable",
+				"Armored Vest",				
 			]			
 		}
 	},
@@ -98,68 +70,40 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"discard_villain": [
-				{
-					"card": "masters of mayhem"
-				},			
+				"masters of mayhem",			
 			],
 			"deck_villain":[
-				{
-					"card": "hydra soldier"
-				},	
-				{
-					"card": "hydra mercenary"
-				},								
+				"hydra soldier",	
+				"hydra mercenary",								
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "01002"
-				}
+				"Mockingbird",
+				"01002"
 			],
 			"enemies1" : [
-				{
-					"card": "armored guard"
-				},	
+				"armored guard",	
 			],
 			"identity2": [
-				{
-					"card": "Black Panther"
-				}
+				"Black Panther"
 			],
 			"enemies2": [
-				{
-					"card": "whirlwind"
-				},
+				"whirlwind",
 			],
 			"hand2": [
-				{
-					"card": "indomitable"
-				},
-				{
-					"card": "Armored Vest"
-				},				
+				"indomitable",
+				"Armored Vest",				
 			]			
 		}
 	}

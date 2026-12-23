@@ -11,20 +11,12 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Shocker",
-				},			
-				{
-					"card": "Hydra Mercenary",
-				},
-				{
-					"card": "Stampede",
-				}				
+				"Shocker",			
+				"Hydra Mercenary",
+				"Stampede"				
 			],
 			"villain": [
-				{
-					"card": "01113",
-				}
+				"01113"
 			],
 			"schemes": [
 				{
@@ -37,19 +29,13 @@
 				}				
 			],			
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],			
 			"identity1": [
-				{
-					"card": "Iron Man"
-				}
+				"Iron Man"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Mark V Helmet"
-				}
+				"Mark V Helmet"
 			]
 		}
 	},
@@ -79,20 +65,12 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Shocker",
-				},			
-				{
-					"card": "Hydra Mercenary",
-				},
-				{
-					"card": "Stampede",
-				}				
+				"Shocker",			
+				"Hydra Mercenary",
+				"Stampede"				
 			],
 			"villain": [
-				{
-					"card": "01113",
-				}
+				"01113"
 			],
 			"schemes": [
 				{
@@ -105,19 +83,13 @@
 				}					
 			],			
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],			
 			"identity1": [
-				{
-					"card": "Iron Man"
-				}
+				"Iron Man"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Mark V Helmet"
-				}
+				"Mark V Helmet"
 			]
 		}
 	}

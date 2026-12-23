@@ -11,9 +11,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"schemes": [
 				{
@@ -24,30 +22,18 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "47001a"
-				}
+				"47001a"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Jubilee's Sunglasses"
-				}
+				"Jubilee's Sunglasses"
 			],
 			"hand1": [
-				{
-					"card": "Firecracker #47007a"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Genius"
-				}
+				"Firecracker #47007a",
+				"Energy",
+				"Genius"
 			]
 		}
 	},
@@ -104,14 +90,10 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "47001a"
-				}
+				"47001a"
 			],
 			"upgrade_support1": [
 				{
@@ -120,15 +102,9 @@
 				}
 			],
 			"discard1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Genius"
-				},
-				{
-					"card": "Firecracker #47007a"
-				}
+				"Energy",
+				"Genius",
+				"Firecracker #47007a"
 			],
 			"hand1": []
 		}

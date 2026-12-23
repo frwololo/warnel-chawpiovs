@@ -14,25 +14,15 @@
 		"board": {
 			"discard_villain": [],
 			"deck_villain": [
-				{
-					"card": "Advance #01186"
-				},
-				{
-					"card": "Hydra Mercenary #01101"
-				},
-				{
-					"card": "False Alarm #01112"
-				}
+				"Advance #01186",
+				"Hydra Mercenary #01101",
+				"False Alarm #01112"
 			],
 			"villain": [
-				{
-					"card": "Taskmaster - 1"
-				}
+				"Taskmaster - 1"
 			],
 			"schemes": [
-				{
-					"card": "Hunting Down Heroes - 1B"
-				}
+				"Hunting Down Heroes - 1B"
 			],
 			"villain_misc": [],
 			"victory_display": [],
@@ -82,15 +72,11 @@
 			"discard1": [],
 			"enemies1": [],
 			"identity1": [
-				{
-					"card": "Gamora #18001a"
-				}
+				"Gamora #18001a"
 			],
 			"allies1": [],
 			"upgrade_support1": [
-				{
-					"card": "Godslayer"
-				}
+				"Godslayer"
 			],
 			"hand1": []
 		}
@@ -127,15 +113,9 @@
 		"board": {
 			"discard_villain": [],
 			"deck_villain": [
-				{
-					"card": "Advance #01186"
-				},
-				{
-					"card": "Hydra Mercenary #01101"
-				},
-				{
-					"card": "False Alarm #01112"
-				}
+				"Advance #01186",
+				"Hydra Mercenary #01101",
+				"False Alarm #01112"
 			],
 			"villain": [
 				{
@@ -146,9 +126,7 @@
 				}
 			],
 			"schemes": [
-				{
-					"card": "Hunting Down Heroes - 1B"
-				}
+				"Hunting Down Heroes - 1B"
 			],
 			"villain_misc": [],
 			"victory_display": [],
@@ -198,9 +176,7 @@
 			"discard1": [],
 			"enemies1": [],
 			"identity1": [
-				{
-					"card": "Gamora #18001a"
-				}
+				"Gamora #18001a"
 			],
 			"allies1": [],
 			"upgrade_support1": [

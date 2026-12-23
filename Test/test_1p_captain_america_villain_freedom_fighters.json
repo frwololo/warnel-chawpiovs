@@ -12,15 +12,9 @@
 		"board": {
 			"discard_villain": [],
 			"deck_villain": [
-				{
-					"card": "Atlantean Guard #56165"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Freedom Fighters"
-				}
+				"Atlantean Guard #56165",
+				"Hydra Mercenary",
+				"Freedom Fighters"
 			],
 			"villain": [
 				{
@@ -31,72 +25,36 @@
 				}
 			],
 			"schemes": [
-				{
-					"card": "Secret Avengers - 2B #56142b"
-				}
+				"Secret Avengers - 2B #56142b"
 			],
 			"set_aside": [
-				{
-					"card": "Archangel #42001c"
-				},
-				{
-					"card": "Angel #42001a"
-				},
-				{
-					"card": "Harpoon #42025"
-				},
-				{
-					"card": "Hook, Line, and Sinker #42026"
-				},
-				{
-					"card": "Harpoon's Harpoon #42027"
-				},
-				{
-					"card": "Spear Shot #42028"
-				},
-				{
-					"card": "Spear Shot #42028"
-				},
-				{
-					"card": "Captain America - 2 #56138"
-				},
-				{
-					"card": "Fighting Dirty #56208"
-				},
-				{
-					"card": "The People's Hero #56210"
-				},
-				{
-					"card": "Recruited by Cap #56209"
-				},
-				{
-					"card": "No, You Move! #56207"
-				}
+				"Archangel #42001c",
+				"Angel #42001a",
+				"Harpoon #42025",
+				"Hook, Line, and Sinker #42026",
+				"Harpoon's Harpoon #42027",
+				"Spear Shot #42028",
+				"Spear Shot #42028",
+				"Captain America - 2 #56138",
+				"Fighting Dirty #56208",
+				"The People's Hero #56210",
+				"Recruited by Cap #56209",
+				"No, You Move! #56207"
 			],
 			"deck1": [
-				{
-					"card": "Taunt #42016"
-				}
+				"Taunt #42016"
 			],
 			"enemies1": [
-				{
-					"card": "Falcon #56150"
-				}
+				"Falcon #56150"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Soaring Acrobatics"
-				}
+				"Soaring Acrobatics"
 			],
 			"identity1": [
-				{
-					"card": "Angel #42001a"
-				}
+				"Angel #42001a"
 			],
 			"hand1": [
-				{
-					"card": "Ever Vigilant #42015"
-				}
+				"Ever Vigilant #42015"
 			],
 			"others": [
 				{
@@ -124,17 +82,11 @@
 		],
 		"board": {
 			"discard_villain": [
-				{
-					"card": "Freedom Fighters"
-				}
+				"Freedom Fighters"
 			],
 			"deck_villain": [
-				{
-					"card": "Atlantean Guard #56165"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Atlantean Guard #56165",
+				"Hydra Mercenary"
 			],
 			"villain": [
 				{
@@ -145,62 +97,30 @@
 				}
 			],
 			"schemes": [
-				{
-					"card": "Secret Avengers - 2B #56142b"
-				}
+				"Secret Avengers - 2B #56142b"
 			],
 			"set_aside": [
-				{
-					"card": "Archangel #42001c"
-				},
-				{
-					"card": "Angel #42001a"
-				},
-				{
-					"card": "Harpoon #42025"
-				},
-				{
-					"card": "Hook, Line, and Sinker #42026"
-				},
-				{
-					"card": "Harpoon's Harpoon #42027"
-				},
-				{
-					"card": "Spear Shot #42028"
-				},
-				{
-					"card": "Spear Shot #42028"
-				},
-				{
-					"card": "Captain America - 2 #56138"
-				},
-				{
-					"card": "Fighting Dirty #56208"
-				},
-				{
-					"card": "The People's Hero #56210"
-				},
-				{
-					"card": "Recruited by Cap #56209"
-				},
-				{
-					"card": "No, You Move! #56207"
-				}
+				"Archangel #42001c",
+				"Angel #42001a",
+				"Harpoon #42025",
+				"Hook, Line, and Sinker #42026",
+				"Harpoon's Harpoon #42027",
+				"Spear Shot #42028",
+				"Spear Shot #42028",
+				"Captain America - 2 #56138",
+				"Fighting Dirty #56208",
+				"The People's Hero #56210",
+				"Recruited by Cap #56209",
+				"No, You Move! #56207"
 			],
 			"deck1": [
-				{
-					"card": "Taunt #42016"
-				}
+				"Taunt #42016"
 			],
 			"enemies1": [
-				{
-					"card": "Falcon #56150"
-				}
+				"Falcon #56150"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Soaring Acrobatics"
-				}
+				"Soaring Acrobatics"
 			],
 			"identity1": [
 				{
@@ -211,9 +131,7 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Ever Vigilant #42015"
-				}
+				"Ever Vigilant #42015"
 			],
 			"others": [
 				{

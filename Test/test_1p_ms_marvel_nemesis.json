@@ -16,54 +16,30 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"deck_villain": [
-				{
-					"card": "advance"
-				},
-				{
-					"card": "shadow of the past"
-				}
+				"advance",
+				"shadow of the past"
 			],
 			"set_aside": [
-				{
-					"card": "Generation why?"
-				},
-				{
-					"card": "Thomas Edison"
-				},
-				{
-					"card": "Edison's Giant Robot"
-				},
-				{
-					"card": "Harvest"
-				}
+				"Generation why?",
+				"Thomas Edison",
+				"Edison's Giant Robot",
+				"Harvest"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Melee"
-				}
+				"Melee"
 			],
 			"identity1": [
-				{
-					"card": "Ms. Marvel"
-				}
+				"Ms. Marvel"
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "01002"
-				}
+				"Mockingbird",
+				"01002"
 			]
 		}
 	},
@@ -84,57 +60,33 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"discard_villain": [
-				{
-					"card": "shadow of the past"
-				}
+				"shadow of the past"
 			],
 			"deck_villain": [
-				{
-					"card": "advance"
-				},
-				{
-					"card": "Edison's Giant Robot"
-				},
-				{
-					"card": "Harvest"
-				}
+				"advance",
+				"Edison's Giant Robot",
+				"Harvest"
 			],
 			"set_aside": [],
 			"schemes": [
-				{
-					"card": "01097b"
-				},
-				{
-					"card": "Generation why?"
-				}
+				"01097b",
+				"Generation why?"
 			],
 			"deck1": [
-				{
-					"card": "Melee"
-				}
+				"Melee"
 			],
 			"identity1": [
-				{
-					"card": "Ms. Marvel"
-				}
+				"Ms. Marvel"
 			],
 			"enemies1": [
-				{
-					"card": "Thomas Edison"
-				}
+				"Thomas Edison"
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "01002"
-				}
+				"Mockingbird",
+				"01002"
 			]
 		}
 	}

@@ -11,29 +11,15 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Armored Guard"
-				},
-				{
-					"card": "Icy Grip",
-				},
-				{
-					"card": "Snowy Hillside",
-				},
-				{
-					"card": "Dense Forest",
-				}				
+				"Hydra Soldier",
+				"Hydra Mercenary",
+				"Armored Guard",
+				"Icy Grip",
+				"Snowy Hillside",
+				"Dense Forest"				
 			],
 			"villain": [
-				{
-					"card": "Absorbing Man - 1"
-				}
+				"Absorbing Man - 1"
 			],
 			"schemes": [
 				{
@@ -42,27 +28,17 @@
 				}
 			],
 			"identity1": [
-				{
-					"card": "She-Hulk"
-				}
+				"She-Hulk"
 			],
 			"deck1": [
-				{
-					"card": "the Power of Aggression"
-				},
-				{
-					"card": "Mockingbird"
-				}					
+				"the Power of Aggression",
+				"Mockingbird"					
 			],
 			"hand1": [
-				{
-					"card": "01056",
-				}
+				"01056"
 			],
 			"villain_misc": [
-				{
-					"card": "Rocky Outcrop",
-				}
+				"Rocky Outcrop"
 			]
 		}
 	},
@@ -93,32 +69,18 @@
 		],
 		"board": {
 			"discard_villain": [
-				{
-					"card": "Rocky Outcrop",
-				},
-				{
-					"card": "Dense Forest",
-				},				
-				{
-					"card": "Icy Grip",
-				},				
+				"Rocky Outcrop",
+				"Dense Forest",				
+				"Icy Grip",				
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Armored Guard"
-				},
+				"Hydra Soldier",
+				"Hydra Mercenary",
+				"Armored Guard",
 				
 			],
 			"villain": [
-				{
-					"card": "Absorbing Man - 1"
-				}
+				"Absorbing Man - 1"
 			],
 			"schemes": [
 				{
@@ -133,22 +95,14 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "the Power of Aggression"
-				},
-				{
-					"card": "Mockingbird"
-				}					
+				"the Power of Aggression",
+				"Mockingbird"					
 			],
 			"hand1": [
-				{
-					"card": "01056",
-				}
+				"01056"
 			],
 			"villain_misc": [
-				{
-					"card": "Snowy Hillside",
-				}			
+				"Snowy Hillside"			
 
 			]
 		}

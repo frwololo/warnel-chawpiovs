@@ -39,50 +39,26 @@
 				}
 			],
 			"schemes": [
-				{
-					"card": "The Horsemen of Apocalypse"
-				}
+				"The Horsemen of Apocalypse"
 			],
 			"deck_villain": [
-				{
-					"card": "Release the Hounds"
-				},
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Ahab"
-				}
+				"Release the Hounds",
+				"Hydra Soldier",
+				"Hydra Mercenary",
+				"Ahab"
 			],
 			"discard1": [
-				{
-					"card": "Genius"
-				}
+				"Genius"
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Soul Strike"
-				},
-				{
-					"card": "Magik's Crown"
-				},
-				{
-					"card": "Limbo"
-				},
-				{
-					"card": "Bloodgem"
-				}
+				"Mockingbird",
+				"Soul Strike",
+				"Magik's Crown",
+				"Limbo",
+				"Bloodgem"
 			],
 			"set_aside": [
-				{
-					"card": "Magik #45030a"
-				}
+				"Magik #45030a"
 			],
 			"identity1": [
 				{
@@ -100,15 +76,9 @@
 			],
 			"allies1": [],
 			"hand1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Scrying"
-				},
-				{
-					"card": "Stepping Disc"
-				}
+				"Energy",
+				"Scrying",
+				"Stepping Disc"
 			]
 		}
 	},
@@ -164,47 +134,25 @@
 				}
 			],
 			"schemes": [
-				{
-					"card": "The Horsemen of Apocalypse"
-				},
-				{
-					"card": "Release the Hounds"
-				}
+				"The Horsemen of Apocalypse",
+				"Release the Hounds"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Soldier",
+				"Hydra Mercenary"
 			],
 			"discard1": [
-				{
-					"card": "Genius"
-				}
+				"Genius"
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Soul Strike"
-				},
-				{
-					"card": "Magik's Crown"
-				},
-				{
-					"card": "Limbo"
-				},
-				{
-					"card": "Bloodgem"
-				}
+				"Mockingbird",
+				"Soul Strike",
+				"Magik's Crown",
+				"Limbo",
+				"Bloodgem"
 			],
 			"set_aside": [
-				{
-					"card": "Magik #45030a"
-				}
+				"Magik #45030a"
 			],
 			"identity1": [
 				{
@@ -221,20 +169,12 @@
 				}
 			],
 			"enemies1": [
-				{
-					"card": "Ahab"
-				}
+				"Ahab"
 			],
 			"hand1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Scrying"
-				},
-				{
-					"card": "Stepping Disc"
-				}
+				"Energy",
+				"Scrying",
+				"Stepping Disc"
 			]
 		}
 	}

@@ -11,20 +11,12 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Armored Guard"
-				}
+				"Hydra Soldier",
+				"Hydra Mercenary",
+				"Armored Guard"
 			],
 			"villain": [
-				{
-					"card": "Drang - 1"
-				}
+				"Drang - 1"
 			],
 			"schemes": [
 				{
@@ -35,35 +27,21 @@
 				}
 			],
 			"enemies1": [
-				{
-					"card": "Blackjack O'Hare"
-				}
+				"Blackjack O'Hare"
 			],
 			"identity1": [
-				{
-					"card": "Rocket Raccoon #16029a"
-				}
+				"Rocket Raccoon #16029a"
 			],
 			"deck1": [
-				{
-					"card": "the Power of Aggression"
-				},
-				{
-					"card": "Mockingbird"
-				}
+				"the Power of Aggression",
+				"Mockingbird"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Follow Through"
-				}
+				"Follow Through"
 			],
 			"hand1": [
-				{
-					"card": "Relentless Assault"
-				},
-				{
-					"card": "Strength"
-				}
+				"Relentless Assault",
+				"Strength"
 			],
 			"villain_misc": [
 				{
@@ -100,15 +78,9 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Armored Guard"
-				}
+				"Hydra Soldier",
+				"Hydra Mercenary",
+				"Armored Guard"
 			],
 			"villain": [
 				{
@@ -127,37 +99,23 @@
 				}
 			],
 			"discard_villain": [
-				{
-					"card": "Blackjack O'Hare"
-				}
+				"Blackjack O'Hare"
 			],
 			"identity1": [
-				{
-					"card": "Rocket Raccoon #16029a"
-				}
+				"Rocket Raccoon #16029a"
 			],
 			"deck1": [
-				{
-					"card": "the Power of Aggression"
-				}
+				"the Power of Aggression"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Follow Through"
-				}
+				"Follow Through"
 			],
 			"discard1": [
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Relentless Assault"
-				}
+				"Strength",
+				"Relentless Assault"
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"villain_misc": [
 				{

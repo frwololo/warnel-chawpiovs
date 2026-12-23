@@ -11,44 +11,30 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"deck_villain":[	
-				{
-					"card": "explosion"
-				},	
+				"explosion",	
 			
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				},
+				"01097b",
 				{
 					"card": "Bomb scare",
 					"tokens" : {"threat": 3},
 				},				
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"allies1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"hand1": [
-				{
-					"card": "01002"
-				}
+				"01002"
 			]
 		}
 	},
@@ -69,29 +55,21 @@
 		],
 		"board":  {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"discard_villain":[	
-				{
-					"card": "explosion"
-				},	
+				"explosion",	
 			
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				},
+				"01097b",
 				{
 					"card": "Bomb scare",
 					"tokens" : {"threat": 3},
 				},				
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
 				{
@@ -106,9 +84,7 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "01002"
-				}
+				"01002"
 			]
 		}
 	}

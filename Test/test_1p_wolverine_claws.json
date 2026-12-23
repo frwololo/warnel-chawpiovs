@@ -19,19 +19,13 @@
 				}
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Make the Call"
-				}
+				"Make the Call"
 			],
 			"identity1": [
-				{
-					"card": "Wolverine #35001a"
-				}
+				"Wolverine #35001a"
 			],
 			"enemies1": [
 				{
@@ -42,17 +36,11 @@
 				}
 			],
 			"upgrade_support1": [
-				{
-					"card": "Wolverine's Claws"
-				}
+				"Wolverine's Claws"
 			],
 			"hand1": [
-				{
-					"card": "Slice and Dice #35009"
-				},
-				{
-					"card": "Uppercut"
-				}
+				"Slice and Dice #35009",
+				"Uppercut"
 			]
 		}
 	},
@@ -93,14 +81,10 @@
 				}
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Make the Call"
-				}
+				"Make the Call"
 			],
 			"identity1": [
 				{
@@ -111,9 +95,7 @@
 				}
 			],
 			"discard_villain": [
-				{
-					"card": "Hydra bomber"
-				}
+				"Hydra bomber"
 			],
 			"upgrade_support1": [
 				{
@@ -122,14 +104,10 @@
 				}
 			],
 			"discard1": [
-				{
-					"card": "Slice and Dice #35009"
-				}
+				"Slice and Dice #35009"
 			],
 			"hand1": [
-				{
-					"card": "Uppercut"
-				}
+				"Uppercut"
 			]
 		}
 	}

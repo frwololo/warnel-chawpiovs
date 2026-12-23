@@ -11,17 +11,11 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Shocker"
-				},
-				{
-					"card": "Stampede"
-				}
+				"Shocker",
+				"Stampede"
 			],
 			"villain": [
-				{
-					"card": "01113"
-				}
+				"01113"
 			],
 			"schemes": [
 				{
@@ -38,33 +32,19 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Relentless Assault"
-				},
-				{
-					"card": "Chase Them Down"
-				},
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "The Power of Aggression"
-				}
+				"Relentless Assault",
+				"Chase Them Down",
+				"Mockingbird",
+				"The Power of Aggression"
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary"
 			],
 			"identity1": [
-				{
-					"card": "Drax"
-				}
+				"Drax"
 			],
 			"allies1": [
-				{
-					"card": "MoonDragon #19013"
-				}
+				"MoonDragon #19013"
 			]
 		}
 	},
@@ -97,12 +77,8 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Shocker"
-				},
-				{
-					"card": "Stampede"
-				}
+				"Shocker",
+				"Stampede"
 			],
 			"villain": [
 				{
@@ -127,33 +103,19 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Relentless Assault"
-				},
-				{
-					"card": "Chase Them Down"
-				},
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "The Power of Aggression"
-				}
+				"Relentless Assault",
+				"Chase Them Down",
+				"Mockingbird",
+				"The Power of Aggression"
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary"
 			],
 			"identity1": [
-				{
-					"card": "Drax"
-				}
+				"Drax"
 			],
 			"discard1": [
-				{
-					"card": "MoonDragon #19013",
-				}
+				"MoonDragon #19013"
 			]
 		}
 	}

@@ -22,38 +22,22 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "hydra regular"
-				},
-				{
-					"card": "hydra mercenary"
-				},
-				{
-					"card": "Armored Guard"
-				}
+				"hydra regular",
+				"hydra mercenary",
+				"Armored Guard"
 			],
 			"schemes": [
-				{
-					"card": "Attack on Mount Athena"
-				}
+				"Attack on Mount Athena"
 			],
 			"deck1": [
-				{
-					"card": "Jessica Jones"
-				}
+				"Jessica Jones"
 			],
 			"hand1": [
-				{
-					"card": "Clear the Area"
-				},
-				{
-					"card": "Pheromones"
-				}
+				"Clear the Area",
+				"Pheromones"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Woman"
-				}
+				"Spider-Woman"
 			],
 			"others": [
 				{
@@ -93,43 +77,25 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Crossbones - 2",
-				}
+				"Crossbones - 2"
 			],
 			"deck_villain": [
-				{
-					"card": "hydra regular"
-				},
-				{
-					"card": "hydra mercenary"
-				},
-				{
-					"card": "Armored Guard"
-				}
+				"hydra regular",
+				"hydra mercenary",
+				"Armored Guard"
 			],
 			"schemes": [
-				{
-					"card": "Attack on Mount Athena"
-				}
+				"Attack on Mount Athena"
 			],
 			"deck1": [
-				{
-					"card": "Jessica Jones"
-				}
+				"Jessica Jones"
 			],
 			"hand1": [
-				{
-					"card": "Clear the Area"
-				},
-				{
-					"card": "Pheromones"
-				}
+				"Clear the Area",
+				"Pheromones"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Woman"
-				}
+				"Spider-Woman"
 			],
 			"others": [
 				{

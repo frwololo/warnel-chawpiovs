@@ -16,9 +16,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"schemes": [
 				{
@@ -27,50 +25,30 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Bomber"
-				}
+				"Hydra Bomber"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Interrogation Room"
-				}
+				"Interrogation Room"
 			],				
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Web-Shooter"
-				}
+				"Mockingbird",
+				"Web-Shooter"
 			],
 			"deck2": [
-				{
-					"card": "Hawkeye - Clint Barton"
-				}
+				"Hawkeye - Clint Barton"
 			],
 			"identity2": [
-				{
-					"card": "Captain Marvel",
-				}
+				"Captain Marvel"
 			],
 			"hand2": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Nick Fury"
-				}
+				"Mockingbird",
+				"Nick Fury"
 			]
 		}
 	},
@@ -114,9 +92,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"schemes": [
 				{
@@ -125,50 +101,30 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Web-Shooter"
-				}
+				"Mockingbird",
+				"Web-Shooter"
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],			
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"discard_villain": [
-				{
-					"card": "Hydra Bomber"
-				}
+				"Hydra Bomber"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Interrogation Room"
-				}
+				"Interrogation Room"
 			],				
 			"deck2": [
-				{
-					"card": "Hawkeye - Clint Barton"
-				}
+				"Hawkeye - Clint Barton"
 			],
 			"identity2": [
-				{
-					"card": "Captain Marvel"
-				}
+				"Captain Marvel"
 			],
 			"hand2": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Nick Fury"
-				}
+				"Mockingbird",
+				"Nick Fury"
 			]
 		}
 	}

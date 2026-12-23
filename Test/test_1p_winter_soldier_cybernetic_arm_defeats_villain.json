@@ -16,16 +16,12 @@
 					"card": "Gang-Up #01189",
 					"owner_hero_id": 0
 				},
-				{
-					"card": "Hydra Regular"
-				},
+				"Hydra Regular",
 				{
 					"card": "Advance #01186",
 					"owner_hero_id": 0
 				},
-				{
-					"card": "Hydra Mercenary"
-				},				
+				"Hydra Mercenary",				
 			],
 			"villain": [
 				{
@@ -48,9 +44,7 @@
 			"villain_misc": [],
 			"victory_display": [],
 			"set_aside": [
-				{
-					"card": "Magneto - 2"
-				}
+				"Magneto - 2"
 			],
 			"removed_from_game": [],
 			"tmp_pile1": [],
@@ -59,9 +53,7 @@
 			"encounters_facedown1": [],
 			"encounters_reveal1": [],
 			"deck1": [
-				{
-					"card": "MockingBird"
-				}
+				"MockingBird"
 			],
 			"hand1": [
 				{
@@ -135,9 +127,7 @@
 				}
 			],
 			"villain": [
-				{
-					"card": "Magneto - 2"
-				}
+				"Magneto - 2"
 			],
 			"schemes": [
 				{
@@ -159,9 +149,7 @@
 			"encounters_facedown1": [],
 			"encounters_reveal1": [],
 			"deck1": [
-				{
-					"card": "MockingBird"
-				}
+				"MockingBird"
 			],
 			"hand1": [],
 			"discard1": [
@@ -175,12 +163,8 @@
 				}
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Regular"
-				},				
+				"Hydra Mercenary",
+				"Hydra Regular",				
 			],
 			"identity1": [
 				{

@@ -23,43 +23,25 @@
 				}
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Genius"
-				},
-				{
-					"card": "Prehensile Tail"
-				},
-				{
-					"card": "Energy"
-				}
+				"Genius",
+				"Prehensile Tail",
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Nightcrawler"
-				}
+				"Nightcrawler"
 			],
 			"enemies1": [
-				{
-					"card": "Hydra bomber"
-				}
+				"Hydra bomber"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Change of Fortune"
-				}
+				"Change of Fortune"
 			],
 			"hand1": [
-				{
-					"card": "Powerful Punch"
-				},
-				{
-					"card": "Strength"
-				}
+				"Powerful Punch",
+				"Strength"
 			]
 		}
 	},
@@ -88,29 +70,19 @@
 		],
 		"board": {
 			"discard_villain": [
-				{
-					"card": "Hydra bomber"
-				}
+				"Hydra bomber"
 			],
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Genius"
-				}
+				"Genius"
 			],
 			"identity1": [
-				{
-					"card": "Nightcrawler"
-				}
+				"Nightcrawler"
 			],
 			"enemies1": [],
 			"upgrade_support1": [
@@ -120,25 +92,15 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Genius"
-				}
+				"Genius"
 			],
 			"discard1": [
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Powerful Punch"
-				}
+				"Strength",
+				"Powerful Punch"
 			],
 			"hand1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Prehensile Tail"
-				}
+				"Energy",
+				"Prehensile Tail"
 			]
 		}
 	}

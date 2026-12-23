@@ -11,34 +11,22 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"upgrade_support1":[
-				{
-					"card" : "Energy Channel",
-				}
+				"Energy Channel"
 			],
 			"hand1": [
-				{
-					"card": "Spider-Woman - Jessica Drew"
-				}
+				"Spider-Woman - Jessica Drew"
 			]
 		}
 	},
@@ -63,24 +51,16 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"upgrade_support1":[
 				{
@@ -89,9 +69,7 @@
 				}
 			],
 			"discard1": [
-				{
-					"card": "Spider-Woman - Jessica Drew"
-				}
+				"Spider-Woman - Jessica Drew"
 			]
 		}
 	}

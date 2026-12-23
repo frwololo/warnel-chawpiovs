@@ -11,39 +11,21 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Arclight - A"
-				}
+				"Arclight - A"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Back in Action"
-				}
+				"Hydra Regular",
+				"Hydra Mercenary",
+				"Back in Action"
 			],
 			"villain_misc": [
-				{
-					"card": "Routed #40081a"
-				}
+				"Routed #40081a"
 			],
 			"set_aside": [
-				{
-					"card": "Mutant Massacre #40078a"
-				},
-				{
-					"card": "Mutant Massacre #40078b"
-				},
-				{
-					"card": "Morlock #40079"
-				},
-				{
-					"card": "Morlock #40079"
-				}
+				"Mutant Massacre #40078a",
+				"Mutant Massacre #40078b",
+				"Morlock #40079",
+				"Morlock #40079"
 			],
 			"schemes": [
 				{
@@ -62,25 +44,17 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Nathan Summers"
-				}
+				"Nathan Summers"
 			],
 			"upgrade_support1": [],
 			"enemies1": [],
 			"allies1": [],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Strength"
-				}
+				"Mockingbird",
+				"Strength"
 			]
 		}
 	},
@@ -109,36 +83,20 @@
 				}
 			],
 			"discard_villain": [
-				{
-					"card": "Back in Action"
-				}
+				"Back in Action"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Regular",
+				"Hydra Mercenary"
 			],
 			"villain_misc": [
-				{
-					"card": "Routed #40081a"
-				}
+				"Routed #40081a"
 			],
 			"set_aside": [
-				{
-					"card": "Mutant Massacre #40078a"
-				},
-				{
-					"card": "Mutant Massacre #40078b"
-				},
-				{
-					"card": "Morlock #40079"
-				},
-				{
-					"card": "Morlock #40079"
-				}
+				"Mutant Massacre #40078a",
+				"Mutant Massacre #40078b",
+				"Morlock #40079",
+				"Morlock #40079"
 			],
 			"schemes": [
 				{
@@ -157,25 +115,17 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Nathan Summers"
-				}
+				"Nathan Summers"
 			],
 			"upgrade_support1": [],
 			"enemies1": [],
 			"allies1": [],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Strength"
-				}
+				"Mockingbird",
+				"Strength"
 			]
 		}
 	}

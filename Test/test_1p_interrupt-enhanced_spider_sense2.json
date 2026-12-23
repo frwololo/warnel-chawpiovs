@@ -17,35 +17,21 @@
 				}
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck_villain":[
-				{
-					"card": "advance"
-				},		
-				{
-					"card": "Hard to Keep Down"
-				},		
+				"advance",		
+				"Hard to Keep Down",		
 			],			
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"identity1": [
-				{
-					"card": "Peter Parker"
-				}
+				"Peter Parker"
 			],
 			"hand1": [
-				{
-					"card": "enhanced spider-sense"
-				},
-				{
-					"card": "01002"
-				}
+				"enhanced spider-sense",
+				"01002"
 			]
 		}
 	},
@@ -73,32 +59,20 @@
 				}
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck_villain": [
-				{
-					"card": "advance"
-				}			
+				"advance"			
 			],
 			"discard_villain": [
-				{
-					"card": "Hard to Keep Down"
-				}			
+				"Hard to Keep Down"			
 			],			
 			"identity1": [
-				{
-					"card": "Peter Parker"
-				}
+				"Peter Parker"
 			],
 			"hand1": [		
-				{
-					"card": "enhanced spider-sense"
-				},
-				{
-					"card": "01002"
-				},	
+				"enhanced spider-sense",
+				"01002",	
 
 			]
 		}

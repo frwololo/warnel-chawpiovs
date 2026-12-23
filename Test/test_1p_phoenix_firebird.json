@@ -11,28 +11,16 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Shocker"
-				},
-				{
-					"card": "Stampede"
-				},
-				{
-					"card": "Burning Hunger"
-				}
+				"Shocker",
+				"Stampede",
+				"Burning Hunger"
 			],
 			"villain": [
-				{
-					"card": "01113"
-				}
+				"01113"
 			],
 			"set_aside": [
-				{
-					"card": "Consume the World"
-				},
-				{
-					"card": "Dark Phoenix"
-				}
+				"Consume the World",
+				"Dark Phoenix"
 			],
 			"schemes": [
 				{
@@ -43,18 +31,10 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Relentless Assault"
-				},
-				{
-					"card": "Chase Them Down"
-				},
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "The Power of Aggression"
-				}
+				"Relentless Assault",
+				"Chase Them Down",
+				"Mockingbird",
+				"The Power of Aggression"
 			],
 			"enemies1": [],
 			"upgrade_support1": [
@@ -75,9 +55,7 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Phoenix Firebird"
-				}
+				"Phoenix Firebird"
 			]
 		}
 	},
@@ -102,28 +80,16 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Shocker"
-				},
-				{
-					"card": "Stampede"
-				},
-				{
-					"card": "Burning Hunger"
-				}
+				"Shocker",
+				"Stampede",
+				"Burning Hunger"
 			],
 			"villain": [
-				{
-					"card": "01113"
-				}
+				"01113"
 			],
 			"set_aside": [
-				{
-					"card": "Consume the World"
-				},
-				{
-					"card": "Dark Phoenix"
-				}
+				"Consume the World",
+				"Dark Phoenix"
 			],
 			"schemes": [
 				{
@@ -134,18 +100,10 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Relentless Assault"
-				},
-				{
-					"card": "Chase Them Down"
-				},
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "The Power of Aggression"
-				}
+				"Relentless Assault",
+				"Chase Them Down",
+				"Mockingbird",
+				"The Power of Aggression"
 			],
 			"enemies1": [],
 			"upgrade_support1": [
@@ -166,9 +124,7 @@
 				}
 			],
 			"discard1": [
-				{
-					"card": "Phoenix Firebird"
-				}
+				"Phoenix Firebird"
 			]
 		}
 	}

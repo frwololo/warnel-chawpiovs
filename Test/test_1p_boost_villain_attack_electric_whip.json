@@ -11,60 +11,32 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},			
-				{
-					"card": "Hydra Mercenary"
-				},			
-				{
-					"card": "electric whip attack"
-				}
+				"Advance",			
+				"Hydra Mercenary",			
+				"electric whip attack"
 			],			
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				},
-				{
-					"card": "Black Cat"
-				},
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Energy"
-				},				
+				"Backflip",
+				"Black Cat",
+				"Strength",
+				"Energy",				
 			],
 			"identity1": [
-				{
-					"card": "Iron Man"
-				}
+				"Iron Man"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Mark V Helmet"
-				},
-				{
-					"card": "Mark V Armor"
-				}				
+				"Mark V Helmet",
+				"Mark V Armor"				
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Energy Absorption"
-				}
+				"Mockingbird",
+				"Energy Absorption"
 			],
 		}
 	},
@@ -97,67 +69,39 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"discard_villain": [
-				{
-					"card": "electric whip attack"
-				}			
+				"electric whip attack"			
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},					
+				"Advance",					
 			],			
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				},
-				{
-					"card": "Black Cat"
-				},
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Energy"
-				},				
+				"Backflip",
+				"Black Cat",
+				"Strength",
+				"Energy",				
 			],
 			"identity1": [
-				{
-					"card": "Iron Man"
-				}
+				"Iron Man"
 			],
 			"discard1": [
-				{
-					"card": "Mark V Helmet"
-				},			
+				"Mark V Helmet",			
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Mercenary"
-				},	
+				"Hydra Mercenary",	
 			],
 			"upgrade_support1": [
 
-				{
-					"card": "Mark V Armor"
-				}				
+				"Mark V Armor"				
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Energy Absorption"
-				}
+				"Mockingbird",
+				"Energy Absorption"
 			],
 		}
 	}

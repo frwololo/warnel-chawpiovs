@@ -11,31 +11,17 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Assault"
-				},
-				{
-					"card": "Caught Off guard"
-				},
-				{
-					"card": "Advance"
-				}
+				"Hydra Soldier",
+				"Hydra Mercenary",
+				"Assault",
+				"Caught Off guard",
+				"Advance"
 			],
 			"villain": [
-				{
-					"card": "Sandman - 1"
-				}
+				"Sandman - 1"
 			],
 			"schemes": [
-				{
-					"card": "Hapless Pedestrians"
-				}
+				"Hapless Pedestrians"
 			],
 			"villain_misc": [
 				{
@@ -46,22 +32,14 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"identity1": [
-				{
-					"card": "Ghost-Spider",
-				}
+				"Ghost-Spider"
 			],
 			"hand1": [
-				{
-					"card": "Jump Flip"
-				},
-				{
-					"card": "Bait and Switch"
-				},				
+				"Jump Flip",
+				"Bait and Switch",				
 			]
 		}
 	},
@@ -95,21 +73,11 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Assault"
-				},
-				{
-					"card": "Caught Off guard"
-				},
-				{
-					"card": "Advance"
-				}
+				"Hydra Soldier",
+				"Hydra Mercenary",
+				"Assault",
+				"Caught Off guard",
+				"Advance"
 			],
 			"villain": [
 				{
@@ -118,9 +86,7 @@
 				}
 			],
 			"schemes": [
-				{
-					"card": "Hapless Pedestrians"
-				}
+				"Hapless Pedestrians"
 			],
 			"villain_misc": [
 				{
@@ -131,22 +97,14 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"identity1": [
-				{
-					"card": "Ghost-Spider",
-				}
+				"Ghost-Spider"
 			],
 			"hand1": [
-				{
-					"card": "Jump Flip"
-				},
-				{
-					"card": "Bait and Switch"
-				},				
+				"Jump Flip",
+				"Bait and Switch",				
 			]
 		}
 	}

@@ -11,18 +11,10 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Pacification"
-				},					
-				{
-					"card": "Hydra Mercenary"
-				},			
-				{
-					"card": "Channeling Trance"
-				}				
+				"Hydra Soldier",
+				"Pacification",					
+				"Hydra Mercenary",			
+				"Channeling Trance"				
 			],
 			"schemes": [
 				{
@@ -43,24 +35,14 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Zone of Silence"
-				},
-				{
-					"card": "Audacity"
-				},	
-				{
-					"card": "Magic Attack"
-				},					
+				"Zone of Silence",
+				"Audacity",	
+				"Magic Attack",					
 				
 			],
 			"hand1": [
-				{
-					"card": "Cosmic Awareness"
-				},
-				{
-					"card": "Strength"
-				}				
+				"Cosmic Awareness",
+				"Strength"				
 			],
 			"enemies1": [
 				{
@@ -99,18 +81,10 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Pacification"
-				},					
-				{
-					"card": "Hydra Mercenary"
-				},			
-				{
-					"card": "Channeling Trance"
-				}				
+				"Hydra Soldier",
+				"Pacification",					
+				"Hydra Mercenary",			
+				"Channeling Trance"				
 			],
 			"schemes": [
 				{
@@ -131,24 +105,14 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Zone of Silence"
-				},
+				"Zone of Silence",
 				
 			],
 			"discard1": [
-				{
-					"card": "Strength"
-				},	
-				{
-					"card": "Magic Attack"
-				},				
-				{
-					"card": "Audacity"
-				},
-				{
-					"card": "Cosmic Awareness"
-				},				
+				"Strength",	
+				"Magic Attack",				
+				"Audacity",
+				"Cosmic Awareness",				
 			],
 			"enemies1": [
 				{

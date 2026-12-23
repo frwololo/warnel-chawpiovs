@@ -15,59 +15,35 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 2"
-				}
+				"Rhino - 2"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Mother's Orders"
-				}
+				"Hydra Regular",
+				"Hydra Mercenary",
+				"Mother's Orders"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"set_aside": [
-				{
-					"card": "Wasp #13001c"
-				}
+				"Wasp #13001c"
 			],
 			"identity1": [
-				{
-					"card": "Wasp #13001a"
-				}
+				"Wasp #13001a"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Combat Training"
-				}
+				"Combat Training"
 			],
 			"enemies1": [],
 			"allies1": [
-			{
-				"card": "Jessica Jones"
-			}
+			"Jessica Jones"
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Rapid Growth #13005"
-				}
+				"Mockingbird",
+				"Rapid Growth #13005"
 			]
 		}
 	},
@@ -92,53 +68,33 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 2"
-				}
+				"Rhino - 2"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Regular"
-				}
+				"Hydra Regular"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Wasp #13001a",
-				}
+				"Wasp #13001a"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Combat Training"
-				}
+				"Combat Training"
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary"
 			],
 			"discard1": [
-						{
-				"card": "Jessica Jones"
-			}
+						"Jessica Jones"
 			],
 			"allies1": [],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Rapid Growth #13005"
-				}
+				"Mockingbird",
+				"Rapid Growth #13005"
 			]
 		}
 	}

@@ -20,15 +20,9 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Back in Action"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Regular",
+				"Back in Action",
+				"Hydra Mercenary"
 			],
 			"set_aside": [],
 			"schemes": [
@@ -40,36 +34,20 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Uppercut"
-				},
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Tag Team"
-				},
-				{
-					"card": "Nick Fury"
-				},
-				{
-					"card": "Avengers Mansion"
-				}
+				"Energy",
+				"Uppercut",
+				"Strength",
+				"Tag Team",
+				"Nick Fury",
+				"Avengers Mansion"
 			],
 			"identity1": [
-				{
-					"card": "Red Hulk"
-				}
+				"Red Hulk"
 			],
 			"discard1": [],
 			"enemies1": [],
 			"upgrade_support1": [
-				{
-					"card": "Fury"
-				},
+				"Fury",
 				{
 					"card": "Overheating",
 					"tokens": {
@@ -78,18 +56,10 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Smash"
-				},
-				{
-					"card": "Military Intelligence"
-				},
-				{
-					"card": "Gamma Base"
-				},
-				{
-					"card": "Gamma Absorption"
-				}
+				"Smash",
+				"Military Intelligence",
+				"Gamma Base",
+				"Gamma Absorption"
 			]
 		}
 	},
@@ -123,12 +93,8 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Back in Action"
-				}
+				"Hydra Regular",
+				"Back in Action"
 			],
 			"set_aside": [],
 			"schemes": [
@@ -140,36 +106,20 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Red Hulk"
-				}
+				"Red Hulk"
 			],
 			"discard1": [
-				{
-					"card": "Avengers Mansion"
-				},
-				{
-					"card": "Nick Fury"
-				},
-				{
-					"card": "Tag Team"
-				},
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Uppercut"
-				}
+				"Avengers Mansion",
+				"Nick Fury",
+				"Tag Team",
+				"Strength",
+				"Uppercut"
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary"
 			],
 			"upgrade_support1": [
 				{
@@ -186,18 +136,10 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Smash"
-				},
-				{
-					"card": "Military Intelligence"
-				},
-				{
-					"card": "Gamma Base"
-				},
-				{
-					"card": "Gamma Absorption"
-				}
+				"Smash",
+				"Military Intelligence",
+				"Gamma Base",
+				"Gamma Absorption"
 			]
 		}
 	}

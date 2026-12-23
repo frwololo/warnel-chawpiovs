@@ -15,53 +15,31 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Tech Theft"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Yellowjacket's plan"
-				}
+				"Advance",
+				"Tech Theft",
+				"Hydra Mercenary",
+				"Hydra Regular",
+				"Yellowjacket's plan"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Ant-Man #12001c"
-				}
+				"Ant-Man #12001c"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Wrist Gauntlets"
-				}
+				"Wrist Gauntlets"
 			],
 			"enemies1": [],
 			"allies1": [],
 			"hand1": [
-				{
-					"card": "Strength"
-				}
+				"Strength"
 			]
 		}
 	},
@@ -82,56 +60,34 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"discard_villain": [
-				{
-					"card": "Hydra Regular"
-				},			
-				{
-					"card": "Hydra Mercenary"
-				},
+				"Hydra Regular",			
+				"Hydra Mercenary",
 
-				{
-					"card": "Yellowjacket's plan"
-				}
+				"Yellowjacket's plan"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				}
+				"Advance"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				},
-				{
-					"card": "Tech Theft"
-				}
+				"01097b",
+				"Tech Theft"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Ant-Man #12001c"
-				}
+				"Ant-Man #12001c"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Wrist Gauntlets"
-				}
+				"Wrist Gauntlets"
 			],
 			"enemies1": [],
 			"allies1": [],
 			"hand1": [
-				{
-					"card": "Strength"
-				}
+				"Strength"
 			]
 		}
 	}

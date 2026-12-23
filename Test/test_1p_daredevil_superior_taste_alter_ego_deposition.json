@@ -153,18 +153,12 @@
 				}
 			],
 			"deck_sense1": [
-				{
-					"card": "Superior Taste #60006"
-				}
+				"Superior Taste #60006"
 			],
 			"hand1": [],
 			"discard1": [
-				{
-					"card": "Deposition #60009"
-				},
-				{
-					"card": "Cross-Examination"
-				}
+				"Deposition #60009",
+				"Cross-Examination"
 			]
 		}
 	}

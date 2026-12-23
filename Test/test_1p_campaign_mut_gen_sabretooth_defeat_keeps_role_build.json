@@ -26,35 +26,23 @@
 		],
 		"board": {
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "She-Hulk"
-				}
+				"She-Hulk"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Metro P.D."
-				}
+				"Metro P.D."
 			],
 			"enemies1": [],
 			"allies1": [
-							{
-					"card": "Robert Kelly"
-				}
+							"Robert Kelly"
 			],
 			"hand1": [
-				{
-					"card": "Strength"
-				}
+				"Strength"
 			],
 			"villain": [
-				{
-					"card": "Sabretooth - 2 #32061"
-				}
+				"Sabretooth - 2 #32061"
 			],
 			"schemes": [
 				{
@@ -65,23 +53,13 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Nimrod"
-				},				
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Advance"
-				},
+				"Hydra Regular",
+				"Nimrod",				
+				"Hydra Mercenary",
+				"Advance",
 			],
 			"victory_display": [
-				{
-					"card": "Bastion"
-				}
+				"Bastion"
 			]
 		}
 	},

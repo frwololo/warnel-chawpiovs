@@ -11,40 +11,24 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck_villain":[
-				{
-					"card": "advance"
-				},		
-				{
-					"card": "stampede"
-				},		
+				"advance",		
+				"stampede",		
 			],			
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"hand1": [
-				{
-					"card": "enhanced spider-sense"
-				},
-				{
-					"card": "01002"
-				}
+				"enhanced spider-sense",
+				"01002"
 			]
 		}
 	},
@@ -75,37 +59,23 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck_villain": [
-				{
-					"card": "advance"
-				}			
+				"advance"			
 			],
 			"discard_villain": [
-				{
-					"card": "stampede"
-				}			
+				"stampede"			
 			],			
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"discard1": [
-				{
-					"card": "01002"
-				},			
-				{
-					"card": "enhanced spider-sense"
-				},
+				"01002",			
+				"enhanced spider-sense",
 
 			]
 		}

@@ -11,42 +11,24 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"deck_villain":[			
-				{
-					"card": "Enhanced Ivory Horn"
-				},
+				"Enhanced Ivory Horn",
 			
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"hand1": [
-				{
-					"card": "Swinging Web Kick"
-				},
-				{
-					"card": "Backflip"
-				},
-				{
-					"card": "Web-Shooter"
-				},
-				{
-					"card": "Avengers Mansion"
-				},
-				{
-					"card": "First Aid"
-				}				
+				"Swinging Web Kick",
+				"Backflip",
+				"Web-Shooter",
+				"Avengers Mansion",
+				"First Aid"				
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"allies1": [
 				{
@@ -55,9 +37,7 @@
 				}
 			],
 			"upgrade_support1": [
-				{
-					"card": "Combat Training",
-				}
+				"Combat Training"
 			]			
 			
 		}
@@ -96,54 +76,32 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"others":[			
-				{
-					"card": "Enhanced Ivory Horn"
-				},
+				"Enhanced Ivory Horn",
 			
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"hand1": [
-				{
-					"card": "Swinging Web Kick"
-				},
-				{
-					"card": "Backflip"
-				},
-				{
-					"card": "Web-Shooter"
-				},
+				"Swinging Web Kick",
+				"Backflip",
+				"Web-Shooter",
 			],
 			"discard1" :[
-				{
-					"card": "Avengers Mansion"
-				},
-				{
-					"card": "First Aid"
-				}				
+				"Avengers Mansion",
+				"First Aid"				
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"allies1": [
-				{
-					"card": "Mockingbird",
-				}
+				"Mockingbird"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Combat Training",
-				}
+				"Combat Training"
 			]			
 			
 		}

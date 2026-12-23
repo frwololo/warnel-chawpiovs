@@ -11,26 +11,14 @@
 		],
 		"board": {
 			"set_aside": [
-				{
-					"card": "Elektra"
-				},
-				{
-					"card": "Shang-Chi #04098"
-				}
+				"Elektra",
+				"Shang-Chi #04098"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Armored Guard"
-				},
-				{
-					"card": "Captured by Hydra"
-				}
+				"Hydra Soldier",
+				"Hydra Mercenary",
+				"Armored Guard",
+				"Captured by Hydra"
 			],
 			"villain": [
 				{
@@ -49,28 +37,16 @@
 				}
 			],
 			"identity1": [
-				{
-					"card": "Spider-Woman"
-				}
+				"Spider-Woman"
 			],
 			"hand1": [
-				{
-					"card": "Spider-Man - Peter Parker #04045"
-				},
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "The Power of Aggression"
-				}
+				"Spider-Man - Peter Parker #04045",
+				"Strength",
+				"Energy",
+				"The Power of Aggression"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Heroic Intuition"
-				}
+				"Heroic Intuition"
 			]
 		}
 	},
@@ -112,23 +88,13 @@
 		],
 		"board": {
 			"set_aside": [
-				{
-					"card": "Elektra"
-				},
-				{
-					"card": "Captured by Hydra"
-				}				
+				"Elektra",
+				"Captured by Hydra"				
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Armored Guard"
-				},
+				"Hydra Soldier",
+				"Hydra Mercenary",
+				"Armored Guard",
 			],
 			"villain": [
 				{
@@ -147,36 +113,22 @@
 				}
 			],
 			"identity1": [
-				{
-					"card": "Spider-Woman"
-				}
+				"Spider-Woman"
 			],
 			"hand1": [
-				{
-					"card": "Shang-Chi #04098"
-				}
+				"Shang-Chi #04098"
 			],
 			"allies1": [
-				{
-					"card": "Spider-Man - Peter Parker #04045"
-				},
+				"Spider-Man - Peter Parker #04045",
 			],
 			"discard1": [
-				{
-					"card": "The Power of Aggression"
-				},
-				{
-					"card": "Energy"
-				},				
-				{
-					"card": "Strength"
-				},
+				"The Power of Aggression",
+				"Energy",				
+				"Strength",
 
 			],
 			"upgrade_support1": [
-				{
-					"card": "Heroic Intuition"
-				}
+				"Heroic Intuition"
 			]
 		}
 	}

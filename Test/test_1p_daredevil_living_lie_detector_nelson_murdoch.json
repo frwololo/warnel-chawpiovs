@@ -109,12 +109,8 @@
 				}
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Regular"
-				}
+				"Hydra Mercenary",
+				"Hydra Regular"
 			],
 			"upgrade_support1": [
 				{
@@ -197,9 +193,7 @@
 					"card": "Flight Serum #60191",
 					"owner_hero_id": 0
 				},
-				{
-					"card": "Deadliest Man Alive"
-				}
+				"Deadliest Man Alive"
 			],
 			"deck_villain": [
 				{
@@ -294,9 +288,7 @@
 				}
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Mercenary"
-				},
+				"Hydra Mercenary",
 				{
 					"card": "Hydra Regular",
 					"tokens": {

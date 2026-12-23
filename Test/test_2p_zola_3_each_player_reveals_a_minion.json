@@ -35,51 +35,29 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Regular"
-				}
+				"Advance",
+				"Hydra Mercenary",
+				"Hydra Soldier",
+				"Hydra Regular"
 			],
 			"discard_villain": [],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				},
-				{
-					"card": "Strength"
-				}
+				"Backflip",
+				"Strength"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"hand1": [],
 			"deck2": [
-				{
-					"card": "Maria Hill"
-				},
-				{
-					"card": "Make the call"
-				}
+				"Maria Hill",
+				"Make the call"
 			],
 			"identity2": [
-				{
-					"card": "Captain Marvel"
-				}
+				"Captain Marvel"
 			],
 			"hand2": []
 		}
@@ -122,27 +100,17 @@
 		"phase": "PLAYER_TURN",
 		"board": {
 			"villain": [
-				{
-					"card": "Zola - 3 #04111"
-				}
+				"Zola - 3 #04111"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Regular"
-				}
+				"Advance",
+				"Hydra Regular"
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary"
 			],
 			"enemies2": [
-				{
-					"card": "Hydra Soldier"
-				}
+				"Hydra Soldier"
 			]
 		}
 	}

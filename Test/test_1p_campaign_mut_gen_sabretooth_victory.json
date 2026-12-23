@@ -15,26 +15,18 @@
 		],
 		"board": {
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "She-Hulk"
-				}
+				"She-Hulk"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Metro P.D."
-				}
+				"Metro P.D."
 			],
 			"enemies1": [],
 			"allies1": [],
 			"hand1": [
-				{
-					"card": "Strength"
-				}
+				"Strength"
 			],
 			"villain": [
 				{
@@ -46,28 +38,16 @@
 				}
 			],
 			"schemes": [
-				{
-					"card": "Stalked by Sabretooth - 1B"
-				}
+				"Stalked by Sabretooth - 1B"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Nimrod"
-				}
+				"Hydra Regular",
+				"Hydra Mercenary",
+				"Advance",
+				"Nimrod"
 			],
 			"victory_display": [
-				{
-					"card": "Bastion"
-				}
+				"Bastion"
 			]
 		}
 	},

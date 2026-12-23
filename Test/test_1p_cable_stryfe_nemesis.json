@@ -11,20 +11,12 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Advance"
-				}
+				"Hydra Mercenary",
+				"Hydra Soldier",
+				"Advance"
 			],
 			"schemes": [
 				{
@@ -35,48 +27,28 @@
 				}
 			],
 			"victory_display": [
-				{
-					"card": "Lock and Load"
-				}
+				"Lock and Load"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Psimitar"
-				},
-				{
-					"card": "Sidearm #40030"
-				}
+				"Energy",
+				"Psimitar",
+				"Sidearm #40030"
 			],
 			"identity1": [
-				{
-					"card": "Cable"
-				}
+				"Cable"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Temporal Leap"
-				}
+				"Temporal Leap"
 			],
 			"enemies1": [
-				{
-					"card": "Stryfe #40032"
-				}
+				"Stryfe #40032"
 			],
 			"allies1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"hand1": [
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Lead from the Front"
-				}
+				"Strength",
+				"Lead from the Front"
 			]
 		}
 	},
@@ -128,15 +100,9 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Advance"
-				}
+				"Hydra Mercenary",
+				"Hydra Soldier",
+				"Advance"
 			],
 			"schemes": [
 				{
@@ -147,30 +113,18 @@
 				}
 			],
 			"victory_display": [
-				{
-					"card": "Lock and Load"
-				}
+				"Lock and Load"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Psimitar"
-				},
-				{
-					"card": "Sidearm #40030"
-				}
+				"Energy",
+				"Psimitar",
+				"Sidearm #40030"
 			],
 			"identity1": [
-				{
-					"card": "Cable"
-				}
+				"Cable"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Temporal Leap"
-				}
+				"Temporal Leap"
 			],
 			"enemies1": [
 				{
@@ -181,17 +135,11 @@
 				}
 			],
 			"allies1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"discard1": [
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Lead from the Front"
-				}
+				"Strength",
+				"Lead from the Front"
 			]
 		}
 	}

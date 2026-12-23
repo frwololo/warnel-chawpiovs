@@ -11,9 +11,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Unus - 3"
-				}
+				"Unus - 3"
 			],
 			"schemes": [
 				{
@@ -30,44 +28,24 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Infinite Hunter"
-				}
+				"Advance",
+				"Hydra Mercenary",
+				"Infinite Hunter"
 			],
 			"discard1": [
-				{
-					"card": "Stored Energy"
-				},
-				{
-					"card": "Genius"
-				},
-				{
-					"card": "Advanced Suit"
-				}
+				"Stored Energy",
+				"Genius",
+				"Advanced Suit"
 			],
 			"deck1": [
-				{
-					"card": "Team Training"
-				},
-				{
-					"card": "Mockingbird"
-				}
+				"Team Training",
+				"Mockingbird"
 			],
 			"identity1": [
-				{
-					"card": "Bishop"
-				}
+				"Bishop"
 			],
 			"hand1": [
-				{
-					"card": "Energy Conversion"
-				}
+				"Energy Conversion"
 			]
 		}
 	},
@@ -108,9 +86,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Unus - 3"
-				}
+				"Unus - 3"
 			],
 			"schemes": [
 				{
@@ -127,41 +103,23 @@
 				}
 			],
 			"discard_villain": [
-				{
-					"card": "Infinite Hunter"
-				}
+				"Infinite Hunter"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				}
+				"Advance"
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary"
 			],
 			"discard1": [
-				{
-					"card": "Advanced Suit"
-				},
-				{
-					"card": "Energy Conversion"
-				}
+				"Advanced Suit",
+				"Energy Conversion"
 			],
 			"deck1": [
-				{
-					"card": "Genius"
-				},		
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Stored Energy"
-				},				
-				{
-					"card": "Team Training"
-				},
+				"Genius",		
+				"Mockingbird",
+				"Stored Energy",				
+				"Team Training",
 
 
 			],

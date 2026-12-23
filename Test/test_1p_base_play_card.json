@@ -11,38 +11,22 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"hand1": [
-				{
-					"card": "Jessica Jones"
-				},		
-				{
-					"card": "Black Cat - Felicia Hardy"
-				},
-				{
-					"card": "MockingBird"
-				},
-				{
-					"card": "Swinging Web Kick"
-				}
+				"Jessica Jones",		
+				"Black Cat - Felicia Hardy",
+				"MockingBird",
+				"Swinging Web Kick"
 			]
 		}
 	},
@@ -63,40 +47,24 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"allies1": [
-				{
-					"card": "Jessica Jones"
-				}
+				"Jessica Jones"
 			],
 			"discard1": [	
-				{
-					"card": "Swinging Web Kick"
-				},
-				{
-					"card": "MockingBird"
-				},
-				{
-					"card": "Black Cat - Felicia Hardy"
-				},				
+				"Swinging Web Kick",
+				"MockingBird",
+				"Black Cat - Felicia Hardy",				
 			]
 		}
 	}

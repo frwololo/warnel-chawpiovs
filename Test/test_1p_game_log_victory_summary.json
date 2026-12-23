@@ -12,15 +12,9 @@
 		"board": {
 			"discard_villain": [],
 			"deck_villain": [
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Advance"
-				}
+				"Hydra Regular",
+				"Hydra Mercenary",
+				"Advance"
 			],
 			"villain": [
 				{
@@ -142,9 +136,7 @@
 			"discard1": [],
 			"enemies1": [],
 			"identity1": [
-				{
-					"card": "Wasp #13001a"
-				}
+				"Wasp #13001a"
 			],
 			"allies1": [],
 			"upgrade_support1": [],
@@ -183,25 +175,15 @@
 			"discard_villain": [
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},				
-				{
-					"card": "Advance"
-				}				
+				"Hydra Regular",
+				"Hydra Mercenary",				
+				"Advance"				
 			],
 			"villain": [
-				{
-					"card": "Toad - A #32124a",
-				},
+				"Toad - A #32124a",
 			],
 			"schemes": [
-				{
-					"card": "The Basketball Court - 2B #32128b"
-				},			
+				"The Basketball Court - 2B #32128b",			
 			],
 			"villain_misc": [
 				{
@@ -215,9 +197,7 @@
 					"owner_hero_id": 0
 				},
 
-				{
-					"card": "Avalanche - A #32121a",
-				}				
+				"Avalanche - A #32121a"				
 			],
 			"set_aside": [
 				{

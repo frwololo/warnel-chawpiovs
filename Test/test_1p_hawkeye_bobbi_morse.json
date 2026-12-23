@@ -11,45 +11,27 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Absorbing Man - 1"
-				}
+				"Absorbing Man - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},				
-				{
-					"card": "Armored Guard"
-				},					
-				{
-					"card": "Assault"
-				},
+				"Hydra Soldier",				
+				"Armored Guard",					
+				"Assault",
 			],
 			"schemes": [
-				{
-					"card": "None shall Pass"
-				}
+				"None shall Pass"
 			],
 			"deck1": [
-				{
-					"card": "Explosive Arrow"
-				}
+				"Explosive Arrow"
 			],
 			"identity1": [
-				{
-					"card": "Hawkeye #04001a"
-				}
+				"Hawkeye #04001a"
 			],
 			"allies1":[
-				{
-					"card" : "04004",
-				},			
+				"04004",			
 			],
 			"hand1": [
-				{
-					"card": "Sonic Arrow"
-				},
+				"Sonic Arrow",
 			]
 		}
 	},
@@ -79,39 +61,25 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Absorbing Man - 1"
-				}
+				"Absorbing Man - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},			
+				"Hydra Soldier",			
 			],
 			"schemes": [
-				{
-					"card": "None shall Pass"
-				}
+				"None shall Pass"
 			],
 			"deck1": [
-				{
-					"card": "Explosive Arrow"
-				}
+				"Explosive Arrow"
 			],
 			"identity1": [
-				{
-					"card": "Hawkeye #04001a"
-				}
+				"Hawkeye #04001a"
 			],
 			"hand1":[
-				{
-					"card" : "04004",
-				},			
+				"04004",			
 			],
 			"discard1": [
-				{
-					"card": "Sonic Arrow"
-				},
+				"Sonic Arrow",
 			]
 		}
 	}

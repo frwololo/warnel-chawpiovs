@@ -11,65 +11,35 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Advance",
+				"Hydra Mercenary"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Genius"
-				},
-				{
-					"card": "Combat Training"
-				},
-				{
-					"card": "Full Auto"
-				},
-				{
-					"card": "Make the Call"
-				},
-				{
-					"card": "Energy"
-				},				
+				"Genius",
+				"Combat Training",
+				"Full Auto",
+				"Make the Call",
+				"Energy",				
 			],
 			"identity1": [
-				{
-					"card": "War Machine"
-				}
+				"War Machine"
 			],
 			"upgrade_support1": [],
 			"enemies1": [
-				{
-					"card": "Hydra Regular"
-				}
+				"Hydra Regular"
 			],
 			"allies1": [],
 			"hand1": [
-				{
-					"card": "Captain Marvel #23013"
-				},
-				{
-					"card": "Sneak Attack #23017"
-				},
-				{
-					"card": "Jessica Jones"
-				},
-				{
-					"card": "Goliath - Bill Foster #23015"
-				},				
+				"Captain Marvel #23013",
+				"Sneak Attack #23017",
+				"Jessica Jones",
+				"Goliath - Bill Foster #23015",				
 			]
 		}
 	},
@@ -112,65 +82,37 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Advance",
+				"Hydra Mercenary"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Genius"
-				},
+				"Genius",
 			],
 			"identity1": [
-				{
-					"card": "War Machine"
-				}
+				"War Machine"
 			],
 			"upgrade_support1": [],
 			"enemies1": [
-				{
-					"card": "Hydra Regular"
-				}
+				"Hydra Regular"
 			],
 			"allies1": [
-				{
-					"card": "Captain Marvel #23013"
-				}
+				"Captain Marvel #23013"
 			],
 			"discard1": [
-				{
-					"card": "Jessica Jones"
-				},
-				{
-					"card": "Sneak Attack #23017"
-				},
-				{
-					"card": "Energy"
-				},				
-				{
-					"card": "Make the Call"
-				},
-				{
-					"card": "Full Auto"
-				},				
-				{
-					"card": "Combat Training"
-				},
+				"Jessica Jones",
+				"Sneak Attack #23017",
+				"Energy",				
+				"Make the Call",
+				"Full Auto",				
+				"Combat Training",
 
 
 			],
 			"hand1": [
-							{
-					"card": "Goliath - Bill Foster #23015"
-				},
+							"Goliath - Bill Foster #23015",
 			]
 		}
 	}

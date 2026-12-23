@@ -11,19 +11,13 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Ronan the Accuser - 1"
-				}
+				"Ronan the Accuser - 1"
 			],
 			"villain_misc": [
-				{
-					"card": "Kree Command Ship"
-				}
+				"Kree Command Ship"
 			],
 			"deck_villain": [
-				{
-					"card": "Symbiotic Thrall"
-				}
+				"Symbiotic Thrall"
 			],
 			"schemes": [
 				{
@@ -48,17 +42,11 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Fighting Fit"
-				}
+				"Strength",
+				"Fighting Fit"
 			],
 			"identity1": [
-				{
-					"card": "Groot #16001a"
-				}
+				"Groot #16001a"
 			]
 		}
 	},
@@ -80,19 +68,13 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Ronan the Accuser - 1"
-				}
+				"Ronan the Accuser - 1"
 			],
 			"villain_misc": [
-				{
-					"card": "Kree Command Ship"
-				}
+				"Kree Command Ship"
 			],
 			"deck_villain": [
-				{
-					"card": "Symbiotic Thrall"
-				}
+				"Symbiotic Thrall"
 			],
 			"schemes": [
 				{
@@ -117,17 +99,11 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Fighting Fit"
-				}
+				"Strength",
+				"Fighting Fit"
 			],
 			"identity1": [
-				{
-					"card": "Groot #16001a"
-				}
+				"Groot #16001a"
 			]
 		}
 	}

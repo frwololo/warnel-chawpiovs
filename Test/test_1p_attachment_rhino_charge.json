@@ -16,50 +16,28 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"deck_villain":[			
-				{
-					"card": "charge"
-				},
+				"charge",
 			
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Jessica Jones"
-				},
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "The power of Justice"
-				},
-				{
-					"card": "Aunt May"
-				},
-				{
-					"card": "Spider-Tracer"
-				},				
+				"Jessica Jones",
+				"Strength",
+				"Energy",
+				"The power of Justice",
+				"Aunt May",
+				"Spider-Tracer",				
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"allies1": [
-				{
-					"card": "Mockingbird",
-				}
+				"Mockingbird"
 			]
 		}
 	},
@@ -89,39 +67,21 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"discard_villain":[
-				{
-					"card": "charge"
-				},						
+				"charge",						
 			],			
 			"schemes": [
-				{
-					"card": "01097b",
-				}
+				"01097b"
 			],
 			"hand1": [
-				{
-					"card": "Jessica Jones"
-				},
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "The power of Justice"
-				},
-				{
-					"card": "Aunt May"
-				},
-				{
-					"card": "Spider-Tracer"
-				},				
+				"Jessica Jones",
+				"Strength",
+				"Energy",
+				"The power of Justice",
+				"Aunt May",
+				"Spider-Tracer",				
 			],
 			"identity1": [
 				{
@@ -130,9 +90,7 @@
 				}
 			],
 			"discard1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			]
 		}
 	}

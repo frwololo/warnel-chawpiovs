@@ -11,9 +11,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01113"
-				}
+				"01113"
 			],
 			"schemes": [
 				{
@@ -24,43 +22,21 @@
 				}
 			],
 			"set_aside": [
-				{
-					"card": "01117a"
-				},
-				{
-					"card": "01117b"
-				}
+				"01117a",
+				"01117b"
 			],
 			"deck_villain": [
-				{
-					"card": "Weapons Runner"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Sonic Boom"
-				}
+				"Weapons Runner",
+				"Hydra Mercenary",
+				"Hydra Soldier",
+				"Advance",
+				"Sonic Boom"
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				},
-				{
-					"card": "Black Cat"
-				},
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Energy"
-				}
+				"Backflip",
+				"Black Cat",
+				"Strength",
+				"Energy"
 			],
 			"identity1": [
 				{
@@ -69,18 +45,10 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Energy Absorption"
-				},
-				{
-					"card": "Lead from the Front"
-				},
-				{
-					"card": "Make The Call"
-				}
+				"Mockingbird",
+				"Energy Absorption",
+				"Lead from the Front",
+				"Make The Call"
 			]
 		}
 	},
@@ -118,9 +86,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01113"
-				}
+				"01113"
 			],
 			"schemes": [
 				{
@@ -131,66 +97,34 @@
 				}
 			],
 			"set_aside": [
-				{
-					"card": "01117a"
-				},
-				{
-					"card": "01117b"
-				}
+				"01117a",
+				"01117b"
 			],
 			"discard_villain": [
-				{
-					"card": "Sonic Boom"
-				}
+				"Sonic Boom"
 			],
 			"deck_villain": [
-				{
-					"card": "Weapons Runner"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Advance"
-				}
+				"Weapons Runner",
+				"Hydra Mercenary",
+				"Hydra Soldier",
+				"Advance"
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				},
-				{
-					"card": "Black Cat"
-				},
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Energy"
-				}
+				"Backflip",
+				"Black Cat",
+				"Strength",
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Tony Stark"
-				}
+				"Tony Stark"
 			],
 			"discard1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Lead From the Front"
-				},
-				{
-					"card": "Make The Call"
-				}
+				"Mockingbird",
+				"Lead From the Front",
+				"Make The Call"
 			],
 			"hand1": [
-				{
-					"card": "Energy Absorption"
-				}
+				"Energy Absorption"
 			]
 		}
 	}

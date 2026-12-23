@@ -11,24 +11,16 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Make the Call"
-				}
+				"Make the Call"
 			],
 			"identity1": [
-				{
-					"card": "Nightcrawler"
-				}
+				"Nightcrawler"
 			],
 			"enemies1": [
 				{
@@ -45,23 +37,13 @@
 				}
 			],
 			"upgrade_support1": [
-				{
-					"card": "Prehensile Tail"
-				},
-				{
-					"card": "Psimitar"
-				},
-				{
-					"card": "Godslayer"
-				}
+				"Prehensile Tail",
+				"Psimitar",
+				"Godslayer"
 			],
 			"hand1": [
-				{
-					"card": "Hand Cannon"
-				},
-				{
-					"card": "Strength"
-				}
+				"Hand Cannon",
+				"Strength"
 			]
 		}
 	},
@@ -82,24 +64,16 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Make the Call"
-				}
+				"Make the Call"
 			],
 			"identity1": [
-				{
-					"card": "Nightcrawler"
-				}
+				"Nightcrawler"
 			],
 			"enemies1": [
 				{
@@ -116,23 +90,13 @@
 				}
 			],
 			"upgrade_support1": [
-				{
-					"card": "Prehensile Tail"
-				},
-				{
-					"card": "Psimitar"
-				},
-				{
-					"card": "Godslayer"
-				},
-				{
-					"card": "Hand Cannon"
-				}
+				"Prehensile Tail",
+				"Psimitar",
+				"Godslayer",
+				"Hand Cannon"
 			],
 			"discard1": [
-				{
-					"card": "Strength"
-				}
+				"Strength"
 			]
 		}
 	}

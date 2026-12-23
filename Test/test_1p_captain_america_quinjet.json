@@ -11,24 +11,16 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"schemes": [
-				{
-					"card": "01097b",
-				},			
+				"01097b",			
 			],
 			"deck1": [
-				{
-					"card": "Make the Call"
-				}
+				"Make the Call"
 			],
 			"identity1": [
-				{
-					"card": "Captain America"
-				}
+				"Captain America"
 			],
 			"upgrade_support1": [
 				{
@@ -37,18 +29,10 @@
 				},
 			],
 			"hand1": [
-				{
-					"card": "Jessica Jones"
-				},
-				{
-					"card": "Falcon - Sam Wilson"
-				},				
-				{
-					"card": "Squirrel Girl - Doreen Green"
-				},	
-				{
-					"card": "Hawkeye - Clint Barton"
-				},				
+				"Jessica Jones",
+				"Falcon - Sam Wilson",				
+				"Squirrel Girl - Doreen Green",	
+				"Hawkeye - Clint Barton",				
 			]
 		}
 	},
@@ -73,45 +57,27 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"schemes": [
-				{
-					"card": "01097b",
-				},			
+				"01097b",			
 			],
 			"deck1": [
-				{
-					"card": "Make the Call"
-				}
+				"Make the Call"
 			],
 			"identity1": [
-				{
-					"card": "Captain America"
-				}
+				"Captain America"
 			],
 			"discard1": [
-				{
-					"card": "Quinjet",
-				},
+				"Quinjet",
 			],
 			"allies1": [
-				{
-					"card": "Hawkeye - Clint Barton"
-				},
+				"Hawkeye - Clint Barton",
 			],
 			"hand1": [
-				{
-					"card": "Jessica Jones"
-				},
-				{
-					"card": "Falcon - Sam Wilson"
-				},				
-				{
-					"card": "Squirrel Girl - Doreen Green"
-				},	
+				"Jessica Jones",
+				"Falcon - Sam Wilson",				
+				"Squirrel Girl - Doreen Green",	
 				
 			]
 		}

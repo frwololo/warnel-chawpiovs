@@ -11,19 +11,13 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Advance"
-				}
+				"Advance"
 			],
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"set_aside": [
 				{
@@ -32,14 +26,10 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Under Surveillance #50053"
-				}
+				"Under Surveillance #50053"
 			],
 			"discard1": [
-				{
-					"card": "Informant #50050"
-				}
+				"Informant #50050"
 			],
 			"others": [
 				{
@@ -51,23 +41,15 @@
 				}
 			],
 			"identity1": [
-				{
-					"card": "Nick Fury #50034a"
-				}
+				"Nick Fury #50034a"
 			],
 			"allies1": [],
 			"upgrade_support1": [
-				{
-					"card": "Assault #50035a"
-				}
+				"Assault #50035a"
 			],
 			"hand1": [
-				{
-					"card": "Concentrated Fire"
-				},
-				{
-					"card": "Genius"
-				}
+				"Concentrated Fire",
+				"Genius"
 			]
 		}
 	},
@@ -97,51 +79,31 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Advance"
-				}
+				"Advance"
 			],
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"discard_villain": [
-				{
-					"card": "Armored Rhino Suit"
-				}
+				"Armored Rhino Suit"
 			],
 			"deck1": [
-				{
-					"card": "Under Surveillance #50053"
-				}
+				"Under Surveillance #50053"
 			],
 			"discard1": [
-				{
-					"card": "Informant #50050"
-				},
-				{
-					"card": "Genius"
-				},
-				{
-					"card": "Concentrated Fire"
-				}
+				"Informant #50050",
+				"Genius",
+				"Concentrated Fire"
 			],
 			"identity1": [
-				{
-					"card": "Nick Fury #50034a"
-				}
+				"Nick Fury #50034a"
 			],
 			"allies1": [],
 			"upgrade_support1": [
-				{
-					"card": "Assault #50035a"
-				}
+				"Assault #50035a"
 			],
 			"hand1": []
 		}

@@ -11,9 +11,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"schemes": [
 				{
@@ -24,30 +22,18 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "47001a"
-				}
+				"47001a"
 			],
 			"allies1": [
-				{
-					"card": "47002"
-				}
+				"47002"
 			],
 			"hand1": [
-				{
-					"card": "Unlikely Duo"
-				},
-				{
-					"card": "Firecracker #47007a"
-				},
-				{
-					"card": "Disguise"
-				}
+				"Unlikely Duo",
+				"Firecracker #47007a",
+				"Disguise"
 			]
 		}
 	},
@@ -102,31 +88,19 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "47001a"
-				}
+				"47001a"
 			],
 			"allies1": [
-				{
-					"card": "47002"
-				}
+				"47002"
 			],
 			"hand1": [],
 			"discard1": [
-				{
-					"card": "Firecracker #47007a"
-				},
-				{
-					"card": "Disguise"
-				},
-				{
-					"card": "Unlikely Duo"
-				}
+				"Firecracker #47007a",
+				"Disguise",
+				"Unlikely Duo"
 			]
 		}
 	}

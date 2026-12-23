@@ -48,20 +48,12 @@
 		"phase": "PLAYER_TURN",
 		"board": {
 			"schemes": [
-				{
-					"card": "Asteroid M - 1B"
-				},
-				{
-					"card": "Boarding Party"
-				},
-				{
-					"card": "Magneto's fortress #32175a"
-				}
+				"Asteroid M - 1B",
+				"Boarding Party",
+				"Magneto's fortress #32175a"
 			],
 			"allies1": [
-				{
-					"card": "Jubilee #32088b"
-				}
+				"Jubilee #32088b"
 			]
 		}
 	},

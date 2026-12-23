@@ -19,18 +19,10 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Defensive Programming"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},				
-				{
-					"card": "Zola's Mutate"
-				}
+				"Advance",
+				"Defensive Programming",
+				"Hydra Mercenary",				
+				"Zola's Mutate"
 			],
 			"schemes": [
 				{
@@ -41,22 +33,14 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Energy"
-				}
+				"Strength",
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Woman"
-				}
+				"Spider-Woman"
 			],
 			"hand1": [
-				{
-					"card": "Pheromones"
-				}
+				"Pheromones"
 			]
 		}
 	},
@@ -104,14 +88,10 @@
 				}
 			],
 			"discard_villain": [
-				{
-					"card": "Hydra Mercenary"
-				},
+				"Hydra Mercenary",
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
+				"Advance",
 			],
 			"schemes": [
 				{
@@ -122,12 +102,8 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Energy"
-				}
+				"Strength",
+				"Energy"
 			],
 			"enemies1": [
 				{
@@ -138,9 +114,7 @@
 				}
 			],
 			"identity1": [
-				{
-					"card": "Spider-Woman"
-				}
+				"Spider-Woman"
 			],
 			"others": [
 				{
@@ -149,9 +123,7 @@
 				},
 			],
 			"hand1": [
-				{
-					"card": "Pheromones"
-				}
+				"Pheromones"
 			]
 		}
 	}

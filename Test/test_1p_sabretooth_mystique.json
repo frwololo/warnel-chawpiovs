@@ -24,17 +24,11 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary #01101"
-				}
+				"Hydra Soldier",
+				"Hydra Mercenary #01101"
 			],
 			"schemes": [
-				{
-					"card": "Stalked by Sabretooth - 1B"
-				},
+				"Stalked by Sabretooth - 1B",
 				{
 					"card": "Find the Senator",
 					"tokens": {
@@ -49,27 +43,17 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Strength"
-				}
+				"Energy",
+				"Strength"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Combat Training"
-				}
+				"Combat Training"
 			],
 			"enemies1": [
-				{
-					"card": "Mystique"
-				}
+				"Mystique"
 			],
 			"allies1": [
 				{
@@ -112,14 +96,10 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				}
+				"Hydra Soldier"
 			],
 			"schemes": [
-				{
-					"card": "Stalked by Sabretooth - 1B",
-				},
+				"Stalked by Sabretooth - 1B",
 				{
 					"card": "Find the Senator",
 					"tokens": {
@@ -134,35 +114,21 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Strength"
-				}				
+				"Energy",
+				"Strength"				
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Combat Training"
-				}
+				"Combat Training"
 			],
 			"enemies1": [
-				{
-					"card": "Mystique"
-				},
-				{
-					"card": "Hydra Mercenary #01101"
-				}
+				"Mystique",
+				"Hydra Mercenary #01101"
 			],
 			"discard1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"hand1": [
 

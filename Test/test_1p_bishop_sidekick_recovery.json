@@ -14,9 +14,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Unus - 2"
-				}
+				"Unus - 2"
 			],
 			"schemes": [
 				{
@@ -33,34 +31,18 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Infinite Hunter"
-				}
+				"Advance",
+				"Hydra Mercenary",
+				"Infinite Hunter"
 			],
 			"discard1": [
-				{
-					"card": "Stored Energy"
-				},
-				{
-					"card": "Genius"
-				},
-				{
-					"card": "Advanced Suit"
-				}
+				"Stored Energy",
+				"Genius",
+				"Advanced Suit"
 			],
 			"deck1": [
-				{
-					"card": "Team Training"
-				},
-				{
-					"card": "Mockingbird"
-				}
+				"Team Training",
+				"Mockingbird"
 			],
 			"identity1": [
 				{
@@ -79,12 +61,8 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Sidekick"
-				},
-				{
-					"card": "Side-by-Side"
-				}
+				"Sidekick",
+				"Side-by-Side"
 			]
 		}
 	},
@@ -121,9 +99,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Unus - 2"
-				}
+				"Unus - 2"
 			],
 			"schemes": [
 				{
@@ -140,37 +116,19 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Infinite Hunter"
-				}
+				"Advance",
+				"Hydra Mercenary",
+				"Infinite Hunter"
 			],
 			"discard1": [
-				{
-					"card": "Stored Energy"
-				},
-				{
-					"card": "Genius"
-				},
-				{
-					"card": "Advanced Suit"
-				},
-				{
-					"card": "Side-by-Side"
-				}				
+				"Stored Energy",
+				"Genius",
+				"Advanced Suit",
+				"Side-by-Side"				
 			],
 			"deck1": [
-				{
-					"card": "Team Training"
-				},
-				{
-					"card": "Mockingbird"
-				}
+				"Team Training",
+				"Mockingbird"
 			],
 			"identity1": [
 				{

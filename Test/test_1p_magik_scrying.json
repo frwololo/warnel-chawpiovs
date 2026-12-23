@@ -11,9 +11,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "War - A"
-				},
+				"War - A",
 				{
 					"card": "Famine - A",
 					"tokens": {
@@ -21,17 +19,11 @@
 						"active_counter": 1
 					}
 				},
-				{
-					"card": "Death - A"
-				},
-				{
-					"card": "Pestilence - A"
-				}
+				"Death - A",
+				"Pestilence - A"
 			],
 			"schemes": [
-				{
-					"card": "The Horsemen of Apocalypse"
-				},
+				"The Horsemen of Apocalypse",
 				{
 					"card": "Plague and Pestilence",
 					"tokens": {
@@ -40,39 +32,21 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Advance",
+				"Hydra Mercenary"
 			],
 			"discard1": [
-				{
-					"card": "Genius"
-				}
+				"Genius"
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Soul Strike"
-				},
-				{
-					"card": "Bloodgem"
-				},
-				{
-					"card": "Magik's Crown"
-				},
-				{
-					"card": "Scrying"
-				}
+				"Mockingbird",
+				"Soul Strike",
+				"Bloodgem",
+				"Magik's Crown",
+				"Scrying"
 			],
 			"set_aside": [
-				{
-					"card": "Magik"
-				}
+				"Magik"
 			],
 			"identity1": [
 				{
@@ -84,9 +58,7 @@
 			],
 			"allies1": [],
 			"hand1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			]
 		}
 	},
@@ -125,9 +97,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "War - A"
-				},
+				"War - A",
 				{
 					"card": "Famine - A",
 					"tokens": {
@@ -135,17 +105,11 @@
 						"active_counter": 1
 					}
 				},
-				{
-					"card": "Death - A"
-				},
-				{
-					"card": "Pestilence - A"
-				}
+				"Death - A",
+				"Pestilence - A"
 			],
 			"schemes": [
-				{
-					"card": "The Horsemen of Apocalypse"
-				},
+				"The Horsemen of Apocalypse",
 				{
 					"card": "Plague and Pestilence",
 					"tokens": {
@@ -154,36 +118,20 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Advance",
+				"Hydra Mercenary"
 			],
 			"discard1": [
-				{
-					"card": "Genius"
-				},
-				{
-					"card": "Magik's Crown"
-				},
-				{
-					"card": "Scrying"
-				},				
+				"Genius",
+				"Magik's Crown",
+				"Scrying",				
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Bloodgem"
-				}
+				"Mockingbird",
+				"Bloodgem"
 			],
 			"set_aside": [
-				{
-					"card": "Magik"
-				}
+				"Magik"
 			],
 			"identity1": [
 				{
@@ -195,12 +143,8 @@
 			],
 			"allies1": [],
 			"hand1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Soul Strike"
-				}
+				"Energy",
+				"Soul Strike"
 			]
 		}
 	}

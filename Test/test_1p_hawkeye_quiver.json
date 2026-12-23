@@ -11,34 +11,18 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Zola - 1"
-				}
+				"Zola - 1"
 			],
 			"schemes": [
-				{
-					"card": "The Island of Dr. Zola"
-				}
+				"The Island of Dr. Zola"
 			],
 			"deck1": [				
-				{
-					"card": "Ready For Action"
-				},	
-				{
-					"card": "Genius"
-				},					
-				{
-					"card": "Team Training"
-				},				
-				{
-					"card": "Explosive Arrow"
-				},
-				{
-					"card": "Sky Cycle"
-				},	
-				{
-					"card": "Vibranium Arrow"
-				},				
+				"Ready For Action",	
+				"Genius",					
+				"Team Training",				
+				"Explosive Arrow",
+				"Sky Cycle",	
+				"Vibranium Arrow",				
 			],
 			"identity1": [
 				{
@@ -47,20 +31,12 @@
 				}
 			],
 			"upgrade_support1":[
-				{
-					"card" : "Expert Marksman",
-				},
-				{
-					"card" : "Hawkeye's Quiver",
-				},
-				{
-					"card" : "Hawkeye's Bow",
-				}					
+				"Expert Marksman",
+				"Hawkeye's Quiver",
+				"Hawkeye's Bow"					
 			],
 			"hand1": [
-				{
-					"card": "The Power of Justice"
-				},
+				"The Power of Justice",
 			]
 		}
 	},
@@ -99,26 +75,14 @@
 				}
 			],
 			"schemes": [
-				{
-					"card": "The Island of Dr. Zola"
-				}
+				"The Island of Dr. Zola"
 			],
 			"deck1": [
-				{
-					"card": "Ready For Action"
-				},	
-				{
-					"card": "Genius"
-				},					
-				{
-					"card": "Team Training"
-				},				
-				{
-					"card": "Explosive Arrow"
-				},
-				{
-					"card": "Sky Cycle"
-				},								
+				"Ready For Action",	
+				"Genius",					
+				"Team Training",				
+				"Explosive Arrow",
+				"Sky Cycle",								
 			],
 			"identity1": [
 				{
@@ -127,23 +91,13 @@
 				}
 			],
 			"upgrade_support1":[
-				{
-					"card" : "Expert Marksman",
-				},
-				{
-					"card" : "Hawkeye's Quiver",
-				},
-				{
-					"card" : "Hawkeye's Bow",
-				}					
+				"Expert Marksman",
+				"Hawkeye's Quiver",
+				"Hawkeye's Bow"					
 			],
 			"discard1": [
-				{
-					"card": "The Power of Justice"
-				},
-				{
-					"card": "Vibranium Arrow"
-				}				
+				"The Power of Justice",
+				"Vibranium Arrow"				
 				
 			]
 		}

@@ -11,9 +11,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Unus - 1"
-				}
+				"Unus - 1"
 			],
 			"schemes": [
 				{
@@ -30,30 +28,18 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Infinite Hunter"
-				}
+				"Advance",
+				"Hydra Mercenary",
+				"Infinite Hunter"
 			],
 			"deck1": [
-				{
-					"card": "Team Training"
-				}
+				"Team Training"
 			],
 			"identity1": [
-				{
-					"card": "Bishop"
-				}
+				"Bishop"
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			]
 		}
 	},
@@ -84,9 +70,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Unus - 1"
-				}
+				"Unus - 1"
 			],
 			"schemes": [
 				{
@@ -103,24 +87,16 @@
 				}
 			],
 			"discard_villain": [
-				{
-					"card": "Infinite Hunter"
-				}
+				"Infinite Hunter"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				}
+				"Advance"
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary"
 			],
 			"deck1": [
-				{
-					"card": "Team Training"
-				}
+				"Team Training"
 			],
 			"identity1": [
 				{
@@ -131,9 +107,7 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			]
 		}
 	}

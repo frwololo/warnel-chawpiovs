@@ -11,58 +11,34 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Armored Guard"
-				}
+				"Hydra Soldier",
+				"Hydra Mercenary",
+				"Armored Guard"
 			],
 			"discard_villain": [],
 			"villain": [
-				{
-					"card": "01134"
-				}
+				"01134"
 			],
 			"schemes": [
-				{
-					"card": "01137b"
-				}
+				"01137b"
 			],
 			"enemies1": [],
 			"identity1": [
-				{
-					"card": "She-Hulk"
-				}
+				"She-Hulk"
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "One by One"
-				},
-				{
-					"card": "the Power of Aggression"
-				}
+				"Mockingbird",
+				"One by One",
+				"the Power of Aggression"
 			],
 			"upgrade_support1": [
-				{
-					"card": "aggressive stance"
-				}
+				"aggressive stance"
 			],
 			"hand1": [
-				{
-					"card": "01056"
-				}
+				"01056"
 			],
 			"villain_misc": [
-				{
-					"card": "Ultron Drones"
-				}
+				"Ultron Drones"
 			]
 		}
 	},
@@ -104,42 +80,26 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				}
+				"Hydra Soldier"
 			],
 			"discard_villain": [
-				{
-					"card": "Armored Guard"
-				}
+				"Armored Guard"
 			],
 			"villain": [
-				{
-					"card": "01134"
-				}
+				"01134"
 			],
 			"schemes": [
-				{
-					"card": "01137b"
-				}
+				"01137b"
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"enemies1": [
-				{
-					"card": "the Power of Aggression"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"the Power of Aggression",
+				"Hydra Mercenary"
 			],
 			"discard1": [
-				{
-					"card": "aggressive stance"
-				}
+				"aggressive stance"
 			],			
 			"identity1": [
 				{
@@ -150,17 +110,11 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "01056"
-				},
-				{
-					"card": "One by One"
-				}
+				"01056",
+				"One by One"
 			],
 			"villain_misc": [
-				{
-					"card": "Ultron Drones"
-				}
+				"Ultron Drones"
 			]
 		}
 	}

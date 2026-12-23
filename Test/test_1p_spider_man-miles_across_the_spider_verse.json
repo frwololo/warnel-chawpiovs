@@ -23,12 +23,8 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Loose Ends"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Loose Ends",
+				"Hydra Mercenary"
 			],
 			"schemes": [
 				{
@@ -53,30 +49,18 @@
 				}
 			],
 			"discard1": [
-				{
-					"card": "Spider-Man #27049"
-				},
-				{
-					"card": "Ghost-Spider #27048"
-				}
+				"Spider-Man #27049",
+				"Ghost-Spider #27048"
 			],
 			"hand1": [
-				{
-					"card": "Web-Shot"
-				},
-				{
-					"card": "Across The Spider-Verse"
-				}
+				"Web-Shot",
+				"Across The Spider-Verse"
 			],
 			"allies1": [
-				{
-					"card": "Spider-Man - Hobie Brown"
-				}
+				"Spider-Man - Hobie Brown"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man #27030a"
-				}
+				"Spider-Man #27030a"
 			]
 		}
 	},
@@ -114,12 +98,8 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Loose Ends"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Loose Ends",
+				"Hydra Mercenary"
 			],
 			"schemes": [
 				{
@@ -145,34 +125,22 @@
 				}
 			],
 			"discard1": [
-				{
-					"card": "Spider-Man #27049"
-				}
+				"Spider-Man #27049"
 			],
 			"discard1": [
-				{
-					"card": "Spider-Man #27049"
-				},			
-				{
-					"card": "Web-Shot"
-				},
-				{
-					"card": "Across The Spider-Verse"
-				}
+				"Spider-Man #27049",			
+				"Web-Shot",
+				"Across The Spider-Verse"
 			],
 			"allies1": [
 				{
 					"card": "Spider-Man - Hobie Brown",
 					"exhausted": true
 				},
-				{
-					"card": "Ghost-Spider #27048"
-				}
+				"Ghost-Spider #27048"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man #27030a"
-				}
+				"Spider-Man #27030a"
 			]
 		}
 	}

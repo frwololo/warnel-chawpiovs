@@ -27,58 +27,28 @@
 				}
 			],
 			"set_aside": [
-				{
-					"card": "Open the Dark Dimension"
-				}
+				"Open the Dark Dimension"
 			],
 			"deck_villain": [
-				{
-					"card": "Friends and Family"
-				},
-				{
-					"card": "Caught Off guard"
-				},
-				{
-					"card": "Loose Ends"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Evil Doppleganger #27154"
-				}
+				"Friends and Family",
+				"Caught Off guard",
+				"Loose Ends",
+				"Hydra Mercenary",
+				"Evil Doppleganger #27154"
 			],
 			"deck1": [
 
-				{
-					"card": "The Power of Protection"
-				},
-				{
-					"card": "Magic Blast"
-				},
-				{
-					"card": "Astral Projection"
-				},
-				{
-					"card": "Unflappable"
-				}
+				"The Power of Protection",
+				"Magic Blast",
+				"Astral Projection",
+				"Unflappable"
 			],
 			"deck_invocation1": [
-				{
-					"card": "Crimson Bands of Cyttorak"
-				},
-				{
-					"card": "Images of Ikonn"
-				},
-				{
-					"card": "Seven Rings of Raggadorr"
-				},
-				{
-					"card": "Vapors of Valtorr"
-				},
-				{
-					"card": "Winds of Watoomb"
-				}
+				"Crimson Bands of Cyttorak",
+				"Images of Ikonn",
+				"Seven Rings of Raggadorr",
+				"Vapors of Valtorr",
+				"Winds of Watoomb"
 			],
 			"identity1": [
 				{
@@ -89,18 +59,10 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Clea"
-				},
-				{
-					"card": "Protective Ward"
-				},				
-				{
-					"card": "Momentum Shift"
-				},
-				{
-					"card": "Med Team"
-				},				
+				"Clea",
+				"Protective Ward",				
+				"Momentum Shift",
+				"Med Team",				
 			]
 		}
 	},
@@ -142,44 +104,24 @@
 				}
 			],
 			"set_aside": [
-				{
-					"card": "Open the Dark Dimension"
-				}
+				"Open the Dark Dimension"
 			],
 			"deck_villain": [
-				{
-					"card": "Friends and Family"
-				},
-				{
-					"card": "Caught Off guard"
-				},
-				{
-					"card": "Loose Ends"
-				},
+				"Friends and Family",
+				"Caught Off guard",
+				"Loose Ends",
 
 
 			],
 			"deck1": [
-				{
-					"card": "The Power of Protection"
-				}
+				"The Power of Protection"
 			],
 			"deck_invocation1": [
-				{
-					"card": "Crimson Bands of Cyttorak"
-				},
-				{
-					"card": "Images of Ikonn"
-				},
-				{
-					"card": "Seven Rings of Raggadorr"
-				},
-				{
-					"card": "Vapors of Valtorr"
-				},
-				{
-					"card": "Winds of Watoomb"
-				}
+				"Crimson Bands of Cyttorak",
+				"Images of Ikonn",
+				"Seven Rings of Raggadorr",
+				"Vapors of Valtorr",
+				"Winds of Watoomb"
 			],
 			"identity1": [
 				{
@@ -190,37 +132,19 @@
 				}
 			],
 			"enemies1": [
-							{
-					"card": "Hydra Mercenary"
-				},
+							"Hydra Mercenary",
 			],
 			"discard1": [
-				{
-					"card": "Med Team"
-				},				
-				{
-					"card": "Momentum Shift"
-				},		
-				{
-					"card": "Magic Blast"
-				},					
-				{
-					"card": "Evil Doppleganger #27154"
-				}				
+				"Med Team",				
+				"Momentum Shift",		
+				"Magic Blast",					
+				"Evil Doppleganger #27154"				
 			],
 			"hand1": [
-				{
-					"card": "Clea"
-				},			
-				{
-					"card": "Unflappable"
-				},
-				{
-					"card": "Astral Projection"
-				},	
-				{
-					"card": "Protective Ward"
-				},
+				"Clea",			
+				"Unflappable",
+				"Astral Projection",	
+				"Protective Ward",
 			
 			]
 		}

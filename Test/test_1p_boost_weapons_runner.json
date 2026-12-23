@@ -11,9 +11,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01113",
-				}
+				"01113"
 			],
 			"schemes": [
 				{
@@ -22,45 +20,23 @@
 				}				
 			],
 			"deck_villain": [	
-				{
-					"card": "Hydra Soldier"
-				},			
-				{
-					"card": "Hydra Mercenary"
-				},			
-				{
-					"card": "Weapons Runner"
-				},
-				{
-					"card": "Advance"
-				},					
+				"Hydra Soldier",			
+				"Hydra Mercenary",			
+				"Weapons Runner",
+				"Advance",					
 			],			
 			"deck1": [
-				{
-					"card": "Backflip"
-				},
-				{
-					"card": "Black Cat"
-				},
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Energy"
-				},				
+				"Backflip",
+				"Black Cat",
+				"Strength",
+				"Energy",				
 			],
 			"identity1": [
-				{
-					"card": "Iron Man"
-				}
+				"Iron Man"
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Energy Absorption"
-				}
+				"Mockingbird",
+				"Energy Absorption"
 			],
 		}
 	},
@@ -93,9 +69,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01113",
-				}
+				"01113"
 			],
 			"schemes": [
 				{
@@ -104,36 +78,20 @@
 				}				
 			],
 			"discard_villain": [	
-				{
-					"card": "Advance"
-				},					
+				"Advance",					
 			],			
 			"deck_villain": [	
-				{
-					"card": "Hydra Soldier"
-				},							
+				"Hydra Soldier",							
 			],			
 			"deck1": [
-				{
-					"card": "Backflip"
-				},
-				{
-					"card": "Black Cat"
-				},
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Energy"
-				},				
+				"Backflip",
+				"Black Cat",
+				"Strength",
+				"Energy",				
 			],
 			"enemies1" : [
-				{
-					"card": "Weapons Runner"
-				},				
-				{
-					"card": "Hydra Mercenary"
-				},						
+				"Weapons Runner",				
+				"Hydra Mercenary",						
 			],
 			"identity1": [
 				{
@@ -142,12 +100,8 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Energy Absorption"
-				}
+				"Mockingbird",
+				"Energy Absorption"
 			],
 		}
 	}

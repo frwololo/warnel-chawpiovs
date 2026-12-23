@@ -25,26 +25,14 @@
 				}
 			],
 			"discard_villain": [
-				{
-					"card": "Harpoon #40098"
-				},
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Greycrow #40097"
-				}
+				"Harpoon #40098",
+				"Hydra Regular",
+				"Greycrow #40097"
 			],
 			"deck_villain": [
-				{
-					"card": "Back in Action"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Chimera #40096"
-				}
+				"Back in Action",
+				"Hydra Mercenary",
+				"Chimera #40096"
 			],
 			"others": [
 				{
@@ -53,27 +41,13 @@
 				}
 			],
 			"set_aside": [
-				{
-					"card": "Storm #36001a"
-				},
-				{
-					"card": "Blizzard #36005"
-				},
-				{
-					"card": "Clear Skies #36002"
-				},
-				{
-					"card": "Thunderstorm #36004"
-				},
-				{
-					"card": "Escaping with Hope - 2A"
-				},
-				{
-					"card": "Escaping with Hope - 2B"
-				},
-				{
-					"card": "Hope's Captor #40105b"
-				}
+				"Storm #36001a",
+				"Blizzard #36005",
+				"Clear Skies #36002",
+				"Thunderstorm #36004",
+				"Escaping with Hope - 2A",
+				"Escaping with Hope - 2B",
+				"Hope's Captor #40105b"
 			],
 			"schemes": [
 				{
@@ -84,9 +58,7 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
 				{
@@ -98,31 +70,19 @@
 				}
 			],
 			"upgrade_support1": [
-				{
-					"card": "Hurricane #36003"
-				},
-				{
-					"card": "Storm's Cape"
-				}
+				"Hurricane #36003",
+				"Storm's Cape"
 			],
 			"enemies1": [
-				{
-					"card": "Riptide #40099"
-				}
+				"Riptide #40099"
 			],
 			"allies1": [],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Strength"
-				}
+				"Mockingbird",
+				"Strength"
 			],
 			"identity2": [
-				{
-					"card": "Nebula #22001a"
-				}
+				"Nebula #22001a"
 			]
 		}
 	},
@@ -199,20 +159,12 @@
 				}
 			],
 			"discard_villain": [
-				{
-					"card": "Hydra Regular"
-				}
+				"Hydra Regular"
 			],
 			"deck_villain": [
-				{
-					"card": "Back in Action"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Chimera #40096"
-				}
+				"Back in Action",
+				"Hydra Mercenary",
+				"Chimera #40096"
 			],
 			"others": [
 				{
@@ -221,21 +173,11 @@
 				}
 			],
 			"set_aside": [
-				{
-					"card": "Storm #36001a"
-				},
-				{
-					"card": "Blizzard #36005"
-				},
-				{
-					"card": "Clear Skies #36002"
-				},
-				{
-					"card": "Hurricane #36003"
-				},
-				{
-					"card": "Hope's Captor #40105a"
-				}
+				"Storm #36001a",
+				"Blizzard #36005",
+				"Clear Skies #36002",
+				"Hurricane #36003",
+				"Hope's Captor #40105a"
 			],
 			"schemes": [
 				{
@@ -246,9 +188,7 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
 				{
@@ -261,36 +201,22 @@
 					"card": "Storm's Cape",
 					"exhausted": true
 				},
-				{
-					"card": "Thunderstorm #36004"
-				}
+				"Thunderstorm #36004"
 			],
 			"enemies1": [
-				{
-					"card": "Riptide #40099"
-				},
-				{
-					"card": "Harpoon #40098"
-				}
+				"Riptide #40099",
+				"Harpoon #40098"
 			],
 			"allies1": [],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Strength"
-				}
+				"Mockingbird",
+				"Strength"
 			],
 			"identity2": [
-				{
-					"card": "Nebula #22001a"
-				}
+				"Nebula #22001a"
 			],
 			"enemies2": [
-				{
-					"card": "Greycrow #40097"
-				}
+				"Greycrow #40097"
 			]
 		}
 	}

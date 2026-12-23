@@ -12,15 +12,9 @@
 		"board": {
 			"discard_villain": [],
 			"deck_villain": [
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Advance"
-				}
+				"Hydra Regular",
+				"Hydra Mercenary",
+				"Advance"
 			],
 			"villain": [
 				{
@@ -95,29 +89,19 @@
 			"encounters_facedown1": [],
 			"encounters_reveal1": [],
 			"deck1": [
-				{
-					"card": "Strength"
-				}
+				"Strength"
 			],
 			"discard1": [],
 			"enemies1": [],
 			"identity1": [
-				{
-					"card": "Captain Marvel"
-				}
+				"Captain Marvel"
 			],
 			"allies1": [],
 			"upgrade_support1": [],
 			"hand1": [
-				{
-					"card": "Wolverine #32041"
-				},
-				{
-					"card": "Aggressive Energy"
-				},
-				{
-					"card": "Energy Absorption"
-				}
+				"Wolverine #32041",
+				"Aggressive Energy",
+				"Energy Absorption"
 			]
 		}
 	},
@@ -151,15 +135,9 @@
 		"board": {
 			"discard_villain": [],
 			"deck_villain": [
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Advance"
-				}
+				"Hydra Regular",
+				"Hydra Mercenary",
+				"Advance"
 			],
 			"villain": [
 				{
@@ -237,16 +215,12 @@
 			"encounters_facedown1": [],
 			"encounters_reveal1": [],
 			"deck1": [
-				{
-					"card": "Strength"
-				}
+				"Strength"
 			],
 			"discard1": [],
 			"enemies1": [],
 			"identity1": [
-				{
-					"card": "Captain Marvel"
-				}
+				"Captain Marvel"
 			],
 			"allies1": [
 				{
@@ -258,12 +232,8 @@
 			],
 			"upgrade_support1": [],
 			"discard1": [
-				{
-					"card": "Energy Absorption"
-				},			
-				{
-					"card": "Aggressive Energy"
-				},
+				"Energy Absorption",			
+				"Aggressive Energy",
 
 			]
 		}

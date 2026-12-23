@@ -19,12 +19,8 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Breakin' & Takin'"
-				},
-				{
-					"card": "Evil Alliance"
-				}
+				"Breakin' & Takin'",
+				"Evil Alliance"
 			],
 			"villain_misc": [
 				{
@@ -36,48 +32,28 @@
 				}
 			],
 			"set_aside": [
-				{
-					"card": "Highway Robbery #01166"
-				},
-				{
-					"card": "Vulture #01167"
-				},
-				{
-					"card": "Sweeping Swoop #01168"
-				},
-				{
-					"card": "Sweeping Swoop #01168"
-				},
-				{
-					"card": "The Vulture's plans #01169"
-				},
+				"Highway Robbery #01166",
+				"Vulture #01167",
+				"Sweeping Swoop #01168",
+				"Sweeping Swoop #01168",
+				"The Vulture's plans #01169",
 				{
 					"card": "Pursued by the Past #45075b",
 					"owner_hero_id": 0
 				}
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "Peter Parker"
-				}
+				"Peter Parker"
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "01002"
-				}
+				"Mockingbird",
+				"01002"
 			]
 		}
 	},
@@ -106,23 +82,13 @@
 				}
 			],
 			"discard_villain": [
-				{
-					"card": "Evil Alliance"
-				}
+				"Evil Alliance"
 			],
 			"deck_villain": [
-				{
-					"card": "Breakin' & Takin'"
-				},				
-				{
-					"card": "Sweeping Swoop #01168"
-				},
-				{
-					"card": "The Vulture's plans #01169"
-				},				
-				{
-					"card": "Sweeping Swoop #01168"
-				},
+				"Breakin' & Takin'",				
+				"Sweeping Swoop #01168",
+				"The Vulture's plans #01169",				
+				"Sweeping Swoop #01168",
 
 			],
 			"villain_misc": [
@@ -138,17 +104,11 @@
 				}
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				},
-				{
-					"card": "Highway Robbery #01166"
-				}
+				"01097b",
+				"Highway Robbery #01166"
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"others": [
 				{
@@ -157,19 +117,13 @@
 				}
 			],
 			"enemies1": [
-				{
-					"card": "Vulture #01167"
-				}
+				"Vulture #01167"
 			],
 			"identity1": [
-				{
-					"card": "Peter PArker"
-				}
+				"Peter PArker"
 			],
 			"hand1": [
-				{
-					"card": "01002"
-				}
+				"01002"
 			]
 		}
 	}

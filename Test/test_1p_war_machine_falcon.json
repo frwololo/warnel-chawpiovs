@@ -15,23 +15,13 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Weapons Runner"
-				},
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Regular"
-				}
+				"Weapons Runner",
+				"Advance",
+				"Hydra Mercenary",
+				"Hydra Regular"
 			],
 			"schemes": [
 				{
@@ -42,9 +32,7 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
 				{
@@ -55,22 +43,14 @@
 				}
 			],
 			"upgrade_support1": [
-				{
-					"card": "Upgraded Chassis"
-				}
+				"Upgraded Chassis"
 			],
 			"enemies1": [],
 			"allies1": [],
 			"hand1": [
-				{
-					"card": "Falcon - Sam Wilson"
-				},
-				{
-					"card": "Genius"
-				},
-				{
-					"card": "Strength"
-				}
+				"Falcon - Sam Wilson",
+				"Genius",
+				"Strength"
 			]
 		}
 	},
@@ -99,23 +79,13 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Weapons Runner"
-				},
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Regular"
-				}
+				"Weapons Runner",
+				"Advance",
+				"Hydra Mercenary",
+				"Hydra Regular"
 			],
 			"schemes": [
 				{
@@ -126,9 +96,7 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
 				{
@@ -139,23 +107,15 @@
 				}
 			],
 			"upgrade_support1": [
-				{
-					"card": "Upgraded Chassis"
-				}
+				"Upgraded Chassis"
 			],
 			"enemies1": [],
 			"allies1": [
-				{
-					"card": "Falcon - Sam Wilson"
-				}
+				"Falcon - Sam Wilson"
 			],
 			"discard1": [
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Genius"
-				}
+				"Strength",
+				"Genius"
 			]
 		}
 	}

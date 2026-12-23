@@ -16,19 +16,13 @@
 					"card": "Gang-Up #01189",
 					"owner_hero_id": 0
 				},
-				{
-					"card": "Hydra Regular"
-				},
+				"Hydra Regular",
 				{
 					"card": "Advance #01186",
 					"owner_hero_id": 0
 				},
-				{
-					"card": "Magnetic Bubble #32149"
-				},
-				{
-					"card": "Shadow of the past"
-				}
+				"Magnetic Bubble #32149",
+				"Shadow of the past"
 			],
 			"villain": [
 				{
@@ -51,21 +45,11 @@
 			"villain_misc": [],
 			"victory_display": [],
 			"set_aside": [
-				{
-					"card": "Crossbones #54028"
-				},
-				{
-					"card": "Hydra Hit Squad #54029"
-				},
-				{
-					"card": "High-Tech Armamement #54030"
-				},
-				{
-					"card": "Hydra Mercenary #54031"
-				},
-				{
-					"card": "Hydra Mercenary #54031"
-				}
+				"Crossbones #54028",
+				"Hydra Hit Squad #54029",
+				"High-Tech Armamement #54030",
+				"Hydra Mercenary #54031",
+				"Hydra Mercenary #54031"
 			],
 			"removed_from_game": [],
 			"tmp_pile1": [],
@@ -74,9 +58,7 @@
 			"encounters_facedown1": [],
 			"encounters_reveal1": [],
 			"deck1": [
-				{
-					"card": "MockingBird"
-				}
+				"MockingBird"
 			],
 			"hand1": [],
 			"discard1": [
@@ -145,12 +127,8 @@
 		],
 		"board": {
 			"discard_villain": [
-				{
-					"card": "Shadow of the past"
-				},
-				{
-					"card": "Crossbones #54028"
-				}
+				"Shadow of the past",
+				"Crossbones #54028"
 			],
 			"deck_villain": [
 				{
@@ -216,9 +194,7 @@
 			"encounters_facedown1": [],
 			"encounters_reveal1": [],
 			"deck1": [
-				{
-					"card": "MockingBird"
-				}
+				"MockingBird"
 			],
 			"hand1": [],
 			"discard1": [

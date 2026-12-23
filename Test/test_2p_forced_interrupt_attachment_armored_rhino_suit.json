@@ -21,51 +21,31 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"deck_villain":[			
-				{
-					"card": "Armored Rhino Suit"
-				},
-				{
-					"card": "Shocker"
-				},				
+				"Armored Rhino Suit",
+				"Shocker",				
 			
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Jessica Jones"
-				},				
+				"Jessica Jones",				
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"deck2": [
-				{
-					"card": "Hawkeye - Clint Barton"
-				}
+				"Hawkeye - Clint Barton"
 			],
 			"identity2": [
-				{
-					"card": "Captain Marvel"
-				}
+				"Captain Marvel"
 			],
 			"hand2": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Nick Fury"
-				}
+				"Mockingbird",
+				"Nick Fury"
 			]			
 		}
 	},
@@ -105,24 +85,16 @@
 				}
 			],
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],			
 			"schemes": [
-				{
-					"card": "01097b",
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Jessica Jones"
-				},				
+				"Jessica Jones",				
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man",
-				}
+				"Spider-Man"
 			]
 		}
 	}

@@ -11,9 +11,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01113"
-				}
+				"01113"
 			],
 			"schemes": [
 				{
@@ -24,56 +22,28 @@
 				}
 			],
 			"set_aside": [
-				{
-					"card": "01117a"
-				},
-				{
-					"card": "01117b"
-				}
+				"01117a",
+				"01117b"
 			],
 			"deck_villain": [
-				{
-					"card": "Weapons Runner"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Armored Guard"
-				}
+				"Weapons Runner",
+				"Hydra Mercenary",
+				"Hydra Soldier",
+				"Advance",
+				"Armored Guard"
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				},
-				{
-					"card": "Black Cat"
-				},
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Energy"
-				}
+				"Backflip",
+				"Black Cat",
+				"Strength",
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Tony Stark"
-				}
+				"Tony Stark"
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Energy Absorption"
-				}
+				"Mockingbird",
+				"Energy Absorption"
 			]
 		}
 	},
@@ -94,9 +64,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01113"
-				}
+				"01113"
 			],
 			"schemes": [
 				{
@@ -107,45 +75,23 @@
 				}
 			],
 			"set_aside": [
-				{
-					"card": "01117a"
-				},
-				{
-					"card": "01117b"
-				}
+				"01117a",
+				"01117b"
 			],
 			"deck_villain": [
-				{
-					"card": "Weapons Runner"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Advance"
-				}
+				"Weapons Runner",
+				"Hydra Mercenary",
+				"Hydra Soldier",
+				"Advance"
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				},
-				{
-					"card": "Black Cat"
-				},
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Energy"
-				}
+				"Backflip",
+				"Black Cat",
+				"Strength",
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Tony Stark"
-				}
+				"Tony Stark"
 			],
 			"enemies1": [
 				{
@@ -154,12 +100,8 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Energy Absorption"
-				}
+				"Mockingbird",
+				"Energy Absorption"
 			]
 		}
 	}

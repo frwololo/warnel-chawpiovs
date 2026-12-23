@@ -13,18 +13,10 @@
 		"board": {
 			"discard_villain": [],
 			"deck_villain": [
-				{
-					"card": "Advance #01186"
-				},
-				{
-					"card": "Baron Zemo's Sword"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Soldier"
-				}
+				"Advance #01186",
+				"Baron Zemo's Sword",
+				"Hydra Mercenary",
+				"Hydra Soldier"
 			],
 			"villain": [
 				{
@@ -70,101 +62,49 @@
 						"my_threshold": 4
 					}
 				},
-				{
-					"card": "Wiretap #50186"
-				},
-				{
-					"card": "Blackmail #50189"
-				},
-				{
-					"card": "Money #50188"
-				},
-				{
-					"card": "Security Clearance #50191"
-				}
+				"Wiretap #50186",
+				"Blackmail #50189",
+				"Money #50188",
+				"Security Clearance #50191"
 			],
 			"victory_display": [],
 			"set_aside": [
-				{
-					"card": "Baron Zemo - A2 #50165b"
-				},
-				{
-					"card": "The Accusation - 2A #50168a"
-				},
-				{
-					"card": "The Accusation - 2B #50168b"
-				},
-				{
-					"card": "Fighting Zemo - 3A #50169a"
-				},
-				{
-					"card": "Fighting Zemo - 3B #50169b"
-				},
-				{
-					"card": "Medical Officer's Aid #50181b"
-				},
-				{
-					"card": "Surveillance Officer's Aid #50182b"
-				},
-				{
-					"card": "Tactical Officer's Aid #50183b"
-				}
+				"Baron Zemo - A2 #50165b",
+				"The Accusation - 2A #50168a",
+				"The Accusation - 2B #50168b",
+				"Fighting Zemo - 3A #50169a",
+				"Fighting Zemo - 3B #50169b",
+				"Medical Officer's Aid #50181b",
+				"Surveillance Officer's Aid #50182b",
+				"Tactical Officer's Aid #50183b"
 			],
 			"removed_from_game": [
-				{
-					"card": "Zemo's Manipulations - 1A #50167a"
-				}
+				"Zemo's Manipulations - 1A #50167a"
 			],
 			"tmp_pile1": [
-				{
-					"card": "Ideology #50190"
-				},
-				{
-					"card": "Medical Records #50185"
-				},
-				{
-					"card": "Authority #50193"
-				}
+				"Ideology #50190",
+				"Medical Records #50185",
+				"Authority #50193"
 			],
 			"tmp_pile2": [
-				{
-					"card": "Travel #50192"
-				},
-				{
-					"card": "Security Scanner #50187"
-				}
+				"Travel #50192",
+				"Security Scanner #50187"
 			],
 			"deck1": [
-				{
-					"card": "Jessica Jones #01059"
-				}
+				"Jessica Jones #01059"
 			],
 			"upgrade_support1": [
-				{
-					"card": "X-23's Claws"
-				}
+				"X-23's Claws"
 			],
 			"identity1": [
-				{
-					"card": "X-23"
-				}
+				"X-23"
 			],
 			"hand1": [
-				{
-					"card": "claw mastery"
-				},
-				{
-					"card": "genius"
-				},
-				{
-					"card": "strength"
-				},
-				{
-					"card": "energy"
-				},
-				{
-					"card": "grim resolve"
-				}
+				"claw mastery",
+				"genius",
+				"strength",
+				"energy",
+				"grim resolve"
 			]
 		}
 	},
@@ -233,14 +173,10 @@
 		],
 		"board": {
 			"discard_villain": [
-				{
-					"card": "Hydra Soldier"
-				}
+				"Hydra Soldier"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance #01186"
-				}
+				"Advance #01186"
 			],
 			"villain": [
 				{
@@ -295,71 +231,35 @@
 			],
 			"victory_display": [],
 			"set_aside": [
-				{
-					"card": "Baron Zemo - A1 #50165a"
-				},			
-				{
-					"card": "Medical Officer's Aid #50181b"
-				},
-				{
-					"card": "Surveillance Officer's Aid #50182b"
-				},
-				{
-					"card": "Zemo's Manipulations - 1B #50167b"
-				},
-				{
-					"card": "The Accusation - 2B #50168b"
-				},
-				{
-					"card": "Chief Tactical Officer #50183a"
-				}
+				"Baron Zemo - A1 #50165a",			
+				"Medical Officer's Aid #50181b",
+				"Surveillance Officer's Aid #50182b",
+				"Zemo's Manipulations - 1B #50167b",
+				"The Accusation - 2B #50168b",
+				"Chief Tactical Officer #50183a"
 			],
 			"removed_from_game": [
-				{
-					"card": "Zemo's Manipulations - 1A #50167a"
-				},
+				"Zemo's Manipulations - 1A #50167a",
 				
 			],
 			"tmp_pile1": [
-				{
-					"card": "Ideology #50190"
-				},
-				{
-					"card": "Medical Records #50185"
-				},
-				{
-					"card": "Authority #50193"
-				},
-				{
-					"card": "Wiretap #50186"
-				},
-				{
-					"card": "Blackmail #50189"
-				},
-				{
-					"card": "Money #50188"
-				},
-				{
-					"card": "Security Clearance #50191"
-				}				
+				"Ideology #50190",
+				"Medical Records #50185",
+				"Authority #50193",
+				"Wiretap #50186",
+				"Blackmail #50189",
+				"Money #50188",
+				"Security Clearance #50191"				
 			],
 			"tmp_pile2": [
-				{
-					"card": "Travel #50192"
-				},
-				{
-					"card": "Security Scanner #50187"
-				}
+				"Travel #50192",
+				"Security Scanner #50187"
 			],
 			"deck1": [
-				{
-					"card": "Jessica Jones #01059"
-				}
+				"Jessica Jones #01059"
 			],
 			"upgrade_support1": [
-				{
-					"card": "X-23's Claws"
-				}
+				"X-23's Claws"
 			],
 			"identity1": [
 				{
@@ -370,26 +270,14 @@
 				}
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary"
 			],
 			"hand1": [
-				{
-					"card": "claw mastery"
-				},
-				{
-					"card": "genius"
-				},
-				{
-					"card": "strength"
-				},
-				{
-					"card": "energy"
-				},
-				{
-					"card": "grim resolve"
-				}
+				"claw mastery",
+				"genius",
+				"strength",
+				"energy",
+				"grim resolve"
 			]
 		}
 	}

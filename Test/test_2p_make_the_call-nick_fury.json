@@ -16,73 +16,41 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"discard1": [
-				{
-					"card": "Nick Fury #01084"
-				},
-				{
-					"card": "Combat Training"
-				}
+				"Nick Fury #01084",
+				"Combat Training"
 			],			
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"deck2": [
-				{
-					"card": "Hawkeye - Clint Barton"
-				},
-				{
-					"card": "Heroic Intuition"
-				},
-				{
-					"card": "Photonic Blast"
-				},
-				{
-					"card": "Crisis Interdiction"
-				},				
+				"Hawkeye - Clint Barton",
+				"Heroic Intuition",
+				"Photonic Blast",
+				"Crisis Interdiction",				
 				
 			],
 			"discard2": [
-				{
-					"card": "Jessica Jones"
-				}
+				"Jessica Jones"
 			],			
 			"identity2": [
-				{
-					"card": "Captain Marvel"
-				}
+				"Captain Marvel"
 			],
 			"hand2": [
-				{
-					"card": "Energy Absorption"
-				},
-				{
-					"card": "Helicarrier"
-				},				
-				{
-					"card": "Make the call"
-				}
+				"Energy Absorption",
+				"Helicarrier",				
+				"Make the call"
 				
 			]
 		}
@@ -120,75 +88,43 @@
 		],
 	"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"discard1": [
-				{
-					"card": "Combat Training"
-				}
+				"Combat Training"
 			],			
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"deck2": [
-				{
-					"card": "Hawkeye - Clint Barton"
-				}
+				"Hawkeye - Clint Barton"
 			],			
 			"identity2": [
-				{
-					"card": "Captain Marvel"
-				}
+				"Captain Marvel"
 			],
 			"allies2": [
-				{
-					"card": "Nick Fury #01084"
-				},
+				"Nick Fury #01084",
 			],
 			"hand2": [
-				{
-					"card": "Crisis Interdiction"
-				},				
-				{
-					"card": "Photonic Blast"
-				},
-				{
-					"card": "Heroic Intuition"
-				},				
+				"Crisis Interdiction",				
+				"Photonic Blast",
+				"Heroic Intuition",				
 			
 			],
 			"discard2": [
-				{
-					"card": "Jessica Jones"
-				},			
-				{
-					"card": "Make the call"
-				},
-				{
-					"card": "HeliCarrier"
-				},					
-				{
-					"card": "Energy Absorption"
-				},			
+				"Jessica Jones",			
+				"Make the call",
+				"HeliCarrier",					
+				"Energy Absorption",			
 				
 			]
 		}

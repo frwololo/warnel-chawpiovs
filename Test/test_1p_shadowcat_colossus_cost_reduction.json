@@ -16,18 +16,10 @@
 		"board": {
 			"discard_villain": [],
 			"deck_villain": [
-				{
-					"card": "Stun Beam #32116"
-				},
-				{
-					"card": "Sentinel Mark VIII #32114"
-				},
-				{
-					"card": "Advance #01186"
-				},
-				{
-					"card": "Insert Virus Program #32120"
-				}
+				"Stun Beam #32116",
+				"Sentinel Mark VIII #32114",
+				"Advance #01186",
+				"Insert Virus Program #32120"
 			],
 			"villain": [
 				{
@@ -63,9 +55,7 @@
 			"discard1": [],
 			"enemies1": [],
 			"identity1": [
-				{
-					"card": "Shadowcat #32030a"
-				}
+				"Shadowcat #32030a"
 			],
 			"allies1": [
 				{
@@ -75,20 +65,12 @@
 				}
 			],
 			"upgrade_support1": [
-				{
-					"card": "Phased #32031b"
-				}
+				"Phased #32031b"
 			],
 			"hand1": [
-				{
-					"card": "Toe to Toe"
-				},
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Colossus #32048"
-				}
+				"Toe to Toe",
+				"Strength",
+				"Colossus #32048"
 			],
 			"set_aside": [
 				{
@@ -117,18 +99,10 @@
 		"board": {
 			"discard_villain": [],
 			"deck_villain": [
-				{
-					"card": "Stun Beam #32116"
-				},
-				{
-					"card": "Sentinel Mark VIII #32114"
-				},
-				{
-					"card": "Advance #01186"
-				},
-				{
-					"card": "Insert Virus Program #32120"
-				}
+				"Stun Beam #32116",
+				"Sentinel Mark VIII #32114",
+				"Advance #01186",
+				"Insert Virus Program #32120"
 			],
 			"villain": [
 				{
@@ -164,9 +138,7 @@
 			"discard1": [],
 			"enemies1": [],
 			"identity1": [
-				{
-					"card": "Shadowcat #32030a"
-				}
+				"Shadowcat #32030a"
 			],
 			"allies1": [
 				{
@@ -174,22 +146,14 @@
 					"owner_hero_id": 1,
 					"_comments": "Magneto - Erik Lehnsherr"
 				},
-				{
-					"card": "Colossus #32048"
-				}
+				"Colossus #32048"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Phased #32031b"
-				}
+				"Phased #32031b"
 			],
 			"discard1": [
-				{
-					"card": "Strength"
-				},			
-				{
-					"card": "Toe to Toe"
-				},
+				"Strength",			
+				"Toe to Toe",
 
 			],
 			"set_aside": [

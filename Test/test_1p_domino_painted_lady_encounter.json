@@ -14,9 +14,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Black Widow - 1 #50064"
-				}
+				"Black Widow - 1 #50064"
 			],
 			"schemes": [
 				{
@@ -27,49 +25,27 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Shadow of the past"
-				}
+				"Advance",
+				"Hydra Regular",
+				"Hydra Mercenary",
+				"Shadow of the past"
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"identity1": [
-				{
-					"card": "Domino"
-				}
+				"Domino"
 			],
 			"allies1": [
-				{
-					"card": "Black Widow - Natasha Romanoff"
-				}
+				"Black Widow - Natasha Romanoff"
 			],
 			"upgrade_support1": [
-				{
-					"card": "The Painted Lady"
-				}
+				"The Painted Lady"
 			],
 			"hand1": [
-				{
-					"card": "Team Investigation"
-				},
-				{
-					"card": "Organizational Support"
-				},
-				{
-					"card": "Strength"
-				}
+				"Team Investigation",
+				"Organizational Support",
+				"Strength"
 			]
 		}
 	},
@@ -103,9 +79,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Black Widow - 1 #50064"
-				}
+				"Black Widow - 1 #50064"
 			],
 			"schemes": [
 				{
@@ -116,55 +90,33 @@
 				}
 			],
 			"discard_villain": [
-				{
-					"card": "Shadow of the past"
-				}
+				"Shadow of the past"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Regular"
-				}
+				"Advance",
+				"Hydra Regular"
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"identity1": [
-				{
-					"card": "Domino"
-				}
+				"Domino"
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary"
 			],
 			"allies1": [
-				{
-					"card": "Black Widow - Natasha Romanoff"
-				}
+				"Black Widow - Natasha Romanoff"
 			],
 			"upgrade_support1": [
-				{
-					"card": "The Painted Lady"
-				}
+				"The Painted Lady"
 			],
 			"discard1": [
-				{
-					"card": "Team Investigation"
-				}
+				"Team Investigation"
 			],
 			"hand1": [
-				{
-					"card": "Organizational Support"
-				},
-				{
-					"card": "Strength"
-				}
+				"Organizational Support",
+				"Strength"
 			]
 		}
 	}

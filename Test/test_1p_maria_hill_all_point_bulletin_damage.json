@@ -15,9 +15,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Mister sinister - 1"
-				}
+				"Mister sinister - 1"
 			],
 			"schemes": [
 				{
@@ -40,15 +38,9 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Advance",
+				"Hydra Regular",
+				"Hydra Mercenary"
 			],
 			"others": [
 				{
@@ -57,14 +49,10 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"identity1": [
-				{
-					"card": "Maria Hill"
-				}
+				"Maria Hill"
 			],
 			"allies1": [],
 			"upgrade_support1": [
@@ -83,12 +71,8 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "All-points bulletin"
-				},
-				{
-					"card": "Strength"
-				}
+				"All-points bulletin",
+				"Strength"
 			]
 		}
 	},
@@ -145,15 +129,9 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Advance",
+				"Hydra Regular",
+				"Hydra Mercenary"
 			],
 			"others": [
 				{
@@ -162,14 +140,10 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"identity1": [
-				{
-					"card": "Maria Hill"
-				}
+				"Maria Hill"
 			],
 			"allies1": [],
 			"upgrade_support1": [
@@ -187,12 +161,8 @@
 				}
 			],
 			"discard1": [
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "All-points bulletin"
-				}
+				"Strength",
+				"All-points bulletin"
 			]
 		}
 	}

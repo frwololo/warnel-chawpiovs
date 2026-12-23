@@ -11,9 +11,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
 				{
@@ -45,9 +43,7 @@
 				}
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Hunter"
-				}
+				"Hydra Hunter"
 			],
 			"upgrade_support1": [
 				{

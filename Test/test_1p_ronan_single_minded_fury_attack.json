@@ -15,31 +15,17 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Ronan the Accuser - 1"
-				}
+				"Ronan the Accuser - 1"
 			],
 			"villain_misc": [
-				{
-					"card": "Kree Command Ship"
-				}
+				"Kree Command Ship"
 			],
 			"deck_villain": [
-				{
-					"card": "Symbiotic Thrall"
-				},
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Single-Minded Fury"
-				},
-				{
-					"card": "Caught off guard"
-				}
+				"Symbiotic Thrall",
+				"Advance",
+				"Hydra Mercenary",
+				"Single-Minded Fury",
+				"Caught off guard"
 			],
 			"schemes": [
 				{
@@ -56,17 +42,11 @@
 				}
 			],
 			"upgrade_support1": [
-				{
-					"card": "Vine Spikes"
-				}
+				"Vine Spikes"
 			],
 			"hand1": [
-				{
-					"card": "Root Stomp"
-				},
-				{
-					"card": "Energy"
-				}
+				"Root Stomp",
+				"Energy"
 			],
 			"identity1": [
 				{
@@ -104,33 +84,19 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Ronan the Accuser - 1"
-				}
+				"Ronan the Accuser - 1"
 			],
 			"villain_misc": [
-				{
-					"card": "Kree Command Ship"
-				}
+				"Kree Command Ship"
 			],
 			"discard_villain": [
-				{
-					"card": "Caught off guard"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Single-Minded Fury"
-				}
+				"Caught off guard",
+				"Hydra Mercenary",
+				"Advance",
+				"Single-Minded Fury"
 			],
 			"deck_villain": [
-				{
-					"card": "Symbiotic Thrall"
-				}
+				"Symbiotic Thrall"
 			],
 			"schemes": [
 				{
@@ -147,19 +113,13 @@
 				}
 			],
 			"discard1": [
-				{
-					"card": "Vine Spikes"
-				}
+				"Vine Spikes"
 			],
 			"upgrade_support1": [],
 			"enemies1": [],
 			"hand1": [
-				{
-					"card": "Root Stomp"
-				},
-				{
-					"card": "Energy"
-				}
+				"Root Stomp",
+				"Energy"
 			],
 			"identity1": [
 				{

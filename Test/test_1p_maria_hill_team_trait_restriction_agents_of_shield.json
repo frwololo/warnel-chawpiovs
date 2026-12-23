@@ -11,25 +11,15 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Mister sinister - 1"
-				}
+				"Mister sinister - 1"
 			],
 			"schemes": [
-				{
-					"card": "Taking Off - 2B"
-				}
+				"Taking Off - 2B"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Advance",
+				"Hydra Regular",
+				"Hydra Mercenary"
 			],
 			"others": [
 				{
@@ -39,30 +29,18 @@
 			],
 			"deck1": [],
 			"identity1": [
-				{
-					"card": "Maria Hill"
-				}
+				"Maria Hill"
 			],
 			"allies1": [
-				{
-					"card": "Nick Fury #50002"
-				}
+				"Nick Fury #50002"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Mighty Avengers #21015"
-				}
+				"Mighty Avengers #21015"
 			],
 			"hand1": [
-				{
-					"card": "Agents of S.H.I.E.L.D."
-				},
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Strength"
-				}
+				"Agents of S.H.I.E.L.D.",
+				"Mockingbird",
+				"Strength"
 			]
 		}
 	},
@@ -84,25 +62,15 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Mister sinister - 1"
-				}
+				"Mister sinister - 1"
 			],
 			"schemes": [
-				{
-					"card": "Taking Off - 2B"
-				}
+				"Taking Off - 2B"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Advance",
+				"Hydra Regular",
+				"Hydra Mercenary"
 			],
 			"others": [
 				{
@@ -112,30 +80,18 @@
 			],
 			"deck1": [],
 			"identity1": [
-				{
-					"card": "Maria Hill"
-				}
+				"Maria Hill"
 			],
 			"allies1": [
-				{
-					"card": "Nick Fury #50002"
-				}
+				"Nick Fury #50002"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Mighty Avengers #21015"
-				}
+				"Mighty Avengers #21015"
 			],
 			"hand1": [
-				{
-					"card": "Agents of S.H.I.E.L.D."
-				},
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Strength"
-				}
+				"Agents of S.H.I.E.L.D.",
+				"Mockingbird",
+				"Strength"
 			]
 		}
 	}

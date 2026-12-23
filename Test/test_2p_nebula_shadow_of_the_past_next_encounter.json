@@ -24,14 +24,10 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1 #01094"
-				}
+				"Rhino - 1 #01094"
 			],
 			"deck_villain": [
-				{
-					"card": "Caught Off Guard #01188"
-				}
+				"Caught Off Guard #01188"
 			],
 			"schemes": [
 				{
@@ -42,49 +38,27 @@
 				}
 			],
 			"set_aside": [
-				{
-					"card": "Gamora #22028"
-				},
-				{
-					"card": "Self-Preservation #22029"
-				},
-				{
-					"card": "Lethal Weapon #22030"
-				},
-				{
-					"card": "Old Rivals #22031"
-				},
-				{
-					"card": "Old Rivals #22031"
-				}
+				"Gamora #22028",
+				"Self-Preservation #22029",
+				"Lethal Weapon #22030",
+				"Old Rivals #22031",
+				"Old Rivals #22031"
 			],
 			"identity1": [
-				{
-					"card": "Storm"
-				}
+				"Storm"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity2": [
-				{
-					"card": "Nebula #22001a"
-				}
+				"Nebula #22001a"
 			],
 			"deck2": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"encounters_facedown2": [
-				{
-					"card": "Shadow of the Past #01190"
-				},
-				{
-					"card": "Hydra Mercenary #08028"
-				}
+				"Shadow of the Past #01190",
+				"Hydra Mercenary #08028"
 			]
 		}
 	},
@@ -110,39 +84,21 @@
 		],
 		"board": {
 			"schemes": [
-				{
-					"card": "The Break-In! - 1B #01097b"
-				},
-				{
-					"card": "Self-Preservation #22029"
-				}
+				"The Break-In! - 1B #01097b",
+				"Self-Preservation #22029"
 			],
 			"enemies2": [
-				{
-					"card": "Gamora #22028"
-				},
-				{
-					"card": "Hydra Mercenary #08028"
-				}
+				"Gamora #22028",
+				"Hydra Mercenary #08028"
 			],
 			"discard_villain": [
-				{
-					"card": "Shadow of the Past #01190"
-				}
+				"Shadow of the Past #01190"
 			],
 			"deck_villain": [
-				{
-					"card": "Caught Off Guard #01188"
-				},
-				{
-					"card": "Lethal Weapon #22030"
-				},
-				{
-					"card": "Old Rivals #22031"
-				},
-				{
-					"card": "Old Rivals #22031"
-				}
+				"Caught Off Guard #01188",
+				"Lethal Weapon #22030",
+				"Old Rivals #22031",
+				"Old Rivals #22031"
 			]
 		}
 	}

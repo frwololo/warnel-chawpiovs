@@ -11,9 +11,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"schemes": [
 				{
@@ -24,28 +22,16 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "47001a"
-				}
+				"47001a"
 			],
 			"hand1": [
-				{
-					"card": "Waylay #47014"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Genius"
-				},
-				{
-					"card": "Strength"
-				}
+				"Waylay #47014",
+				"Energy",
+				"Genius",
+				"Strength"
 			]
 		}
 	},
@@ -106,9 +92,7 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
 				{
@@ -117,18 +101,10 @@
 				}
 			],
 			"discard1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Genius"
-				},
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Waylay #47014"
-				}
+				"Energy",
+				"Genius",
+				"Strength",
+				"Waylay #47014"
 			],
 			"hand1": []
 		}

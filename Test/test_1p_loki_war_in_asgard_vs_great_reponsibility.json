@@ -14,43 +14,25 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},	
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Frozen"
-				},				
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "War in Asgard"
-				},					
+				"Hydra Soldier",	
+				"Hydra Mercenary",
+				"Frozen",				
+				"Advance",
+				"War in Asgard",					
 			],
 			"set_aside": [
-				{
-					"card": "Loki - 1 #21160",				
-				},				
+				"Loki - 1 #21160",				
 			],
 			"villain": [
-				{
-					"card": "Loki - 1 #21161"
-				}
+				"Loki - 1 #21161"
 			],
 			"schemes": [
-				{
-					"card": "All Hail King Loki"
-				},						
+				"All Hail King Loki",						
 			],
 			"victory_display": [			
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"identity1": [
 				{
@@ -59,12 +41,8 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Strength"
-				},	
-				{
-					"card": "Great Responsibility"
-				},					
+				"Strength",	
+				"Great Responsibility",					
 			]
 		}
 	},
@@ -89,33 +67,19 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},	
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Frozen"
-				},				
-				{
-					"card": "Advance"
-				},				
+				"Hydra Soldier",	
+				"Hydra Mercenary",
+				"Frozen",				
+				"Advance",				
 			],
 			"set_aside": [
-				{
-					"card": "Loki - 1 #21160",				
-				},				
+				"Loki - 1 #21160",				
 			],
 			"villain": [
-				{
-					"card": "Loki - 1 #21161"
-				}
+				"Loki - 1 #21161"
 			],
 			"schemes": [
-				{
-					"card": "All Hail King Loki"
-				},	
+				"All Hail King Loki",	
 				{
 					"card": "War in Asgard",
 					"tokens": {"threat": 7}
@@ -124,9 +88,7 @@
 			"victory_display": [			
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"identity1": [
 				{
@@ -137,12 +99,8 @@
 			"discard1": [
 			],
 			"hand1": [
-				{
-					"card": "Strength"
-				},	
-				{
-					"card": "Great Responsibility"
-				},				
+				"Strength",	
+				"Great Responsibility",				
 			]
 		}
 	}

@@ -32,89 +32,47 @@
 				}
 			],
 			"set_aside": [
-				{
-					"card": "01117a"
-				},
-				{
-					"card": "01117b"
-				}
+				"01117a",
+				"01117b"
 			],
 			"deck_villain": [
-				{
-					"card": "Weapons Runner"
-				},
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Advance"
-				}
+				"Weapons Runner",
+				"Hydra Soldier",
+				"Hydra Regular",
+				"Hydra Mercenary",
+				"Advance"
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				},
-				{
-					"card": "Black Cat"
-				},
-				{
-					"card": "Strength"
-				}
+				"Backflip",
+				"Black Cat",
+				"Strength"
 			],
 			"identity1": [
-				{
-					"card": "Iron Man"
-				}
+				"Iron Man"
 			],
 			"enemies1": [
-				{
-					"card": "Melter"
-				}
+				"Melter"
 			],
 			"hand1": [
-				{
-					"card": "Lead from the Front"
-				},
-				{
-					"card": "Make The Call"
-				}
+				"Lead from the Front",
+				"Make The Call"
 			],
 			"deck2": [
-				{
-					"card": "Strength"
-				}
+				"Strength"
 			],
 			"upgrade_support2": [
-				{
-					"card": "Phased"
-				}
+				"Phased"
 			],
 			"identity2": [
-				{
-					"card": "Shadowcat"
-				}
+				"Shadowcat"
 			],
 			"allies2": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"hand2": [
-				{
-					"card": "Acute Control"
-				},
-				{
-					"card": "Shadowcat Surprise"
-				},
-				{
-					"card": "Phased Strike"
-				}
+				"Acute Control",
+				"Shadowcat Surprise",
+				"Phased Strike"
 			]
 		}
 	},
@@ -152,9 +110,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01113"
-				}
+				"01113"
 			],
 			"schemes": [
 				{
@@ -165,37 +121,21 @@
 				}
 			],
 			"set_aside": [
-				{
-					"card": "01117a"
-				},
-				{
-					"card": "01117b"
-				}
+				"01117a",
+				"01117b"
 			],
 			"discard_villain": [
-				{
-					"card": "Advance"
-				},			
-				{
-					"card": "Hydra Mercenary"
-				},
+				"Advance",			
+				"Hydra Mercenary",
 
 			],
 			"deck_villain": [
-				{
-					"card": "Weapons Runner"
-				}
+				"Weapons Runner"
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				},
-				{
-					"card": "Black Cat"
-				},
-				{
-					"card": "Strength"
-				}
+				"Backflip",
+				"Black Cat",
+				"Strength"
 			],
 			"identity1": [
 				{
@@ -206,30 +146,18 @@
 				}
 			],
 			"enemies1": [
-				{
-					"card": "Melter"
-				},
-				{
-					"card": "Hydra Regular"
-				}
+				"Melter",
+				"Hydra Regular"
 			],
 			"hand1": [
-				{
-					"card": "Lead from the Front"
-				},
-				{
-					"card": "Make The Call"
-				}
+				"Lead from the Front",
+				"Make The Call"
 			],
 			"deck2": [
-				{
-					"card": "Strength"
-				}
+				"Strength"
 			],
 			"upgrade_support2": [
-				{
-					"card": "Phased"
-				}
+				"Phased"
 			],
 			"identity2": [
 				{
@@ -240,25 +168,15 @@
 				}
 			],
 			"enemies2": [
-				{
-					"card": "Hydra Soldier"
-				}
+				"Hydra Soldier"
 			],
 			"allies2": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"hand2": [
-				{
-					"card": "Acute Control"
-				},
-				{
-					"card": "Shadowcat Surprise"
-				},
-				{
-					"card": "Phased Strike"
-				}
+				"Acute Control",
+				"Shadowcat Surprise",
+				"Phased Strike"
 			]
 		}
 	}

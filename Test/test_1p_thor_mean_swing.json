@@ -15,33 +15,19 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"deck_villain": [
-				{
-					"card": "hydra mercenary"
-				},
-				{
-					"card": "Hydra Regular"
-				}
+				"hydra mercenary",
+				"Hydra Regular"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Hammer Throw"
-				},
-				{
-					"card": "Asgard"
-				},
-				{
-					"card": "God of Thunder"
-				}
+				"Hammer Throw",
+				"Asgard",
+				"God of Thunder"
 			],
 			"identity1": [
 				{
@@ -52,20 +38,12 @@
 				}
 			],
 			"upgrade_support1": [
-				{
-					"card": "Mjolnir"
-				}
+				"Mjolnir"
 			],
 			"hand1": [
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Lightning Strike"
-				},
-				{
-					"card": "Mean Swing"
-				}
+				"Strength",
+				"Lightning Strike",
+				"Mean Swing"
 			]
 		}
 	},
@@ -106,28 +84,16 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "hydra mercenary"
-				},
-				{
-					"card": "Hydra Regular"
-				}
+				"hydra mercenary",
+				"Hydra Regular"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Hammer Throw"
-				},
-				{
-					"card": "Asgard"
-				},
-				{
-					"card": "God of Thunder"
-				}
+				"Hammer Throw",
+				"Asgard",
+				"God of Thunder"
 			],
 			"identity1": [
 				{
@@ -144,17 +110,11 @@
 				}
 			],
 			"discard1": [
-				{
-					"card": "Mean Swing"
-				}
+				"Mean Swing"
 			],
 			"hand1": [
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Lightning Strike"
-				}
+				"Strength",
+				"Lightning Strike"
 			]
 		}
 	}

@@ -14,15 +14,9 @@
 		"board": {
 			"discard_villain": [],
 			"deck_villain": [
-				{
-					"card": "Advance #01186"
-				},
-				{
-					"card": "False Alarm #01112"
-				},
-				{
-					"card": "Hydra Mercenary #01101"
-				}
+				"Advance #01186",
+				"False Alarm #01112",
+				"Hydra Mercenary #01101"
 			],
 			"villain": [
 				{
@@ -33,9 +27,7 @@
 				}
 			],
 			"schemes": [
-				{
-					"card": "Hunting Down Heroes - 1B"
-				}
+				"Hunting Down Heroes - 1B"
 			],
 			"villain_misc": [],
 			"victory_display": [],
@@ -69,37 +61,23 @@
 			"encounters_facedown1": [],
 			"encounters_reveal1": [],
 			"deck1": [
-				{
-					"card": "Combat Training #01057"
-				},
-				{
-					"card": "Genius #01089"
-				}
+				"Combat Training #01057",
+				"Genius #01089"
 			],
 			"discard1": [],
 			"enemies1": [
-				{
-					"card": "Hydra Bomber"
-				}
+				"Hydra Bomber"
 			],
 			"identity1": [
-				{
-					"card": "Gamora #18001a"
-				}
+				"Gamora #18001a"
 			],
 			"allies1": [],
 			"upgrade_support1": [
-				{
-					"card": "Godslayer"
-				}
+				"Godslayer"
 			],
 			"hand1": [
-				{
-					"card": "Plan of Attack #18013"
-				},
-				{
-					"card": "First Hit"
-				}
+				"Plan of Attack #18013",
+				"First Hit"
 			]
 		}
 	},
@@ -126,27 +104,17 @@
 		],
 		"board": {
 			"discard_villain": [
-				{
-					"card": "Hydra Bomber"
-				}
+				"Hydra Bomber"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance #01186"
-				},
-				{
-					"card": "False Alarm #01112"
-				}
+				"Advance #01186",
+				"False Alarm #01112"
 			],
 			"villain": [
-				{
-					"card": "Taskmaster - 1",
-				}
+				"Taskmaster - 1"
 			],
 			"schemes": [
-				{
-					"card": "Hunting Down Heroes - 1B"
-				}
+				"Hunting Down Heroes - 1B"
 			],
 			"villain_misc": [],
 			"victory_display": [],
@@ -180,36 +148,22 @@
 			"encounters_facedown1": [],
 			"encounters_reveal1": [],
 			"deck1": [
-				{
-					"card": "Combat Training #01057"
-				},
-				{
-					"card": "Genius #01089"
-				}
+				"Combat Training #01057",
+				"Genius #01089"
 			],
 			"discard1": [
-				{
-					"card": "Plan of Attack #18013"
-				},
-				{
-					"card": "First Hit"
-				}
+				"Plan of Attack #18013",
+				"First Hit"
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Mercenary #01101"
-				}
+				"Hydra Mercenary #01101"
 			],
 			"identity1": [
-				{
-					"card": "Gamora #18001a"
-				}
+				"Gamora #18001a"
 			],
 			"allies1": [],
 			"upgrade_support1": [
-				{
-					"card": "Godslayer"
-				}
+				"Godslayer"
 			],
 			"hand1": []
 		}

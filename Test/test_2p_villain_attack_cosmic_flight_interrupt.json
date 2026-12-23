@@ -16,83 +16,41 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"deck_villain": [
-				{
-					"card": "advance"
-				},			
-				{
-					"card": "hydra mercenary"
-				},
-				{
-					"card": "hydra soldier"
-				},				
-				{
-					"card": "Caught off guard"
-				},					
-				{
-					"card": "Gang-Up"
-				}				
+				"advance",			
+				"hydra mercenary",
+				"hydra soldier",				
+				"Caught off guard",					
+				"Gang-Up"				
 			],			
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				},
-				{
-					"card": "Avengers Mansion"
-				},			
-				{
-					"card": "Black Cat"
-				},
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Energy"
-				},				
+				"Backflip",
+				"Avengers Mansion",			
+				"Black Cat",
+				"Strength",
+				"Energy",				
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Energy Absorption"
-				}
+				"Mockingbird",
+				"Energy Absorption"
 			],
 			"deck2": [
-				{
-					"card": "Hawkeye - Clint Barton",
-				},
-				{
-					"card": "Make the call"
-				},
-				{
-					"card": "Lead from the front"
-				},
-				{
-					"card": "The Triskelion"
-				},
-				{
-					"card": "Maria Hill"
-				},					
+				"Hawkeye - Clint Barton",
+				"Make the call",
+				"Lead from the front",
+				"The Triskelion",
+				"Maria Hill",					
 			],
 			"upgrade_support2": [
-				{
-					"card": "Cosmic Flight"
-				}				
+				"Cosmic Flight"				
 			],			
 			"identity2": [
 				{
@@ -101,12 +59,8 @@
 				}				
 			],
 			"hand2": [
-				{
-					"card": "Jessica Jones"
-				},
-				{
-					"card": "Nick Fury"
-				}
+				"Jessica Jones",
+				"Nick Fury"
 			]
 		}
 	},
@@ -167,32 +121,20 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094",
-				}
+				"01094"
 			],
 			"enemies1": [
-				{
-					"card": "hydra soldier"
-				}
+				"hydra soldier"
 			],
 			"discard_villain": [
-				{
-					"card": "Gang-Up"
-				},
-				{
-					"card": "Caught off guard"
-				},					
+				"Gang-Up",
+				"Caught off guard",					
 			],				
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
 				{
@@ -201,19 +143,13 @@
 				}
 			],
 			"deck2": [
-				{
-					"card": "Hawkeye - Clint Barton"
-				}
+				"Hawkeye - Clint Barton"
 			],
 			"enemies2": [
-				{
-					"card": "Hydra Mercenary"
-				}		
+				"Hydra Mercenary"		
 			],
 			"discard2": [
-				{
-					"card": "Cosmic Flight"
-				}				
+				"Cosmic Flight"				
 			],				
 			"identity2": [
 				{
@@ -222,12 +158,8 @@
 				}
 			],
 			"hand2": [
-				{
-					"card": "Jessica Jones"
-				},
-				{
-					"card": "Nick Fury"
-				}
+				"Jessica Jones",
+				"Nick Fury"
 			]			
 		}
 	}

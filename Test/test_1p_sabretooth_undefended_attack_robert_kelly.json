@@ -19,23 +19,13 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary #01101"
-				},
-				{
-					"card": "Unrelenting Savage"
-				},
-				{
-					"card": "Advance"
-				}
+				"Hydra Soldier",
+				"Hydra Mercenary #01101",
+				"Unrelenting Savage",
+				"Advance"
 			],
 			"schemes": [
-				{
-					"card": "Stalked by Sabretooth - 1B"
-				},
+				"Stalked by Sabretooth - 1B",
 				{
 					"card": "The Injured Senator",
 					"tokens": {
@@ -44,17 +34,11 @@
 				}
 			],
 			"villain_misc": [
-				{
-					"card": "protect the Senator"
-				}
+				"protect the Senator"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Strength"
-				}
+				"Energy",
+				"Strength"
 			],
 			"identity1": [
 				{
@@ -65,20 +49,14 @@
 				}
 			],
 			"upgrade_support1": [
-				{
-					"card": "Combat Training"
-				}
+				"Combat Training"
 			],
 			"enemies1": [],
 			"allies1": [
-				{
-					"card": "Robert Kelly"
-				}
+				"Robert Kelly"
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			]
 		}
 	},
@@ -117,23 +95,15 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				}
+				"Hydra Soldier"
 			],
 			"discard_villain": [
-				{
-					"card": "Advance"
-				},			
-				{
-					"card": "Unrelenting Savage"
-				},
+				"Advance",			
+				"Unrelenting Savage",
 
 			],
 			"schemes": [
-				{
-					"card": "Stalked by Sabretooth - 1B"
-				},
+				"Stalked by Sabretooth - 1B",
 				{
 					"card": "The Injured Senator",
 					"tokens": {
@@ -142,14 +112,10 @@
 				}
 			],
 			"villain_misc": [
-				{
-					"card": "protect the Senator"
-				}
+				"protect the Senator"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				},
+				"Energy",
 			],
 			"identity1": [
 				{
@@ -160,14 +126,10 @@
 				}
 			],
 			"upgrade_support1": [
-				{
-					"card": "Combat Training"
-				}
+				"Combat Training"
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Mercenary #01101"
-				}
+				"Hydra Mercenary #01101"
 			],
 			"allies1": [
 				{
@@ -178,12 +140,8 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Strength"
-				}				
+				"Mockingbird",
+				"Strength"				
 			]
 		}
 	}

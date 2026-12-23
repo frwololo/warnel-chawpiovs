@@ -11,9 +11,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"schemes": [
 				{
@@ -24,27 +22,17 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Nano-Sentinel Tech"
-				}
+				"Advance",
+				"Nano-Sentinel Tech"
 			],
 			"set_aside": [
-				{
-					"card": "Vulture #01167"
-				}
+				"Vulture #01167"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"hand1": []
 		}
@@ -71,9 +59,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"schemes": [
 				{
@@ -84,16 +70,12 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				}
+				"Advance"
 			],
 			"discard_villain": [],
 			"set_aside": [],
 			"enemies1": [
-				{
-					"card": "Vulture #01167"
-				}
+				"Vulture #01167"
 			],
 			"others": [
 				{
@@ -102,9 +84,7 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
 				{

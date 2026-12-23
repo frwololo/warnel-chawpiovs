@@ -23,17 +23,11 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Mercenary"
-				},			
-				{
-					"card": "Breakin' & Takin'"
-				}
+				"Hydra Mercenary",			
+				"Breakin' & Takin'"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				},
+				"01097b",
 				{
 					"card": "Bomb Scare",
 					"tokens": {
@@ -42,39 +36,21 @@
 				}
 			],
 			"identity1": [
-				{
-					"card": "Jessica Jones #61001a"
-				}
+				"Jessica Jones #61001a"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				}
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Alias Investigations"
-				}
+				"Alias Investigations"
 			],
 			"allies1": [
-				{
-					"card": "01020"
-				}
+				"01020"
 			]
 		}
 	},
@@ -116,19 +92,13 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 2"
-				}
+				"Rhino - 2"
 			],
 			"deck_villain": [
-							{
-					"card": "Hydra Mercenary"
-				},	
+							"Hydra Mercenary",	
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				},
+				"01097b",
 				{
 					"card": "Breakin' & Takin'",
 					"tokens": {
@@ -137,29 +107,15 @@
 				}
 			],
 			"identity1": [
-				{
-					"card": "Jessica Jones #61001a"
-				}
+				"Jessica Jones #61001a"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				}
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy"
 			],
 			"upgrade_support1": [
 				{
@@ -171,9 +127,7 @@
 				}
 			],
 			"discard_villain": [
-				{
-					"card": "Bomb Scare"
-				}
+				"Bomb Scare"
 			],
 			"allies1": [
 				{

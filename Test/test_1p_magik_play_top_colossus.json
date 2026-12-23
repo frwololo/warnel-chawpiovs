@@ -39,39 +39,21 @@
 				}
 			],
 			"schemes": [
-				{
-					"card": "The Horsemen of Apocalypse"
-				}
+				"The Horsemen of Apocalypse"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Bomber"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Advance"
-				}
+				"Hydra Bomber",
+				"Hydra Mercenary",
+				"Advance"
 			],
 			"discard1": [
-				{
-					"card": "Genius"
-				}
+				"Genius"
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Soul Strike"
-				},
-				{
-					"card": "Bloodgem"
-				},
-				{
-					"card": "Colossus #45031"
-				}
+				"Mockingbird",
+				"Soul Strike",
+				"Bloodgem",
+				"Colossus #45031"
 			],
 			"set_aside": [],
 			"identity1": [
@@ -85,9 +67,7 @@
 			],
 			"allies1": [],
 			"hand1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			]
 		}
 	},
@@ -144,43 +124,25 @@
 				}
 			],
 			"schemes": [
-				{
-					"card": "The Horsemen of Apocalypse"
-				}
+				"The Horsemen of Apocalypse"
 			],
 			"discard_villain": [
-				{
-					"card": "Advance"
-				}
+				"Advance"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Bomber"
-				}
+				"Hydra Bomber"
 			],
 			"discard1": [
-				{
-					"card": "Genius"
-				},
-				{
-					"card": "Energy"
-				}
+				"Genius",
+				"Energy"
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Soul Strike"
-				},
-				{
-					"card": "Bloodgem"
-				}
+				"Mockingbird",
+				"Soul Strike",
+				"Bloodgem"
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary"
 			],
 			"identity1": [
 				{
@@ -191,9 +153,7 @@
 				}
 			],
 			"allies1": [
-				{
-					"card": "Colossus #45031"
-				}
+				"Colossus #45031"
 			]
 		}
 	}

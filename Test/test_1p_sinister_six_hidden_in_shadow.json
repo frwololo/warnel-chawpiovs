@@ -15,9 +15,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Electro - 1"
-				},
+				"Electro - 1",
 				{
 					"card": "Doctor Octopus - 1",
 					"tokens": {
@@ -27,35 +25,17 @@
 				}
 			],
 			"set_aside": [
-				{
-					"card": "Vulture - 1"
-				},
-				{
-					"card": "Hobgoblin - 1"
-				},
-				{
-					"card": "Kraven the Hunter - 1"
-				},
-				{
-					"card": "Scorpion - 1"
-				}
+				"Vulture - 1",
+				"Hobgoblin - 1",
+				"Kraven the Hunter - 1",
+				"Scorpion - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Frequent Flyers"
-				},
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Life-Size Decoy"
-				}
+				"Frequent Flyers",
+				"Advance",
+				"Hydra Mercenary",
+				"Hydra Regular",
+				"Life-Size Decoy"
 			],
 			"schemes": [
 				{
@@ -78,29 +58,15 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Power within"
-				},
-				{
-					"card": "Defense Mechanism"
-				},
-				{
-					"card": "Web-Shot"
-				},
-				{
-					"card": "Jefferson Davis"
-				},
-				{
-					"card": "Ganke Lee"
-				}
+				"Strength",
+				"Power within",
+				"Defense Mechanism",
+				"Web-Shot",
+				"Jefferson Davis",
+				"Ganke Lee"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man #27030a"
-				}
+				"Spider-Man #27030a"
 			]
 		}
 	},
@@ -121,9 +87,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Electro - 1"
-				},
+				"Electro - 1",
 				{
 					"card": "Doctor Octopus - 1",
 					"tokens": {
@@ -133,26 +97,14 @@
 				}
 			],
 			"set_aside": [
-				{
-					"card": "Vulture - 1"
-				},
-				{
-					"card": "Hobgoblin - 1"
-				},
-				{
-					"card": "Kraven the Hunter - 1"
-				},
-				{
-					"card": "Scorpion - 1"
-				}
+				"Vulture - 1",
+				"Hobgoblin - 1",
+				"Kraven the Hunter - 1",
+				"Scorpion - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Frequent Flyers"
-				},
-				{
-					"card": "Advance"
-				}
+				"Frequent Flyers",
+				"Advance"
 			],
 			"schemes": [
 				{
@@ -175,40 +127,20 @@
 				}
 			],
 			"enemies1": [
-				{
-					"card": "Life-Size Decoy"
-				},
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Life-Size Decoy",
+				"Hydra Regular",
+				"Hydra Mercenary"
 			],
 			"deck1": [
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Power within"
-				},
-				{
-					"card": "Defense Mechanism"
-				},
-				{
-					"card": "Web-Shot"
-				},
-				{
-					"card": "Jefferson Davis"
-				},
-				{
-					"card": "Ganke Lee"
-				}
+				"Strength",
+				"Power within",
+				"Defense Mechanism",
+				"Web-Shot",
+				"Jefferson Davis",
+				"Ganke Lee"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man #27030a"
-				}
+				"Spider-Man #27030a"
 			]
 		}
 	}

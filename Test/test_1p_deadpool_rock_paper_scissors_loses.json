@@ -13,51 +13,29 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary",
+				"Hydra Mercenary"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"identity1": [
-				{
-					"card": "Deadpool #44001a"
-				}
+				"Deadpool #44001a"
 			],
 			"deck1": [
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Strength"
-				}
+				"Strength",
+				"Strength",
+				"Strength"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Rock, Paper, Scissors"
-				}
+				"Rock, Paper, Scissors"
 			],
 			"hand1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Genius"
-				}
+				"Energy",
+				"Genius"
 			]
 		}
 	},
@@ -84,35 +62,21 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary",
+				"Hydra Mercenary"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"identity1": [
-				{
-					"card": "Deadpool #44001a"
-				}
+				"Deadpool #44001a"
 			],
 			"deck1": [
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Strength"
-				}
+				"Strength",
+				"Strength"
 			],
 			"upgrade_support1": [
 				{
@@ -121,17 +85,11 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Genius"
-				}
+				"Energy",
+				"Genius"
 			],
 			"discard1": [
-				{
-					"card": "Strength"
-				}
+				"Strength"
 			]
 		}
 	}

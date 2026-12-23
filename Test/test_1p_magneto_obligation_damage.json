@@ -187,9 +187,7 @@
 				}
 			],
 			"enemies1": [
-				{
-					"card": "Exodus #49028"
-				}
+				"Exodus #49028"
 			],
 			"others": [
 				{
@@ -395,9 +393,7 @@
 				}
 			],
 			"enemies1": [
-				{
-					"card": "Exodus #49028"
-				},
+				"Exodus #49028",
 			],
 			"others": [
 				{

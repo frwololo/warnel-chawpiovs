@@ -16,12 +16,8 @@
 					"card": "21102",
 					"_comments": "Black Order Besieger"
 				},
-				{
-					"card": "Rain Fire",
-				},				
-				{
-					"card": "Hydra Soldier",
-				},					
+				"Rain Fire",				
+				"Hydra Soldier",					
 				{
 					"card": "01186",
 					"_comments": "Advance"
@@ -94,9 +90,7 @@
 				}
 			],
 			"allies1": [
-				{
-					"card": "Marvel Boy - Noh-Varr",
-				}
+				"Marvel Boy - Noh-Varr"
 			
 			],
 			"hand1": [
@@ -154,9 +148,7 @@
 		],
 		"board": {
 			"discard_villain": [
-				{
-					"card": "Direct Assault",
-				},				
+				"Direct Assault",				
 				{
 					"card": "01186",
 					"_comments": "Advance"
@@ -167,9 +159,7 @@
 					"card": "21102",
 					"_comments": "Black Order Besieger"
 				},
-				{
-					"card": "Rain Fire",
-				},								
+				"Rain Fire",								
 			],
 			"villain": [
 				{
@@ -234,14 +224,10 @@
 				}
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Soldier",
-				},	
+				"Hydra Soldier",	
 			],
 			"discard1": [
-				{
-					"card": "Marvel Boy - Noh-Varr",
-				}
+				"Marvel Boy - Noh-Varr"
 			
 			],
 			"hand1": [

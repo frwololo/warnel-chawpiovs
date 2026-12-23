@@ -16,50 +16,30 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "Peter Parker"
-				}
+				"Peter Parker"
 			],
 			"hand1": [
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Heroic Intuition"
-				}
+				"Strength",
+				"Heroic Intuition"
 			],
 			"deck2": [
-				{
-					"card": "Hawkeye - Clint Barton"
-				}
+				"Hawkeye - Clint Barton"
 			],
 			"identity2": [
-				{
-					"card": "Captain Marvel"
-				}
+				"Captain Marvel"
 			],
 			"hand2": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Nick Fury"
-				}
+				"Mockingbird",
+				"Nick Fury"
 			]
 		}
 	},
@@ -89,47 +69,29 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"identity1": [
-				{
-					"card": "Peter Parker"
-				}
+				"Peter Parker"
 			],
 			"discard1": [
-				{
-					"card": "Strength"
-				},
+				"Strength",
 			],
 			"upgrade_support1": [
-				{
-					"card": "Heroic Intuition"
-				}
+				"Heroic Intuition"
 			],
 			"deck2": [
-				{
-					"card": "Hawkeye - Clint Barton"
-				}
+				"Hawkeye - Clint Barton"
 			],
 			"identity2": [
-				{
-					"card": "Captain Marvel"
-				}
+				"Captain Marvel"
 			],
 			"hand2": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Nick Fury"
-				}
+				"Mockingbird",
+				"Nick Fury"
 			]
 		}
 	}

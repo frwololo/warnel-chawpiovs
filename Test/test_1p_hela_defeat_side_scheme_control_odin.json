@@ -11,14 +11,10 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				}
+				"Hydra Soldier"
 			],
 			"villain": [
-				{
-					"card": "Hela - A1"
-				}
+				"Hela - A1"
 			],
 			"others": [
 				{
@@ -29,9 +25,7 @@
 				}
 			],
 			"schemes": [
-				{
-					"card": "Odin's Torment"
-				},
+				"Odin's Torment",
 				{
 					"card": "Hall of Nastrond",
 					"tokens": {
@@ -40,14 +34,10 @@
 				}
 			],
 			"victory_display": [
-				{
-					"card": "Garm"
-				}
+				"Garm"
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"identity1": [
 				{
@@ -56,9 +46,7 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Strength"
-				}
+				"Strength"
 			]
 		}
 	},
@@ -103,9 +91,7 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				}
+				"Hydra Soldier"
 			],
 			"villain": [
 				{
@@ -116,27 +102,17 @@
 				}
 			],
 			"schemes": [
-				{
-					"card": "Odin's Torment"
-				}
+				"Odin's Torment"
 			],
 			"victory_display": [
-				{
-					"card": "Garm"
-				},
-				{
-					"card": "Hall of Nastrond"
-				}
+				"Garm",
+				"Hall of Nastrond"
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"allies1": [
-				{
-					"card": "Odin"
-				}
+				"Odin"
 			],
 			"identity1": [
 				{
@@ -145,9 +121,7 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Strength"
-				}
+				"Strength"
 			]
 		}
 	}

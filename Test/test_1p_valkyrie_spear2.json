@@ -19,37 +19,23 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Advance",
+				"Hydra Mercenary"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Valkyrie #25001a"
-				}
+				"Valkyrie #25001a"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Valkyrie's Spear"
-				}
+				"Valkyrie's Spear"
 			],
 			"enemies1": [
-				{
-					"card": "Senyaka"
-				}
+				"Senyaka"
 			],
 			"others": [
 				{
@@ -82,25 +68,17 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"discard_villain": [],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				}
+				"Advance"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
 				{
@@ -111,17 +89,11 @@
 				}
 			],
 			"upgrade_support1": [
-				{
-					"card": "Valkyrie's Spear"
-				}
+				"Valkyrie's Spear"
 			],
 			"enemies1": [
-				{
-					"card": "Senyaka"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Senyaka",
+				"Hydra Mercenary"
 			],
 			"others": [
 				{

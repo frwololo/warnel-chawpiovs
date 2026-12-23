@@ -11,9 +11,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"schemes": [
 				{
@@ -22,32 +20,20 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "Black Panther"
-				}
+				"Black Panther"
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Bomber"
-				}
+				"Hydra Bomber"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Armored Vest"
-				}
+				"Armored Vest"
 			],				
 			"hand1": [
-				{
-					"card": "Med Team"
-				},		
-				{
-					"card": "Armored Vest"
-				},
+				"Med Team",		
+				"Armored Vest",
 			]
 		}
 	},
@@ -68,9 +54,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"schemes": [
 				{
@@ -79,32 +63,20 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "Black Panther"
-				}
+				"Black Panther"
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Bomber"
-				}
+				"Hydra Bomber"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Armored Vest"
-				}
+				"Armored Vest"
 			],				
 			"hand1": [
-				{
-					"card": "Med Team"
-				},		
-				{
-					"card": "Armored Vest"
-				},
+				"Med Team",		
+				"Armored Vest",
 			]
 		}
 	}

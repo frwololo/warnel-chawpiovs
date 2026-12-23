@@ -15,42 +15,22 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Desperate Defense"
-				},
-				{
-					"card": "Momentum Shift"
-				},
-				{
-					"card": "Med Team"
-				}
+				"Desperate Defense",
+				"Momentum Shift",
+				"Med Team"
 			],
 			"deck_invocation1": [
-				{
-					"card": "Crimson Bands of Cyttorak"
-				},
-				{
-					"card": "Images of Ikonn"
-				},
-				{
-					"card": "Seven Rings of Raggadorr"
-				},
-				{
-					"card": "Vapors of Valtorr"
-				},
-				{
-					"card": "Winds of Watoomb"
-				}
+				"Crimson Bands of Cyttorak",
+				"Images of Ikonn",
+				"Seven Rings of Raggadorr",
+				"Vapors of Valtorr",
+				"Winds of Watoomb"
 			],
 			"identity1": [
 				{
@@ -61,9 +41,7 @@
 				}
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Bomber"
-				},
+				"Hydra Bomber",
 				{
 					"card": "Shocker",
 					"tokens": {
@@ -80,15 +58,9 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Clea"
-				},
-				{
-					"card": "Magic Blast"
-				}
+				"Strength",
+				"Clea",
+				"Magic Blast"
 			]
 		}
 	},
@@ -120,42 +92,22 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Desperate Defense"
-				},
-				{
-					"card": "Momentum Shift"
-				},
-				{
-					"card": "Med Team"
-				}
+				"Desperate Defense",
+				"Momentum Shift",
+				"Med Team"
 			],
 			"deck_invocation1": [
-				{
-					"card": "Crimson Bands of Cyttorak"
-				},
-				{
-					"card": "Images of Ikonn"
-				},
-				{
-					"card": "Seven Rings of Raggadorr"
-				},
-				{
-					"card": "Vapors of Valtorr"
-				},
-				{
-					"card": "Winds of Watoomb"
-				}
+				"Crimson Bands of Cyttorak",
+				"Images of Ikonn",
+				"Seven Rings of Raggadorr",
+				"Vapors of Valtorr",
+				"Winds of Watoomb"
 			],
 			"identity1": [
 				{
@@ -166,9 +118,7 @@
 				}
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Bomber"
-				},
+				"Hydra Bomber",
 				{
 					"card": "Shocker",
 					"tokens": {
@@ -185,15 +135,9 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Clea"
-				},
-				{
-					"card": "Magic Blast"
-				}
+				"Strength",
+				"Clea",
+				"Magic Blast"
 			]
 		}
 	}

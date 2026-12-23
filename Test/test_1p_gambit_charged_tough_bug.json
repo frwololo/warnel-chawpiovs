@@ -11,27 +11,17 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Stryfe - 1"
-				}
+				"Stryfe - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Advance",
+				"Hydra Mercenary"
 			],
 			"schemes": [
-				{
-					"card": "Uncontrollable Power"
-				}
+				"Uncontrollable Power"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
 				{
@@ -52,12 +42,8 @@
 			],
 			"allies1": [],
 			"hand1": [
-				{
-					"card": "Molecular Acceleration"
-				},
-				{
-					"card": "Charged Card"
-				}
+				"Molecular Acceleration",
+				"Charged Card"
 			]
 		}
 	},
@@ -95,27 +81,17 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Stryfe - 1"
-				}
+				"Stryfe - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Advance",
+				"Hydra Mercenary"
 			],
 			"schemes": [
-				{
-					"card": "Uncontrollable Power"
-				}
+				"Uncontrollable Power"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
 				{
@@ -135,12 +111,8 @@
 			],
 			"allies1": [],
 			"discard1": [
-				{
-					"card": "Molecular Acceleration"
-				},
-				{
-					"card": "Charged Card"
-				}
+				"Molecular Acceleration",
+				"Charged Card"
 			]
 		}
 	}

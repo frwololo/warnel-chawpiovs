@@ -11,17 +11,11 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Advance",
+				"Hydra Mercenary"
 			],
 			"schemes": [
 				{
@@ -32,19 +26,13 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Wolverine"
-				}
+				"Wolverine"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Wolverine's claws"
-				},
+				"Wolverine's claws",
 				{
 					"card": "Warrior Skill",
 					"tokens": {
@@ -53,21 +41,13 @@
 				}
 			],
 			"enemies1": [
-				{
-					"card": "Badoon Warlord"
-				}
+				"Badoon Warlord"
 			],
 			"allies1": [],
 			"hand1": [
-				{
-					"card": "Slice and Dice #35009"
-				},
-				{
-					"card": "Lunging Strike"
-				},
-				{
-					"card": "Strength"
-				}
+				"Slice and Dice #35009",
+				"Lunging Strike",
+				"Strength"
 			]
 		}
 	},
@@ -113,12 +93,8 @@
 			],
 			"discard_villain": [],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Advance",
+				"Hydra Mercenary"
 			],
 			"schemes": [
 				{
@@ -129,19 +105,13 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Wolverine"
-				}
+				"Wolverine"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Wolverine's claws"
-				},
+				"Wolverine's claws",
 				{
 					"card": "Warrior Skill",
 					"tokens": {
@@ -159,16 +129,10 @@
 			],
 			"allies1": [],
 			"discard1": [
-				{
-					"card": "Strength"
-				},			
-				{
-					"card": "Lunging Strike"
-				},
+				"Strength",			
+				"Lunging Strike",
 
-				{
-					"card": "Slice and Dice  #35009"
-				}
+				"Slice and Dice  #35009"
 			]
 		}
 	}

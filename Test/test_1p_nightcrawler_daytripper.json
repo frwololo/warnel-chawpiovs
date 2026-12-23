@@ -11,27 +11,17 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Make the Call"
-				},
-				{
-					"card": "Bamf!"
-				}
+				"Make the Call",
+				"Bamf!"
 			],
 			"identity1": [
-				{
-					"card": "Nightcrawler"
-				}
+				"Nightcrawler"
 			],
 			"enemies1": [
 				{
@@ -42,12 +32,8 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Daytripper"
-				},
-				{
-					"card": "Strength"
-				}
+				"Daytripper",
+				"Strength"
 			]
 		}
 	},
@@ -82,19 +68,13 @@
 				}
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Make the Call"
-				}
+				"Make the Call"
 			],
 			"identity1": [
-				{
-					"card": "Nightcrawler"
-				}
+				"Nightcrawler"
 			],
 			"others": [
 				{
@@ -111,14 +91,10 @@
 				}
 			],
 			"allies1": [
-				{
-					"card": "Daytripper"
-				}
+				"Daytripper"
 			],
 			"discard1": [
-				{
-					"card": "Strength"
-				}
+				"Strength"
 			]
 		}
 	}

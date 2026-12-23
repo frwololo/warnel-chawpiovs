@@ -11,46 +11,28 @@
 		],
 		"board": {
 			"deck_villain": [		
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},					
-				{
-					"card": "Avatar of Death"
-				},				
+				"Hydra Soldier",
+				"Hydra Mercenary",					
+				"Avatar of Death",				
 			],
 			"villain": [
-				{
-					"card": "Thanos - 1"
-				}
+				"Thanos - 1"
 			],
 			"schemes": [
-				{
-					"card": "The Infinity Stones"
-				},			
+				"The Infinity Stones",			
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"villain_misc": [
-				{
-					"card": "Soul Stone"
-				}
+				"Soul Stone"
 			
 			],
 			"identity1": [
-				{
-					"card": "Spectrum #21001a",
-				}
+				"Spectrum #21001a"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Gamma",
-				}
+				"Gamma"
 			],
 			"allies1": [
 				{
@@ -59,12 +41,8 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Pulsar shield"
-				},
-				{
-					"card": "Gamma Blast"
-				},				
+				"Pulsar shield",
+				"Gamma Blast",				
 			]
 		}
 	},
@@ -90,38 +68,24 @@
 		],
 		"board": {
 			"discard_villain": [
-				{
-					"card": "Hydra Mercenary"
-				},			
-				{
-					"card": "Avatar of Death"
-				},					
+				"Hydra Mercenary",			
+				"Avatar of Death",					
 			],
 			"deck_villain": [		
-				{
-					"card": "Hydra Soldier"
-				},					
+				"Hydra Soldier",					
 				
 			],
 			"villain": [
-				{
-					"card": "Thanos - 1"
-				}
+				"Thanos - 1"
 			],
 			"schemes": [
-				{
-					"card": "The Infinity Stones"
-				},			
+				"The Infinity Stones",			
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"villain_misc": [
-				{
-					"card": "Soul Stone"
-				}
+				"Soul Stone"
 			
 			],
 			"identity1": [
@@ -131,22 +95,14 @@
 				}
 			],
 			"upgrade_support1": [
-				{
-					"card": "Gamma",
-				}
+				"Gamma"
 			],
 			"discard1": [
-				{
-					"card": "Kaluu",
-				}
+				"Kaluu"
 			],
 			"hand1": [
-				{
-					"card": "Pulsar shield"
-				},
-				{
-					"card": "Gamma Blast"
-				},				
+				"Pulsar shield",
+				"Gamma Blast",				
 			]
 		}
 	}

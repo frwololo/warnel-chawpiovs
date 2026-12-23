@@ -16,25 +16,15 @@
 		],
 		"board": {
 			"deck_infinity_stone": [
-				{
-					"card": "Time Stone"
-				},			
+				"Time Stone",			
 			],			
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},			
-				{
-					"card": "Hydra Soldier"
-				},			
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Advance",			
+				"Hydra Soldier",			
+				"Hydra Mercenary"
 			],
 			"villain": [
-				{
-					"card": "Thanos - 1"
-				}
+				"Thanos - 1"
 			],
 			"others": [
 				{
@@ -43,26 +33,18 @@
 				}
 			],
 			"schemes": [
-				{
-					"card": "The Infinity Stones"
-				},
+				"The Infinity Stones",
 				{
 					"card": "The Titan's Throne",
 					"tokens": {"threat": 1}
 				},			
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"villain_misc": [
-				{
-					"card": "Mind Stone"
-				},
-				{
-					"card": "Power Stone #21131"
-				},			
+				"Mind Stone",
+				"Power Stone #21131",			
 			],
 			"identity1": [
 				{
@@ -71,12 +53,8 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Gamma Blast"
-				},			
+				"Strength",
+				"Gamma Blast",			
 			]
 		}
 	},
@@ -103,51 +81,33 @@
 		],
 		"board": {
 			"discard_infinity_stone": [
-							{
-					"card": "Mind Stone"
-				},
-				{
-					"card": "Power Stone #21131"
-				},					
+							"Mind Stone",
+				"Power Stone #21131",					
 			],
 			"deck_infinity_stone": [
-				{
-					"card": "Time Stone"
-				},		
+				"Time Stone",		
 			],	
 			"discard_villain": [
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},					
+				"Advance",					
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Soldier"
-				},	
+				"Hydra Soldier",	
 			],
 			"villain": [
-				{
-					"card": "Thanos - 1"
-				}
+				"Thanos - 1"
 			],
 			"schemes": [
-				{
-					"card": "The Infinity Stones"
-				},
+				"The Infinity Stones",
 				{
 					"card": "The Titan's Throne",
 					"tokens": {"threat": 1}
 				},			
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"villain_misc": [			
 			],
@@ -158,15 +118,11 @@
 				}
 			],
 			"discard1": [
-				{
-					"card": "Strength"
-				},
+				"Strength",
 			],
 			"hand1": [
 
-				{
-					"card": "Gamma Blast"
-				},			
+				"Gamma Blast",			
 			]
 		}
 	}

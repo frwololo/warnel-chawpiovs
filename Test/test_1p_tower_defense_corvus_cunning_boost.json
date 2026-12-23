@@ -20,12 +20,8 @@
 					"card": "01186",
 					"_comments": "Advance"
 				},
-				{
-					"card": "Hydra Soldier",
-				},					
-				{
-					"card": "Corvus's Cunning",
-				}
+				"Hydra Soldier",					
+				"Corvus's Cunning"
 			],
 			"villain": [
 				{
@@ -149,9 +145,7 @@
 		],
 		"board": {
 			"discard_villain": [
-				{
-					"card": "Corvus's Cunning",
-				}
+				"Corvus's Cunning"
 			],
 			"deck_villain": [
 				{
@@ -229,9 +223,7 @@
 				}
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Soldier"
-				}
+				"Hydra Soldier"
 			],
 			"hand1": [
 				{

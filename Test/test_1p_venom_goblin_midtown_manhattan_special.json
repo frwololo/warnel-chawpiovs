@@ -11,20 +11,12 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Venom Goblin - 1"
-				}
+				"Venom Goblin - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Symbiotic Thrall"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Spreading Panic"
-				}
+				"Symbiotic Thrall",
+				"Hydra Mercenary",
+				"Spreading Panic"
 			],
 			"schemes": [
 				{
@@ -48,32 +40,16 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Genius"
-				},
-				{
-					"card": "Monica Chang"
-				},
-				{
-					"card": "Global Logistics"
-				}
+				"Strength",
+				"Energy",
+				"Genius",
+				"Monica Chang",
+				"Global Logistics"
 			],
 			"hand1": [
-				{
-					"card": "Web-Shot"
-				},
-				{
-					"card": "Jefferson Davis"
-				},
-				{
-					"card": "Ganke Lee"
-				}
+				"Web-Shot",
+				"Jefferson Davis",
+				"Ganke Lee"
 			],
 			"identity1": [
 				{
@@ -110,19 +86,13 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Venom Goblin - 1"
-				}
+				"Venom Goblin - 1"
 			],
 			"discard_villain": [
-				{
-					"card": "Spreading Panic"
-				}
+				"Spreading Panic"
 			],
 			"deck_villain": [
-				{
-					"card": "Symbiotic Thrall"
-				}
+				"Symbiotic Thrall"
 			],
 			"schemes": [
 				{
@@ -146,37 +116,19 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Genius"
-				},
-				{
-					"card": "Monica Chang"
-				},
-				{
-					"card": "Global Logistics"
-				}
+				"Strength",
+				"Energy",
+				"Genius",
+				"Monica Chang",
+				"Global Logistics"
 			],
 			"hand1": [
-				{
-					"card": "Web-Shot"
-				},
-				{
-					"card": "Jefferson Davis"
-				},
-				{
-					"card": "Ganke Lee"
-				}
+				"Web-Shot",
+				"Jefferson Davis",
+				"Ganke Lee"
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary"
 			],
 			"identity1": [
 				{

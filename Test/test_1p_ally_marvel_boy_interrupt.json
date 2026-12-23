@@ -11,20 +11,12 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "The Trickster"
-				}
+				"Hydra Soldier",
+				"Hydra Mercenary",
+				"The Trickster"
 			],
 			"set_aside": [
-				{
-					"card": "Loki - 1 #21160"
-				}
+				"Loki - 1 #21160"
 			],
 			"villain": [
 				{
@@ -35,15 +27,11 @@
 				}
 			],
 			"schemes": [
-				{
-					"card": "All Hail King Loki"
-				}
+				"All Hail King Loki"
 			],
 			"victory_display": [],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"identity1": [
 				{
@@ -52,14 +40,10 @@
 				}
 			],
 			"allies1": [
-				{
-					"card": "Marvel Boy - Noh-Varr"
-				}
+				"Marvel Boy - Noh-Varr"
 			],
 			"hand1": [
-				{
-					"card": "Combat Training"
-				}
+				"Combat Training"
 			]
 		}
 	},
@@ -92,20 +76,12 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "The Trickster"
-				}
+				"Hydra Soldier",
+				"Hydra Mercenary",
+				"The Trickster"
 			],
 			"set_aside": [
-				{
-					"card": "Loki - 1 #21160"
-				}
+				"Loki - 1 #21160"
 			],
 			"villain": [
 				{
@@ -116,15 +92,11 @@
 				}
 			],
 			"schemes": [
-				{
-					"card": "All Hail King Loki"
-				}
+				"All Hail King Loki"
 			],
 			"victory_display": [],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"identity1": [
 				{
@@ -141,9 +113,7 @@
 				}
 			],
 			"discard1": [
-				{
-					"card": "Combat Training"
-				}
+				"Combat Training"
 			]
 		}
 	}

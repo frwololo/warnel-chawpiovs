@@ -16,50 +16,28 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"deck_villain":[
-				{
-					"card": "advance"
-				},			
-				{
-					"card": "assault"
-				},		
-				{
-					"card": "stampede"
-				},
-				{
-					"card": "hydra mercenary"
-				},				
+				"advance",			
+				"assault",		
+				"stampede",
+				"hydra mercenary",				
 			
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Jessica Jones"
-				}				
+				"Mockingbird",
+				"Jessica Jones"				
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man",
-				}
+				"Spider-Man"
 			],
 			"hand1": [
-				{
-					"card": "backflip"
-				},
-				{
-					"card": "enhanced spider-sense"
-				}
+				"backflip",
+				"enhanced spider-sense"
 			],
 			"identity2": [
 				{
@@ -95,43 +73,27 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"discard_villain":[			
-				{
-					"card": "stampede"
-				},
+				"stampede",
 			
 			],	
 			"deck_villain":[	
-				{
-					"card": "advance"
-				},			
-				{
-					"card": "assault"
-				},			
+				"advance",			
+				"assault",			
 			],				
 			"schemes": [
-				{
-					"card": "01097b",
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary"
 			],			
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"hand1": [
 			],
@@ -142,12 +104,8 @@
 				}
 			],			
 			"discard1":[
-				{
-					"card": "backflip"
-				},
-				{
-					"card": "enhanced spider-sense"
-				},				
+				"backflip",
+				"enhanced spider-sense",				
 			]
 		}
 	}

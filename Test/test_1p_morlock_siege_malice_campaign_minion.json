@@ -19,43 +19,21 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Back in Action"
-				}
+				"Hydra Regular",
+				"Hydra Mercenary",
+				"Back in Action"
 			],
 			"villain_misc": [
-				{
-					"card": "Routed #40081a"
-				}
+				"Routed #40081a"
 			],
 			"set_aside": [
-				{
-					"card": "Mutant Massacre #40078a"
-				},
-				{
-					"card": "Mutant Massacre #40078b"
-				},
-				{
-					"card": "Morlock #40079"
-				},
-				{
-					"card": "Morlock #40079"
-				},
-				{
-					"card": "Harpoon - A"
-				},
-				{
-					"card": "Riptide - A"
-				},
-				{
-					"card": "Vertigo - A"
-				}
+				"Mutant Massacre #40078a",
+				"Mutant Massacre #40078b",
+				"Morlock #40079",
+				"Morlock #40079",
+				"Harpoon - A",
+				"Riptide - A",
+				"Vertigo - A"
 			],
 			"schemes": [
 				{
@@ -79,39 +57,23 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Cable"
-				}
+				"Cable"
 			],
 			"upgrade_support1": [],
 			"enemies1": [
-				{
-					"card": "Malice"
-				}
+				"Malice"
 			],
 			"allies1": [
-				{
-					"card": "Fantomex #40015"
-				},
-				{
-					"card": "Agent Coulson #08011"
-				},
-				{
-					"card": "Maria Hill #01067"
-				}
+				"Fantomex #40015",
+				"Agent Coulson #08011",
+				"Maria Hill #01067"
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Strength"
-				}
+				"Mockingbird",
+				"Strength"
 			]
 		}
 	},
@@ -160,43 +122,21 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Back in Action"
-				}
+				"Hydra Regular",
+				"Hydra Mercenary",
+				"Back in Action"
 			],
 			"villain_misc": [
-				{
-					"card": "Routed #40081a"
-				}
+				"Routed #40081a"
 			],
 			"set_aside": [
-				{
-					"card": "Mutant Massacre #40078a"
-				},
-				{
-					"card": "Mutant Massacre #40078b"
-				},
-				{
-					"card": "Morlock #40079"
-				},
-				{
-					"card": "Morlock #40079"
-				},
-				{
-					"card": "Harpoon - A"
-				},
-				{
-					"card": "Riptide - A"
-				},
-				{
-					"card": "Vertigo - A"
-				}
+				"Mutant Massacre #40078a",
+				"Mutant Massacre #40078b",
+				"Morlock #40079",
+				"Morlock #40079",
+				"Harpoon - A",
+				"Riptide - A",
+				"Vertigo - A"
 			],
 			"schemes": [
 				{
@@ -224,14 +164,10 @@
 				}				
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Cable"
-				}
+				"Cable"
 			],
 			"upgrade_support1": [],
 			"enemies1": [
@@ -243,9 +179,7 @@
 				}
 			],
 			"allies1": [
-				{
-					"card": "Fantomex #40015"
-				},
+				"Fantomex #40015",
 				{
 					"card": "Maria Hill #01067",
 					"tokens": {
@@ -254,12 +188,8 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Strength"
-				}
+				"Mockingbird",
+				"Strength"
 			],
 
 		}

@@ -52,9 +52,7 @@
 		"phase": "PLAYER_TURN",
 		"board": {
 			"schemes": [
-				{
-					"card": "The Unstoppable Juggernaut"
-				},
+				"The Unstoppable Juggernaut",
 				{
 					"card": "Practice Maneuvers",
 					"tokens": {
@@ -63,14 +61,10 @@
 				}
 			],
 			"encounters_facedown1": [
-				{
-					"card": "Creeping Willow"
-				},			
+				"Creeping Willow",			
 			],
 			"allies1": [
-				{
-					"card": "Hope summers",
-				}
+				"Hope summers"
 			],
 			"villain_misc": [
 				{
@@ -79,9 +73,7 @@
 						"assembly": 1
 					}
 				},			
-				{
-					"card": "geared up"
-				},
+				"geared up",
 
 			]
 		}

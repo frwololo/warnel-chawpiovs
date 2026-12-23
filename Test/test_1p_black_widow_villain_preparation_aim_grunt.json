@@ -27,33 +27,19 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "A.I.M. Grunt"
-				}
+				"Advance",
+				"Hydra Regular",
+				"Hydra Mercenary",
+				"A.I.M. Grunt"
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"identity1": [
-				{
-					"card": "Maria Hill"
-				}
+				"Maria Hill"
 			],
 			"allies1": [
-				{
-					"card": "Nick Fury #50002"
-				}
+				"Nick Fury #50002"
 			],
 			"upgrade_support1": [
 				{
@@ -70,18 +56,10 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "The douglass"
-				},
-				{
-					"card": "Organizational Support"
-				},
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Super Spies"
-				}
+				"The douglass",
+				"Organizational Support",
+				"Strength",
+				"Super Spies"
 			]
 		}
 	},
@@ -127,30 +105,18 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Advance",
+				"Hydra Regular",
+				"Hydra Mercenary"
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"identity1": [
-				{
-					"card": "Maria Hill"
-				}
+				"Maria Hill"
 			],
 			"allies1": [
-				{
-					"card": "Nick Fury #50002"
-				}
+				"Nick Fury #50002"
 			],
 			"upgrade_support1": [
 				{
@@ -175,18 +141,10 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "The douglass"
-				},
-				{
-					"card": "Organizational Support"
-				},
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Super Spies"
-				}
+				"The douglass",
+				"Organizational Support",
+				"Strength",
+				"Super Spies"
 			]
 		}
 	}

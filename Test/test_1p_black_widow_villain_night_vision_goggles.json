@@ -27,28 +27,16 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Caught Off Guard"
-				},				
+				"Advance",
+				"Hydra Regular",
+				"Hydra Mercenary",
+				"Caught Off Guard",				
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"identity1": [
-				{
-					"card": "Maria Hill"
-				}
+				"Maria Hill"
 			],
 			"others": [
 				{
@@ -57,9 +45,7 @@
 				}
 			],
 			"allies1": [
-				{
-					"card": "Nick Fury #50002"
-				}
+				"Nick Fury #50002"
 			],
 			"upgrade_support1": [
 				{
@@ -76,18 +62,10 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "The douglass"
-				},
-				{
-					"card": "Organizational Support"
-				},
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Super Spies"
-				}
+				"The douglass",
+				"Organizational Support",
+				"Strength",
+				"Super Spies"
 			]
 		}
 	},
@@ -134,38 +112,22 @@
 				}
 			],
 			"discard_villain": [
-				{
-					"card": "Caught Off Guard"
-				},
-				{
-					"card": "Night Vision Goggles"
-				}
+				"Caught Off Guard",
+				"Night Vision Goggles"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Advance",
+				"Hydra Regular",
+				"Hydra Mercenary"
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"identity1": [
-				{
-					"card": "Maria Hill"
-				}
+				"Maria Hill"
 			],
 			"allies1": [
-				{
-					"card": "Nick Fury #50002"
-				}
+				"Nick Fury #50002"
 			],
 			"upgrade_support1": [
 				{
@@ -182,18 +144,10 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "The douglass"
-				},
-				{
-					"card": "Organizational Support"
-				},
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Super Spies"
-				}
+				"The douglass",
+				"Organizational Support",
+				"Strength",
+				"Super Spies"
 			]
 		}
 	}

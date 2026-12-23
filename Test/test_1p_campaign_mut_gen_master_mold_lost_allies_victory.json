@@ -15,22 +15,16 @@
 		],
 		"board": {
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "She-Hulk"
-				}
+				"She-Hulk"
 			],
 			"upgrade_support1": [],
 			"enemies1": [],
 			"allies1": [],
 			"hand1": [
-				{
-					"card": "Strength"
-				}
+				"Strength"
 			],
 			"villain": [
 				{
@@ -42,9 +36,7 @@
 				}
 			],
 			"schemes": [
-				{
-					"card": "The Sentinel Factory - 1B"
-				},
+				"The Sentinel Factory - 1B",
 				{
 					"card": "Rescue Captives #32173b",
 					"tokens": {
@@ -53,15 +45,9 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Advance"
-				}
+				"Hydra Regular",
+				"Hydra Mercenary",
+				"Advance"
 			],
 			"discard_villain": [],
 			"others": [

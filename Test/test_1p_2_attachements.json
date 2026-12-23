@@ -16,44 +16,28 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"deck_villain":[			
-				{
-					"card": "Charge"
-				},
+				"Charge",
 			
 			],
 			"encounters_facedown1":[			
-				{
-					"card": "Armored Rhino Suit"
-				},
+				"Armored Rhino Suit",
 			
 			],			
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Jessica Jones"
-				},				
+				"Jessica Jones",				
 			],
 			"hand1": [
-				{
-					"card": "Swinging Web Kick"
-				},				
-				{
-					"card": "Energy Absorption"
-				},					
+				"Swinging Web Kick",				
+				"Energy Absorption",					
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			]
 		}
 	},
@@ -88,32 +72,20 @@
 				}
 			],
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],	
 			"discard_villain": [
-				{
-					"card":  "Armored Rhino Suit"
-				}
+				"Armored Rhino Suit"
 			],				
 			"schemes": [
-				{
-					"card": "01097b",
-				}
+				"01097b"
 			],
 			"discard1": [
-				{
-					"card": "Energy Absorption"
-				},			
-				{
-					"card": "Swinging Web Kick"
-				},				
+				"Energy Absorption",			
+				"Swinging Web Kick",				
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man",
-				}
+				"Spider-Man"
 			]
 		}
 	}

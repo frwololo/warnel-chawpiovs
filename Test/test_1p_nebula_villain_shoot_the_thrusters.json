@@ -11,23 +11,13 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Armored Guard"
-				},
-				{
-					"card": "Lethal Intent #16099"
-				}
+				"Hydra Soldier",
+				"Hydra Mercenary",
+				"Armored Guard",
+				"Lethal Intent #16099"
 			],
 			"villain": [
-				{
-					"card": "Nebula - 1"
-				}
+				"Nebula - 1"
 			],
 			"villain_misc": [
 				{
@@ -52,27 +42,17 @@
 				}
 			],
 			"identity1": [
-				{
-					"card": "Rocket Raccoon #16029a"
-				}
+				"Rocket Raccoon #16029a"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Milano"
-				}
+				"Milano"
 			],
 			"deck1": [
-				{
-					"card": "the Power of Aggression"
-				},
-				{
-					"card": "Mockingbird"
-				}
+				"the Power of Aggression",
+				"Mockingbird"
 			],
 			"hand1": [
-				{
-					"card": "Follow Through"
-				}
+				"Follow Through"
 			]
 		}
 	},
@@ -106,23 +86,13 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Armored Guard"
-				},
-				{
-					"card": "Lethal Intent #16099"
-				}
+				"Hydra Soldier",
+				"Hydra Mercenary",
+				"Armored Guard",
+				"Lethal Intent #16099"
 			],
 			"villain": [
-				{
-					"card": "Nebula - 1"
-				}
+				"Nebula - 1"
 			],
 			"villain_misc": [
 				{
@@ -147,27 +117,17 @@
 				}
 			],
 			"identity1": [
-				{
-					"card": "Rocket Raccoon #16029a"
-				}
+				"Rocket Raccoon #16029a"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Milano"
-				}
+				"Milano"
 			],
 			"deck1": [
-				{
-					"card": "the Power of Aggression"
-				},
-				{
-					"card": "Mockingbird"
-				}
+				"the Power of Aggression",
+				"Mockingbird"
 			],
 			"discard1": [
-				{
-					"card": "Follow Through"
-				}
+				"Follow Through"
 			]
 		}
 	}

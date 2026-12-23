@@ -11,33 +11,19 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Clash Of The Titans #10028"
-				}
+				"Advance",
+				"Hydra Mercenary",
+				"Clash Of The Titans #10028"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Mockingbird"
-				},				
+				"Energy",
+				"Mockingbird",				
 			],
 			"identity1": [
 				{
@@ -48,14 +34,10 @@
 				}
 			],
 			"upgrade_support1": [
-				{
-					"card": "Combat Training"
-				}
+				"Combat Training"
 			],
 			"enemies1": [
-				{
-					"card": "Abomination"
-				}
+				"Abomination"
 			],
 			"allies1": [
 				{
@@ -67,9 +49,7 @@
 			],
 			"hand1": [
 
-				{
-					"card": "Strength"
-				}
+				"Strength"
 			]
 		}
 	},
@@ -95,32 +75,20 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"discard_villain": [
-				{
-					"card": "Clash Of The Titans #10028"
-				}
+				"Clash Of The Titans #10028"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Advance",
+				"Hydra Mercenary"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				},
+				"Energy",
 				
 			],
 			"identity1": [
@@ -132,28 +100,18 @@
 				}
 			],
 			"upgrade_support1": [
-				{
-					"card": "Combat Training"
-				}
+				"Combat Training"
 			],
 			"enemies1": [
-				{
-					"card": "Abomination"
-				}
+				"Abomination"
 			],
 			"discard1": [
 			
-				{
-					"card": "She-Hulk - Jennifer Walters"
-				},
-					{
-					"card": "Mockingbird"
-				},			
+				"She-Hulk - Jennifer Walters",
+					"Mockingbird",			
 			],
 			"hand1": [
-				{
-					"card": "Strength"
-				}
+				"Strength"
 			]
 		}
 	}

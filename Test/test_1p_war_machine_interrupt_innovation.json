@@ -11,18 +11,10 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Pacification"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Channeling Trance"
-				}
+				"Hydra Soldier",
+				"Pacification",
+				"Hydra Mercenary",
+				"Channeling Trance"
 			],
 			"schemes": [
 				{
@@ -41,22 +33,14 @@
 				}
 			],
 			"identity1": [
-				{
-					"card": "War Machine"
-				}
+				"War Machine"
 			],
 			"deck1": [
-				{
-					"card": "Zone of Silence"
-				}
+				"Zone of Silence"
 			],
 			"hand1": [
-				{
-					"card": "Missile Launcher"
-				},
-				{
-					"card": "Innovation"
-				}
+				"Missile Launcher",
+				"Innovation"
 			],
 			"allies1": [
 				{
@@ -103,18 +87,10 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Pacification"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Channeling Trance"
-				}
+				"Hydra Soldier",
+				"Pacification",
+				"Hydra Mercenary",
+				"Channeling Trance"
 			],
 			"schemes": [
 				{
@@ -133,24 +109,16 @@
 				}
 			],
 			"identity1": [
-				{
-					"card": "War Machine"
-				}
+				"War Machine"
 			],
 			"deck1": [
-				{
-					"card": "Zone of Silence"
-				}
+				"Zone of Silence"
 			],
 			"discard1": [
-				{
-					"card": "Innovation"
-				}
+				"Innovation"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Missile Launcher"
-				}
+				"Missile Launcher"
 			],
 			"allies1": [
 				{

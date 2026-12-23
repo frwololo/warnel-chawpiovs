@@ -11,17 +11,11 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Advance",
+				"Hydra Mercenary"
 			],
 			"schemes": [
 				{
@@ -32,36 +26,22 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Hulk"
-				}
+				"Hulk"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Combat Training"
-				}
+				"Combat Training"
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Regular"
-				}
+				"Hydra Regular"
 			],
 			"allies1": [],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Vibranium"
-				},
-				{
-					"card": "Sub-Orbital Leap #10004"
-				}
+				"Mockingbird",
+				"Vibranium",
+				"Sub-Orbital Leap #10004"
 			]
 		}
 	},
@@ -86,17 +66,11 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Advance",
+				"Hydra Mercenary"
 			],
 			"schemes": [
 				{
@@ -107,36 +81,22 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Hulk"
-				}
+				"Hulk"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Combat Training"
-				}
+				"Combat Training"
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Regular"
-				}
+				"Hydra Regular"
 			],
 			"allies1": [],
 			"discard1": [
-				{
-					"card": "Vibranium"
-				},
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Sub-Orbital Leap #10004"
-				}
+				"Vibranium",
+				"Mockingbird",
+				"Sub-Orbital Leap #10004"
 			]
 		}
 	}

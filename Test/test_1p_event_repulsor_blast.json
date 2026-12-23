@@ -11,20 +11,12 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Shocker"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Stampede"
-				}
+				"Shocker",
+				"Hydra Mercenary",
+				"Stampede"
 			],
 			"villain": [
-				{
-					"card": "01113"
-				}
+				"01113"
 			],
 			"schemes": [
 				{
@@ -41,37 +33,19 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "The Power of Aggression"
-				},
-				{
-					"card": "Repulsor Blast"
-				}
+				"The Power of Aggression",
+				"Repulsor Blast"
 			],
 			"identity1": [
-				{
-					"card": "Iron Man"
-				}
+				"Iron Man"
 			],
 			"deck1": [
-				{
-					"card": "Supersonic Punch"
-				},
-				{
-					"card": "Relentless Assault"
-				},
-				{
-					"card": "Tac Team"
-				},
-				{
-					"card": "Combat Training"
-				},
-				{
-					"card": "Uppercut"
-				},
-				{
-					"card": "Chase Them down"
-				}
+				"Supersonic Punch",
+				"Relentless Assault",
+				"Tac Team",
+				"Combat Training",
+				"Uppercut",
+				"Chase Them down"
 			]
 		}
 	},
@@ -97,15 +71,9 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Shocker"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Stampede"
-				}
+				"Shocker",
+				"Hydra Mercenary",
+				"Stampede"
 			],
 			"villain": [
 				{
@@ -130,37 +98,19 @@
 				}
 			],
 			"discard1": [
-				{
-					"card": "The Power of Aggression"
-				},
-				{
-					"card": "Chase Them down"
-				},
-				{
-					"card": "Uppercut"
-				},
-				{
-					"card": "Combat Training"
-				},
-				{
-					"card": "Tac Team"
-				},
-				{
-					"card": "Relentless Assault"
-				},
-				{
-					"card": "Repulsor Blast"
-				}
+				"The Power of Aggression",
+				"Chase Them down",
+				"Uppercut",
+				"Combat Training",
+				"Tac Team",
+				"Relentless Assault",
+				"Repulsor Blast"
 			],
 			"identity1": [
-				{
-					"card": "Iron Man"
-				}
+				"Iron Man"
 			],
 			"deck1": [
-				{
-					"card": "Supersonic Punch"
-				}
+				"Supersonic Punch"
 			]
 		}
 	}

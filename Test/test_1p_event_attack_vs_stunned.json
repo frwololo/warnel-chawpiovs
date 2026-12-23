@@ -17,14 +17,10 @@
 				}
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
 				{
@@ -33,18 +29,10 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Jessica Jones"
-				},		
-				{
-					"card": "Black Cat - Felicia Hardy"
-				},
-				{
-					"card": "MockingBird"
-				},
-				{
-					"card": "Swinging Web Kick"
-				}
+				"Jessica Jones",		
+				"Black Cat - Felicia Hardy",
+				"MockingBird",
+				"Swinging Web Kick"
 			]
 		}
 	},
@@ -75,33 +63,19 @@
 				}
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"discard1": [	
-				{
-					"card": "MockingBird"
-				},
-				{
-					"card": "Black Cat - Felicia Hardy"
-				},
-				{
-					"card": "Jessica Jones"
-				},
-				{
-					"card": "Swinging Web Kick"
-				},				
+				"MockingBird",
+				"Black Cat - Felicia Hardy",
+				"Jessica Jones",
+				"Swinging Web Kick",				
 			]
 		}
 	}

@@ -16,18 +16,10 @@
 		"board": {
 			"discard_villain": [],
 			"deck_villain": [
-				{
-					"card": "Stun Beam #32116"
-				},
-				{
-					"card": "Sentinel Mark VIII #32114"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Advance #01186"
-				},				
+				"Stun Beam #32116",
+				"Sentinel Mark VIII #32114",
+				"Hydra Mercenary",
+				"Advance #01186",				
 			],
 			"villain": [
 				{
@@ -84,21 +76,15 @@
 				}
 			],
 			"upgrade_support1": [
-				{
-					"card": "Solid #32031a",
-				}			
+				"Solid #32031a"			
 		
 
 			],
 			"hand1": [
-				{
-					"card": "Quick Shift",
-				}
+				"Quick Shift"
 			],
 			"set_aside": [
-				{
-					"card": "Phased #32031b"
-				}	
+				"Phased #32031b"	
 			],			
 		}
 	},
@@ -129,17 +115,11 @@
 		],
 		"board": {
 			"discard_villain": [
-							{
-					"card": "Advance #01186"
-				},
+							"Advance #01186",
 			],
 			"deck_villain": [
-				{
-					"card": "Stun Beam #32116"
-				},
-				{
-					"card": "Sentinel Mark VIII #32114"
-				},
+				"Stun Beam #32116",
+				"Sentinel Mark VIII #32114",
 
 				
 			],
@@ -182,9 +162,7 @@
 				}
 			],
 			"enemies1": [
-							{
-					"card": "Hydra Mercenary"
-				},
+							"Hydra Mercenary",
 			],
 			"identity1": [
 				{
@@ -202,9 +180,7 @@
 				}
 			],
 			"upgrade_support1": [
-					{
-					"card": "Solid #32031a",
-				}	
+					"Solid #32031a"	
 		
 
 			],
@@ -214,14 +190,10 @@
 					"owner_hero_id": 1,
 					"_comments": "Toe to Toe"
 				},			
-				{
-					"card": "Quick Shift",
-				}
+				"Quick Shift"
 			],
 			"set_aside": [
-					{
-					"card": "Phased #32031b"
-				}	
+					"Phased #32031b"	
 			],			
 		}
 	}	

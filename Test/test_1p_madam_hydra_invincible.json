@@ -11,14 +11,10 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Shocker",
-				}				
+				"Shocker"				
 			],
 			"villain": [
-				{
-					"card": "01113",
-				}
+				"01113"
 			],
 			"schemes": [
 				{
@@ -27,14 +23,10 @@
 				}			
 			],			
 			"hand1": [
-				{
-					"card": "Tenacity"
-				},			
+				"Tenacity",			
 			],			
 			"identity1": [
-				{
-					"card": "She-Hulk"
-				},
+				"She-Hulk",
 			],
 			"enemies1": [
 				{
@@ -70,14 +62,10 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Shocker",
-				}				
+				"Shocker"				
 			],
 			"villain": [
-				{
-					"card": "01113",
-				}
+				"01113"
 			],
 			"schemes": [
 				{
@@ -86,14 +74,10 @@
 				}			
 			],			
 			"hand1": [
-				{
-					"card": "Tenacity"
-				},			
+				"Tenacity",			
 			],			
 			"identity1": [
-				{
-					"card": "She-Hulk"
-				},
+				"She-Hulk",
 			],
 			"enemies1": [
 				{

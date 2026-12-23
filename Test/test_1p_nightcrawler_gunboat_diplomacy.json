@@ -15,9 +15,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"schemes": [
 				{
@@ -34,17 +32,11 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Make the Call"
-				},
-				{
-					"card": "Bamf!"
-				}
+				"Make the Call",
+				"Bamf!"
 			],
 			"identity1": [
-				{
-					"card": "Nightcrawler"
-				}
+				"Nightcrawler"
 			],
 			"enemies1": [
 				{
@@ -55,20 +47,12 @@
 				}
 			],
 			"allies1": [
-				{
-					"card": "cypher #41013"
-				},
-				{
-					"card": "Deadpool #40024"
-				}
+				"cypher #41013",
+				"Deadpool #40024"
 			],
 			"hand1": [
-				{
-					"card": "Daytripper"
-				},
-				{
-					"card": "Gunboat Diplomacy"
-				}
+				"Daytripper",
+				"Gunboat Diplomacy"
 			]
 		}
 	},
@@ -133,12 +117,8 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Make the Call"
-				},
-				{
-					"card": "Bamf!"
-				}
+				"Make the Call",
+				"Bamf!"
 			],
 			"identity1": [
 				{
@@ -156,21 +136,15 @@
 				}
 			],
 			"allies1": [
-				{
-					"card": "cypher #41013"
-				},
+				"cypher #41013",
 				{
 					"card": "Deadpool #40024",
 					"exhausted": true
 				}
 			],
 			"discard1": [
-				{
-					"card": "Daytripper"
-				},
-				{
-					"card": "Gunboat Diplomacy"
-				}
+				"Daytripper",
+				"Gunboat Diplomacy"
 			]
 		}
 	}

@@ -48,17 +48,11 @@
 		"phase": "PLAYER_TURN",
 		"board": {
 			"schemes": [
-				{
-					"card": "The Atrium - 2B"
-				},
-				{
-					"card": "Surprise Attack #32174a"
-				}				
+				"The Atrium - 2B",
+				"Surprise Attack #32174a"				
 			],		
 			"allies1": [
-				{
-					"card": "Jubilee #32088b"
-				}
+				"Jubilee #32088b"
 			]
 		}
 	},

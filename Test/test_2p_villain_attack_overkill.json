@@ -24,26 +24,14 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "advance"
-				},
-				{
-					"card": "Caught off guard"
-				},
-				{
-					"card": "hydra mercenary"
-				},
-				{
-					"card": "hydra soldier"
-				},
-				{
-					"card": "Gang-Up"
-				}
+				"advance",
+				"Caught off guard",
+				"hydra mercenary",
+				"hydra soldier",
+				"Gang-Up"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"others": [
 				{
@@ -52,20 +40,12 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				},
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Energy"
-				}
+				"Backflip",
+				"Strength",
+				"Energy"
 			],
 			"allies1": [
-				{
-					"card": "Black Cat #01002"
-				}
+				"Black Cat #01002"
 			],
 			"identity1": [
 				{
@@ -76,29 +56,15 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Energy Absorption"
-				}
+				"Mockingbird",
+				"Energy Absorption"
 			],
 			"deck2": [
-				{
-					"card": "Hawkeye - Clint Barton"
-				},
-				{
-					"card": "Make the call"
-				},
-				{
-					"card": "Lead from the front"
-				},
-				{
-					"card": "The Triskelion"
-				},
-				{
-					"card": "Maria Hill"
-				}
+				"Hawkeye - Clint Barton",
+				"Make the call",
+				"Lead from the front",
+				"The Triskelion",
+				"Maria Hill"
 			],
 			"identity2": [
 				{
@@ -109,12 +75,8 @@
 				}
 			],
 			"hand2": [
-				{
-					"card": "Jessica Jones"
-				},
-				{
-					"card": "Nick Fury"
-				}
+				"Jessica Jones",
+				"Nick Fury"
 			]
 		}
 	},
@@ -147,52 +109,30 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"discard_villain": [
-				{
-					"card": "Gang-Up"
-				},
-				{
-					"card": "Charge",
-				}				
+				"Gang-Up",
+				"Charge"				
 			],
 			"deck_villain": [
-				{
-					"card": "advance"
-				},
-				{
-					"card": "Caught off guard"
-				}
+				"advance",
+				"Caught off guard"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 
 			"deck1": [
-				{
-					"card": "Backflip"
-				},
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Energy"
-				}
+				"Backflip",
+				"Strength",
+				"Energy"
 			],
 			"enemies1": [
-				{
-					"card": "hydra soldier"
-				}
+				"hydra soldier"
 			],
 			"discard1": [
-				{
-					"card": "Black Cat #01002"
-				}
+				"Black Cat #01002"
 			],
 			"identity1": [
 				{
@@ -203,34 +143,18 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Energy Absorption"
-				}
+				"Mockingbird",
+				"Energy Absorption"
 			],
 			"deck2": [
-				{
-					"card": "Hawkeye - Clint Barton"
-				},
-				{
-					"card": "Make the call"
-				},
-				{
-					"card": "Lead from the front"
-				},
-				{
-					"card": "The Triskelion"
-				},
-				{
-					"card": "Maria Hill"
-				}
+				"Hawkeye - Clint Barton",
+				"Make the call",
+				"Lead from the front",
+				"The Triskelion",
+				"Maria Hill"
 			],
 			"enemies2": [
-				{
-					"card": "hydra mercenary"
-				}
+				"hydra mercenary"
 			],
 			"identity2": [
 				{
@@ -241,12 +165,8 @@
 				}
 			],
 			"hand2": [
-				{
-					"card": "Jessica Jones"
-				},
-				{
-					"card": "Nick Fury"
-				}
+				"Jessica Jones",
+				"Nick Fury"
 			]
 		}
 	}

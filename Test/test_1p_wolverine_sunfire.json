@@ -11,24 +11,16 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Make the Call"
-				}
+				"Make the Call"
 			],
 			"identity1": [
-				{
-					"card": "Wolverine #35001a"
-				}
+				"Wolverine #35001a"
 			],
 			"others": [
 				{
@@ -37,20 +29,12 @@
 				}
 			],
 			"upgrade_support1": [
-				{
-					"card": "Wolverine's Claws"
-				}
+				"Wolverine's Claws"
 			],
 			"hand1": [
-				{
-					"card": "Sunfire #35014"
-				},
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Regenerative Healing #35012"
-				}
+				"Sunfire #35014",
+				"Strength",
+				"Regenerative Healing #35012"
 			]
 		}
 	},
@@ -79,47 +63,29 @@
 		],
 		"board": {
 			"discard_villain": [
-				{
-					"card": "Adamantium Upgrades",
-				}
+				"Adamantium Upgrades"
 			],
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Make the Call"
-				}
+				"Make the Call"
 			],
 			"identity1": [
-				{
-					"card": "Wolverine #35001a"
-				}
+				"Wolverine #35001a"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Wolverine's Claws"
-				}
+				"Wolverine's Claws"
 			],
 			"allies1": [
-				{
-					"card": "Sunfire #35014"
-				}
+				"Sunfire #35014"
 			],
 			"discard1": [
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Regenerative Healing #35012"
-				}
+				"Strength",
+				"Regenerative Healing #35012"
 			]
 		}
 	}

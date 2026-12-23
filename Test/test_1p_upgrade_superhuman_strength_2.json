@@ -11,20 +11,12 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Shocker",
-				},			
-				{
-					"card": "Hydra Mercenary",
-				},
-				{
-					"card": "Stampede",
-				}				
+				"Shocker",			
+				"Hydra Mercenary",
+				"Stampede"				
 			],
 			"villain": [
-				{
-					"card": "01113",
-				}
+				"01113"
 			],
 			"schemes": [
 				{
@@ -33,25 +25,15 @@
 				}			
 			],			
 			"hand1": [
-				{
-					"card": "The Power of Aggression"
-				}			
+				"The Power of Aggression"			
 			],			
 			"identity1": [
-				{
-					"card": "She-Hulk"
-				}
+				"She-Hulk"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Combat Training"
-				},
-				{
-					"card": "Superhuman strength"
-				},
-				{
-					"card": "Tenacity"
-				},				
+				"Combat Training",
+				"Superhuman strength",
+				"Tenacity",				
 				
 			]
 		}
@@ -100,15 +82,9 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Shocker",
-				},			
-				{
-					"card": "Hydra Mercenary",
-				},
-				{
-					"card": "Stampede",
-				}				
+				"Shocker",			
+				"Hydra Mercenary",
+				"Stampede"				
 			],
 			"villain": [
 				{
@@ -123,25 +99,15 @@
 				}			
 			],			
 			"discard1": [
-				{
-					"card": "Superhuman strength"
-				},			
-				{
-					"card": "The Power of Aggression"
-				},
-				{
-					"card": "Tenacity"
-				},				
+				"Superhuman strength",			
+				"The Power of Aggression",
+				"Tenacity",				
 			],			
 			"identity1": [
-				{
-					"card": "She-Hulk"
-				}
+				"She-Hulk"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Combat Training"
-				},				
+				"Combat Training",				
 				
 			]
 		}

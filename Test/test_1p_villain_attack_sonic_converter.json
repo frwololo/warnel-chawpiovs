@@ -11,29 +11,17 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Klaw - 1"
-				}
+				"Klaw - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "hydra soldier"
-				},			
-				{
-					"card": "hydra mercenary"
-				},
+				"hydra soldier",			
+				"hydra mercenary",
 
-				{
-					"card": "advance"
-				},				
-				{
-					"card": "Caught off guard"
-				}				
+				"advance",				
+				"Caught off guard"				
 			],			
 			"schemes": [
-				{
-					"card": "Secret RendezVous"
-				}
+				"Secret RendezVous"
 			],
 			"others": [
 				{
@@ -42,19 +30,13 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Hawkeye - Clint Barton",
-				},				
+				"Hawkeye - Clint Barton",				
 			],		
 			"identity1": [
-				{
-					"card": "Iron Man",
-				}				
+				"Iron Man"				
 			],
 			"hand1": [
-				{
-					"card": "Jessica Jones"
-				},
+				"Jessica Jones",
 			]
 		}
 	},
@@ -80,27 +62,17 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Klaw - 1"
-				}
+				"Klaw - 1"
 			],
 			"discard_villain": [
-				{
-					"card": "Caught off guard"
-				},				
-				{
-					"card": "advance"
-				},								
+				"Caught off guard",				
+				"advance",								
 			],
 			"deck_villain": [
-					{
-					"card": "hydra soldier"
-				},				
+					"hydra soldier",				
 			],			
 			"schemes": [
-				{
-					"card": "Secret RendezVous"
-				}
+				"Secret RendezVous"
 			],
 			"others": [
 				{
@@ -109,14 +81,10 @@
 				}
 			],
 			"enemies1": [
-				{
-					"card": "hydra mercenary"
-				},	
+				"hydra mercenary",	
 			],
 			"deck1": [
-				{
-					"card": "Hawkeye - Clint Barton",
-				},				
+				"Hawkeye - Clint Barton",				
 			],		
 			"identity1": [
 				{
@@ -125,9 +93,7 @@
 				}				
 			],
 			"hand1": [
-				{
-					"card": "Jessica Jones"
-				},
+				"Jessica Jones",
 			]
 		}
 	}

@@ -11,9 +11,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"schemes": [
 				{
@@ -30,14 +28,10 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Make the Call"
-				}
+				"Make the Call"
 			],
 			"identity1": [
-				{
-					"card": "Nightcrawler"
-				}
+				"Nightcrawler"
 			],
 			"upgrade_support1": [
 				{
@@ -49,15 +43,9 @@
 			],
 			"others": [],
 			"hand1": [
-				{
-					"card": "Scout Ahead"
-				},
-				{
-					"card": "Bamf!"
-				},
-				{
-					"card": "Teleport Drop"
-				}
+				"Scout Ahead",
+				"Bamf!",
+				"Teleport Drop"
 			]
 		}
 	},
@@ -101,9 +89,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"schemes": [
 				{
@@ -120,14 +106,10 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Make the Call"
-				}
+				"Make the Call"
 			],
 			"identity1": [
-				{
-					"card": "Nightcrawler"
-				}
+				"Nightcrawler"
 			],
 			"upgrade_support1": [
 				{
@@ -138,16 +120,10 @@
 				}
 			],
 			"discard1": [
-				{
-					"card": "Teleport Drop"
-				},			
-				{
-					"card": "Bamf!"
-				},
+				"Teleport Drop",			
+				"Bamf!",
 
-				{
-					"card": "Scout Ahead"
-				}
+				"Scout Ahead"
 			]
 		}
 	}

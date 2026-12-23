@@ -20,26 +20,14 @@
 		],
 		"board": {
 			"discard_villain": [
-				{
-					"card": "Hydra Regular"
-				}
+				"Hydra Regular"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Shocker"
-				},
-				{
-					"card": "Armored Guard"
-				},
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hit Squad"
-				}
+				"Advance",
+				"Shocker",
+				"Armored Guard",
+				"Hydra Soldier",
+				"Hit Squad"
 			],
 			"villain": [
 				{
@@ -64,34 +52,18 @@
 				}
 			],
 			"identity1": [
-				{
-					"card": "Spider-Woman"
-				}
+				"Spider-Woman"
 			],
 			"deck1": [
-				{
-					"card": "Spider-Man - Peter Parker"
-				},
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "The Power of Aggression"
-				},
-				{
-					"card": "Heroic Intuition"
-				},
-				{
-					"card": "Press the Advantage"
-				}
+				"Spider-Man - Peter Parker",
+				"Strength",
+				"Energy",
+				"The Power of Aggression",
+				"Heroic Intuition",
+				"Press the Advantage"
 			],
 			"identity2": [
-				{
-					"card": "Ironheart"
-				}
+				"Ironheart"
 			]
 		}
 	},
@@ -117,21 +89,13 @@
 		],
 		"board": {
 			"discard_villain": [
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Armored Guard"
-				},				
-				{
-					"card": "Shocker"
-				},
+				"Hydra Regular",
+				"Armored Guard",				
+				"Shocker",
 
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
+				"Advance",
 			],
 			"villain": [
 				{
@@ -170,29 +134,15 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Spider-Man - Peter Parker"
-				},
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "The Power of Aggression"
-				},
-				{
-					"card": "Heroic Intuition"
-				},
-				{
-					"card": "Press the Advantage"
-				}
+				"Spider-Man - Peter Parker",
+				"Strength",
+				"Energy",
+				"The Power of Aggression",
+				"Heroic Intuition",
+				"Press the Advantage"
 			],
 			"enemies2": [
-				{
-					"card": "Hydra Soldier"
-				}
+				"Hydra Soldier"
 			],
 			"identity2": [
 				{

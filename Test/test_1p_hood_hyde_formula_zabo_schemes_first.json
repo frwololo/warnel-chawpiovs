@@ -18,14 +18,10 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary"
 			],
 			"schemes": [
 				{
@@ -36,39 +32,21 @@
 				}
 			],
 			"identity1": [
-				{
-					"card": "Captain Marvel"
-				}
+				"Captain Marvel"
 			],
 			"enemies1": [
-				{
-					"card": "Calvin Zabo"
-				}
+				"Calvin Zabo"
 			],
 			"encounters_facedown1": [
-				{
-					"card": "Hyde Formula"
-				}
+				"Hyde Formula"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				}
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy"
 			]
 		}
 	},
@@ -89,14 +67,10 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary"
 			],
 			"schemes": [
 				{
@@ -108,12 +82,8 @@
 			],
 			"enemies1": [],
 			"discard_villain": [
-				{
-					"card": "Hyde Formula"
-				},
-				{
-					"card": "Calvin Zabo"
-				}
+				"Hyde Formula",
+				"Calvin Zabo"
 			]
 		}
 	}

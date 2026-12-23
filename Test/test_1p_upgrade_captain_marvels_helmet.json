@@ -11,40 +11,24 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Shocker",
-				},			
-				{
-					"card": "Hydra Mercenary",
-				},
-				{
-					"card": "Stampede",
-				}				
+				"Shocker",			
+				"Hydra Mercenary",
+				"Stampede"				
 			],
 			"villain": [
-				{
-					"card": "01094",
-				}
+				"01094"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],			
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],			
 			"identity1": [
-				{
-					"card": "Captain Marvel"
-				}
+				"Captain Marvel"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Captain Marvel's Helmet"
-				}
+				"Captain Marvel's Helmet"
 			]
 		}
 	},
@@ -70,34 +54,22 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Shocker",
-				},
+				"Shocker",
 			],
 			"discard_villain": [
-				{
-					"card": "Stampede",
-				}
+				"Stampede"
 			],
 			"villain": [
-				{
-					"card": "01094",
-				}
+				"01094"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],	
 			"enemies1": [
-				{
-					"card": "Hydra Mercenary",
-				}				
+				"Hydra Mercenary"				
 			],			
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],			
 			"identity1": [
 				{
@@ -106,9 +78,7 @@
 				}
 			],
 			"upgrade_support1": [
-				{
-					"card": "Captain Marvel's Helmet"
-				}
+				"Captain Marvel's Helmet"
 			]
 		}
 	}

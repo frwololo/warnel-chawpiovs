@@ -26,12 +26,8 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary",
+				"Hydra Mercenary"
 			],
 			"schemes": [
 				{
@@ -160,9 +156,7 @@
 				}
 			],
 			"discard_villain": [
-				{
-					"card": "Breakin' & Takin'"
-				}
+				"Breakin' & Takin'"
 			],
 			"upgrade_support1": [
 				{

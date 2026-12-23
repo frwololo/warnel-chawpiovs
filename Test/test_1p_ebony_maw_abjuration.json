@@ -11,18 +11,10 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Pacification"
-				},					
-				{
-					"card": "Hydra Mercenary"
-				},			
-				{
-					"card": "Channeling Trance"
-				}				
+				"Hydra Soldier",
+				"Pacification",					
+				"Hydra Mercenary",			
+				"Channeling Trance"				
 			],
 			"schemes": [
 				{
@@ -43,20 +35,14 @@
 				}
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"deck1": [
-				{
-					"card": "Zone of Silence"
-				},
+				"Zone of Silence",
 				
 			],
 			"hand1": [
-				{
-					"card": "The Gardener"
-				}	
+				"The Gardener"	
 			],
 		}
 	},
@@ -86,18 +72,10 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Pacification"
-				},					
-				{
-					"card": "Hydra Mercenary"
-				},			
-				{
-					"card": "Channeling Trance"
-				}				
+				"Hydra Soldier",
+				"Pacification",					
+				"Hydra Mercenary",			
+				"Channeling Trance"				
 			],
 			"schemes": [
 				{
@@ -112,25 +90,17 @@
 				}
 			],
 			"discard_villain": [
-				{
-					"card": "Abjuration",
-				}
+				"Abjuration"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"deck1": [
-				{
-					"card": "Zone of Silence"
-				},
+				"Zone of Silence",
 				
 			],
 			"hand1": [
-				{
-					"card": "The Gardener"
-				}	
+				"The Gardener"	
 			],
 		}
 	}

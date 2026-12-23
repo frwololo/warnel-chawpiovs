@@ -11,30 +11,16 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},			
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
+				"Advance",			
+				"Hydra Soldier",
+				"Hydra Mercenary",
 
 			],
 			"set_aside": [
-				{
-					"card": "Gjallerbru"
-				},
-				{
-					"card": "Skurge"
-				},
-				{
-					"card": "Nidhogg"
-				},
-				{
-					"card": "Hela - A2",
-				}				
+				"Gjallerbru",
+				"Skurge",
+				"Nidhogg",
+				"Hela - A2"				
 			],
 			"villain": [
 				{
@@ -53,9 +39,7 @@
 				}
 			],
 			"schemes": [
-				{
-					"card": "Odin's Torment"
-				},
+				"Odin's Torment",
 				{
 					"card": "Gnipahellir",
 					"tokens": {
@@ -64,30 +48,16 @@
 				}
 			],
 			"victory_display": [
-				{
-					"card": "Garm"
-				}
+				"Garm"
 			],
 			"deck1": [
-				{
-					"card": "Shield Spell"
-				},			
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Genius"
-				},
-				{
-					"card": "Nick fury"
-				},
+				"Shield Spell",			
+				"Mockingbird",
+				"Strength",
+				"Genius",
+				"Nick fury",
 
-				{
-					"card": "Karmic Blast"
-				}
+				"Karmic Blast"
 			],
 			"identity1": [
 				{
@@ -137,30 +107,18 @@
 		],
 		"board": {
 			"discard_villain": [
-				{
-					"card": "Hydra Mercenary"
-				}				
+				"Hydra Mercenary"				
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				}
+				"Advance"
 			],
 			"set_aside": [
-				{
-					"card": "Gjallerbru"
-				},
-				{
-					"card": "Skurge"
-				},
-				{
-					"card": "Nidhogg"
-				}
+				"Gjallerbru",
+				"Skurge",
+				"Nidhogg"
 			],
 			"villain": [
-				{
-					"card": "Hela - A2"
-				}
+				"Hela - A2"
 			],
 			"others": [
 				{
@@ -170,9 +128,7 @@
 				}
 			],
 			"schemes": [
-				{
-					"card": "Odin's Torment"
-				},
+				"Odin's Torment",
 				{
 					"card": "Gnipahellir",
 					"tokens": {
@@ -181,14 +137,10 @@
 				}
 			],
 			"victory_display": [
-				{
-					"card": "Garm"
-				}
+				"Garm"
 			],
 			"deck1": [
-				{
-					"card": "Shield Spell"
-				},			
+				"Shield Spell",			
 
 			],
 			"identity1": [
@@ -201,28 +153,16 @@
 				}
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Soldier"
-				}			
+				"Hydra Soldier"			
 			],
 			"hand1": [
-				{
-					"card": "Karmic Blast"
-				},			
-				{
-					"card": "Nick fury"
-				},			
+				"Karmic Blast",			
+				"Nick fury",			
 		
 
-				{
-					"card": "Genius"
-				},
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Mockingbird"
-				},	
+				"Genius",
+				"Strength",
+				"Mockingbird",	
 
 			]
 		}

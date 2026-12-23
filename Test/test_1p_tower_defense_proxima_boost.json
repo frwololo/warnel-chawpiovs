@@ -20,9 +20,7 @@
 					"card": "01186",
 					"_comments": "Advance"
 				},
-				{
-					"card": "Hydra Soldier",
-				},					
+				"Hydra Soldier",					
 				{
 					"card": "01188",
 					"_comments": "Caught Off Guard"
@@ -231,9 +229,7 @@
 				}
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Soldier"
-				}
+				"Hydra Soldier"
 			],
 			"hand1": [
 				{

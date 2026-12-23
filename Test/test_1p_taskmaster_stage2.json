@@ -11,23 +11,13 @@
 		],
 		"board": {
 			"set_aside": [
-				{
-					"card": "Taskmaster - 2"
-				},
-				{
-					"card": "Shang-Chi"
-				}
+				"Taskmaster - 2",
+				"Shang-Chi"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Armored Guard"
-				}
+				"Hydra Soldier",
+				"Hydra Mercenary",
+				"Armored Guard"
 			],
 			"villain": [
 				{
@@ -46,9 +36,7 @@
 				}
 			],
 			"identity1": [
-				{
-					"card": "Spider-Woman"
-				}
+				"Spider-Woman"
 			]
 		}
 	},
@@ -77,22 +65,14 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Soldier",
+				"Hydra Mercenary"
 			],
 			"villain": [
-				{
-					"card": "Taskmaster - 2"
-				}
+				"Taskmaster - 2"
 			],
 			"encounters_facedown1": [
-				{
-					"card": "Armored Guard"
-				}
+				"Armored Guard"
 			],
 			"schemes": [
 				{
@@ -103,9 +83,7 @@
 				}
 			],
 			"identity1": [
-				{
-					"card": "Spider-Woman"
-				}
+				"Spider-Woman"
 			]
 		}
 	}

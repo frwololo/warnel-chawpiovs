@@ -11,9 +11,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Mister sinister - 1"
-				}
+				"Mister sinister - 1"
 			],
 			"schemes": [
 				{
@@ -31,15 +29,9 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Regular"
-				}
+				"Advance",
+				"Hydra Mercenary",
+				"Hydra Regular"
 			],
 			"others": [
 				{
@@ -56,9 +48,7 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"identity1": [
 				{
@@ -69,14 +59,10 @@
 				}
 			],
 			"upgrade_support1": [
-				{
-					"card": "Team-Building Exercise"
-				}
+				"Team-Building Exercise"
 			],
 			"hand1": [
-				{
-					"card": "ham it up"
-				}
+				"ham it up"
 			]
 		}
 	},
@@ -105,9 +91,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Mister sinister - 1"
-				}
+				"Mister sinister - 1"
 			],
 			"schemes": [
 				{
@@ -118,20 +102,12 @@
 				}
 			],
 			"discard_villain": [
-				{
-					"card": "Bomb Scare"
-				}
+				"Bomb Scare"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Regular"
-				}
+				"Advance",
+				"Hydra Mercenary",
+				"Hydra Regular"
 			],
 			"others": [
 				{
@@ -140,9 +116,7 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"identity1": [
 				{
@@ -153,17 +127,11 @@
 				}
 			],
 			"upgrade_support1": [
-				{
-					"card": "Team-Building Exercise"
-				}
+				"Team-Building Exercise"
 			],
 			"discard1": [
-				{
-					"card": "ham it up"
-				},
-				{
-					"card": "overwatch #30019"
-				}
+				"ham it up",
+				"overwatch #30019"
 			]
 		}
 	}

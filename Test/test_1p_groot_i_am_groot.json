@@ -15,19 +15,13 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Ronan the Accuser - 1"
-				}
+				"Ronan the Accuser - 1"
 			],
 			"villain_misc": [
-				{
-					"card": "Kree Command Ship"
-				}
+				"Kree Command Ship"
 			],
 			"deck_villain": [
-				{
-					"card": "Symbiotic Thrall"
-				}
+				"Symbiotic Thrall"
 			],
 			"schemes": [
 				{
@@ -44,12 +38,8 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "\"I. AM. GROOT!\""
-				},
-				{
-					"card": "Energy"
-				}
+				"\"I. AM. GROOT!\"",
+				"Energy"
 			],
 			"identity1": [
 				{
@@ -90,14 +80,10 @@
 				}
 			],
 			"villain_misc": [
-				{
-					"card": "Kree Command Ship"
-				}
+				"Kree Command Ship"
 			],
 			"deck_villain": [
-				{
-					"card": "Symbiotic Thrall"
-				}
+				"Symbiotic Thrall"
 			],
 			"schemes": [
 				{
@@ -114,12 +100,8 @@
 				}
 			],
 			"discard1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "\"I. AM. GROOT!\""
-				}
+				"Energy",
+				"\"I. AM. GROOT!\""
 			],
 			"identity1": [
 				{

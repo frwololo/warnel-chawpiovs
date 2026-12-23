@@ -17,9 +17,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Hela - A1"
-				}
+				"Hela - A1"
 			],
 			"others": [
 				{
@@ -30,57 +28,27 @@
 				}
 			],
 			"schemes": [
-				{
-					"card": "Odin's Torment"
-				}
+				"Odin's Torment"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Mercenary"
-				},			
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Summoned Back"
-				}
+				"Hydra Mercenary",			
+				"Hydra Soldier",
+				"Summoned Back"
 			],
 			"set_aside": [
-				{
-					"card": "The Magus"
-				},
-				{
-					"card": "Universal Church of Truth"
-				},
-				{
-					"card": "Zealot of Truth"
-				},
-				{
-					"card": "Zealot of Truth"
-				},
-				{
-					"card": "Cosmic Inquisition"
-				}
+				"The Magus",
+				"Universal Church of Truth",
+				"Zealot of Truth",
+				"Zealot of Truth",
+				"Cosmic Inquisition"
 			],
 			"deck1": [
-				{
-					"card": "For Justice!"
-				},			
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Nick Fury"
-				},
-				{
-					"card": "Genius"
-				},
-				{
-					"card": "Karmic Blast"
-				},
+				"For Justice!",			
+				"Mockingbird",
+				"Strength",
+				"Nick Fury",
+				"Genius",
+				"Karmic Blast",
 				
 			],
 			"identity1": [
@@ -120,9 +88,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Hela - A1"
-				}
+				"Hela - A1"
 			],
 			"others": [
 				{
@@ -133,33 +99,19 @@
 				}
 			],
 			"schemes": [
-				{
-					"card": "Odin's Torment"
-				}
+				"Odin's Torment"
 			],
 			"deck_villain": [
-							{
-					"card": "Hydra Mercenary"
-				},
+							"Hydra Mercenary",
 			],
 			"discard_villain": [
-				{
-					"card": "Summoned Back"
-				}
+				"Summoned Back"
 			],
 			"set_aside": [
-				{
-					"card": "Universal Church of Truth"
-				},
-				{
-					"card": "Zealot of Truth"
-				},
-				{
-					"card": "Zealot of Truth"
-				},
-				{
-					"card": "Cosmic Inquisition"
-				}
+				"Universal Church of Truth",
+				"Zealot of Truth",
+				"Zealot of Truth",
+				"Cosmic Inquisition"
 			],
 			"enemies1": [
 				{
@@ -168,31 +120,17 @@
 						"tough": 1
 					}
 				},
-				{
-					"card": "Hydra Soldier"
-				}
+				"Hydra Soldier"
 			],
 			"deck1": [
-							{
-					"card": "For Justice!"
-				}
+							"For Justice!"
 			],
 			"discard1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Nick Fury"
-				},
-				{
-					"card": "Genius"
-				},
-				{
-					"card": "Karmic Blast"
-				}
+				"Mockingbird",
+				"Strength",
+				"Nick Fury",
+				"Genius",
+				"Karmic Blast"
 			],
 			"identity1": [
 				{

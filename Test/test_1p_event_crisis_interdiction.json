@@ -11,9 +11,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094",
-				}
+				"01094"
 			],
 			"schemes": [
 				{
@@ -26,22 +24,14 @@
 				},				
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "Captain Marvel",
-				}
+				"Captain Marvel"
 			],
 			"hand1": [
-				{
-					"card": "Strength"
-				},		
-				{
-					"card": "Crisis Interdiction"
-				},
+				"Strength",		
+				"Crisis Interdiction",
 			]
 		}
 	},
@@ -70,9 +60,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094",
-				}
+				"01094"
 			],
 			"schemes": [
 				{
@@ -85,22 +73,14 @@
 				},	
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "Captain Marvel"
-				}
+				"Captain Marvel"
 			],
 			"discard1": [	
-				{
-					"card": "Strength"
-				},		
-				{
-					"card": "Crisis Interdiction"
-				},			
+				"Strength",		
+				"Crisis Interdiction",			
 			]
 		}
 	}

@@ -11,38 +11,24 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "The Power of Aggression"
-				}
+				"The Power of Aggression"
 			],
 			"identity1": [
-				{
-					"card": "Wolverine #35001a"
-				}
+				"Wolverine #35001a"
 			],
 			"enemies1": [],
 			"upgrade_support1": [
-				{
-					"card": "Wolverine's Claws"
-				},
-				{
-					"card": "Godslayer"
-				}
+				"Wolverine's Claws",
+				"Godslayer"
 			],
 			"hand1": [
-				{
-					"card": "Skilled Strike"
-				}
+				"Skilled Strike"
 			]
 		}
 	},
@@ -88,33 +74,21 @@
 				}
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "The Power of Aggression"
-				}
+				"The Power of Aggression"
 			],
 			"identity1": [
-				{
-					"card": "Wolverine #35001a"
-				}
+				"Wolverine #35001a"
 			],
 			"enemies1": [],
 			"upgrade_support1": [
-				{
-					"card": "Wolverine's Claws"
-				},
-				{
-					"card": "Godslayer"
-				}
+				"Wolverine's Claws",
+				"Godslayer"
 			],
 			"discard1": [
-				{
-					"card": "Skilled Strike"
-				}
+				"Skilled Strike"
 			]
 		}
 	}

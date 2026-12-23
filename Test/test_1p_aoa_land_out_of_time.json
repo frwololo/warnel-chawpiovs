@@ -13,63 +13,33 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"villain_misc": [
-				{
-					"card": "The Savage Land"
-				}
+				"The Savage Land"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"encounters_facedown1": [
-				{
-					"card": "Land Out of Time"
-				}
+				"Land Out of Time"
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				},
-				{
-					"card": "Backflip"
-				},
-				{
-					"card": "Backflip"
-				},
-				{
-					"card": "Backflip"
-				},
-				{
-					"card": "Backflip"
-				},
-				{
-					"card": "Backflip"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Genius"
-				},
-				{
-					"card": "Strength"
-				}
+				"Backflip",
+				"Backflip",
+				"Backflip",
+				"Backflip",
+				"Backflip",
+				"Backflip",
+				"Energy",
+				"Genius",
+				"Strength"
 			]
 		}
 	},
@@ -101,9 +71,7 @@
 		],
 		"board": {
 			"villain_misc": [
-				{
-					"card": "The Savage Land"
-				}
+				"The Savage Land"
 			],
 			"identity1": [
 				{
@@ -114,15 +82,9 @@
 				}
 			],
 			"discard1": [
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Genius"
-				},
-				{
-					"card": "Energy"
-				}
+				"Strength",
+				"Genius",
+				"Energy"
 			],
 			"encounters_facedown1": []
 		}

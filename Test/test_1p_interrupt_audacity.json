@@ -11,18 +11,10 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Pacification"
-				},					
-				{
-					"card": "Hydra Mercenary"
-				},			
-				{
-					"card": "Channeling Trance"
-				}				
+				"Hydra Soldier",
+				"Pacification",					
+				"Hydra Mercenary",			
+				"Channeling Trance"				
 			],
 			"schemes": [
 				{
@@ -43,21 +35,13 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Zone of Silence"
-				},					
+				"Zone of Silence",					
 				
 			],
 			"hand1": [
-				{
-					"card": "Combat Training"
-				},
-				{
-					"card": "Audacity"
-				},	
-				{
-					"card": "Magic Attack"
-				},				
+				"Combat Training",
+				"Audacity",	
+				"Magic Attack",				
 			],
 			"enemies1": [
 				{
@@ -92,18 +76,10 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Pacification"
-				},					
-				{
-					"card": "Hydra Mercenary"
-				},			
-				{
-					"card": "Channeling Trance"
-				}				
+				"Hydra Soldier",
+				"Pacification",					
+				"Hydra Mercenary",			
+				"Channeling Trance"				
 			],
 			"schemes": [
 				{
@@ -124,23 +100,15 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Zone of Silence"
-				},					
+				"Zone of Silence",					
 				
 			],
 			"discard1": [
-				{
-					"card": "Magic Attack"
-				},			
-				{
-					"card": "Audacity"
-				},					
+				"Magic Attack",			
+				"Audacity",					
 			],
 			"upgrade_support1": [
-				{
-					"card": "Combat Training"
-				},
+				"Combat Training",
 			],
 			"enemies1": [
 				{

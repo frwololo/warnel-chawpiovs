@@ -11,31 +11,17 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Assault #01187"
-				},
-				{
-					"card": "Caught Off guard"
-				},
-				{
-					"card": "Advance"
-				}
+				"Hydra Soldier",
+				"Hydra Mercenary",
+				"Assault #01187",
+				"Caught Off guard",
+				"Advance"
 			],
 			"villain": [
-				{
-					"card": "Sandman - 1"
-				}
+				"Sandman - 1"
 			],
 			"schemes": [
-				{
-					"card": "Hapless Pedestrians"
-				}
+				"Hapless Pedestrians"
 			],
 			"villain_misc": [
 				{
@@ -46,24 +32,16 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"identity1": [
-				{
-					"card": "Ghost-Spider"
-				}
+				"Ghost-Spider"
 			],
 			"allies1": [
-				{
-					"card": "Jessica Jones"
-				}
+				"Jessica Jones"
 			],
 			"hand1": [
-				{
-					"card": "Strength"
-				}
+				"Strength"
 			]
 		}
 	},
@@ -97,30 +75,18 @@
 		],
 		"board": {
 			"discard_villain": [		
-				{
-					"card": "Caught Off guard"
-				},
-				{
-					"card": "Assault #01187"
-				},				
-				{
-					"card": "Advance"
-				},	
+				"Caught Off guard",
+				"Assault #01187",				
+				"Advance",	
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				}
+				"Hydra Soldier"
 			],
 			"villain": [
-				{
-					"card": "Sandman - 1"
-				}
+				"Sandman - 1"
 			],
 			"schemes": [
-				{
-					"card": "Hapless Pedestrians"
-				}
+				"Hapless Pedestrians"
 			],
 			"villain_misc": [
 				{
@@ -131,14 +97,10 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary"
 			],
 			"identity1": [
 				{
@@ -157,9 +119,7 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Strength"
-				}
+				"Strength"
 			]
 		}
 	}

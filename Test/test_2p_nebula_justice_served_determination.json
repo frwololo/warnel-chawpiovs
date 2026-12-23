@@ -16,14 +16,10 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1 #01094"
-				}
+				"Rhino - 1 #01094"
 			],
 			"deck_villain": [
-				{
-					"card": "Caught Off Guard #01188"
-				}
+				"Caught Off Guard #01188"
 			],
 			"schemes": [
 				{
@@ -34,32 +30,20 @@
 				}
 			],
 			"identity2": [
-				{
-					"card": "Nebula #22001a"
-				}
+				"Nebula #22001a"
 			],
 			"hand2": [
-				{
-					"card": "Justice Served #22014"
-				},
-				{
-					"card": "Determination"
-				}
+				"Justice Served #22014",
+				"Determination"
 			],
 			"deck2": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Storm"
-				}
+				"Storm"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			]
 		}
 	},
@@ -103,14 +87,10 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1 #01094"
-				}
+				"Rhino - 1 #01094"
 			],
 			"deck_villain": [
-				{
-					"card": "Caught Off Guard #01188"
-				}
+				"Caught Off Guard #01188"
 			],
 			"schemes": [
 				{
@@ -121,35 +101,23 @@
 				}
 			],
 			"identity2": [
-				{
-					"card": "Nebula #22001a"
-				}
+				"Nebula #22001a"
 			],
 			"upgrade_support2": [
-				{
-					"card": "Justice Served #22014"
-				}
+				"Justice Served #22014"
 			],
 			"hand2": [],
 			"discard2": [
-				{
-					"card": "Determination"
-				}
+				"Determination"
 			],
 			"deck2": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Storm"
-				}
+				"Storm"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			]
 		}
 	}

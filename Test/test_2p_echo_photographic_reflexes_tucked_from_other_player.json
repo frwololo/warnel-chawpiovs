@@ -26,12 +26,8 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary",
+				"Hydra Mercenary"
 			],
 			"schemes": [
 				{
@@ -145,17 +141,11 @@
 				}
 			],
 			"discard1": [
-				{
-					"card": "Strength #01090"
-				},
-				{
-					"card": "Haymaker #01087"
-				}
+				"Strength #01090",
+				"Haymaker #01087"
 			],
 			"discard2": [
-				{
-					"card": "Photographic Reflexes #60040a"
-				}
+				"Photographic Reflexes #60040a"
 			]
 		}
 	}

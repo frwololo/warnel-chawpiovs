@@ -16,44 +16,26 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"deck_villain":[			
-				{
-					"card": "Armored Rhino Suit"
-				},
+				"Armored Rhino Suit",
 			
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"hand1": [
-				{
-					"card": "Jessica Jones"
-				},	
-				{
-					"card": "Strength"
-				},					
-				{
-					"card": "Swinging Web Kick"
-				},				
+				"Jessica Jones",	
+				"Strength",					
+				"Swinging Web Kick",				
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"allies1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Daredevil #01058"
-				},				
+				"Mockingbird",
+				"Daredevil #01058",				
 			]			
 		}
 	},
@@ -126,9 +108,7 @@
 		],
 		"board": {
 			"discard_villain": [
-				{
-					"card": "Armored Rhino Suit"
-				}
+				"Armored Rhino Suit"
 			],
 			"villain": [
 				{
@@ -137,33 +117,19 @@
 				}
 			],			
 			"schemes": [
-				{
-					"card": "01097b",
-				}
+				"01097b"
 			],
 			"discard1": [
-				{
-					"card": "Strength"
-				},			
-				{
-					"card": "Jessica Jones"
-				},						
-				{
-					"card": "Swinging Web Kick"
-				},				
+				"Strength",			
+				"Jessica Jones",						
+				"Swinging Web Kick",				
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man",
-				}
+				"Spider-Man"
 			],
 			"allies1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Daredevil #01058"
-				},				
+				"Mockingbird",
+				"Daredevil #01058",				
 			]			
 		}
 	}

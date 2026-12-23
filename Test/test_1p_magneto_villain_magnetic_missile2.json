@@ -20,9 +20,7 @@
 					"card": "Advance #01186",
 					"owner_hero_id": 0
 				},
-				{
-					"card": "Hydra Mercenary"
-				},
+				"Hydra Mercenary",
 				{
 					"card": "Magnetic Missile #32155",
 					"owner_hero_id": 0
@@ -68,9 +66,7 @@
 			"encounters_facedown1": [],
 			"encounters_reveal1": [],
 			"deck1": [
-				{
-					"card": "MockingBird"
-				}
+				"MockingBird"
 			],
 			"hand1": [
 				{
@@ -93,9 +89,7 @@
 				}
 			],
 			"enemies1": [
-				{
-					"card": "M-Type Sentinel"
-				}
+				"M-Type Sentinel"
 			],
 			"identity1": [
 				{
@@ -146,9 +140,7 @@
 		],
 		"board": {
 			"discard_villain": [
-				{
-					"card": "M-Type Sentinel"
-				},
+				"M-Type Sentinel",
 				{
 					"card": "Magnetic Missile #32155",
 					"owner_hero_id": 0
@@ -204,9 +196,7 @@
 			"encounters_facedown1": [],
 			"encounters_reveal1": [],
 			"deck1": [
-				{
-					"card": "MockingBird"
-				}
+				"MockingBird"
 			],
 			"hand1": [
 				{
@@ -229,9 +219,7 @@
 				}
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary"
 			],
 			"identity1": [
 				{

@@ -16,25 +16,15 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Mister sinister - 1"
-				}
+				"Mister sinister - 1"
 			],
 			"schemes": [
-				{
-					"card": "Taking Off - 2B"
-				}
+				"Taking Off - 2B"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Advance",
+				"Hydra Regular",
+				"Hydra Mercenary"
 			],
 			"others": [
 				{
@@ -43,19 +33,13 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"identity1": [
-				{
-					"card": "Maria Hill"
-				}
+				"Maria Hill"
 			],
 			"allies1": [
-				{
-					"card": "Nick Fury #50002"
-				}
+				"Nick Fury #50002"
 			],
 			"upgrade_support1": [
 				{
@@ -72,35 +56,21 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "The douglass"
-				},
-				{
-					"card": "Organizational Support"
-				},
-				{
-					"card": "Strength"
-				}
+				"The douglass",
+				"Organizational Support",
+				"Strength"
 			],
 			"deck2": [
-				{
-					"card": "Rocket Boots #01039"
-				}
+				"Rocket Boots #01039"
 			],
 			"identity2": [
-				{
-					"card": "Iron Man"
-				}
+				"Iron Man"
 			],
 			"upgrade_support2": [
-				{
-					"card": "Mark V Helmet #01037"
-				}
+				"Mark V Helmet #01037"
 			],
 			"hand2": [
-				{
-					"card": "Powered Gauntlets"
-				}
+				"Powered Gauntlets"
 			]
 		}
 	},
@@ -142,25 +112,15 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Mister sinister - 1"
-				}
+				"Mister sinister - 1"
 			],
 			"schemes": [
-				{
-					"card": "Taking Off - 2B"
-				}
+				"Taking Off - 2B"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Advance",
+				"Hydra Regular",
+				"Hydra Mercenary"
 			],
 			"others": [
 				{
@@ -169,14 +129,10 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"identity1": [
-				{
-					"card": "Maria Hill"
-				}
+				"Maria Hill"
 			],
 			"allies1": [
 				{
@@ -207,32 +163,20 @@
 				}
 			],
 			"discard1": [
-				{
-					"card": "Organizational Support"
-				},
-				{
-					"card": "Strength"
-				}
+				"Organizational Support",
+				"Strength"
 			],
 			"deck2": [
-				{
-					"card": "Rocket Boots #01039"
-				}
+				"Rocket Boots #01039"
 			],
 			"identity2": [
-				{
-					"card": "Iron Man"
-				}
+				"Iron Man"
 			],
 			"upgrade_support2": [
-				{
-					"card": "Mark V Helmet #01037"
-				}
+				"Mark V Helmet #01037"
 			],
 			"hand2": [
-				{
-					"card": "Powered Gauntlets"
-				}
+				"Powered Gauntlets"
 			]
 		}
 	}

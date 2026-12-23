@@ -15,26 +15,14 @@
 		],
 		"board": {
 			"set_aside": [
-				{
-					"card": "Worried Father"
-				}
+				"Worried Father"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Friends and Family"
-				},
-				{
-					"card": "Caught Off guard"
-				},
-				{
-					"card": "Sandslide"
-				}
+				"Hydra Soldier",
+				"Hydra Mercenary",
+				"Friends and Family",
+				"Caught Off guard",
+				"Sandslide"
 			],
 			"villain": [
 				{
@@ -69,30 +57,18 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "George Stacy"
-				}
+				"Mockingbird",
+				"George Stacy"
 			],
 			"identity1": [
-				{
-					"card": "Ghost-Spider"
-				}
+				"Ghost-Spider"
 			],
 			"allies1": [
-				{
-					"card": "Jessica Jones"
-				}
+				"Jessica Jones"
 			],
 			"hand1": [
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "For Justice!"
-				}
+				"Strength",
+				"For Justice!"
 			]
 		}
 	},
@@ -125,31 +101,17 @@
 		],
 		"board": {
 			"set_aside": [
-				{
-					"card": "Worried Father"
-				}
+				"Worried Father"
 			],
 			"discard_villain": [
-				{
-					"card": "Sand Form"
-				},	
-				{
-					"card": "Sandslide"
-				},					
-				{
-					"card": "Caught Off guard"
-				},			
+				"Sand Form",	
+				"Sandslide",					
+				"Caught Off guard",			
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Friends and Family"
-				},
+				"Hydra Soldier",
+				"Hydra Mercenary",
+				"Friends and Family",
 
 			],
 			"villain": [
@@ -181,30 +143,18 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "George Stacy"
-				}
+				"Mockingbird",
+				"George Stacy"
 			],
 			"identity1": [
-				{
-					"card": "Ghost-Spider"
-				}
+				"Ghost-Spider"
 			],
 			"allies1": [
-				{
-					"card": "Jessica Jones"
-				}
+				"Jessica Jones"
 			],
 			"hand1": [
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "For Justice!"
-				}
+				"Strength",
+				"For Justice!"
 			]
 		}
 	}

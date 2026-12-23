@@ -25,30 +25,18 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Breakin' & Takin'"
-				},
-				{
-					"card": "Enhanced Ivory Horn"
-				}
+				"Hydra Mercenary",
+				"Breakin' & Takin'",
+				"Enhanced Ivory Horn"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Jessica Jones"
-				}
+				"Jessica Jones"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			]
 		}
 	},
@@ -90,31 +78,21 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Enhanced Ivory Horn"
-				}
+				"Hydra Mercenary",
+				"Enhanced Ivory Horn"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				},
+				"01097b",
 				{
 					"card": "Breakin' & Takin'",
 					"tokens": {"threat": 3}
 				}				
 			],
 			"deck1": [
-				{
-					"card": "Jessica Jones"
-				}
+				"Jessica Jones"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			]
 		}
 	}

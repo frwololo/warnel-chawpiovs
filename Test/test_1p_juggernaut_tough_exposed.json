@@ -25,18 +25,10 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "ground pound"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Advance"
-				}
+				"ground pound",
+				"Hydra Mercenary",
+				"Hydra Regular",
+				"Advance"
 			],
 			"others": [
 				{
@@ -54,24 +46,12 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Genius"
-				},
-				{
-					"card": "Indomitable"
-				},
-				{
-					"card": "Get Behind Me!"
-				},
-				{
-					"card": "Preservation"
-				},
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Reboot"
-				}
+				"Genius",
+				"Indomitable",
+				"Get Behind Me!",
+				"Preservation",
+				"Strength",
+				"Reboot"
 			],
 			"identity1": [
 				{
@@ -82,23 +62,17 @@
 				}
 			],
 			"discard1": [
-				{
-					"card": "Side Step"
-				}
+				"Side Step"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Dense"
-				}
+				"Dense"
 			],
 			"enemies1": [],
 			"allies1": [
 				"Jocasta"
 			],
 			"hand1": [
-				{
-					"card": "Defiance"
-				}
+				"Defiance"
 			]
 		}
 	},
@@ -136,18 +110,10 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "ground pound"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Advance"
-				}
+				"ground pound",
+				"Hydra Mercenary",
+				"Hydra Regular",
+				"Advance"
 			],
 			"others": [
 				{
@@ -165,24 +131,12 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Genius"
-				},
-				{
-					"card": "Indomitable"
-				},
-				{
-					"card": "Get Behind Me!"
-				},
-				{
-					"card": "Preservation"
-				},
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Reboot"
-				}
+				"Genius",
+				"Indomitable",
+				"Get Behind Me!",
+				"Preservation",
+				"Strength",
+				"Reboot"
 			],
 			"identity1": [
 				{
@@ -193,23 +147,17 @@
 				}
 			],
 			"discard1": [
-				{
-					"card": "Side Step"
-				}
+				"Side Step"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Dense"
-				}
+				"Dense"
 			],
 			"enemies1": [],
 			"allies1": [
 				"Jocasta"
 			],
 			"hand1": [
-				{
-					"card": "Defiance"
-				}
+				"Defiance"
 			]
 		}
 	}

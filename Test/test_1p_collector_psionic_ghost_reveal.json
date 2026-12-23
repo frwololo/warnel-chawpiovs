@@ -14,23 +14,13 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Armored Guard"
-				},
-				{
-					"card": "Psionic Ghost"
-				}
+				"Hydra Soldier",
+				"Hydra Mercenary",
+				"Armored Guard",
+				"Psionic Ghost"
 			],
 			"villain": [
-				{
-					"card": "Collector - 1"
-				}
+				"Collector - 1"
 			],
 			"schemes": [
 				{
@@ -41,9 +31,7 @@
 				}
 			],
 			"the_collection": [
-				{
-					"card": "Rocket's Pistol"
-				}
+				"Rocket's Pistol"
 			],
 			"identity1": [
 				{
@@ -54,20 +42,12 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "the Power of Aggression"
-				},
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Hand Cannon"
-				}
+				"the Power of Aggression",
+				"Mockingbird",
+				"Hand Cannon"
 			],
 			"hand1": [
-				{
-					"card": "01056"
-				}
+				"01056"
 			]
 		}
 	},
@@ -89,20 +69,12 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Armored Guard"
-				}
+				"Hydra Soldier",
+				"Hydra Mercenary",
+				"Armored Guard"
 			],
 			"villain": [
-				{
-					"card": "Collector - 1"
-				}
+				"Collector - 1"
 			],
 			"schemes": [
 				{
@@ -113,9 +85,7 @@
 				}
 			],
 			"the_collection": [
-				{
-					"card": "Rocket's Pistol"
-				}
+				"Rocket's Pistol"
 			],
 			"identity1": [
 				{
@@ -127,25 +97,15 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "the Power of Aggression"
-				},
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Hand Cannon"
-				}
+				"the Power of Aggression",
+				"Mockingbird",
+				"Hand Cannon"
 			],
 			"enemies1": [
-				{
-					"card": "Psionic Ghost"
-				}
+				"Psionic Ghost"
 			],
 			"hand1": [
-				{
-					"card": "01056"
-				}
+				"01056"
 			]
 		}
 	}

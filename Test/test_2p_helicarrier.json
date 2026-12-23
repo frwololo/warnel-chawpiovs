@@ -16,60 +16,36 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"hand1": [
-				{
-					"card": "Daredevil"
-				},
-				{
-					"card": "Strength"
-				}
+				"Daredevil",
+				"Strength"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Helicarrier"
-				}
+				"Helicarrier"
 			],			
 			"deck2": [
-				{
-					"card": "Hawkeye - Clint Barton"
-				}
+				"Hawkeye - Clint Barton"
 			],
 			"identity2": [
-				{
-					"card": "Carol Danvers",
-				}
+				"Carol Danvers"
 			],
 			"upgrade_support2": [
-				{
-					"card": "Helicarrier"
-				}
+				"Helicarrier"
 			],				
 			"hand2": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Nick Fury"
-				}
+				"Mockingbird",
+				"Nick Fury"
 			]
 		}
 	},
@@ -99,60 +75,36 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"hand1": [
-				{
-					"card": "Daredevil"
-				},
-				{
-					"card": "Strength"
-				}
+				"Daredevil",
+				"Strength"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Helicarrier"
-				}
+				"Helicarrier"
 			],			
 			"deck2": [
-				{
-					"card": "Hawkeye - Clint Barton"
-				}
+				"Hawkeye - Clint Barton"
 			],
 			"identity2": [
-				{
-					"card": "Carol Danvers",
-				}
+				"Carol Danvers"
 			],
 			"upgrade_support2": [
-				{
-					"card": "Helicarrier"
-				}
+				"Helicarrier"
 			],				
 			"hand2": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Nick Fury"
-				}
+				"Mockingbird",
+				"Nick Fury"
 			]
 		}
 	}

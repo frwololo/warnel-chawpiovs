@@ -15,43 +15,25 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Black Widow - 1 #50064"
-				}
+				"Black Widow - 1 #50064"
 			],
 			"schemes": [
-				{
-					"card": "The Widow's Web - 1B #50067b"
-				}
+				"The Widow's Web - 1B #50067b"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Grappling Hook #50069"
-				}
+				"Advance",
+				"Hydra Regular",
+				"Hydra Mercenary",
+				"Grappling Hook #50069"
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"identity1": [
-				{
-					"card": "Maria Hill"
-				}
+				"Maria Hill"
 			],
 			"allies1": [
-				{
-					"card": "Grant Ward"
-				}
+				"Grant Ward"
 			],
 			"upgrade_support1": [
 				{
@@ -68,18 +50,10 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "The douglass"
-				},
-				{
-					"card": "Organizational Support"
-				},
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Super Spies"
-				}
+				"The douglass",
+				"Organizational Support",
+				"Strength",
+				"Super Spies"
 			]
 		}
 	},
@@ -117,33 +91,19 @@
 				}
 			],
 			"schemes": [
-				{
-					"card": "The Widow's Web - 1B #50067b"
-				}
+				"The Widow's Web - 1B #50067b"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Grappling Hook #50069"
-				}
+				"Advance",
+				"Hydra Regular",
+				"Hydra Mercenary",
+				"Grappling Hook #50069"
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"identity1": [
-				{
-					"card": "Maria Hill"
-				}
+				"Maria Hill"
 			],
 			"allies1": [
 				{
@@ -168,18 +128,10 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "The douglass"
-				},
-				{
-					"card": "Organizational Support"
-				},
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Super Spies"
-				}
+				"The douglass",
+				"Organizational Support",
+				"Strength",
+				"Super Spies"
 			]
 		}
 	}

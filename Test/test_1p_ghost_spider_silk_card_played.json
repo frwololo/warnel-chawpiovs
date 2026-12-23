@@ -11,31 +11,17 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Assault"
-				},
-				{
-					"card": "Caught Off guard"
-				},
-				{
-					"card": "Advance"
-				}
+				"Hydra Soldier",
+				"Hydra Mercenary",
+				"Assault",
+				"Caught Off guard",
+				"Advance"
 			],
 			"villain": [
-				{
-					"card": "Sandman - 1"
-				}
+				"Sandman - 1"
 			],
 			"schemes": [
-				{
-					"card": "Hapless Pedestrians"
-				}
+				"Hapless Pedestrians"
 			],
 			"villain_misc": [
 				{
@@ -46,9 +32,7 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"identity1": [
 				{
@@ -59,12 +43,8 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Silk - Cindy Moon"
-				}
+				"Strength",
+				"Silk - Cindy Moon"
 			]
 		}
 	},
@@ -93,33 +73,19 @@
 		],
 		"board": {
 			"discard_villain": [
-				{
-					"card": "Caught Off guard"
-				}
+				"Caught Off guard"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},			
-				{
-					"card": "Hydra Mercenary"
-				},			
-				{
-					"card": "Assault"
-				},				
-				{
-					"card": "Hydra Soldier"
-				},
+				"Advance",			
+				"Hydra Mercenary",			
+				"Assault",				
+				"Hydra Soldier",
 			],
 			"villain": [
-				{
-					"card": "Sandman - 1"
-				}
+				"Sandman - 1"
 			],
 			"schemes": [
-				{
-					"card": "Hapless Pedestrians"
-				}
+				"Hapless Pedestrians"
 			],
 			"villain_misc": [
 				{
@@ -130,9 +96,7 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"identity1": [
 				{
@@ -143,14 +107,10 @@
 				}
 			],
 			"discard1": [
-				{
-					"card": "Strength"
-				}
+				"Strength"
 			],
 			"allies1": [
-				{
-					"card": "Silk - Cindy Moon"
-				}
+				"Silk - Cindy Moon"
 			]
 		}
 	}

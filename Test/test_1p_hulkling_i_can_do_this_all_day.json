@@ -14,20 +14,12 @@
 		],
 		"board": {
 			"discard_villain": [
-				{
-					"card": "Caught Off Guard #01188"
-				}
+				"Caught Off Guard #01188"
 			],
 			"deck_villain": [
-				{
-					"card": "S.H.I.E.L.D. Soldier #56109"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Assault #01187"
-				}
+				"S.H.I.E.L.D. Soldier #56109",
+				"Hydra Mercenary",
+				"Assault #01187"
 			],
 			"villain": [
 				{
@@ -228,17 +220,11 @@
 		],
 		"board": {
 			"discard_villain": [
-				{
-					"card": "Caught Off Guard #01188"
-				},
-				{
-					"card": "Assault #01187"
-				}
+				"Caught Off Guard #01188",
+				"Assault #01187"
 			],
 			"deck_villain": [
-				{
-					"card": "S.H.I.E.L.D. Soldier #56109"
-				}
+				"S.H.I.E.L.D. Soldier #56109"
 			],
 			"villain": [
 				{
@@ -281,9 +267,7 @@
 				}
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary"
 			],
 			"identity1": [
 				{

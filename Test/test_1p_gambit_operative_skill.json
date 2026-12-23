@@ -15,17 +15,11 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Stryfe - 1"
-				}
+				"Stryfe - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Advance",
+				"Hydra Mercenary"
 			],
 			"schemes": [
 				{
@@ -36,9 +30,7 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
 				{
@@ -49,9 +41,7 @@
 				}
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Regular"
-				}
+				"Hydra Regular"
 			],
 			"upgrade_support1": [
 				{
@@ -62,12 +52,8 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Creole charmer"
-				},
-				{
-					"card": "Strength"
-				}
+				"Creole charmer",
+				"Strength"
 			]
 		}
 	},
@@ -96,17 +82,11 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Stryfe - 1"
-				}
+				"Stryfe - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Advance",
+				"Hydra Mercenary"
 			],
 			"schemes": [
 				{
@@ -117,9 +97,7 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
 				{
@@ -130,9 +108,7 @@
 				}
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Regular"
-				}
+				"Hydra Regular"
 			],
 			"upgrade_support1": [
 				{
@@ -143,12 +119,8 @@
 				}
 			],
 			"discard1": [
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Creole charmer"
-				}
+				"Strength",
+				"Creole charmer"
 			]
 		}
 	}

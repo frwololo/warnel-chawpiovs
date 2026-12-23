@@ -17,18 +17,10 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Symbiotic Thrall"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Common Criminal"
-				},
-				{
-					"card": "Advance"
-				}
+				"Symbiotic Thrall",
+				"Hydra Mercenary",
+				"Common Criminal",
+				"Advance"
 			],
 			"schemes": [
 				{
@@ -51,20 +43,12 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Web-Shot"
-				},
-				{
-					"card": "Jefferson Davis"
-				},
-				{
-					"card": "Ganke Lee"
-				}
+				"Web-Shot",
+				"Jefferson Davis",
+				"Ganke Lee"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man #27030a"
-				}
+				"Spider-Man #27030a"
 			],
 			"others": [
 				{
@@ -105,23 +89,13 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Symbiotic Thrall"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Common Criminal"
-				},
-				{
-					"card": "Advance"
-				}
+				"Symbiotic Thrall",
+				"Hydra Mercenary",
+				"Common Criminal",
+				"Advance"
 			],
 			"discard_villain": [
-				{
-					"card": "Webbed Up",
-				}
+				"Webbed Up"
 			],
 			"schemes": [
 				{
@@ -144,15 +118,9 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Web-Shot"
-				},
-				{
-					"card": "Jefferson Davis"
-				},
-				{
-					"card": "Ganke Lee"
-				}
+				"Web-Shot",
+				"Jefferson Davis",
+				"Ganke Lee"
 			],
 			"identity1": [
 				{

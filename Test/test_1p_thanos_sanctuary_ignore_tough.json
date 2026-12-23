@@ -11,9 +11,7 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				}
+				"Hydra Soldier"
 			],
 			"villain": [
 				{
@@ -22,23 +20,17 @@
 				}
 			],
 			"schemes": [
-				{
-					"card": "The Infinity Stones"
-				},	
+				"The Infinity Stones",	
 				{
 					"card": "Sanctuary",
 					"tokens": {"threat" : 1}
 				},				
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"villain_misc": [
-				{
-					"card": "Soul Stone"
-				}
+				"Soul Stone"
 			
 			],
 			"identity1": [
@@ -49,12 +41,8 @@
 			],
 
 			"hand1": [
-				{
-					"card": "Cosmic Ward"
-				},
-				{
-					"card": "Karmic Blast"
-				}
+				"Cosmic Ward",
+				"Karmic Blast"
 			],
 		}
 	},
@@ -91,14 +79,10 @@
 		],
 		"board": {
 			"victory_display": [
-				{
-					"card": "Sanctuary",
-				},	
+				"Sanctuary",	
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				}
+				"Hydra Soldier"
 			],
 			"villain": [
 				{
@@ -107,19 +91,13 @@
 				}
 			],
 			"schemes": [
-				{
-					"card": "The Infinity Stones"
-				},				
+				"The Infinity Stones",				
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"villain_misc": [
-				{
-					"card": "Soul Stone"
-				}
+				"Soul Stone"
 			
 			],
 			"identity1": [
@@ -129,14 +107,10 @@
 				}
 			],
 			"discard1": [
-				{
-					"card": "Karmic Blast"
-				}			
+				"Karmic Blast"			
 			],
 			"hand1": [
-				{
-					"card": "Cosmic Ward"
-				}
+				"Cosmic Ward"
 			],
 		}
 	}

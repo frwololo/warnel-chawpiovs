@@ -13,23 +13,13 @@
 		"board": {
 			"discard_villain": [],
 			"deck_villain": [
-				{
-					"card": "Advance #01186"
-				},
-				{
-					"card": "Eviction Notice #01165"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Self-Isolation"
-				}
+				"Advance #01186",
+				"Eviction Notice #01165",
+				"Hydra Mercenary",
+				"Self-Isolation"
 			],
 			"villain": [
-				{
-					"card": "Baron Zemo - A1 #50165a"
-				}
+				"Baron Zemo - A1 #50165a"
 			],
 			"schemes": [
 				{
@@ -70,76 +60,36 @@
 			],
 			"victory_display": [],
 			"set_aside": [
-				{
-					"card": "Baron Zemo - A2 #50165b"
-				},
-				{
-					"card": "The Accusation - 2A #50168a"
-				},
-				{
-					"card": "The Accusation - 2B #50168b"
-				},
-				{
-					"card": "Fighting Zemo - 3A #50169a"
-				},
-				{
-					"card": "Fighting Zemo - 3B #50169b"
-				},
-				{
-					"card": "Medical Officer's Aid #50181b"
-				},
-				{
-					"card": "Surveillance Officer's Aid #50182b"
-				},
-				{
-					"card": "Tactical Officer's Aid #50183b"
-				}
+				"Baron Zemo - A2 #50165b",
+				"The Accusation - 2A #50168a",
+				"The Accusation - 2B #50168b",
+				"Fighting Zemo - 3A #50169a",
+				"Fighting Zemo - 3B #50169b",
+				"Medical Officer's Aid #50181b",
+				"Surveillance Officer's Aid #50182b",
+				"Tactical Officer's Aid #50183b"
 			],
 			"removed_from_game": [
-				{
-					"card": "Zemo's Manipulations - 1A #50167a"
-				}
+				"Zemo's Manipulations - 1A #50167a"
 			],
 			"tmp_pile1": [
-				{
-					"card": "Ideology #50190"
-				},
-				{
-					"card": "Medical Records #50185"
-				},
-				{
-					"card": "Authority #50193"
-				}
+				"Ideology #50190",
+				"Medical Records #50185",
+				"Authority #50193"
 			],
 			"tmp_pile2": [
-				{
-					"card": "Travel #50192"
-				},
-				{
-					"card": "Wiretap #50186"
-				},
-				{
-					"card": "Blackmail #50189"
-				},
-				{
-					"card": "Money #50188"
-				},
-				{
-					"card": "Security Clearance #50191"
-				},
-				{
-					"card": "Security Scanner #50187"
-				}
+				"Travel #50192",
+				"Wiretap #50186",
+				"Blackmail #50189",
+				"Money #50188",
+				"Security Clearance #50191",
+				"Security Scanner #50187"
 			],
 			"deck1": [
-				{
-					"card": "Jessica Jones #01059"
-				}
+				"Jessica Jones #01059"
 			],
 			"allies1": [
-				{
-					"card": "Honey Badger"
-				}
+				"Honey Badger"
 			],
 			"identity1": [
 				{
@@ -150,12 +100,8 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Interrogation Room #01063"
-				},
-				{
-					"card": "Energy"
-				}
+				"Interrogation Room #01063",
+				"Energy"
 			]
 		}
 	},
@@ -194,20 +140,12 @@
 		"board": {
 			"discard_villain": [],
 			"deck_villain": [
-				{
-					"card": "Advance #01186"
-				},
-				{
-					"card": "Eviction Notice #01165"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Advance #01186",
+				"Eviction Notice #01165",
+				"Hydra Mercenary"
 			],
 			"villain": [
-				{
-					"card": "Baron Zemo - A1 #50165a"
-				}
+				"Baron Zemo - A1 #50165a"
 			],
 			"schemes": [
 				{
@@ -248,71 +186,33 @@
 			],
 			"victory_display": [],
 			"set_aside": [
-				{
-					"card": "Baron Zemo - A2 #50165b"
-				},
-				{
-					"card": "The Accusation - 2A #50168a"
-				},
-				{
-					"card": "The Accusation - 2B #50168b"
-				},
-				{
-					"card": "Fighting Zemo - 3A #50169a"
-				},
-				{
-					"card": "Fighting Zemo - 3B #50169b"
-				},
-				{
-					"card": "Medical Officer's Aid #50181b"
-				},
-				{
-					"card": "Surveillance Officer's Aid #50182b"
-				},
-				{
-					"card": "Tactical Officer's Aid #50183b"
-				}
+				"Baron Zemo - A2 #50165b",
+				"The Accusation - 2A #50168a",
+				"The Accusation - 2B #50168b",
+				"Fighting Zemo - 3A #50169a",
+				"Fighting Zemo - 3B #50169b",
+				"Medical Officer's Aid #50181b",
+				"Surveillance Officer's Aid #50182b",
+				"Tactical Officer's Aid #50183b"
 			],
 			"removed_from_game": [
-				{
-					"card": "Zemo's Manipulations - 1A #50167a"
-				}
+				"Zemo's Manipulations - 1A #50167a"
 			],
 			"tmp_pile1": [
-				{
-					"card": "Ideology #50190"
-				},
-				{
-					"card": "Medical Records #50185"
-				},
-				{
-					"card": "Authority #50193"
-				}
+				"Ideology #50190",
+				"Medical Records #50185",
+				"Authority #50193"
 			],
 			"tmp_pile2": [
-				{
-					"card": "Travel #50192"
-				},
-				{
-					"card": "Wiretap #50186"
-				},
-				{
-					"card": "Blackmail #50189"
-				},
-				{
-					"card": "Money #50188"
-				},
-				{
-					"card": "Security Clearance #50191"
-				},
-				{
-					"card": "Security Scanner #50187"
-				}
+				"Travel #50192",
+				"Wiretap #50186",
+				"Blackmail #50189",
+				"Money #50188",
+				"Security Clearance #50191",
+				"Security Scanner #50187"
 			],
 			"deck1": [
-				{
-					"card": "Jessica Jones #01059"
-				}
+				"Jessica Jones #01059"
 			],
 			"others": [
 				{
@@ -334,12 +234,8 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Interrogation Room #01063"
-				},
-				{
-					"card": "Energy"
-				}
+				"Interrogation Room #01063",
+				"Energy"
 			]
 		}
 	}

@@ -14,29 +14,19 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				}
+				"Hydra Soldier"
 			],
 			"villain": [
-				{
-					"card": "Thanos - 1"
-				}
+				"Thanos - 1"
 			],
 			"schemes": [
-				{
-					"card": "The Infinity Stones"
-				}
+				"The Infinity Stones"
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"encounters_facedown1": [
-				{
-					"card": "Sanctuary"
-				}
+				"Sanctuary"
 			
 			],
 			"identity1": [
@@ -46,9 +36,7 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Strength"
-				}
+				"Strength"
 			]
 		}
 	},
@@ -83,40 +71,28 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				}
+				"Hydra Soldier"
 			],		
 			"villain": [
-				{
-					"card": "Thanos - 1"
-				}
+				"Thanos - 1"
 			],
 			"schemes": [
-				{
-					"card": "The Infinity Stones"
-				},
+				"The Infinity Stones",
 				{
 					"card": "Sanctuary",
 					"tokens": {"threat": 4}
 				}				
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"encounters_facedown1": [			
 			],
 			"identity1": [
-				{
-					"card": "She-Hulk"
-				}
+				"She-Hulk"
 			],
 			"hand1": [
-				{
-					"card": "Strength"
-				}
+				"Strength"
 			]
 		}
 	}

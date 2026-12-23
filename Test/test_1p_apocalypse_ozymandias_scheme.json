@@ -18,15 +18,9 @@
 		"board": {
 			"discard_villain": [],
 			"deck_villain": [
-				{
-					"card": "Advance #01186"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Plugged In #45154"
-				}
+				"Advance #01186",
+				"Hydra Mercenary",
+				"Plugged In #45154"
 			],
 			"villain": [
 				{
@@ -37,9 +31,7 @@
 				}
 			],
 			"schemes": [
-				{
-					"card": "En Sabah Nur's Pyramid - 1B #45147b"
-				},
+				"En Sabah Nur's Pyramid - 1B #45147b",
 				{
 					"card": "Ancient Ritual #45163",
 					"tokens": {
@@ -48,35 +40,21 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Captain Britain - Brian Braddock #41012"
-				},
-				{
-					"card": "Psionic Redirect"
-				}
+				"Captain Britain - Brian Braddock #41012",
+				"Psionic Redirect"
 			],
 			"identity1": [
-				{
-					"card": "Betsy Braddock"
-				}
+				"Betsy Braddock"
 			],
 			"enemies1": [
-				{
-					"card": "Ozymandias"
-				}
+				"Ozymandias"
 			],
 			"allies1": [
-				{
-					"card": "Cypher - Doug Ramsey"
-				}
+				"Cypher - Doug Ramsey"
 			],
 			"upgrade_support1": [
-				{
-					"card": "psi-knife"
-				},
-				{
-					"card": "psi-katana"
-				}
+				"psi-knife",
+				"psi-katana"
 			]
 		}
 	},
@@ -98,24 +76,16 @@
 		],
 		"board": {
 			"discard_villain": [
-				{
-					"card": "Plugged In #45154"
-				}
+				"Plugged In #45154"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance #01186"
-				}
+				"Advance #01186"
 			],
 			"villain": [
-				{
-					"card": "Apocalypse - 1 #45184a",
-				}
+				"Apocalypse - 1 #45184a"
 			],
 			"schemes": [
-				{
-					"card": "En Sabah Nur's Pyramid - 1B #45147b"
-				},
+				"En Sabah Nur's Pyramid - 1B #45147b",
 				{
 					"card": "Ancient Ritual #45163",
 					"tokens": {
@@ -124,38 +94,22 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Captain Britain - Brian Braddock #41012"
-				},
-				{
-					"card": "Psionic Redirect"
-				}
+				"Captain Britain - Brian Braddock #41012",
+				"Psionic Redirect"
 			],
 			"identity1": [
-				{
-					"card": "Betsy Braddock"
-				}
+				"Betsy Braddock"
 			],
 			"enemies1": [
-				{
-					"card": "Ozymandias"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Ozymandias",
+				"Hydra Mercenary"
 			],
 			"allies1": [
-				{
-					"card": "Cypher - Doug Ramsey"
-				}
+				"Cypher - Doug Ramsey"
 			],
 			"upgrade_support1": [
-				{
-					"card": "psi-knife"
-				},
-				{
-					"card": "psi-katana"
-				}
+				"psi-knife",
+				"psi-katana"
 			]
 		}
 	}

@@ -19,24 +19,12 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary #01101"
-				},
-				{
-					"card": "Mystique"
-				},
-				{
-					"card": "Medical Emergency"
-				},				
-				{
-					"card": "Unrelenting Savage"
-				},
-				{
-					"card": "Advance"
-				},
+				"Hydra Soldier",
+				"Hydra Mercenary #01101",
+				"Mystique",
+				"Medical Emergency",				
+				"Unrelenting Savage",
+				"Advance",
 
 			],
 			"schemes": [
@@ -48,32 +36,16 @@
 				}
 			],
 			"villain_misc": [
-				{
-					"card": "protect the Senator"
-				}
+				"protect the Senator"
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Combat Training"
-				},
-				{
-					"card": "Shapeshifter Surprise"
-				},
-				{
-					"card": "For Justice!"
-				},
-				{
-					"card": "Genius"
-				}
+				"Mockingbird",
+				"Energy",
+				"Strength",
+				"Combat Training",
+				"Shapeshifter Surprise",
+				"For Justice!",
+				"Genius"
 			],
 			"identity1": [
 				{
@@ -86,9 +58,7 @@
 			"upgrade_support1": [],
 			"enemies1": [],
 			"allies1": [
-				{
-					"card": "Robert Kelly"
-				}
+				"Robert Kelly"
 			],
 			"hand1": []
 		}
@@ -138,21 +108,13 @@
 				}
 			],
 			"discard_villain": [
-				{
-					"card": "Advance"
-				},			
-							{
-					"card": "Unrelenting Savage"
-				},
+				"Advance",			
+							"Unrelenting Savage",
 
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary #01101"
-				},
+				"Hydra Soldier",
+				"Hydra Mercenary #01101",
 
 
 			],
@@ -163,20 +125,14 @@
 						"threat": 3
 					}
 				},
-				{
-					"card": "Medical Emergency"
-				},				
+				"Medical Emergency",				
 				
 			],
 			"villain_misc": [
-				{
-					"card": "protect the Senator"
-				}
+				"protect the Senator"
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				},
+				"Mockingbird",
 			],
 			"identity1": [
 				{
@@ -200,33 +156,19 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Genius"
-				},	
-				{
-					"card": "For Justice!"
-				},	
-				{
-					"card": "Shapeshifter Surprise"
-				},		
-				{
-					"card": "Combat Training"
-				},
-				{
-					"card": "Strength"
-				},
+				"Genius",	
+				"For Justice!",	
+				"Shapeshifter Surprise",		
+				"Combat Training",
+				"Strength",
 				
-				{
-					"card": "Energy"
-				},
+				"Energy",
 
 
 
 			],
 			"enemies1": [
-				{
-					"card": "Mystique"
-				},			
+				"Mystique",			
 			],			
 		}
 	}

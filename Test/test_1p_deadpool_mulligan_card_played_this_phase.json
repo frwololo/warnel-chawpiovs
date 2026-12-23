@@ -18,64 +18,32 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary",
+				"Hydra Mercenary"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"identity1": [
-				{
-					"card": "Deadpool #44001a"
-				}
+				"Deadpool #44001a"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				}
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy"
 			],
 			"hand1": [
-				{
-					"card": "It Ain't Over..."
-				},
-				{
-					"card": "Mulligan"
-				},
-				{
-					"card": "This Card is Fire"
-				},
-				{
-					"card": "Armed To the Teeth"
-				},
-				{
-					"card": "Genius"
-				}
+				"It Ain't Over...",
+				"Mulligan",
+				"This Card is Fire",
+				"Armed To the Teeth",
+				"Genius"
 			]
 		}
 	},
@@ -106,63 +74,33 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary",
+				"Hydra Mercenary"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"identity1": [
-				{
-					"card": "Deadpool #44001a"
-				}
+				"Deadpool #44001a"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				}
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy"
 			],
 			"hand1": [
-				{
-					"card": "Mulligan"
-				},
-				{
-					"card": "Armed To the Teeth"
-				},
-				{
-					"card": "Genius"
-				}
+				"Mulligan",
+				"Armed To the Teeth",
+				"Genius"
 			],
 			"discard1": [
-				{
-					"card": "This Card is Fire"
-				}
+				"This Card is Fire"
 			],
 			"others": [
 				{

@@ -11,58 +11,34 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 2"
-				}
+				"Rhino - 2"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Mother's Orders"
-				}
+				"Hydra Regular",
+				"Hydra Mercenary",
+				"Mother's Orders"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Strength"
-				}
+				"Energy",
+				"Strength"
 			],
 			"set_aside": [
-				{
-					"card": "Wasp #13001c"
-				}
+				"Wasp #13001c"
 			],
 			"identity1": [
-				{
-					"card": "Wasp #13001a"
-				}
+				"Wasp #13001a"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Combat Training"
-				}
+				"Combat Training"
 			],
 			"enemies1": [],
 			"allies1": [],
 			"hand1": [
-				{
-					"card": "Pym particles"
-				},
-				{
-					"card": "Rapid Growth #13005"
-				}
+				"Pym particles",
+				"Rapid Growth #13005"
 			]
 		}
 	},
@@ -95,24 +71,16 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 2"
-				}
+				"Rhino - 2"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Regular"
-				}
+				"Hydra Regular"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
 				{
@@ -123,28 +91,18 @@
 				}
 			],
 			"upgrade_support1": [
-				{
-					"card": "Combat Training"
-				}
+				"Combat Training"
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary"
 			],
 			"allies1": [],
 			"discard1": [
-				{
-					"card": "pym particles"
-				},
-				{
-					"card": "Rapid Growth #13005"
-				}
+				"pym particles",
+				"Rapid Growth #13005"
 			],
 			"hand1": [
-				{
-					"card": "Strength"
-				}
+				"Strength"
 			]
 		}
 	}

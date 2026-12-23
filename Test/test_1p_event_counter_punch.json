@@ -11,40 +11,24 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},	
-				{
-					"card": "Hydra Mercenary"
-				},					
+				"Hydra Mercenary",
+				"Hydra Mercenary",	
+				"Hydra Mercenary",					
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"identity1": [
-				{
-					"card": "Black Panther #01040a"
-				}
+				"Black Panther #01040a"
 			],
 			"hand1": [
-				{
-					"card": "Counter-Punch"
-				}
+				"Counter-Punch"
 			]
 		}
 	},
@@ -80,24 +64,16 @@
 				}
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"identity1": [
-				{
-					"card": "Black Panther #01040a"
-				}
+				"Black Panther #01040a"
 			],
 			"discard1": [
-				{
-					"card": "Counter-Punch"
-				}
+				"Counter-Punch"
 			]
 		}
 	}

@@ -16,25 +16,15 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "The Wastes of Niffleheim"
-				}
+				"Hydra Soldier",
+				"Hydra Mercenary",
+				"The Wastes of Niffleheim"
 			],
 			"set_aside": [
-				{
-					"card": "Nidhogg"
-				}
+				"Nidhogg"
 			],
 			"villain": [
-				{
-					"card": "Hela - A1"
-				}
+				"Hela - A1"
 			],
 			"others": [
 				{
@@ -44,9 +34,7 @@
 				}
 			],
 			"schemes": [
-				{
-					"card": "Odin's Torment"
-				},
+				"Odin's Torment",
 				{
 					"card": "Gjallerbru",
 					"tokens": {
@@ -55,30 +43,18 @@
 				}
 			],
 			"victory_display": [
-				{
-					"card": "Garm"
-				},
-				{
-					"card": "Gnipahellir"
-				},
-				{
-					"card": "Skurge"
-				}
+				"Garm",
+				"Gnipahellir",
+				"Skurge"
 			],
 			"identity1": [
-				{
-					"card": "Iron Man"
-				}
+				"Iron Man"
 			],
 			"allies1": [
-				{
-					"card": "War Machine - James Rhodes"
-				}
+				"War Machine - James Rhodes"
 			],
 			"deck2": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"identity2": [
 				{
@@ -87,12 +63,8 @@
 				}
 			],
 			"hand2": [
-				{
-					"card": "Karmic Blast"
-				},
-				{
-					"card": "Get Behind Me!"
-				}
+				"Karmic Blast",
+				"Get Behind Me!"
 			]
 		}
 	},
@@ -136,24 +108,16 @@
 		],
 		"board": {
 			"discard_villain": [
-				{
-					"card": "The Wastes of Niffleheim"
-				}
+				"The Wastes of Niffleheim"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				}
+				"Hydra Soldier"
 			],
 			"set_aside": [
-				{
-					"card": "Nidhogg"
-				}
+				"Nidhogg"
 			],
 			"villain": [
-				{
-					"card": "Hela - A1"
-				}
+				"Hela - A1"
 			],
 			"others": [
 				{
@@ -163,9 +127,7 @@
 				}
 			],
 			"schemes": [
-				{
-					"card": "Odin's Torment"
-				},
+				"Odin's Torment",
 				{
 					"card": "Gjallerbru",
 					"tokens": {
@@ -174,15 +136,9 @@
 				}
 			],
 			"victory_display": [
-				{
-					"card": "Garm"
-				},
-				{
-					"card": "Gnipahellir"
-				},
-				{
-					"card": "Skurge"
-				}
+				"Garm",
+				"Gnipahellir",
+				"Skurge"
 			],
 			"identity1": [
 				{
@@ -193,19 +149,13 @@
 				}
 			],
 			"allies1": [
-				{
-					"card": "War Machine - James Rhodes"
-				}
+				"War Machine - James Rhodes"
 			],
 			"deck2": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"enemies2": [
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary"
 			],
 			"identity2": [
 				{
@@ -214,12 +164,8 @@
 				}
 			],
 			"hand2": [
-				{
-					"card": "Karmic Blast"
-				},
-				{
-					"card": "Get Behind Me!"
-				}
+				"Karmic Blast",
+				"Get Behind Me!"
 			]
 		}
 	}

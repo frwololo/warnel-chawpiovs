@@ -11,28 +11,16 @@
 		],
 		"board": {
 			"set_aside": [
-				{
-					"card": "Iron Man"
-				}
+				"Iron Man"
 			],		
 			"deck_villain": [
-				{
-					"card": "Shocker"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Assault"
-				},
-				{
-					"card": "Advance"
-				}
+				"Shocker",
+				"Hydra Mercenary",
+				"Assault",
+				"Advance"
 			],
 			"villain": [
-				{
-					"card": "01113"
-				}
+				"01113"
 			],
 			"schemes": [
 				{
@@ -43,31 +31,17 @@
 				},
 			],
 			"deck1": [
-				{
-					"card": "Relentless Assault"
-				},
-				{
-					"card": "Chase Them Down"
-				},
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "The Power of Aggression"
-				}
+				"Relentless Assault",
+				"Chase Them Down",
+				"Mockingbird",
+				"The Power of Aggression"
 			],
 			"identity1": [
-				{
-					"card": "Tony Stark"
-				}
+				"Tony Stark"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Rocket Boots"
-				},
-				{
-					"card": "Powered Gauntlets"
-				}
+				"Rocket Boots",
+				"Powered Gauntlets"
 			]
 		}
 	},
@@ -105,23 +79,15 @@
 		],
 		"board": {
 			"discard_villain": [
-				{
-					"card": "Advance"
-				},			
-				{
-					"card": "Assault"
-				},
+				"Advance",			
+				"Assault",
 
 			],
 			"deck_villain": [
-				{
-					"card": "Shocker"
-				}
+				"Shocker"
 			],
 			"villain": [
-				{
-					"card": "01113"
-				}
+				"01113"
 			],
 			"schemes": [
 				{
@@ -132,38 +98,22 @@
 				},
 			],
 			"deck1": [
-				{
-					"card": "Relentless Assault"
-				}
+				"Relentless Assault"
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary"
 			],
 			"identity1": [
-				{
-					"card": "Iron Man"
-				}
+				"Iron Man"
 			],
 			"hand1": [
-				{
-					"card": "The Power of Aggression"
-				},		
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Chase Them Down"
-				},
+				"The Power of Aggression",		
+				"Mockingbird",
+				"Chase Them Down",
 			],
 			"upgrade_support1": [
-				{
-					"card": "Rocket Boots"
-				},
-				{
-					"card": "Powered Gauntlets"
-				}
+				"Rocket Boots",
+				"Powered Gauntlets"
 			]
 		}
 	}

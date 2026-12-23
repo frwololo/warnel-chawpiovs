@@ -11,23 +11,13 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Shocker"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Stampede"
-				},
-				{
-					"card": "Burning Hunger"
-				}
+				"Shocker",
+				"Hydra Mercenary",
+				"Stampede",
+				"Burning Hunger"
 			],
 			"villain": [
-				{
-					"card": "01113"
-				}
+				"01113"
 			],
 			"set_aside": [],
 			"schemes": [
@@ -37,39 +27,23 @@
 						"threat": 3
 					}
 				},
-				{
-					"card": "Consume the World"
-				}
+				"Consume the World"
 			],
 			"deck1": [
-				{
-					"card": "Relentless Assault"
-				},
-				{
-					"card": "Chase Them Down"
-				},
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "The Power of Aggression"
-				}
+				"Relentless Assault",
+				"Chase Them Down",
+				"Mockingbird",
+				"The Power of Aggression"
 			],
 			"enemies1": [],
 			"upgrade_support1": [
-				{
-					"card": "Phoenix Force #34002b"
-				}
+				"Phoenix Force #34002b"
 			],
 			"identity1": [
-				{
-					"card": "Phoenix"
-				}
+				"Phoenix"
 			],
 			"allies1": [
-				{
-					"card": "Marvel Girl"
-				}
+				"Marvel Girl"
 			]
 		}
 	},
@@ -94,22 +68,14 @@
 		],
 		"board": {
 			"discard_villain": [
-				{
-					"card": "Burning Hunger"
-				},
-				{
-					"card": "Stampede"
-				}
+				"Burning Hunger",
+				"Stampede"
 			],
 			"deck_villain": [
-				{
-					"card": "Shocker"
-				}
+				"Shocker"
 			],
 			"villain": [
-				{
-					"card": "01113"
-				}
+				"01113"
 			],
 			"set_aside": [],
 			"schemes": [
@@ -119,33 +85,19 @@
 						"threat": 3
 					}
 				},
-				{
-					"card": "Consume the World"
-				}
+				"Consume the World"
 			],
 			"deck1": [
-				{
-					"card": "Relentless Assault"
-				},
-				{
-					"card": "Chase Them Down"
-				},
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "The Power of Aggression"
-				}
+				"Relentless Assault",
+				"Chase Them Down",
+				"Mockingbird",
+				"The Power of Aggression"
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Phoenix Force #34002b"
-				}
+				"Phoenix Force #34002b"
 			],
 			"identity1": [
 				{
@@ -156,9 +108,7 @@
 				}
 			],
 			"allies1": [
-				{
-					"card": "Marvel Girl"
-				}
+				"Marvel Girl"
 			]
 		}
 	}

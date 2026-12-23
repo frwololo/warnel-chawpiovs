@@ -11,26 +11,14 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"deck_villain":[
-				{
-					"card": "Bomb Scare"
-				},
-				{
-					"card": "hydra mercenary"
-				},					
-				{
-					"card": "Crowd Control"
-				},					
-				{
-					"card": "advance"
-				},				
-				{
-					"card": "masterplan"
-				},
+				"Bomb Scare",
+				"hydra mercenary",					
+				"Crowd Control",					
+				"advance",				
+				"masterplan",
 			
 			],
 			"schemes": [
@@ -41,22 +29,14 @@
 		
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "01002"
-				}
+				"Mockingbird",
+				"01002"
 			]
 		}
 	},
@@ -77,52 +57,32 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"deck_villain": [
-				{
-					"card": "Bomb Scare"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}				
+				"Bomb Scare",
+				"Hydra Mercenary"				
 			],
 			"discard_villain":[
-				{
-					"card": "advance"
-				},			
-				{
-					"card": "masterplan"
-				},					
+				"advance",			
+				"masterplan",					
 			],			
 			"schemes": [
 				{
 					"card": "01097b",
 					"tokens": {"threat": 1}
 				},
-				{
-					"card": "Crowd Control",
-				}
+				"Crowd Control"
 			],		
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "01002"
-				}
+				"Mockingbird",
+				"01002"
 			]
 		}
 	}

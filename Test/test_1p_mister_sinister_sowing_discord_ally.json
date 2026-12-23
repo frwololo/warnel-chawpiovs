@@ -14,20 +14,12 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Mister Sinister - 1 #40136"
-				}
+				"Mister Sinister - 1 #40136"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Sowing Discord #40161"
-				}
+				"Hydra Mercenary",
+				"Hydra Mercenary",
+				"Sowing Discord #40161"
 			],
 			"schemes": [
 				{
@@ -38,17 +30,11 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				}
+				"Energy",
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Colossus"
-				}
+				"Colossus"
 			],
 			"enemies1": [],
 			"allies1": [
@@ -77,22 +63,14 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Mister Sinister - 1 #40136"
-				}
+				"Mister Sinister - 1 #40136"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary",
+				"Hydra Mercenary"
 			],
 			"identity1": [
-				{
-					"card": "Colossus"
-				}
+				"Colossus"
 			],
 			"enemies1": [],
 			"allies1": [

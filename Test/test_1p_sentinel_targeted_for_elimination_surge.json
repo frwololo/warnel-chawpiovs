@@ -15,20 +15,12 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Sentinel - 1"
-				}
+				"Sentinel - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Targeted for Elimination"
-				}
+				"Advance",
+				"Hydra Mercenary",
+				"Targeted for Elimination"
 			],
 			"schemes": [
 				{
@@ -39,14 +31,10 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"others": [
 				{
@@ -55,23 +43,15 @@
 				}
 			],
 			"upgrade_support1": [
-				{
-					"card": "Combat Training"
-				}
+				"Combat Training"
 			],
 			"enemies1": [
-				{
-					"card": "Sentinel Mark II #32101"
-				}
+				"Sentinel Mark II #32101"
 			],
 			"allies1": [],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Strength"
-				}
+				"Mockingbird",
+				"Strength"
 			]
 		}
 	},
@@ -92,19 +72,13 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Sentinel - 1"
-				}
+				"Sentinel - 1"
 			],
 			"discard_villain": [
-				{
-					"card": "Targeted for Elimination"
-				}
+				"Targeted for Elimination"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				}
+				"Advance"
 			],
 			"schemes": [
 				{
@@ -115,14 +89,10 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"others": [
 				{
@@ -131,26 +101,16 @@
 				}
 			],
 			"upgrade_support1": [
-				{
-					"card": "Combat Training"
-				}
+				"Combat Training"
 			],
 			"enemies1": [
-				{
-					"card": "Sentinel Mark II #32101"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Sentinel Mark II #32101",
+				"Hydra Mercenary"
 			],
 			"allies1": [],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Strength"
-				}
+				"Mockingbird",
+				"Strength"
 			]
 		}
 	}

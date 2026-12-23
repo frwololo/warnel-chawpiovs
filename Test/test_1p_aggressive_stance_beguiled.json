@@ -11,55 +11,33 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Beguiled"
-				}
+				"Hydra Soldier",
+				"Hydra Mercenary",
+				"Beguiled"
 			],
 			"discard_villain": [],
 			"villain": [
-				{
-					"card": "01134"
-				}
+				"01134"
 			],
 			"schemes": [
-				{
-					"card": "01137b"
-				}
+				"01137b"
 			],
 			"enemies1": [],
 			"identity1": [
-				{
-					"card": "She-Hulk"
-				}
+				"She-Hulk"
 			],
 			"deck1": [
-				{
-					"card": "One by One"
-				},
-				{
-					"card": "the Power of Aggression"
-				}
+				"One by One",
+				"the Power of Aggression"
 			],
 			"upgrade_support1": [
-				{
-					"card": "aggressive stance"
-				}
+				"aggressive stance"
 			],
 			"allies1": [
-				{
-					"card": "Mockingbird"
-				},
+				"Mockingbird",
 			],
 			"villain_misc": [
-				{
-					"card": "Ultron Drones"
-				}
+				"Ultron Drones"
 			]
 		}
 	},
@@ -87,60 +65,38 @@
 		
 		"board": {
 			"discard_villain": [
-							{
-					"card": "Beguiled"
-				}
+							"Beguiled"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
+				"Hydra Soldier",
+				"Hydra Mercenary",
 
 			],
 			"discard_villain": [],
 			"villain": [
-				{
-					"card": "01134"
-				}
+				"01134"
 			],
 			"schemes": [
-				{
-					"card": "01137b"
-				}
+				"01137b"
 			],
 			"enemies1": [],
 			"identity1": [
-				{
-					"card": "She-Hulk"
-				}
+				"She-Hulk"
 			],
 			"deck1": [
-				{
-					"card": "the Power of Aggression"
-				}
+				"the Power of Aggression"
 			],
 			"discard1": [
-				{
-					"card": "aggressive stance"
-				}
+				"aggressive stance"
 			],
 			"hand1": [
-				{
-					"card": "One by One"
-				},
+				"One by One",
 			],
 			"enemies1": [
-				{
-					"card": "Mockingbird"
-				},
+				"Mockingbird",
 			],
 			"villain_misc": [
-				{
-					"card": "Ultron Drones"
-				}
+				"Ultron Drones"
 			]
 		}
 	}

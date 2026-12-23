@@ -11,27 +11,17 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Earthquake #14028"
-				}
+				"Advance",
+				"Earthquake #14028"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
 				{
@@ -43,24 +33,14 @@
 			],
 			"upgrade_support1": [],
 			"enemies1": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Soldier",
+				"Hydra Mercenary"
 			],
 			"allies1": [],
 			"hand1": [
-				{
-					"card": "Accelerated Reflex"
-				},
-				{
-					"card": "Adrenaline Rush"
-				},
-				{
-					"card": "Speed Cyclone"
-				}
+				"Accelerated Reflex",
+				"Adrenaline Rush",
+				"Speed Cyclone"
 			]
 		}
 	},
@@ -104,22 +84,14 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Earthquake #14028"
-				}
+				"Advance",
+				"Earthquake #14028"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
 				{
@@ -146,15 +118,9 @@
 			],
 			"allies1": [],
 			"discard1": [
-				{
-					"card": "Accelerated Reflex"
-				},
-				{
-					"card": "Adrenaline Rush"
-				},
-				{
-					"card": "Speed Cyclone"
-				}
+				"Accelerated Reflex",
+				"Adrenaline Rush",
+				"Speed Cyclone"
 			]
 		}
 	}

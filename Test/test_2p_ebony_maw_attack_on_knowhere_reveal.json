@@ -16,55 +16,29 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Agent of Thanos"
-				},
-				{
-					"card": "Fireball"
-				},
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Pacification"
-				},				
-				{
-					"card": "Rubblestorm"
-				},
-				{
-					"card": "Attack on Knowhere"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Agent of Thanos",
+				"Fireball",
+				"Hydra Soldier",
+				"Advance",
+				"Pacification",				
+				"Rubblestorm",
+				"Attack on Knowhere",
+				"Hydra Mercenary"
 			],
 			"villain": [
-				{
-					"card": "Ebony Maw - 1"
-				}
+				"Ebony Maw - 1"
 			],
 			"identity1": [
-				{
-					"card": "Captain America"
-				}
+				"Captain America"
 			],
 			"deck1": [
-				{
-					"card": "the Power of Aggression"
-				}
+				"the Power of Aggression"
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"identity2": [
-				{
-					"card": "Iron Man"
-				}
+				"Iron Man"
 			]
 		}
 	},
@@ -92,53 +66,31 @@
 		"board": {
 			"discard_villain": [],
 			"deck_villain": [
-				{
-					"card": "Agent of Thanos"
-				},
-				{
-					"card": "Fireball"
-				},				
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Advance"
-				}
+				"Agent of Thanos",
+				"Fireball",				
+				"Hydra Soldier",
+				"Advance"
 			],
 			"schemes": [
-				{
-					"card": "Attack on Knowhere"
-				}
+				"Attack on Knowhere"
 			],
 			"villain": [
-				{
-					"card": "Ebony Maw - 1"
-				}
+				"Ebony Maw - 1"
 			],
 			"identity1": [
-				{
-					"card": "Captain America"
-				}
+				"Captain America"
 			],
 			"deck1": [
-				{
-					"card": "the Power of Aggression"
-				}
+				"the Power of Aggression"
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"identity2": [
-				{
-					"card": "Iron Man"
-				}
+				"Iron Man"
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Mercenary"
-				},
+				"Hydra Mercenary",
 				{
 					"card": "Rubblestorm",
 					"tokens": {

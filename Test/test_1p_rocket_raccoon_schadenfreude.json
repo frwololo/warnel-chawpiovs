@@ -11,20 +11,12 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Armored Guard"
-				}				
+				"Hydra Soldier",
+				"Hydra Mercenary",
+				"Armored Guard"				
 			],
 			"villain": [
-				{
-					"card": "Drang - 1"
-				}
+				"Drang - 1"
 			],
 			"schemes": [
 				{
@@ -39,17 +31,11 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "the Power of Aggression"
-				},
-				{
-					"card": "Mockingbird"
-				}					
+				"the Power of Aggression",
+				"Mockingbird"					
 			],
 			"enemies1": [
-				{
-					"card": "badoon assassin"
-				}
+				"badoon assassin"
 			],
 			"upgrade_support1": [
 				{
@@ -62,12 +48,8 @@
 				}				
 			],			
 			"hand1": [
-				{
-					"card": "Strength",
-				},
-				{
-					"card": "Schadenfreude",
-				}				
+				"Strength",
+				"Schadenfreude"				
 			],
 			"villain_misc": [
 				{
@@ -124,15 +106,9 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Armored Guard"
-				}				
+				"Hydra Soldier",
+				"Hydra Mercenary",
+				"Armored Guard"				
 			],
 			"villain": [
 				{
@@ -153,14 +129,10 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "the Power of Aggression"
-				},				
+				"the Power of Aggression",				
 			],
 			"discard_villain": [
-				{
-					"card": "badoon assassin"
-				}
+				"badoon assassin"
 			],
 			"upgrade_support1": [
 				{
@@ -173,17 +145,11 @@
 				}				
 			],	
 			"hand1": [
-							{
-					"card": "Mockingbird"
-				}	
+							"Mockingbird"	
 			],
 			"discard1": [
-				{
-					"card": "Strength",
-				},
-				{
-					"card": "Schadenfreude",
-				}				
+				"Strength",
+				"Schadenfreude"				
 			],
 			"villain_misc": [
 				{

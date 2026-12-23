@@ -11,31 +11,17 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Assault"
-				},
-				{
-					"card": "Caught Off guard"
-				},
-				{
-					"card": "Advance"
-				}
+				"Hydra Soldier",
+				"Hydra Mercenary",
+				"Assault",
+				"Caught Off guard",
+				"Advance"
 			],
 			"villain": [
-				{
-					"card": "Sandman - 1"
-				}
+				"Sandman - 1"
 			],
 			"schemes": [
-				{
-					"card": "Hapless Pedestrians"
-				}
+				"Hapless Pedestrians"
 			],
 			"villain_misc": [
 				{
@@ -46,9 +32,7 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"identity1": [
 				{
@@ -58,17 +42,11 @@
 				}
 			],
 			"upgrade_support1": [
-				{
-					"card": "George Stacy"
-				},			
+				"George Stacy",			
 			],
 			"hand1": [
-				{
-					"card": "Strength"
-				},	
-				{
-					"card": "What Doesn't Kill me"
-				},				
+				"Strength",	
+				"What Doesn't Kill me",				
 			]
 		}
 	},
@@ -105,21 +83,11 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Assault"
-				},
-				{
-					"card": "Caught Off guard"
-				},
-				{
-					"card": "Advance"
-				}
+				"Hydra Soldier",
+				"Hydra Mercenary",
+				"Assault",
+				"Caught Off guard",
+				"Advance"
 			],
 			"villain": [
 				{
@@ -128,9 +96,7 @@
 				}
 			],
 			"schemes": [
-				{
-					"card": "Hapless Pedestrians"
-				}
+				"Hapless Pedestrians"
 			],
 			"villain_misc": [
 				{
@@ -141,9 +107,7 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"identity1": [
 				{
@@ -152,17 +116,11 @@
 				}
 			],
 			"upgrade_support1": [
-				{
-					"card": "George Stacy"
-				},			
+				"George Stacy",			
 			],
 			"discard1": [
-				{
-					"card": "Strength"
-				},	
-				{
-					"card": "What Doesn't Kill me"
-				},				
+				"Strength",	
+				"What Doesn't Kill me",				
 			]
 		}
 	}

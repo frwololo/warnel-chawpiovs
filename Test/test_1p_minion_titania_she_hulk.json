@@ -11,15 +11,9 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Armored Guard"
-				}				
+				"Hydra Soldier",
+				"Hydra Mercenary",
+				"Armored Guard"				
 			],
 			"discard_villain": [],
 			"villain": [
@@ -29,37 +23,23 @@
 				}
 			],
 			"schemes": [
-				{
-					"card": "01137b"
-				}
+				"01137b"
 			],
 			"enemies1": [
-				{
-					"card": "titania"
-				}
+				"titania"
 			],
 			"identity1": [
-				{
-					"card": "She-Hulk"
-				}
+				"She-Hulk"
 			],
 			"deck1": [
-				{
-					"card": "the Power of Aggression"
-				},
-				{
-					"card": "Mockingbird"
-				}					
+				"the Power of Aggression",
+				"Mockingbird"					
 			],
 			"hand1": [
-				{
-					"card": "01056",
-				}
+				"01056"
 			],
 			"villain_misc": [
-				{
-					"card": "Ultron Drones",
-				}
+				"Ultron Drones"
 			]
 		}
 	},
@@ -86,31 +66,19 @@
 		],
 		"board": {		
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},			
+				"Hydra Soldier",
+				"Hydra Mercenary",			
 			],
 			"discard_villain": [],
 			"villain": [
-				{
-					"card": "01134",
-				}
+				"01134"
 			],
 			"schemes": [
-				{
-					"card": "01137b"
-				}
+				"01137b"
 			],
 			"enemies1": [
-				{
-					"card": "titania"
-				},
-				{
-					"card": "Armored Guard"
-				}					
+				"titania",
+				"Armored Guard"					
 				
 			],
 			"identity1": [
@@ -120,22 +88,14 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "the Power of Aggression"
-				},
-				{
-					"card": "Mockingbird"
-				}					
+				"the Power of Aggression",
+				"Mockingbird"					
 			],
 			"hand1": [
-				{
-					"card": "01056",
-				}
+				"01056"
 			],
 			"villain_misc": [
-				{
-					"card": "Ultron Drones",
-				}
+				"Ultron Drones"
 			]
 		}
 	}

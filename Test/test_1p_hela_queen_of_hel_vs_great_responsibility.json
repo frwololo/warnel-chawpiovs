@@ -11,25 +11,15 @@
 		],
 		"board": {
 			"deck_villain": [		
-				{
-					"card": "Hydra Soldier"
-				},	
-				{
-					"card": "Advance"
-				},				
-				{
-					"card": "The Queen of Hel"
-				},					
+				"Hydra Soldier",	
+				"Advance",				
+				"The Queen of Hel",					
 			],
 			"set_aside": [
-				{
-					"card": "Nidhogg",				
-				},				
+				"Nidhogg",				
 			],
 			"villain": [
-				{
-					"card": "Hela - A1"
-				}
+				"Hela - A1"
 			],
 			"others": [
 				{
@@ -39,29 +29,19 @@
 				}
 			],
 			"schemes": [
-				{
-					"card": "Odin's Torment"
-				},
+				"Odin's Torment",
 				{
 					"card": "Gjallerbru",
 					"tokens": {"threat": 1}		
 				},							
 			],
 			"victory_display": [
-				{
-					"card": "Garm"
-				},
-				{
-					"card": "Gnipahellir",
-				},
-				{
-					"card": "Skurge",				
-				},				
+				"Garm",
+				"Gnipahellir",
+				"Skurge",				
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"identity1": [
 				{
@@ -70,12 +50,8 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Strength"
-				},	
-				{
-					"card": "Great Responsibility"
-				},				
+				"Strength",	
+				"Great Responsibility",				
 			]
 		}
 	},
@@ -106,27 +82,17 @@
 		],
 		"board": {
 			"discard_villain": [
-				{
-					"card": "Advance"
-				},				
-				{
-					"card": "The Queen of Hel"
-				},
+				"Advance",				
+				"The Queen of Hel",
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},						
+				"Hydra Soldier",						
 			],
 			"set_aside": [
-				{
-					"card": "Nidhogg",				
-				},				
+				"Nidhogg",				
 			],
 			"villain": [
-				{
-					"card": "Hela - A1"
-				}
+				"Hela - A1"
 			],
 			"others": [
 				{
@@ -136,29 +102,19 @@
 				}
 			],
 			"schemes": [
-				{
-					"card": "Odin's Torment"
-				},
+				"Odin's Torment",
 				{
 					"card": "Gjallerbru",
 					"tokens": {"threat": 1}		
 				},							
 			],
 			"victory_display": [
-				{
-					"card": "Garm"
-				},
-				{
-					"card": "Gnipahellir",
-				},
-				{
-					"card": "Skurge",				
-				},				
+				"Garm",
+				"Gnipahellir",
+				"Skurge",				
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"identity1": [
 				{
@@ -168,14 +124,10 @@
 				}
 			],
 			"discard1": [
-				{
-					"card": "Great Responsibility"
-				},			
+				"Great Responsibility",			
 			],
 			"hand1": [
-				{
-					"card": "Strength"
-				},					
+				"Strength",					
 			]
 		}
 	}

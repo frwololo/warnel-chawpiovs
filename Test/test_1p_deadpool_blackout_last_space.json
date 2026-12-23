@@ -18,17 +18,11 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary",
+				"Hydra Mercenary"
 			],
 			"schemes": [
 				{
@@ -39,29 +33,15 @@
 				}
 			],
 			"identity1": [
-				{
-					"card": "Deadpool #44001a"
-				}
+				"Deadpool #44001a"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				}
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy"
 			],
 			"upgrade_support1": [
 				{
@@ -74,9 +54,7 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "This Card is Fire"
-				}
+				"This Card is Fire"
 			]
 		}
 	},
@@ -114,12 +92,8 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary",
+				"Hydra Mercenary"
 			],
 			"schemes": [
 				{
@@ -130,39 +104,21 @@
 				}
 			],
 			"identity1": [
-				{
-					"card": "Deadpool #44001a"
-				}
+				"Deadpool #44001a"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				}
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy"
 			],
 			"upgrade_support1": [],
 			"hand1": [],
 			"discard1": [
-				{
-					"card": "This Card is Fire"
-				},
-				{
-					"card": "Blackout"
-				}
+				"This Card is Fire",
+				"Blackout"
 			]
 		}
 	}

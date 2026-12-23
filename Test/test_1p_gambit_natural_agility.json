@@ -11,30 +11,18 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Stryfe - 1",
-				}
+				"Stryfe - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "The Assassins Guild"
-				}
+				"Advance",
+				"Hydra Mercenary",
+				"The Assassins Guild"
 			],
 			"schemes": [
-				{
-					"card": "Uncontrollable Power"
-				}
+				"Uncontrollable Power"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
 				{
@@ -47,14 +35,10 @@
 			],
 			"enemies1": [],
 			"allies1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"hand1": [
-				{
-					"card": "natural agility"
-				}
+				"natural agility"
 			]
 		}
 	},
@@ -83,29 +67,19 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Stryfe - 1",
-				}
+				"Stryfe - 1"
 			],
 			"discard_villain": [
-				{
-					"card": "The Assassins Guild"
-				}
+				"The Assassins Guild"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				}
+				"Advance"
 			],
 			"schemes": [
-				{
-					"card": "Uncontrollable Power"
-				}
+				"Uncontrollable Power"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
 				{
@@ -117,19 +91,13 @@
 				}
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary"
 			],
 			"allies1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"discard1": [
-				{
-					"card": "natural agility"
-				}
+				"natural agility"
 			]
 		}
 	}

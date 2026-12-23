@@ -18,62 +18,32 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance #01186"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Advance #01186"
-				}
+				"Advance #01186",
+				"Hydra Mercenary",
+				"Advance #01186"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"identity1": [
-				{
-					"card": "Luke Cage #62001a"
-				}
+				"Luke Cage #62001a"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Genius"
-				},
-				{
-					"card": "Lei Kung"
-				},
-				{
-					"card": "The way of Things"
-				},
-				{
-					"card": "Helpful Bystander"
-				},
-				{
-					"card": "Fists of Fury"
-				},
-				{
-					"card": "Deep Breathing"
-				},
-				{
-					"card": "Take a Stand"
-				}
+				"Energy",
+				"Genius",
+				"Lei Kung",
+				"The way of Things",
+				"Helpful Bystander",
+				"Fists of Fury",
+				"Deep Breathing",
+				"Take a Stand"
 			],
 			"hand1": [],
 			"allies1": [
-				{
-					"card": "Misty Knight #62013"
-				}
+				"Misty Knight #62013"
 			]
 		}
 	},
@@ -128,35 +98,21 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance #01186"
-				}
+				"Advance #01186"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"identity1": [
-				{
-					"card": "Luke Cage #62001a"
-				}
+				"Luke Cage #62001a"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Genius"
-				},
-				{
-					"card": "Lei Kung"
-				}
+				"Energy",
+				"Genius",
+				"Lei Kung"
 			],
 			"allies1": [
 				{
@@ -173,28 +129,16 @@
 				}
 			],
 			"discard1": [
-				{
-					"card": "Deep Breathing"
-				},
-				{
-					"card": "Take a Stand"
-				}
+				"Deep Breathing",
+				"Take a Stand"
 			],
 			"hand1": [
-				{
-					"card": "Fists of Fury"
-				},
-				{
-					"card": "Helpful Bystander"
-				},
-				{
-					"card": "The way of Things"
-				}
+				"Fists of Fury",
+				"Helpful Bystander",
+				"The way of Things"
 			],
 			"discard_villain": [
-				{
-					"card": "Advance #01186"
-				}
+				"Advance #01186"
 			]
 		}
 	}

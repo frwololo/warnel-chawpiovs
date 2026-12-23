@@ -11,14 +11,10 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},				
+				"Hydra Soldier",				
 			],
 			"villain": [
-				{
-					"card": "Hela - A1"
-				}
+				"Hela - A1"
 			],
 			"others": [
 				{
@@ -28,18 +24,14 @@
 				}
 			],
 			"schemes": [
-				{
-					"card": "Odin's Torment"
-				},
+				"Odin's Torment",
 				{
 					"card": "Hall of Nastrond",
 					"tokens": {"threat": 1}
 				},			
 			],
 			"victory_display": [
-				{
-					"card": "Garm"
-				}
+				"Garm"
 			],
 			"deck1": [
 
@@ -51,23 +43,13 @@
 				}
 			],
 			"allies1": [
-				{
-					"card": "Nick Fury"
-				},
-				{
-					"card": "Jessica Jones"
-				}
+				"Nick Fury",
+				"Jessica Jones"
 			],
 			"hand1": [
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Karmic Blast"
-				},
-				{
-					"card": "Mockingbird"
-				}				
+				"Strength",
+				"Karmic Blast",
+				"Mockingbird"				
 			]
 		}
 	},
@@ -121,9 +103,7 @@
 		],
 		"board": {		
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				}
+				"Hydra Soldier"
 			],
 			"villain": [
 				{
@@ -132,39 +112,21 @@
 				}
 			],
 			"schemes": [
-				{
-					"card": "Odin's Torment"
-				},					
+				"Odin's Torment",					
 			],
 			"victory_display": [
-				{
-					"card": "Garm"
-				},
-				{
-					"card": "Hall of Nastrond",
-				},				
+				"Garm",
+				"Hall of Nastrond",				
 			],
 			"allies1": [
-				{
-					"card": "Nick Fury"
-				},
-				{
-					"card": "Jessica Jones"
-				},			
-				{
-					"card": "Odin",
-				},
-				{
-					"card": "Mockingbird"
-				}					
+				"Nick Fury",
+				"Jessica Jones",			
+				"Odin",
+				"Mockingbird"					
 			],
 			"discard1": [
-				{
-					"card": "Karmic Blast"
-				},			
-				{
-					"card": "Strength"
-				},
+				"Karmic Blast",			
+				"Strength",
 			],		
 			"identity1": [
 				{

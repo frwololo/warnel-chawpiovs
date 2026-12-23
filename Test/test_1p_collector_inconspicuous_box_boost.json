@@ -15,23 +15,13 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Armored Guard"
-				},
-				{
-					"card": "Inconspicuous Box"
-				}
+				"Hydra Soldier",
+				"Hydra Mercenary",
+				"Armored Guard",
+				"Inconspicuous Box"
 			],
 			"villain": [
-				{
-					"card": "Collector - 1"
-				}
+				"Collector - 1"
 			],
 			"schemes": [
 				{
@@ -42,30 +32,18 @@
 				}
 			],
 			"the_collection": [
-				{
-					"card": "Rocket's Pistol"
-				}
+				"Rocket's Pistol"
 			],
 			"identity1": [
-				{
-					"card": "Rocket Raccoon #16029a"
-				}
+				"Rocket Raccoon #16029a"
 			],
 			"deck1": [
-				{
-					"card": "the Power of Aggression"
-				},
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Hand Cannon"
-				}				
+				"the Power of Aggression",
+				"Mockingbird",
+				"Hand Cannon"				
 			],
 			"hand1": [
-				{
-					"card": "01056"
-				}
+				"01056"
 			],
 		}
 	},
@@ -92,23 +70,15 @@
 		],
 		"board": {
 			"discard_villain": [
-							{
-					"card": "Inconspicuous Box"
-				}
+							"Inconspicuous Box"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
+				"Hydra Soldier",
+				"Hydra Mercenary",
 
 			],
 			"villain": [
-				{
-					"card": "Collector - 1"
-				}
+				"Collector - 1"
 			],
 			"schemes": [
 				{
@@ -119,35 +89,21 @@
 				}
 			],
 			"the_collection": [
-				{
-					"card": "Rocket's Pistol"
-				},
-				{
-					"card": "Hand Cannon"
-				}				
+				"Rocket's Pistol",
+				"Hand Cannon"				
 			],
 			"enemies1": [
-							{
-					"card": "Armored Guard"
-				},
+							"Armored Guard",
 			],
 			"identity1": [
-				{
-					"card": "Rocket Raccoon #16029a"
-				}
+				"Rocket Raccoon #16029a"
 			],
 			"deck1": [
-				{
-					"card": "the Power of Aggression"
-				},
-				{
-					"card": "Mockingbird"
-				},				
+				"the Power of Aggression",
+				"Mockingbird",				
 			],
 			"hand1": [
-				{
-					"card": "01056"
-				}
+				"01056"
 			],
 		}
 	}

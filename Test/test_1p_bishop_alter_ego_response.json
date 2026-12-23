@@ -14,9 +14,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Unus - 2"
-				}
+				"Unus - 2"
 			],
 			"schemes": [
 				{
@@ -33,42 +31,22 @@
 				}
 			],
 			"set_aside": [
-				{
-					"card": "Lucas Bishop"
-				}
+				"Lucas Bishop"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Infinite Hunter"
-				}
+				"Advance",
+				"Hydra Mercenary",
+				"Infinite Hunter"
 			],
 			"discard1": [
-				{
-					"card": "Genius"
-				},
-				{
-					"card": "Randall"
-				},
-				{
-					"card": "Advanced Suit"
-				},
-				{
-					"card": "Stored Energy"
-				}
+				"Genius",
+				"Randall",
+				"Advanced Suit",
+				"Stored Energy"
 			],
 			"deck1": [
-				{
-					"card": "Team Training"
-				},
-				{
-					"card": "Mockingbird"
-				}
+				"Team Training",
+				"Mockingbird"
 			],
 			"identity1": [
 				{
@@ -89,9 +67,7 @@
 			],
 			"allies1": [],
 			"hand1": [
-				{
-					"card": "Sidekick"
-				}
+				"Sidekick"
 			]
 		}
 	},
@@ -124,9 +100,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Unus - 2"
-				}
+				"Unus - 2"
 			],
 			"schemes": [
 				{
@@ -143,39 +117,21 @@
 				}
 			],
 			"set_aside": [
-				{
-					"card": "Lucas Bishop"
-				}
+				"Lucas Bishop"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Infinite Hunter"
-				}
+				"Advance",
+				"Hydra Mercenary",
+				"Infinite Hunter"
 			],
 			"discard1": [
-				{
-					"card": "Genius"
-				},
-				{
-					"card": "Randall"
-				},
-				{
-					"card": "Advanced Suit"
-				}
+				"Genius",
+				"Randall",
+				"Advanced Suit"
 			],
 			"deck1": [
-				{
-					"card": "Team Training"
-				},
-				{
-					"card": "Mockingbird"
-				}
+				"Team Training",
+				"Mockingbird"
 			],
 			"identity1": [
 				{
@@ -195,12 +151,8 @@
 			],
 			"allies1": [],
 			"hand1": [
-				{
-					"card": "Sidekick"
-				},
-				{
-					"card": "Stored Energy"
-				}
+				"Sidekick",
+				"Stored Energy"
 			]
 		}
 	}

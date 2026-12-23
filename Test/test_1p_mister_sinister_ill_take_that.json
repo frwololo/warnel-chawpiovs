@@ -15,20 +15,12 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Mister Sinister - 1 #40136"
-				}
+				"Mister Sinister - 1 #40136"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "\"I'll take that\""
-				}
+				"Hydra Mercenary",
+				"Hydra Mercenary",
+				"\"I'll take that\""
 			],
 			"schemes": [
 				{
@@ -45,12 +37,8 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				}
+				"Energy",
+				"Energy"
 			],
 			"identity1": [
 				{
@@ -85,22 +73,14 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Mister Sinister - 1 #40136"
-				}
+				"Mister Sinister - 1 #40136"
 			],
 			"discard_villain": [
-				{
-					"card": "\"I'll take that\""
-				}
+				"\"I'll take that\""
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary",
+				"Hydra Mercenary"
 			],
 			"schemes": [
 				{
@@ -117,12 +97,8 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				}
+				"Energy",
+				"Energy"
 			],
 			"identity1": [
 				{

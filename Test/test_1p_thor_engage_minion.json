@@ -15,33 +15,19 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"deck_villain": [
-				{
-					"card": "hydra mercenary"
-				},
-				{
-					"card": "Hydra Regular"
-				}
+				"hydra mercenary",
+				"Hydra Regular"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Hammer Throw"
-				},
-				{
-					"card": "Asgard"
-				},
-				{
-					"card": "God of Thunder"
-				}
+				"Hammer Throw",
+				"Asgard",
+				"God of Thunder"
 			],
 			"identity1": [
 				{
@@ -50,12 +36,8 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Lightning Strike"
-				}
+				"Strength",
+				"Lightning Strike"
 			]
 		}
 	},
@@ -84,48 +66,28 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"deck_villain": [
-				{
-					"card": "hydra mercenary"
-				}
+				"hydra mercenary"
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Regular"
-				}
+				"Hydra Regular"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Hammer Throw"
-				}
+				"Hammer Throw"
 			],
 			"identity1": [
-				{
-					"card": "Thor"
-				}
+				"Thor"
 			],
 			"hand1": [
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Lightning Strike"
-				},
-				{
-					"card": "God of Thunder"
-				},				
-				{
-					"card": "Asgard"
-				},
+				"Strength",
+				"Lightning Strike",
+				"God of Thunder",				
+				"Asgard",
 			]
 		}
 	}

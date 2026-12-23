@@ -11,20 +11,12 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Armored Guard"
-				}				
+				"Hydra Soldier",
+				"Hydra Mercenary",
+				"Armored Guard"				
 			],
 			"villain": [
-				{
-					"card": "Drang - 1"
-				}
+				"Drang - 1"
 			],
 			"schemes": [
 				{
@@ -33,33 +25,19 @@
 				}
 			],
 			"identity1": [
-				{
-					"card": "Rocket Raccoon #16029a"
-				}
+				"Rocket Raccoon #16029a"
 			],
 			"deck1": [
-				{
-					"card": "the Power of Aggression"
-				},
-				{
-					"card": "Mockingbird"
-				}					
+				"the Power of Aggression",
+				"Mockingbird"					
 			],
 			"upgrade_support1": [
-				{
-					"card": "Rocket's Pistol"
-				},
-				{
-					"card": "Particle Cannon"
-				}				
+				"Rocket's Pistol",
+				"Particle Cannon"				
 			],
 			"hand1": [
-				{
-					"card": "Hand Cannon",
-				},
-				{
-					"card": "Strength",
-				}				
+				"Hand Cannon",
+				"Strength"				
 			],
 			"villain_misc": [
 				{
@@ -90,20 +68,12 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Armored Guard"
-				}				
+				"Hydra Soldier",
+				"Hydra Mercenary",
+				"Armored Guard"				
 			],
 			"villain": [
-				{
-					"card": "Drang - 1"
-				}
+				"Drang - 1"
 			],
 			"schemes": [
 				{
@@ -112,34 +82,20 @@
 				}
 			],
 			"identity1": [
-				{
-					"card": "Rocket Raccoon #16029a"
-				}
+				"Rocket Raccoon #16029a"
 			],
 			"deck1": [
-				{
-					"card": "the Power of Aggression"
-				},
-				{
-					"card": "Mockingbird"
-				}					
+				"the Power of Aggression",
+				"Mockingbird"					
 			],
 			"upgrade_support1": [
-				{
-					"card": "Particle Cannon"
-				},
-				{
-					"card": "Hand Cannon",
-				},				
+				"Particle Cannon",
+				"Hand Cannon",				
 			],
 			"discard1": [
 
-				{
-					"card": "Strength",
-				},
-				{
-					"card": "Rocket's Pistol"
-				},				
+				"Strength",
+				"Rocket's Pistol",				
 			],
 			"hand1": [
 				

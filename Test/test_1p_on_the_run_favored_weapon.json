@@ -15,20 +15,12 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Arclight - A"
-				}
+				"Arclight - A"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Back in Action"
-				}
+				"Hydra Regular",
+				"Hydra Mercenary",
+				"Back in Action"
 			],
 			"others": [
 				{
@@ -50,29 +42,19 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Domino"
-				}
+				"Domino"
 			],
 			"upgrade_support1": [],
 			"enemies1": [],
 			"allies1": [
-				{
-					"card": "Outlaw #40039"
-				}
+				"Outlaw #40039"
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Strength"
-				}
+				"Mockingbird",
+				"Strength"
 			]
 		}
 	},
@@ -102,19 +84,13 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Arclight - A"
-				}
+				"Arclight - A"
 			],
 			"discard_villain": [
-				{
-					"card": "Back in Action"
-				}
+				"Back in Action"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Regular"
-				}
+				"Hydra Regular"
 			],
 			"others": [
 				{
@@ -136,9 +112,7 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
 				{
@@ -150,22 +124,14 @@
 			],
 			"upgrade_support1": [],
 			"enemies1": [
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary"
 			],
 			"discard1": [
-				{
-					"card": "Outlaw #40039"
-				}
+				"Outlaw #40039"
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Strength"
-				}
+				"Mockingbird",
+				"Strength"
 			]
 		}
 	}

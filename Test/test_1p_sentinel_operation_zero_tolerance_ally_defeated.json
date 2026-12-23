@@ -19,23 +19,13 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Sentinel Mark IV"
-				},
-				{
-					"card": "Sentinel Mark III"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Advance",
+				"Sentinel Mark IV",
+				"Sentinel Mark III",
+				"Hydra Mercenary"
 			],
 			"set_aside": [
-				{
-					"card": "Jubilee - Jubilation Lee"
-				}
+				"Jubilee - Jubilation Lee"
 			],
 			"schemes": [
 				{
@@ -58,24 +48,16 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Combat Training"
-				}
+				"Combat Training"
 			],
 			"enemies1": [
-				{
-					"card": "Sentinel Mark II #32101"
-				}
+				"Sentinel Mark II #32101"
 			],
 			"allies1": [
 				{
@@ -86,9 +68,7 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Strength"
-				}
+				"Strength"
 			]
 		}
 	},
@@ -113,25 +93,15 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Sentinel - 1",
-				}
+				"Sentinel - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Sentinel Mark IV"
-				},
-				{
-					"card": "Sentinel Mark III"
-				}
+				"Advance",
+				"Sentinel Mark IV",
+				"Sentinel Mark III"
 			],
 			"set_aside": [
-				{
-					"card": "Jubilee - Jubilation Lee"
-				}
+				"Jubilee - Jubilation Lee"
 			],
 			"schemes": [
 				{
@@ -154,27 +124,17 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Combat Training"
-				}
+				"Combat Training"
 			],
 			"enemies1": [
-				{
-					"card": "Sentinel Mark II #32101"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Sentinel Mark II #32101",
+				"Hydra Mercenary"
 			],
 			"others": [
 				{
@@ -183,9 +143,7 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Strength"
-				}
+				"Strength"
 			]
 		}
 	}

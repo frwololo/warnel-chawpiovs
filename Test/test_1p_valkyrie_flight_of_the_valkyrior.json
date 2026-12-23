@@ -11,17 +11,11 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Trouble in Otherworld"
-				}
+				"Advance",
+				"Trouble in Otherworld"
 			],
 			"schemes": [
 				{
@@ -32,19 +26,13 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Valkyrie #25001a"
-				}
+				"Valkyrie #25001a"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Flight of the Valkyrior"
-				}
+				"Flight of the Valkyrior"
 			],
 			"enemies1": [
 				{
@@ -97,17 +85,11 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Trouble in Otherworld"
-				}
+				"Advance",
+				"Trouble in Otherworld"
 			],
 			"schemes": [
 				{
@@ -118,29 +100,19 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Valkyrie #25001a"
-				}
+				"Valkyrie #25001a"
 			],
 			"discard1": [
-				{
-					"card": "Flight of the Valkyrior"
-				}
+				"Flight of the Valkyrior"
 			],
 			"discard_villain": [
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary"
 			],
 			"set_aside": [
-				{
-					"card": "Death-Glow"
-				}
+				"Death-Glow"
 			],
 			"allies1": [],
 			"hand1": []

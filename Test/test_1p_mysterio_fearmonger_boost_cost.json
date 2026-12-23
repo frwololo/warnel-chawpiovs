@@ -27,31 +27,17 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Friends and Family"
-				},
-				{
-					"card": "Caught Off guard"
-				},
-				{
-					"card": "Loose Ends"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Fearmonger"
-				}
+				"Friends and Family",
+				"Caught Off guard",
+				"Loose Ends",
+				"Hydra Mercenary",
+				"Fearmonger"
 			],
 			"deck1": [
-				{
-					"card": "Strength"
-				}
+				"Strength"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man #27030a"
-				}
+				"Spider-Man #27030a"
 			],
 			"upgrade_support1": [
 				{
@@ -62,12 +48,8 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Web-Shot"
-				},
-				{
-					"card": "Arachnobatics"
-				}
+				"Web-Shot",
+				"Arachnobatics"
 			]
 		}
 	},
@@ -119,30 +101,18 @@
 				}
 			],
 			"discard_villain": [
-				{
-					"card": "Fearmonger"
-				}
+				"Fearmonger"
 			],
 			"deck_villain": [
-				{
-					"card": "Friends and Family"
-				},
-				{
-					"card": "Caught Off guard"
-				},
-				{
-					"card": "Loose Ends"
-				}
+				"Friends and Family",
+				"Caught Off guard",
+				"Loose Ends"
 			],
 			"deck1": [
-				{
-					"card": "Strength"
-				}
+				"Strength"
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary"
 			],
 			"identity1": [
 				{
@@ -161,14 +131,10 @@
 				}
 			],
 			"discard1": [
-				{
-					"card": "Arachnobatics"
-				}
+				"Arachnobatics"
 			],
 			"hand1": [
-				{
-					"card": "Web-Shot"
-				}
+				"Web-Shot"
 			]
 		}
 	}

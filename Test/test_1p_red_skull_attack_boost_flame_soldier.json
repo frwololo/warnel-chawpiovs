@@ -11,28 +11,16 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Red Skull - 1"
-				}
+				"Red Skull - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "advance"
-				},
-				{
-					"card": "hydra soldier"
-				},
-				{
-					"card": "hydra mercenary"
-				},
-				{
-					"card": "Hydra Flame-Soldier"
-				}
+				"advance",
+				"hydra soldier",
+				"hydra mercenary",
+				"Hydra Flame-Soldier"
 			],
 			"schemes": [
-				{
-					"card": "The Rise of Red Skull"
-				},
+				"The Rise of Red Skull",
 				{
 					"card": "Prison Camps",
 					"tokens": {
@@ -41,36 +29,20 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Make the call"
-				},
-				{
-					"card": "Lead from the front"
-				},
-				{
-					"card": "Maria Hill"
-				}
+				"Make the call",
+				"Lead from the front",
+				"Maria Hill"
 			],
 			"identity1": [
-				{
-					"card": "Hawkeye #04001a"
-				}
+				"Hawkeye #04001a"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Avengers Tower"
-				},
-				{
-					"card": "Hawkeye's Bow"
-				},				
+				"Avengers Tower",
+				"Hawkeye's Bow",				
 			],
 			"hand1": [
-				{
-					"card": "Jessica Jones"
-				},
-				{
-					"card": "Nick Fury"
-				}
+				"Jessica Jones",
+				"Nick Fury"
 			]
 		}
 	},
@@ -96,27 +68,17 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Red Skull - 1"
-				}
+				"Red Skull - 1"
 			],
 			"discard_villain": [
-				{
-					"card": "Hydra Flame-Soldier"
-				}
+				"Hydra Flame-Soldier"
 			],
 			"deck_villain": [
-				{
-					"card": "advance"
-				},
-				{
-					"card": "hydra soldier"
-				}
+				"advance",
+				"hydra soldier"
 			],
 			"schemes": [
-				{
-					"card": "The Rise of Red Skull"
-				},
+				"The Rise of Red Skull",
 				{
 					"card": "Prison Camps",
 					"tokens": {
@@ -125,20 +87,12 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Make the call"
-				},
-				{
-					"card": "Lead from the front"
-				},
-				{
-					"card": "Maria Hill"
-				}
+				"Make the call",
+				"Lead from the front",
+				"Maria Hill"
 			],
 			"enemies1": [
-				{
-					"card": "hydra mercenary"
-				}
+				"hydra mercenary"
 			],
 			"identity1": [
 				{
@@ -149,22 +103,14 @@
 				}
 			],
 			"discard1": [
-				{
-					"card": "Avengers Tower"
-				}
+				"Avengers Tower"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Hawkeye's Bow"
-				},	
+				"Hawkeye's Bow",	
 			],
 			"hand1": [
-				{
-					"card": "Jessica Jones"
-				},
-				{
-					"card": "Nick Fury"
-				}
+				"Jessica Jones",
+				"Nick Fury"
 			]
 		}
 	}

@@ -25,41 +25,21 @@
 				}
 			],
 			"deck_side_schemes": [
-													{
-					"card": "Hydra Reinforcements"
-				},		
-							{
-					"card": "Prison Camps"
-				},
+													"Hydra Reinforcements",		
+							"Prison Camps",
 				
-								{
-					"card": "Censor the Past"
-				},
+								"Censor the Past",
 			],
 			"deck_villain": [
-				{
-					"card": "advance"
-				},
-				{
-					"card": "Caught off guard"
-				},
-				{
-					"card": "Gang-Up"
-				},
-				{
-					"card": "hydra mercenary"
-				},
-				{
-					"card": "hydra soldier"
-				}
+				"advance",
+				"Caught off guard",
+				"Gang-Up",
+				"hydra mercenary",
+				"hydra soldier"
 			],
 			"set_aside": [
-				{
-					"card": "New World Hydra - 2A"
-				},			
-				{
-					"card": "New World Hydra - 2B"
-				}
+				"New World Hydra - 2A",			
+				"New World Hydra - 2B"
 			],
 			"schemes": [
 				{
@@ -70,61 +50,31 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				},
-				{
-					"card": "Black Cat"
-				},
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Energy"
-				}
+				"Backflip",
+				"Black Cat",
+				"Strength",
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Peter Parker"
-				}
+				"Peter Parker"
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Energy Absorption"
-				}
+				"Mockingbird",
+				"Energy Absorption"
 			],
 			"deck2": [
-				{
-					"card": "Hawkeye - Clint Barton"
-				},
-				{
-					"card": "Make the call"
-				},
-				{
-					"card": "Lead from the front"
-				},
-				{
-					"card": "The Triskelion"
-				},
-				{
-					"card": "Maria Hill"
-				}
+				"Hawkeye - Clint Barton",
+				"Make the call",
+				"Lead from the front",
+				"The Triskelion",
+				"Maria Hill"
 			],
 			"identity2": [
-				{
-					"card": "Captain Marvel"
-				}
+				"Captain Marvel"
 			],
 			"hand2": [
-				{
-					"card": "Jessica Jones"
-				},
-				{
-					"card": "Nick Fury"
-				}
+				"Jessica Jones",
+				"Nick Fury"
 			]
 		}
 	},
@@ -151,106 +101,56 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Red Skull - 1"
-				}
+				"Red Skull - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "advance"
-				},
-				{
-					"card": "Caught off guard"
-				},
-				{
-					"card": "Gang-Up"
-				}
+				"advance",
+				"Caught off guard",
+				"Gang-Up"
 			],
 			"deck_side_schemes": [
-												{
-					"card": "Hydra Reinforcements"
-				},			
+												"Hydra Reinforcements",			
 
 
 
 			],			
 			"schemes": [
-				{
-					"card": "New World Hydra"
-				},
-								{
-					"card": "Censor the Past"
-				},
-							{
-					"card": "Prison Camps"
-				},				
+				"New World Hydra",
+								"Censor the Past",
+							"Prison Camps",				
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				},
-				{
-					"card": "Black Cat"
-				},
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Energy"
-				}
+				"Backflip",
+				"Black Cat",
+				"Strength",
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Peter Parker"
-				}
+				"Peter Parker"
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Energy Absorption"
-				}
+				"Mockingbird",
+				"Energy Absorption"
 			],
 			"enemies1": [
-				{
-					"card": "hydra soldier"
-				}
+				"hydra soldier"
 			],
 			"deck2": [
-				{
-					"card": "Hawkeye - Clint Barton"
-				},
-				{
-					"card": "Make the call"
-				},
-				{
-					"card": "Lead from the front"
-				},
-				{
-					"card": "The Triskelion"
-				},
-				{
-					"card": "Maria Hill"
-				}
+				"Hawkeye - Clint Barton",
+				"Make the call",
+				"Lead from the front",
+				"The Triskelion",
+				"Maria Hill"
 			],
 			"identity2": [
-				{
-					"card": "Captain Marvel"
-				}
+				"Captain Marvel"
 			],
 			"hand2": [
-				{
-					"card": "Jessica Jones"
-				},
-				{
-					"card": "Nick Fury"
-				}
+				"Jessica Jones",
+				"Nick Fury"
 			],
 			"enemies2": [
-				{
-					"card": "hydra mercenary"
-				}
+				"hydra mercenary"
 			]
 		}
 	}

@@ -11,36 +11,20 @@
 		],
 		"board": {
 			"deck_villain": [	
-				{
-					"card": "Pacification"
-				},			
-				{
-					"card": "Hydra Regular"
-				},	
-				{
-					"card": "Hydra Soldier"
-				},					
-				{
-					"card": "Hydra Mercenary"
-				},				
+				"Pacification",			
+				"Hydra Regular",	
+				"Hydra Soldier",					
+				"Hydra Mercenary",				
 			],
 			"villain": [
-				{
-					"card": "Ebony Maw - 1"
-				}
+				"Ebony Maw - 1"
 			],
 			"schemes": [
-				{
-					"card": "Attack on Knowhere"
-				}
+				"Attack on Knowhere"
 			],
 			"deck1": [
-				{
-					"card": "The Gardener"
-				},	
-				{
-					"card": "Summoning Spell"
-				},					
+				"The Gardener",	
+				"Summoning Spell",					
 			],
 			"identity1": [
 				{
@@ -50,9 +34,7 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Shield Spell"
-				}
+				"Shield Spell"
 			]
 		}
 	},
@@ -86,46 +68,28 @@
 		],
 		"board": {
 			"discard_villain": [
-				{
-					"card": "Hydra Mercenary"
-				},
+				"Hydra Mercenary",
 			],
 			"deck_villain": [
-				{
-					"card": "Pacification"
-				},										
+				"Pacification",										
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Regular"
-				},					
+				"Hydra Soldier",
+				"Hydra Regular",					
 			],
 			"villain": [
-				{
-					"card": "Ebony Maw - 1"
-				}
+				"Ebony Maw - 1"
 			],
 			"schemes": [
-				{
-					"card": "Attack on Knowhere"
-				}
+				"Attack on Knowhere"
 			],
 			"deck1": [
-				{
-					"card": "The Gardener"
-				},			
-				{
-					"card": "Summoning Spell"
-				},				
+				"The Gardener",			
+				"Summoning Spell",				
 
 			],
 			"discard1": [
-				{
-					"card": "Shield Spell"
-				}				
+				"Shield Spell"				
 			],
 			"identity1": [
 				{

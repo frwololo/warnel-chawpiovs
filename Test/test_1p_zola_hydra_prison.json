@@ -25,62 +25,30 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Defensive Programming"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Concussive Blast #01154"
-				},
-				{
-					"card": "Hydra Prison"
-				}
+				"Advance",
+				"Defensive Programming",
+				"Hydra Mercenary",
+				"Concussive Blast #01154",
+				"Hydra Prison"
 			],
 			"schemes": [
-				{
-					"card": "The Island of Dr. Zola"
-				}
+				"The Island of Dr. Zola"
 			],
 			"deck1": [
-				{
-					"card": "Pheromones"
-				},
-				{
-					"card": "Energy"
-				},				
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Captain Marvel - Carol Danvers #04032"
-				},
-				{
-					"card": "Clear the Area"
-				},
-				{
-					"card": "Interrogation Room"
-				},
-				{
-					"card": "Piercing Strike"
-				},
-				{
-					"card": "Tac Team"
-				}
+				"Pheromones",
+				"Energy",				
+				"Strength",
+				"Captain Marvel - Carol Danvers #04032",
+				"Clear the Area",
+				"Interrogation Room",
+				"Piercing Strike",
+				"Tac Team"
 			],
 			"discard1": [
-				{
-					"card": "Nick Fury #01084"
-				}
+				"Nick Fury #01084"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Woman"
-				}
+				"Spider-Woman"
 			]
 		}
 	},
@@ -114,25 +82,15 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Zola - 1"
-				}
+				"Zola - 1"
 			],
 			"discard_villain": [
-				{
-					"card": "Concussive Blast #01154"
-				}
+				"Concussive Blast #01154"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Defensive Programming"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Advance",
+				"Defensive Programming",
+				"Hydra Mercenary"
 			],
 			"schemes": [
 				{
@@ -150,12 +108,8 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Clear the Area"
-				},
-				{
-					"card": "Strength"
-				}
+				"Clear the Area",
+				"Strength"
 			],
 			"others": [
 				{
@@ -172,26 +126,14 @@
 				}
 			],
 			"discard1": [
-				{
-					"card": "Nick Fury #01084"
-				}
+				"Nick Fury #01084"
 			],			
 			"hand1": [
-				{
-					"card": "Pheromones"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Piercing Strike"
-				},
-				{
-					"card": "Interrogation Room"
-				},
-				{
-					"card": "Tac Team"
-				}
+				"Pheromones",
+				"Energy",
+				"Piercing Strike",
+				"Interrogation Room",
+				"Tac Team"
 			]
 		}
 	}

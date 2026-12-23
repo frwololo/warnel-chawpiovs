@@ -22,12 +22,8 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary",
+				"Hydra Mercenary"
 			],
 			"schemes": [
 				{
@@ -38,9 +34,7 @@
 				}
 			],
 			"encounters_facedown1": [
-				{
-					"card": "Mister Fish"
-				}
+				"Mister Fish"
 			],
 			"identity1": [
 				{
@@ -100,9 +94,7 @@
 			"encounters_facedown1": [],
 			"enemies1": [],
 			"enemies2": [
-				{
-					"card": "Mister Fish"
-				}
+				"Mister Fish"
 			]
 		}
 	}

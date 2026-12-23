@@ -15,23 +15,13 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Armored Guard"
-				},
-				{
-					"card": "Hull Breach"
-				}
+				"Hydra Soldier",
+				"Hydra Mercenary",
+				"Armored Guard",
+				"Hull Breach"
 			],
 			"villain": [
-				{
-					"card": "Drang - 1"
-				}
+				"Drang - 1"
 			],
 			"schemes": [
 				{
@@ -42,27 +32,17 @@
 				}
 			],
 			"identity1": [
-				{
-					"card": "Rocket Raccoon #16029a"
-				}
+				"Rocket Raccoon #16029a"
 			],
 			"deck1": [
-				{
-					"card": "the Power of Aggression"
-				},
-				{
-					"card": "Mockingbird"
-				}
+				"the Power of Aggression",
+				"Mockingbird"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Milano"
-				}
+				"Milano"
 			],
 			"hand1": [
-				{
-					"card": "Thruster Boots"
-				}
+				"Thruster Boots"
 			],
 			"villain_misc": [
 				{
@@ -96,25 +76,15 @@
 		],
 		"board": {
 			"discard_villain": [
-				{
-					"card": "Hull Breach"
-				}
+				"Hull Breach"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Armored Guard"
-				}
+				"Hydra Soldier",
+				"Hydra Mercenary",
+				"Armored Guard"
 			],
 			"villain": [
-				{
-					"card": "Drang - 1"
-				}
+				"Drang - 1"
 			],
 			"schemes": [
 				{
@@ -125,27 +95,17 @@
 				}
 			],
 			"identity1": [
-				{
-					"card": "Rocket Raccoon #16029a"
-				}
+				"Rocket Raccoon #16029a"
 			],
 			"deck1": [
-				{
-					"card": "the Power of Aggression"
-				},
-				{
-					"card": "Mockingbird"
-				}
+				"the Power of Aggression",
+				"Mockingbird"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Milano"
-				}
+				"Milano"
 			],
 			"discard1": [
-				{
-					"card": "Thruster Boots"
-				}
+				"Thruster Boots"
 			],
 			"villain_misc": [
 				{

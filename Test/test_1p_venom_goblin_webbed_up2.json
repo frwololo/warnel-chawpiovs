@@ -19,18 +19,10 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Symbiotic Thrall"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Common Criminal"
-				},
-				{
-					"card": "Advance"
-				}
+				"Symbiotic Thrall",
+				"Hydra Mercenary",
+				"Common Criminal",
+				"Advance"
 			],
 			"schemes": [
 				{
@@ -53,12 +45,8 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Momentum Shift"
-				},
-				{
-					"card": "Strength"
-				}
+				"Momentum Shift",
+				"Strength"
 			],
 			"identity1": [
 				{
@@ -105,23 +93,13 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Symbiotic Thrall"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Common Criminal"
-				},
-				{
-					"card": "Advance"
-				}
+				"Symbiotic Thrall",
+				"Hydra Mercenary",
+				"Common Criminal",
+				"Advance"
 			],
 			"discard_villain": [
-				{
-					"card": "Webbed Up"
-				}
+				"Webbed Up"
 			],
 			"schemes": [
 				{
@@ -144,12 +122,8 @@
 				}
 			],
 			"discard1": [
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Momentum Shift"
-				}
+				"Strength",
+				"Momentum Shift"
 			],
 			"identity1": [
 				{

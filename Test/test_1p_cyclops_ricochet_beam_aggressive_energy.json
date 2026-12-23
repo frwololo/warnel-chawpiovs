@@ -14,15 +14,9 @@
 		"board": {
 			"discard_villain": [],
 			"deck_villain": [
-				{
-					"card": "Advance #01186"
-				},
-				{
-					"card": "Village Under Attack #45132"
-				},
-				{
-					"card": "Caught Off Guard #01188"
-				}
+				"Advance #01186",
+				"Village Under Attack #45132",
+				"Caught Off Guard #01188"
 			],
 			"villain": [
 				{
@@ -41,32 +35,16 @@
 				}
 			],
 			"villain_misc": [
-				{
-					"card": "The Savage Land #45127"
-				}
+				"The Savage Land #45127"
 			],
 			"deck1": [
-				{
-					"card": "Priority Target #33007"
-				},
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Effective Leadership"
-				},
-				{
-					"card": "Danger Room Training #33015"
-				},
-				{
-					"card": "Field Commander #33004"
-				},
-				{
-					"card": "Practiced Defense #33006"
-				},
-				{
-					"card": "Game Time #33022"
-				}
+				"Priority Target #33007",
+				"Strength",
+				"Effective Leadership",
+				"Danger Room Training #33015",
+				"Field Commander #33004",
+				"Practiced Defense #33006",
+				"Game Time #33022"
 			],
 			"discard1": [],
 			"identity1": [
@@ -83,20 +61,12 @@
 			],
 			"allies1": [],
 			"enemies1": [
-				{
-					"card": "Mister Sinister #33028"
-				}
+				"Mister Sinister #33028"
 			],
 			"hand1": [
-				{
-					"card": "Ricochet Beam"
-				},
-				{
-					"card": "aggressive energy"
-				},
-				{
-					"card": "Practiced Defense"
-				}
+				"Ricochet Beam",
+				"aggressive energy",
+				"Practiced Defense"
 			]
 		}
 	},
@@ -128,15 +98,9 @@
 		"board": {
 			"discard_villain": [],
 			"deck_villain": [
-				{
-					"card": "Advance #01186"
-				},
-				{
-					"card": "Village Under Attack #45132"
-				},
-				{
-					"card": "Caught Off Guard #01188"
-				}
+				"Advance #01186",
+				"Village Under Attack #45132",
+				"Caught Off Guard #01188"
 			],
 			"villain": [
 				{
@@ -155,32 +119,16 @@
 				}
 			],
 			"villain_misc": [
-				{
-					"card": "The Savage Land #45127"
-				}
+				"The Savage Land #45127"
 			],
 			"deck1": [
-				{
-					"card": "Priority Target #33007"
-				},
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Effective Leadership"
-				},
-				{
-					"card": "Danger Room Training #33015"
-				},
-				{
-					"card": "Field Commander #33004"
-				},
-				{
-					"card": "Practiced Defense #33006"
-				},
-				{
-					"card": "Game Time #33022"
-				}
+				"Priority Target #33007",
+				"Strength",
+				"Effective Leadership",
+				"Danger Room Training #33015",
+				"Field Commander #33004",
+				"Practiced Defense #33006",
+				"Game Time #33022"
 			],
 			"identity1": [
 				{
@@ -207,15 +155,9 @@
 				}
 			],
 			"discard1": [
-				{
-					"card": "Practiced Defense"
-				},			
-				{
-					"card": "aggressive energy"
-				},
-				{
-					"card": "Ricochet Beam"
-				}
+				"Practiced Defense",			
+				"aggressive energy",
+				"Ricochet Beam"
 			]
 		}
 	}

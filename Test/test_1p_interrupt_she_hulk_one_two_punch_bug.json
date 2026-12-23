@@ -11,20 +11,12 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Shocker",
-				},			
-				{
-					"card": "Hydra Mercenary",
-				},
-				{
-					"card": "Stampede",
-				}				
+				"Shocker",			
+				"Hydra Mercenary",
+				"Stampede"				
 			],
 			"villain": [
-				{
-					"card": "01113",
-				}
+				"01113"
 			],
 			"schemes": [
 				{
@@ -33,22 +25,14 @@
 				}			
 			],			
 			"hand1": [
-				{
-					"card": "Tenacity"
-				},
-				{
-					"card": "One-Two Punch"
-				}				
+				"Tenacity",
+				"One-Two Punch"				
 			],			
 			"identity1": [
-				{
-					"card": "She-Hulk"
-				},
+				"She-Hulk",
 			],
 			"allies1": [
-				{
-					"card": "Nick Fury"
-				},				
+				"Nick Fury",				
 			],
 		}
 	},
@@ -83,15 +67,9 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Shocker",
-				},			
-				{
-					"card": "Hydra Mercenary",
-				},
-				{
-					"card": "Stampede",
-				}				
+				"Shocker",			
+				"Hydra Mercenary",
+				"Stampede"				
 			],
 			"villain": [
 				{
@@ -106,22 +84,14 @@
 				}			
 			],			
 			"hand1": [
-				{
-					"card": "Tenacity"
-				},
-				{
-					"card": "One-Two Punch"
-				}				
+				"Tenacity",
+				"One-Two Punch"				
 			],			
 			"identity1": [
-				{
-					"card": "She-Hulk"
-				}
+				"She-Hulk"
 			],
 			"allies1": [
-				{
-					"card": "Nick Fury"
-				},				
+				"Nick Fury",				
 			],		
 		}
 	}

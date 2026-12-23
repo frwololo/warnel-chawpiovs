@@ -19,15 +19,9 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Advance"
-				}
+				"Hydra Regular",
+				"Hydra Mercenary",
+				"Advance"
 			],
 			"set_aside": [],
 			"schemes": [
@@ -39,24 +33,12 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Genius"
-				},
-				{
-					"card": "Indomitable"
-				},
-				{
-					"card": "Get Behind Me!"
-				},
-				{
-					"card": "Preservation"
-				},
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Reboot"
-				}
+				"Genius",
+				"Indomitable",
+				"Get Behind Me!",
+				"Preservation",
+				"Strength",
+				"Reboot"
 			],
 			"identity1": [
 				{
@@ -67,27 +49,17 @@
 				}
 			],
 			"discard1": [
-				{
-					"card": "Side Step"
-				}
+				"Side Step"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Dense"
-				}
+				"Dense"
 			],
 			"enemies1": [],
 			"allies1": [],
 			"hand1": [
-				{
-					"card": "Jocasta"
-				},
-				{
-					"card": "Defiance"
-				},
-				{
-					"card": "Energy"
-				}
+				"Jocasta",
+				"Defiance",
+				"Energy"
 			]
 		}
 	},
@@ -149,14 +121,10 @@
 				}
 			],
 			"discard_villain": [
-				{
-					"card": "Advance"
-				}
+				"Advance"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Regular"
-				}
+				"Hydra Regular"
 			],
 			"set_aside": [],
 			"schemes": [
@@ -168,9 +136,7 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Genius"
-				}
+				"Genius"
 			],
 			"identity1": [
 				{
@@ -181,47 +147,25 @@
 				}
 			],
 			"discard1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Defiance"
-				},
-				{
-					"card": "Indomitable"
-				},
-				{
-					"card": "Side Step"
-				}
+				"Energy",
+				"Defiance",
+				"Indomitable",
+				"Side Step"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Dense"
-				}
+				"Dense"
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary"
 			],
 			"allies1": [
-				{
-					"card": "Jocasta"
-				}
+				"Jocasta"
 			],
 			"hand1": [
-				{
-					"card": "Reboot"
-				},
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Preservation"
-				},
-				{
-					"card": "Get Behind Me!"
-				}
+				"Reboot",
+				"Strength",
+				"Preservation",
+				"Get Behind Me!"
 			]
 		}
 	}

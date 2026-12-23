@@ -17,32 +17,20 @@
 				}
 			],
 			"schemes": [
-				{
-					"card": "01097b",					
-				}			
+				"01097b"			
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Vibranium Suit #01049"
-				},			
+				"Vibranium Suit #01049",			
 			],
 			"identity1": [
-				{
-					"card": "Black Panther #01040a",
-				}
+				"Black Panther #01040a"
 			],
 			"hand1": [
-				{
-					"card": "Wakanda Forever!"
-				},		
-				{
-					"card": "Shuri #01041"
-				},
+				"Wakanda Forever!",		
+				"Shuri #01041",
 			]
 		}
 	},
@@ -77,32 +65,20 @@
 				}
 			],
 			"schemes": [
-				{
-					"card": "01097b",					
-				}			
+				"01097b"			
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Vibranium Suit #01049"
-				},			
+				"Vibranium Suit #01049",			
 			],
 			"identity1": [
-				{
-					"card": "Black Panther #01040a",
-				}
+				"Black Panther #01040a"
 			],
 			"discard1": [
-				{
-					"card": "Shuri #01041"
-				},			
-				{
-					"card": "Wakanda Forever!"
-				},		
+				"Shuri #01041",			
+				"Wakanda Forever!",		
 			]
 		}
 	},

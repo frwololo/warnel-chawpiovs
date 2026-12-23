@@ -11,9 +11,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"schemes": [
 				{
@@ -24,27 +22,17 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Ramrod"
-				}
+				"Advance",
+				"Ramrod"
 			],
 			"enemies1": [
-				{
-					"card": "Hairbag"
-				}
+				"Hairbag"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "She-Hulk"
-				}
+				"She-Hulk"
 			],
 			"hand1": []
 		}
@@ -75,9 +63,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"schemes": [
 				{
@@ -88,23 +74,15 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				}
+				"Advance"
 			],
 			"discard_villain": [],
 			"enemies1": [
-				{
-					"card": "Hairbag"
-				},
-				{
-					"card": "Ramrod"
-				}
+				"Hairbag",
+				"Ramrod"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
 				{

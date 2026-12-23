@@ -11,22 +11,14 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Stryfe - 1"
-				}
+				"Stryfe - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Advance",
+				"Hydra Mercenary"
 			],
 			"schemes": [
-				{
-					"card": "Uncontrollable Power"
-				},
+				"Uncontrollable Power",
 				{
 					"card": "Stryfe's Grasp",
 					"tokens": {
@@ -35,14 +27,10 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Gambit"
-				}
+				"Gambit"
 			],
 			"upgrade_support1": [],
 			"enemies1": [],
@@ -53,20 +41,12 @@
 				}
 			],
 			"allies1": [
-				{
-					"card": "Hope Summers"
-				}
+				"Hope Summers"
 			],
 			"hand1": [
-				{
-					"card": "Breaking and Entering"
-				},
-				{
-					"card": "Passion for Justice"
-				},
-				{
-					"card": "Interrogation Room"
-				}
+				"Breaking and Entering",
+				"Passion for Justice",
+				"Interrogation Room"
 			]
 		}
 	},
@@ -115,22 +95,14 @@
 				}
 			],
 			"discard_villain": [
-				{
-					"card": "Psychic Inertia",
-				}
+				"Psychic Inertia"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Advance",
+				"Hydra Mercenary"
 			],
 			"schemes": [
-				{
-					"card": "Uncontrollable Power"
-				},
+				"Uncontrollable Power",
 				{
 					"card": "Stryfe's Grasp",
 					"tokens": {
@@ -139,33 +111,21 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Gambit"
-				}
+				"Gambit"
 			],
 			"upgrade_support1": [],
 			"enemies1": [],
 			"allies1": [
-				{
-					"card": "Hope Summers"
-				}
+				"Hope Summers"
 			],
 			"discard1": [
-				{
-					"card": "Interrogation Room"
-				},			
-				{
-					"card": "Passion for Justice"
-				},
+				"Interrogation Room",			
+				"Passion for Justice",
 
-				{
-					"card": "Breaking and Entering"
-				}
+				"Breaking and Entering"
 			]
 		}
 	}

@@ -11,9 +11,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Black Widow - 1 #50064"
-				}
+				"Black Widow - 1 #50064"
 			],
 			"schemes": [
 				{
@@ -30,28 +28,16 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Advance",
+				"Hydra Regular",
+				"Hydra Mercenary"
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "The douglass"
-				}
+				"Mockingbird",
+				"The douglass"
 			],
 			"identity1": [
-				{
-					"card": "Maria Hill"
-				}
+				"Maria Hill"
 			],
 			"allies1": [
 				{
@@ -76,15 +62,9 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Organizational Support"
-				},
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Super Spies"
-				}
+				"Organizational Support",
+				"Strength",
+				"Super Spies"
 			]
 		}
 	},
@@ -142,9 +122,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Black Widow - 1 #50064"
-				}
+				"Black Widow - 1 #50064"
 			],
 			"schemes": [
 				{
@@ -155,39 +133,23 @@
 				}
 			],
 			"discard_villain": [
-				{
-					"card": "Abduct superhumans"
-				}
+				"Abduct superhumans"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Advance",
+				"Hydra Regular",
+				"Hydra Mercenary"
 			],
 			"discard1": [],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "The douglass"
-				}
+				"Mockingbird",
+				"The douglass"
 			],
 			"identity1": [
-				{
-					"card": "Maria Hill"
-				}
+				"Maria Hill"
 			],
 			"allies1": [
-				{
-					"card": "Nick Fury #50002"
-				}
+				"Nick Fury #50002"
 			],
 			"upgrade_support1": [
 				{
@@ -204,15 +166,9 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Organizational Support"
-				},
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Super Spies"
-				}
+				"Organizational Support",
+				"Strength",
+				"Super Spies"
 			]
 		}
 	}

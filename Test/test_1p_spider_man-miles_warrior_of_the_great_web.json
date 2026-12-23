@@ -11,14 +11,10 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Venom Goblin - 1"
-				}
+				"Venom Goblin - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Symbiotic Thrall"
-				}
+				"Symbiotic Thrall"
 			],
 			"schemes": [
 				{
@@ -28,20 +24,12 @@
 						"glider": 1
 					}
 				},
-				{
-					"card": "Midtown Manhattan - C"
-				},
-				{
-					"card": "Upper Manhattan - D"
-				},
-				{
-					"card": "Festering Mass"
-				}
+				"Midtown Manhattan - C",
+				"Upper Manhattan - D",
+				"Festering Mass"
 			],
 			"allies1": [
-				{
-					"card": "Spider-Girl - Anya Corazon"
-				},
+				"Spider-Girl - Anya Corazon",
 				{
 					"card": "Spider-Man #30013",
 					"tokens": {
@@ -50,22 +38,14 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Genius"
-				}
+				"Genius"
 			],
 			"hand1": [
-				{
-					"card": "Warrior of the Great Web"
-				},
-				{
-					"card": "Surveillance Team"
-				}
+				"Warrior of the Great Web",
+				"Surveillance Team"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man #27030a"
-				}
+				"Spider-Man #27030a"
 			]
 		}
 	},
@@ -122,9 +102,7 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Symbiotic Thrall"
-				}
+				"Symbiotic Thrall"
 			],
 			"schemes": [
 				{
@@ -134,33 +112,19 @@
 						"glider": 1
 					}
 				},
-				{
-					"card": "Midtown Manhattan - C"
-				},
-				{
-					"card": "Upper Manhattan - D"
-				},
-				{
-					"card": "Festering Mass"
-				}
+				"Midtown Manhattan - C",
+				"Upper Manhattan - D",
+				"Festering Mass"
 			],
 			"discard1": [
-				{
-					"card": "Surveillance Team"
-				},			
-				{
-					"card": "Spider-Man #30013"
-				}
+				"Surveillance Team",			
+				"Spider-Man #30013"
 			],
 			"allies1": [
-				{
-					"card": "Spider-Girl - Anya Corazon"
-				}
+				"Spider-Girl - Anya Corazon"
 			],
 			"deck1": [
-				{
-					"card": "Genius"
-				}
+				"Genius"
 			],
 			"others": [
 							{
@@ -173,9 +137,7 @@
 
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man #27030a"
-				}
+				"Spider-Man #27030a"
 			]
 		}
 	}

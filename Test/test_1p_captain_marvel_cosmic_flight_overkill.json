@@ -15,25 +15,15 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Shocker"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Stampede"
-				}
+				"Shocker",
+				"Hydra Mercenary",
+				"Stampede"
 			],
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [],
 			"others": [
@@ -51,14 +41,10 @@
 				}
 			],
 			"identity1": [
-				{
-					"card": "Captain Marvel"
-				}
+				"Captain Marvel"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Cosmic Flight"
-				}
+				"Cosmic Flight"
 			]
 		}
 	},
@@ -89,40 +75,24 @@
 		],
 		"board": {
 			"discard_villain": [
-				{
-					"card": "Stampede"
-				},
-				{
-					"card": "Charge"
-				}
+				"Stampede",
+				"Charge"
 			],
 			"deck_villain": [
-				{
-					"card": "Shocker"
-				}
+				"Shocker"
 			],
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary"
 			],
 			"discard1": [
-				{
-					"card": "MockingBird #01083"
-				},
-				{
-					"card": "Cosmic Flight"
-				}
+				"MockingBird #01083",
+				"Cosmic Flight"
 			],
 			"identity1": [
 				{

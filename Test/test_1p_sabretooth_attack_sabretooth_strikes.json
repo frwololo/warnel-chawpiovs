@@ -23,23 +23,13 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary #01101"
-				},
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Sabretooth Strikes"
-				}
+				"Hydra Soldier",
+				"Hydra Mercenary #01101",
+				"Advance",
+				"Sabretooth Strikes"
 			],
 			"schemes": [
-				{
-					"card": "Stalked by Sabretooth - 1B"
-				},
+				"Stalked by Sabretooth - 1B",
 				{
 					"card": "Find the Senator",
 					"tokens": {
@@ -54,22 +44,14 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Strength"
-				}
+				"Energy",
+				"Strength"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Combat Training"
-				}
+				"Combat Training"
 			],
 			"enemies1": [],
 			"allies1": [
@@ -118,18 +100,12 @@
 				}
 			],
 			"discard_villain": [
-				{
-					"card": "Sabretooth Strikes"
-				},			
-				{
-					"card": "Advance"
-				},
+				"Sabretooth Strikes",			
+				"Advance",
 
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				}
+				"Hydra Soldier"
 			],
 			"schemes": [
 				{
@@ -152,35 +128,23 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				},
+				"Energy",
 
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Combat Training"
-				}
+				"Combat Training"
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Mercenary #01101"
-				}
+				"Hydra Mercenary #01101"
 			],
 			"discard1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"hand1": [
-							{
-					"card": "Strength"
-				}
+							"Strength"
 			]
 		}
 	}

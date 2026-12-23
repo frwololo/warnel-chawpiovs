@@ -15,9 +15,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Unus - 2"
-				}
+				"Unus - 2"
 			],
 			"schemes": [
 				{
@@ -40,34 +38,18 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Infinite Hunter"
-				}
+				"Advance",
+				"Hydra Mercenary",
+				"Infinite Hunter"
 			],
 			"discard1": [
-				{
-					"card": "Stored Energy"
-				},
-				{
-					"card": "Genius"
-				},
-				{
-					"card": "Advanced Suit"
-				}
+				"Stored Energy",
+				"Genius",
+				"Advanced Suit"
 			],
 			"deck1": [
-				{
-					"card": "Team Training"
-				},
-				{
-					"card": "Mockingbird"
-				}
+				"Team Training",
+				"Mockingbird"
 			],
 			"identity1": [
 				{
@@ -86,23 +68,13 @@
 				}
 			],
 			"allies1": [
-				{
-					"card": "Cable #45011"
-				}
+				"Cable #45011"
 			],
 			"hand1": [
-				{
-					"card": "Sidekick"
-				},
-				{
-					"card": "Side-by-Side"
-				},
-				{
-					"card": "The Power of Leadership"
-				},
-				{
-					"card": "Lead from the Front"
-				}
+				"Sidekick",
+				"Side-by-Side",
+				"The Power of Leadership",
+				"Lead from the Front"
 			]
 		}
 	},
@@ -135,14 +107,10 @@
 		],
 		"board": {
 			"discard_villain": [
-				{
-					"card": "Bomb Scare"
-				}
+				"Bomb Scare"
 			],
 			"villain": [
-				{
-					"card": "Unus - 2"
-				}
+				"Unus - 2"
 			],
 			"schemes": [
 				{
@@ -159,31 +127,17 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Infinite Hunter"
-				}
+				"Advance",
+				"Hydra Mercenary",
+				"Infinite Hunter"
 			],
 			"discard1": [
-				{
-					"card": "Stored Energy"
-				},
-				{
-					"card": "Genius"
-				},
-				{
-					"card": "Advanced Suit"
-				}
+				"Stored Energy",
+				"Genius",
+				"Advanced Suit"
 			],
 			"deck1": [
-				{
-					"card": "Team Training"
-				}
+				"Team Training"
 			],
 			"identity1": [
 				{
@@ -210,21 +164,11 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Sidekick"
-				},
-				{
-					"card": "Side-by-Side"
-				},
-				{
-					"card": "The Power of Leadership"
-				},
-				{
-					"card": "Lead from the Front"
-				},
-				{
-					"card": "Mockingbird"
-				}
+				"Sidekick",
+				"Side-by-Side",
+				"The Power of Leadership",
+				"Lead from the Front",
+				"Mockingbird"
 			]
 		}
 	}

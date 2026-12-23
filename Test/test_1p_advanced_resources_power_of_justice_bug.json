@@ -11,38 +11,22 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"hand1": [		
-				{
-					"card": "Swinging Web Kick"
-				},
-				{
-					"card": "The Power of Justice"
-				},
-				{
-					"card": "Emergency"
-				},
-				{
-					"card": "Strength"
-				},				
+				"Swinging Web Kick",
+				"The Power of Justice",
+				"Emergency",
+				"Strength",				
 			]
 		}
 	},
@@ -72,40 +56,24 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"hand1": [		
-				{
-					"card": "Emergency"
-				},
+				"Emergency",
 			],
 			"discard1": [
-				{
-					"card": "The Power of Justice"
-				},
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Swinging Web Kick"
-				},				
+				"The Power of Justice",
+				"Strength",
+				"Swinging Web Kick",				
 			]
 		}
 	}

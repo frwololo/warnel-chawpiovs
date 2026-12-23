@@ -15,41 +15,25 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Drang - 1"
-				}
+				"Drang - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Sound the Alarms #16140",
-				}				
+				"Advance",
+				"Hydra Mercenary",
+				"Sound the Alarms #16140"				
 			],
 			"schemes": [
-				{
-					"card": "Terrestrial Invasion - 1A #16061a"
-				},
+				"Terrestrial Invasion - 1A #16061a",
 
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Ms. Marvel"
-				}
+				"Ms. Marvel"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Combat Training"
-				}
+				"Combat Training"
 			],
 			"enemies1": [
 			],
@@ -57,12 +41,8 @@
 
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Strength"
-				}
+				"Mockingbird",
+				"Strength"
 			]
 		}
 	},
@@ -87,28 +67,20 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Drang - 1"
-				}
+				"Drang - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},				
+				"Advance",				
 			],
 			"schemes": [
-				{
-					"card": "Terrestrial Invasion - 1A #16061a"
-				},
+				"Terrestrial Invasion - 1A #16061a",
 				{
 					"card": "Sound the Alarms #16140",
 					"tokens": {"threat": 2}
 				}
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
 				{
@@ -117,25 +89,17 @@
 				}
 			],
 			"upgrade_support1": [
-				{
-					"card": "Combat Training"
-				}
+				"Combat Training"
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Mercenary"
-				},				
+				"Hydra Mercenary",				
 			],
 			"allies1": [
 
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Strength"
-				}
+				"Mockingbird",
+				"Strength"
 			]
 		}
 	}

@@ -22,12 +22,8 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary",
+				"Hydra Mercenary"
 			],
 			"schemes": [
 				{
@@ -138,9 +134,7 @@
 				}
 			],
 			"discard1": [
-				{
-					"card": "Strength #01090"
-				}
+				"Strength #01090"
 			],
 			"upgrade_support2": [
 				{

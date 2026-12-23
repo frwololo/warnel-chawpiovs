@@ -11,49 +11,31 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"schemes": [
-				{
-					"card": "01097b",
-				},			
+				"01097b",			
 			],
 			"deck1": [
-				{
-					"card": "Make the Call"
-				}
+				"Make the Call"
 			],
 			"identity1": [
-				{
-					"card": "Captain America"
-				}
+				"Captain America"
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Bomber",
-				},
+				"Hydra Bomber",
 				{
 					"card": "Shocker",
 					"tokens": {"damage": 1},
 				},				
 			],
 			"upgrade_support1": [
-				{
-					"card": "Captain America's Shield"
-				}
+				"Captain America's Shield"
 			],
 			"hand1": [
-				{
-					"card": "Jessica Jones"
-				},
-				{
-					"card": "Falcon - Sam Wilson"
-				},				
-				{
-					"card": "Shield Toss"
-				},	
+				"Jessica Jones",
+				"Falcon - Sam Wilson",				
+				"Shield Toss",	
 			
 			]
 		}
@@ -83,9 +65,7 @@
 		],
 		"board": {
 			"discard_villain": [
-				{
-					"card": "Hydra Bomber",					
-				},			
+				"Hydra Bomber",			
 			],
 			"villain": [
 				{
@@ -94,19 +74,13 @@
 				}
 			],
 			"schemes": [
-				{
-					"card": "01097b",
-				},			
+				"01097b",			
 			],
 			"deck1": [
-				{
-					"card": "Make the Call"
-				}
+				"Make the Call"
 			],
 			"identity1": [
-				{
-					"card": "Captain America"
-				}
+				"Captain America"
 			],
 			"enemies1": [
 
@@ -116,20 +90,12 @@
 				},				
 			],
 			"hand1": [
-				{
-					"card": "Captain America's Shield"
-				}
+				"Captain America's Shield"
 			],
 			"discard1": [				
-				{
-					"card": "Jessica Jones"
-				},
-				{
-					"card": "Falcon - Sam Wilson"
-				},				
-				{
-					"card": "Shield Toss"
-				},
+				"Jessica Jones",
+				"Falcon - Sam Wilson",				
+				"Shield Toss",
 			
 			]
 		}

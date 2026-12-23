@@ -16,32 +16,22 @@
 		],
 		"board": {
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "She-Hulk"
-				}
+				"She-Hulk"
 			],
 			"upgrade_support1": [],
 			"enemies1": [],
 			"allies1": [],
 			"hand1": [
-				{
-					"card": "Strength"
-				}
+				"Strength"
 			],
 			"villain": [
-				{
-					"card": "Sabretooth - 1 #32060"
-				}
+				"Sabretooth - 1 #32060"
 			],
 			"schemes": [
-				{
-					"card": "Stalked by Sabretooth - 1B"
-				},
+				"Stalked by Sabretooth - 1B",
 				{
 					"card": "Frightened Police",
 					"tokens": {
@@ -50,20 +40,12 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Advance"
-				}
+				"Hydra Regular",
+				"Hydra Mercenary",
+				"Advance"
 			],
 			"set_aside": [
-				{
-					"card": "Nimrod"
-				}
+				"Nimrod"
 			]
 		}
 	},
@@ -96,55 +78,33 @@
 		],
 		"board": {
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "She-Hulk"
-				}
+				"She-Hulk"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Metro P.D."
-				}
+				"Metro P.D."
 			],
 			"enemies1": [],
 			"allies1": [],
 			"hand1": [
-				{
-					"card": "Strength"
-				}
+				"Strength"
 			],
 			"villain": [
-				{
-					"card": "Sabretooth - 1 #32060"
-				}
+				"Sabretooth - 1 #32060"
 			],
 			"schemes": [
-				{
-					"card": "Stalked by Sabretooth - 1B"
-				}
+				"Stalked by Sabretooth - 1B"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Nimrod"
-				}
+				"Hydra Regular",
+				"Hydra Mercenary",
+				"Advance",
+				"Nimrod"
 			],
 			"set_aside": [
-				{
-					"card": "Frightened Police"
-				}
+				"Frightened Police"
 			]
 		}
 	}

@@ -11,9 +11,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Black Widow - 1 #50064"
-				}
+				"Black Widow - 1 #50064"
 			],
 			"schemes": [
 				{
@@ -30,28 +28,16 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Regular"
-				}
+				"Advance",
+				"Hydra Mercenary",
+				"Hydra Regular"
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "The douglass"
-				}
+				"Mockingbird",
+				"The douglass"
 			],
 			"identity1": [
-				{
-					"card": "Maria Hill"
-				}
+				"Maria Hill"
 			],
 			"allies1": [
 				{
@@ -76,15 +62,9 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Organizational Support"
-				},
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Super Spies"
-				}
+				"Organizational Support",
+				"Strength",
+				"Super Spies"
 			]
 		}
 	},
@@ -105,9 +85,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Black Widow - 1 #50064"
-				}
+				"Black Widow - 1 #50064"
 			],
 			"schemes": [
 				{
@@ -124,30 +102,18 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Advance",
+				"Hydra Mercenary"
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "The douglass"
-				}
+				"Mockingbird",
+				"The douglass"
 			],
 			"identity1": [
-				{
-					"card": "Maria Hill"
-				}
+				"Maria Hill"
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Regular"
-				}
+				"Hydra Regular"
 			],
 			"allies1": [
 				{
@@ -172,15 +138,9 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Organizational Support"
-				},
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Super Spies"
-				}
+				"Organizational Support",
+				"Strength",
+				"Super Spies"
 			]
 		}
 	}

@@ -11,20 +11,12 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Blind Side"
-				}
+				"Hydra Soldier",
+				"Hydra Mercenary",
+				"Blind Side"
 			],
 			"villain": [
-				{
-					"card": "Drang - 1"
-				}
+				"Drang - 1"
 			],
 			"schemes": [
 				{
@@ -35,30 +27,18 @@
 				}
 			],
 			"identity1": [
-				{
-					"card": "Rocket Raccoon #16029a"
-				}
+				"Rocket Raccoon #16029a"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Milano"
-				}
+				"Milano"
 			],
 			"deck1": [
-				{
-					"card": "the Power of Aggression"
-				},
-				{
-					"card": "Mockingbird"
-				}
+				"the Power of Aggression",
+				"Mockingbird"
 			],
 			"hand1": [
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Looking for Trouble"
-				}
+				"Strength",
+				"Looking for Trouble"
 			],
 			"villain_misc": [
 				{
@@ -103,22 +83,14 @@
 		],
 		"board": {
 			"discard_villain": [
-				{
-					"card": "Blind Side"
-				}
+				"Blind Side"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Soldier",
+				"Hydra Mercenary"
 			],
 			"villain": [
-				{
-					"card": "Drang - 1"
-				}
+				"Drang - 1"
 			],
 			"schemes": [
 				{
@@ -129,32 +101,20 @@
 				}
 			],
 			"identity1": [
-				{
-					"card": "Rocket Raccoon #16029a"
-				}
+				"Rocket Raccoon #16029a"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Milano"
-				}
+				"Milano"
 			],
 			"deck1": [
-				{
-					"card": "the Power of Aggression"
-				},
-				{
-					"card": "Mockingbird"
-				}
+				"the Power of Aggression",
+				"Mockingbird"
 			],
 			"discard1": [
-				{
-					"card": "Strength"
-				}
+				"Strength"
 			],
 			"hand1": [
-				{
-					"card": "Looking for Trouble"
-				}
+				"Looking for Trouble"
 			],
 			"villain_misc": [
 				{

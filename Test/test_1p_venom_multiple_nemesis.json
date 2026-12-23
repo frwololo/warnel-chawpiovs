@@ -16,19 +16,13 @@
 					"card": "Gang-Up #01189",
 					"owner_hero_id": 0
 				},
-				{
-					"card": "Hydra Regular"
-				},
+				"Hydra Regular",
 				{
 					"card": "Advance #01186",
 					"owner_hero_id": 0
 				},
-				{
-					"card": "Magnetic Bubble"
-				},
-				{
-					"card": "Shadow of the past"
-				}
+				"Magnetic Bubble",
+				"Shadow of the past"
 			],
 			"villain": [
 				{
@@ -51,21 +45,11 @@
 			"villain_misc": [],
 			"victory_display": [],
 			"set_aside": [
-				{
-					"card": "Enraged Symbiote #20025"
-				},
-				{
-					"card": "Enraged Symbiote #20025"
-				},
-				{
-					"card": "Enraged Symbiote #20025"
-				},
-				{
-					"card": "Enraged Symbiote #20025"
-				},
-				{
-					"card": "Klyntar Frenzy #20024"
-				}
+				"Enraged Symbiote #20025",
+				"Enraged Symbiote #20025",
+				"Enraged Symbiote #20025",
+				"Enraged Symbiote #20025",
+				"Klyntar Frenzy #20024"
 			],
 			"removed_from_game": [],
 			"tmp_pile1": [],
@@ -74,9 +58,7 @@
 			"encounters_facedown1": [],
 			"encounters_reveal1": [],
 			"deck1": [
-				{
-					"card": "MockingBird"
-				}
+				"MockingBird"
 			],
 			"hand1": [],
 			"discard1": [
@@ -115,25 +97,19 @@
 		],
 		"board": {
 			"discard_villain": [
-							{
-					"card": "Shadow of the past"
-				}
+							"Shadow of the past"
 			],
 			"deck_villain": [
 				{
 					"card": "Gang-Up #01189",
 					"owner_hero_id": 0
 				},
-				{
-					"card": "Hydra Regular"
-				},
+				"Hydra Regular",
 				{
 					"card": "Advance #01186",
 					"owner_hero_id": 0
 				},
-				{
-					"card": "Magnetic Bubble"
-				},
+				"Magnetic Bubble",
 
 			],
 			"villain": [
@@ -153,9 +129,7 @@
 						"magnet": 1
 					}
 				},
-				{
-					"card": "Klyntar Frenzy #20024"
-				}
+				"Klyntar Frenzy #20024"
 			],
 			"villain_misc": [],
 			"victory_display": [],
@@ -167,9 +141,7 @@
 			"encounters_facedown1": [],
 			"encounters_reveal1": [],
 			"deck1": [
-				{
-					"card": "MockingBird"
-				}
+				"MockingBird"
 			],
 			"hand1": [],
 			"discard1": [
@@ -179,18 +151,10 @@
 				}
 			],
 			"enemies1": [
-				{
-					"card": "Enraged Symbiote #20025"
-				},
-				{
-					"card": "Enraged Symbiote #20025"
-				},
-				{
-					"card": "Enraged Symbiote #20025"
-				},
-				{
-					"card": "Enraged Symbiote #20025"
-				}
+				"Enraged Symbiote #20025",
+				"Enraged Symbiote #20025",
+				"Enraged Symbiote #20025",
+				"Enraged Symbiote #20025"
 			],
 			"identity1": [
 				{

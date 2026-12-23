@@ -15,9 +15,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Mister sinister - 1"
-				}
+				"Mister sinister - 1"
 			],
 			"schemes": [
 				{
@@ -28,15 +26,9 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Regular"
-				}
+				"Advance",
+				"Hydra Mercenary",
+				"Hydra Regular"
 			],
 			"others": [
 				{
@@ -45,25 +37,15 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Followed"
-				},
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Overwatch"
-				}
+				"Followed",
+				"Mockingbird",
+				"Overwatch"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Ham"
-				}
+				"Spider-Ham"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Web of Life and Destiny #30023"
-				}
+				"Web of Life and Destiny #30023"
 			],
 			"allies1": [
 				{
@@ -74,12 +56,8 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Making an entrance"
-				},
-				{
-					"card": "Spider-Man - Pavitr Prabhakar"
-				}
+				"Making an entrance",
+				"Spider-Man - Pavitr Prabhakar"
 			]
 		}
 	},
@@ -114,9 +92,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Mister sinister - 1"
-				}
+				"Mister sinister - 1"
 			],
 			"schemes": [
 				{
@@ -127,12 +103,8 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Advance",
+				"Hydra Mercenary"
 			],
 			"others": [
 				{
@@ -141,39 +113,23 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Followed"
-				}
+				"Followed"
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Regular"
-				}
+				"Hydra Regular"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Ham"
-				}
+				"Spider-Ham"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Web of Life and Destiny"
-				}
+				"Web of Life and Destiny"
 			],
 			"discard1": [],
 			"hand1": [
-				{
-					"card": "Making an entrance"
-				},
-				{
-					"card": "Spider-Man - Pavitr Prabhakar"
-				},
-				{
-					"card": "Overwatch"
-				},
-				{
-					"card": "Mockingbird"
-				}
+				"Making an entrance",
+				"Spider-Man - Pavitr Prabhakar",
+				"Overwatch",
+				"Mockingbird"
 			]
 		}
 	}

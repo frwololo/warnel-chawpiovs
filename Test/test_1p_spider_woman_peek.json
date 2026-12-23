@@ -11,30 +11,18 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Crossbones - 1"
-				}
+				"Crossbones - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Armored Guard"
-				},
-				{
-					"card": "Assault"
-				}
+				"Hydra Soldier",
+				"Armored Guard",
+				"Assault"
 			],
 			"schemes": [
-				{
-					"card": "Attack on Mount Athena"
-				}
+				"Attack on Mount Athena"
 			],
 			"deck1": [
-				{
-					"card": "Pheromones"
-				}
+				"Pheromones"
 			],
 			"identity1": [
 				{
@@ -45,12 +33,8 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Venom Blast"
-				},
-				{
-					"card": "The Power of Aggression"
-				}
+				"Venom Blast",
+				"The Power of Aggression"
 			]
 		}
 	},
@@ -79,44 +63,28 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Crossbones - 1"
-				}
+				"Crossbones - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Armored Guard"
-				},
+				"Hydra Soldier",
+				"Armored Guard",
 				{
 					"card": "Assault",
 					"is_viewed": true
 				}
 			],
 			"schemes": [
-				{
-					"card": "Attack on Mount Athena"
-				}
+				"Attack on Mount Athena"
 			],
 			"deck1": [
-				{
-					"card": "Pheromones"
-				}
+				"Pheromones"
 			],
 			"identity1": [
-				{
-					"card": "Jessica Drew",
-				}
+				"Jessica Drew"
 			],
 			"hand1": [
-				{
-					"card": "Venom Blast"
-				},
-				{
-					"card": "The Power of Aggression"
-				}
+				"Venom Blast",
+				"The Power of Aggression"
 			]
 		}
 	}

@@ -23,12 +23,8 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary",
+				"Hydra Mercenary"
 			],
 			"schemes": [
 				{
@@ -103,31 +99,17 @@
 		"board": {
 			"hand1": [
 
-				{
-					"card": "Strength"
-				},			
-				{
-					"card": "Genius"
-				},
-				{
-					"card": "Power Man and Iron Fist"
-				},
-				{
-					"card": "Iron Fist #62012"
-				}
+				"Strength",			
+				"Genius",
+				"Power Man and Iron Fist",
+				"Iron Fist #62012"
 			],
 			"deck1": [
-				{
-					"card": "Misty Knight #62013"
-				}
+				"Misty Knight #62013"
 			],
 			"discard1": [
-				{
-					"card": "Energy"
-				},			
-				{
-					"card": "Dynamic Duo"
-				},
+				"Energy",			
+				"Dynamic Duo",
 
 			]
 		}

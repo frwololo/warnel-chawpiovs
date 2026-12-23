@@ -11,14 +11,10 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Venom Goblin - 1"
-				}
+				"Venom Goblin - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Symbiotic Thrall"
-				}
+				"Symbiotic Thrall"
 			],
 			"schemes": [
 				{
@@ -28,30 +24,18 @@
 						"glider": 1
 					}
 				},
-				{
-					"card": "Midtown Manhattan - C"
-				},
-				{
-					"card": "Upper Manhattan - D"
-				},
-				{
-					"card": "Festering Mass"
-				}
+				"Midtown Manhattan - C",
+				"Upper Manhattan - D",
+				"Festering Mass"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Government Liaison"
-				}
+				"Government Liaison"
 			],
 			"hand1": [
-				{
-					"card": "Field Agent"
-				}
+				"Field Agent"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man #27030a"
-				}
+				"Spider-Man #27030a"
 			]
 		}
 	},
@@ -80,14 +64,10 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Venom Goblin - 1"
-				}
+				"Venom Goblin - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Symbiotic Thrall"
-				}
+				"Symbiotic Thrall"
 			],
 			"schemes": [
 				{
@@ -97,29 +77,17 @@
 						"glider": 1
 					}
 				},
-				{
-					"card": "Midtown Manhattan - C"
-				},
-				{
-					"card": "Upper Manhattan - D"
-				},
-				{
-					"card": "Festering Mass"
-				}
+				"Midtown Manhattan - C",
+				"Upper Manhattan - D",
+				"Festering Mass"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Government Liaison"
-				},
-				{
-					"card": "Field Agent"
-				}
+				"Government Liaison",
+				"Field Agent"
 			],
 			"hand1": [],
 			"identity1": [
-				{
-					"card": "Spider-Man #27030a"
-				}
+				"Spider-Man #27030a"
 			]
 		}
 	}

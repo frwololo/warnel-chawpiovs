@@ -11,39 +11,21 @@
 		],
 		"board": {
 			"deck_infinity_stone": [
-				{
-					"card": "Time Stone"
-				},
-				{
-					"card": "Power Stone #21131"
-				}
+				"Time Stone",
+				"Power Stone #21131"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Bomber"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Advance"
-				}
+				"Hydra Bomber",
+				"Hydra Mercenary",
+				"Hydra Soldier",
+				"Advance"
 			],
 			"set_aside": [
-							{
-					"card": "Balance the Scales #21115a"
-				},
-							{
-					"card": "Balance the Scales #21115b"
-				}				
+							"Balance the Scales #21115a",
+							"Balance the Scales #21115b"				
 			],
 			"villain": [
-				{
-					"card": "Thanos - 1"
-				}
+				"Thanos - 1"
 			],
 			"schemes": [
 				{
@@ -54,50 +36,26 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Photon Speed"
-				},
-				{
-					"card": "Genius"
-				},
-				{
-					"card": "Inspired"
-				},
-				{
-					"card": "Pulsar shield"
-				}
+				"Mockingbird",
+				"Photon Speed",
+				"Genius",
+				"Inspired",
+				"Pulsar shield"
 			],
 			"discard1": [
-				{
-					"card": "Gamma Blast"
-				},
-				{
-					"card": "Speed of Light"
-				},
-				{
-					"card": "Energy Duplication"
-				},
-				{
-					"card": "Make the Call"
-				}
+				"Gamma Blast",
+				"Speed of Light",
+				"Energy Duplication",
+				"Make the Call"
 			],
 			"villain_misc": [
-				{
-					"card": "Soul Stone"
-				}
+				"Soul Stone"
 			],
 			"identity1": [
-				{
-					"card": "Monica Rambeau"
-				}
+				"Monica Rambeau"
 			],
 			"hand1": [
-				{
-					"card": "Strength"
-				}
+				"Strength"
 			]
 		}
 	},
@@ -118,98 +76,54 @@
 		],
 		"board": {
 			"deck_infinity_stone": [
-				{
-					"card": "Time Stone"
-				},
-				{
-					"card": "Power Stone #21131"
-				}
+				"Time Stone",
+				"Power Stone #21131"
 			],
 			"discard_villain": [
-				{
-					"card": "Advance"
-				}
+				"Advance"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Bomber"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Bomber",
+				"Hydra Mercenary"
 			],
 			"villain": [
-				{
-					"card": "Thanos - 1"
-				}
+				"Thanos - 1"
 			],
 			"villain_misc": [
-				{
-					"card": "Soul Stone"
-				}
+				"Soul Stone"
 			],
 			"schemes": [
-				{
-					"card": "Balance the Scales"
-				}
+				"Balance the Scales"
 			],
 			"set_aside": [
-				{
-					"card": "The Infinity Stones"
-				},
-				{
-					"card": "Speed of Light"
-				},
-				{
-					"card": "Energy Duplication"
-				},
-				{
-					"card": "Genius"
-				},
-				{
-					"card": "Mockingbird"
-				}
+				"The Infinity Stones",
+				"Speed of Light",
+				"Energy Duplication",
+				"Genius",
+				"Mockingbird"
 			],
 			"deck1": [
-				{
-					"card": "Pulsar shield"
-				},			
-				{
-					"card": "Make the Call"
-				},
-				{
-					"card": "Inspired"
-				},				
-				{
-					"card": "Photon Speed"
-				},
-				{
-					"card": "Gamma Blast"
-				},				
+				"Pulsar shield",			
+				"Make the Call",
+				"Inspired",				
+				"Photon Speed",
+				"Gamma Blast",				
 
 
 
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Soldier"
-				}
+				"Hydra Soldier"
 			],
 			"discard1": [],
 			"enemies1": [
-				{
-					"card": "Hydra Soldier"
-				}
+				"Hydra Soldier"
 			],
 			"identity1": [
-				{
-					"card": "Monica Rambeau"
-				}
+				"Monica Rambeau"
 			],
 			"hand1": [
-				{
-					"card": "Strength"
-				}
+				"Strength"
 			]
 		}
 	}

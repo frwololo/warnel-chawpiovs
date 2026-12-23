@@ -11,18 +11,10 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Armored Guard"
-				},
-				{
-					"card": "Captured by Hydra"
-				}
+				"Hydra Soldier",
+				"Hydra Mercenary",
+				"Armored Guard",
+				"Captured by Hydra"
 			],
 			"villain": [
 				{
@@ -41,28 +33,16 @@
 				}
 			],
 			"identity1": [
-				{
-					"card": "Spider-Woman"
-				}
+				"Spider-Woman"
 			],
 			"hand1": [
-				{
-					"card": "Moon Knight - Marc Spector #04097"
-				},
-				{
-					"card": "The Power of Justice"
-				}
+				"Moon Knight - Marc Spector #04097",
+				"The Power of Justice"
 			],
 			"deck1": [
-				{
-					"card": "Heroic Intuition"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "The Power of Aggression"
-				}
+				"Heroic Intuition",
+				"Energy",
+				"The Power of Aggression"
 			]
 		}
 	},
@@ -87,18 +67,10 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Armored Guard"
-				},
-				{
-					"card": "Captured by Hydra"
-				}
+				"Hydra Soldier",
+				"Hydra Mercenary",
+				"Armored Guard",
+				"Captured by Hydra"
 			],
 			"villain": [
 				{
@@ -117,32 +89,20 @@
 				}
 			],
 			"identity1": [
-				{
-					"card": "Spider-Woman"
-				}
+				"Spider-Woman"
 			],
 			"discard1": [
-				{
-					"card": "The Power of Justice"
-				}
+				"The Power of Justice"
 			],
 			"hand1": [
-				{
-					"card": "The Power of Aggression"
-				},				
-				{
-					"card": "Energy"
-				},		
+				"The Power of Aggression",				
+				"Energy",		
 			],
 			"allies1": [
-				{
-					"card": "Moon Knight - Marc Spector #04097"
-				}
+				"Moon Knight - Marc Spector #04097"
 			],
 			"deck1": [
-				{
-					"card": "Heroic Intuition"
-				},
+				"Heroic Intuition",
 			]
 		}
 	}

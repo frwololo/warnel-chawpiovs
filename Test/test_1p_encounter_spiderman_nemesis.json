@@ -16,54 +16,30 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"deck_villain":[
-				{
-					"card": "shadow of the past"
-				},				
+				"shadow of the past",				
 			],
 			"set_aside": [
-				{
-					"card": "Vulture"
-				},	
-				{
-					"card": "Sweeping Swoop"
-				},	
-				{
-					"card": "The Vulture's Plans"
-				},	
-				{
-					"card": "Highway Robbery"
-				},	
-				{
-					"card": "Sweeping Swoop"
-				},					
+				"Vulture",	
+				"Sweeping Swoop",	
+				"The Vulture's Plans",	
+				"Highway Robbery",	
+				"Sweeping Swoop",					
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},			
-				{
-					"card": "01002"
-				}
+				"Mockingbird",			
+				"01002"
 			]
 		}
 	},
@@ -93,45 +69,27 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"discard_villain":[
-				{
-					"card": "shadow of the past"
-				},						
+				"shadow of the past",						
 			],
 			"others": [
-				{
-					"card": "any_card"
-				}			
+				"any_card"			
 			],
 			"deck_villain": [	
-				{
-					"card": "Sweeping Swoop"
-				},	
-				{
-					"card": "The Vulture's plans"
-				},	
-				{
-					"card": "Sweeping Swoop"
-				},					
+				"Sweeping Swoop",	
+				"The Vulture's plans",	
+				"Sweeping Swoop",					
 			],
 			"set_aside" :[
 			],
 			"schemes": [
-				{
-					"card": "01097b",
-				},
-				{
-					"card": "Highway Robbery",
-				}
+				"01097b",
+				"Highway Robbery"
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
 				{
@@ -140,14 +98,10 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "any_card"
-				},
+				"any_card",
 			],
 			"enemies1": [
-				{
-					"card": "Vulture"
-				},
+				"Vulture",
 			]
 		}
 	}

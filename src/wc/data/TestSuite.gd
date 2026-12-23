@@ -2393,7 +2393,11 @@ static func get_all_card_ids(json_data):
 					result+= get_all_card_ids(json_data[key])
 		TYPE_ARRAY:
 			for item in json_data:
-				result+= get_all_card_ids(item)
+				#zones can list cards by name only ("discard1": ["Energy"])
+				if typeof(item) == TYPE_STRING:
+					result.append(item)
+				else:
+					result+= get_all_card_ids(item)
 		_ :
 			return []
 	return result

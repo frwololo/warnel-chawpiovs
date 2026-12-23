@@ -11,9 +11,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"schemes": [
 				{
@@ -24,9 +22,7 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
 				{
@@ -37,15 +33,9 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Multitalented"
-				},
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Jubilee's Coat"
-				}
+				"Multitalented",
+				"Strength",
+				"Jubilee's Coat"
 			]
 		}
 	},
@@ -98,9 +88,7 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
 				{
@@ -112,15 +100,9 @@
 			],
 			"hand1": [],
 			"discard1": [
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Jubilee's Coat"
-				},
-				{
-					"card": "Multitalented"
-				}
+				"Strength",
+				"Jubilee's Coat",
+				"Multitalented"
 			]
 		}
 	}

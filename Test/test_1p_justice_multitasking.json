@@ -11,14 +11,10 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Venom Goblin - 1"
-				}
+				"Venom Goblin - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Symbiotic Thrall"
-				}
+				"Symbiotic Thrall"
 			],
 			"schemes": [
 				{
@@ -28,9 +24,7 @@
 						"glider": 1
 					}
 				},
-				{
-					"card": "Midtown Manhattan - C"
-				},
+				"Midtown Manhattan - C",
 				{
 					"card": "Upper Manhattan - D",
 					"tokens": {
@@ -38,9 +32,7 @@
 						"glider": 1
 					}
 				},
-				{
-					"card": "Festering Mass"
-				}
+				"Festering Mass"
 			],
 			"enemies1": [
 				{
@@ -51,17 +43,11 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Multitasking"
-				},
-				{
-					"card": "Surveillance Team"
-				}
+				"Multitasking",
+				"Surveillance Team"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man #27030a"
-				}
+				"Spider-Man #27030a"
 			]
 		}
 	},
@@ -97,14 +83,10 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Venom Goblin - 1"
-				}
+				"Venom Goblin - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Symbiotic Thrall"
-				}
+				"Symbiotic Thrall"
 			],
 			"schemes": [
 				{
@@ -114,9 +96,7 @@
 						"glider": 1
 					}
 				},
-				{
-					"card": "Midtown Manhattan - C"
-				},
+				"Midtown Manhattan - C",
 				{
 					"card": "Upper Manhattan - D",
 					"tokens": {
@@ -124,9 +104,7 @@
 						"glider": 1
 					}
 				},
-				{
-					"card": "Festering Mass"
-				}
+				"Festering Mass"
 			],
 			"enemies1": [
 				{
@@ -137,17 +115,11 @@
 				}
 			],
 			"discard1": [
-				{
-					"card": "Surveillance Team"
-				},
-				{
-					"card": "Multitasking"
-				}
+				"Surveillance Team",
+				"Multitasking"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man #27030a"
-				}
+				"Spider-Man #27030a"
 			]
 		}
 	}

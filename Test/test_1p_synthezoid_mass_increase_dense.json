@@ -15,47 +15,25 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Vision - 1"
-				}
+				"Vision - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary",
+				"Hydra Mercenary"
 			],
 			"schemes": [
-				{
-					"card": "57044b"
-				}
+				"57044b"
 			],
 			"identity1": [
-				{
-					"card": "Iron Fist #64001a"
-				}
+				"Iron Fist #64001a"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				}
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy"
 			],
 			"others": [
 				{
@@ -102,17 +80,11 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary",
+				"Hydra Mercenary"
 			],
 			"schemes": [
-				{
-					"card": "57044b"
-				}
+				"57044b"
 			],
 			"identity1": [
 				{
@@ -124,24 +96,12 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				}
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy"
 			],
 			"others": [
 				{
@@ -150,9 +110,7 @@
 				}
 			],
 			"discard_villain": [
-				{
-					"card": "Mass Increase"
-				}
+				"Mass Increase"
 			]
 		}
 	}

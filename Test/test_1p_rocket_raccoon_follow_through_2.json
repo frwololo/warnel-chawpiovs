@@ -11,20 +11,12 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Armored Guard"
-				}				
+				"Hydra Soldier",
+				"Hydra Mercenary",
+				"Armored Guard"				
 			],
 			"villain": [
-				{
-					"card": "Drang - 1"
-				}
+				"Drang - 1"
 			],
 			"schemes": [
 				{
@@ -33,39 +25,25 @@
 				}
 			],
 			"identity1": [
-				{
-					"card": "Rocket Raccoon #16029a"
-				}
+				"Rocket Raccoon #16029a"
 			],
 			"deck1": [
-				{
-					"card": "the Power of Aggression"
-				},
-				{
-					"card": "Mockingbird"
-				}					
+				"the Power of Aggression",
+				"Mockingbird"					
 			],
 			"enemies1": [
-				{
-					"card": "badoon assassin"
-				}
+				"badoon assassin"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Follow Through"
-				},
-				{
-					"card": "Follow Through"
-				},	
+				"Follow Through",
+				"Follow Through",	
 				{
 					"card": "Hand Cannon",
 					"tokens": {"charge": 2}
 				},					
 			],
 			"hand1": [
-				{
-					"card": "01056",
-				}
+				"01056"
 			],
 			"villain_misc": [
 				{
@@ -111,20 +89,12 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Armored Guard"
-				}				
+				"Hydra Soldier",
+				"Hydra Mercenary",
+				"Armored Guard"				
 			],
 			"discard_villain": [
-				{
-					"card": "badoon assassin"
-				}
+				"badoon assassin"
 			],
 			"villain": [
 				{
@@ -139,36 +109,22 @@
 				}
 			],
 			"identity1": [
-				{
-					"card": "Rocket Raccoon #16029a"
-				}
+				"Rocket Raccoon #16029a"
 			],
 			"deck1": [
-				{
-					"card": "the Power of Aggression"
-				},					
+				"the Power of Aggression",					
 			],
 			"enemies1": [
 
 			],
 			"upgrade_support1": [
-				{
-					"card": "Follow Through"
-				},
-				{
-					"card": "Follow Through"
-				},	
-				{
-					"card": "Hand Cannon"
-				},					
+				"Follow Through",
+				"Follow Through",	
+				"Hand Cannon",					
 			],
 			"hand1": [
-				{
-					"card": "01056",
-				},
-				{
-					"card": "Mockingbird"
-				}				
+				"01056",
+				"Mockingbird"				
 			],
 			"villain_misc": [
 				{

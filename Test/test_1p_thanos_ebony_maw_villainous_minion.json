@@ -11,26 +11,14 @@
 		],
 		"board": {
 			"deck_infinity_stone": [
-				{
-					"card": "Time Stone"
-				},
-				{
-					"card": "Power Stone #21131"
-				}
+				"Time Stone",
+				"Power Stone #21131"
 			],
 			"deck_villain": [
-				{
-					"card": "Masterplan"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Advance"
-				}
+				"Masterplan",
+				"Hydra Mercenary",
+				"Hydra Soldier",
+				"Advance"
 			],
 			"villain": [
 				{
@@ -41,39 +29,25 @@
 				}
 			],
 			"schemes": [
-				{
-					"card": "The Infinity Stones"
-				}
+				"The Infinity Stones"
 			],
 			"enemies1": [
-				{
-					"card": "Ebony Maw"
-				}
+				"Ebony Maw"
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"villain_misc": [
-				{
-					"card": "Soul Stone"
-				}
+				"Soul Stone"
 			],
 			"identity1": [
-				{
-					"card": "Spectrum #21001a"
-				}
+				"Spectrum #21001a"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Gamma"
-				}
+				"Gamma"
 			],
 			"hand1": [
-				{
-					"card": "Gamma Blast"
-				}
+				"Gamma Blast"
 			]
 		}
 	},
@@ -104,25 +78,15 @@
 		],
 		"board": {
 			"deck_infinity_stone": [
-				{
-					"card": "Time Stone"
-				},
-				{
-					"card": "Power Stone #21131"
-				}
+				"Time Stone",
+				"Power Stone #21131"
 			],
 			"discard_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Soldier"
-				}
+				"Advance",
+				"Hydra Soldier"
 			],
 			"deck_villain": [
-				{
-					"card": "Masterplan"
-				}
+				"Masterplan"
 			],
 			"villain": [
 				{
@@ -133,27 +97,17 @@
 				}
 			],
 			"schemes": [
-				{
-					"card": "The Infinity Stones"
-				}
+				"The Infinity Stones"
 			],
 			"enemies1": [
-				{
-					"card": "Ebony Maw"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Ebony Maw",
+				"Hydra Mercenary"
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"villain_misc": [
-				{
-					"card": "Soul Stone"
-				}
+				"Soul Stone"
 			],
 			"identity1": [
 				{
@@ -162,14 +116,10 @@
 				}
 			],
 			"upgrade_support1": [
-				{
-					"card": "Gamma"
-				}
+				"Gamma"
 			],
 			"hand1": [
-				{
-					"card": "Gamma Blast"
-				}
+				"Gamma Blast"
 			]
 		}
 	}

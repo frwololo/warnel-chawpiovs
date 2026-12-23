@@ -20,32 +20,16 @@
 				}
 			],
 			"set_aside": [
-				{
-					"card": "Electro - 1"
-				},
-				{
-					"card": "Vulture - 1"
-				},
-				{
-					"card": "Hobgoblin - 1"
-				},
-				{
-					"card": "Kraven the Hunter - 1"
-				},
-				{
-					"card": "Scorpion - 1"
-				}
+				"Electro - 1",
+				"Vulture - 1",
+				"Hobgoblin - 1",
+				"Kraven the Hunter - 1",
+				"Scorpion - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Frequent Flyers"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Advance"
-				}
+				"Frequent Flyers",
+				"Hydra Mercenary",
+				"Advance"
 			],
 			"schemes": [
 				{
@@ -62,29 +46,15 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Power within"
-				},
-				{
-					"card": "Defense Mechanism"
-				},
-				{
-					"card": "Web-Shot"
-				},
-				{
-					"card": "Jefferson Davis"
-				},
-				{
-					"card": "Ganke Lee"
-				}
+				"Strength",
+				"Power within",
+				"Defense Mechanism",
+				"Web-Shot",
+				"Jefferson Davis",
+				"Ganke Lee"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man #27030a"
-				}
+				"Spider-Man #27030a"
 			]
 		}
 	},
@@ -126,32 +96,16 @@
 				}
 			],
 			"set_aside": [
-				{
-					"card": "Electro - 1"
-				},
-				{
-					"card": "Vulture - 1"
-				},
-				{
-					"card": "Hobgoblin - 1"
-				},
-				{
-					"card": "Kraven the Hunter - 1"
-				},
-				{
-					"card": "Scorpion - 1"
-				}
+				"Electro - 1",
+				"Vulture - 1",
+				"Hobgoblin - 1",
+				"Kraven the Hunter - 1",
+				"Scorpion - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Frequent Flyers"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Advance"
-				}
+				"Frequent Flyers",
+				"Hydra Mercenary",
+				"Advance"
 			],
 			"schemes": [
 				{
@@ -160,29 +114,15 @@
 						"threat": 2
 					}
 				},
-				{
-					"card": "Light at the End #27102b"
-				}
+				"Light at the End #27102b"
 			],
 			"deck1": [
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Power within"
-				},
-				{
-					"card": "Defense Mechanism"
-				},
-				{
-					"card": "Web-Shot"
-				},
-				{
-					"card": "Jefferson Davis"
-				},
-				{
-					"card": "Ganke Lee"
-				}
+				"Strength",
+				"Power within",
+				"Defense Mechanism",
+				"Web-Shot",
+				"Jefferson Davis",
+				"Ganke Lee"
 			],
 			"identity1": [
 				{

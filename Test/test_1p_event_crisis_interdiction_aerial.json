@@ -11,9 +11,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094",
-				}
+				"01094"
 			],
 			"schemes": [
 				{
@@ -26,27 +24,17 @@
 				},				
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "Captain Marvel",
-				}
+				"Captain Marvel"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Cosmic Flight",
-				}
+				"Cosmic Flight"
 			],			
 			"hand1": [
-				{
-					"card": "Strength"
-				},		
-				{
-					"card": "Crisis Interdiction"
-				},
+				"Strength",		
+				"Crisis Interdiction",
 			]
 		}
 	},
@@ -80,9 +68,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094",
-				}
+				"01094"
 			],
 			"schemes": [
 				{
@@ -95,27 +81,17 @@
 				},	
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "Captain Marvel"
-				}
+				"Captain Marvel"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Cosmic Flight",
-				}
+				"Cosmic Flight"
 			],				
 			"discard1": [	
-				{
-					"card": "Strength"
-				},		
-				{
-					"card": "Crisis Interdiction"
-				},			
+				"Strength",		
+				"Crisis Interdiction",			
 			]
 		}
 	}

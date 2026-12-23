@@ -11,17 +11,11 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"deck_villain":[
-				{
-					"card": "hydra mercenary"
-				},				
-				{
-					"card": "Bomb Scare"
-				},
+				"hydra mercenary",				
+				"Bomb Scare",
 			
 			],
 			"schemes": [
@@ -31,19 +25,13 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"hand1": [
-				{
-					"card": "Great Responsibility"
-				}
+				"Great Responsibility"
 			]
 		}
 	},
@@ -68,14 +56,10 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"deck_villain":[
-				{
-					"card": "hydra mercenary"
-				},						
+				"hydra mercenary",						
 			],			
 			"schemes": [
 				{
@@ -88,9 +72,7 @@
 				}				
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
 				{
@@ -99,9 +81,7 @@
 				}
 			],
 			"discard1": [
-				{
-					"card": "Great Responsibility"
-				}
+				"Great Responsibility"
 			]
 		}
 	}

@@ -11,17 +11,11 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Shocker"
-				},
-				{
-					"card": "Stampede"
-				}
+				"Shocker",
+				"Stampede"
 			],
 			"villain": [
-				{
-					"card": "01113"
-				}
+				"01113"
 			],
 			"schemes": [
 				{
@@ -38,33 +32,19 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Relentless Assault"
-				},
-				{
-					"card": "Chase Them Down"
-				},
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "The Power of Aggression"
-				}
+				"Relentless Assault",
+				"Chase Them Down",
+				"Mockingbird",
+				"The Power of Aggression"
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Regular"
-				}
+				"Hydra Regular"
 			],
 			"identity1": [
-				{
-					"card": "Phoenix"
-				}
+				"Phoenix"
 			],
 			"allies1": [
-				{
-					"card": "Marvel Girl"
-				}
+				"Marvel Girl"
 			]
 		}
 	},
@@ -97,17 +77,11 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Shocker"
-				},
-				{
-					"card": "Stampede"
-				}
+				"Shocker",
+				"Stampede"
 			],
 			"villain": [
-				{
-					"card": "01113"
-				}
+				"01113"
 			],
 			"schemes": [
 				{
@@ -124,18 +98,10 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Relentless Assault"
-				},
-				{
-					"card": "Chase Them Down"
-				},
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "The Power of Aggression"
-				}
+				"Relentless Assault",
+				"Chase Them Down",
+				"Mockingbird",
+				"The Power of Aggression"
 			],
 			"enemies1": [
 				{
@@ -146,14 +112,10 @@
 				}
 			],
 			"identity1": [
-				{
-					"card": "Phoenix"
-				}
+				"Phoenix"
 			],
 			"allies1": [
-				{
-					"card": "Marvel Girl"
-				}
+				"Marvel Girl"
 			]
 		}
 	}

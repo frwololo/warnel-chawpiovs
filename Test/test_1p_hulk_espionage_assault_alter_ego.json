@@ -11,20 +11,12 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Assault #01187"
-				}
+				"Hydra Regular",
+				"Hydra Mercenary",
+				"Assault #01187"
 			],
 			"schemes": [
 				{
@@ -35,25 +27,15 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "\"You'll Pay for That!\" #10016"
-				}				
+				"Energy",
+				"Mockingbird",
+				"\"You'll Pay for That!\" #10016"				
 			],
 			"identity1": [
-				{
-					"card": "Bruce Banner"
-				}
+				"Bruce Banner"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Espionage"
-				}
+				"Espionage"
 			],
 			"enemies1": [],
 			"allies1": [],
@@ -83,20 +65,14 @@
 		],
 		"board": {
 			"discard_villain": [
-				{
-					"card": "Assault #01187"
-				},
+				"Assault #01187",
 
 			],
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Regular"
-				}
+				"Hydra Regular"
 			],
 			"schemes": [
 				{
@@ -107,35 +83,23 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Bruce Banner"
-				}
+				"Bruce Banner"
 			],
 			"upgrade_support1": [
 
 			],
 			"enemies1": [
-							{
-					"card": "Hydra Mercenary"
-				}
+							"Hydra Mercenary"
 			],
 			"discard1": [
-							{
-					"card": "Espionage"
-				}
+							"Espionage"
 			],
 			"hand1": [
-				{
-					"card": "\"You'll Pay for That!\" #10016"
-				},			
-				{
-					"card": "Mockingbird"
-				},
+				"\"You'll Pay for That!\" #10016",			
+				"Mockingbird",
 
 			]
 		}

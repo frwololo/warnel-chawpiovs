@@ -14,18 +14,10 @@
 		"board": {
 			"discard_villain": [],
 			"deck_villain": [
-				{
-					"card": "Down but Not Out #50137"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Jolt #50133"
-				}
+				"Down but Not Out #50137",
+				"Hydra Mercenary",
+				"Advance",
+				"Jolt #50133"
 			],
 			"villain": [
 				{
@@ -44,9 +36,7 @@
 				}
 			],
 			"villain_misc": [
-				{
-					"card": "Thunderbolt Backup #50131b"
-				}
+				"Thunderbolt Backup #50131b"
 			],
 			"victory_display": [],
 			"set_aside": [
@@ -98,9 +88,7 @@
 				}
 			],
 			"enemies1": [
-				{
-					"card": "Songbird #50143"
-				}
+				"Songbird #50143"
 			],
 			"identity1": [
 				{
@@ -113,14 +101,10 @@
 			],
 			"allies1": [],
 			"upgrade_support1": [
-				{
-					"card": "Supernova Helmet #28009"
-				}
+				"Supernova Helmet #28009"
 			],
 			"hand1": [
-				{
-					"card": "Forcefield Projection"
-				}
+				"Forcefield Projection"
 			],
 			"others": [
 				{
@@ -167,17 +151,11 @@
 		],
 		"board": {
 			"discard_villain": [
-				{
-					"card": "Jolt #50133"
-				},
-				{
-					"card": "Advance"
-				}
+				"Jolt #50133",
+				"Advance"
 			],
 			"deck_villain": [
-				{
-					"card": "Down but Not Out #50137"
-				}
+				"Down but Not Out #50137"
 			],
 			"villain": [
 				{
@@ -196,9 +174,7 @@
 				}
 			],
 			"villain_misc": [
-				{
-					"card": "Thunderbolt Backup #50131b"
-				}
+				"Thunderbolt Backup #50131b"
 			],
 			"victory_display": [],
 			"set_aside": [
@@ -248,17 +224,11 @@
 					"card": "Everyday Hero #28019",
 					"owner_hero_id": 1
 				},
-				{
-					"card": "Forcefield Projection"
-				}
+				"Forcefield Projection"
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Moonstone #50139"
-				}
+				"Hydra Mercenary",
+				"Moonstone #50139"
 			],
 			"identity1": [
 				{
@@ -271,9 +241,7 @@
 			],
 			"allies1": [],
 			"upgrade_support1": [
-				{
-					"card": "Supernova Helmet #28009"
-				}
+				"Supernova Helmet #28009"
 			],
 			"hand1": [],
 			"others": [

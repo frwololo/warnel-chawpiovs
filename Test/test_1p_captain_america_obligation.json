@@ -11,50 +11,28 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"deck_villain":[
-				{
-					"card": "advance"
-				},		
-				{
-					"card": "Man out of Time"
-				},
+				"advance",		
+				"Man out of Time",
 			
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "Captain America"
-				}
+				"Captain America"
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "01002"
-				},
-				{
-					"card": "Fearless determination"
-				},
-				{
-					"card": "Heroic Strike"
-				},
-				{
-					"card": "Shield Block"
-				}					
+				"Mockingbird",
+				"01002",
+				"Fearless determination",
+				"Heroic Strike",
+				"Shield Block"					
 			]
 		}
 	},
@@ -85,53 +63,31 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"discard_villain": [
-				{
-					"card": "Man out of Time"
-				},
+				"Man out of Time",
 			],
 			"deck_villain":[
-				{
-					"card": "advance"
-				},					
+				"advance",					
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "Captain America"
-				}
+				"Captain America"
 			],
 			"discard1": [
-				{
-					"card": "Heroic Strike"
-				},			
-				{
-					"card": "Fearless determination"
-				},
+				"Heroic Strike",			
+				"Fearless determination",
 			],
 			"hand1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "01002"
-				},
-				{
-					"card": "Shield Block"
-				}					
+				"Mockingbird",
+				"01002",
+				"Shield Block"					
 			]
 		}
 	}

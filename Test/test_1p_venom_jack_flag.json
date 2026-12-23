@@ -15,17 +15,11 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Advance",
+				"Hydra Mercenary"
 			],
 			"schemes": [
 				{
@@ -36,9 +30,7 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
 				{
@@ -49,20 +41,14 @@
 				}
 			],
 			"upgrade_support1": [
-				{
-					"card": "C.I.T.T."
-				}
+				"C.I.T.T."
 			],
 			"enemies1": [],
 			"allies1": [
-				{
-					"card": "Jack Flag #20011"
-				}
+				"Jack Flag #20011"
 			],
 			"hand1": [
-				{
-					"card": "Genius"
-				}
+				"Genius"
 			]
 		}
 	},
@@ -123,12 +109,8 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Advance",
+				"Hydra Mercenary"
 			],
 			"schemes": [
 				{
@@ -139,9 +121,7 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
 				{
@@ -152,9 +132,7 @@
 				}
 			],
 			"upgrade_support1": [
-				{
-					"card": "C.I.T.T."
-				}
+				"C.I.T.T."
 			],
 			"enemies1": [],
 			"allies1": [
@@ -166,9 +144,7 @@
 				}
 			],
 			"discard1": [
-				{
-					"card": "Genius"
-				}
+				"Genius"
 			]
 		}
 	}

@@ -11,28 +11,16 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Shocker"
-				},
-				{
-					"card": "Stampede"
-				},
-				{
-					"card": "Burning Hunger"
-				}
+				"Shocker",
+				"Stampede",
+				"Burning Hunger"
 			],
 			"villain": [
-				{
-					"card": "01113"
-				}
+				"01113"
 			],
 			"set_aside": [
-				{
-					"card": "Consume the World"
-				},
-				{
-					"card": "Dark Phoenix"
-				}
+				"Consume the World",
+				"Dark Phoenix"
 			],
 			"schemes": [
 				{
@@ -43,34 +31,20 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Relentless Assault"
-				},
-				{
-					"card": "Chase Them Down"
-				},
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "The Power of Aggression"
-				}
+				"Relentless Assault",
+				"Chase Them Down",
+				"Mockingbird",
+				"The Power of Aggression"
 			],
 			"enemies1": [],
 			"upgrade_support1": [
-				{
-					"card": "Phoenix Force #34002b"
-				}
+				"Phoenix Force #34002b"
 			],
 			"identity1": [
-				{
-					"card": "Phoenix"
-				}
+				"Phoenix"
 			],
 			"allies1": [
-				{
-					"card": "Marvel Girl"
-				}
+				"Marvel Girl"
 			]
 		}
 	},
@@ -91,22 +65,14 @@
 		],
 		"board": {
 			"removed_from_game": [
-				{
-					"card": "Burning Hunger"
-				}
+				"Burning Hunger"
 			],
 			"deck_villain": [
-				{
-					"card": "Shocker"
-				},
-				{
-					"card": "Stampede"
-				}
+				"Shocker",
+				"Stampede"
 			],
 			"villain": [
-				{
-					"card": "01113"
-				}
+				"01113"
 			],
 			"set_aside": [],
 			"schemes": [
@@ -124,38 +90,22 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Relentless Assault"
-				},
-				{
-					"card": "Chase Them Down"
-				},
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "The Power of Aggression"
-				}
+				"Relentless Assault",
+				"Chase Them Down",
+				"Mockingbird",
+				"The Power of Aggression"
 			],
 			"enemies1": [
-				{
-					"card": "Dark Phoenix"
-				}
+				"Dark Phoenix"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Phoenix Force #34002b"
-				}
+				"Phoenix Force #34002b"
 			],
 			"identity1": [
-				{
-					"card": "Phoenix"
-				}
+				"Phoenix"
 			],
 			"allies1": [
-				{
-					"card": "Marvel Girl"
-				}
+				"Marvel Girl"
 			]
 		}
 	}

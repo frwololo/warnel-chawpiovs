@@ -15,29 +15,15 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Venom Goblin - 1"
-				}
+				"Venom Goblin - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Symbiotic Thrall"
-				},
-				{
-					"card": "Friends and Family"
-				},
-				{
-					"card": "Caught Off guard"
-				},
-				{
-					"card": "Loose Ends"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Sandman"
-				}
+				"Symbiotic Thrall",
+				"Friends and Family",
+				"Caught Off guard",
+				"Loose Ends",
+				"Hydra Mercenary",
+				"Sandman"
 			],
 			"schemes": [
 				{
@@ -47,15 +33,9 @@
 						"glider": 1
 					}
 				},
-				{
-					"card": "Midtown Manhattan - C"
-				},
-				{
-					"card": "Upper Manhattan - D"
-				},
-				{
-					"card": "Festering Mass"
-				}
+				"Midtown Manhattan - C",
+				"Upper Manhattan - D",
+				"Festering Mass"
 			],
 			"enemies1": [
 				{
@@ -66,19 +46,13 @@
 				}
 			],
 			"allies1": [
-				{
-					"card": "Monica Chang"
-				}
+				"Monica Chang"
 			],
 			"hand1": [
-				{
-					"card": "Global Logistics"
-				}
+				"Global Logistics"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man #27030a"
-				}
+				"Spider-Man #27030a"
 			]
 		}
 	},
@@ -116,30 +90,16 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Venom Goblin - 1"
-				}
+				"Venom Goblin - 1"
 			],
 			"deck_villain": [	
-				{
-					"card": "Caught Off guard"
-				},	
-				{
-					"card": "Hydra Mercenary"
-				},	
-				{
-					"card": "Sandman"
-				},
+				"Caught Off guard",	
+				"Hydra Mercenary",	
+				"Sandman",
 				
-				{
-					"card": "Loose Ends"
-				},				
-				{
-					"card": "Symbiotic Thrall"
-				},
-				{
-					"card": "Friends and Family"
-				},
+				"Loose Ends",				
+				"Symbiotic Thrall",
+				"Friends and Family",
 				
 
 					
@@ -152,15 +112,9 @@
 						"glider": 1
 					}
 				},
-				{
-					"card": "Midtown Manhattan - C"
-				},
-				{
-					"card": "Upper Manhattan - D"
-				},
-				{
-					"card": "Festering Mass"
-				}
+				"Midtown Manhattan - C",
+				"Upper Manhattan - D",
+				"Festering Mass"
 			],
 			"enemies1": [
 				{
@@ -177,14 +131,10 @@
 				}
 			],
 			"discard1": [
-				{
-					"card": "Global Logistics"
-				}
+				"Global Logistics"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man #27030a"
-				}
+				"Spider-Man #27030a"
 			]
 		}
 	}

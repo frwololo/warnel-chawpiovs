@@ -19,25 +19,15 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Earthquake #14028"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Advance",
+				"Earthquake #14028",
+				"Hydra Mercenary"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
 				{
@@ -57,21 +47,11 @@
 			"enemies1": [],
 			"allies1": [],
 			"hand1": [
-				{
-					"card": "Accelerated Reflex"
-				},
-				{
-					"card": "Adrenaline Rush"
-				},
-				{
-					"card": "Speed Cyclone"
-				},
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Genius"
-				}				
+				"Accelerated Reflex",
+				"Adrenaline Rush",
+				"Speed Cyclone",
+				"Strength",
+				"Genius"				
 			]
 		}
 	},
@@ -101,27 +81,17 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Earthquake #14028"
-				}
+				"Advance",
+				"Earthquake #14028"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
 				{
@@ -132,32 +102,18 @@
 				}
 			],
 			"upgrade_support1": [
-				{
-					"card": "Friction Resistance"
-				}
+				"Friction Resistance"
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary"
 			],
 			"allies1": [],
 			"hand1": [
-				{
-					"card": "Accelerated Reflex"
-				},
-				{
-					"card": "Adrenaline Rush"
-				},
-				{
-					"card": "Speed Cyclone"
-				},
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Genius"
-				}	
+				"Accelerated Reflex",
+				"Adrenaline Rush",
+				"Speed Cyclone",
+				"Strength",
+				"Genius"	
 			]
 		}
 	}

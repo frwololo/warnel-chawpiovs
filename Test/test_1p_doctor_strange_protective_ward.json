@@ -11,23 +11,13 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Venom Goblin - 1"
-				}
+				"Venom Goblin - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Symbiotic Thrall"
-				},
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},				
-				{
-					"card": "Unstable Sentience"
-				}
+				"Symbiotic Thrall",
+				"Hydra Soldier",
+				"Hydra Mercenary",				
+				"Unstable Sentience"
 			],
 			"schemes": [
 				{
@@ -37,25 +27,15 @@
 						"glider": 1
 					}
 				},
-				{
-					"card": "Midtown Manhattan - C"
-				},
-				{
-					"card": "Upper Manhattan - D"
-				}
+				"Midtown Manhattan - C",
+				"Upper Manhattan - D"
 			],
 			"hand1": [
-				{
-					"card": "Clea"
-				},
-				{
-					"card": "Protective Ward"
-				}
+				"Clea",
+				"Protective Ward"
 			],
 			"identity1": [
-				{
-					"card": "Doctor Strange"
-				}
+				"Doctor Strange"
 			]
 		}
 	},
@@ -80,25 +60,15 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Venom Goblin - 1"
-				}
+				"Venom Goblin - 1"
 			],
 			"discard_villain": [
-				{
-					"card": "Unstable Sentience"
-				}
+				"Unstable Sentience"
 			],
 			"deck_villain": [
-				{
-					"card": "Symbiotic Thrall"
-				},
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},					
+				"Symbiotic Thrall",
+				"Hydra Soldier",
+				"Hydra Mercenary",					
 			],
 			"schemes": [
 				{
@@ -108,25 +78,15 @@
 						"glider": 1
 					}
 				},
-				{
-					"card": "Midtown Manhattan - C"
-				},
-				{
-					"card": "Upper Manhattan - D"
-				}
+				"Midtown Manhattan - C",
+				"Upper Manhattan - D"
 			],
 			"discard1": [
-				{
-					"card": "Clea"
-				},
-				{
-					"card": "Protective Ward"
-				}
+				"Clea",
+				"Protective Ward"
 			],
 			"identity1": [
-				{
-					"card": "Doctor Strange"
-				}
+				"Doctor Strange"
 			]
 		}
 	}

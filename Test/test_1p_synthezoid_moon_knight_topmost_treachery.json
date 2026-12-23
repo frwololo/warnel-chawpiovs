@@ -26,54 +26,28 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Advance #01186"
-				},
-				{
-					"card": "Advance #01186"
-				},				
-				{
-					"card": "Moon Knight"
-				},
+				"Advance #01186",
+				"Advance #01186",				
+				"Moon Knight",
 
-				{
-					"card": "\"I'm Tough\""
-				}				
+				"\"I'm Tough\""				
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"identity1": [
-				{
-					"card": "Iron Fist #64001a"
-				}
+				"Iron Fist #64001a"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				}
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy"
 			],
 			"discard_villain": [
-				{
-					"card": "Hard to Keep Down"
-				},
+				"Hard to Keep Down",
 
 			]
 		}
@@ -109,17 +83,11 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Advance #01186"
-				},
-				{
-					"card": "Advance #01186"
-				}				
+				"Advance #01186",
+				"Advance #01186"				
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"identity1": [
 				{
@@ -130,22 +98,14 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"discard_villain": [
-				{
-					"card": "Hard to Keep Down"
-				},
-				{
-					"card": "\"I'm Tough\""
-				},
+				"Hard to Keep Down",
+				"\"I'm Tough\"",
 			],
 			"enemies1": [
-				{
-					"card": "Moon Knight"
-				}
+				"Moon Knight"
 			],
 		}
 	}

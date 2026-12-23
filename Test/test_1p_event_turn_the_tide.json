@@ -15,20 +15,12 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Absorbing Man - 1"
-				}
+				"Absorbing Man - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Armored Guard"
-				},
-				{
-					"card": "Assault"
-				}
+				"Hydra Soldier",
+				"Armored Guard",
+				"Assault"
 			],
 			"schemes": [
 				{
@@ -40,28 +32,16 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "skilled Investigator"
-				},
-				{
-					"card": "Pheromones"
-				}
+				"skilled Investigator",
+				"Pheromones"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Woman"
-				}
+				"Spider-Woman"
 			],
 			"hand1": [
-				{
-					"card": "Clear the Area"
-				},
-				{
-					"card": "Inconspicuous #04038"
-				},
-				{
-					"card": "Turn the Tide"
-				}
+				"Clear the Area",
+				"Inconspicuous #04038",
+				"Turn the Tide"
 			]
 		}
 	},
@@ -106,15 +86,9 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Armored Guard"
-				},
-				{
-					"card": "Assault"
-				}
+				"Hydra Soldier",
+				"Armored Guard",
+				"Assault"
 			],
 			"schemes": [
 				{
@@ -125,30 +99,18 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "skilled Investigator"
-				}
+				"skilled Investigator"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Woman"
-				}
+				"Spider-Woman"
 			],
 			"discard1": [
-				{
-					"card": "Inconspicuous #04038"
-				},
-				{
-					"card": "Clear the Area"
-				},
-				{
-					"card": "Turn the Tide"
-				}
+				"Inconspicuous #04038",
+				"Clear the Area",
+				"Turn the Tide"
 			],
 			"hand1": [
-				{
-					"card": "Pheromones"
-				}
+				"Pheromones"
 			]
 		}
 	}

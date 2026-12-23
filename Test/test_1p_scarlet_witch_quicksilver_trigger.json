@@ -15,48 +15,28 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra bomber"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "The Doomsday Chair"
-				}
+				"Hydra bomber",
+				"Hydra Mercenary",
+				"The Doomsday Chair"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Make the Call"
-				}
+				"Make the Call"
 			],
 			"identity1": [
-				{
-					"card": "Scarlet Witch"
-				}
+				"Scarlet Witch"
 			],
 			"enemies1": [],
 			"upgrade_support1": [],
 			"hand1": [
-				{
-					"card": "Quicksilver #15002"
-				},
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Energy"
-				}
+				"Quicksilver #15002",
+				"Strength",
+				"Energy"
 			]
 		}
 	},
@@ -117,30 +97,18 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra bomber"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "The Doomsday Chair"
-				}
+				"Hydra bomber",
+				"Hydra Mercenary",
+				"The Doomsday Chair"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Make the Call"
-				}
+				"Make the Call"
 			],
 			"identity1": [
-				{
-					"card": "Scarlet Witch"
-				}
+				"Scarlet Witch"
 			],
 			"allies1": [
 				{
@@ -152,12 +120,8 @@
 			],
 			"upgrade_support1": [],
 			"discard1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Strength"
-				}
+				"Energy",
+				"Strength"
 			]
 		}
 	}

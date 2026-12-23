@@ -17,29 +17,19 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Avengers Mansion"
-				}
+				"Avengers Mansion"
 			],
 			"allies1": [
-				{
-					"card": "Black Cat - Felicia Hardy"
-				}
+				"Black Cat - Felicia Hardy"
 			],
 			"hand1": [
 				{
@@ -48,12 +38,8 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Strength"
-				}
+				"Energy",
+				"Strength"
 			]
 		}
 	},
@@ -85,42 +71,26 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Avengers Mansion"
-				}
+				"Avengers Mansion"
 			],
 			"allies1": [
-				{
-					"card": "Black Cat - Felicia Hardy"
-				}
+				"Black Cat - Felicia Hardy"
 			],
 			"hand1": [
-				{
-					"card": "Infiltration #32082"
-				},
-				{
-					"card": "Strength"
-				}
+				"Infiltration #32082",
+				"Strength"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"discard1": []
 		}

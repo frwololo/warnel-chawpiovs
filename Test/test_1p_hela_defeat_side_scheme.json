@@ -11,25 +11,15 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},				
+				"Hydra Soldier",				
 			],
 			"set_aside": [
-				{
-					"card": "Gjallerbru",
-				},
-				{
-					"card": "Skurge",				
-				},
-				{
-					"card": "Nidhogg",				
-				},				
+				"Gjallerbru",
+				"Skurge",
+				"Nidhogg",				
 			],
 			"villain": [
-				{
-					"card": "Hela - A1"
-				}
+				"Hela - A1"
 			],
 			"others": [
 				{
@@ -39,23 +29,17 @@
 				}
 			],
 			"schemes": [
-				{
-					"card": "Odin's Torment"
-				},
+				"Odin's Torment",
 				{
 					"card": "Gnipahellir",
 					"tokens": {"threat": 1}
 				},			
 			],
 			"victory_display": [
-				{
-					"card": "Garm"
-				}
+				"Garm"
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"identity1": [
 				{
@@ -64,9 +48,7 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Strength"
-				},			
+				"Strength",			
 			]
 		}
 	},
@@ -99,19 +81,13 @@
 		],
 		"board": {
 			"set_aside": [
-				{
-					"card": "Nidhogg",				
-				},				
+				"Nidhogg",				
 			],		
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				}
+				"Hydra Soldier"
 			],
 			"villain": [
-				{
-					"card": "Hela - A1"
-				}
+				"Hela - A1"
 			],
 			"others": [
 				{
@@ -121,30 +97,18 @@
 				}
 			],
 			"schemes": [
-				{
-					"card": "Odin's Torment"
-				},
-				{
-					"card": "Gjallerbru",
-				},					
+				"Odin's Torment",
+				"Gjallerbru",					
 			],
 			"victory_display": [
-				{
-					"card": "Garm"
-				},
-				{
-					"card": "Gnipahellir",
-				},				
+				"Garm",
+				"Gnipahellir",				
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				}
+				"Mockingbird"
 			],
 			"enemies1": [
-				{
-					"card": "Skurge",
-				}
+				"Skurge"
 			],
 			"identity1": [
 				{
@@ -153,9 +117,7 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Strength"
-				},			
+				"Strength",			
 			]
 		}
 	}

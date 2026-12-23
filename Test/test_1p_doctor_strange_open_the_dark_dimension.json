@@ -11,9 +11,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Venom - 1"
-				}
+				"Venom - 1"
 			],
 			"schemes": [
 				{
@@ -24,54 +22,26 @@
 				}
 			],
 			"villain_misc": [
-				{
-					"card": "Bell Tower"
-				}
+				"Bell Tower"
 			],
 			"deck_villain": [
-				{
-					"card": "Friends and Family"
-				},
-				{
-					"card": "Caught Off guard"
-				},
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Loose Ends"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Open the Dark Dimension"
-				}
+				"Friends and Family",
+				"Caught Off guard",
+				"Hydra Soldier",
+				"Loose Ends",
+				"Hydra Mercenary",
+				"Open the Dark Dimension"
 			],
 			"deck1": [
-				{
-					"card": "Momentum Shift"
-				},
-				{
-					"card": "Med Team"
-				}
+				"Momentum Shift",
+				"Med Team"
 			],
 			"deck_invocation1": [
-				{
-					"card": "Crimson Bands of Cyttorak"
-				},
-				{
-					"card": "Images of Ikonn"
-				},
-				{
-					"card": "Seven Rings of Raggadorr"
-				},
-				{
-					"card": "Vapors of Valtorr"
-				},
-				{
-					"card": "Winds of Watoomb"
-				}
+				"Crimson Bands of Cyttorak",
+				"Images of Ikonn",
+				"Seven Rings of Raggadorr",
+				"Vapors of Valtorr",
+				"Winds of Watoomb"
 			],
 			"identity1": [
 				{
@@ -82,12 +52,8 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "For Justice!"
-				}
+				"Strength",
+				"For Justice!"
 			]
 		}
 	},
@@ -116,9 +82,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Venom - 1"
-				}
+				"Venom - 1"
 			],
 			"schemes": [
 				{
@@ -129,56 +93,28 @@
 				}
 			],
 			"villain_misc": [
-				{
-					"card": "Bell Tower"
-				}
+				"Bell Tower"
 			],
 			"discard_villain": [
-				{
-					"card": "Open the Dark Dimension"
-				}
+				"Open the Dark Dimension"
 			],
 			"deck_villain": [
-				{
-					"card": "Friends and Family"
-				},
-				{
-					"card": "Caught Off guard"
-				},
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Loose Ends"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Friends and Family",
+				"Caught Off guard",
+				"Hydra Soldier",
+				"Loose Ends",
+				"Hydra Mercenary"
 			],
 			"deck1": [
-				{
-					"card": "Momentum Shift"
-				},
-				{
-					"card": "Med Team"
-				}
+				"Momentum Shift",
+				"Med Team"
 			],
 			"deck_invocation1": [
-				{
-					"card": "Winds of Watoomb"
-				},
-				{
-					"card": "Seven Rings of Raggadorr"
-				},
-				{
-					"card": "Vapors of Valtorr"
-				},
-				{
-					"card": "Images of Ikonn"
-				},
-				{
-					"card": "Crimson Bands of Cyttorak"
-				}
+				"Winds of Watoomb",
+				"Seven Rings of Raggadorr",
+				"Vapors of Valtorr",
+				"Images of Ikonn",
+				"Crimson Bands of Cyttorak"
 			],
 			"identity1": [
 				{
@@ -189,12 +125,8 @@
 				}
 			],
 			"discard1": [
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "For Justice!"
-				}
+				"Strength",
+				"For Justice!"
 			]
 		}
 	}

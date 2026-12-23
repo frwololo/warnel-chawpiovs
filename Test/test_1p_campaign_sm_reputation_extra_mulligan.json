@@ -44,15 +44,9 @@
 		"phase": "PLAYER_TURN",
 		"board": {
 			"discard1": [
-				{
-					"card": "Legal Practice"
-				},
-				{
-					"card": "One-Two Punch"
-				},
-				{
-					"card": "Gamma Slam"
-				}
+				"Legal Practice",
+				"One-Two Punch",
+				"Gamma Slam"
 			]
 		}
 	},

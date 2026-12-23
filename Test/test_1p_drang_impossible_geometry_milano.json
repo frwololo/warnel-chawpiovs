@@ -11,20 +11,12 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Impossible Geometry"
-				}
+				"Hydra Soldier",
+				"Hydra Mercenary",
+				"Impossible Geometry"
 			],
 			"villain": [
-				{
-					"card": "Drang - 1"
-				}
+				"Drang - 1"
 			],
 			"schemes": [
 				{
@@ -43,28 +35,16 @@
 				}
 			],
 			"upgrade_support1": [
-				{
-					"card": "Milano"
-				},
-				{
-					"card": "Rocket's Pistol"
-				},
-				{
-					"card": "Battery Pack"
-				}
+				"Milano",
+				"Rocket's Pistol",
+				"Battery Pack"
 			],
 			"deck1": [
-				{
-					"card": "the Power of Aggression"
-				},
-				{
-					"card": "Mockingbird"
-				}
+				"the Power of Aggression",
+				"Mockingbird"
 			],
 			"hand1": [
-				{
-					"card": "01056"
-				}
+				"01056"
 			],
 			"villain_misc": [
 				{
@@ -98,23 +78,15 @@
 		],
 		"board": {
 			"discard_villain": [
-							{
-					"card": "Impossible Geometry"
-				}
+							"Impossible Geometry"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
+				"Hydra Soldier",
+				"Hydra Mercenary",
 
 			],
 			"villain": [
-				{
-					"card": "Drang - 1"
-				}
+				"Drang - 1"
 			],
 			"schemes": [
 				{
@@ -133,30 +105,18 @@
 				}
 			],
 			"upgrade_support1": [
-				{
-					"card": "Milano"
-				},
-				{
-					"card": "Rocket's Pistol"
-				},
+				"Milano",
+				"Rocket's Pistol",
 			],
 			"discard1": [
-							{
-					"card": "Battery Pack"
-				}
+							"Battery Pack"
 			],
 			"deck1": [
-				{
-					"card": "the Power of Aggression"
-				},
-				{
-					"card": "Mockingbird"
-				}
+				"the Power of Aggression",
+				"Mockingbird"
 			],
 			"hand1": [
-				{
-					"card": "01056"
-				}
+				"01056"
 			],
 			"villain_misc": [
 				{

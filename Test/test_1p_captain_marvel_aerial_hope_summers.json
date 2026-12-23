@@ -11,33 +11,19 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Shocker"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Stampede"
-				}
+				"Shocker",
+				"Hydra Mercenary",
+				"Stampede"
 			],
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Cosmic Flight"
-				},
-				{
-					"card": "MockingBird"
-				}
+				"Cosmic Flight",
+				"MockingBird"
 			],
 			"others": [
 				{
@@ -47,25 +33,15 @@
 			],
 			"allies1": [],
 			"identity1": [
-				{
-					"card": "Captain Marvel"
-				}
+				"Captain Marvel"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Cosmic Flight"
-				}
+				"Cosmic Flight"
 			],
 			"hand1": [
-				{
-					"card": "Hope Summers #40204"
-				},
-				{
-					"card": "Genius"
-				},
-				{
-					"card": "Energy"
-				}
+				"Hope Summers #40204",
+				"Genius",
+				"Energy"
 			]
 		}
 	},
@@ -86,30 +62,18 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Shocker"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Stampede"
-				}
+				"Shocker",
+				"Hydra Mercenary",
+				"Stampede"
 			],
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "MockingBird"
-				}
+				"MockingBird"
 			],
 			"others": [
 				{
@@ -118,32 +82,20 @@
 				}
 			],
 			"allies1": [
-				{
-					"card": "Hope Summers #40204"
-				}
+				"Hope Summers #40204"
 			],
 			"identity1": [
-				{
-					"card": "Captain Marvel"
-				}
+				"Captain Marvel"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Cosmic Flight"
-				}
+				"Cosmic Flight"
 			],
 			"discard1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Genius"
-				}
+				"Energy",
+				"Genius"
 			],
 			"hand1": [
-				{
-					"card": "Cosmic Flight"
-				}
+				"Cosmic Flight"
 			]
 		}
 	},

@@ -16,56 +16,32 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Crossbones - 1"
-				}
+				"Crossbones - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "hydra regular"
-				},
-				{
-					"card": "Armored Guard"
-				},
-				{
-					"card": "hydra mercenary"
-				},
-				{
-					"card": "Power gauntlets"
-				}
+				"hydra regular",
+				"Armored Guard",
+				"hydra mercenary",
+				"Power gauntlets"
 			],
 			"schemes": [
-				{
-					"card": "Attack on Mount Athena"
-				}
+				"Attack on Mount Athena"
 			],
 			"deck1": [
-				{
-					"card": "Jessica Jones"
-				}
+				"Jessica Jones"
 			],
 			"hand1": [
-				{
-					"card": "Clear the Area"
-				}
+				"Clear the Area"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Woman"
-				}
+				"Spider-Woman"
 			],
 			"hand2": [
-				{
-					"card": "Backflip"
-				},
-				{
-					"card": "enhanced Spider-Sense"
-				}
+				"Backflip",
+				"enhanced Spider-Sense"
 			],
 			"identity2": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			]
 		}
 	},
@@ -96,61 +72,37 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Crossbones - 1"
-				}
+				"Crossbones - 1"
 			],
 			"discard_villain": [
-				{
-					"card": "Power gauntlets"
-				}
+				"Power gauntlets"
 			],
 			"deck_villain": [
-				{
-					"card": "hydra regular"
-				},
-				{
-					"card": "Armored Guard"
-				}
+				"hydra regular",
+				"Armored Guard"
 			],
 			"schemes": [
-				{
-					"card": "Attack on Mount Athena"
-				}
+				"Attack on Mount Athena"
 			],
 			"deck1": [
-				{
-					"card": "Jessica Jones"
-				}
+				"Jessica Jones"
 			],
 			"hand1": [
-				{
-					"card": "Clear the Area"
-				}
+				"Clear the Area"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Woman"
-				}
+				"Spider-Woman"
 			],
 			"enemies2": [
-				{
-					"card": "hydra mercenary"
-				}
+				"hydra mercenary"
 			],
 			"discard2": [
-				{
-					"card": "enhanced Spider-Sense"
-				},			
-				{
-					"card": "Backflip"
-				},
+				"enhanced Spider-Sense",			
+				"Backflip",
 
 			],
 			"identity2": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			]
 		}
 	}

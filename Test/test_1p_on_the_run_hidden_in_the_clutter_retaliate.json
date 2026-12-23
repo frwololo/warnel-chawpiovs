@@ -23,9 +23,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Blockbuster - A"
-				}
+				"Blockbuster - A"
 			],
 			"schemes": [
 				{
@@ -37,9 +35,7 @@
 			],
 			"set_aside": [],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"allies1": [],
 			"upgrade_support1": [
@@ -49,23 +45,13 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Strength"
-				}
+				"Strength"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance #01186"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Advance #01186"
-				},
-				{
-					"card": "Advance #01186"
-				}
+				"Advance #01186",
+				"Hydra Mercenary",
+				"Advance #01186",
+				"Advance #01186"
 			],
 			"discard_villain": [],
 			"others": [
@@ -82,9 +68,7 @@
 				}
 			],
 			"identity1": [
-				{
-					"card": "Hulkling #56029a"
-				}
+				"Hulkling #56029a"
 			],
 			"enemies1": []
 		}
@@ -134,9 +118,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Blockbuster - A"
-				}
+				"Blockbuster - A"
 			],
 			"schemes": [
 				{
@@ -148,9 +130,7 @@
 			],
 			"set_aside": [],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"allies1": [],
 			"upgrade_support1": [
@@ -160,25 +140,15 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Strength"
-				}
+				"Strength"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance #01186"
-				}
+				"Advance #01186"
 			],
 			"discard_villain": [
-				{
-					"card": "Advance #01186"
-				},
-				{
-					"card": "Advance #01186"
-				},
-				{
-					"card": "Hidden in the Clutter #40106"
-				}
+				"Advance #01186",
+				"Advance #01186",
+				"Hidden in the Clutter #40106"
 			],
 			"others": [
 				{

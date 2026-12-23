@@ -16,9 +16,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"schemes": [
 				{
@@ -27,32 +25,20 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Bomber"
-				}
+				"Hydra Bomber"
 			],			
 			"hand1": [
-				{
-					"card": "Jessica Jones"
-				},		
-				{
-					"card": "Spider-Tracer"
-				},
+				"Jessica Jones",		
+				"Spider-Tracer",
 			],
 			"identity2": [
-				{
-					"card": "She-Hulk"
-				}
+				"She-Hulk"
 			],			
 		}
 	},
@@ -106,14 +92,10 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"discard_villain" :[
-				{
-					"card": "Hydra Bomber"
-				}			
+				"Hydra Bomber"			
 			],
 			"schemes": [
 				{
@@ -122,30 +104,20 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"allies1": [
 
 			],
 			"discard1": [	
-				{
-					"card": "Jessica Jones"
-				},
-				{
-					"card": "Spider-Tracer"
-				},				
+				"Jessica Jones",
+				"Spider-Tracer",				
 			],
 			"identity2": [
-				{
-					"card": "She-Hulk"
-				}
+				"She-Hulk"
 			],			
 		}
 	}

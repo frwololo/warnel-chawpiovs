@@ -11,20 +11,12 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Regular"
-				},
-				{
-					"card": "Shocker"
-				},
-				{
-					"card": "Stampede"
-				}
+				"Hydra Regular",
+				"Shocker",
+				"Stampede"
 			],
 			"villain": [
-				{
-					"card": "01113"
-				}
+				"01113"
 			],
 			"schemes": [
 				{
@@ -35,35 +27,19 @@
 				},
 			],
 			"deck1": [
-				{
-					"card": "Relentless Assault"
-				},
-				{
-					"card": "Chase Them Down"
-				},
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "The Power of Aggression"
-				}
+				"Relentless Assault",
+				"Chase Them Down",
+				"Mockingbird",
+				"The Power of Aggression"
 			],
 			"enemies1": [],
 			"identity1": [
-				{
-					"card": "Jean Grey"
-				}
+				"Jean Grey"
 			],
 			"hand1": [
-				{
-					"card": "Psychic Manipulation"
-				},
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Phoenix Firebird"
-				}
+				"Psychic Manipulation",
+				"Strength",
+				"Phoenix Firebird"
 			]
 		}
 	},
@@ -88,19 +64,13 @@
 		],
 		"board": {
 			"discard_villain": [
-				{
-					"card": "Stampede"
-				}
+				"Stampede"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Regular"
-				}
+				"Hydra Regular"
 			],
 			"villain": [
-				{
-					"card": "01113"
-				}
+				"01113"
 			],
 			"schemes": [
 				{
@@ -111,39 +81,21 @@
 				},
 			],
 			"deck1": [
-				{
-					"card": "Relentless Assault"
-				},
-				{
-					"card": "Chase Them Down"
-				},
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "The Power of Aggression"
-				}
+				"Relentless Assault",
+				"Chase Them Down",
+				"Mockingbird",
+				"The Power of Aggression"
 			],
 			"enemies1": [
-				{
-					"card": "Shocker"
-				}
+				"Shocker"
 			],
 			"identity1": [
-				{
-					"card": "Jean Grey"
-				}
+				"Jean Grey"
 			],
 			"discard1": [
-				{
-					"card": "Phoenix Firebird"
-				},
-				{
-					"card": "Strength"
-				},				
-				{
-					"card": "Psychic Manipulation"
-				}
+				"Phoenix Firebird",
+				"Strength",				
+				"Psychic Manipulation"
 			]
 		}
 	}

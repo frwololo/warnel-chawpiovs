@@ -16,20 +16,12 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Armored Guard"
-				}
+				"Hydra Soldier",
+				"Hydra Mercenary",
+				"Armored Guard"
 			],
 			"villain": [
-				{
-					"card": "Drang - 1"
-				}
+				"Drang - 1"
 			],
 			"schemes": [
 				{
@@ -40,27 +32,17 @@
 				}
 			],
 			"identity2": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"identity1": [
-				{
-					"card": "Captain Marvel"
-				}
+				"Captain Marvel"
 			],
 			"deck1": [
-				{
-					"card": "the Power of Aggression"
-				},
-				{
-					"card": "Mockingbird"
-				}
+				"the Power of Aggression",
+				"Mockingbird"
 			],
 			"enemies1": [
-				{
-					"card": "badoon assassin"
-				}
+				"badoon assassin"
 			],
 			"upgrade_support1": [
 				{
@@ -71,9 +53,7 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "01056"
-				}
+				"01056"
 			],
 			"villain_misc": [
 				{
@@ -121,15 +101,9 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Armored Guard"
-				}
+				"Hydra Soldier",
+				"Hydra Mercenary",
+				"Armored Guard"
 			],
 			"villain": [
 				{
@@ -148,27 +122,17 @@
 				}
 			],
 			"identity2": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"identity1": [
-				{
-					"card": "Captain Marvel"
-				}
+				"Captain Marvel"
 			],
 			"deck1": [
-				{
-					"card": "the Power of Aggression"
-				},
-				{
-					"card": "Mockingbird"
-				}
+				"the Power of Aggression",
+				"Mockingbird"
 			],
 			"enemies1": [
-				{
-					"card": "badoon assassin"
-				}
+				"badoon assassin"
 			],
 			"upgrade_support1": [
 				{
@@ -179,9 +143,7 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "01056"
-				}
+				"01056"
 			],
 			"villain_misc": [
 				{

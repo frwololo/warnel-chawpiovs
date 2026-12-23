@@ -11,9 +11,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Unus - 2"
-				}
+				"Unus - 2"
 			],
 			"schemes": [
 				{
@@ -30,37 +28,19 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Infinite Hunter"
-				},
-				{
-					"card": "Temporal Trickery"
-				}
+				"Advance",
+				"Hydra Mercenary",
+				"Infinite Hunter",
+				"Temporal Trickery"
 			],
 			"discard1": [
-				{
-					"card": "Stored Energy"
-				},
-				{
-					"card": "Genius"
-				},
-				{
-					"card": "Advanced Suit"
-				}
+				"Stored Energy",
+				"Genius",
+				"Advanced Suit"
 			],
 			"deck1": [
-				{
-					"card": "Team Training"
-				},
-				{
-					"card": "Mockingbird"
-				}
+				"Team Training",
+				"Mockingbird"
 			],
 			"identity1": [
 				{
@@ -87,18 +67,10 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Sidekick"
-				},
-				{
-					"card": "Stored Energy"
-				},
-				{
-					"card": "The Power of Leadership"
-				},
-				{
-					"card": "Lead from the Front"
-				}
+				"Sidekick",
+				"Stored Energy",
+				"The Power of Leadership",
+				"Lead from the Front"
 			]
 		}
 	},
@@ -119,9 +91,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Unus - 2"
-				}
+				"Unus - 2"
 			],
 			"schemes": [
 				{
@@ -138,42 +108,22 @@
 				}
 			],
 			"discard_villain": [
-				{
-					"card": "Temporal Trickery"
-				}
+				"Temporal Trickery"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Infinite Hunter"
-				}
+				"Advance",
+				"Hydra Mercenary",
+				"Infinite Hunter"
 			],
 			"discard1": [
-				{
-					"card": "Stored Energy"
-				},
-				{
-					"card": "Genius"
-				},
-				{
-					"card": "Advanced Suit"
-				},
-				{
-					"card": "Stored Energy"
-				}
+				"Stored Energy",
+				"Genius",
+				"Advanced Suit",
+				"Stored Energy"
 			],
 			"deck1": [
-				{
-					"card": "Team Training"
-				},
-				{
-					"card": "Mockingbird"
-				}
+				"Team Training",
+				"Mockingbird"
 			],
 			"identity1": [
 				{
@@ -200,15 +150,9 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Sidekick"
-				},
-				{
-					"card": "The Power of Leadership"
-				},
-				{
-					"card": "Lead from the Front"
-				}
+				"Sidekick",
+				"The Power of Leadership",
+				"Lead from the Front"
 			]
 		}
 	}

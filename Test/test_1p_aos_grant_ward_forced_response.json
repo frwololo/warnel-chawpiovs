@@ -11,9 +11,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"schemes": [
 				{
@@ -24,31 +22,19 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Assault"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},				
-				{
-					"card": "Advance"
-				}
+				"Assault",
+				"Hydra Mercenary",				
+				"Advance"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "She-Hulk"
-				}
+				"She-Hulk"
 			],
 			"hand1": [],
 			"allies1": [
-				{
-					"card": "Grant Ward"
-				}
+				"Grant Ward"
 			]
 		}
 	},
@@ -78,9 +64,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"schemes": [
 				{
@@ -91,14 +75,10 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Assault"
-				}
+				"Assault"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
 				{
@@ -110,17 +90,11 @@
 			],
 			"hand1": [],
 			"discard_villain": [
-				{
-					"card": "Hydra Mercenary"
-				},			
-				{
-					"card": "Advance"
-				}
+				"Hydra Mercenary",			
+				"Advance"
 			],
 			"removed_from_game": [
-				{
-					"card": "Grant Ward"
-				}
+				"Grant Ward"
 			],
 			"allies1": []
 		}

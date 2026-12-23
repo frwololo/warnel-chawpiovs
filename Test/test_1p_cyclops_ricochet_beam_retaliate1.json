@@ -14,12 +14,8 @@
 		"board": {
 			"discard_villain": [],
 			"deck_villain": [
-				{
-					"card": "Advance #01186"
-				},
-				{
-					"card": "Caught Off Guard #01188"
-				}
+				"Advance #01186",
+				"Caught Off Guard #01188"
 			],
 			"villain": [
 				{
@@ -39,27 +35,13 @@
 			],
 			"villain_misc": [],
 			"deck1": [
-				{
-					"card": "Priority Target #33007"
-				},
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Effective Leadership"
-				},
-				{
-					"card": "Danger Room Training #33015"
-				},
-				{
-					"card": "Field Commander #33004"
-				},
-				{
-					"card": "Practiced Defense #33006"
-				},
-				{
-					"card": "Game Time #33022"
-				}
+				"Priority Target #33007",
+				"Strength",
+				"Effective Leadership",
+				"Danger Room Training #33015",
+				"Field Commander #33004",
+				"Practiced Defense #33006",
+				"Game Time #33022"
 			],
 			"discard1": [],
 			"identity1": [
@@ -77,12 +59,8 @@
 			"allies1": [],
 			"enemies1": [],
 			"hand1": [
-				{
-					"card": "Ricochet Beam"
-				},
-				{
-					"card": "Genius"
-				}
+				"Ricochet Beam",
+				"Genius"
 			]
 		}
 	},
@@ -114,12 +92,8 @@
 		"board": {
 			"discard_villain": [],
 			"deck_villain": [
-				{
-					"card": "Advance #01186"
-				},
-				{
-					"card": "Caught Off Guard #01188"
-				}
+				"Advance #01186",
+				"Caught Off Guard #01188"
 			],
 			"villain": [
 				{
@@ -139,27 +113,13 @@
 			],
 			"villain_misc": [],
 			"deck1": [
-				{
-					"card": "Priority Target #33007"
-				},
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Effective Leadership"
-				},
-				{
-					"card": "Danger Room Training #33015"
-				},
-				{
-					"card": "Field Commander #33004"
-				},
-				{
-					"card": "Practiced Defense #33006"
-				},
-				{
-					"card": "Game Time #33022"
-				}
+				"Priority Target #33007",
+				"Strength",
+				"Effective Leadership",
+				"Danger Room Training #33015",
+				"Field Commander #33004",
+				"Practiced Defense #33006",
+				"Game Time #33022"
 			],
 			"identity1": [
 				{
@@ -179,12 +139,8 @@
 			"allies1": [],
 			"enemies1": [],
 			"discard1": [
-				{
-					"card": "Genius"
-				},
-				{
-					"card": "Ricochet Beam"
-				}
+				"Genius",
+				"Ricochet Beam"
 			]
 		}
 	}

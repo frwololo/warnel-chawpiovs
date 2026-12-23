@@ -11,17 +11,11 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Shocker",
-				},			
-				{
-					"card": "Stampede",
-				}				
+				"Shocker",			
+				"Stampede"				
 			],
 			"villain": [
-				{
-					"card": "01113",
-				}
+				"01113"
 			],
 			"schemes": [
 				{
@@ -30,19 +24,13 @@
 				}			
 			],			
 			"enemies1": [
-				{
-					"card": "Hydra Mercenary",
-				},
+				"Hydra Mercenary",
 			],
 			"identity1": [
-				{
-					"card": "She-Hulk"
-				}
+				"She-Hulk"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Superhuman strength"
-				},			
+				"Superhuman strength",			
 				
 			]
 		}
@@ -72,17 +60,11 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Shocker",
-				},			
-				{
-					"card": "Stampede",
-				}				
+				"Shocker",			
+				"Stampede"				
 			],
 			"villain": [
-				{
-					"card": "01113",
-				}
+				"01113"
 			],
 			"schemes": [
 				{
@@ -91,19 +73,13 @@
 				}			
 			],			
 			"discard_villain": [
-				{
-					"card": "Hydra Mercenary",
-				},
+				"Hydra Mercenary",
 			],
 			"identity1": [
-				{
-					"card": "She-Hulk"
-				}
+				"She-Hulk"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Superhuman strength"
-				},			
+				"Superhuman strength",			
 				
 			]
 		}

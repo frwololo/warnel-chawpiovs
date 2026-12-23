@@ -16,86 +16,42 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"deck_villain": [
-				{
-					"card": "advance"
-				},			
-				{
-					"card": "hydra mercenary"
-				},
-				{
-					"card": "hydra soldier"
-				},				
-				{
-					"card": "Caught off guard"
-				},					
-				{
-					"card": "hydra mercenary"
-				}				
+				"advance",			
+				"hydra mercenary",
+				"hydra soldier",				
+				"Caught off guard",					
+				"hydra mercenary"				
 			],			
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Avengers Mansion"
-				},			
-				{
-					"card": "Black Cat"
-				},
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Energy"
-				},				
+				"Avengers Mansion",			
+				"Black Cat",
+				"Strength",
+				"Energy",				
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"hand1": [
-				{
-					"card": "Backflip"
-				},			
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Energy Absorption"
-				}
+				"Backflip",			
+				"Mockingbird",
+				"Energy Absorption"
 			],
 			"deck2": [
-				{
-					"card": "Hawkeye - Clint Barton",
-				},
-				{
-					"card": "Make the call"
-				},
-				{
-					"card": "Lead from the front"
-				},
-				{
-					"card": "The Triskelion"
-				},
-				{
-					"card": "Maria Hill"
-				},					
+				"Hawkeye - Clint Barton",
+				"Make the call",
+				"Lead from the front",
+				"The Triskelion",
+				"Maria Hill",					
 			],
 			"upgrade_support2": [
-				{
-					"card": "Cosmic Flight"
-				},
-				{
-					"card": "Captain Marvel's Helmet"
-				}				
+				"Cosmic Flight",
+				"Captain Marvel's Helmet"				
 			],			
 			"identity2": [
 				{
@@ -104,12 +60,8 @@
 				}				
 			],
 			"hand2": [
-				{
-					"card": "Jessica Jones"
-				},
-				{
-					"card": "Nick Fury"
-				}
+				"Jessica Jones",
+				"Nick Fury"
 			]
 		}
 	},
@@ -180,79 +132,43 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"deck_villain": [
-				{
-					"card": "advance"
-				}			
+				"advance"			
 			],			
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Avengers Mansion"
-				},			
-				{
-					"card": "Black Cat"
-				},
-				{
-					"card": "Strength"
-				},
+				"Avengers Mansion",			
+				"Black Cat",
+				"Strength",
 				
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"discard1": [
-				{
-					"card": "Backflip"
-				},	
+				"Backflip",	
 			],
 			"hand1": [		
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "Energy Absorption"
-				},
-				{
-					"card": "Energy"
-				},
+				"Mockingbird",
+				"Energy Absorption",
+				"Energy",
 			],
 			"deck2": [
-				{
-					"card": "Hawkeye - Clint Barton",
-				},
-				{
-					"card": "Make the call"
-				},
-				{
-					"card": "Lead from the front"
-				},
-				{
-					"card": "The Triskelion"
-				},
-				{
-					"card": "Maria Hill"
-				},					
+				"Hawkeye - Clint Barton",
+				"Make the call",
+				"Lead from the front",
+				"The Triskelion",
+				"Maria Hill",					
 			],
 			"discard2": [
-				{
-					"card": "Cosmic Flight"
-				},
+				"Cosmic Flight",
 			],
 			"upgrade_support2": [
-				{
-					"card": "Captain Marvel's Helmet"
-				}				
+				"Captain Marvel's Helmet"				
 			],			
 			"identity2": [
 				{
@@ -261,12 +177,8 @@
 				}				
 			],
 			"hand2": [
-				{
-					"card": "Jessica Jones"
-				},
-				{
-					"card": "Nick Fury"
-				}
+				"Jessica Jones",
+				"Nick Fury"
 			]
 		}
 	}

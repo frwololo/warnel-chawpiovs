@@ -23,18 +23,10 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Symbiotic Thrall"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Wilt"
-				},
-				{
-					"card": "Advance"
-				}
+				"Symbiotic Thrall",
+				"Hydra Mercenary",
+				"Wilt",
+				"Advance"
 			],
 			"schemes": [
 				{
@@ -45,12 +37,8 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Root Stomp"
-				},
-				{
-					"card": "Energy"
-				}
+				"Root Stomp",
+				"Energy"
 			],
 			"identity1": [
 				{
@@ -99,17 +87,11 @@
 				}
 			],
 			"discard_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Wilt"
-				}
+				"Advance",
+				"Wilt"
 			],
 			"deck_villain": [
-				{
-					"card": "Symbiotic Thrall"
-				}
+				"Symbiotic Thrall"
 			],
 			"schemes": [
 				{
@@ -120,17 +102,11 @@
 				}
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary"
 			],
 			"hand1": [
-				{
-					"card": "Root Stomp"
-				},
-				{
-					"card": "Energy"
-				}
+				"Root Stomp",
+				"Energy"
 			],
 			"identity1": [
 				{

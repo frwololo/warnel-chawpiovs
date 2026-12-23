@@ -15,9 +15,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Venom - 1",			
-				}
+				"Venom - 1"
 			],
 			"schemes": [
 				{
@@ -42,49 +40,23 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Friends and Family"
-				},
-				{
-					"card": "Caught Off guard"
-				},
-				{
-					"card": "Loose Ends"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},				
-				{
-					"card": "Sandman"
-				},
-				{
-					"card": "Guard the Bell Tower"
-				}
+				"Friends and Family",
+				"Caught Off guard",
+				"Loose Ends",
+				"Hydra Mercenary",				
+				"Sandman",
+				"Guard the Bell Tower"
 			],
 			"deck1": [
-				{
-					"card": "Magic Blast"
-				},
-				{
-					"card": "Astral Projection"
-				}
+				"Magic Blast",
+				"Astral Projection"
 			],
 			"deck_invocation1": [
-				{
-					"card": "Crimson Bands of Cyttorak"
-				},
-				{
-					"card": "Images of Ikonn"
-				},
-				{
-					"card": "Seven Rings of Raggadorr"
-				},
-				{
-					"card": "Vapors of Valtorr"
-				},
-				{
-					"card": "Winds of Watoomb"
-				}
+				"Crimson Bands of Cyttorak",
+				"Images of Ikonn",
+				"Seven Rings of Raggadorr",
+				"Vapors of Valtorr",
+				"Winds of Watoomb"
 			],
 			"identity1": [
 				{
@@ -95,21 +67,11 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Clea"
-				},
-				{
-					"card": "The Power of Protection"
-				},
-				{
-					"card": "Momentum Shift"
-				},
-				{
-					"card": "Med Team"
-				},
-				{
-					"card": "Unflappable"
-				}
+				"Clea",
+				"The Power of Protection",
+				"Momentum Shift",
+				"Med Team",
+				"Unflappable"
 			]
 		}
 	},
@@ -173,46 +135,22 @@
 				}
 			],
 			"deck_villain": [
-				{
-					"card": "Friends and Family"
-				},
-				{
-					"card": "Caught Off guard"
-				},
-				{
-					"card": "Loose Ends"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},				
-				{
-					"card": "Sandman"
-				},
+				"Friends and Family",
+				"Caught Off guard",
+				"Loose Ends",
+				"Hydra Mercenary",				
+				"Sandman",
 			],
 			"deck1": [
-				{
-					"card": "Magic Blast"
-				},
-				{
-					"card": "Astral Projection"
-				}
+				"Magic Blast",
+				"Astral Projection"
 			],
 			"deck_invocation1": [
-				{
-					"card": "Crimson Bands of Cyttorak"
-				},
-				{
-					"card": "Images of Ikonn"
-				},
-				{
-					"card": "Seven Rings of Raggadorr"
-				},
-				{
-					"card": "Vapors of Valtorr"
-				},
-				{
-					"card": "Winds of Watoomb"
-				}
+				"Crimson Bands of Cyttorak",
+				"Images of Ikonn",
+				"Seven Rings of Raggadorr",
+				"Vapors of Valtorr",
+				"Winds of Watoomb"
 			],
 			"identity1": [
 				{
@@ -223,21 +161,11 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Clea"
-				},
-				{
-					"card": "The Power of Protection"
-				},
-				{
-					"card": "Momentum Shift"
-				},
-				{
-					"card": "Med Team"
-				},
-				{
-					"card": "Unflappable"
-				}
+				"Clea",
+				"The Power of Protection",
+				"Momentum Shift",
+				"Med Team",
+				"Unflappable"
 			]
 		}
 	}

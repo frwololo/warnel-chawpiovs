@@ -11,17 +11,11 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary",
+				"Hydra Mercenary"
 			],
 			"schemes": [
 				{
@@ -32,22 +26,14 @@
 				}
 			],
 			"identity1": [
-				{
-					"card": "Deadpool #44001a"
-				}
+				"Deadpool #44001a"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"hand1": [
-				{
-					"card": "\"Yoo-Hoo!\""
-				},
-				{
-					"card": "Maximum effort"
-				}				
+				"\"Yoo-Hoo!\"",
+				"Maximum effort"				
 			]
 		}
 	},
@@ -77,17 +63,11 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary",
+				"Hydra Mercenary"
 			],
 			"schemes": [
 				{
@@ -106,17 +86,11 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"discard1": [
-				{
-					"card": "Maximum effort"
-				},			
-				{
-					"card": "\"Yoo-Hoo!\""
-				}
+				"Maximum effort",			
+				"\"Yoo-Hoo!\""
 			]
 		}
 	}

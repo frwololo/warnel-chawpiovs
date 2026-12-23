@@ -15,51 +15,29 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Crossbones - 2"
-				}
+				"Crossbones - 2"
 			],
 			"deck_villain": [
-				{
-					"card": "hydra regular"
-				},
-				{
-					"card": "hydra mercenary"
-				},
-				{
-					"card": "Full Auto"
-				},
-				{
-					"card": "Cornered Staff"
-				}
+				"hydra regular",
+				"hydra mercenary",
+				"Full Auto",
+				"Cornered Staff"
 			],
 			"schemes": [
-				{
-					"card": "Attack on Mount Athena"
-				}
+				"Attack on Mount Athena"
 			],
 			"deck1": [
-				{
-					"card": "Nick Fury"
-				}
+				"Nick Fury"
 			],
 			"hand1": [
-				{
-					"card": "Clear the Area"
-				},
-				{
-					"card": "Pheromones"
-				}
+				"Clear the Area",
+				"Pheromones"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Woman"
-				}
+				"Spider-Woman"
 			],
 			"allies1": [
-				{
-					"card": "Jessica Jones"
-				}
+				"Jessica Jones"
 			],
 			"others": [
 				{
@@ -96,27 +74,17 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Crossbones - 2"
-				}
+				"Crossbones - 2"
 			],
 			"discard_villain": [
-				{
-					"card": "Full Auto"
-				}
+				"Full Auto"
 			],
 			"deck_villain": [
-				{
-					"card": "hydra regular"
-				},
-				{
-					"card": "hydra mercenary"
-				}
+				"hydra regular",
+				"hydra mercenary"
 			],
 			"schemes": [
-				{
-					"card": "Attack on Mount Athena"
-				},
+				"Attack on Mount Athena",
 				{
 					"card": "Cornered Staff",
 					"tokens": {
@@ -125,27 +93,17 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Nick Fury"
-				}
+				"Nick Fury"
 			],
 			"hand1": [
-				{
-					"card": "Clear the Area"
-				},
-				{
-					"card": "Pheromones"
-				}
+				"Clear the Area",
+				"Pheromones"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Woman"
-				}
+				"Spider-Woman"
 			],
 			"allies1": [
-				{
-					"card": "Jessica Jones"
-				}
+				"Jessica Jones"
 			],
 			"others": [
 				{

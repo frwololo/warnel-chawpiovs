@@ -41,9 +41,7 @@
 		"phase": "PLAYER_TURN",
 		"board": {
 			"schemes": [
-				{
-					"card": "Sinister Synchronization - 1B"
-				},
+				"Sinister Synchronization - 1B",
 				{
 					"card": "Light at the End",
 					"tokens": {

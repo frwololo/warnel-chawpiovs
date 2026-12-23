@@ -20,12 +20,8 @@
 					"card": "01186",
 					"_comments": "Advance"
 				},
-				{
-					"card": "Hydra Soldier",
-				},					
-				{
-					"card": "Rain Fire",
-				}
+				"Hydra Soldier",					
+				"Rain Fire"
 			],
 			"villain": [
 				{
@@ -90,9 +86,7 @@
 				}
 			],
 			"allies1": [
-				{
-					"card": "Marvel Boy - Noh-Varr",
-				}
+				"Marvel Boy - Noh-Varr"
 			
 			],
 			"hand1": [
@@ -150,9 +144,7 @@
 		],
 		"board": {
 			"discard_villain": [
-				{
-					"card": "Rain Fire",
-				}
+				"Rain Fire"
 			],
 			"deck_villain": [		
 				{
@@ -227,15 +219,11 @@
 				}
 			],
 			"discard1": [
-				{
-					"card": "Marvel Boy - Noh-Varr",
-				}
+				"Marvel Boy - Noh-Varr"
 			
 			],
 			"enemies1": [
-				{
-					"card": "Hydra Soldier",
-				},	
+				"Hydra Soldier",	
 			],
 			"hand1": [
 				{

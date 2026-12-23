@@ -14,20 +14,12 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Mister Sinister - 1 #40136"
-				}
+				"Mister Sinister - 1 #40136"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary",
+				"Hydra Mercenary",
+				"Hydra Mercenary"
 			],
 			"schemes": [
 				{
@@ -44,12 +36,8 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				}
+				"Energy",
+				"Energy"
 			],
 			"identity1": [
 				{
@@ -74,9 +62,7 @@
 		"phase": "PLAYER_TURN",
 		"board": {
 			"villain": [
-				{
-					"card": "Mister Sinister - 1 #40136"
-				}
+				"Mister Sinister - 1 #40136"
 			],
 			"schemes": [
 				{
@@ -85,9 +71,7 @@
 						"threat": 4
 					}
 				},			
-				{
-					"card": "Teleported Away #40146"
-				}
+				"Teleported Away #40146"
 			],
 			"identity1": [
 				{

@@ -91,20 +91,14 @@
 		],
 		"board": {
 			"hand1": [
-				{
-					"card": "Strength #01090"
-				}
+				"Strength #01090"
 			],
 			"hand2": [],
 			"discard2": [
-				{
-					"card": "Raising Hell #60011"
-				}
+				"Raising Hell #60011"
 			],
 			"discard_villain": [
-				{
-					"card": "Flight Serum"
-				}
+				"Flight Serum"
 			],
 			"identity2": [
 				{

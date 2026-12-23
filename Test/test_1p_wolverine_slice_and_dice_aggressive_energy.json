@@ -11,17 +11,11 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Advance",
+				"Hydra Mercenary"
 			],
 			"schemes": [
 				{
@@ -32,36 +26,22 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Wolverine"
-				}
+				"Wolverine"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Wolverine's claws"
-				},
+				"Wolverine's claws",
 			],
 			"enemies1": [
-				{
-					"card": "Badoon Warlord"
-				}
+				"Badoon Warlord"
 			],
 			"allies1": [],
 			"hand1": [
-				{
-					"card": "Slice and Dice #35009"
-				},
-				{
-					"card": "Aggressive Energy"
-				},
-				{
-					"card": "Strength"
-				}
+				"Slice and Dice #35009",
+				"Aggressive Energy",
+				"Strength"
 			]
 		}
 	},
@@ -98,17 +78,11 @@
 				}
 			],
 			"discard_villain": [
-				{
-					"card": "Badoon Warlord"
-				}
+				"Badoon Warlord"
 			],
 			"deck_villain": [
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Advance",
+				"Hydra Mercenary"
 			],
 			"schemes": [
 				{
@@ -119,32 +93,20 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				}
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Wolverine"
-				}
+				"Wolverine"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Wolverine's claws"
-				},
+				"Wolverine's claws",
 			],
 			"enemies1": [],
 			"allies1": [],
 			"discard1": [
-				{
-					"card": "Strength"
-				},			
-				{
-					"card": "Aggressive Energy"
-				},
-				{
-					"card": "Slice and Dice  #35009"
-				}
+				"Strength",			
+				"Aggressive Energy",
+				"Slice and Dice  #35009"
 			]
 		}
 	}

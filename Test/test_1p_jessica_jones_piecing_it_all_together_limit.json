@@ -16,60 +16,32 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary",
+				"Hydra Mercenary"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				},
-				{
-					"card": "Run Them to Ground"
-				}
+				"01097b",
+				"Run Them to Ground"
 			],
 			"identity1": [
-				{
-					"card": "Jessica Jones #61001a"
-				}
+				"Jessica Jones #61001a"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				}
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Alias Investigations"
-				}
+				"Alias Investigations"
 			],
 			"hand1": [
-				{
-					"card": "Piecing It All Together"
-				}
+				"Piecing It All Together"
 			]
 		}
 	},
@@ -94,58 +66,30 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary",
+				"Hydra Mercenary"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				},
-				{
-					"card": "Run Them to Ground"
-				},
-				{
-					"card": "Piecing It All Together"
-				}
+				"01097b",
+				"Run Them to Ground",
+				"Piecing It All Together"
 			],
 			"identity1": [
-				{
-					"card": "Jessica Jones #61001a"
-				}
+				"Jessica Jones #61001a"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				}
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Alias Investigations"
-				}
+				"Alias Investigations"
 			],
 			"hand1": []
 		}

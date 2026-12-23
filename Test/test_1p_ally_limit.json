@@ -11,46 +11,26 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"allies1": [
-				{
-					"card": "Black Cat - Felicia Hardy"
-				},
-				{
-					"card": "MockingBird"
-				},
-				{
-					"card": "Nick Fury"
-				},					
+				"Black Cat - Felicia Hardy",
+				"MockingBird",
+				"Nick Fury",					
 			],
 			"hand1": [
-				{
-					"card": "Jessica Jones"
-				},
-				{
-					"card": "Strength"
-				},				
-				{
-					"card": "Great Responsibility"
-				}	
+				"Jessica Jones",
+				"Strength",				
+				"Great Responsibility"	
 			]
 		}
 	},
@@ -75,46 +55,26 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"allies1": [
-				{
-					"card": "Black Cat - Felicia Hardy"
-				},
-				{
-					"card": "Nick Fury"
-				},
-				{
-					"card": "Jessica Jones"
-				},
+				"Black Cat - Felicia Hardy",
+				"Nick Fury",
+				"Jessica Jones",
 			],
 			"discard1": [
-				{
-					"card": "Great Responsibility"
-				},	
-				{
-					"card": "Strength"
-				},			
-				{
-					"card": "MockingBird"
-				}				
+				"Great Responsibility",	
+				"Strength",			
+				"MockingBird"				
 			]
 		}
 	}

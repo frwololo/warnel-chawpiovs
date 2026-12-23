@@ -19,54 +19,30 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Advance #01186"
-				},
-				{
-					"card": "Advance #01186"
-				},
-				{
-					"card": "Advance #01186"
-				}
+				"Hydra Mercenary",
+				"Advance #01186",
+				"Advance #01186",
+				"Advance #01186"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"identity1": [
-				{
-					"card": "Deadpool #44001a"
-				}
+				"Deadpool #44001a"
 			],
 			"deck1": [
-				{
-					"card": "Genius"
-				},
-				{
-					"card": "Strength"
-				}
+				"Genius",
+				"Strength"
 			],
 			"hand1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Get in Front of Me!"
-				}
+				"Energy",
+				"Get in Front of Me!"
 			],
 			"allies1": [
-				{
-					"card": "Luke Cage #64022"
-				}
+				"Luke Cage #64022"
 			]
 		}
 	},
@@ -110,19 +86,13 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Rhino - 1"
-				}
+				"Rhino - 1"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"identity1": [
 				{
@@ -133,20 +103,12 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Genius"
-				}
+				"Genius"
 			],
 			"discard_villain": [
-				{
-					"card": "Advance #01186"
-				},
-				{
-					"card": "Advance #01186"
-				},
-				{
-					"card": "Advance #01186"
-				}
+				"Advance #01186",
+				"Advance #01186",
+				"Advance #01186"
 			],
 			"allies1": [
 				{
@@ -158,17 +120,11 @@
 				}
 			],
 			"hand1": [
-				{
-					"card": "Strength"
-				}
+				"Strength"
 			],
 			"discard1": [
-				{
-					"card": "Get in Front of Me!"
-				},
-				{
-					"card": "Energy"
-				}
+				"Get in Front of Me!",
+				"Energy"
 			]
 		}
 	}

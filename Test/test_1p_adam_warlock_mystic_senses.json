@@ -11,18 +11,10 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Pacification"
-				},					
-				{
-					"card": "Hydra Mercenary"
-				},			
-				{
-					"card": "Channeling Trance"
-				}				
+				"Hydra Soldier",
+				"Pacification",					
+				"Hydra Mercenary",			
+				"Channeling Trance"				
 			],
 			"schemes": [
 				{
@@ -45,27 +37,17 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Zone of Silence"
-				},	
-				{
-					"card": "Audacity"
-				},	
-				{
-					"card": "Magic Attack"
-				},				
+				"Zone of Silence",	
+				"Audacity",	
+				"Magic Attack",				
 				
 			],
 			"hand1": [
-				{
-					"card": "Heroic Intuition"
-				},
+				"Heroic Intuition",
 				
 			],
 			"upgrade_support1": [
-				{
-					"card": "Mystic Senses"
-				},
+				"Mystic Senses",
 			],			
 			"enemies1": [
 				{
@@ -113,18 +95,10 @@
 		],
 		"board": {
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Pacification"
-				},					
-				{
-					"card": "Hydra Mercenary"
-				},			
-				{
-					"card": "Channeling Trance"
-				}				
+				"Hydra Soldier",
+				"Pacification",					
+				"Hydra Mercenary",			
+				"Channeling Trance"				
 			],
 			"schemes": [
 				{
@@ -146,29 +120,19 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Zone of Silence"
-				},	
-				{
-					"card": "Audacity"
-				},	
+				"Zone of Silence",	
+				"Audacity",	
 			
 				
 			],
 			"discard1": [
-				{
-					"card": "Heroic Intuition"
-				},
+				"Heroic Intuition",
 			],
 			"hand1": [
-				{
-					"card": "Magic Attack"
-				},							
+				"Magic Attack",							
 			],
 			"upgrade_support1": [
-				{
-					"card": "Mystic Senses"
-				},
+				"Mystic Senses",
 			],			
 			"enemies1": [
 				{

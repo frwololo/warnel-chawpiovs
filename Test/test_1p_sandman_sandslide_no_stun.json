@@ -15,31 +15,17 @@
 		],
 		"board": {
 			"set_aside": [
-				{
-					"card": "Worried Father"
-				}
+				"Worried Father"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Friends and Family"
-				},
-				{
-					"card": "Caught Off guard"
-				},
-				{
-					"card": "Sandslide"
-				}
+				"Hydra Soldier",
+				"Hydra Mercenary",
+				"Friends and Family",
+				"Caught Off guard",
+				"Sandslide"
 			],
 			"villain": [
-				{
-					"card": "Sandman - 1"
-				}
+				"Sandman - 1"
 			],
 			"schemes": [
 				{
@@ -50,35 +36,21 @@
 				}
 			],
 			"villain_misc": [
-				{
-					"card": "City Streets",
-				}
+				"City Streets"
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "George Stacy"
-				}
+				"Mockingbird",
+				"George Stacy"
 			],
 			"identity1": [
-				{
-					"card": "Ghost-Spider"
-				}
+				"Ghost-Spider"
 			],
 			"allies1": [
-				{
-					"card": "Jessica Jones"
-				}
+				"Jessica Jones"
 			],
 			"hand1": [
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "For Justice!"
-				}
+				"Strength",
+				"For Justice!"
 			]
 		}
 	},
@@ -99,35 +71,21 @@
 		],
 		"board": {
 			"set_aside": [
-				{
-					"card": "Worried Father"
-				}
+				"Worried Father"
 			],
 			"discard_villain": [		
-				{
-					"card": "Caught Off guard"
-				},	
-				{
-					"card": "Friends and Family"
-				},				
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Sandslide"
-				},
+				"Caught Off guard",	
+				"Friends and Family",				
+				"Hydra Mercenary",
+				"Sandslide",
 
 
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Soldier"
-				}
+				"Hydra Soldier"
 			],
 			"villain": [
-				{
-					"card": "Sandman - 1"
-				}
+				"Sandman - 1"
 			],
 			"schemes": [
 				{
@@ -146,30 +104,18 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Mockingbird"
-				},
-				{
-					"card": "George Stacy"
-				}
+				"Mockingbird",
+				"George Stacy"
 			],
 			"identity1": [
-				{
-					"card": "Ghost-Spider",
-				}
+				"Ghost-Spider"
 			],
 			"allies1": [
-				{
-					"card": "Jessica Jones"
-				}
+				"Jessica Jones"
 			],
 			"hand1": [
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "For Justice!"
-				}
+				"Strength",
+				"For Justice!"
 			]
 		}
 	}

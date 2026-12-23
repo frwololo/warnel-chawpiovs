@@ -11,9 +11,7 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"schemes": [
 				{
@@ -24,25 +22,15 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "47001a"
-				}
+				"47001a"
 			],
 			"hand1": [
-				{
-					"card": "Firecracker #47007a"
-				},
-				{
-					"card": "Jubilee's Coat"
-				},
-				{
-					"card": "Jubilee's Sunglasses"
-				}
+				"Firecracker #47007a",
+				"Jubilee's Coat",
+				"Jubilee's Sunglasses"
 			]
 		}
 	},
@@ -92,25 +80,15 @@
 				}
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "47001a"
-				}
+				"47001a"
 			],
 			"discard1": [
-				{
-					"card": "Jubilee's Coat"
-				},
-				{
-					"card": "Jubilee's Sunglasses"
-				},
-				{
-					"card": "Firecracker #47007a"
-				}
+				"Jubilee's Coat",
+				"Jubilee's Sunglasses",
+				"Firecracker #47007a"
 			],
 			"hand1": []
 		}

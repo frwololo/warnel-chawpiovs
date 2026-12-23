@@ -11,43 +11,25 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"hand1": [
-				{
-					"card": "Make the Call"
-				},		
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Swinging Web Kick"
-				}
+				"Make the Call",		
+				"Strength",
+				"Swinging Web Kick"
 			],
 			"discard1" :[
-				{
-					"card": "MockingBird"
-				},
-				{
-					"card": "Jessica Jones"
-				},
+				"MockingBird",
+				"Jessica Jones",
 			]
 		}
 	},
@@ -72,44 +54,26 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Backflip"
-				}
+				"Backflip"
 			],
 			"identity1": [
-				{
-					"card": "Spider-Man"
-				}
+				"Spider-Man"
 			],
 			"allies1": [
-				{
-					"card": "Jessica Jones"
-				}
+				"Jessica Jones"
 			],
 			"discard1": [	
 
-				{
-					"card": "MockingBird"
-				},
-				{
-					"card": "Make the Call"
-				},				
-				{
-					"card": "Swinging Web Kick"
-				},				
-				{
-					"card": "Strength"
-				},
+				"MockingBird",
+				"Make the Call",				
+				"Swinging Web Kick",				
+				"Strength",
 								
 			]
 		}

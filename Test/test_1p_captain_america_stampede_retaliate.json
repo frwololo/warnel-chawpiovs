@@ -11,54 +11,30 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "01094"
-				}
+				"01094"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra bomber"
-				},
-				{
-					"card": "Man out of time"
-				},
-				{
-					"card": "Advance"
-				},
-				{
-					"card": "Stampede"
-				}
+				"Hydra bomber",
+				"Man out of time",
+				"Advance",
+				"Stampede"
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Energy"
-				}
+				"Strength",
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Captain America"
-				}
+				"Captain America"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Captain America's Shield"
-				}
+				"Captain America's Shield"
 			],
 			"hand1": [
-				{
-					"card": "Press the Advantage"
-				},
-				{
-					"card": "MockingBird"
-				}
+				"Press the Advantage",
+				"MockingBird"
 			]
 		}
 	},
@@ -99,52 +75,30 @@
 				}
 			],
 			"discard_villain": [
-				{
-					"card": "Advance"
-				},			
-				{
-					"card": "Stampede"
-				}
+				"Advance",			
+				"Stampede"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra bomber"
-				},
-				{
-					"card": "Man out of time"
-				},
+				"Hydra bomber",
+				"Man out of time",
 
 			],
 			"schemes": [
-				{
-					"card": "01097b"
-				}
+				"01097b"
 			],
 			"deck1": [
-				{
-					"card": "Strength"
-				},
-				{
-					"card": "Energy"
-				}
+				"Strength",
+				"Energy"
 			],
 			"identity1": [
-				{
-					"card": "Captain America"
-				}
+				"Captain America"
 			],
 			"upgrade_support1": [
-				{
-					"card": "Captain America's Shield"
-				}
+				"Captain America's Shield"
 			],
 			"discard1": [
-				{
-					"card": "MockingBird"
-				},
-				{
-					"card": "Press the Advantage"
-				}
+				"MockingBird",
+				"Press the Advantage"
 			]
 		}
 	}

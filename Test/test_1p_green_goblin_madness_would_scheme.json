@@ -14,20 +14,12 @@
 		],
 		"board": {
 			"villain": [
-				{
-					"card": "Green Goblin - 1 #02001b"
-				}
+				"Green Goblin - 1 #02001b"
 			],
 			"deck_villain": [
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Mercenary"
-				},
-				{
-					"card": "Hydra Mercenary"
-				}
+				"Hydra Mercenary",
+				"Hydra Mercenary",
+				"Hydra Mercenary"
 			],
 			"schemes": [
 				{
@@ -46,17 +38,11 @@
 				}
 			],
 			"removed_from_game": [
-				{
-					"card": "Hostile Takeover - 1A #02004a"
-				}
+				"Hostile Takeover - 1A #02004a"
 			],
 			"deck1": [
-				{
-					"card": "Energy"
-				},
-				{
-					"card": "Energy"
-				}
+				"Energy",
+				"Energy"
 			],
 			"identity1": [
 				{
@@ -81,9 +67,7 @@
 		"phase": "PLAYER_TURN",
 		"board": {
 			"villain": [
-				{
-					"card": "Green Goblin - 1 #02001b"
-				}
+				"Green Goblin - 1 #02001b"
 			],
 			"schemes": [
 				{

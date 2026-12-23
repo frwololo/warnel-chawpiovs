@@ -8,7 +8,9 @@ them.
   python3 find_side_icons.py --json path/to/Sets/_alternate_art.json --images . [--debug debug] [--dry-run]
 
 --images: the folder holding EN/ and FR/ (from download_alternate_art.py).
---debug: writes each image with the badges found boxed, to check them.
+Arts that already have icons are skipped (--overwrite to measure them again).
+--debug: writes each image with the badges found boxed, to check them
+(FAILED_<name> for the images that couldn't be measured).
 
 How: the badges are the strongly coloured blobs of the left strip of the
 card (blue thwart, red attack, green defense, yellow/orange recover), each
@@ -113,7 +115,27 @@ def badge(hsv, name, w, h):
     return best
 
 
-def analyze(path):
+def guess_third_badge(found):
+    """two hero badges out of three: the missing one is placed evenly spaced
+    with the other two (same x, same size). Returns its name, or "" if the
+    two found are not in thwart/attack/defense order"""
+    t, a, d = (found[n] for n in ORDER["hero"])
+    if t and a and a[1] > t[1]:
+        found["defense"] = (a[0], 2 * a[1] - t[1]) + tuple(a[2:])
+        return "defense"
+    if t and d and d[1] > t[1]:
+        found["attack"] = tuple((x + y) / 2 for x, y in zip(t, d))
+        return "attack"
+    if a and d and d[1] > a[1]:
+        found["thwart"] = (a[0], 2 * a[1] - d[1]) + tuple(a[2:])
+        return "thwart"
+    return ""
+
+
+def analyze(path, kind_hint=None):
+    """kind_hint: "hero" / "alter_ego" when known (card id ending in a/c or b):
+    then only that card type's badges are looked at, so a stray blob of
+    another color (part of the art) doesn't make the image fail"""
     try:
         img = Image.open(path).convert("RGB")
     except Exception:
@@ -123,18 +145,28 @@ def analyze(path):
     w, h = img.size
     hsv = img.convert("HSV")
     found = {name: badge(hsv, name, w, h) for name in COLORS}
+    if kind_hint == "hero":
+        found["recover"] = None
+    elif kind_hint == "alter_ego":
+        for n in ORDER["hero"]:
+            found[n] = None
     hero = [n for n in ORDER["hero"] if found[n]]
+    guessed = ""
+    if len(hero) == 2 and kind_hint != "alter_ego":
+        guessed = guess_third_badge(found)
+        if guessed:
+            hero = ORDER["hero"]
     if len(hero) == 3:
         kind = "hero"
         ys = [found[n][1] for n in ORDER["hero"]]
         if not ys[0] < ys[1] < ys[2]:
-            return None, "badges not in thwart/attack/defense order"
+            return {"found": found}, "badges not in thwart/attack/defense order"
         spacing_px = (ys[2] - ys[0]) / 2.0
     elif found["recover"] and not hero:
         kind = "alter_ego"
         spacing_px = None
     else:
-        return None, "badges found: %s" % ", ".join(n for n in found if found[n]) or "none"
+        return {"found": found}, "badges found: %s" % (", ".join(n for n in found if found[n]) or "none")
 
     sx, sy = CARD[0] / w, CARD[1] / h
     if spacing_px:
@@ -150,7 +182,20 @@ def analyze(path):
         icons[name] = [round(float(cx - size / 2), 1), round(float(cy - size / 2 + Y_OFFSET), 1)]
     last = icons[ORDER[kind][-1]]
     icons["heart"] = [last[0], round(float(last[1] + HEART_GAP[kind] * HEART_GAP_FACTOR * scale), 1)]
-    return {"kind": kind, "scale": scale, "icons": icons, "found": found}, ""
+    return {"kind": kind, "scale": scale, "icons": icons, "found": found, "guessed": guessed}, ""
+
+
+def save_debug(path, found, folder, prefix=""):
+    """the image with the badges found boxed (magenta)"""
+    img = Image.open(path).convert("RGB")
+    img = img.resize((WORK_WIDTH, round(img.height * WORK_WIDTH / img.width)))
+    draw = ImageDraw.Draw(img)
+    for name, b in found.items():
+        if b:
+            cx, cy, bw, bh = b
+            draw.rectangle([cx - bw / 2, cy - bh / 2, cx + bw / 2, cy + bh / 2], outline=(255, 0, 255), width=2)
+            draw.text((cx + bw / 2 + 2, cy - 5), name[:3], fill=(255, 0, 255))
+    img.save(os.path.join(folder, prefix + os.path.basename(path)))
 
 
 def art_key(name):
@@ -163,14 +208,17 @@ def main():
     ap.add_argument("--images", default=".")
     ap.add_argument("--debug", default="")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--overwrite", action="store_true", help="also measure the arts that already have icons")
     args = ap.parse_args()
     text = open(args.json, encoding="utf-8").read()
     data = json.loads(re.sub(r",(\s*[}\]])", r"\1", text))
     if args.debug:
         os.makedirs(args.debug, exist_ok=True)
-    done, problems = 0, []
+    done, problems, guesses = 0, [], []
     for card_id, arts in data.items():
         for art_name, art in arts.items():
+            if "icons" in art.get("_side_icons_meta", {}) and not args.overwrite:
+                continue  # already measured or set by hand
             langs = [l.upper() for l in art.get("urls", {})]
             # the English image if there is one (positions are the same in every language)
             langs.sort(key=lambda l: l != "EN")
@@ -183,25 +231,27 @@ def main():
             if not path:
                 problems.append("%s %s: no image" % (card_id, art_name))
                 continue
-            result, why = analyze(path)
-            if not result:
+            kind_hint = "alter_ego" if card_id.endswith("b") else "hero" if card_id.endswith(("a", "c")) else None
+            result, why = analyze(path, kind_hint)
+            if why:
                 problems.append("%s %s: %s" % (card_id, art_name, why))
+                if args.debug and result:
+                    save_debug(path, result["found"], args.debug, "FAILED_")
                 continue
             meta = art.setdefault("_side_icons_meta", {})
             meta["offsets"] = dict(meta.get("offsets", {}), scale=result["scale"])
             meta["icons"] = result["icons"]
             done += 1
-            print("%s %-14s %-9s scale %.2f %s" % (card_id, art_name, result["kind"], result["scale"], result["icons"]))
+            note = " (%s guessed)" % result["guessed"] if result["guessed"] else ""
+            print("%s %-14s %-9s scale %.2f %s%s" % (card_id, art_name, result["kind"], result["scale"], result["icons"], note))
+            if result["guessed"]:
+                guesses.append("%s %s: %s" % (card_id, art_name, result["guessed"]))
             if args.debug:
-                img = Image.open(path).convert("RGB")
-                img = img.resize((WORK_WIDTH, round(img.height * WORK_WIDTH / img.width)))
-                draw = ImageDraw.Draw(img)
-                for name, b in result["found"].items():
-                    if b:
-                        cx, cy, bw, bh = b
-                        draw.rectangle([cx - bw / 2, cy - bh / 2, cx + bw / 2, cy + bh / 2], outline=(255, 0, 255), width=2)
-                        draw.text((cx + bw / 2 + 2, cy - 5), name[:3], fill=(255, 0, 255))
-                img.save(os.path.join(args.debug, os.path.basename(path)))
+                save_debug(path, result["found"], args.debug, "GUESSED_" if result["guessed"] else "")
+    if guesses:
+        print("\n%d arts measured with one badge guessed from the other two (check GUESSED_ images):" % len(guesses))
+        for g in guesses:
+            print("  " + g)
     print("\n%d arts measured, %d not:" % (done, len(problems)))
     for p in problems:
         print("  " + p)

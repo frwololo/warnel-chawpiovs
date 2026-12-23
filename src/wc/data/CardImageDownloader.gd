@@ -737,21 +737,19 @@ func add_alt_arts(card_id, priority = false):
 		add_alt_art(card_id, art_name, priority)
 
 #an alternate art comes from its own urls (Sets/_alternate_art.json), in the
-#download language, else in English (then stored in the English folder)
+#download language only
 func add_alt_art(card_id, art_name, priority = false):
 	if cfc.is_test_worker():
 		return
-	var failed_key = card_id + "|" + WCUtils.alt_art_key(art_name)
+	var lang = get_dl_lang()
+	#per language: a failed download in one language doesn't block the others
+	var failed_key = card_id + "|" + WCUtils.alt_art_key(art_name) + "|" + lang
 	if is_image_download_failed(failed_key):
 		return
 	if cfc.find_alt_img_file(card_id, art_name):
 		return
 	var all_urls = cfc.get_card_by_id(card_id).get("alt_art", {}).get(art_name, {}).get("urls", {})
-	var lang = get_dl_lang()
 	var urls = all_urls.get(lang, [])
-	if !urls:
-		lang = "en"
-		urls = all_urls.get("en", [])
 	if !urls:
 		return
 	var destination = cfc.get_alt_img_filename(card_id, art_name, lang)

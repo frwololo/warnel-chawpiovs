@@ -669,10 +669,13 @@ func _alter_ego_id() -> String:
 func _update_alt_art_button() -> void:
 	if !alt_art_button:
 		return
-	var shown = players_mode == 1 and hero_id and cfc.get_available_alt_arts(hero_id)
-	alt_art_button.visible = !!shown
+	var arts = cfc.get_available_alt_arts(hero_id) if hero_id else []
+	var shown = players_mode == 1 and !arts.empty()
+	alt_art_button.visible = shown
 	if shown:
 		var current = cfc.get_selected_alt_art(hero_id)
+		if !(current in arts):
+			current = "" #chosen in another language: the normal art is shown
 		alt_art_button.hint_tooltip = current if current else tr("TIP_NORMAL_ART")
 
 #next alternate art of the hero (normal art after the last one); the

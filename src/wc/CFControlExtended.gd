@@ -2028,15 +2028,12 @@ func get_alt_img_filename(card_id, art_name, lang = "en") -> String:
 	var folder = "Sets/images/" if (!lang or lang == "en") else "Sets/images_" + lang + "/"
 	return "user://" + folder + card["_set"] + "/" + card["_code"] + "_" + WCUtils.alt_art_key(art_name) + ".png"
 
-#the file of an alternate art on disk: in the download language, else in
-#English. "" if not downloaded
+#the file of an alternate art on disk, in the download language only (an
+#art missing in that language isn't offered, the normal art is shown).
+#"" if not downloaded
 func find_alt_img_file(card_id, art_name) -> String:
-	var langs = [gameData.cardImageDownloader.get_dl_lang(), "en"]
-	for lang in langs:
-		var filename = get_alt_img_filename(card_id, art_name, lang)
-		if filename and WCUtils.file_exists(filename):
-			return filename
-	return ""
+	var filename = get_alt_img_filename(card_id, art_name, gameData.cardImageDownloader.get_dl_lang())
+	return filename if (filename and WCUtils.file_exists(filename)) else ""
 
 #the alternate arts of a card (names, in the json's order)
 func get_alt_arts(card_id) -> Array:

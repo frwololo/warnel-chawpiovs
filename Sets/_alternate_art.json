@@ -1425,12 +1425,12 @@
 			},
 			"_side_icons_meta": {
 				"offsets": {
-					"scale": 0.78
+					"scale": 0.8
 				},
 				"icons": {
 					"thwart": [5.2, 71.1],
-					"attack": [4.8, 100.7],
-					"defense": [4.3, 129.8],
+					"attack": [4.4, 100.3],
+					"defense": [3.4, 129.8],
 					"heart": [5.2, 164.8]
 				},
 				"traits": {

@@ -50,13 +50,7 @@
 				{
 					"name": "remove_threat",
 					"amount": 1,
-					"subject": "target",
-					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_schemes"
-						}
-					]
+					"subject": "a_scheme"
 				}
 			]
 		}
@@ -112,13 +106,7 @@
 				{
 					"name": "deal_damage",
 					"amount": 1,
-					"subject": "target",
-					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"subject": "an_enemy"
 				}
 			]
 		}
@@ -211,13 +199,7 @@
 				{
 					"name": "deal_damage",
 					"amount": 1,
-					"subject": "target",
-					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"subject": "an_enemy"
 				}
 			]
 		}
@@ -396,11 +378,7 @@
 					"subject": "target",
 					"amount": 2,
 					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_characters"
-						}
-					]
+					"filter_state_subject": ["group_characters"]
 				}
 			]
 		}
@@ -426,13 +404,7 @@
 					"amount": 1,
 					"subject": "boardseek",
 					"subject_count": "all",
-					"filter_state_seek": [
-						{
-							"filter_properties": {
-								"type_code": "minion"
-							}
-						}
-					]
+					"filter_state_seek": ["minion"]
 				},
 				{
 					"name": "attack",
@@ -440,13 +412,7 @@
 						"collateral_attack"
 					],
 					"amount": 8,
-					"subject": "target",
-					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"subject": "an_enemy"
 				}
 			]
 		}
@@ -544,13 +510,7 @@
 							}
 						]
 					},
-					"subject": "target",
-					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_schemes"
-						}
-					]
+					"subject": "a_scheme"
 				}
 			]
 		}
@@ -583,13 +543,7 @@
 						"then": 4,
 						"else": 3
 					},
-					"subject": "target",
-					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_schemes"
-						}
-					]
+					"subject": "a_scheme"
 				}
 			]
 		}
@@ -710,11 +664,7 @@
 							"min": 1
 						}
 					},
-					"filter_state_seek": [
-						{
-							"filter_group": "group_friendly"
-						}
-					]
+					"filter_state_seek": ["group_friendly"]
 				}
 			]
 		}
@@ -741,11 +691,7 @@
 					"name": "deal_damage",
 					"amount": 1,
 					"subject": "target",
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"filter_state_subject": ["group_enemies"]
 				}
 			]
 		},
@@ -758,11 +704,7 @@
 					"name": "deal_damage",
 					"amount": 1,
 					"subject": "target",
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"filter_state_subject": ["group_enemies"]
 				}
 			]
 		}
@@ -864,13 +806,7 @@
 							"func_name": "count_attachments",
 							"func_params": {
 								"subject": "self",
-								"filter_state_attachment": [
-									{
-										"filter_properties": {
-											"type_code": "upgrade"
-										}
-									}
-								]
+								"filter_state_attachment": ["upgrade"]
 							}
 						},
 						"then": 1,
@@ -886,13 +822,7 @@
 							"func_name": "count_attachments",
 							"func_params": {
 								"subject": "self",
-								"filter_state_attachment": [
-									{
-										"filter_properties": {
-											"type_code": "upgrade"
-										}
-									}
-								]
+								"filter_state_attachment": ["upgrade"]
 							}
 						},
 						"then": 1,
@@ -1052,11 +982,7 @@
 					"subject": "tutor",
 					"subject_count": "all",
 					"src_container": "hand_my_hero",
-					"filter_state_tutor": [
-						{
-							"filter_shares_trait_with_identity": true
-						}
-					]
+					"filter_state_tutor": ["filter_shares_trait_with_identity"]
 				}
 			},
 			"board": [
@@ -1094,11 +1020,7 @@
 							]
 						}
 					},
-					"filter_state_tutor": [
-						{
-							"filter_shares_trait_with_identity": true
-						}
-					]
+					"filter_state_tutor": ["filter_shares_trait_with_identity"]
 				},
 				{
 					"name": "execute_scripts",
@@ -1155,13 +1077,7 @@
 								{
 									"name": "deal_damage",
 									"amount": 2,
-									"subject": "target",
-									"needs_subject": true,
-									"filter_state_subject": [
-										{
-											"filter_group": "group_enemies"
-										}
-									]
+									"subject": "an_enemy"
 								}
 							]
 						}
@@ -1170,13 +1086,7 @@
 						{
 							"name": "remove_threat",
 							"amount": 2,
-							"subject": "target",
-							"needs_subject": true,
-							"filter_state_subject": [
-								{
-									"filter_group": "group_schemes"
-								}
-							]
+							"subject": "a_scheme"
 						}
 					]
 				}
@@ -1218,13 +1128,7 @@
 						"name": "mod_tokens",
 						"token_name": "stunned",
 						"modification": 1,
-						"subject": "target",
-						"needs_subject": true,
-						"filter_state_subject": [
-							{
-								"filter_group": "group_enemies"
-							}
-						]
+						"subject": "an_enemy"
 					}
 				],
 				"Confuse": [
@@ -1259,13 +1163,7 @@
 						"name": "mod_tokens",
 						"token_name": "stunned",
 						"modification": 1,
-						"subject": "target",
-						"needs_subject": true,
-						"filter_state_subject": [
-							{
-								"filter_group": "group_enemies"
-							}
-						]
+						"subject": "an_enemy"
 					}
 				]
 			}

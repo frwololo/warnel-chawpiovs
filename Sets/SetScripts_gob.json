@@ -388,13 +388,7 @@
 								"func_name": "!count_attachments",
 								"func_params": {
 									"subject": "trigger",
-									"filter_state_attachment": [
-										{
-											"filter_properties": {
-												"shortname": "Goblin Glider"
-											}
-										}
-									]
+									"filter_state_attachment": ["Goblin Glider"]
 								}
 							}
 						}
@@ -447,13 +441,7 @@
 								"func_name": "!count_attachments",
 								"func_params": {
 									"subject": "trigger",
-									"filter_state_attachment": [
-										{
-											"filter_properties": {
-												"shortname": "Goblin Glider"
-											}
-										}
-									]
+									"filter_state_attachment": ["Goblin Glider"]
 								}
 							}
 						}
@@ -539,15 +527,7 @@
 					"filter_task": "get_property",
 					"filter_property_name": "attack",
 					"alteration": 1,
-					"filter_state_trigger": [
-						{
-							"filter_group": "group_enemies",
-							"filter_properties": {
-								"trait_goblin": 1,
-								"comparison": "ge"
-							}
-						}
-					]
+					"filter_state_trigger": ["group_enemies", "trait_goblin"]
 				}
 			]
 		},
@@ -570,17 +550,7 @@
 						"func_params": {
 							"subject": "boardseek",
 							"subject_count": "all",
-							"filter_state_seek": [
-								{
-									"filter_properties": {
-										"type_code": "minion"
-									},
-									"filter_properties2": {
-										"trait_goblin": 1,
-										"comparison": "ge"
-									}
-								}
-							]
+							"filter_state_seek": ["minion", "trait_goblin"]
 						}
 					},
 					"subject": "self"
@@ -745,11 +715,7 @@
 					"amount": 4,
 					"subject": "boardseek",
 					"subject_count": "all",
-					"filter_state_seek": [
-						{
-							"filter_group": "group_identities"
-						}
-					]
+					"filter_state_seek": ["group_identities"]
 				}
 			]
 		},
@@ -1033,18 +999,7 @@
 							"func_name": "count_cards",
 							"func_params": {
 								"subject": "boardseek",
-								"filter_state_seek": [
-									{
-										"filter_group": "group_enemies_current_hero_target",
-										"filter_properties": {
-											"type_code": "minion"
-										},
-										"filter_properties2": {
-											"trait_goblin": 1,
-											"comparison": "ge"
-										}
-									}
-								]
+								"filter_state_seek": ["group_enemies_current_hero_target", "minion", "trait_goblin"]
 							}
 						},
 						"then": 1,
@@ -1178,13 +1133,7 @@
 										"subject_count": 1,
 										"sort_by": "function",
 										"sort_name": "get_remaining_damage",
-										"filter_state_seek": [
-											{
-												"filter_properties": {
-													"type_code": "hero"
-												}
-											}
-										]
+										"filter_state_seek": ["hero"]
 									}
 								},
 								{
@@ -1327,15 +1276,7 @@
 						"func_params": {
 							"subject": "boardseek",
 							"subject_count": "all",
-							"filter_state_seek": [
-								{
-									"filter_group": "group_enemies",
-									"filter_properties": {
-										"trait_goblin": 1,
-										"comparison": "ge"
-									}
-								}
-							]
+							"filter_state_seek": ["group_enemies", "trait_goblin"]
 						}
 					},
 					"trigger": "self"
@@ -1895,11 +1836,7 @@
 			"board": [
 				{
 					"name": "discard",
-					"subject": "tutor",
-					"subject_count": "all",
-					"needs_selection": true,
-					"selection_count": 1,
-					"selection_type": "equal",
+					"subject": "tutor_and_choose",
 					"src_container": "hand_current_hero_target",
 					"filter_state_tutor": [
 						{
@@ -1963,18 +1900,7 @@
 									"func_name": "!count_cards",
 									"func_params": {
 										"subject": "boardseek",
-										"filter_state_seek": [
-											{
-												"filter_group": "group_enemies_my_hero",
-												"filter_properties": {
-													"type_code": "minion"
-												},
-												"filter_properties2": {
-													"trait_goblin": 1,
-													"comparison": "ge"
-												}
-											}
-										]
+										"filter_state_seek": ["group_enemies_my_hero", "minion", "trait_goblin"]
 									}
 								},
 								"nested_tasks": [

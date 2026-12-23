@@ -49,11 +49,7 @@
 								"discard_my_hero",
 								"hand_my_hero"
 							],
-							"filter_state_tutor": [
-								{
-									"filter_same_controller": true
-								}
-							]
+							"filter_state_tutor": ["filter_same_controller"]
 						}
 					}
 				}
@@ -129,15 +125,7 @@
 					"name": "nop",
 					"subject": "boardseek_and_choose",
 					"is_cost": true,
-					"filter_state_seek": [
-						{
-							"filter_group": "group_identities",
-							"filter_properties": {
-								"trait_champion": 1,
-								"comparison": "ge"
-							}
-						}
-					]
+					"filter_state_seek": ["group_identities", "trait_champion"]
 				},
 				{
 					"name": "save_variable",
@@ -190,13 +178,7 @@
 				{
 					"name": "thwart",
 					"amount": 2,
-					"subject": "target",
-					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_schemes"
-						}
-					]
+					"subject": "a_scheme"
 				}
 			]
 		}
@@ -624,13 +606,7 @@
 				{
 					"name": "attack",
 					"amount": 2,
-					"subject": "target",
-					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					],
+					"subject": "an_enemy",
 					"tags": [
 						"one_by_one"
 					]
@@ -649,13 +625,7 @@
 				{
 					"name": "attack",
 					"amount": 2,
-					"subject": "target",
-					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"subject": "an_enemy"
 				}
 			]
 		}

@@ -7,13 +7,7 @@
 				{
 					"name": "remove_threat",
 					"amount": 2,
-					"needs_subject": true,
-					"subject": "target",
-					"filter_state_subject": [
-						{
-							"filter_group": "group_schemes"
-						}
-					]
+					"subject": "a_scheme"
 				}
 			]
 		}
@@ -32,15 +26,7 @@
 					"name": "ready_card",
 					"subject": "boardseek",
 					"subject_count": "all",
-					"filter_state_seek": [
-						{
-							"filter_group": "group_friendly_my_hero",
-							"filter_properties": {
-								"trait_avenger": 1,
-								"comparison": "ge"
-							}
-						}
-					]
+					"filter_state_seek": ["group_friendly_my_hero", "trait_avenger"]
 				},
 				{
 					"name": "temporary_effect",
@@ -51,27 +37,13 @@
 								{
 									"filter_task": "get_property",
 									"filter_property_name": "attack",
-									"filter_state_trigger": [
-										{
-											"filter_properties": {
-												"trait_avenger": 1,
-												"comparison": "ge"
-											}
-										}
-									],
+									"filter_state_trigger": ["trait_avenger"],
 									"alteration": 1
 								},
 								{
 									"filter_task": "get_property",
 									"filter_property_name": "thwart",
-									"filter_state_trigger": [
-										{
-											"filter_properties": {
-												"trait_avenger": 1,
-												"comparison": "ge"
-											}
-										}
-									],
+									"filter_state_trigger": ["trait_avenger"],
 									"alteration": 1
 								}
 							]
@@ -88,11 +60,7 @@
 					"filter_task": "get_property",
 					"filter_property_name": "ally_limit",
 					"filter_same_controller": true,
-					"filter_state_trigger": [
-						{
-							"filter_group": "group_identities"
-						}
-					],
+					"filter_state_trigger": ["group_identities"],
 					"alteration": 1
 				},
 				{
@@ -103,17 +71,7 @@
 						"token_name": "_avengers_tower",
 						"is_inverted": true
 					},
-					"filter_state_trigger": [
-						{
-							"filter_properties": {
-								"trait_avenger": 1,
-								"comparison": "ge"
-							},
-							"filter_properties2": {
-								"type_code": "ally"
-							}
-						}
-					]
+					"filter_state_trigger": ["trait_avenger", "ally"]
 				}
 			],
 			"_comments": "TODO needs to account for allies type"
@@ -142,17 +100,7 @@
 		},
 		"card_played": {
 			"trigger": "another",
-			"filter_state_trigger": [
-				{
-					"filter_properties": {
-						"trait_avenger": 1,
-						"comparison": "ge"
-					},
-					"filter_properties2": {
-						"type_code": "ally"
-					}
-				}
-			],
+			"filter_state_trigger": ["trait_avenger", "ally"],
 			"board": [
 				{
 					"name": "mod_tokens",
@@ -182,11 +130,7 @@
 					"filter_task": "get_property",
 					"filter_property_name": "cannot_thwart",
 					"filter_same_controller": true,
-					"filter_state_trigger": [
-						{
-							"filter_group": "group_identities"
-						}
-					],
+					"filter_state_trigger": ["group_identities"],
 					"alteration": 1
 				}
 			]
@@ -463,11 +407,7 @@
 					"name": "deal_damage",
 					"amount": 4,
 					"subject": "target",
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"filter_state_subject": ["group_enemies"]
 				}
 			]
 		}
@@ -485,41 +425,17 @@
 						"is_cost": true,
 						"subject": "boardseek",
 						"subject_count": "all",
-						"filter_state_seek": [
-							{
-								"filter_properties": {
-									"trait_hydra": 1,
-									"comparison": "ge"
-								},
-								"filter_properties2": {
-									"type_code": "minion"
-								}
-							}
-						]
+						"filter_state_seek": ["trait_hydra", "minion"]
 					},
 					{
 						"is_else": true,
 						"name": "move_card_to_board",
-						"subject": "tutor",
+						"subject": "tutor_and_choose",
 						"src_container": [
 							"deck_villain",
 							"discard_villain"
 						],
-						"subject_count": "all",
-						"selection_count": 1,
-						"selection_type": "equal",
-						"needs_selection": true,
-						"filter_state_tutor": [
-							{
-								"filter_properties": {
-									"trait_hydra": 1,
-									"comparison": "ge"
-								},
-								"filter_properties2": {
-									"type_code": "minion"
-								}
-							}
-						]
+						"filter_state_tutor": ["trait_hydra", "minion"]
 					}
 				]
 			}
@@ -570,14 +486,8 @@
 				},
 				{
 					"name": "attack",
-					"subject": "target",
-					"amount": 6,
-					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"subject": "an_enemy",
+					"amount": 6
 				},
 				{
 					"name": "mod_tokens",
@@ -675,11 +585,7 @@
 					"subject": "tutor",
 					"subject_count": "all",
 					"src_container": "any_discard",
-					"filter_state_tutor": [
-						{
-							"filter_group": "group_allies"
-						}
-					],
+					"filter_state_tutor": ["group_allies"],
 					"script": {
 						"manual": {
 							"pile": [
@@ -784,13 +690,7 @@
 					"name": "mod_tokens",
 					"modification": 1,
 					"token_name": "stunned",
-					"needs_subject": true,
-					"subject": "target",
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"subject": "an_enemy"
 				}
 			]
 		}
@@ -818,14 +718,10 @@
 				},
 				{
 					"name": "move_card_to_board",
-					"subject": "tutor",
+					"subject": "tutor_and_choose",
 					"src_container": "hand",
-					"subject_count": "all",
-					"selection_count": 1,
-					"selection_type": "equal",
 					"selection_optional": true,
 					"is_cost": true,
-					"needs_selection": true,
 					"filter_state_tutor": [
 						{
 							"filter_properties": {
@@ -927,11 +823,7 @@
 					"selection_count": "count_previous_subjects",
 					"selection_type": "max",
 					"needs_selection": true,
-					"filter_state_seek": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"filter_state_seek": ["group_enemies"]
 				}
 			]
 		}
@@ -946,11 +838,7 @@
 					"subject": "boardseek",
 					"amount": 1,
 					"subject_count": "all",
-					"filter_state_seek": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"filter_state_seek": ["group_enemies"]
 				}
 			]
 		}
@@ -989,25 +877,13 @@
 						"token_name": "__ally_cost_reduction",
 						"is_inverted": true
 					},
-					"filter_state_trigger": [
-						{
-							"filter_properties2": {
-								"type_code": "ally"
-							}
-						}
-					]
+					"filter_state_trigger": ["ally"]
 				}
 			]
 		},
 		"card_played": {
 			"trigger": "another",
-			"filter_state_trigger": [
-				{
-					"filter_properties2": {
-						"type_code": "ally"
-					}
-				}
-			],
+			"filter_state_trigger": ["ally"],
 			"board": [
 				{
 					"name": "mod_tokens",
@@ -1064,12 +940,7 @@
 					"selection_count": 1,
 					"selection_type": "min",
 					"needs_selection": true,
-					"filter_state_seek": [
-						{
-							"filter_group": "group_allies_my_hero",
-							"filter_is_exhausted": false
-						}
-					]
+					"filter_state_seek": ["group_allies_my_hero", "!filter_is_exhausted"]
 				},
 				{
 					"name": "draw_cards",

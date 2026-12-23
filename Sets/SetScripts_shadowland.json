@@ -317,11 +317,7 @@
 				{
 					"filter_task": "get_property",
 					"filter_property_name": "attack",
-					"filter_state_trigger": [
-						{
-							"filter_group": "group_characters"
-						}
-					],
+					"filter_state_trigger": ["group_characters"],
 					"alteration": {
 						"if": {
 							"func_name": "count_cards==1",
@@ -440,11 +436,7 @@
 				{
 					"filter_task": "get_property",
 					"filter_property_name": "attack",
-					"filter_state_trigger": [
-						{
-							"filter_group": "group_characters"
-						}
-					],
+					"filter_state_trigger": ["group_characters"],
 					"alteration": {
 						"if": {
 							"func_name": "count_cards==1",
@@ -603,11 +595,7 @@
 					},
 					{
 						"name": "exhaust_card",
-						"subject": "boardseek",
-						"subject_count": "all",
-						"needs_selection": true,
-						"selection_count": 1,
-						"selection_type": "equal",
+						"subject": "boardseek_and_choose",
 						"is_cost": true,
 						"filter_state_seek": [
 							{
@@ -693,11 +681,7 @@
 					},
 					{
 						"name": "discard",
-						"subject": "boardseek",
-						"subject_count": "all",
-						"needs_selection": true,
-						"selection_count": 1,
-						"selection_type": "equal",
+						"subject": "boardseek_and_choose",
 						"is_cost": true,
 						"filter_state_seek": [
 							{
@@ -816,11 +800,7 @@
 					"then": [
 						{
 							"name": "discard",
-							"subject": "boardseek",
-							"subject_count": "all",
-							"needs_selection": true,
-							"selection_count": 1,
-							"selection_type": "equal",
+							"subject": "boardseek_and_choose",
 							"is_cost": true,
 							"filter_state_seek": [
 								{
@@ -1164,11 +1144,7 @@
 			"event_filters": {
 				"target": "self"
 			},
-			"filter_state_trigger": [
-				{
-					"filter_group": "group_friendly"
-				}
-			],
+			"filter_state_trigger": ["group_friendly"],
 			"board": {
 				"_rules": {
 					"forced": true
@@ -1489,11 +1465,7 @@
 			"event_filters": {
 				"target": "self"
 			},
-			"filter_state_trigger": [
-				{
-					"filter_group": "group_friendly"
-				}
-			],
+			"filter_state_trigger": ["group_friendly"],
 			"board": {
 				"_rules": {
 					"forced": true
@@ -1758,11 +1730,7 @@
 			]
 		},
 		"interrupt_enemy_attack": {
-			"filter_state_trigger": [
-				{
-					"filter_group": "group_enemies"
-				}
-			],
+			"filter_state_trigger": ["group_enemies"],
 			"event_filters": {
 				"target": "host"
 			},
@@ -1811,11 +1779,7 @@
 			"event_filters": {
 				"target": "host",
 				"amount": ">0",
-				"filter_state_actual_source": [
-					{
-						"filter_group": "group_characters"
-					}
-				]
+				"filter_state_actual_source": ["group_characters"]
 			},
 			"board": [
 				{
@@ -1915,16 +1879,8 @@
 					"name": "move_card_to_container",
 					"dest_container": "removed_from_game",
 					"is_cost": true,
-					"subject": "boardseek",
-					"subject_count": "all",
-					"needs_selection": true,
-					"selection_count": 1,
-					"selection_type": "equal",
-					"filter_state_seek": [
-						{
-							"filter_group": "group_allies_event_source_hero"
-						}
-					]
+					"subject": "boardseek_and_choose",
+					"filter_state_seek": ["group_allies_event_source_hero"]
 				},
 				{
 					"name": "deal_damage",
@@ -3131,12 +3087,8 @@
 				"Avoid": [
 					{
 						"name": "discard",
-						"subject": "tutor",
-						"subject_count": "all",
+						"subject": "tutor_and_choose",
 						"src_container": "hand",
-						"needs_selection": true,
-						"selection_count": 1,
-						"selection_type": "equal",
 						"is_cost": true,
 						"filter_state_tutor": [
 							{
@@ -3163,11 +3115,7 @@
 						"modification": 1,
 						"subject": "target",
 						"needs_subject": true,
-						"filter_state_subject": [
-							{
-								"filter_group": "group_friendly_my_hero"
-							}
-						]
+						"filter_state_subject": ["group_friendly_my_hero"]
 					}
 				],
 				"Trip": [
@@ -3196,12 +3144,8 @@
 				"Avoid": [
 					{
 						"name": "discard",
-						"subject": "tutor",
-						"subject_count": "all",
+						"subject": "tutor_and_choose",
 						"src_container": "hand",
-						"needs_selection": true,
-						"selection_count": 1,
-						"selection_type": "equal",
 						"is_cost": true,
 						"filter_state_tutor": [
 							{
@@ -3216,12 +3160,8 @@
 				"Disarm": [
 					{
 						"name": "discard",
-						"subject": "tutor",
-						"subject_count": "all",
+						"subject": "tutor_and_choose",
 						"src_container": "hand",
-						"needs_selection": true,
-						"selection_count": 1,
-						"selection_type": "equal",
 						"is_cost": true,
 						"filter_state_tutor": [
 							{
@@ -3234,13 +3174,7 @@
 					{
 						"name": "deal_damage",
 						"amount": 2,
-						"subject": "target",
-						"needs_subject": true,
-						"filter_state_subject": [
-							{
-								"filter_group": "group_enemies"
-							}
-						]
+						"subject": "an_enemy"
 					}
 				],
 				"Trip": [
@@ -3269,36 +3203,18 @@
 				"Avoid": [
 					{
 						"name": "discard",
-						"subject": "tutor",
-						"subject_count": "all",
+						"subject": "tutor_and_choose",
 						"src_container": "hand",
-						"needs_selection": true,
-						"selection_count": 1,
-						"selection_type": "equal",
 						"is_cost": true,
-						"filter_state_tutor": [
-							{
-								"filter_properties": {
-									"type_code": "ally"
-								}
-							}
-						]
+						"filter_state_tutor": ["ally"]
 					}
 				],
 				"Disarm": [
 					{
 						"name": "discard",
-						"subject": "boardseek",
-						"subject_count": "all",
-						"needs_selection": true,
-						"selection_count": 1,
-						"selection_type": "equal",
+						"subject": "boardseek_and_choose",
 						"is_cost": true,
-						"filter_state_seek": [
-							{
-								"filter_group": "group_allies_my_hero"
-							}
-						]
+						"filter_state_seek": ["group_allies_my_hero"]
 					},
 					{
 						"name": "draw_cards",
@@ -3333,39 +3249,18 @@
 				"Avoid": [
 					{
 						"name": "discard",
-						"subject": "tutor",
-						"subject_count": "all",
+						"subject": "tutor_and_choose",
 						"src_container": "hand",
-						"needs_selection": true,
-						"selection_count": 1,
-						"selection_type": "equal",
 						"is_cost": true,
-						"filter_state_tutor": [
-							{
-								"filter_properties": {
-									"type_code": "upgrade"
-								}
-							}
-						]
+						"filter_state_tutor": ["upgrade"]
 					}
 				],
 				"Disarm": [
 					{
 						"name": "discard",
-						"subject": "boardseek",
-						"subject_count": "all",
-						"needs_selection": true,
-						"selection_count": 1,
-						"selection_type": "equal",
+						"subject": "boardseek_and_choose",
 						"is_cost": true,
-						"filter_state_seek": [
-							{
-								"filter_properties": {
-									"type_code": "upgrade"
-								},
-								"filter_same_controller": true
-							}
-						]
+						"filter_state_seek": ["upgrade", "filter_same_controller"]
 					},
 					{
 						"name": "remove_threat",
@@ -3376,12 +3271,8 @@
 				"Trip": [
 					{
 						"name": "discard",
-						"subject": "tutor",
-						"subject_count": "all",
-						"src_container": "hand",
-						"needs_selection": true,
-						"selection_count": 1,
-						"selection_type": "equal"
+						"subject": "tutor_and_choose",
+						"src_container": "hand"
 					},
 					{
 						"name": "discard",
@@ -3485,13 +3376,7 @@
 						"name": "reveal_encounter",
 						"subject": "grab_until",
 						"src_container": "deck_villain",
-						"filter_state_grab_until": [
-							{
-								"filter_properties": {
-									"type_code": "minion"
-								}
-							}
-						],
+						"filter_state_grab_until": ["minion"],
 						"_comments": "discard until a minion is discarded, then reveal it. TODO verify that grab_until discards the other cards"
 					}
 				]
@@ -3508,12 +3393,8 @@
 				"Avoid": [
 					{
 						"name": "discard",
-						"subject": "tutor",
-						"subject_count": "all",
+						"subject": "tutor_and_choose",
 						"src_container": "hand",
-						"needs_selection": true,
-						"selection_count": 1,
-						"selection_type": "equal",
 						"is_cost": true,
 						"filter_state_tutor": [
 							{
@@ -3528,31 +3409,14 @@
 				"Disarm": [
 					{
 						"name": "discard",
-						"subject": "boardseek",
-						"subject_count": "all",
-						"needs_selection": true,
-						"selection_count": 1,
-						"selection_type": "equal",
+						"subject": "boardseek_and_choose",
 						"is_cost": true,
-						"filter_state_seek": [
-							{
-								"filter_properties": {
-									"type_code": "support"
-								},
-								"filter_same_controller": true
-							}
-						]
+						"filter_state_seek": ["support", "filter_same_controller"]
 					},
 					{
 						"name": "remove_threat",
 						"amount": 3,
-						"subject": "target",
-						"needs_subject": true,
-						"filter_state_subject": [
-							{
-								"filter_group": "group_schemes"
-							}
-						]
+						"subject": "a_scheme"
 					}
 				],
 				"Trip": [
@@ -3560,13 +3424,7 @@
 						"name": "reveal_encounter",
 						"subject": "grab_until",
 						"src_container": "deck_villain",
-						"filter_state_grab_until": [
-							{
-								"filter_properties": {
-									"type_code": "side_scheme"
-								}
-							}
-						],
+						"filter_state_grab_until": ["side_scheme"],
 						"_comments": "discard until a side scheme is discarded, then reveal it. TODO verify that grab_until discards the other cards"
 					}
 				]
@@ -3600,12 +3458,7 @@
 						"func_params": {
 							"subject": "boardseek",
 							"subject_count": "all",
-							"filter_state_seek": [
-								{
-									"filter_group": "group_characters",
-									"filter_same_controller": true
-								}
-							]
+							"filter_state_seek": ["group_characters", "filter_same_controller"]
 						}
 					},
 					"_comments": "TODO 'you' = the player being activated against"
@@ -3622,12 +3475,7 @@
 					"amount": 1,
 					"subject": "boardseek",
 					"subject_count": "all",
-					"filter_state_seek": [
-						{
-							"filter_group": "group_characters",
-							"filter_same_controller": true
-						}
-					],
+					"filter_state_seek": ["group_characters", "filter_same_controller"],
 					"_comments": "TODO 'you' = the player being activated against"
 				}
 			]
@@ -3955,11 +3803,7 @@
 						"else": [
 							{
 								"name": "discard",
-								"subject": "boardseek",
-								"subject_count": "all",
-								"needs_selection": true,
-								"selection_count": 1,
-								"selection_type": "equal",
+								"subject": "boardseek_and_choose",
 								"is_cost": false,
 								"filter_state_seek": [
 									{
@@ -4053,11 +3897,7 @@
 					"attack"
 				],
 				"amount": ">=4",
-				"filter_state_actual_source": [
-					{
-						"filter_group": "group_friendly"
-					}
-				]
+				"filter_state_actual_source": ["group_friendly"]
 			},
 			"board": [
 				{
@@ -4742,12 +4582,8 @@
 				},
 				{
 					"name": "discard",
-					"subject": "tutor",
-					"subject_count": "all",
-					"src_container": "hand",
-					"needs_selection": true,
-					"selection_count": 1,
-					"selection_type": "equal"
+					"subject": "tutor_and_choose",
+					"src_container": "hand"
 				}
 			]
 		},

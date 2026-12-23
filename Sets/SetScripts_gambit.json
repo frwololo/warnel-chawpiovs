@@ -64,15 +64,11 @@
 				{
 					"is_else": true,
 					"name": "move_card_to_board",
-					"subject": "tutor",
+					"subject": "tutor_and_choose",
 					"src_container": [
 						"deck_villain",
 						"discard_villain"
 					],
-					"subject_count": "all",
-					"selection_count": 1,
-					"selection_type": "equal",
-					"needs_selection": true,
 					"filter_state_tutor": [
 						{
 							"filter_properties": {
@@ -676,25 +672,13 @@
 				},
 				{
 					"name": "attack",
-					"subject": "target",
-					"amount": 2,
-					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"subject": "an_enemy",
+					"amount": 2
 				},
 				{
 					"name": "thwart",
-					"subject": "target",
-					"amount": 2,
-					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_schemes"
-						}
-					]
+					"subject": "a_scheme",
+					"amount": 2
 				}
 			]
 		}
@@ -898,39 +882,16 @@
 						"token_name": "stunned",
 						"modification": 1,
 						"is_cost": true,
-						"subject": "boardseek",
-						"subject_count": "all",
-						"needs_selection": true,
-						"selection_count": 1,
-						"selection_type": "equal",
-						"filter_state_seek": [
-							{
-								"filter_properties": {
-									"type_code": "minion"
-								}
-							}
-						]
+						"subject": "boardseek_and_choose",
+						"filter_state_seek": ["minion"]
 					}
 				],
 				"Ready an X-MEN Character": [
 					{
 						"name": "ready_card",
 						"is_cost": true,
-						"subject": "boardseek",
-						"subject_count": "all",
-						"needs_selection": true,
-						"selection_count": 1,
-						"selection_type": "equal",
-						"filter_state_seek": [
-							{
-								"filter_group": "group_characters",
-								"filter_properties": {
-									"trait_x-men": 1,
-									"comparison": "ge"
-								},
-								"filter_is_exhausted": true
-							}
-						]
+						"subject": "boardseek_and_choose",
+						"filter_state_seek": ["group_characters", "trait_x-men", "filter_is_exhausted"]
 					}
 				]
 			}
@@ -950,18 +911,8 @@
 			"board": [
 				{
 					"name": "attach_to_card",
-					"subject": "boardseek",
-					"subject_count": "all",
-					"needs_selection": true,
-					"selection_count": 1,
-					"selection_type": "equal",
-					"filter_state_seek": [
-						{
-							"filter_properties": {
-								"type_code": "minion"
-							}
-						}
-					],
+					"subject": "boardseek_and_choose",
+					"filter_state_seek": ["minion"],
 					"is_cost": true
 				},
 				{
@@ -1108,11 +1059,7 @@
 					"name": "attack",
 					"amount": 4,
 					"subject": "target",
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"filter_state_subject": ["group_enemies"]
 				}
 			]
 		},
@@ -1120,22 +1067,12 @@
 			"event_filters": {
 				"secondary_source": "self"
 			},
-			"filter_state_trigger": [
-				{
-					"filter_group": "group_enemies"
-				}
-			],
+			"filter_state_trigger": ["group_enemies"],
 			"all": [
 				{
 					"name": "remove_threat",
 					"amount": 2,
-					"subject": "target",
-					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_schemes"
-						}
-					]
+					"subject": "a_scheme"
 				}
 			]
 		}
@@ -1143,24 +1080,8 @@
 	"The Assassins Guild": {
 		"response_card_dies": {
 			"event_filters": {
-				"filter_state_event_source": [
-					{
-						"filter_properties": {
-							"type_code": "ally"
-						}
-					}
-				],
-				"filter_state_actual_source": [
-					{
-						"filter_properties": {
-							"type_code": "minion"
-						},
-						"filter_properties2": {
-							"trait_assassin": 1,
-							"comparison": "ge"
-						}
-					}
-				]
+				"filter_state_event_source": ["ally"],
+				"filter_state_actual_source": ["minion", "trait_assassin"]
 			},
 			"board": [
 				{
@@ -1212,20 +1133,8 @@
 	},
 	"War Room": {
 		"response_card_dies": {
-			"filter_state_event_source": [
-				{
-					"filter_properties": {
-						"type_code": "ally"
-					}
-				}
-			],
-			"filter_state_trigger": [
-				{
-					"filter_properties": {
-						"type_code": "minion"
-					}
-				}
-			],
+			"filter_state_event_source": ["ally"],
+			"filter_state_trigger": ["minion"],
 			"is_optional_board": true,
 			"board": [
 				{

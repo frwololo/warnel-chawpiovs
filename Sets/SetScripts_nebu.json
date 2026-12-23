@@ -75,17 +75,7 @@
 						"needs_selection": true,
 						"selection_count": 2,
 						"selection_type": "max",
-						"filter_state_tutor": [
-							{
-								"filter_properties": {
-									"type_code": "upgrade"
-								},
-								"filter_properties2": {
-									"trait_technique": 1,
-									"comparison": "ge"
-								}
-							}
-						]
+						"filter_state_tutor": ["upgrade", "trait_technique"]
 					}
 				],
 				"Put upgrade into play": [
@@ -100,17 +90,7 @@
 						"name": "discard",
 						"subject": "grab_until",
 						"src_container": "deck",
-						"filter_state_grab_until": [
-							{
-								"filter_properties": {
-									"type_code": "upgrade"
-								},
-								"filter_properties2": {
-									"trait_technique": 1,
-									"comparison": "ge"
-								}
-							}
-						]
+						"filter_state_grab_until": ["upgrade", "trait_technique"]
 					},
 					{
 						"name": "move_card_to_board",
@@ -347,13 +327,7 @@
 						}
 					},
 					"selection_type": "max",
-					"filter_state_seek": [
-						{
-							"filter_properties": {
-								"type_code": "minion"
-							}
-						}
-					]
+					"filter_state_seek": ["minion"]
 				}
 			]
 		}
@@ -410,11 +384,7 @@
 					"subject": "target",
 					"amount": 2,
 					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_characters"
-						}
-					]
+					"filter_state_subject": ["group_characters"]
 				}
 			]
 		}
@@ -431,18 +401,7 @@
 					"needs_selection": true,
 					"selection_count": 1,
 					"selection_optional": true,
-					"filter_state_seek": [
-						{
-							"filter_same_controller": true,
-							"filter_properties": {
-								"type_code": "upgrade"
-							},
-							"filter_properties2": {
-								"trait_technique": 1,
-								"comparison": "ge"
-							}
-						}
-					]
+					"filter_state_seek": ["filter_same_controller", "upgrade", "trait_technique"]
 				}
 			]
 		}
@@ -454,16 +413,7 @@
 					"name": "discard",
 					"subject": "boardseek",
 					"subject_count": "all",
-					"filter_state_seek": [
-						{
-							"filter_properties": {
-								"shortname": "Gamora"
-							},
-							"filter_properties2": {
-								"type_code": "ally"
-							}
-						}
-					]
+					"filter_state_seek": ["Gamora", "ally"]
 				}
 			]
 		}
@@ -471,27 +421,12 @@
 	"Guardians of the Galaxy": {
 		"give_to_player_max1": {},
 		"card_attached": {
-			"filter_state_trigger": [
-				{
-					"filter_properties": {
-						"type_code": "upgrade"
-					},
-					"filter_same_controller": true
-				}
-			],
+			"filter_state_trigger": ["upgrade", "filter_same_controller"],
 			"condition_board": {
 				"func_name": "count_cards==0",
 				"func_params": {
 					"subject": "boardseek",
-					"filter_state_seek": [
-						{
-							"filter_same_controller": true,
-							"filter_group": "group_characters",
-							"filter_properties": {
-								"trait_guardian": 0
-							}
-						}
-					]
+					"filter_state_seek": ["filter_same_controller", "group_characters", "!trait_guardian"]
 				}
 			},
 			"board": [
@@ -524,11 +459,7 @@
 					"filter_task": "get_property",
 					"filter_property_name": "thwart",
 					"filter_same_controller": true,
-					"filter_state_trigger": [
-						{
-							"filter_group": "group_identities"
-						}
-					],
+					"filter_state_trigger": ["group_identities"],
 					"alteration": 1
 				}
 			]
@@ -595,18 +526,7 @@
 								"func_name": "count_cards",
 								"func_params": {
 									"subject": "boardseek",
-									"filter_state_seek": [
-										{
-											"filter_same_controller": true,
-											"filter_properties": {
-												"type_code": "upgrade"
-											},
-											"filter_properties2": {
-												"trait_technique": 1,
-												"comparison": "ge"
-											}
-										}
-									]
+									"filter_state_seek": ["filter_same_controller", "upgrade", "trait_technique"]
 								}
 							},
 							"then": 0,
@@ -620,18 +540,7 @@
 						"needs_selection": 1,
 						"selection_type": "equal",
 						"selection_optional": false,
-						"filter_state_seek": [
-							{
-								"filter_same_controller": true,
-								"filter_properties": {
-									"type_code": "upgrade"
-								},
-								"filter_properties2": {
-									"trait_technique": 1,
-									"comparison": "ge"
-								}
-							}
-						]
+						"filter_state_seek": ["filter_same_controller", "upgrade", "trait_technique"]
 					},
 					{
 						"name": "discard",
@@ -640,18 +549,7 @@
 						"needs_selection": 1,
 						"selection_type": "equal",
 						"selection_optional": false,
-						"filter_state_seek": [
-							{
-								"filter_same_controller": true,
-								"filter_properties": {
-									"type_code": "upgrade"
-								},
-								"filter_properties2": {
-									"trait_technique": 1,
-									"comparison": "ge"
-								}
-							}
-						]
+						"filter_state_seek": ["filter_same_controller", "upgrade", "trait_technique"]
 					},
 					{
 						"name": "discard",
@@ -666,18 +564,7 @@
 								"func_name": "count_cards",
 								"func_params": {
 									"subject": "boardseek",
-									"filter_state_seek": [
-										{
-											"filter_same_controller": true,
-											"filter_properties": {
-												"type_code": "upgrade"
-											},
-											"filter_properties2": {
-												"trait_technique": 1,
-												"comparison": "ge"
-											}
-										}
-									]
+									"filter_state_seek": ["filter_same_controller", "upgrade", "trait_technique"]
 								}
 							},
 							"then": 0,
@@ -691,18 +578,7 @@
 						"needs_selection": 1,
 						"selection_type": "equal",
 						"selection_optional": false,
-						"filter_state_seek": [
-							{
-								"filter_same_controller": true,
-								"filter_properties": {
-									"type_code": "upgrade"
-								},
-								"filter_properties2": {
-									"trait_technique": 1,
-									"comparison": "ge"
-								}
-							}
-						]
+						"filter_state_seek": ["filter_same_controller", "upgrade", "trait_technique"]
 					},
 					{
 						"name": "discard",
@@ -711,18 +587,7 @@
 						"needs_selection": 1,
 						"selection_type": "equal",
 						"selection_optional": false,
-						"filter_state_seek": [
-							{
-								"filter_same_controller": true,
-								"filter_properties": {
-									"type_code": "upgrade"
-								},
-								"filter_properties2": {
-									"trait_technique": 1,
-									"comparison": "ge"
-								}
-							}
-						]
+						"filter_state_seek": ["filter_same_controller", "upgrade", "trait_technique"]
 					},
 					{
 						"name": "discard",
@@ -769,17 +634,7 @@
 		},
 		"card_played": {
 			"display_section": "response",
-			"filter_state_trigger": [
-				{
-					"filter_properties": {
-						"type_code": "ally"
-					},
-					"filter_properties2": {
-						"trait_guardian": 1,
-						"comparison": "ge"
-					}
-				}
-			],
+			"filter_state_trigger": ["ally", "trait_guardian"],
 			"is_optional_board": true,
 			"board": [
 				{
@@ -820,18 +675,7 @@
 						"func_name": "get_overpaid_amount"
 					},
 					"selection_type": "max",
-					"filter_state_seek": [
-						{
-							"filter_same_controller": true,
-							"filter_properties": {
-								"type_code": "upgrade"
-							},
-							"filter_properties2": {
-								"trait_technique": 1,
-								"comparison": "ge"
-							}
-						}
-					]
+					"filter_state_seek": ["filter_same_controller", "upgrade", "trait_technique"]
 				}
 			]
 		}
@@ -852,19 +696,8 @@
 				{
 					"name": "discard",
 					"is_cost": true,
-					"subject": "boardseek",
-					"subject_count": "all",
-					"needs_selection": true,
-					"selection_count": 1,
-					"selection_type": "equal",
-					"filter_state_seek": [
-						{
-							"filter_group": "group_upgrade_support",
-							"filter_properties": {
-								"type_code": "upgrade"
-							}
-						}
-					]
+					"subject": "boardseek_and_choose",
+					"filter_state_seek": ["group_upgrade_support", "upgrade"]
 				},
 				{
 					"name": "discard",
@@ -884,18 +717,7 @@
 					"sequence_ability": "special",
 					"subject": "boardseek",
 					"subject_count": "all",
-					"filter_state_seek": [
-						{
-							"filter_same_controller": true,
-							"filter_properties": {
-								"type_code": "upgrade"
-							},
-							"filter_properties2": {
-								"trait_technique": 1,
-								"comparison": "ge"
-							}
-						}
-					]
+					"filter_state_seek": ["filter_same_controller", "upgrade", "trait_technique"]
 				},
 				{
 					"name": "sequence",
@@ -909,18 +731,7 @@
 					"name": "discard",
 					"subject": "boardseek",
 					"subject_count": "all",
-					"filter_state_seek": [
-						{
-							"filter_same_controller": true,
-							"filter_properties": {
-								"type_code": "upgrade"
-							},
-							"filter_properties2": {
-								"trait_technique": 1,
-								"comparison": "ge"
-							}
-						}
-					]
+					"filter_state_seek": ["filter_same_controller", "upgrade", "trait_technique"]
 				}
 			]
 		}
@@ -930,18 +741,7 @@
 			"__name__": "__cybernetic_upgrade"
 		},
 		"card_played": {
-			"filter_state_trigger": [
-				{
-					"filter_same_controller": true,
-					"filter_properties": {
-						"type_code": "upgrade"
-					},
-					"filter_properties2": {
-						"trait_technique": 1,
-						"comparison": "ge"
-					}
-				}
-			],
+			"filter_state_trigger": ["filter_same_controller", "upgrade", "trait_technique"],
 			"is_optional_board": true,
 			"board": [
 				{
@@ -1007,20 +807,10 @@
 				{
 					"name": "reveal_encounter",
 					"is_cost": true,
-					"subject": "tutor",
+					"subject": "tutor_and_choose",
 					"src_container": "deck_villain",
-					"subject_count": "all",
-					"selection_count": 1,
-					"selection_type": "equal",
 					"selection_optional": false,
-					"needs_selection": true,
-					"filter_state_tutor": [
-						{
-							"filter_properties": {
-								"type_code": "side_scheme"
-							}
-						}
-					]
+					"filter_state_tutor": ["side_scheme"]
 				},
 				{
 					"name": "sequence",

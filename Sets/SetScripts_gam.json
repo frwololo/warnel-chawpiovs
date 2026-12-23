@@ -12,13 +12,7 @@
 				{
 					"name": "attack",
 					"amount": 2,
-					"subject": "target",
-					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"subject": "an_enemy"
 				}
 			]
 		}
@@ -42,13 +36,7 @@
 					"selection_what_to_count": {
 						"func_name": "check_validity",
 						"func_params": {
-							"filter_state_trigger": [
-								{
-									"filter_properties": {
-										"type_code": "minion"
-									}
-								}
-							]
+							"filter_state_trigger": ["minion"]
 						}
 					}
 				},
@@ -82,13 +70,7 @@
 				{
 					"name": "attack",
 					"amount": 3,
-					"subject": "target",
-					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"subject": "an_enemy"
 				}
 			]
 		},
@@ -98,11 +80,7 @@
 				"func_name": "count_cards<=1",
 				"func_params": {
 					"subject": "cards_played_this_round",
-					"filter_state_card_played": [
-						{
-							"filter_same_controller": true
-						}
-					]
+					"filter_state_card_played": ["filter_same_controller"]
 				}
 			},
 			"all": [
@@ -122,11 +100,7 @@
 					"filter_task": "get_property",
 					"filter_property_name": "attack",
 					"filter_same_controller": true,
-					"filter_state_trigger": [
-						{
-							"filter_group": "group_identities"
-						}
-					],
+					"filter_state_trigger": ["group_identities"],
 					"alteration": 1
 				}
 			]
@@ -227,25 +201,13 @@
 				},
 				{
 					"name": "attack",
-					"subject": "target",
-					"amount": 1,
-					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"subject": "an_enemy",
+					"amount": 1
 				},
 				{
 					"name": "thwart",
-					"subject": "target",
-					"amount": 1,
-					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_schemes"
-						}
-					]
+					"subject": "a_scheme",
+					"amount": 1
 				}
 			]
 		}
@@ -283,13 +245,7 @@
 						"then": 7,
 						"else": 4
 					},
-					"subject": "target",
-					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"subject": "an_enemy"
 				}
 			]
 		}
@@ -359,13 +315,7 @@
 		},
 		"interrupt": {
 			"event_name": "enemy_initiates_attack",
-			"filter_state_trigger": [
-				{
-					"filter_properties": {
-						"type_code": "minion"
-					}
-				}
-			],
+			"filter_state_trigger": ["minion"],
 			"is_optional_hand": true,
 			"hand": [
 				{
@@ -416,13 +366,7 @@
 						"then": 5,
 						"else": 3
 					},
-					"subject": "target",
-					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_schemes"
-						}
-					]
+					"subject": "a_scheme"
 				}
 			]
 		}
@@ -599,13 +543,7 @@
 				{
 					"name": "deal_damage",
 					"amount": 1,
-					"subject": "target",
-					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"subject": "an_enemy"
 				}
 			]
 		}
@@ -671,25 +609,13 @@
 				},
 				{
 					"name": "attack",
-					"subject": "target",
-					"amount": 2,
-					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"subject": "an_enemy",
+					"amount": 2
 				},
 				{
 					"name": "thwart",
-					"subject": "target",
-					"amount": 2,
-					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_schemes"
-						}
-					]
+					"subject": "a_scheme",
+					"amount": 2
 				}
 			]
 		}
@@ -717,11 +643,7 @@
 				"func_name": "count_cards<=1",
 				"func_params": {
 					"subject": "cards_played_this_round",
-					"filter_state_card_played": [
-						{
-							"filter_same_controller": true
-						}
-					]
+					"filter_state_card_played": ["filter_same_controller"]
 				}
 			},
 			"all": [
@@ -764,12 +686,8 @@
 				},
 				{
 					"name": "discard",
-					"subject": "tutor",
+					"subject": "tutor_and_choose",
 					"src_container": "hand",
-					"subject_count": "all",
-					"needs_selection": true,
-					"selection_count": 1,
-					"selection_type": "equal",
 					"is_cost": true,
 					"filter_state_tutor": [
 						{
@@ -876,16 +794,7 @@
 					"name": "discard",
 					"subject": "boardseek",
 					"subject_count": "all",
-					"filter_state_seek": [
-						{
-							"filter_properties": {
-								"shortname": "Nebula"
-							},
-							"filter_properties2": {
-								"type_code": "ally"
-							}
-						}
-					]
+					"filter_state_seek": ["Nebula", "ally"]
 				}
 			]
 		}
@@ -985,13 +894,7 @@
 				{
 					"name": "thwart",
 					"amount": 1,
-					"subject": "target",
-					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_schemes"
-						}
-					]
+					"subject": "a_scheme"
 				}
 			]
 		}
@@ -1066,11 +969,7 @@
 							"property": "thwart"
 						}
 					},
-					"filter_state_subject": [
-						{
-							"filter_group": "group_schemes"
-						}
-					]
+					"filter_state_subject": ["group_schemes"]
 				}
 			]
 		}
@@ -1111,13 +1010,7 @@
 						"needs_selection": true,
 						"selection_count": 2,
 						"selection_type": "equal",
-						"filter_state_tutor": [
-							{
-								"filter_properties": {
-									"type_code": "event"
-								}
-							}
-						]
+						"filter_state_tutor": ["event"]
 					},
 					{
 						"name": "move_card_to_container",
@@ -1134,13 +1027,7 @@
 						"needs_selection": true,
 						"selection_count": 2,
 						"selection_type": "equal",
-						"filter_state_tutor": [
-							{
-								"filter_properties": {
-									"type_code": "event"
-								}
-							}
-						]
+						"filter_state_tutor": ["event"]
 					},
 					{
 						"name": "move_card_to_container",
@@ -1166,11 +1053,7 @@
 					"is_cost": true,
 					"subject": "target",
 					"amount": 5,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					],
+					"filter_state_subject": ["group_enemies"],
 					"tags": [
 						"attack"
 					]

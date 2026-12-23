@@ -326,7 +326,7 @@
 			"board": [
 				{
 					"name": "tuck_card_under_me",
-					"subject": "tutor",
+					"subject": "tutor_and_choose",
 					"preload": "preload_collection",
 					"collection_filter": {
 						"type_code": "upgrade",
@@ -341,10 +341,6 @@
 						]
 					},
 					"src_container": "removed_from_game",
-					"subject_count": "all",
-					"needs_selection": true,
-					"selection_count": 1,
-					"selection_type": "equal",
 					"filter_state_tutor": [
 						{
 							"filter_properties": {
@@ -527,27 +523,15 @@
 			"event_filters": {
 				"attacker": "self",
 				"damage": ">0",
-				"filter_state_event_target": [
-					{
-						"filter_properties": {
-							"type_code": "minion"
-						}
-					}
-				]
+				"filter_state_event_target": ["minion"]
 			},
 			"is_optional_board": true,
 			"board": [
 				{
 					"name": "i_attack",
 					"action_owner": "trigger_details_target",
-					"subject": "target",
-					"needs_subject": true,
-					"subject_exclude": "trigger_details_target",
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"subject": "an_enemy",
+					"subject_exclude": "trigger_details_target"
 				}
 			],
 			"_comments": "the damaged minion attacks another enemy of your choice (Moondragon pattern)"
@@ -1738,11 +1722,7 @@
 							"func_params": {
 								"subject": "cards_played_this_phase",
 								"subject_count": "all",
-								"filter_state_card_played": [
-									{
-										"filter_same_controller": true
-									}
-								]
+								"filter_state_card_played": ["filter_same_controller"]
 							}
 						}
 					]

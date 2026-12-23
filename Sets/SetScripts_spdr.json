@@ -12,18 +12,7 @@
 				"name": "discard",
 				"is_cost": true,
 				"subject": "boardseek_and_choose",
-				"filter_state_seek": [
-					{
-						"filter_group": "group_upgrade_support_my_hero",
-						"filter_properties": {
-							"type_code": "upgrade"
-						},
-						"filter_properties2": {
-							"trait_tech": 1,
-							"comparison": "ge"
-						}
-					}
-				]
+				"filter_state_seek": ["group_upgrade_support_my_hero", "upgrade", "trait_tech"]
 			},
 			{
 				"name": "save_variable",
@@ -114,15 +103,7 @@
 						"name": "ready_card",
 						"subject": "boardseek",
 						"subject_count": "all",
-						"filter_state_seek": [
-							{
-								"filter_group": "group_upgrade_support_my_hero",
-								"filter_properties": {
-									"trait_interface": 1,
-									"comparison": "ge"
-								}
-							}
-						]
+						"filter_state_seek": ["group_upgrade_support_my_hero", "trait_interface"]
 					}
 				],
 				"Search for an Interface upgrade": [
@@ -140,22 +121,8 @@
 							"discard"
 						],
 						"dest_container": "hand",
-						"subject": "tutor",
-						"subject_count": "all",
-						"needs_selection": true,
-						"selection_count": 1,
-						"selection_type": "equal",
-						"filter_state_tutor": [
-							{
-								"filter_properties": {
-									"trait_interface": 1,
-									"comparison": "ge"
-								},
-								"filter_properties2": {
-									"type_code": "upgrade"
-								}
-							}
-						]
+						"subject": "tutor_and_choose",
+						"filter_state_tutor": ["trait_interface", "upgrade"]
 					},
 					{
 						"name": "shuffle_container",
@@ -237,11 +204,7 @@
 					"selection_type": "as_evenly_as_possible",
 					"selection_what_to_count": "assign_any_damage",
 					"needs_selection": true,
-					"filter_state_seek": [
-						{
-							"filter_group": "group_friendly_current_hero_target"
-						}
-					],
+					"filter_state_seek": ["group_friendly_current_hero_target"],
 					"_comments": "deal_damage without the attack tag, so this interrupt doesn't re-trigger itself"
 				}
 			]
@@ -340,15 +303,7 @@
 					"name": "exhaust_card",
 					"subject": "boardseek",
 					"subject_count": "all",
-					"filter_state_seek": [
-						{
-							"filter_group": "group_upgrade_support_my_hero",
-							"filter_properties": {
-								"trait_interface": 1,
-								"comparison": "ge"
-							}
-						}
-					]
+					"filter_state_seek": ["group_upgrade_support_my_hero", "trait_interface"]
 				},
 				{
 					"name": "mod_tokens",
@@ -475,11 +430,7 @@
 					"name": "deal_damage",
 					"amount": 1,
 					"subject": "target",
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"filter_state_subject": ["group_enemies"]
 				}
 			]
 		}
@@ -746,15 +697,7 @@
 						"name": "discard",
 						"is_cost": true,
 						"subject": "boardseek_and_choose",
-						"filter_state_seek": [
-							{
-								"filter_group": "group_upgrade_support_my_hero",
-								"filter_properties": {
-									"trait_interface": 1,
-									"comparison": "ge"
-								}
-							}
-						]
+						"filter_state_seek": ["group_upgrade_support_my_hero", "trait_interface"]
 					},
 					{
 						"name": "change_form",
@@ -771,15 +714,7 @@
 						"name": "discard",
 						"is_cost": true,
 						"subject": "boardseek_and_choose",
-						"filter_state_seek": [
-							{
-								"filter_group": "group_upgrade_support_my_hero",
-								"filter_properties": {
-									"trait_interface": 1,
-									"comparison": "ge"
-								}
-							}
-						]
+						"filter_state_seek": ["group_upgrade_support_my_hero", "trait_interface"]
 					},
 					{
 						"name": "move_card_to_container",
@@ -1071,16 +1006,7 @@
 						"name": "exhaust_card",
 						"is_cost": true,
 						"subject": "boardseek_and_choose",
-						"filter_state_seek": [
-							{
-								"filter_group": "group_upgrade_support_my_hero",
-								"filter_properties": {
-									"trait_interface": 1,
-									"comparison": "ge"
-								},
-								"filter_is_exhausted": false
-							}
-						]
+						"filter_state_seek": ["group_upgrade_support_my_hero", "trait_interface", "!filter_is_exhausted"]
 					},
 					{
 						"name": "draw_cards",
@@ -1109,16 +1035,7 @@
 					{
 						"name": "ready_card",
 						"subject": "boardseek_and_choose",
-						"filter_state_seek": [
-							{
-								"filter_group": "group_upgrade_support_my_hero",
-								"filter_properties": {
-									"trait_interface": 1,
-									"comparison": "ge"
-								},
-								"filter_is_exhausted": true
-							}
-						]
+						"filter_state_seek": ["group_upgrade_support_my_hero", "trait_interface", "filter_is_exhausted"]
 					}
 				]
 			}
@@ -1153,16 +1070,7 @@
 					"name": "exhaust_card",
 					"is_cost": true,
 					"subject": "boardseek",
-					"filter_state_seek": [
-						{
-							"filter_group": "group_upgrade_support_my_hero",
-							"filter_properties": {
-								"trait_interface": 1,
-								"comparison": "ge"
-							},
-							"filter_is_exhausted": false
-						}
-					]
+					"filter_state_seek": ["group_upgrade_support_my_hero", "trait_interface", "!filter_is_exhausted"]
 				},
 				{
 					"name": "save_variable",
@@ -1223,16 +1131,7 @@
 				"func_params": {
 					"subject": "boardseek",
 					"subject_count": "all",
-					"filter_state_seek": [
-						{
-							"filter_group": "group_upgrade_support_my_hero",
-							"filter_properties": {
-								"trait_interface": 1,
-								"comparison": "ge"
-							},
-							"filter_is_exhausted": false
-						}
-					]
+					"filter_state_seek": ["group_upgrade_support_my_hero", "trait_interface", "!filter_is_exhausted"]
 				}
 			},
 			"board": [
@@ -1243,16 +1142,7 @@
 						"func_params": {
 							"subject": "boardseek",
 							"subject_count": "all",
-							"filter_state_seek": [
-								{
-									"filter_group": "group_upgrade_support_my_hero",
-									"filter_properties": {
-										"trait_interface": 1,
-										"comparison": "ge"
-									},
-									"filter_is_exhausted": false
-								}
-							],
+							"filter_state_seek": ["group_upgrade_support_my_hero", "trait_interface", "!filter_is_exhausted"],
 							"resource_type": "energy"
 						}
 					},
@@ -1265,16 +1155,7 @@
 						"func_params": {
 							"subject": "boardseek",
 							"subject_count": "all",
-							"filter_state_seek": [
-								{
-									"filter_group": "group_upgrade_support_my_hero",
-									"filter_properties": {
-										"trait_interface": 1,
-										"comparison": "ge"
-									},
-									"filter_is_exhausted": false
-								}
-							],
+							"filter_state_seek": ["group_upgrade_support_my_hero", "trait_interface", "!filter_is_exhausted"],
 							"resource_type": "mental"
 						}
 					},
@@ -1287,16 +1168,7 @@
 						"func_params": {
 							"subject": "boardseek",
 							"subject_count": "all",
-							"filter_state_seek": [
-								{
-									"filter_group": "group_upgrade_support_my_hero",
-									"filter_properties": {
-										"trait_interface": 1,
-										"comparison": "ge"
-									},
-									"filter_is_exhausted": false
-								}
-							],
+							"filter_state_seek": ["group_upgrade_support_my_hero", "trait_interface", "!filter_is_exhausted"],
 							"resource_type": "physical"
 						}
 					},
@@ -1309,16 +1181,7 @@
 						"func_params": {
 							"subject": "boardseek",
 							"subject_count": "all",
-							"filter_state_seek": [
-								{
-									"filter_group": "group_upgrade_support_my_hero",
-									"filter_properties": {
-										"trait_interface": 1,
-										"comparison": "ge"
-									},
-									"filter_is_exhausted": false
-								}
-							],
+							"filter_state_seek": ["group_upgrade_support_my_hero", "trait_interface", "!filter_is_exhausted"],
 							"resource_type": "wild"
 						}
 					},
@@ -1332,16 +1195,7 @@
 				"func_params": {
 					"subject": "boardseek",
 					"subject_count": "all",
-					"filter_state_seek": [
-						{
-							"filter_group": "group_upgrade_support_my_hero",
-							"filter_properties": {
-								"trait_interface": 1,
-								"comparison": "ge"
-							},
-							"filter_is_exhausted": false
-						}
-					]
+					"filter_state_seek": ["group_upgrade_support_my_hero", "trait_interface", "!filter_is_exhausted"]
 				}
 			},
 			"board": [
@@ -1350,16 +1204,7 @@
 					"is_cost": true,
 					"subject": "boardseek_and_choose",
 					"selection_type": "min",
-					"filter_state_seek": [
-						{
-							"filter_group": "group_upgrade_support_my_hero",
-							"filter_properties": {
-								"trait_interface": 1,
-								"comparison": "ge"
-							},
-							"filter_is_exhausted": false
-						}
-					]
+					"filter_state_seek": ["group_upgrade_support_my_hero", "trait_interface", "!filter_is_exhausted"]
 				},
 				{
 					"name": "save_variable",
@@ -1512,15 +1357,7 @@
 					"name": "ready_card",
 					"is_cost": true,
 					"subject": "boardseek_and_choose",
-					"filter_state_seek": [
-						{
-							"filter_group": "group_upgrade_support_my_hero",
-							"filter_properties": {
-								"type_code": "upgrade"
-							},
-							"filter_is_exhausted": true
-						}
-					]
+					"filter_state_seek": ["group_upgrade_support_my_hero", "upgrade", "filter_is_exhausted"]
 				},
 				{
 					"name": "conditional_script",
@@ -1556,11 +1393,7 @@
 						"func_name": "count_attachments",
 						"func_params": {
 							"subject": "self",
-							"filter_state_attachment": [
-								{
-									"filter_faceup": false
-								}
-							]
+							"filter_state_attachment": ["!filter_faceup"]
 						}
 					}
 				},
@@ -1572,25 +1405,14 @@
 						"func_name": "count_attachments",
 						"func_params": {
 							"subject": "self",
-							"filter_state_attachment": [
-								{
-									"filter_faceup": false
-								}
-							]
+							"filter_state_attachment": ["!filter_faceup"]
 						}
 					}
 				}
 			]
 		},
 		"encounter_complete": {
-			"filter_state_trigger": [
-				{
-					"filter_same_controller": true,
-					"filter_properties": {
-						"type_code": "treachery"
-					}
-				}
-			],
+			"filter_state_trigger": ["filter_same_controller", "treachery"],
 			"is_optional_board": true,
 			"board": [
 				{
@@ -1603,26 +1425,14 @@
 								"subject": "boardseek",
 								"subject_count": "all",
 								"subject_exclude": "self",
-								"filter_state_seek": [
-									{
-										"filter_same_controller": true,
-										"filter_properties": {
-											"trait_web-warrior": 1,
-											"comparison": "ge"
-										}
-									}
-								]
+								"filter_state_seek": ["filter_same_controller", "trait_web-warrior"]
 							}
 						},
 						{
 							"func_name": "count_attachments<3",
 							"func_params": {
 								"subject": "self",
-								"filter_state_attachment": [
-									{
-										"filter_faceup": false
-									}
-								]
+								"filter_state_attachment": ["!filter_faceup"]
 							}
 						}
 					]
@@ -1642,13 +1452,7 @@
 	"Spider-Tingle": {
 		"interrupt": {
 			"event_name": "reveal_encounter",
-			"filter_state_trigger": [
-				{
-					"filter_properties": {
-						"type_code": "treachery"
-					}
-				}
-			],
+			"filter_state_trigger": ["treachery"],
 			"is_optional_board": true,
 			"board": [
 				{
@@ -1656,15 +1460,7 @@
 					"amount": 1,
 					"is_cost": true,
 					"subject": "boardseek_and_choose",
-					"filter_state_seek": [
-						{
-							"filter_group": "group_friendly_my_hero",
-							"filter_properties": {
-								"trait_web-warrior": 1,
-								"comparison": "ge"
-							}
-						}
-					]
+					"filter_state_seek": ["group_friendly_my_hero", "trait_web-warrior"]
 				},
 				{
 					"name": "discard",
@@ -1788,15 +1584,7 @@
 					"amount": 1,
 					"is_cost": true,
 					"subject": "boardseek_and_choose",
-					"filter_state_seek": [
-						{
-							"filter_group": "group_friendly_my_hero",
-							"filter_properties": {
-								"trait_web-warrior": 1,
-								"comparison": "ge"
-							}
-						}
-					]
+					"filter_state_seek": ["group_friendly_my_hero", "trait_web-warrior"]
 				},
 				{
 					"name": "mod_tokens",
@@ -1807,11 +1595,7 @@
 					"needs_selection": true,
 					"selection_count": 2,
 					"selection_type": "max",
-					"filter_state_seek": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"filter_state_seek": ["group_enemies"]
 				}
 			]
 		}

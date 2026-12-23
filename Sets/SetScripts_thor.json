@@ -77,13 +77,7 @@
 				{
 					"name": "thwart",
 					"amount": 2,
-					"subject": "target",
-					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_schemes"
-						}
-					]
+					"subject": "a_scheme"
 				}
 			]
 		}
@@ -107,13 +101,7 @@
 								"func_params": {
 									"subject": "tutor",
 									"src_container": "deck_villain",
-									"filter_state_tutor": [
-										{
-											"filter_properties": {
-												"type_code": "minion"
-											}
-										}
-									]
+									"filter_state_tutor": ["minion"]
 								}
 							},
 							"nested_tasks": [
@@ -121,13 +109,7 @@
 									"name": "discard",
 									"subject": "grab_until",
 									"src_container": "deck_villain",
-									"filter_state_grab_until": [
-										{
-											"filter_properties": {
-												"type_code": "minion"
-											}
-										}
-									]
+									"filter_state_grab_until": ["minion"]
 								},
 								{
 									"name": "move_card_to_board",
@@ -141,11 +123,7 @@
 									"name": "thwart",
 									"amount": 3,
 									"subject": "target",
-									"filter_state_subject": [
-										{
-											"filter_group": "group_schemes"
-										}
-									]
+									"filter_state_subject": ["group_schemes"]
 								}
 							]
 						}
@@ -155,13 +133,7 @@
 							"name": "discard",
 							"subject": "grab_until",
 							"src_container": "deck_villain",
-							"filter_state_grab_until": [
-								{
-									"filter_properties": {
-										"type_code": "minion"
-									}
-								}
-							]
+							"filter_state_grab_until": ["minion"]
 						}
 					]
 				}
@@ -240,11 +212,7 @@
 						"discard"
 					],
 					"dest_container": "hand",
-					"subject": "tutor",
-					"subject_count": "all",
-					"selection_count": 1,
-					"selection_type": "equal",
-					"needs_selection": true,
+					"subject": "tutor_and_choose",
 					"is_cost": true,
 					"filter_state_tutor": [
 						{
@@ -290,13 +258,7 @@
 					"name": "nop",
 					"subject": "target",
 					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_properties": {
-								"type_code": "minion"
-							}
-						}
-					]
+					"filter_state_subject": ["minion"]
 				},
 				{
 					"name": "conditional_script",
@@ -322,11 +284,7 @@
 					"name": "attack",
 					"amount": 1,
 					"subject": "last_target",
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"filter_state_subject": ["group_enemies"]
 				}
 			]
 		}
@@ -409,11 +367,7 @@
 					"name": "attack",
 					"amount": 8,
 					"subject": "target",
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					],
+					"filter_state_subject": ["group_enemies"],
 					"tags": [
 						"overkill"
 					]
@@ -470,11 +424,7 @@
 					"per_boardseek": {
 						"subject": "boardseek",
 						"subject_count": "all",
-						"filter_state_seek": [
-							{
-								"filter_group": "group_enemies_my_hero"
-							}
-						],
+						"filter_state_seek": ["group_enemies_my_hero"],
 						"is_inverted": true
 					}
 				}
@@ -873,11 +823,7 @@
 					"subject_count": "all",
 					"needs_selection": true,
 					"selection_count": 1,
-					"filter_state_seek": [
-						{
-							"filter_group": "group_identities"
-						}
-					]
+					"filter_state_seek": ["group_identities"]
 				}
 			]
 		}
@@ -903,12 +849,7 @@
 					"name": "exhaust_card",
 					"is_cost": true,
 					"subject": "boardseek_and_choose",
-					"filter_state_seek": [
-						{
-							"filter_group": "group_allies_my_hero",
-							"filter_is_exhausted": false
-						}
-					]
+					"filter_state_seek": ["group_allies_my_hero", "!filter_is_exhausted"]
 				},
 				{
 					"name": "save_variable",
@@ -962,12 +903,7 @@
 					"name": "exhaust_card",
 					"is_cost": true,
 					"subject": "boardseek_and_choose",
-					"filter_state_seek": [
-						{
-							"filter_group": "group_allies_my_hero",
-							"filter_is_exhausted": false
-						}
-					]
+					"filter_state_seek": ["group_allies_my_hero", "!filter_is_exhausted"]
 				},
 				{
 					"name": "save_variable",
@@ -1015,13 +951,7 @@
 			"event_filters": {
 				"destination_grid": "enemies_my_hero"
 			},
-			"filter_state_trigger": [
-				{
-					"filter_properties": {
-						"type_code": "minion"
-					}
-				}
-			],
+			"filter_state_trigger": ["minion"],
 			"is_optional_board": true,
 			"board": [
 				{
@@ -1116,13 +1046,7 @@
 					},
 					"needs_subject": true,
 					"subject": "target",
-					"filter_state_subject": [
-						{
-							"filter_properties": {
-								"type_code": "minion"
-							}
-						}
-					]
+					"filter_state_subject": ["minion"]
 				}
 			]
 		}

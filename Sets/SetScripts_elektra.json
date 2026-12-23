@@ -95,13 +95,7 @@
 				{
 					"name": "attack",
 					"amount": 2,
-					"subject": "target",
-					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					],
+					"subject": "an_enemy",
 					"tags": [
 						"chain_reaction"
 					]
@@ -132,13 +126,7 @@
 						{
 							"name": "attack",
 							"amount": 3,
-							"subject": "target",
-							"needs_subject": true,
-							"filter_state_subject": [
-								{
-									"filter_group": "group_enemies"
-								}
-							]
+							"subject": "an_enemy"
 						}
 					],
 					"else": [
@@ -151,13 +139,7 @@
 						{
 							"name": "attack",
 							"amount": 2,
-							"subject": "target",
-							"needs_subject": true,
-							"filter_state_subject": [
-								{
-									"filter_group": "group_enemies"
-								}
-							],
+							"subject": "an_enemy",
 							"tags": [
 								"chain_reaction"
 							]
@@ -210,11 +192,7 @@
 					"selection_type": "as_much_as_possible",
 					"selection_what_to_count": "assign_any_damage",
 					"needs_selection": true,
-					"filter_state_seek": [
-						{
-							"filter_group": "group_enemies"
-						}
-					],
+					"filter_state_seek": ["group_enemies"],
 					"_comments": "damage divided among enemies, as Team Strike (mut_gen)"
 				}
 			]
@@ -249,11 +227,7 @@
 					"name": "deal_damage",
 					"amount": 3,
 					"subject": "boardseek_and_choose",
-					"filter_state_seek": [
-						{
-							"filter_group": "group_allies"
-						}
-					],
+					"filter_state_seek": ["group_allies"],
 					"_comments": "TODO another identity or an ally: only allies for now"
 				}
 			]
@@ -587,11 +561,7 @@
 			"_comments": "Prerequisite (Martial Artist)"
 		},
 		"interrupt_card_dies": {
-			"filter_state_trigger": [
-				{
-					"filter_group": "group_enemies"
-				}
-			],
+			"filter_state_trigger": ["group_enemies"],
 			"event_filters": {
 				"tags": [
 					"attack"
@@ -821,13 +791,7 @@
 				{
 					"name": "attack",
 					"amount": 5,
-					"subject": "target",
-					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					],
+					"subject": "an_enemy",
 					"tags": [
 						"killer_blow"
 					],
@@ -1031,13 +995,7 @@
 				{
 					"name": "attack",
 					"amount": 2,
-					"subject": "target",
-					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"subject": "an_enemy"
 				},
 				{
 					"name": "save_variable",
@@ -1191,13 +1149,7 @@
 				{
 					"name": "attack",
 					"amount": 3,
-					"subject": "target",
-					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"subject": "an_enemy"
 				},
 				{
 					"name": "if",
@@ -1343,11 +1295,7 @@
 				"source": "self",
 				"excess_damage": 0
 			},
-			"filter_state_trigger": [
-				{
-					"filter_group": "group_enemies"
-				}
-			],
+			"filter_state_trigger": ["group_enemies"],
 			"is_optional_board": true,
 			"board": [
 				{

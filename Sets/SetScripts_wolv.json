@@ -81,11 +81,7 @@
 			"board": [
 				{
 					"name": "attach_to_card",
-					"subject": "boardseek",
-					"subject_count": "all",
-					"needs_selection": true,
-					"selection_count": 1,
-					"selection_type": "equal",
+					"subject": "boardseek_and_choose",
 					"is_cost": true,
 					"filter_state_seek": [
 						{
@@ -187,13 +183,7 @@
 				{
 					"name": "attack",
 					"amount": 4,
-					"subject": "target",
-					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"subject": "an_enemy"
 				}
 			]
 		},
@@ -213,13 +203,7 @@
 				{
 					"name": "attack",
 					"amount": 4,
-					"subject": "target",
-					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"subject": "an_enemy"
 				}
 			]
 		}
@@ -294,24 +278,12 @@
 			]
 		},
 		"response_card_defeated": {
-			"filter_state_trigger": [
-				{
-					"filter_properties": {
-						"type_code": "side_scheme"
-					}
-				}
-			],
+			"filter_state_trigger": ["side_scheme"],
 			"event_filters": {
 				"tags": [
 					"thwart"
 				],
-				"filter_state_event_source": [
-					{
-						"filter_properties": {
-							"type_code": "ally"
-						}
-					}
-				]
+				"filter_state_event_source": ["ally"]
 			},
 			"is_optional_board": true,
 			"board": [
@@ -323,13 +295,7 @@
 				{
 					"name": "deal_damage",
 					"amount": 2,
-					"subject": "target",
-					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"subject": "an_enemy"
 				}
 			]
 		}
@@ -412,13 +378,7 @@
 							"property": "attack"
 						}
 					},
-					"subject": "target",
-					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					],
+					"subject": "an_enemy",
 					"tags": [
 						"overkill",
 						"piercing"
@@ -476,13 +436,7 @@
 			"board": [
 				{
 					"name": "nop",
-					"subject": "target",
-					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					],
+					"subject": "an_enemy",
 					"_comments": "remembering the card for remaining use"
 				},
 				{
@@ -610,16 +564,7 @@
 		"attack_happened": {
 			"trigger": "self",
 			"event_filters": {
-				"filter_state_event_target": [
-					{
-						"filter_properties": {
-							"type_code": "minion"
-						},
-						"filter_properties2": {
-							"trait_elite": 0
-						}
-					}
-				]
+				"filter_state_event_target": ["minion", "!trait_elite"]
 			},
 			"is_optional_board": true,
 			"board": [
@@ -666,13 +611,7 @@
 				{
 					"name": "attack",
 					"amount": 8,
-					"subject": "target",
-					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					],
+					"subject": "an_enemy",
 					"tags": {
 						"if": {
 							"func_name": "get_trigger_details_property",
@@ -749,11 +688,7 @@
 					"amount": 1,
 					"subject": "boardseek",
 					"subject_count": "all",
-					"filter_state_seek": [
-						{
-							"filter_group": "group_friendly_current_hero_target"
-						}
-					]
+					"filter_state_seek": ["group_friendly_current_hero_target"]
 				}
 			]
 		}
@@ -772,11 +707,7 @@
 					"name": "nop",
 					"subject": "target",
 					"is_cost": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"filter_state_subject": ["group_enemies"]
 				},
 				{
 					"name": "attack",
@@ -887,13 +818,7 @@
 				{
 					"name": "attack",
 					"amount": 2,
-					"subject": "target",
-					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"subject": "an_enemy"
 				}
 			]
 		},
@@ -1008,13 +933,7 @@
 					"name": "move_card_to_board",
 					"destination_grid": "enemies_my_hero",
 					"subject": "tutor",
-					"filter_state_tutor": [
-						{
-							"filter_properties": {
-								"shortname": "Lady Deathstrike"
-							}
-						}
-					]
+					"filter_state_tutor": ["Lady Deathstrike"]
 				}
 			]
 		}
@@ -1032,24 +951,12 @@
 				{
 					"name": "attack",
 					"amount": 3,
-					"subject": "target",
-					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"subject": "an_enemy"
 				},
 				{
 					"name": "attack",
 					"amount": 3,
-					"subject": "target",
-					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"subject": "an_enemy"
 				}
 			]
 		}
@@ -1171,13 +1078,7 @@
 				{
 					"name": "thwart",
 					"amount": 3,
-					"subject": "target",
-					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_schemes"
-						}
-					]
+					"subject": "a_scheme"
 				}
 			]
 		},

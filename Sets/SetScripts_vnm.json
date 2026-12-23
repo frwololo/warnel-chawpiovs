@@ -20,13 +20,7 @@
 									"filter_task": "get_property",
 									"filter_property_name": "cost",
 									"alteration": -1,
-									"filter_state_trigger": [
-										{
-											"filter_properties": {
-												"type_code": "ally"
-											}
-										}
-									]
+									"filter_state_trigger": ["ally"]
 								}
 							]
 						}
@@ -90,18 +84,8 @@
 				{
 					"name": "heal",
 					"amount": 1,
-					"subject": "boardseek",
-					"subject_count": "all",
-					"needs_selection": true,
-					"selection_type": "equal",
-					"selection_count": 1,
-					"filter_state_seek": [
-						{
-							"filter_properties": {
-								"type_code": "alter_ego"
-							}
-						}
-					]
+					"subject": "boardseek_and_choose",
+					"filter_state_seek": ["alter_ego"]
 				}
 			]
 		}
@@ -167,25 +151,9 @@
 				},
 				{
 					"name": "exhaust_card",
-					"subject": "boardseek",
-					"subject_count": "all",
-					"needs_selection": true,
-					"selection_count": 1,
-					"selection_type": "equal",
+					"subject": "boardseek_and_choose",
 					"is_cost": true,
-					"filter_state_seek": [
-						{
-							"filter_group": "group_upgrade_support_my_hero",
-							"filter_properties": {
-								"type_code": "upgrade"
-							},
-							"filter_properties2": {
-								"trait_weapon": 1,
-								"comparison": "ge"
-							},
-							"filter_is_exhausted": false
-						}
-					]
+					"filter_state_seek": ["group_upgrade_support_my_hero", "upgrade", "trait_weapon", "!filter_is_exhausted"]
 				},
 				{
 					"name": "attack",
@@ -282,15 +250,7 @@
 					"alteration": "per_boardseek",
 					"per_boardseek": {
 						"subject": "boardseek",
-						"filter_state_seek": [
-							{
-								"filter_group": "group_enemies",
-								"filter_properties": {
-									"trait_symbiote": 1,
-									"comparison": "ge"
-								}
-							}
-						]
+						"filter_state_seek": ["group_enemies", "trait_symbiote"]
 					}
 				}
 			]
@@ -309,12 +269,8 @@
 				{
 					"name": "move_card_to_container",
 					"dest_container": "hand",
-					"subject": "tutor",
+					"subject": "tutor_and_choose",
 					"src_container": "deck",
-					"subject_count": "all",
-					"needs_selection": true,
-					"selection_count": 1,
-					"selection_type": "equal",
 					"selection_optional": true,
 					"filter_state_tutor": [
 						{
@@ -423,31 +379,15 @@
 					},
 					{
 						"name": "nop",
-						"subject": "boardseek",
-						"subject_count": "all",
-						"selection_count": 1,
-						"selection_type": "equal",
-						"needs_selection": true,
-						"needs_subject": true,
-						"filter_state_seek": [
-							{
-								"filter_group": "group_identities"
-							}
-						]
+						"subject": "a_player",
+						"needs_subject": true
 					},
 					{
 						"name": "deal_damage",
 						"amount": 1,
 						"subject": "boardseek",
 						"subject_count": "all",
-						"filter_state_seek": [
-							{
-								"filter_group": "group_enemies_previous_subject",
-								"filter_properties": {
-									"type_code": "minion"
-								}
-							}
-						]
+						"filter_state_seek": ["group_enemies_previous_subject", "minion"]
 					}
 				],
 				"Remove 2 Threat": [
@@ -658,14 +598,7 @@
 	},
 	"Shake it Off": {
 		"response_card_damaged": {
-			"filter_state_trigger": [
-				{
-					"filter_properties": {
-						"trait_guardian": 1,
-						"comparison": "ge"
-					}
-				}
-			],
+			"filter_state_trigger": ["trait_guardian"],
 			"is_optional_hand": true,
 			"hand": [
 				{
@@ -845,13 +778,7 @@
 									"func_params": {
 										"subject": "tutor",
 										"src_container": "set_aside",
-										"filter_state_tutor": [
-											{
-												"filter_properties": {
-													"shortname": "Enraged Symbiote"
-												}
-											}
-										]
+										"filter_state_tutor": ["Enraged Symbiote"]
 									}
 								},
 								"nested_tasks": [
@@ -860,13 +787,7 @@
 										"grid_name": "enemies_first_player",
 										"subject": "tutor",
 										"src_container": "set_aside",
-										"filter_state_tutor": [
-											{
-												"filter_properties": {
-													"shortname": "Enraged Symbiote"
-												}
-											}
-										]
+										"filter_state_tutor": ["Enraged Symbiote"]
 									}
 								]
 							}
@@ -892,13 +813,7 @@
 									"func_params": {
 										"subject": "tutor",
 										"src_container": "set_aside",
-										"filter_state_tutor": [
-											{
-												"filter_properties": {
-													"shortname": "Enraged Symbiote"
-												}
-											}
-										]
+										"filter_state_tutor": ["Enraged Symbiote"]
 									}
 								},
 								"nested_tasks": [
@@ -907,13 +822,7 @@
 										"grid_name": "enemies_first_player",
 										"subject": "tutor",
 										"src_container": "set_aside",
-										"filter_state_tutor": [
-											{
-												"filter_properties": {
-													"shortname": "Enraged Symbiote"
-												}
-											}
-										]
+										"filter_state_tutor": ["Enraged Symbiote"]
 									}
 								]
 							}

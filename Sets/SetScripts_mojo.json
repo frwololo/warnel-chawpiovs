@@ -2212,12 +2212,8 @@
 				"Search your deck and play a card": [
 					{
 						"name": "force_play_card",
-						"subject": "tutor",
-						"subject_count": "all",
+						"subject": "tutor_and_choose",
 						"src_container": "deck_my_hero",
-						"needs_selection": true,
-						"selection_count": 1,
-						"selection_type": "equal",
 						"ignore_resource_cost": true,
 						"is_cost": true
 					},

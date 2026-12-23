@@ -57,13 +57,7 @@
 						"subject": "boardseek",
 						"subject_count": "all",
 						"filter_has_requested_property": true,
-						"filter_state_seek": [
-							{
-								"filter_properties": {
-									"type_code": "environment"
-								}
-							}
-						]
+						"filter_state_seek": ["environment"]
 					},
 					"alteration": "per_boardseek"
 				}
@@ -81,13 +75,7 @@
 						"subject": "boardseek",
 						"subject_count": "all",
 						"filter_has_requested_property": true,
-						"filter_state_seek": [
-							{
-								"filter_properties": {
-									"type_code": "environment"
-								}
-							}
-						]
+						"filter_state_seek": ["environment"]
 					},
 					"alteration": "per_boardseek"
 				}
@@ -116,11 +104,7 @@
 					"is_else": true,
 					"name": "deal_encounter",
 					"subject": "boardseek",
-					"filter_state_seek": [
-						{
-							"filter_group": "group_identities"
-						}
-					]
+					"filter_state_seek": ["group_identities"]
 				}
 			]
 		}
@@ -136,13 +120,7 @@
 						"subject": "boardseek",
 						"subject_count": "all",
 						"filter_has_requested_property": true,
-						"filter_state_seek": [
-							{
-								"filter_properties": {
-									"type_code": "environment"
-								}
-							}
-						]
+						"filter_state_seek": ["environment"]
 					},
 					"alteration": "per_boardseek"
 				}
@@ -193,11 +171,7 @@
 							"nested_tasks": [
 								{
 									"name": "indirect_damage",
-									"filter_state_seek": [
-										{
-											"filter_group": "group_friendly_current_hero_target"
-										}
-									],
+									"filter_state_seek": ["group_friendly_current_hero_target"],
 									"amount": 1
 								}
 							]
@@ -260,33 +234,21 @@
 					"filter_property_name": "thwart",
 					"alteration": -1,
 					"filter_same_controller": true,
-					"filter_state_trigger": [
-						{
-							"filter_group": "group_identities"
-						}
-					]
+					"filter_state_trigger": ["group_identities"]
 				},
 				{
 					"filter_task": "get_property",
 					"filter_property_name": "attack",
 					"alteration": -1,
 					"filter_same_controller": true,
-					"filter_state_trigger": [
-						{
-							"filter_group": "group_identities"
-						}
-					]
+					"filter_state_trigger": ["group_identities"]
 				},
 				{
 					"filter_task": "get_property",
 					"filter_property_name": "defense",
 					"alteration": -1,
 					"filter_same_controller": true,
-					"filter_state_trigger": [
-						{
-							"filter_group": "group_identities"
-						}
-					]
+					"filter_state_trigger": ["group_identities"]
 				}
 			]
 		},
@@ -384,11 +346,7 @@
 					"filter_task": "get_property",
 					"filter_property_name": "ally_limit",
 					"filter_same_controller": true,
-					"filter_state_trigger": [
-						{
-							"filter_group": "group_identities"
-						}
-					],
+					"filter_state_trigger": ["group_identities"],
 					"alteration": 1
 				},
 				{
@@ -519,22 +477,14 @@
 					"filter_property_name": "health",
 					"alteration": 1,
 					"filter_same_controller": true,
-					"filter_state_trigger": [
-						{
-							"filter_group": "group_identities"
-						}
-					]
+					"filter_state_trigger": ["group_identities"]
 				},
 				{
 					"filter_task": "get_property",
 					"filter_property_name": "attack",
 					"alteration": 1,
 					"filter_same_controller": true,
-					"filter_state_trigger": [
-						{
-							"filter_group": "group_identities"
-						}
-					]
+					"filter_state_trigger": ["group_identities"]
 				}
 			]
 		}
@@ -547,22 +497,14 @@
 					"filter_property_name": "health",
 					"alteration": 3,
 					"filter_same_controller": true,
-					"filter_state_trigger": [
-						{
-							"filter_group": "group_identities"
-						}
-					]
+					"filter_state_trigger": ["group_identities"]
 				},
 				{
 					"filter_task": "get_property",
 					"filter_property_name": "defense",
 					"alteration": 1,
 					"filter_same_controller": true,
-					"filter_state_trigger": [
-						{
-							"filter_group": "group_identities"
-						}
-					]
+					"filter_state_trigger": ["group_identities"]
 				}
 			]
 		}
@@ -575,22 +517,14 @@
 					"filter_property_name": "health",
 					"alteration": 4,
 					"filter_same_controller": true,
-					"filter_state_trigger": [
-						{
-							"filter_group": "group_identities"
-						}
-					]
+					"filter_state_trigger": ["group_identities"]
 				},
 				{
 					"filter_task": "get_property",
 					"filter_property_name": "recover",
 					"alteration": 1,
 					"filter_same_controller": true,
-					"filter_state_trigger": [
-						{
-							"filter_group": "group_identities"
-						}
-					]
+					"filter_state_trigger": ["group_identities"]
 				}
 			]
 		}
@@ -603,22 +537,14 @@
 					"filter_property_name": "health",
 					"alteration": 2,
 					"filter_same_controller": true,
-					"filter_state_trigger": [
-						{
-							"filter_group": "group_identities"
-						}
-					]
+					"filter_state_trigger": ["group_identities"]
 				},
 				{
 					"filter_task": "get_property",
 					"filter_property_name": "thwart",
 					"alteration": 1,
 					"filter_same_controller": true,
-					"filter_state_trigger": [
-						{
-							"filter_group": "group_identities"
-						}
-					]
+					"filter_state_trigger": ["group_identities"]
 				}
 			]
 		}
@@ -642,13 +568,7 @@
 								{
 									"filter_task": "get_property",
 									"filter_property_name": "attack",
-									"filter_state_trigger": [
-										{
-											"filter_properties": {
-												"shortname": "Zola"
-											}
-										}
-									],
+									"filter_state_trigger": ["Zola"],
 									"alteration": {
 										"func_name": "count_tokens",
 										"func_params": {
@@ -660,13 +580,7 @@
 								{
 									"filter_task": "get_property",
 									"filter_property_name": "scheme",
-									"filter_state_trigger": [
-										{
-											"filter_properties": {
-												"shortname": "Zola"
-											}
-										}
-									],
+									"filter_state_trigger": ["Zola"],
 									"alteration": {
 										"func_name": "count_tokens",
 										"func_params": {
@@ -692,20 +606,11 @@
 					"selection_count": "per_boardseek",
 					"selection_type": "as_much_as_possible",
 					"needs_selection": true,
-					"filter_state_seek": [
-						{
-							"filter_group": "group_friendly_my_hero",
-							"filter_is_exhausted": false
-						}
-					],
+					"filter_state_seek": ["group_friendly_my_hero", "!filter_is_exhausted"],
 					"per_boardseek": {
 						"subject": "boardseek",
 						"subject_count": "all",
-						"filter_state_seek": [
-							{
-								"filter_group": "group_side_schemes"
-							}
-						]
+						"filter_state_seek": ["group_side_schemes"]
 					}
 				}
 			]
@@ -714,17 +619,8 @@
 			"all": [
 				{
 					"name": "exhaust_card",
-					"subject": "boardseek",
-					"subject_count": "all",
-					"selection_count": 1,
-					"selection_type": "equal",
-					"needs_selection": true,
-					"filter_state_seek": [
-						{
-							"filter_group": "group_friendly_my_hero",
-							"filter_is_exhausted": false
-						}
-					]
+					"subject": "boardseek_and_choose",
+					"filter_state_seek": ["group_friendly_my_hero", "!filter_is_exhausted"]
 				}
 			]
 		}
@@ -763,11 +659,7 @@
 					"amount": 3,
 					"subject": "target",
 					"is_cost": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_schemes"
-						}
-					],
+					"filter_state_subject": ["group_schemes"],
 					"tags": [
 						"bypass_crisis"
 					]
@@ -877,11 +769,7 @@
 					"name": "thwart",
 					"amount": 2,
 					"subject": "target",
-					"filter_state_subject": [
-						{
-							"filter_group": "group_schemes"
-						}
-					]
+					"filter_state_subject": ["group_schemes"]
 				}
 			]
 		},
@@ -1364,11 +1252,7 @@
 					"per_boardseek": {
 						"subject": "boardseek",
 						"subject_count": "all",
-						"filter_state_seek": [
-							{
-								"filter_group": "group_identities"
-							}
-						],
+						"filter_state_seek": ["group_identities"],
 						"multiplier": 2
 					},
 					"token_name": "ammo"
@@ -1402,11 +1286,7 @@
 							"subject": "previous"
 						}
 					},
-					"filter_state_seek": [
-						{
-							"filter_group": "group_friendly_current_hero_target"
-						}
-					]
+					"filter_state_seek": ["group_friendly_current_hero_target"]
 				}
 			]
 		},
@@ -1543,11 +1423,7 @@
 			"board": [
 				{
 					"name": "indirect_damage",
-					"filter_state_seek": [
-						{
-							"filter_group": "group_friendly_current_hero_target"
-						}
-					],
+					"filter_state_seek": ["group_friendly_current_hero_target"],
 					"amount": {
 						"if": {
 							"func_name": "count_tokens",
@@ -1634,11 +1510,7 @@
 					"name": "nop",
 					"is_cost": true,
 					"subject": "target",
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"filter_state_subject": ["group_enemies"]
 				},
 				{
 					"name": "attack",
@@ -1683,14 +1555,8 @@
 				},
 				{
 					"name": "deal_damage",
-					"subject": "target",
-					"amount": 3,
-					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"subject": "an_enemy",
+					"amount": 3
 				}
 			]
 		}
@@ -1711,18 +1577,8 @@
 						"deck",
 						"discard"
 					],
-					"subject": "tutor",
-					"subject_count": "all",
-					"selection_count": 1,
-					"selection_type": "equal",
-					"needs_selection": true,
-					"filter_state_tutor": [
-						{
-							"filter_properties": {
-								"type_code": "ally"
-							}
-						}
-					]
+					"subject": "tutor_and_choose",
+					"filter_state_tutor": ["ally"]
 				},
 				{
 					"name": "mod_tokens",
@@ -1820,28 +1676,15 @@
 				},
 				{
 					"name": "nop",
-					"subject": "boardseek",
-					"subject_count": "all",
-					"selection_count": 1,
-					"selection_type": "equal",
-					"needs_selection": true,
-					"needs_subject": true,
-					"filter_state_seek": [
-						{
-							"filter_group": "group_identities"
-						}
-					]
+					"subject": "a_player",
+					"needs_subject": true
 				},
 				{
 					"name": "deal_damage",
 					"amount": 3,
 					"subject": "boardseek",
 					"subject_count": "all",
-					"filter_state_seek": [
-						{
-							"filter_group": "group_enemies_previous_subject"
-						}
-					]
+					"filter_state_seek": ["group_enemies_previous_subject"]
 				},
 				{
 					"name": "deal_damage",
@@ -2050,15 +1893,11 @@
 					{
 						"is_else": true,
 						"name": "move_card_to_board",
-						"subject": "tutor",
+						"subject": "tutor_and_choose",
 						"src_container": [
 							"deck_villain",
 							"discard_villain"
 						],
-						"subject_count": "all",
-						"selection_count": 1,
-						"selection_type": "equal",
-						"needs_selection": true,
 						"filter_state_tutor": [
 							{
 								"filter_properties": {
@@ -2173,19 +2012,13 @@
 					},
 					{
 						"name": "deal_damage",
-						"subject": "target",
+						"subject": "an_enemy",
 						"amount": {
 							"func_name": "count_printed_resources",
 							"func_params": {
 								"subject": "previous"
 							}
-						},
-						"needs_subject": true,
-						"filter_state_subject": [
-							{
-								"filter_group": "group_enemies"
-							}
-						]
+						}
 					}
 				]
 			}
@@ -2198,11 +2031,7 @@
 					"filter_task": "get_property",
 					"filter_property_name": "attack",
 					"filter_same_controller": true,
-					"filter_state_trigger": [
-						{
-							"filter_group": "group_identities"
-						}
-					],
+					"filter_state_trigger": ["group_identities"],
 					"alteration": 1
 				}
 			]
@@ -2391,14 +2220,7 @@
 					"is_cost": true,
 					"subject": "boardseek",
 					"subject_count": "all",
-					"filter_state_seek": [
-						{
-							"filter_group": "group_upgrade_support_current_hero_target",
-							"filter_properties": {
-								"type_code": "support"
-							}
-						}
-					],
+					"filter_state_seek": ["group_upgrade_support_current_hero_target", "support"],
 					"selection_count": {
 						"if": {
 							"func_name": "current_activation_status",
@@ -2475,15 +2297,11 @@
 					{
 						"name": "move_card_to_board",
 						"grid_name": "enemies_my_hero",
-						"subject": "tutor",
+						"subject": "tutor_and_choose",
 						"src_container": [
 							"deck_villain",
 							"discard_villain"
 						],
-						"subject_count": "all",
-						"selection_count": 1,
-						"selection_type": "equal",
-						"needs_selection": true,
 						"filter_state_tutor": [
 							{
 								"filter_properties": {
@@ -2591,14 +2409,7 @@
 					"name": "move_card_to_container",
 					"dest_container": "discard_villain",
 					"subject": "target",
-					"filter_state_subject": [
-						{
-							"filter_properties": {
-								"trait_elite": 0
-							},
-							"filter_group": "group_enemies_my_hero"
-						}
-					]
+					"filter_state_subject": ["!trait_elite", "group_enemies_my_hero"]
 				}
 			]
 		}
@@ -2796,22 +2607,14 @@
 					"filter_property_name": "health",
 					"alteration": 1,
 					"filter_same_controller": true,
-					"filter_state_trigger": [
-						{
-							"filter_group": "group_identities"
-						}
-					]
+					"filter_state_trigger": ["group_identities"]
 				},
 				{
 					"filter_task": "get_property",
 					"filter_property_name": "attack",
 					"alteration": 1,
 					"filter_same_controller": true,
-					"filter_state_trigger": [
-						{
-							"filter_group": "group_identities"
-						}
-					]
+					"filter_state_trigger": ["group_identities"]
 				}
 			]
 		},
@@ -2844,22 +2647,14 @@
 					"filter_property_name": "health",
 					"alteration": 3,
 					"filter_same_controller": true,
-					"filter_state_trigger": [
-						{
-							"filter_group": "group_identities"
-						}
-					]
+					"filter_state_trigger": ["group_identities"]
 				},
 				{
 					"filter_task": "get_property",
 					"filter_property_name": "defense",
 					"alteration": 1,
 					"filter_same_controller": true,
-					"filter_state_trigger": [
-						{
-							"filter_group": "group_identities"
-						}
-					]
+					"filter_state_trigger": ["group_identities"]
 				}
 			]
 		},
@@ -2887,22 +2682,14 @@
 					"filter_property_name": "health",
 					"alteration": 4,
 					"filter_same_controller": true,
-					"filter_state_trigger": [
-						{
-							"filter_group": "group_identities"
-						}
-					]
+					"filter_state_trigger": ["group_identities"]
 				},
 				{
 					"filter_task": "get_property",
 					"filter_property_name": "recover",
 					"alteration": 1,
 					"filter_same_controller": true,
-					"filter_state_trigger": [
-						{
-							"filter_group": "group_identities"
-						}
-					]
+					"filter_state_trigger": ["group_identities"]
 				}
 			]
 		},
@@ -2930,22 +2717,14 @@
 					"filter_property_name": "health",
 					"alteration": 2,
 					"filter_same_controller": true,
-					"filter_state_trigger": [
-						{
-							"filter_group": "group_identities"
-						}
-					]
+					"filter_state_trigger": ["group_identities"]
 				},
 				{
 					"filter_task": "get_property",
 					"filter_property_name": "thwart",
 					"alteration": 1,
 					"filter_same_controller": true,
-					"filter_state_trigger": [
-						{
-							"filter_group": "group_identities"
-						}
-					]
+					"filter_state_trigger": ["group_identities"]
 				}
 			]
 		},
@@ -2989,11 +2768,7 @@
 					"selection_type": "as_much_as_possible",
 					"selection_what_to_count": "remove_threat",
 					"needs_selection": true,
-					"filter_state_seek": [
-						{
-							"filter_group": "group_schemes"
-						}
-					]
+					"filter_state_seek": ["group_schemes"]
 				}
 			]
 		}
@@ -3052,11 +2827,7 @@
 						"name": "view_card",
 						"subject": "target",
 						"target_include_piles": true,
-						"filter_state_subject": [
-							{
-								"filter_faceup": false
-							}
-						]
+						"filter_state_subject": ["!filter_faceup"]
 					}
 				]
 			}
@@ -3120,14 +2891,7 @@
 					"amount": 5,
 					"subject": "boardseek",
 					"subject_count": "all",
-					"filter_state_seek": [
-						{
-							"filter_group": "group_enemies_my_hero",
-							"filter_properties": {
-								"type_code": "minion"
-							}
-						}
-					]
+					"filter_state_seek": ["group_enemies_my_hero", "minion"]
 				},
 				{
 					"name": "campaign_log",
@@ -3187,13 +2951,7 @@
 							}
 						}
 					},
-					"filter_state_tutor": [
-						{
-							"filter_properties": {
-								"shortname": "Mockingbird"
-							}
-						}
-					]
+					"filter_state_tutor": ["Mockingbird"]
 				},
 				{
 					"name": "host_card",
@@ -3209,14 +2967,7 @@
 						}
 					},
 					"subject": "boardseek",
-					"filter_state_seek": [
-						{
-							"filter_properties": {
-								"shortname": "Mockingbird"
-							},
-							"filter_group": "group_allies_hero_id"
-						}
-					]
+					"filter_state_seek": ["Mockingbird", "group_allies_hero_id"]
 				}
 			]
 		},
@@ -3339,13 +3090,7 @@
 					"per_boardseek": {
 						"subject": "boardseek",
 						"subject_count": "all",
-						"filter_state_seek": [
-							{
-								"filter_properties": {
-									"type_code": "side_scheme"
-								}
-							}
-						]
+						"filter_state_seek": ["side_scheme"]
 					}
 				},
 				{
@@ -3541,11 +3286,7 @@
 				}
 			],
 			"filter_target_hero": "Hawkeye",
-			"filter_state_trigger": [
-				{
-					"filter_group": "group_villains"
-				}
-			]
+			"filter_state_trigger": ["group_villains"]
 		}
 	},
 	"Moon Knight - Marc Spector": {
@@ -3651,13 +3392,7 @@
 					"name": "discard",
 					"subject": "grab_until",
 					"src_container": "deck_villain",
-					"filter_state_grab_until": [
-						{
-							"filter_properties": {
-								"type_code": "environment"
-							}
-						}
-					]
+					"filter_state_grab_until": ["environment"]
 				},
 				{
 					"name": "move_card_to_board",
@@ -3706,22 +3441,10 @@
 					"subject": "boardseek",
 					"dest_container": "discard_villain",
 					"subject_exclude": "trigger",
-					"filter_state_seek": [
-						{
-							"filter_properties": {
-								"type_code": "environment"
-							}
-						}
-					]
+					"filter_state_seek": ["environment"]
 				}
 			],
-			"filter_state_trigger": [
-				{
-					"filter_properties": {
-						"type_code": "environment"
-					}
-				}
-			]
+			"filter_state_trigger": ["environment"]
 		}
 	},
 	"Omni-Morph Duplication": {
@@ -3870,13 +3593,7 @@
 					"name": "mod_tokens",
 					"modification": 1,
 					"token_name": "stunned",
-					"needs_subject": true,
-					"subject": "target",
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"subject": "an_enemy"
 				},
 				{
 					"name": "mod_tokens",
@@ -3933,14 +3650,8 @@
 				},
 				{
 					"name": "attack",
-					"subject": "target",
+					"subject": "an_enemy",
 					"amount": 3,
-					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					],
 					"tags": [
 						"piercing"
 					]
@@ -4044,13 +3755,9 @@
 			"board": [
 				{
 					"name": "move_card_to_container",
-					"subject": "tutor",
+					"subject": "tutor_and_choose",
 					"src_container": "hand_current_hero_target",
-					"dest_container": "discard_current_hero_target",
-					"subject_count": "all",
-					"selection_count": 1,
-					"selection_type": "equal",
-					"needs_selection": true
+					"dest_container": "discard_current_hero_target"
 				}
 			]
 		},
@@ -4074,14 +3781,8 @@
 				},
 				{
 					"name": "attack",
-					"subject": "target",
-					"amount": 2,
-					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"subject": "an_enemy",
+					"amount": 2
 				},
 				{
 					"name": "draw_cards",
@@ -4109,18 +3810,8 @@
 						"deck",
 						"discard"
 					],
-					"subject": "tutor",
-					"subject_count": "all",
-					"selection_count": 1,
-					"selection_type": "equal",
-					"needs_selection": true,
-					"filter_state_tutor": [
-						{
-							"filter_properties": {
-								"type_code": "ally"
-							}
-						}
-					]
+					"subject": "tutor_and_choose",
+					"filter_state_tutor": ["ally"]
 				}
 			]
 		}
@@ -4172,11 +3863,7 @@
 					"token_name": "tough",
 					"subject": "target",
 					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_allies_my_hero"
-						}
-					]
+					"filter_state_subject": ["group_allies_my_hero"]
 				}
 			]
 		}
@@ -4191,13 +3878,7 @@
 					"per_boardseek": {
 						"subject": "boardseek",
 						"subject_count": "all",
-						"filter_state_seek": [
-							{
-								"filter_properties": {
-									"type_code": "side_scheme"
-								}
-							}
-						]
+						"filter_state_seek": ["side_scheme"]
 					},
 					"alteration": "per_boardseek"
 				}
@@ -4214,13 +3895,7 @@
 					"per_boardseek": {
 						"subject": "boardseek",
 						"subject_count": "all",
-						"filter_state_seek": [
-							{
-								"filter_properties": {
-									"type_code": "side_scheme"
-								}
-							}
-						]
+						"filter_state_seek": ["side_scheme"]
 					},
 					"alteration": "per_boardseek"
 				}
@@ -4251,13 +3926,7 @@
 					"per_boardseek": {
 						"subject": "boardseek",
 						"subject_count": "all",
-						"filter_state_seek": [
-							{
-								"filter_properties": {
-									"type_code": "side_scheme"
-								}
-							}
-						]
+						"filter_state_seek": ["side_scheme"]
 					},
 					"alteration": "per_boardseek"
 				}
@@ -4435,13 +4104,7 @@
 					"name": "mod_tokens",
 					"modification": 1,
 					"token_name": "stunned",
-					"needs_subject": true,
-					"subject": "target",
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"subject": "an_enemy"
 				}
 			]
 		}
@@ -4450,11 +4113,7 @@
 		"give_to_player_max1": {},
 		"card_defeated": {
 			"display_section": "hero response",
-			"filter_state_trigger": [
-				{
-					"filter_group": "group_side_schemes"
-				}
-			],
+			"filter_state_trigger": ["group_side_schemes"],
 			"is_optional_board": true,
 			"board": [
 				{
@@ -4604,11 +4263,7 @@
 					"name": "nop",
 					"is_cost": true,
 					"subject": "target",
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"filter_state_subject": ["group_enemies"]
 				},
 				{
 					"name": "attack",
@@ -4649,13 +4304,7 @@
 					"token_name": "stunned",
 					"needs_subject": true,
 					"subject": "target",
-					"filter_state_subject": [
-						{
-							"filter_properties": {
-								"type_code": "minion"
-							}
-						}
-					]
+					"filter_state_subject": ["minion"]
 				},
 				{
 					"name": "mod_tokens",
@@ -4679,20 +4328,10 @@
 					"per_boardseek": {
 						"subject": "boardseek",
 						"subject_count": "all",
-						"filter_state_seek": [
-							{
-								"filter_group": "group_identities"
-							}
-						],
+						"filter_state_seek": ["group_identities"],
 						"multiplier": 3
 					},
-					"filter_state_subject": [
-						{
-							"filter_properties": {
-								"type_code": "side_scheme"
-							}
-						}
-					]
+					"filter_state_subject": ["side_scheme"]
 				}
 			]
 		}
@@ -4946,11 +4585,7 @@
 					"subject": "boardseek",
 					"subject_count": "all",
 					"amount": 2,
-					"filter_state_seek": [
-						{
-							"filter_group": "group_schemes"
-						}
-					]
+					"filter_state_seek": ["group_schemes"]
 				}
 			]
 		},
@@ -4989,11 +4624,7 @@
 			"all": [
 				{
 					"name": "indirect_damage",
-					"filter_state_seek": [
-						{
-							"filter_group": "group_friendly_current_hero_target"
-						}
-					],
+					"filter_state_seek": ["group_friendly_current_hero_target"],
 					"amount": {
 						"if": {
 							"func_name": "count_tokens",
@@ -5056,49 +4687,25 @@
 				{
 					"filter_task": "get_property",
 					"filter_property_name": "trait_ice",
-					"filter_state_trigger": [
-						{
-							"filter_properties": {
-								"shortname": "Absorbing Man"
-							}
-						}
-					],
+					"filter_state_trigger": ["Absorbing Man"],
 					"alteration": 1
 				},
 				{
 					"filter_task": "get_property",
 					"filter_property_name": "trait_metal",
-					"filter_state_trigger": [
-						{
-							"filter_properties": {
-								"shortname": "Absorbing Man"
-							}
-						}
-					],
+					"filter_state_trigger": ["Absorbing Man"],
 					"alteration": 1
 				},
 				{
 					"filter_task": "get_property",
 					"filter_property_name": "trait_stone",
-					"filter_state_trigger": [
-						{
-							"filter_properties": {
-								"shortname": "Absorbing Man"
-							}
-						}
-					],
+					"filter_state_trigger": ["Absorbing Man"],
 					"alteration": 1
 				},
 				{
 					"filter_task": "get_property",
 					"filter_property_name": "trait_wood",
-					"filter_state_trigger": [
-						{
-							"filter_properties": {
-								"shortname": "Absorbing Man"
-							}
-						}
-					],
+					"filter_state_trigger": ["Absorbing Man"],
 					"alteration": 1
 				}
 			]
@@ -5370,13 +4977,7 @@
 					"name": "attach_to_card",
 					"subject": "boardseek",
 					"is_cost": true,
-					"filter_state_seek": [
-						{
-							"filter_properties": {
-								"shortname": "Taskmaster"
-							}
-						}
-					]
+					"filter_state_seek": ["Taskmaster"]
 				},
 				{
 					"name": "attach_to_card",
@@ -5423,13 +5024,7 @@
 		"card_moved_to_board": {
 			"display_section": "forced response",
 			"trigger": "another",
-			"filter_state_trigger": [
-				{
-					"filter_properties": {
-						"type_code": "minion"
-					}
-				}
-			],
+			"filter_state_trigger": ["minion"],
 			"board": [
 				{
 					"name": "mod_tokens",
@@ -5448,11 +5043,7 @@
 					"filter_task": "get_property",
 					"filter_property_name": "health",
 					"filter_same_controller": true,
-					"filter_state_trigger": [
-						{
-							"filter_group": "group_allies_my_hero"
-						}
-					],
+					"filter_state_trigger": ["group_allies_my_hero"],
 					"alteration": 1
 				}
 			]
@@ -5494,13 +5085,7 @@
 					"subject": "grab_until",
 					"src_container": "deck_villain",
 					"dest_container": "discard_villain",
-					"filter_state_grab_until": [
-						{
-							"filter_properties": {
-								"type_code": "minion"
-							}
-						}
-					]
+					"filter_state_grab_until": ["minion"]
 				},
 				{
 					"name": "deal_encounter",
@@ -5631,13 +5216,7 @@
 									"subject": "grab_until",
 									"src_container": "deck_villain",
 									"dest_container": "discard_villain",
-									"filter_state_grab_until": [
-										{
-											"filter_properties": {
-												"type_code": "minion"
-											}
-										}
-									]
+									"filter_state_grab_until": ["minion"]
 								},
 								{
 									"name": "move_card_to_board",
@@ -5671,22 +5250,12 @@
 					{
 						"name": "deal_encounter",
 						"immediate_reveal": true,
-						"subject": "tutor",
+						"subject": "tutor_and_choose",
 						"src_container": [
 							"deck_villain",
 							"discard_villain"
 						],
-						"subject_count": "all",
-						"selection_count": 1,
-						"selection_type": "equal",
-						"needs_selection": true,
-						"filter_state_tutor": [
-							{
-								"filter_properties": {
-									"type_code": "minion"
-								}
-							}
-						]
+						"filter_state_tutor": ["minion"]
 					}
 				]
 			}
@@ -5736,13 +5305,7 @@
 									"subject": "grab_until",
 									"src_container": "deck_villain",
 									"dest_container": "discard_villain",
-									"filter_state_grab_until": [
-										{
-											"filter_properties": {
-												"type_code": "minion"
-											}
-										}
-									]
+									"filter_state_grab_until": ["minion"]
 								},
 								{
 									"name": "move_card_to_board",
@@ -5784,11 +5347,7 @@
 					"thwart"
 				]
 			},
-			"filter_state_trigger": [
-				{
-					"filter_group": "group_friendly"
-				}
-			],
+			"filter_state_trigger": ["group_friendly"],
 			"is_optional_board": true,
 			"board": {
 				"Use THW": [
@@ -5825,13 +5384,7 @@
 						"deck_villain"
 					],
 					"dest_container": "deck_side_schemes",
-					"filter_state_tutor": [
-						{
-							"filter_properties": {
-								"type_code": "side_scheme"
-							}
-						}
-					]
+					"filter_state_tutor": ["side_scheme"]
 				},
 				{
 					"name": "move_card_to_board",
@@ -5996,11 +5549,7 @@
 					"name": "attach_to_card",
 					"subject": "target",
 					"is_optional_target": false,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_side_schemes"
-						}
-					]
+					"filter_state_subject": ["group_side_schemes"]
 				}
 			]
 		},
@@ -6011,11 +5560,7 @@
 				{
 					"name": "deal_encounter",
 					"subject": "boardseek",
-					"filter_state_seek": [
-						{
-							"filter_group": "group_identities_first_player"
-						}
-					]
+					"filter_state_seek": ["group_identities_first_player"]
 				}
 			]
 		}
@@ -6109,14 +5654,8 @@
 				},
 				{
 					"name": "attack",
-					"subject": "target",
-					"amount": 5,
-					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"subject": "an_enemy",
+					"amount": 5
 				}
 			]
 		}
@@ -6149,11 +5688,7 @@
 					"amount": 6,
 					"subject": "target",
 					"is_cost": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					],
+					"filter_state_subject": ["group_enemies"],
 					"tags": [
 						"piercing",
 						"arrow"
@@ -6271,11 +5806,7 @@
 					"name": "remove_threat",
 					"amount": 3,
 					"subject": "target",
-					"filter_state_subject": [
-						{
-							"filter_group": "group_schemes"
-						}
-					]
+					"filter_state_subject": ["group_schemes"]
 				}
 			]
 		}
@@ -6316,22 +5847,12 @@
 				"Minion": [
 					{
 						"name": "reveal_encounters",
-						"subject": "tutor",
+						"subject": "tutor_and_choose",
 						"src_container": [
 							"deck_villain",
 							"discard_villain"
 						],
-						"subject_count": "all",
-						"selection_count": 1,
-						"selection_type": "equal",
-						"needs_selection": true,
-						"filter_state_tutor": [
-							{
-								"filter_properties2": {
-									"type_code": "minion"
-								}
-							}
-						]
+						"filter_state_tutor": ["minion"]
 					},
 					{
 						"name": "shuffle_container",
@@ -6385,13 +5906,7 @@
 	"Zola's Experiments": {
 		"card_moved_to_board": {
 			"trigger": "another",
-			"filter_state_trigger": [
-				{
-					"filter_properties": {
-						"type_code": "minion"
-					}
-				}
-			],
+			"filter_state_trigger": ["minion"],
 			"board": [
 				{
 					"name": "host_card",

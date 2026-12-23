@@ -75,13 +75,7 @@
 				{
 					"name": "deal_damage",
 					"amount": 1,
-					"subject": "target",
-					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"subject": "an_enemy"
 				}
 			]
 		}
@@ -275,13 +269,7 @@
 				{
 					"name": "thwart",
 					"amount": 4,
-					"subject": "target",
-					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_schemes"
-						}
-					]
+					"subject": "a_scheme"
 				},
 				{
 					"name": "mod_tokens",
@@ -305,35 +293,17 @@
 				{
 					"name": "attack",
 					"amount": 1,
-					"subject": "target",
-					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"subject": "an_enemy"
 				},
 				{
 					"name": "attack",
 					"amount": 2,
-					"subject": "target",
-					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"subject": "an_enemy"
 				},
 				{
 					"name": "attack",
 					"amount": 3,
-					"subject": "target",
-					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"subject": "an_enemy"
 				}
 			]
 		}
@@ -347,14 +317,7 @@
 					"subject_count": "all",
 					"needs_selection": true,
 					"selection_count": 1,
-					"filter_state_seek": [
-						{
-							"filter_properties": {
-								"type_code": "upgrade"
-							},
-							"filter_group": "group_upgrade_support_current_hero_target"
-						}
-					]
+					"filter_state_seek": ["upgrade", "group_upgrade_support_current_hero_target"]
 				},
 				{
 					"name": "add_threat",
@@ -371,14 +334,7 @@
 					"subject_count": "all",
 					"needs_selection": true,
 					"selection_count": 1,
-					"filter_state_seek": [
-						{
-							"filter_properties": {
-								"type_code": "upgrade"
-							},
-							"filter_group": "group_upgrade_support_my_hero"
-						}
-					]
+					"filter_state_seek": ["upgrade", "group_upgrade_support_my_hero"]
 				},
 				{
 					"name": "deal_damage",
@@ -481,13 +437,7 @@
 					"subject": "interrupted_event"
 				}
 			],
-			"filter_state_trigger": [
-				{
-					"filter_properties": {
-						"type_code": "treachery"
-					}
-				}
-			]
+			"filter_state_trigger": ["treachery"]
 		}
 	},
 	"Interrogation Room": {
@@ -514,11 +464,7 @@
 					"name": "remove_threat",
 					"amount": 1,
 					"subject": "target",
-					"filter_state_subject": [
-						{
-							"filter_group": "group_schemes"
-						}
-					]
+					"filter_state_subject": ["group_schemes"]
 				}
 			]
 		}
@@ -533,11 +479,7 @@
 					"per_boardseek": {
 						"subject": "boardseek",
 						"subject_count": "all",
-						"filter_state_seek": [
-							{
-								"filter_group": "group_identities"
-							}
-						]
+						"filter_state_seek": ["group_identities"]
 					}
 				}
 			]
@@ -582,13 +524,7 @@
 					{
 						"name": "remove_threat",
 						"amount": 2,
-						"subject": "target",
-						"needs_subject": true,
-						"filter_state_subject": [
-							{
-								"filter_group": "group_schemes"
-							}
-						]
+						"subject": "a_scheme"
 					}
 				],
 				"draw 3": [
@@ -600,14 +536,8 @@
 				"deal 4 damage": [
 					{
 						"name": "deal_damage",
-						"subject": "target",
-						"amount": 4,
-						"needs_subject": true,
-						"filter_state_subject": [
-							{
-								"filter_group": "group_enemies"
-							}
-						]
+						"subject": "an_enemy",
+						"amount": 4
 					}
 				]
 			}
@@ -625,13 +555,7 @@
 	"Quake - Daisy Johnson": {
 		"enemy_scheme_happened": {
 			"display_section": "response",
-			"filter_state_trigger": [
-				{
-					"filter_properties": {
-						"type_code": "minion"
-					}
-				}
-			],
+			"filter_state_trigger": ["minion"],
 			"is_optional_board": true,
 			"board": [
 				{
@@ -674,14 +598,7 @@
 			]
 		},
 		"response_card_defeated": {
-			"filter_state_trigger": [
-				{
-					"filter_same_controller": true,
-					"filter_properties": {
-						"type_code": "ally"
-					}
-				}
-			],
+			"filter_state_trigger": ["filter_same_controller", "ally"],
 			"is_optional_board": true,
 			"board": [
 				{
@@ -797,11 +714,7 @@
 					"name": "attack",
 					"amount": 4,
 					"subject": "target",
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"filter_state_subject": ["group_enemies"]
 				}
 			]
 		},
@@ -813,13 +726,7 @@
 				{
 					"name": "remove_threat",
 					"amount": 2,
-					"subject": "target",
-					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_schemes"
-						}
-					]
+					"subject": "a_scheme"
 				}
 			]
 		}
@@ -853,13 +760,7 @@
 				{
 					"name": "remove_threat",
 					"amount": 1,
-					"subject": "target",
-					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_schemes"
-						}
-					]
+					"subject": "a_scheme"
 				}
 			]
 		}
@@ -1013,13 +914,7 @@
 	},
 	"Widow's Bite": {
 		"response_card_moved_to_board": {
-			"filter_state_trigger": [
-				{
-					"filter_properties": {
-						"type_code": "minion"
-					}
-				}
-			],
+			"filter_state_trigger": ["minion"],
 			"is_optional_board": true,
 			"board": [
 				{

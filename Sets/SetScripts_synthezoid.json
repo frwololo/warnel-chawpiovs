@@ -537,11 +537,7 @@
 			"display_section": "paragraph_1",
 			"event_filters": {
 				"subject": "self",
-				"filter_state_actual_source": [
-					{
-						"filter_group": "group_allies_and_heroes"
-					}
-				]
+				"filter_state_actual_source": ["group_allies_and_heroes"]
 			},
 			"board": [
 				{
@@ -662,13 +658,7 @@
 			"__name__": "__first_minion"
 		},
 		"card_moved_to_pile": {
-			"filter_state_trigger": [
-				{
-					"filter_properties": {
-						"type_code": "minion"
-					}
-				}
-			],
+			"filter_state_trigger": ["minion"],
 			"filter_destination": "encounters_reveal",
 			"board": [
 				{
@@ -2228,13 +2218,7 @@
 			"__name__": "__first_minion"
 		},
 		"card_moved_to_pile": {
-			"filter_state_trigger": [
-				{
-					"filter_properties": {
-						"type_code": "minion"
-					}
-				}
-			],
+			"filter_state_trigger": ["minion"],
 			"filter_destination": "encounters_reveal",
 			"board": [
 				{

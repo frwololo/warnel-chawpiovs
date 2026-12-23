@@ -20,11 +20,7 @@
 				{
 					"name": "thwart",
 					"subject": "target",
-					"filter_state_subject": [
-						{
-							"filter_group": "group_schemes"
-						}
-					],
+					"filter_state_subject": ["group_schemes"],
 					"amount": {
 						"func_name": "count_boost_icons",
 						"func_params": {
@@ -176,13 +172,7 @@
 					"selection_what_to_count": {
 						"func_name": "check_validity",
 						"func_params": {
-							"filter_state_trigger": [
-								{
-									"filter_properties": {
-										"type_code": "event"
-									}
-								}
-							]
+							"filter_state_trigger": ["event"]
 						}
 					}
 				},
@@ -255,14 +245,7 @@
 		},
 		"interrupt_play_card": {
 			"trigger": "another",
-			"filter_state_trigger": [
-				{
-					"filter_properties": {
-						"type_code": "event"
-					},
-					"filter_same_controller": true
-				}
-			],
+			"filter_state_trigger": ["event", "filter_same_controller"],
 			"board": [
 				{
 					"name": "prevent",
@@ -287,11 +270,7 @@
 					"token_name": "stunned",
 					"modification": 1,
 					"subject": "target",
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"filter_state_subject": ["group_enemies"]
 				},
 				{
 					"name": "deal_damage",
@@ -435,11 +414,7 @@
 					"name": "remove_threat",
 					"amount": 4,
 					"subject": "target",
-					"filter_state_subject": [
-						{
-							"filter_group": "group_schemes"
-						}
-					]
+					"filter_state_subject": ["group_schemes"]
 				},
 				{
 					"name": "move_card_to_container",
@@ -465,11 +440,7 @@
 		"interrupt_attack_started": {
 			"trigger": "self",
 			"event_filters": {
-				"filter_state_event_target": [
-					{
-						"filter_group": "group_enemies"
-					}
-				]
+				"filter_state_event_target": ["group_enemies"]
 			},
 			"is_optional_board": true,
 			"board": [
@@ -502,13 +473,7 @@
 					"filter_task": "get_property",
 					"filter_property_name": "cost",
 					"alteration": -1,
-					"filter_state_trigger": [
-						{
-							"filter_properties": {
-								"type_code": "upgrade"
-							}
-						}
-					]
+					"filter_state_trigger": ["upgrade"]
 				}
 			]
 		}
@@ -628,16 +593,7 @@
 			"all": [
 				{
 					"name": "move_to_player_zone",
-					"subject": "boardseek",
-					"subject_count": "all",
-					"selection_count": 1,
-					"selection_type": "equal",
-					"needs_selection": true,
-					"filter_state_seek": [
-						{
-							"filter_group": "group_identities"
-						}
-					]
+					"subject": "a_player"
 				}
 			]
 		},
@@ -647,33 +603,21 @@
 					"filter_task": "get_property",
 					"filter_property_name": "attack",
 					"filter_same_controller": true,
-					"filter_state_trigger": [
-						{
-							"filter_group": "group_identities"
-						}
-					],
+					"filter_state_trigger": ["group_identities"],
 					"alteration": 1
 				},
 				{
 					"filter_task": "get_property",
 					"filter_property_name": "thwart",
 					"filter_same_controller": true,
-					"filter_state_trigger": [
-						{
-							"filter_group": "group_identities"
-						}
-					],
+					"filter_state_trigger": ["group_identities"],
 					"alteration": 1
 				},
 				{
 					"filter_task": "get_property",
 					"filter_property_name": "defense",
 					"filter_same_controller": true,
-					"filter_state_trigger": [
-						{
-							"filter_group": "group_identities"
-						}
-					],
+					"filter_state_trigger": ["group_identities"],
 					"alteration": 1
 				}
 			]
@@ -771,11 +715,7 @@
 					"amount": 2,
 					"subject": "target",
 					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_friendly"
-						}
-					]
+					"filter_state_subject": ["group_friendly"]
 				}
 			]
 		}
@@ -798,14 +738,8 @@
 				},
 				{
 					"name": "attack",
-					"subject": "target",
-					"amount": 2,
-					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"subject": "an_enemy",
+					"amount": 2
 				}
 			]
 		}
@@ -926,27 +860,13 @@
 					"filter_task": "get_property",
 					"filter_property_name": "cost",
 					"alteration": 3,
-					"filter_state_trigger": [
-						{
-							"filter_properties": {
-								"type_code": "event"
-							},
-							"filter_same_controller": true
-						}
-					]
+					"filter_state_trigger": ["event", "filter_same_controller"]
 				}
 			]
 		},
 		"card_played": {
 			"trigger": "another",
-			"filter_state_trigger": [
-				{
-					"filter_properties": {
-						"type_code": "event"
-					},
-					"filter_same_controller": true
-				}
-			],
+			"filter_state_trigger": ["event", "filter_same_controller"],
 			"board": [
 				{
 					"name": "move_card_to_container",
@@ -972,13 +892,7 @@
 					"name": "cancel_current_encounter"
 				}
 			],
-			"filter_state_trigger": [
-				{
-					"filter_properties": {
-						"type_code": "treachery"
-					}
-				}
-			]
+			"filter_state_trigger": ["treachery"]
 		}
 	},
 	"Sanctum Sanctorum": {
@@ -1028,11 +942,7 @@
 					"modification": 1,
 					"subject": "boardseek",
 					"subject_count": "all",
-					"filter_state_seek": [
-						{
-							"filter_group": "group_characters"
-						}
-					],
+					"filter_state_seek": ["group_characters"],
 					"needs_selection": true,
 					"selection_count": 3,
 					"selection_type": "max"
@@ -1715,13 +1625,7 @@
 			"event_name": "receive_damage",
 			"event_filters": {
 				"amount": ">0",
-				"filter_state_event_target": [
-					{
-						"filter_properties": {
-							"type_code": "hero"
-						}
-					}
-				]
+				"filter_state_event_target": ["hero"]
 			},
 			"is_optional_hand": true,
 			"hand": [

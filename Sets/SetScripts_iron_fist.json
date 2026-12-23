@@ -133,14 +133,7 @@
 		"attack_happened": {
 			"trigger": "another",
 			"event_filters": {
-				"filter_state_attacker": [
-					{
-						"filter_properties2": {
-							"trait_martial_artist": 1,
-							"comparison": "ge"
-						}
-					}
-				]
+				"filter_state_attacker": ["trait_martial_artist"]
 			},
 			"board": [
 				{
@@ -162,11 +155,7 @@
 					"set_to_mod": true,
 					"subject": "boardseek",
 					"subject_count": "all",
-					"filter_state_seek": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"filter_state_seek": ["group_enemies"]
 				}
 			],
 			"_comments": "the marks only last for the phase"
@@ -495,11 +484,7 @@
 				{
 					"name": "enemy_attacks_you",
 					"subject": "target",
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"filter_state_subject": ["group_enemies"]
 				}
 			],
 			"_comments": "as Toe to Toe (mut_gen)"
@@ -648,13 +633,7 @@
 				{
 					"name": "thwart",
 					"amount": 1,
-					"subject": "target",
-					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_schemes"
-						}
-					]
+					"subject": "a_scheme"
 				}
 			]
 		}
@@ -672,35 +651,17 @@
 				{
 					"name": "attack",
 					"amount": 1,
-					"subject": "target",
-					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"subject": "an_enemy"
 				},
 				{
 					"name": "attack",
 					"amount": 1,
-					"subject": "target",
-					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"subject": "an_enemy"
 				},
 				{
 					"name": "attack",
 					"amount": 1,
-					"subject": "target",
-					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"subject": "an_enemy"
 				}
 			]
 		}
@@ -810,13 +771,7 @@
 	"Iron Fist - Lin Lie": {
 		"attack_happened": {
 			"event_filters": {
-				"filter_state_attacker": [
-					{
-						"filter_properties": {
-							"type_code": "hero"
-						}
-					}
-				]
+				"filter_state_attacker": ["hero"]
 			},
 			"board": [
 				{
@@ -838,11 +793,7 @@
 					"set_to_mod": true,
 					"subject": "boardseek",
 					"subject_count": "all",
-					"filter_state_seek": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"filter_state_seek": ["group_enemies"]
 				}
 			],
 			"_comments": "the marks only last for the phase"
@@ -1131,24 +1082,12 @@
 				{
 					"name": "attack",
 					"amount": 1,
-					"subject": "target",
-					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"subject": "an_enemy"
 				},
 				{
 					"name": "attack",
 					"amount": 1,
-					"subject": "target",
-					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"subject": "an_enemy"
 				}
 			]
 		}
@@ -1238,24 +1177,9 @@
 					"attack"
 				],
 				"excess_damage": 0,
-				"filter_state_actual_source": [
-					{
-						"filter_properties": {
-							"type_code": "ally"
-						},
-						"filter_properties2": {
-							"trait_martial_artist": 1,
-							"comparison": "ge"
-						},
-						"filter_same_controller": true
-					}
-				]
+				"filter_state_actual_source": ["ally", "trait_martial_artist", "filter_same_controller"]
 			},
-			"filter_state_trigger": [
-				{
-					"filter_group": "group_enemies"
-				}
-			],
+			"filter_state_trigger": ["group_enemies"],
 			"board": [
 				{
 					"name": "mod_tokens",
@@ -1271,18 +1195,7 @@
 			"filter_state_trigger": "side_scheme",
 			"event_filters": {
 				"excess": 0,
-				"filter_state_actual_source": [
-					{
-						"filter_properties": {
-							"type_code": "ally"
-						},
-						"filter_properties2": {
-							"trait_martial_artist": 1,
-							"comparison": "ge"
-						},
-						"filter_same_controller": true
-					}
-				]
+				"filter_state_actual_source": ["ally", "trait_martial_artist", "filter_same_controller"]
 			},
 			"board": [
 				{
@@ -1421,16 +1334,7 @@
 							"subject": "boardseek",
 							"subject_count": "all",
 							"max": 4,
-							"filter_state_seek": [
-								{
-									"filter_group": "group_friendly",
-									"filter_same_controller": true,
-									"filter_properties": {
-										"trait_defender": 1,
-										"comparison": "ge"
-									}
-								}
-							]
+							"filter_state_seek": ["group_friendly", "filter_same_controller", "trait_defender"]
 						}
 					}
 				}
@@ -1675,13 +1579,7 @@
 					{
 						"name": "thwart",
 						"amount": 2,
-						"subject": "target",
-						"needs_subject": true,
-						"filter_state_subject": [
-							{
-								"filter_group": "group_schemes"
-							}
-						]
+						"subject": "a_scheme"
 					}
 				],
 				"Remove 2 threat twice (2 chi counters)": [
@@ -1703,24 +1601,12 @@
 					{
 						"name": "thwart",
 						"amount": 2,
-						"subject": "target",
-						"needs_subject": true,
-						"filter_state_subject": [
-							{
-								"filter_group": "group_schemes"
-							}
-						]
+						"subject": "a_scheme"
 					},
 					{
 						"name": "thwart",
 						"amount": 2,
-						"subject": "target",
-						"needs_subject": true,
-						"filter_state_subject": [
-							{
-								"filter_group": "group_schemes"
-							}
-						]
+						"subject": "a_scheme"
 					}
 				]
 			}

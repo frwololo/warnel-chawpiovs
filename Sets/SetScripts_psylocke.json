@@ -26,11 +26,7 @@
 									"subject": "boardseek",
 									"subject_params": {
 										"subject_count": "all",
-										"filter_state_seek": [
-											{
-												"filter_group": "group_friendly"
-											}
-										],
+										"filter_state_seek": ["group_friendly"],
 										"needs_selection": true,
 										"selection_count": 1,
 										"selection_optional": false
@@ -103,11 +99,7 @@
 					{
 						"name": "exhaust_card",
 						"is_cost": true,
-						"subject": "boardseek",
-						"subject_count": "all",
-						"needs_selection": true,
-						"selection_count": 1,
-						"selection_type": "equal",
+						"subject": "boardseek_and_choose",
 						"filter_state_seek": [
 							{
 								"filter_same_controller": true,
@@ -123,20 +115,16 @@
 					},
 					{
 						"name": "shuffle_card_into_container",
-						"subject": "tutor",
+						"subject": "tutor_and_choose",
 						"src_container": "discard",
 						"dest_container": "deck",
-						"subject_count": "all",
 						"filter_state_tutor": [
 							{
 								"filter_properties": {
 									"trait_psionic": 1
 								}
 							}
-						],
-						"needs_selection": true,
-						"selection_count": 1,
-						"selection_type": "equal"
+						]
 					}
 				]
 			}
@@ -157,18 +145,7 @@
 					"name": "exhaust_card",
 					"subject": "boardseek",
 					"subject_count": "all",
-					"filter_state_seek": [
-						{
-							"filter_same_controller": true,
-							"filter_properties": {
-								"type_code": "upgrade"
-							},
-							"filter_properties2": {
-								"trait_psi-energy": 1,
-								"comparison": "ge"
-							}
-						}
-					]
+					"filter_state_seek": ["filter_same_controller", "upgrade", "trait_psi-energy"]
 				},
 				{
 					"name": "flip_doublesided_card",
@@ -227,9 +204,8 @@
 				},
 				{
 					"name": "discard",
-					"subject": "tutor",
+					"subject": "tutor_and_choose",
 					"src_container": "hand",
-					"subject_count": "all",
 					"filter_state_tutor": [
 						{
 							"filter_properties": {
@@ -237,9 +213,6 @@
 							}
 						}
 					],
-					"needs_selection": true,
-					"selection_type": "equal",
-					"selection_count": 1,
 					"is_cost": true
 				},
 				{
@@ -403,13 +376,7 @@
 					"name": "mod_tokens",
 					"token_name": "confused",
 					"modification": 1,
-					"subject": "target",
-					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"subject": "an_enemy"
 				},
 				{
 					"name": "attack",
@@ -518,11 +485,7 @@
 	},
 	"Float Like a Butterfly": {
 		"interrupt_attack_started": {
-			"filter_state_trigger": [
-				{
-					"filter_same_controller": true
-				}
-			],
+			"filter_state_trigger": ["filter_same_controller"],
 			"event_filters": {
 				"filter_state_event_target": [
 					{
@@ -664,16 +627,7 @@
 				{
 					"name": "draw_cards",
 					"amount": 2,
-					"subject": "boardseek",
-					"subject_count": "all",
-					"selection_count": 1,
-					"selection_type": "equal",
-					"needs_selection": true,
-					"filter_state_seek": [
-						{
-							"filter_group": "group_identities"
-						}
-					]
+					"subject": "a_player"
 				},
 				{
 					"name": "deal_encounter",
@@ -693,13 +647,7 @@
 						"func_params": {
 							"subject": "boardseek",
 							"subject_count": "all",
-							"filter_state_seek": [
-								{
-									"filter_properties": {
-										"type_code": "upgrade"
-									}
-								}
-							]
+							"filter_state_seek": ["upgrade"]
 						}
 					}
 				}
@@ -823,14 +771,7 @@
 	"Pete Wisdom": {
 		"encounter_complete": {
 			"display_section": "response",
-			"filter_state_trigger": [
-				{
-					"filter_same_controller": true,
-					"filter_properties": {
-						"type_code": "treachery"
-					}
-				}
-			],
+			"filter_state_trigger": ["filter_same_controller", "treachery"],
 			"is_optional_board": true,
 			"board": [
 				{
@@ -1007,11 +948,7 @@
 		"interrupt_attack_started": {
 			"event_filters": {
 				"attacker": "my_identity",
-				"filter_state_event_target": [
-					{
-						"filter_group": "group_enemies"
-					}
-				]
+				"filter_state_event_target": ["group_enemies"]
 			},
 			"board": {
 				"_rules": {
@@ -1042,11 +979,7 @@
 	},
 	"Psionic Redirect": {
 		"interrupt_receive_damage": {
-			"filter_state_trigger": [
-				{
-					"filter_group": "group_enemies"
-				}
-			],
+			"filter_state_trigger": ["group_enemies"],
 			"event_filters": {
 				"target": "my_hero",
 				"amount": ">0",
@@ -1153,11 +1086,7 @@
 			"board": [
 				{
 					"name": "flip_doublesided_card",
-					"subject": "boardseek",
-					"subject_count": "all",
-					"needs_selection": true,
-					"selection_count": 1,
-					"selection_type": "equal",
+					"subject": "boardseek_and_choose",
 					"selection_optional": true,
 					"filter_state_seek": [
 						{
@@ -1184,11 +1113,7 @@
 			"board": [
 				{
 					"name": "flip_doublesided_card",
-					"subject": "boardseek",
-					"subject_count": "all",
-					"needs_selection": true,
-					"selection_count": 1,
-					"selection_type": "equal",
+					"subject": "boardseek_and_choose",
 					"selection_optional": true,
 					"filter_state_seek": [
 						{
@@ -1215,11 +1140,7 @@
 			"board": [
 				{
 					"name": "flip_doublesided_card",
-					"subject": "boardseek",
-					"subject_count": "all",
-					"needs_selection": true,
-					"selection_count": 1,
-					"selection_type": "equal",
+					"subject": "boardseek_and_choose",
 					"selection_optional": true,
 					"filter_state_seek": [
 						{
@@ -1254,8 +1175,7 @@
 					"name": "move_card_to_container",
 					"dest_container": "hand",
 					"src_container": "discard",
-					"subject": "tutor",
-					"subject_count": "all",
+					"subject": "tutor_and_choose",
 					"filter_state_tutor": [
 						{
 							"filter_properties": {
@@ -1265,10 +1185,7 @@
 								"type_code": "event"
 							}
 						}
-					],
-					"needs_selection": true,
-					"selection_count": 1,
-					"selection_type": "equal"
+					]
 				},
 				{
 					"name": "ready_card",
@@ -1387,11 +1304,7 @@
 	},
 	"Telepathic Suggestion": {
 		"interrupt_reveal_encounter": {
-			"filter_state_trigger": [
-				{
-					"filter_same_controller": true
-				}
-			],
+			"filter_state_trigger": ["filter_same_controller"],
 			"is_optional_hand": true,
 			"hand": [
 				{
@@ -1559,20 +1472,16 @@
 				},
 				{
 					"name": "move_card_to_container",
-					"subject": "tutor",
+					"subject": "tutor_and_choose",
 					"src_container": "deck",
 					"dest_container": "hand",
-					"subject_count": "all",
 					"filter_state_tutor": [
 						{
 							"filter_properties": {
 								"trait_skill": 1
 							}
 						}
-					],
-					"needs_selection": true,
-					"selection_count": 1,
-					"selection_type": "equal"
+					]
 				},
 				{
 					"name": "shuffle_container",
@@ -1681,18 +1590,7 @@
 					"name": "ready_card",
 					"subject": "boardseek",
 					"subject_count": "all",
-					"filter_state_seek": [
-						{
-							"filter_same_controller": true,
-							"filter_properties": {
-								"type_code": "upgrade"
-							},
-							"filter_properties2": {
-								"trait_weapon": 1,
-								"comparison": "ge"
-							}
-						}
-					]
+					"filter_state_seek": ["filter_same_controller", "upgrade", "trait_weapon"]
 				}
 			]
 		}
@@ -1705,13 +1603,7 @@
 					"subject": "tutor",
 					"subject_count": "all",
 					"src_container": "victory_display",
-					"filter_state_tutor": [
-						{
-							"filter_properties": {
-								"type_code": "side_scheme"
-							}
-						}
-					]
+					"filter_state_tutor": ["side_scheme"]
 				}
 			},
 			"board": [
@@ -1729,21 +1621,9 @@
 				},
 				{
 					"name": "nop",
-					"subject": "boardseek",
-					"subject_count": "all",
-					"selection_count": 1,
-					"selection_type": "equal",
-					"needs_selection": true,
+					"subject": "boardseek_and_choose",
 					"is_cost": true,
-					"filter_state_seek": [
-						{
-							"filter_group": "group_identities",
-							"filter_properties": {
-								"trait_mutant": 1,
-								"comparison": "ge"
-							}
-						}
-					]
+					"filter_state_seek": ["group_identities", "trait_mutant"]
 				},
 				{
 					"name": "move_card_to_container",
@@ -1756,13 +1636,7 @@
 							"subject": "tutor",
 							"subject_count": "all",
 							"src_container": "victory_display",
-							"filter_state_tutor": [
-								{
-									"filter_properties": {
-										"type_code": "side_scheme"
-									}
-								}
-							]
+							"filter_state_tutor": ["side_scheme"]
 						}
 					},
 					"selection_count": 1,

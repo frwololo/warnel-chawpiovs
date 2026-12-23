@@ -611,19 +611,13 @@
 							"board": [
 								{
 									"name": "thwart",
-									"subject": "target",
-									"needs_subject": true,
+									"subject": "a_scheme",
 									"is_cost": true,
 									"tags": [
 										"thwart",
 										"basic power",
 										"bypass_patrol",
 										"bypass_crisis"
-									],
-									"filter_state_subject": [
-										{
-											"filter_group": "group_schemes"
-										}
 									]
 								}
 							]
@@ -1293,11 +1287,7 @@
 					"name": "deal_encounter",
 					"subject": "boardseek",
 					"subject_count": "all",
-					"filter_state_seek": [
-						{
-							"filter_group": "group_identities"
-						}
-					],
+					"filter_state_seek": ["group_identities"],
 					"_comments": "Deal each player 1 facedown encounter card"
 				},
 				{
@@ -1716,13 +1706,9 @@
 					},
 					{
 						"name": "force_play_card",
-						"subject": "tutor",
-						"subject_count": "all",
+						"subject": "tutor_and_choose",
 						"src_container": "hand",
 						"is_cost": true,
-						"needs_selection": true,
-						"selection_count": 1,
-						"selection_type": "equal",
 						"filter_state_tutor": [
 							{
 								"filter_properties": {
@@ -1818,13 +1804,9 @@
 					},
 					{
 						"name": "force_play_card",
-						"subject": "tutor",
-						"subject_count": "all",
+						"subject": "tutor_and_choose",
 						"src_container": "hand",
 						"is_cost": true,
-						"needs_selection": true,
-						"selection_count": 1,
-						"selection_type": "equal",
 						"filter_state_tutor": [
 							{
 								"filter_properties": {
@@ -1920,13 +1902,9 @@
 					},
 					{
 						"name": "force_play_card",
-						"subject": "tutor",
-						"subject_count": "all",
+						"subject": "tutor_and_choose",
 						"src_container": "hand",
 						"is_cost": true,
-						"needs_selection": true,
-						"selection_count": 1,
-						"selection_type": "equal",
 						"filter_state_tutor": [
 							{
 								"filter_properties": {
@@ -2008,14 +1986,7 @@
 						"name": "heal",
 						"amount": 3,
 						"subject": "boardseek",
-						"filter_state_seek": [
-							{
-								"filter_properties": {
-									"shortname": "Jessica Jones"
-								},
-								"filter_group": "group_friendly"
-							}
-						]
+						"filter_state_seek": ["Jessica Jones", "group_friendly"]
 					}
 				],
 				"Heal 2 from Jessica Jones, 1 from Luke Cage": [
@@ -2035,14 +2006,7 @@
 								"func_params": {
 									"token_name": "damage",
 									"subject": "boardseek",
-									"filter_state_seek": [
-										{
-											"filter_properties": {
-												"shortname": "Jessica Jones"
-											},
-											"filter_group": "group_friendly"
-										}
-									]
+									"filter_state_seek": ["Jessica Jones", "group_friendly"]
 								}
 							},
 							{
@@ -2050,14 +2014,7 @@
 								"func_params": {
 									"token_name": "damage",
 									"subject": "boardseek",
-									"filter_state_seek": [
-										{
-											"filter_properties": {
-												"shortname": "Luke Cage"
-											},
-											"filter_group": "group_friendly"
-										}
-									]
+									"filter_state_seek": ["Luke Cage", "group_friendly"]
 								}
 							}
 						]
@@ -2071,27 +2028,13 @@
 						"name": "heal",
 						"amount": 2,
 						"subject": "boardseek",
-						"filter_state_seek": [
-							{
-								"filter_properties": {
-									"shortname": "Jessica Jones"
-								},
-								"filter_group": "group_friendly"
-							}
-						]
+						"filter_state_seek": ["Jessica Jones", "group_friendly"]
 					},
 					{
 						"name": "heal",
 						"amount": 1,
 						"subject": "boardseek",
-						"filter_state_seek": [
-							{
-								"filter_properties": {
-									"shortname": "Luke Cage"
-								},
-								"filter_group": "group_friendly"
-							}
-						]
+						"filter_state_seek": ["Luke Cage", "group_friendly"]
 					}
 				],
 				"Heal 1 from Jessica Jones, 2 from Luke Cage": [
@@ -2111,14 +2054,7 @@
 								"func_params": {
 									"token_name": "damage",
 									"subject": "boardseek",
-									"filter_state_seek": [
-										{
-											"filter_properties": {
-												"shortname": "Jessica Jones"
-											},
-											"filter_group": "group_friendly"
-										}
-									]
+									"filter_state_seek": ["Jessica Jones", "group_friendly"]
 								}
 							},
 							{
@@ -2126,14 +2062,7 @@
 								"func_params": {
 									"token_name": "damage",
 									"subject": "boardseek",
-									"filter_state_seek": [
-										{
-											"filter_properties": {
-												"shortname": "Luke Cage"
-											},
-											"filter_group": "group_friendly"
-										}
-									]
+									"filter_state_seek": ["Luke Cage", "group_friendly"]
 								}
 							}
 						]
@@ -2147,27 +2076,13 @@
 						"name": "heal",
 						"amount": 1,
 						"subject": "boardseek",
-						"filter_state_seek": [
-							{
-								"filter_properties": {
-									"shortname": "Jessica Jones"
-								},
-								"filter_group": "group_friendly"
-							}
-						]
+						"filter_state_seek": ["Jessica Jones", "group_friendly"]
 					},
 					{
 						"name": "heal",
 						"amount": 2,
 						"subject": "boardseek",
-						"filter_state_seek": [
-							{
-								"filter_properties": {
-									"shortname": "Luke Cage"
-								},
-								"filter_group": "group_friendly"
-							}
-						]
+						"filter_state_seek": ["Luke Cage", "group_friendly"]
 					}
 				],
 				"Heal 3 from Luke Cage": [
@@ -2191,14 +2106,7 @@
 						"name": "heal",
 						"amount": 3,
 						"subject": "boardseek",
-						"filter_state_seek": [
-							{
-								"filter_properties": {
-									"shortname": "Luke Cage"
-								},
-								"filter_group": "group_friendly"
-							}
-						]
+						"filter_state_seek": ["Luke Cage", "group_friendly"]
 					}
 				]
 			}

@@ -138,11 +138,7 @@
 					"filter_task": "get_property",
 					"filter_property_name": "attack",
 					"alteration": -1,
-					"filter_state_trigger": [
-						{
-							"filter_group": "group_characters"
-						}
-					]
+					"filter_state_trigger": ["group_characters"]
 				}
 			]
 		},
@@ -153,16 +149,7 @@
 					"end_condition": "round_ended",
 					"subject": "target",
 					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_properties": {
-								"type_code": "minion"
-							},
-							"filter_properties2": {
-								"trait_elite": 0
-							}
-						}
-					],
+					"filter_state_subject": ["minion", "!trait_elite"],
 					"script": {
 						"alterants": {
 							"all": [
@@ -262,11 +249,7 @@
 					"filter_task": "get_property",
 					"filter_property_name": "stalwart",
 					"alteration": 1,
-					"filter_state_trigger": [
-						{
-							"filter_group": "group_characters"
-						}
-					]
+					"filter_state_trigger": ["group_characters"]
 				}
 			]
 		},
@@ -294,13 +277,7 @@
 	},
 	"Effective Leadership": {
 		"interrupt_card_moved_to_board": {
-			"filter_state_trigger": [
-				{
-					"filter_properties": {
-						"type_code": "ally"
-					}
-				}
-			],
+			"filter_state_trigger": ["ally"],
 			"condition_all": {
 				"func_name": "paid_with_includes",
 				"func_params": {
@@ -347,11 +324,7 @@
 					"filter_task": "get_property",
 					"filter_property_name": "health",
 					"filter_same_controller": true,
-					"filter_state_trigger": [
-						{
-							"filter_group": "group_identities"
-						}
-					],
+					"filter_state_trigger": ["group_identities"],
 					"alteration": 3
 				}
 			]
@@ -564,11 +537,7 @@
 					"filter_task": "get_property",
 					"filter_property_name": "retaliate",
 					"alteration": 1,
-					"filter_state_trigger": [
-						{
-							"filter_group": "group_characters"
-						}
-					]
+					"filter_state_trigger": ["group_characters"]
 				}
 			]
 		},
@@ -1281,11 +1250,7 @@
 					"filter_task": "get_property",
 					"filter_property_name": "attack",
 					"alteration": 1,
-					"filter_state_trigger": [
-						{
-							"filter_group": "group_characters"
-						}
-					]
+					"filter_state_trigger": ["group_characters"]
 				}
 			]
 		},
@@ -1371,11 +1336,7 @@
 							"and_or": "and",
 							"subject": "boardseek",
 							"subject_count": "all",
-							"filter_state_seek": [
-								{
-									"filter_group": "group_friendly_my_hero"
-								}
-							],
+							"filter_state_seek": ["group_friendly_my_hero"],
 							"multiplier": -1
 						}
 					}
@@ -1397,28 +1358,14 @@
 							"and_or": "and",
 							"subject": "boardseek",
 							"subject_count": "all",
-							"filter_state_seek": [
-								{
-									"filter_group": "group_allies_my_hero"
-								}
-							]
+							"filter_state_seek": ["group_allies_my_hero"]
 						}
 					}
 				}
 			]
 		},
 		"response_card_moved_to_board": {
-			"filter_state_trigger": [
-				{
-					"filter_properties": {
-						"type_code": "ally"
-					},
-					"filter_properties2": {
-						"trait_x-men": 1,
-						"comparison": "ge"
-					}
-				}
-			],
+			"filter_state_trigger": ["ally", "trait_x-men"],
 			"is_optional_board": true,
 			"board": [
 				{
@@ -1429,16 +1376,7 @@
 				{
 					"name": "ready_card",
 					"subject": "target",
-					"filter_state_subject": [
-						{
-							"filter_group": "group_characters",
-							"filter_properties": {
-								"trait_x-men": 1,
-								"comparison": "ge"
-							},
-							"filter_is_exhausted": true
-						}
-					]
+					"filter_state_subject": ["group_characters", "trait_x-men", "filter_is_exhausted"]
 				}
 			]
 		}

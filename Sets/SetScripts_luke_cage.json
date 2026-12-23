@@ -876,14 +876,7 @@
 						"name": "heal",
 						"amount": 3,
 						"subject": "boardseek",
-						"filter_state_seek": [
-							{
-								"filter_properties": {
-									"shortname": "Jessica Jones"
-								},
-								"filter_group": "group_friendly"
-							}
-						]
+						"filter_state_seek": ["Jessica Jones", "group_friendly"]
 					}
 				],
 				"Heal 2 from Jessica Jones, 1 from Luke Cage": [
@@ -903,14 +896,7 @@
 								"func_params": {
 									"token_name": "damage",
 									"subject": "boardseek",
-									"filter_state_seek": [
-										{
-											"filter_properties": {
-												"shortname": "Jessica Jones"
-											},
-											"filter_group": "group_friendly"
-										}
-									]
+									"filter_state_seek": ["Jessica Jones", "group_friendly"]
 								}
 							},
 							{
@@ -918,14 +904,7 @@
 								"func_params": {
 									"token_name": "damage",
 									"subject": "boardseek",
-									"filter_state_seek": [
-										{
-											"filter_properties": {
-												"shortname": "Luke Cage"
-											},
-											"filter_group": "group_friendly"
-										}
-									]
+									"filter_state_seek": ["Luke Cage", "group_friendly"]
 								}
 							}
 						]
@@ -939,27 +918,13 @@
 						"name": "heal",
 						"amount": 2,
 						"subject": "boardseek",
-						"filter_state_seek": [
-							{
-								"filter_properties": {
-									"shortname": "Jessica Jones"
-								},
-								"filter_group": "group_friendly"
-							}
-						]
+						"filter_state_seek": ["Jessica Jones", "group_friendly"]
 					},
 					{
 						"name": "heal",
 						"amount": 1,
 						"subject": "boardseek",
-						"filter_state_seek": [
-							{
-								"filter_properties": {
-									"shortname": "Luke Cage"
-								},
-								"filter_group": "group_friendly"
-							}
-						]
+						"filter_state_seek": ["Luke Cage", "group_friendly"]
 					}
 				],
 				"Heal 1 from Jessica Jones, 2 from Luke Cage": [
@@ -979,14 +944,7 @@
 								"func_params": {
 									"token_name": "damage",
 									"subject": "boardseek",
-									"filter_state_seek": [
-										{
-											"filter_properties": {
-												"shortname": "Jessica Jones"
-											},
-											"filter_group": "group_friendly"
-										}
-									]
+									"filter_state_seek": ["Jessica Jones", "group_friendly"]
 								}
 							},
 							{
@@ -994,14 +952,7 @@
 								"func_params": {
 									"token_name": "damage",
 									"subject": "boardseek",
-									"filter_state_seek": [
-										{
-											"filter_properties": {
-												"shortname": "Luke Cage"
-											},
-											"filter_group": "group_friendly"
-										}
-									]
+									"filter_state_seek": ["Luke Cage", "group_friendly"]
 								}
 							}
 						]
@@ -1015,27 +966,13 @@
 						"name": "heal",
 						"amount": 1,
 						"subject": "boardseek",
-						"filter_state_seek": [
-							{
-								"filter_properties": {
-									"shortname": "Jessica Jones"
-								},
-								"filter_group": "group_friendly"
-							}
-						]
+						"filter_state_seek": ["Jessica Jones", "group_friendly"]
 					},
 					{
 						"name": "heal",
 						"amount": 2,
 						"subject": "boardseek",
-						"filter_state_seek": [
-							{
-								"filter_properties": {
-									"shortname": "Luke Cage"
-								},
-								"filter_group": "group_friendly"
-							}
-						]
+						"filter_state_seek": ["Luke Cage", "group_friendly"]
 					}
 				],
 				"Heal 3 from Luke Cage": [
@@ -1059,14 +996,7 @@
 						"name": "heal",
 						"amount": 3,
 						"subject": "boardseek",
-						"filter_state_seek": [
-							{
-								"filter_properties": {
-									"shortname": "Luke Cage"
-								},
-								"filter_group": "group_friendly"
-							}
-						]
+						"filter_state_seek": ["Luke Cage", "group_friendly"]
 					}
 				]
 			}

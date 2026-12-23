@@ -9,13 +9,7 @@
 					"subject": "target",
 					"modification": 1,
 					"token_name": "confused",
-					"filter_state_subject": [
-						{
-							"filter_properties": {
-								"type_code": "minion"
-							}
-						}
-					]
+					"filter_state_subject": ["minion"]
 				}
 			]
 		}
@@ -46,13 +40,7 @@
 										"discard_villain",
 										"set_aside"
 									],
-									"filter_state_tutor": [
-										{
-											"filter_properties": {
-												"shortname": "Dark Phoenix"
-											}
-										}
-									]
+									"filter_state_tutor": ["Dark Phoenix"]
 								},
 								{
 									"name": "move_card_to_container",
@@ -229,13 +217,7 @@
 						"discard_villain",
 						"set_aside"
 					],
-					"filter_state_tutor": [
-						{
-							"filter_properties": {
-								"shortname": "Consume the World"
-							}
-						}
-					]
+					"filter_state_tutor": ["Consume the World"]
 				}
 			]
 		}
@@ -248,11 +230,7 @@
 					"filter_task": "get_property",
 					"filter_property_name": "recover",
 					"filter_same_controller": true,
-					"filter_state_trigger": [
-						{
-							"filter_group": "group_identities"
-						}
-					],
+					"filter_state_trigger": ["group_identities"],
 					"alteration": 2
 				}
 			]
@@ -340,13 +318,7 @@
 		"interrupt_attack_started": {
 			"trigger": "self",
 			"event_filters": {
-				"filter_state_event_target": [
-					{
-						"filter_properties": {
-							"type_code": "minion"
-						}
-					}
-				]
+				"filter_state_event_target": ["minion"]
 			},
 			"is_optional_board": true,
 			"board": [
@@ -378,16 +350,7 @@
 					"name": "attach_to_card",
 					"subject": "target",
 					"is_cost": true,
-					"filter_state_subject": [
-						{
-							"filter_properties": {
-								"type_code": "minion"
-							},
-							"filter_properties2": {
-								"trait_elite": 0
-							}
-						}
-					]
+					"filter_state_subject": ["minion", "!trait_elite"]
 				}
 			]
 		},
@@ -422,16 +385,7 @@
 					"name": "attach_to_card",
 					"subject": "target",
 					"is_cost": true,
-					"filter_state_subject": [
-						{
-							"filter_properties": {
-								"type_code": "minion"
-							},
-							"filter_properties2": {
-								"trait_elite": 0
-							}
-						}
-					]
+					"filter_state_subject": ["minion", "!trait_elite"]
 				}
 			]
 		},
@@ -530,16 +484,7 @@
 					"selection_optional": true,
 					"selection_type": "min",
 					"selection_count": 1,
-					"filter_state_seek": [
-						{
-							"filter_group": "group_allies_my_hero",
-							"filter_properties": {
-								"trait_x-men": 1,
-								"comparison": "ge"
-							},
-							"filter_is_exhausted": false
-						}
-					]
+					"filter_state_seek": ["group_allies_my_hero", "trait_x-men", "!filter_is_exhausted"]
 				},
 				{
 					"name": "thwart",
@@ -556,11 +501,7 @@
 					"selection_type": "as_much_as_possible",
 					"selection_what_to_count": "remove_threat",
 					"needs_selection": true,
-					"filter_state_seek": [
-						{
-							"filter_group": "group_schemes"
-						}
-					]
+					"filter_state_seek": ["group_schemes"]
 				}
 			]
 		}
@@ -835,11 +776,7 @@
 									"amount": 4,
 									"subject": "boardseek",
 									"subject_count": "all",
-									"filter_state_seek": [
-										{
-											"filter_group": "group_enemies_my_hero"
-										}
-									]
+									"filter_state_seek": ["group_enemies_my_hero"]
 								}
 							]
 						}
@@ -862,13 +799,7 @@
 					"name": "ready_card",
 					"subject": "target",
 					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_properties": {
-								"type_code": "ally"
-							}
-						}
-					]
+					"filter_state_subject": ["ally"]
 				},
 				{
 					"name": "save_variable",
@@ -936,11 +867,7 @@
 					"selection_count": 1,
 					"selection_type": "equal",
 					"is_cost": true,
-					"filter_state_seek": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"filter_state_seek": ["group_enemies"]
 				},
 				{
 					"name": "replacement_effect",

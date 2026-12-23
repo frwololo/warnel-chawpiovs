@@ -2590,11 +2590,7 @@
 		},
 		"interrupt_receive_damage": {
 			"event_filters": {
-				"filter_state_actual_source": [
-					{
-						"filter_group": "group_allies_and_heroes"
-					}
-				],
+				"filter_state_actual_source": ["group_allies_and_heroes"],
 				"filter_state_event_target": [
 					{
 						"filter_properties": {

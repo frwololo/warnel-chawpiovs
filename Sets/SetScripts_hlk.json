@@ -22,11 +22,7 @@
 					"amount": "trigger_details_damage",
 					"max_amount": 5,
 					"subject": "target",
-					"filter_state_subject": [
-						{
-							"filter_group": "group_schemes"
-						}
-					]
+					"filter_state_subject": ["group_schemes"]
 				}
 			]
 		}
@@ -234,11 +230,7 @@
 					"name": "remove_threat",
 					"amount": 1,
 					"subject": "target",
-					"filter_state_subject": [
-						{
-							"filter_group": "group_schemes"
-						}
-					]
+					"filter_state_subject": ["group_schemes"]
 				}
 			]
 		}
@@ -280,12 +272,8 @@
 			"all": [
 				{
 					"name": "discard",
-					"subject": "tutor",
-					"subject_count": "all",
-					"src_container": "hand",
-					"needs_selection": true,
-					"selection_count": 1,
-					"selection_type": "equal"
+					"subject": "tutor_and_choose",
+					"src_container": "hand"
 				}
 			]
 		}
@@ -304,11 +292,7 @@
 						"property": "attack"
 					},
 					"sort_descending": true,
-					"filter_state_seek": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"filter_state_seek": ["group_enemies"]
 				},
 				{
 					"name": "i_attack",
@@ -367,13 +351,7 @@
 				},
 				{
 					"name": "attack",
-					"subject": "target",
-					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"subject": "an_enemy"
 				}
 			]
 		}
@@ -391,13 +369,7 @@
 				{
 					"name": "attack",
 					"amount": 4,
-					"subject": "target",
-					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"subject": "an_enemy"
 				},
 				{
 					"name": "mod_tokens",
@@ -672,13 +644,7 @@
 					"name": "heal",
 					"amount": 1,
 					"subject": "target",
-					"filter_state_subject": [
-						{
-							"filter_properties": {
-								"type_code": "ally"
-							}
-						}
-					]
+					"filter_state_subject": ["ally"]
 				},
 				{
 					"name": "ready_card",
@@ -830,11 +796,7 @@
 					"needs_selection": true,
 					"selection_count": 3,
 					"selection_type": "max",
-					"filter_state_seek": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"filter_state_seek": ["group_enemies"]
 				}
 			]
 		}
@@ -852,13 +814,7 @@
 				{
 					"name": "thwart",
 					"amount": 2,
-					"subject": "target",
-					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_schemes"
-						}
-					]
+					"subject": "a_scheme"
 				}
 			]
 		}
@@ -892,11 +848,7 @@
 				{
 					"name": "enemy_attacks_you",
 					"subject": "target",
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"filter_state_subject": ["group_enemies"]
 				}
 			]
 		}

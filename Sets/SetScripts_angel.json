@@ -446,16 +446,7 @@
 					"name": "exhaust_card",
 					"is_cost": true,
 					"subject": "boardseek_and_choose",
-					"filter_state_seek": [
-						{
-							"filter_is_exhausted": false,
-							"filter_group": "group_friendly_my_hero",
-							"filter_properties": {
-								"trait_aerial": 1,
-								"comparison": "ge"
-							}
-						}
-					]
+					"filter_state_seek": ["!filter_is_exhausted", "group_friendly_my_hero", "trait_aerial"]
 				},
 				{
 					"name": "nop",
@@ -591,16 +582,7 @@
 	},
 	"Eyes in the Sky": {
 		"interrupt_about_to_reveal": {
-			"filter_state_trigger": [
-				{
-					"filter_properties": {
-						"type_code": "minion"
-					},
-					"filter_properties2": {
-						"trait_elite": 0
-					}
-				}
-			],
+			"filter_state_trigger": ["minion", "!trait_elite"],
 			"is_optional_hand": true,
 			"hand": [
 				{
@@ -1274,8 +1256,7 @@
 					"name": "move_card_to_container",
 					"dest_container": "hand",
 					"src_container": "discard",
-					"subject": "tutor",
-					"subject_count": "all",
+					"subject": "tutor_and_choose",
 					"filter_state_tutor": [
 						{
 							"filter_properties": {
@@ -1285,10 +1266,7 @@
 								"type_code": "event"
 							}
 						}
-					],
-					"needs_selection": true,
-					"selection_count": 1,
-					"selection_type": "equal"
+					]
 				},
 				{
 					"name": "ready_card",

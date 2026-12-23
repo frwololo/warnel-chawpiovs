@@ -15,27 +15,14 @@
 					"subject_count": "all",
 					"needs_selection": true,
 					"selection_optional": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_friendly_my_hero",
-							"filter_properties": {
-								"trait_avenger": 1,
-								"comparison": "ge"
-							},
-							"filter_is_exhausted": false
-						}
-					]
+					"filter_state_subject": ["group_friendly_my_hero", "trait_avenger", "!filter_is_exhausted"]
 				},
 				{
 					"name": "attack",
 					"amount": 3,
 					"plus_amount": "count_previous_subjects",
 					"subject": "target",
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"filter_state_subject": ["group_enemies"]
 				}
 			]
 		}
@@ -267,11 +254,7 @@
 					"filter_task": "get_property",
 					"filter_property_name": "attack",
 					"filter_same_controller": true,
-					"filter_state_trigger": [
-						{
-							"filter_group": "group_allies"
-						}
-					],
+					"filter_state_trigger": ["group_allies"],
 					"alteration": 1
 				}
 			]
@@ -307,11 +290,7 @@
 									"selection_type": "as_much_as_possible",
 									"selection_what_to_count": "remove_threat",
 									"needs_selection": true,
-									"filter_state_seek": [
-										{
-											"filter_group": "group_schemes"
-										}
-									]
+									"filter_state_seek": ["group_schemes"]
 								}
 							]
 						}
@@ -322,11 +301,7 @@
 							"amount": 3,
 							"subject": "target",
 							"needs_subject": true,
-							"filter_state_seek": [
-								{
-									"filter_group": "group_schemes"
-								}
-							]
+							"filter_state_seek": ["group_schemes"]
 						}
 					]
 				}
@@ -348,13 +323,7 @@
 					"amount": 6,
 					"subject": "target",
 					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_properties": {
-								"type_code": "minion"
-							}
-						}
-					]
+					"filter_state_subject": ["minion"]
 				}
 			]
 		},
@@ -402,13 +371,7 @@
 			"event_filters": {
 				"destination_grid": "enemies_my_hero"
 			},
-			"filter_state_trigger": [
-				{
-					"filter_properties": {
-						"type_code": "minion"
-					}
-				}
-			],
+			"filter_state_trigger": ["minion"],
 			"is_optional_board": true,
 			"board": [
 				{
@@ -449,13 +412,7 @@
 							}
 						}
 					},
-					"filter_state_trigger": [
-						{
-							"filter_properties": {
-								"type_code": "hero"
-							}
-						}
-					]
+					"filter_state_trigger": ["hero"]
 				}
 			]
 		}
@@ -596,13 +553,7 @@
 						],
 						"else": []
 					},
-					"subject": "target",
-					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"subject": "an_enemy"
 				}
 			]
 		}
@@ -1001,13 +952,7 @@
 				},
 				{
 					"name": "nop",
-					"subject": "target",
-					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"subject": "an_enemy"
 				}
 			]
 		},
@@ -1224,11 +1169,7 @@
 					"selection_type": "as_much_as_possible",
 					"selection_what_to_count": "remove_threat",
 					"needs_selection": true,
-					"filter_state_seek": [
-						{
-							"filter_group": "group_schemes"
-						}
-					]
+					"filter_state_seek": ["group_schemes"]
 				}
 			]
 		},
@@ -1254,11 +1195,7 @@
 					"selection_type": "as_much_as_possible",
 					"selection_what_to_count": "assign_any_damage",
 					"needs_selection": true,
-					"filter_state_seek": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"filter_state_seek": ["group_enemies"]
 				}
 			]
 		}
@@ -1324,11 +1261,7 @@
 									"selection_type": "as_much_as_possible",
 									"selection_what_to_count": "assign_any_damage",
 									"needs_selection": true,
-									"filter_state_seek": [
-										{
-											"filter_group": "group_enemies"
-										}
-									]
+									"filter_state_seek": ["group_enemies"]
 								}
 							]
 						}
@@ -1339,11 +1272,7 @@
 							"amount": 5,
 							"subject": "target",
 							"needs_subject": true,
-							"filter_state_seek": [
-								{
-									"filter_group": "group_enemies"
-								}
-							]
+							"filter_state_seek": ["group_enemies"]
 						}
 					]
 				}

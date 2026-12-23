@@ -151,13 +151,7 @@
 							"func_params": {
 								"subject": "tutor",
 								"src_container": "victory_display",
-								"filter_state_tutor": [
-									{
-										"filter_properties": {
-											"type_code": "side_scheme"
-										}
-									}
-								]
+								"filter_state_tutor": ["side_scheme"]
 							}
 						}
 					]
@@ -312,13 +306,7 @@
 							"func_params": {
 								"subject": "tutor",
 								"src_container": "victory_display",
-								"filter_state_tutor": [
-									{
-										"filter_properties": {
-											"type_code": "side_scheme"
-										}
-									}
-								]
+								"filter_state_tutor": ["side_scheme"]
 							}
 						}
 					]
@@ -381,13 +369,7 @@
 					"name": "discard",
 					"subject": "grab_until",
 					"src_container": "deck_villain",
-					"filter_state_grab_until": [
-						{
-							"filter_properties": {
-								"type_code": "minion"
-							}
-						}
-					]
+					"filter_state_grab_until": ["minion"]
 				},
 				{
 					"name": "move_card_to_board",
@@ -491,11 +473,7 @@
 					"filter_task": "get_property",
 					"filter_property_name": "health",
 					"filter_same_controller": true,
-					"filter_state_trigger": [
-						{
-							"filter_group": "group_identities"
-						}
-					],
+					"filter_state_trigger": ["group_identities"],
 					"alteration": 3
 				}
 			]
@@ -639,16 +617,7 @@
 				{
 					"name": "draw_cards",
 					"amount": 2,
-					"subject": "boardseek",
-					"subject_count": "all",
-					"selection_count": 1,
-					"selection_type": "equal",
-					"needs_selection": true,
-					"filter_state_seek": [
-						{
-							"filter_group": "group_identities"
-						}
-					]
+					"subject": "a_player"
 				},
 				{
 					"name": "deal_encounter",
@@ -816,13 +785,7 @@
 	},
 	"Predictable Ploy": {
 		"interrupt_reveal_encounter": {
-			"filter_state_trigger": [
-				{
-					"filter_properties": {
-						"type_code": "treachery"
-					}
-				}
-			],
+			"filter_state_trigger": ["treachery"],
 			"is_optional_hand": true,
 			"hand": [
 				{
@@ -837,13 +800,7 @@
 							"func_params": {
 								"subject": "tutor",
 								"src_container": "victory_display",
-								"filter_state_tutor": [
-									{
-										"filter_properties": {
-											"type_code": "side_scheme"
-										}
-									}
-								]
+								"filter_state_tutor": ["side_scheme"]
 							}
 						}
 					]
@@ -1095,14 +1052,7 @@
 					},
 					"subject": "boardseek",
 					"subject_count": "all",
-					"filter_state_seek": [
-						{
-							"filter_group": "group_enemies_my_hero",
-							"filter_properties": {
-								"type_code": "minion"
-							}
-						}
-					]
+					"filter_state_seek": ["group_enemies_my_hero", "minion"]
 				}
 			]
 		}
@@ -1169,11 +1119,7 @@
 								"func_name": "check_validity",
 								"func_params": {
 									"subject": "my_last_subjects",
-									"filter_state_trigger": [
-										{
-											"filter_same_controller": true
-										}
-									]
+									"filter_state_trigger": ["filter_same_controller"]
 								}
 							},
 							"nested_tasks": [
@@ -1495,13 +1441,7 @@
 					"subject": "tutor",
 					"subject_count": "all",
 					"src_container": "victory_display",
-					"filter_state_tutor": [
-						{
-							"filter_properties": {
-								"type_code": "side_scheme"
-							}
-						}
-					]
+					"filter_state_tutor": ["side_scheme"]
 				}
 			},
 			"board": [
@@ -1519,21 +1459,9 @@
 				},
 				{
 					"name": "nop",
-					"subject": "boardseek",
-					"subject_count": "all",
-					"selection_count": 1,
-					"selection_type": "equal",
-					"needs_selection": true,
+					"subject": "boardseek_and_choose",
 					"is_cost": true,
-					"filter_state_seek": [
-						{
-							"filter_group": "group_identities",
-							"filter_properties": {
-								"trait_mutant": 1,
-								"comparison": "ge"
-							}
-						}
-					]
+					"filter_state_seek": ["group_identities", "trait_mutant"]
 				},
 				{
 					"name": "move_card_to_container",
@@ -1546,13 +1474,7 @@
 							"subject": "tutor",
 							"subject_count": "all",
 							"src_container": "victory_display",
-							"filter_state_tutor": [
-								{
-									"filter_properties": {
-										"type_code": "side_scheme"
-									}
-								}
-							]
+							"filter_state_tutor": ["side_scheme"]
 						}
 					},
 					"selection_count": 1,

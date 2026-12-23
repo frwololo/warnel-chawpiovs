@@ -1274,15 +1274,7 @@
 				"func_params": {
 					"subject": "boardseek",
 					"subject_count": "all",
-					"filter_state_seek": [
-						{
-							"filter_group": "group_allies_my_hero",
-							"filter_properties": {
-								"trait_dora_milaje": 1,
-								"comparison": "ge"
-							}
-						}
-					]
+					"filter_state_seek": ["group_allies_my_hero", "trait_dora_milaje"]
 				}
 			},
 			"board": [
@@ -1585,17 +1577,11 @@
 									},
 									{
 										"name": "thwart",
-										"subject": "target",
+										"subject": "a_scheme",
 										"is_cost": true,
-										"needs_subject": true,
 										"tags": [
 											"thwart",
 											"basic power"
-										],
-										"filter_state_subject": [
-											{
-												"filter_group": "group_schemes"
-											}
 										]
 									}
 								],
@@ -1614,17 +1600,11 @@
 									},
 									{
 										"name": "attack",
-										"subject": "target",
+										"subject": "an_enemy",
 										"is_cost": true,
-										"needs_subject": true,
 										"tags": [
 											"attack",
 											"basic power"
-										],
-										"filter_state_subject": [
-											{
-												"filter_group": "group_enemies"
-											}
 										]
 									}
 								]

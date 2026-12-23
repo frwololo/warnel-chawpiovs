@@ -286,11 +286,7 @@
 						"subject": "target",
 						"needs_subject": true,
 						"is_cost": true,
-						"filter_state_subject": [
-							{
-								"filter_group": "group_allies_and_heroes"
-							}
-						],
+						"filter_state_subject": ["group_allies_and_heroes"],
 						"_comments": "choose a friendly character (that player makes the basic power with it)"
 					},
 					{
@@ -306,17 +302,11 @@
 								"board": [
 									{
 										"name": "attack",
-										"subject": "target",
-										"needs_subject": true,
+										"subject": "an_enemy",
 										"is_cost": true,
 										"tags": [
 											"attack",
 											"basic power"
-										],
-										"filter_state_subject": [
-											{
-												"filter_group": "group_enemies"
-											}
 										]
 									}
 								]
@@ -371,11 +361,7 @@
 						"subject": "target",
 						"needs_subject": true,
 						"is_cost": true,
-						"filter_state_subject": [
-							{
-								"filter_group": "group_allies_and_heroes"
-							}
-						],
+						"filter_state_subject": ["group_allies_and_heroes"],
 						"_comments": "choose a friendly character (that player makes the basic power with it)"
 					},
 					{
@@ -391,17 +377,11 @@
 								"board": [
 									{
 										"name": "thwart",
-										"subject": "target",
-										"needs_subject": true,
+										"subject": "a_scheme",
 										"is_cost": true,
 										"tags": [
 											"thwart",
 											"basic power"
-										],
-										"filter_state_subject": [
-											{
-												"filter_group": "group_schemes"
-											}
 										]
 									}
 								]
@@ -918,13 +898,7 @@
 						}
 					},
 					"trigger": "host",
-					"filter_state_trigger": [
-						{
-							"filter_properties": {
-								"type_code": "alter_ego"
-							}
-						}
-					]
+					"filter_state_trigger": ["alter_ego"]
 				}
 			]
 		},
@@ -1727,48 +1701,20 @@
 					"is_cost": true,
 					"subject": "boardseek",
 					"subject_count": 1,
-					"filter_state_seek": [
-						{
-							"filter_group": "group_allies",
-							"filter_properties": {
-								"trait_x-force": 1,
-								"comparison": "ge"
-							}
-						}
-					]
+					"filter_state_seek": ["group_allies", "trait_x-force"]
 				},
 				{
 					"name": "nop",
 					"is_cost": true,
 					"subject": "boardseek",
 					"subject_count": 1,
-					"filter_state_seek": [
-						{
-							"filter_group": "group_allies",
-							"filter_properties": {
-								"trait_x-men": 1,
-								"comparison": "ge"
-							}
-						}
-					]
+					"filter_state_seek": ["group_allies", "trait_x-men"]
 				},
 				{
 					"name": "move_card_to_container",
-					"subject": "boardseek",
-					"subject_count": "all",
-					"needs_selection": true,
-					"selection_count": 1,
-					"selection_type": "equal",
+					"subject": "boardseek_and_choose",
 					"dest_container": "hand",
-					"filter_state_seek": [
-						{
-							"filter_group": "group_allies",
-							"filter_properties": {
-								"trait_x-force": 1,
-								"comparison": "ge"
-							}
-						}
-					]
+					"filter_state_seek": ["group_allies", "trait_x-force"]
 				},
 				{
 					"name": "force_play_card",
@@ -1777,21 +1723,9 @@
 				},
 				{
 					"name": "move_card_to_container",
-					"subject": "boardseek",
-					"subject_count": "all",
-					"needs_selection": true,
-					"selection_count": 1,
-					"selection_type": "equal",
+					"subject": "boardseek_and_choose",
 					"dest_container": "hand",
-					"filter_state_seek": [
-						{
-							"filter_group": "group_allies",
-							"filter_properties": {
-								"trait_x-men": 1,
-								"comparison": "ge"
-							}
-						}
-					]
+					"filter_state_seek": ["group_allies", "trait_x-men"]
 				},
 				{
 					"name": "force_play_card",
@@ -1956,11 +1890,7 @@
 		"interrupt_remove_threat": {
 			"event_filters": {
 				"subject": "self",
-				"filter_state_actual_source": [
-					{
-						"filter_group": "group_allies_and_heroes"
-					}
-				]
+				"filter_state_actual_source": ["group_allies_and_heroes"]
 			},
 			"board": [
 				{

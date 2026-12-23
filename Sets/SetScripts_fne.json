@@ -14,16 +14,12 @@
 					"Search your deck and discard pile for __label__": [
 						{
 							"name": "move_card_to_container",
-							"subject": "tutor",
-							"subject_count": "all",
+							"subject": "tutor_and_choose",
 							"src_container": [
 								"deck_my_hero",
 								"discard_my_hero"
 							],
 							"dest_container": "hand_my_hero",
-							"needs_selection": true,
-							"selection_count": 1,
-							"selection_type": "equal",
 							"filter_state_tutor": [
 								{
 									"filter_properties": {
@@ -46,12 +42,8 @@
 							"then": [
 								{
 									"name": "discard",
-									"subject": "tutor",
-									"subject_count": "all",
-									"src_container": "hand_my_hero",
-									"needs_selection": true,
-									"selection_type": "equal",
-									"selection_count": 1
+									"subject": "tutor_and_choose",
+									"src_container": "hand_my_hero"
 								}
 							]
 						}
@@ -3119,13 +3111,7 @@
 							"subject": "tutor",
 							"sort_by": "random",
 							"subject_count": 1,
-							"filter_state_tutor": [
-								{
-									"filter_properties": {
-										"type_code": "villain"
-									}
-								}
-							]
+							"filter_state_tutor": ["villain"]
 						}
 					]
 				}
@@ -3274,13 +3260,7 @@
 						"subject": "tutor",
 						"subject_count": "all",
 						"src_container": "hand_my_hero",
-						"filter_state_tutor": [
-							{
-								"filter_properties": {
-									"shortname": "Photographic Reflexes"
-								}
-							}
-						],
+						"filter_state_tutor": ["Photographic Reflexes"],
 						"filter_card_count": 1,
 						"comparison": "ge"
 					}
@@ -3301,13 +3281,7 @@
 						"subject": "tutor",
 						"subject_count": "all",
 						"src_container": "hand_my_hero",
-						"filter_state_tutor": [
-							{
-								"filter_properties": {
-									"shortname": "Photographic Reflexes"
-								}
-							}
-						],
+						"filter_state_tutor": ["Photographic Reflexes"],
 						"filter_card_count": 1,
 						"comparison": "ge"
 					}
@@ -3332,13 +3306,7 @@
 					"subject": "tutor",
 					"src_container": "hand_my_hero",
 					"subject_count": 1,
-					"filter_state_tutor": [
-						{
-							"filter_properties": {
-								"shortname": "Photographic Reflexes"
-							}
-						}
-					],
+					"filter_state_tutor": ["Photographic Reflexes"],
 					"_comments": "after the regular costs: the -2 cost alterant lasts only while a Photographic Reflexes is in hand"
 				}
 			]
@@ -3384,14 +3352,7 @@
 				"func_name": "count_attachments",
 				"func_params": {
 					"subject": "self",
-					"filter_state_attachment": [
-						{
-							"filter_properties": {
-								"type_code": "event"
-							},
-							"filter_same_controller": false
-						}
-					]
+					"filter_state_attachment": ["event", "!filter_same_controller"]
 				}
 			},
 			"board": [
@@ -3400,14 +3361,7 @@
 					"subject": "attachments",
 					"attachments_host": "self",
 					"subject_count": "all",
-					"filter_state_attachment": [
-						{
-							"filter_properties": {
-								"type_code": "event"
-							},
-							"filter_same_controller": false
-						}
-					],
+					"filter_state_attachment": ["event", "!filter_same_controller"],
 					"target_identity": "Echo"
 				}
 			]
@@ -4984,12 +4938,7 @@
 								"property": "thwart"
 							}
 						},
-						"filter_state_seek": [
-							{
-								"filter_group": "group_friendly_my_hero",
-								"filter_is_exhausted": false
-							}
-						]
+						"filter_state_seek": ["group_friendly_my_hero", "!filter_is_exhausted"]
 					},
 					{
 						"name": "discard",
@@ -5849,13 +5798,7 @@
 					"_comments": "Kingpin cannot take damage (invincible: deal_damage/receive_damage give 0)",
 					"filter_task": "get_property",
 					"filter_property_name": "invincible",
-					"filter_state_trigger": [
-						{
-							"filter_properties": {
-								"shortname": "Kingpin"
-							}
-						}
-					],
+					"filter_state_trigger": ["Kingpin"],
 					"alteration": 1
 				}
 			]
@@ -6163,13 +6106,7 @@
 					"_comments": "Kingpin cannot take damage (invincible: deal_damage/receive_damage give 0)",
 					"filter_task": "get_property",
 					"filter_property_name": "invincible",
-					"filter_state_trigger": [
-						{
-							"filter_properties": {
-								"shortname": "Kingpin"
-							}
-						}
-					],
+					"filter_state_trigger": ["Kingpin"],
 					"alteration": 1
 				}
 			]
@@ -8949,17 +8886,10 @@
 				"Put a Daily Bugle support into play": [
 					{
 						"name": "move_card_to_board",
-						"subject": "tutor",
-						"subject_count": "all",
+						"subject": "tutor_and_choose",
 						"src_container": "set_aside",
 						"grid_name": "upgrade_support_my_hero",
-						"needs_selection": true,
-						"selection_count": 1,
-						"selection_type": "equal",
-						"filter_state_tutor": [
-							"support",
-							"trait_daily_bugle"
-						]
+						"filter_state_tutor": ["support", "trait_daily_bugle"]
 					}
 				]
 			}
@@ -9482,13 +9412,7 @@
 							"subject": "tutor",
 							"subject_count": "all",
 							"src_container": "deck_villain",
-							"filter_state_tutor": [
-								{
-									"filter_properties": {
-										"type_code": "attachment"
-									}
-								}
-							]
+							"filter_state_tutor": ["attachment"]
 						},
 						"then": [
 							{
@@ -9499,13 +9423,7 @@
 								"needs_selection": true,
 								"selection_count": 1,
 								"selection_type": "equal",
-								"filter_state_tutor": [
-									{
-										"filter_properties": {
-											"type_code": "attachment"
-										}
-									}
-								]
+								"filter_state_tutor": ["attachment"]
 							},
 							{
 								"name": "shuffle_container",
@@ -9545,11 +9463,7 @@
 						"name": "move_card_to_container",
 						"subject": "my_nemesis",
 						"src_container": "set_aside",
-						"filter_state_subject": [
-							{
-								"filter_shares_a_title_with_card_in_play": true
-							}
-						],
+						"filter_state_subject": ["filter_shares_a_title_with_card_in_play"],
 						"dest_container": "removed_from_game",
 						"is_cost": true
 					},

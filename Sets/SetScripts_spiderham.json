@@ -206,17 +206,7 @@
 				{
 					"filter_task": "get_property",
 					"filter_property_name": "scheme_acceleration",
-					"filter_state_trigger": [
-						{
-							"filter_properties": {
-								"type_code": "minion"
-							},
-							"filter_properties2": {
-								"trait_inheritor": 1,
-								"comparison": "ge"
-							}
-						}
-					],
+					"filter_state_trigger": ["minion", "trait_inheritor"],
 					"alteration": 1
 				}
 			]
@@ -226,15 +216,7 @@
 				"func_name": "count_cards",
 				"func_params": {
 					"subject": "boardseek",
-					"filter_state_seek": [
-						{
-							"filter_properties": {
-								"trait_web-warrior": 1,
-								"comparison": "ge"
-							},
-							"filter_group": "group_characters"
-						}
-					]
+					"filter_state_seek": ["trait_web-warrior", "group_characters"]
 				}
 			},
 			"all": [
@@ -243,11 +225,7 @@
 					"amount": 1,
 					"subject": "boardseek",
 					"subject_count": "all",
-					"filter_state_seek": [
-						{
-							"filter_group": "group_schemes"
-						}
-					]
+					"filter_state_seek": ["group_schemes"]
 				}
 			]
 		}
@@ -258,17 +236,7 @@
 				{
 					"filter_task": "get_property",
 					"filter_property_name": "patrol",
-					"filter_state_trigger": [
-						{
-							"filter_properties": {
-								"type_code": "minion"
-							},
-							"filter_properties2": {
-								"trait_inheritor": 1,
-								"comparison": "ge"
-							}
-						}
-					],
+					"filter_state_trigger": ["minion", "trait_inheritor"],
 					"alteration": 1
 				}
 			]
@@ -278,15 +246,7 @@
 				"func_name": "count_cards",
 				"func_params": {
 					"subject": "boardseek",
-					"filter_state_seek": [
-						{
-							"filter_properties": {
-								"trait_web-warrior": 1,
-								"comparison": "ge"
-							},
-							"filter_group": "group_characters"
-						}
-					]
+					"filter_state_seek": ["trait_web-warrior", "group_characters"]
 				}
 			},
 			"all": [
@@ -359,17 +319,7 @@
 				{
 					"filter_task": "get_property",
 					"filter_property_name": "stalwart",
-					"filter_state_trigger": [
-						{
-							"filter_properties": {
-								"type_code": "minion"
-							},
-							"filter_properties2": {
-								"trait_inheritor": 1,
-								"comparison": "ge"
-							}
-						}
-					],
+					"filter_state_trigger": ["minion", "trait_inheritor"],
 					"alteration": 1
 				}
 			]
@@ -379,15 +329,7 @@
 				"func_name": "count_cards",
 				"func_params": {
 					"subject": "boardseek",
-					"filter_state_seek": [
-						{
-							"filter_properties": {
-								"trait_web-warrior": 1,
-								"comparison": "ge"
-							},
-							"filter_group": "group_characters"
-						}
-					]
+					"filter_state_seek": ["trait_web-warrior", "group_characters"]
 				}
 			},
 			"all": [
@@ -395,17 +337,9 @@
 					"name": "mod_tokens",
 					"token_name": "stunned",
 					"modification": 1,
-					"subject": "boardseek",
-					"subject_count": "all",
-					"filter_state_seek": [
-						{
-							"filter_group": "group_friendly_my_hero"
-						}
-					],
-					"needs_selection": true,
-					"selection_count": 1,
-					"selection_optional": false,
-					"selection_type": "equal"
+					"subject": "boardseek_and_choose",
+					"filter_state_seek": ["group_friendly_my_hero"],
+					"selection_optional": false
 				}
 			]
 		}
@@ -438,13 +372,7 @@
 					"amount": "count_players",
 					"subject": "boardseek",
 					"subject_count": "all",
-					"filter_state_seek": [
-						{
-							"filter_properties": {
-								"type_code": "side_scheme"
-							}
-						}
-					]
+					"filter_state_seek": ["side_scheme"]
 				}
 			]
 		},
@@ -480,11 +408,7 @@
 					"name": "deal_damage",
 					"amount": 4,
 					"subject": "target",
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"filter_state_subject": ["group_enemies"]
 				}
 			]
 		}
@@ -502,13 +426,7 @@
 								"func_name": "count_cards",
 								"func_params": {
 									"subject": "boardseek",
-									"filter_state_seek": [
-										{
-											"filter_properties": {
-												"type_code": "minion"
-											}
-										}
-									]
+									"filter_state_seek": ["minion"]
 								}
 							},
 							"nested_tasks": [
@@ -520,18 +438,8 @@
 								{
 									"is_else": true,
 									"name": "attach_to_card",
-									"subject": "boardseek",
-									"subject_count": "all",
-									"filter_state_seek": [
-										{
-											"filter_properties": {
-												"type_code": "minion"
-											}
-										}
-									],
-									"needs_selection": true,
-									"selection_count": 1,
-									"selection_type": "equal",
+									"subject": "boardseek_and_choose",
+									"filter_state_seek": ["minion"],
 									"selection_optional": false
 								}
 							]
@@ -652,13 +560,7 @@
 						"amount": 5,
 						"subject": "target",
 						"needs_subject": true,
-						"filter_state_subject": [
-							{
-								"filter_properties": {
-									"type_code": "minion"
-								}
-							}
-						]
+						"filter_state_subject": ["minion"]
 					}
 				],
 				"5 Threat": [
@@ -701,13 +603,7 @@
 						"amount": 5,
 						"subject": "target",
 						"needs_subject": true,
-						"filter_state_subject": [
-							{
-								"filter_properties": {
-									"type_code": "side_scheme"
-								}
-							}
-						]
+						"filter_state_subject": ["side_scheme"]
 					}
 				]
 			}
@@ -831,21 +727,9 @@
 								{
 									"name": "move_to_player_zone",
 									"action_owner": "my_discarded",
-									"subject": "boardseek",
-									"subject_count": "all",
-									"needs_selection": true,
-									"selection_count": 1,
-									"selection_type": "equal",
+									"subject": "boardseek_and_choose",
 									"selection_optional": false,
-									"filter_state_seek": [
-										{
-											"filter_group": "group_friendly",
-											"filter_properties": {
-												"trait_web-warrior": 1,
-												"comparison": "ge"
-											}
-										}
-									],
+									"filter_state_seek": ["group_friendly", "trait_web-warrior"],
 									"is_cost": true
 								},
 								{
@@ -867,17 +751,7 @@
 				{
 					"filter_task": "get_property",
 					"filter_property_name": "guard",
-					"filter_state_trigger": [
-						{
-							"filter_properties": {
-								"type_code": "minion"
-							},
-							"filter_properties2": {
-								"trait_inheritor": 1,
-								"comparison": "ge"
-							}
-						}
-					],
+					"filter_state_trigger": ["minion", "trait_inheritor"],
 					"alteration": 1
 				}
 			]
@@ -887,15 +761,7 @@
 				"func_name": "count_cards",
 				"func_params": {
 					"subject": "boardseek",
-					"filter_state_seek": [
-						{
-							"filter_properties": {
-								"trait_web-warrior": 1,
-								"comparison": "ge"
-							},
-							"filter_group": "group_characters"
-						}
-					]
+					"filter_state_seek": ["trait_web-warrior", "group_characters"]
 				}
 			},
 			"all": [
@@ -914,33 +780,13 @@
 				{
 					"filter_task": "get_property",
 					"filter_property_name": "overkill",
-					"filter_state_trigger": [
-						{
-							"filter_properties": {
-								"type_code": "minion"
-							},
-							"filter_properties2": {
-								"trait_inheritor": 1,
-								"comparison": "ge"
-							}
-						}
-					],
+					"filter_state_trigger": ["minion", "trait_inheritor"],
 					"alteration": 1
 				},
 				{
 					"filter_task": "get_property",
 					"filter_property_name": "piercing",
-					"filter_state_trigger": [
-						{
-							"filter_properties": {
-								"type_code": "minion"
-							},
-							"filter_properties2": {
-								"trait_inheritor": 1,
-								"comparison": "ge"
-							}
-						}
-					],
+					"filter_state_trigger": ["minion", "trait_inheritor"],
 					"alteration": 1
 				}
 			]
@@ -950,31 +796,15 @@
 				"func_name": "count_cards",
 				"func_params": {
 					"subject": "boardseek",
-					"filter_state_seek": [
-						{
-							"filter_properties": {
-								"trait_web-warrior": 1,
-								"comparison": "ge"
-							},
-							"filter_group": "group_characters"
-						}
-					]
+					"filter_state_seek": ["trait_web-warrior", "group_characters"]
 				}
 			},
 			"all": [
 				{
 					"name": "discard",
-					"subject": "boardseek",
-					"subject_count": "all",
-					"needs_selection": true,
-					"selection_count": 1,
-					"selection_type": "equal",
+					"subject": "boardseek_and_choose",
 					"selection_optional": false,
-					"filter_state_seek": [
-						{
-							"filter_group": "group_upgrade_support_my_hero"
-						}
-					]
+					"filter_state_seek": ["group_upgrade_support_my_hero"]
 				}
 			]
 		}
@@ -988,15 +818,7 @@
 				"func_params": {
 					"subject": "boardseek",
 					"subject_count": "all",
-					"filter_state_seek": [
-						{
-							"filter_same_controller": true,
-							"filter_properties": {
-								"trait_web-warrior": 1,
-								"comparison": "ge"
-							}
-						}
-					]
+					"filter_state_seek": ["filter_same_controller", "trait_web-warrior"]
 				}
 			},
 			"board": [
@@ -1067,17 +889,7 @@
 				{
 					"filter_task": "get_property",
 					"filter_property_name": "attack",
-					"filter_state_trigger": [
-						{
-							"filter_properties": {
-								"type_code": "minion"
-							},
-							"filter_properties2": {
-								"trait_inheritor": 1,
-								"comparison": "ge"
-							}
-						}
-					],
+					"filter_state_trigger": ["minion", "trait_inheritor"],
 					"alteration": 1
 				}
 			]
@@ -1087,15 +899,7 @@
 				"func_name": "count_cards",
 				"func_params": {
 					"subject": "boardseek",
-					"filter_state_seek": [
-						{
-							"filter_properties": {
-								"trait_web-warrior": 1,
-								"comparison": "ge"
-							},
-							"filter_group": "group_characters"
-						}
-					]
+					"filter_state_seek": ["trait_web-warrior", "group_characters"]
 				}
 			},
 			"all": [
@@ -1126,13 +930,7 @@
 						"deck_villain",
 						"discard_villain"
 					],
-					"filter_state_tutor": [
-						{
-							"filter_properties": {
-								"shortname": "The Green Gobbler"
-							}
-						}
-					]
+					"filter_state_tutor": ["The Green Gobbler"]
 				}
 			]
 		}
@@ -1155,20 +953,10 @@
 				{
 					"name": "reveal_encounter",
 					"is_cost": true,
-					"subject": "tutor",
+					"subject": "tutor_and_choose",
 					"src_container": "deck_villain",
-					"subject_count": "all",
-					"selection_count": 1,
-					"selection_type": "equal",
 					"selection_optional": false,
-					"needs_selection": true,
-					"filter_state_tutor": [
-						{
-							"filter_properties": {
-								"type_code": "side_scheme"
-							}
-						}
-					]
+					"filter_state_tutor": ["side_scheme"]
 				},
 				{
 					"name": "sequence",
@@ -1281,11 +1069,7 @@
 					"amount": "trigger_details_amount_removed",
 					"subject": "target",
 					"subject_exclude": "host",
-					"filter_state_subject": [
-						{
-							"filter_group": "group_schemes"
-						}
-					]
+					"filter_state_subject": ["group_schemes"]
 				},
 				{
 					"name": "discard",
@@ -1420,11 +1204,7 @@
 		},
 		"interrupt": {
 			"event_name": "would_reveal",
-			"filter_state_trigger": [
-				{
-					"filter_same_controller": true
-				}
-			],
+			"filter_state_trigger": ["filter_same_controller"],
 			"is_optional_board": true,
 			"board": {
 				"Attachment": {
@@ -1466,17 +1246,7 @@
 				{
 					"filter_task": "get_property",
 					"filter_property_name": "villainous",
-					"filter_state_trigger": [
-						{
-							"filter_properties": {
-								"type_code": "minion"
-							},
-							"filter_properties2": {
-								"trait_inheritor": 1,
-								"comparison": "ge"
-							}
-						}
-					],
+					"filter_state_trigger": ["minion", "trait_inheritor"],
 					"alteration": 1
 				}
 			]
@@ -1486,15 +1256,7 @@
 				"func_name": "count_cards",
 				"func_params": {
 					"subject": "boardseek",
-					"filter_state_seek": [
-						{
-							"filter_properties": {
-								"trait_web-warrior": 1,
-								"comparison": "ge"
-							},
-							"filter_group": "group_characters"
-						}
-					]
+					"filter_state_seek": ["trait_web-warrior", "group_characters"]
 				}
 			},
 			"all": [
@@ -1605,15 +1367,7 @@
 						"func_params": {
 							"subject": "boardseek",
 							"subject_count": "all",
-							"filter_state_seek": [
-								{
-									"filter_same_controller": true,
-									"filter_properties": {
-										"trait_web-warrior": 1,
-										"comparison": "ge"
-									}
-								}
-							]
+							"filter_state_seek": ["filter_same_controller", "trait_web-warrior"]
 						}
 					}
 				}
@@ -1652,11 +1406,7 @@
 					"subject": "tutor",
 					"subject_count": "all",
 					"src_container": "hand_my_hero",
-					"filter_state_tutor": [
-						{
-							"filter_shares_trait_with_identity": true
-						}
-					]
+					"filter_state_tutor": ["filter_shares_trait_with_identity"]
 				}
 			},
 			"board": [
@@ -1694,11 +1444,7 @@
 							]
 						}
 					},
-					"filter_state_tutor": [
-						{
-							"filter_shares_trait_with_identity": true
-						}
-					]
+					"filter_state_tutor": ["filter_shares_trait_with_identity"]
 				},
 				{
 					"name": "execute_scripts",
@@ -1760,17 +1506,7 @@
 				{
 					"filter_task": "get_property",
 					"filter_property_name": "retaliate",
-					"filter_state_trigger": [
-						{
-							"filter_properties": {
-								"type_code": "minion"
-							},
-							"filter_properties2": {
-								"trait_inheritor": 1,
-								"comparison": "ge"
-							}
-						}
-					],
+					"filter_state_trigger": ["minion", "trait_inheritor"],
 					"alteration": 1
 				}
 			]
@@ -1780,15 +1516,7 @@
 				"func_name": "count_cards",
 				"func_params": {
 					"subject": "boardseek",
-					"filter_state_seek": [
-						{
-							"filter_properties": {
-								"trait_web-warrior": 1,
-								"comparison": "ge"
-							},
-							"filter_group": "group_characters"
-						}
-					]
+					"filter_state_seek": ["trait_web-warrior", "group_characters"]
 				}
 			},
 			"all": [
@@ -1796,11 +1524,7 @@
 					"name": "deal_damage",
 					"amount": 1,
 					"subject": "boardseek",
-					"filter_state_seek": [
-						{
-							"filter_group": "group_friendly_my_hero"
-						}
-					]
+					"filter_state_seek": ["group_friendly_my_hero"]
 				}
 			]
 		}
@@ -1853,17 +1577,7 @@
 		},
 		"card_leaves_play": {
 			"display_section": "response",
-			"filter_state_trigger": [
-				{
-					"filter_properties": {
-						"type_code": "ally"
-					},
-					"filter_properties2": {
-						"trait_web-warrior": 1,
-						"comparison": "ge"
-					}
-				}
-			],
+			"filter_state_trigger": ["ally", "trait_web-warrior"],
 			"board": [
 				{
 					"name": "mod_tokens",
@@ -1894,29 +1608,13 @@
 		},
 		"card_leaves_play": {
 			"display_section": "response",
-			"filter_state_trigger": [
-				{
-					"filter_properties": {
-						"trait_web-warrior": 1,
-						"comparison": "ge"
-					}
-				}
-			],
+			"filter_state_trigger": ["trait_web-warrior"],
 			"is_optional_board": true,
 			"board": [
 				{
 					"name": "draw_cards",
 					"amount": 1,
-					"subject": "boardseek",
-					"subject_count": "all",
-					"selection_count": 1,
-					"selection_type": "equal",
-					"needs_selection": true,
-					"filter_state_seek": [
-						{
-							"filter_group": "group_identities"
-						}
-					]
+					"subject": "a_player"
 				}
 			]
 		}

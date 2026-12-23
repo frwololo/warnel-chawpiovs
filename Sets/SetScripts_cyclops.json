@@ -35,13 +35,7 @@
 					"needs_selection": true,
 					"selection_count": 1,
 					"selection_type": "max",
-					"filter_state_tutor": [
-						{
-							"filter_properties": {
-								"type_code": "resource"
-							}
-						}
-					]
+					"filter_state_tutor": ["resource"]
 				},
 				{
 					"name": "shuffle_container",
@@ -182,11 +176,7 @@
 					"filter_task": "get_property",
 					"filter_property_name": "attack_cost",
 					"filter_same_controller": true,
-					"filter_state_trigger": [
-						{
-							"filter_group": "group_allies"
-						}
-					],
+					"filter_state_trigger": ["group_allies"],
 					"alteration": "my_consequential_damage_alteration"
 				}
 			]
@@ -256,13 +246,7 @@
 									"func_name": "count_attachments",
 									"func_params": {
 										"subject": "trigger",
-										"filter_state_attachment": [
-											{
-												"filter_properties": {
-													"type_code": "upgrade"
-												}
-											}
-										]
+										"filter_state_attachment": ["upgrade"]
 									}
 								}
 							}
@@ -280,17 +264,7 @@
 			}
 		},
 		"response_card_moved_to_board": {
-			"filter_state_trigger": [
-				{
-					"filter_properties": {
-						"type_code": "ally"
-					},
-					"filter_properties2": {
-						"trait_x-men": 1,
-						"comparison": "ge"
-					}
-				}
-			],
+			"filter_state_trigger": ["ally", "trait_x-men"],
 			"is_optional_board": true,
 			"board": [
 				{
@@ -378,13 +352,7 @@
 					"attack",
 					"!dust_interrupt"
 				],
-				"filter_state_event_target": [
-					{
-						"filter_properties": {
-							"type_code": "minion"
-						}
-					}
-				]
+				"filter_state_event_target": ["minion"]
 			},
 			"is_optional_board": true,
 			"board": [
@@ -395,13 +363,7 @@
 						"subject": "boardseek",
 						"subject_params": {
 							"subject_count": "all",
-							"filter_state_seek": [
-								{
-									"filter_properties": {
-										"type_code": "minion"
-									}
-								}
-							]
+							"filter_state_seek": ["minion"]
 						},
 						"additional_tags": [
 							"dust_interrupt"
@@ -429,13 +391,7 @@
 	},
 	"Effective Leadership": {
 		"interrupt_card_moved_to_board": {
-			"filter_state_trigger": [
-				{
-					"filter_properties": {
-						"type_code": "ally"
-					}
-				}
-			],
+			"filter_state_trigger": ["ally"],
 			"condition_all": {
 				"func_name": "paid_with_includes",
 				"func_params": {
@@ -574,11 +530,7 @@
 				},
 				{
 					"name": "ready_card",
-					"subject": "boardseek",
-					"subject_count": "all",
-					"needs_selection": true,
-					"selection_count": 1,
-					"selection_type": "equal",
+					"subject": "boardseek_and_choose",
 					"needs_subject": true,
 					"filter_state_seek": [
 						{
@@ -1037,13 +989,7 @@
 								"func_name": "count_attachments",
 								"func_params": {
 									"subject": "trigger",
-									"filter_state_attachment": [
-										{
-											"filter_properties": {
-												"type_code": "upgrade"
-											}
-										}
-									]
+									"filter_state_attachment": ["upgrade"]
 								}
 							},
 							"filter_group": "group_enemies"
@@ -1067,13 +1013,7 @@
 					"name": "nop",
 					"fail_cost_on_skip": true,
 					"is_cost": true,
-					"filter_state_trigger": [
-						{
-							"filter_properties": {
-								"shortname": "Cyclops"
-							}
-						}
-					]
+					"filter_state_trigger": ["Cyclops"]
 				},
 				{
 					"name": "exhaust_card",
@@ -1138,13 +1078,9 @@
 					},
 					{
 						"name": "move_card_to_container",
-						"subject": "tutor",
+						"subject": "tutor_and_choose",
 						"src_container": "deck",
 						"dest_container": "hand",
-						"subject_count": "all",
-						"needs_selection": true,
-						"selection_type": "equal",
-						"selection_count": 1,
 						"filter_state_tutor": [
 							{
 								"filter_properties": {
@@ -1177,13 +1113,9 @@
 				},
 				{
 					"name": "move_card_to_container",
-					"subject": "tutor",
+					"subject": "tutor_and_choose",
 					"src_container": "discard",
 					"dest_container": "hand",
-					"subject_count": "all",
-					"needs_selection": true,
-					"selection_type": "equal",
-					"selection_count": 1,
 					"filter_state_tutor": [
 						{
 							"filter_properties": {
@@ -1216,12 +1148,7 @@
 					"name": "exhaust_card",
 					"is_cost": true,
 					"subject": "boardseek_and_choose",
-					"filter_state_seek": [
-						{
-							"filter_group": "group_allies_my_hero",
-							"filter_is_exhausted": false
-						}
-					]
+					"filter_state_seek": ["group_allies_my_hero", "!filter_is_exhausted"]
 				},
 				{
 					"name": "save_variable",
@@ -1275,12 +1202,7 @@
 					"name": "exhaust_card",
 					"is_cost": true,
 					"subject": "boardseek_and_choose",
-					"filter_state_seek": [
-						{
-							"filter_group": "group_allies_my_hero",
-							"filter_is_exhausted": false
-						}
-					]
+					"filter_state_seek": ["group_allies_my_hero", "!filter_is_exhausted"]
 				},
 				{
 					"name": "save_variable",
@@ -1329,28 +1251,14 @@
 							"and_or": "and",
 							"subject": "boardseek",
 							"subject_count": "all",
-							"filter_state_seek": [
-								{
-									"filter_group": "group_allies_my_hero"
-								}
-							]
+							"filter_state_seek": ["group_allies_my_hero"]
 						}
 					}
 				}
 			]
 		},
 		"response_card_moved_to_board": {
-			"filter_state_trigger": [
-				{
-					"filter_properties": {
-						"type_code": "ally"
-					},
-					"filter_properties2": {
-						"trait_x-men": 1,
-						"comparison": "ge"
-					}
-				}
-			],
+			"filter_state_trigger": ["ally", "trait_x-men"],
 			"is_optional_board": true,
 			"board": [
 				{
@@ -1361,16 +1269,7 @@
 				{
 					"name": "ready_card",
 					"subject": "target",
-					"filter_state_subject": [
-						{
-							"filter_group": "group_characters",
-							"filter_properties": {
-								"trait_x-men": 1,
-								"comparison": "ge"
-							},
-							"filter_is_exhausted": true
-						}
-					]
+					"filter_state_subject": ["group_characters", "trait_x-men", "filter_is_exhausted"]
 				}
 			]
 		}

@@ -60,13 +60,7 @@
 								{
 									"name": "remove_threat",
 									"amount": 3,
-									"subject": "target",
-									"needs_subject": true,
-									"filter_state_subject": [
-										{
-											"filter_group": "group_schemes"
-										}
-									]
+									"subject": "a_scheme"
 								}
 							]
 						},
@@ -84,11 +78,7 @@
 									"amount": 3,
 									"subject": "boardseek",
 									"needs_subject": true,
-									"filter_state_seek": [
-										{
-											"filter_group": "group_identities"
-										}
-									]
+									"filter_state_seek": ["group_identities"]
 								}
 							]
 						},
@@ -104,13 +94,7 @@
 								{
 									"name": "deal_damage",
 									"amount": 3,
-									"subject": "target",
-									"needs_subject": true,
-									"filter_state_subject": [
-										{
-											"filter_group": "group_enemies"
-										}
-									]
+									"subject": "an_enemy"
 								}
 							]
 						},
@@ -141,13 +125,7 @@
 					{
 						"name": "remove_threat",
 						"amount": 3,
-						"subject": "target",
-						"needs_subject": true,
-						"filter_state_subject": [
-							{
-								"filter_group": "group_schemes"
-							}
-						]
+						"subject": "a_scheme"
 					}
 				],
 				"Heal 3": [
@@ -156,24 +134,14 @@
 						"amount": 3,
 						"subject": "boardseek",
 						"needs_subject": true,
-						"filter_state_seek": [
-							{
-								"filter_group": "group_identities"
-							}
-						]
+						"filter_state_seek": ["group_identities"]
 					}
 				],
 				"Deal 3 Damage": [
 					{
 						"name": "deal_damage",
 						"amount": 3,
-						"subject": "target",
-						"needs_subject": true,
-						"filter_state_subject": [
-							{
-								"filter_group": "group_enemies"
-							}
-						]
+						"subject": "an_enemy"
 					}
 				]
 			}
@@ -198,11 +166,7 @@
 					"selection_type": "as_much_as_possible",
 					"selection_what_to_count": "remove_threat",
 					"needs_selection": true,
-					"filter_state_seek": [
-						{
-							"filter_group": "group_schemes"
-						}
-					]
+					"filter_state_seek": ["group_schemes"]
 				}
 			]
 		}
@@ -221,11 +185,7 @@
 					"name": "deal_damage",
 					"amount": 3,
 					"subject": "boardseek",
-					"filter_state_seek": [
-						{
-							"filter_group": "group_enemies"
-						}
-					],
+					"filter_state_seek": ["group_enemies"],
 					"subject_count": "all",
 					"needs_selection": true,
 					"selection_type": "max",
@@ -234,15 +194,7 @@
 						"func_params": {
 							"subject": "boardseek",
 							"subject_count": "all",
-							"filter_state_seek": [
-								{
-									"filter_group": "group_friendly_my_hero",
-									"filter_properties": {
-										"trait_aerial": 1,
-										"comparison": "ge"
-									}
-								}
-							]
+							"filter_state_seek": ["group_friendly_my_hero", "trait_aerial"]
 						}
 					}
 				}
@@ -432,29 +384,13 @@
 								{
 									"filter_task": "get_property",
 									"filter_property_name": "attack",
-									"filter_state_trigger": [
-										{
-											"filter_group": "group_characters",
-											"filter_properties": {
-												"trait_guardian": 1,
-												"comparison": "ge"
-											}
-										}
-									],
+									"filter_state_trigger": ["group_characters", "trait_guardian"],
 									"alteration": 2
 								},
 								{
 									"filter_task": "get_property",
 									"filter_property_name": "attack",
-									"filter_state_trigger": [
-										{
-											"filter_group": "group_characters",
-											"filter_properties": {
-												"trait_guardian": 1,
-												"comparison": "ge"
-											}
-										}
-									],
+									"filter_state_trigger": ["group_characters", "trait_guardian"],
 									"alteration": 2
 								}
 							]
@@ -472,15 +408,7 @@
 									"name": "deal_damage",
 									"amount": 1,
 									"subject": "boardseek",
-									"filter_state_seek": [
-										{
-											"filter_group": "group_characters",
-											"filter_properties": {
-												"trait_guardian": 1,
-												"comparison": "ge"
-											}
-										}
-									]
+									"filter_state_seek": ["group_characters", "trait_guardian"]
 								}
 							]
 						}
@@ -517,15 +445,7 @@
 					"name": "ready_card",
 					"subject": "target",
 					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_characters",
-							"filter_properties": {
-								"trait_guardian": 1,
-								"comparison": "ge"
-							}
-						}
-					]
+					"filter_state_subject": ["group_characters", "trait_guardian"]
 				}
 			]
 		}
@@ -632,13 +552,7 @@
 				{
 					"name": "attack",
 					"amount": 7,
-					"subject": "target",
-					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"subject": "an_enemy"
 				},
 				{
 					"name": "attack",
@@ -647,11 +561,7 @@
 					"subject": "boardseek",
 					"subject_count": "all",
 					"subject_exclude": "previous",
-					"filter_state_seek": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"filter_state_seek": ["group_enemies"]
 				}
 			]
 		}
@@ -681,13 +591,7 @@
 				{
 					"name": "attack",
 					"amount": 3,
-					"subject": "target",
-					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					],
+					"subject": "an_enemy",
 					"tags": [
 						"piercing"
 					]
@@ -764,11 +668,7 @@
 				{
 					"name": "ready_card",
 					"subject": "target",
-					"filter_state_subject": [
-						{
-							"filter_group": "group_allies"
-						}
-					]
+					"filter_state_subject": ["group_allies"]
 				}
 			]
 		}
@@ -795,13 +695,7 @@
 							"multiplier": 2
 						}
 					},
-					"subject": "target",
-					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_schemes"
-						}
-					]
+					"subject": "a_scheme"
 				}
 			]
 		}
@@ -865,17 +759,7 @@
 		},
 		"card_played": {
 			"display_section": "response",
-			"filter_state_trigger": [
-				{
-					"filter_properties": {
-						"type_code": "ally"
-					},
-					"filter_properties2": {
-						"trait_guardian": 1,
-						"comparison": "ge"
-					}
-				}
-			],
+			"filter_state_trigger": ["ally", "trait_guardian"],
 			"is_optional_board": true,
 			"board": [
 				{
@@ -927,15 +811,7 @@
 				{
 					"filter_task": "get_property",
 					"filter_property_name": "thwart",
-					"filter_state_trigger": [
-						{
-							"filter_group": "group_friendly_my_hero",
-							"filter_properties": {
-								"trait_guardian": 1,
-								"comparison": "ge"
-							}
-						}
-					],
+					"filter_state_trigger": ["group_friendly_my_hero", "trait_guardian"],
 					"alteration": 1
 				}
 			]
@@ -946,14 +822,7 @@
 			"__name__": "__mister_knife"
 		},
 		"card_moved_to_pile": {
-			"filter_state_trigger": [
-				{
-					"filter_properties": {
-						"type_code": "treachery"
-					},
-					"filter_same_controller": true
-				}
-			],
+			"filter_state_trigger": ["treachery", "filter_same_controller"],
 			"filter_destination": "encounters_reveal",
 			"board": [
 				{
@@ -981,16 +850,7 @@
 					"name": "discard",
 					"subject": "target",
 					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_properties": {
-								"type_code": "minion"
-							},
-							"filter_properties2": {
-								"trait_elite": 0
-							}
-						}
-					]
+					"filter_state_subject": ["minion", "!trait_elite"]
 				}
 			]
 		}
@@ -1176,13 +1036,7 @@
 							"multiplier": 2
 						}
 					},
-					"subject": "target",
-					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"subject": "an_enemy"
 				}
 			]
 		}
@@ -1218,11 +1072,7 @@
 				{
 					"filter_task": "get_property",
 					"filter_property_name": "trait_guardian",
-					"filter_state_trigger": [
-						{
-							"filter_group": "group_allies_my_hero"
-						}
-					],
+					"filter_state_trigger": ["group_allies_my_hero"],
 					"alteration": 1
 				}
 			]
@@ -1282,25 +1132,12 @@
 	},
 	"Target Practice": {
 		"interrupt_attack_started": {
-			"filter_state_trigger": [
-				{
-					"filter_properties": {
-						"type_code": "ally"
-					}
-				}
-			],
+			"filter_state_trigger": ["ally"],
 			"condition_board": {
 				"func_name": "count_attachments",
 				"func_params": {
 					"subject": "trigger",
-					"filter_state_attachment": [
-						{
-							"filter_properties": {
-								"trait_weapon": 1,
-								"comparison": "ge"
-							}
-						}
-					]
+					"filter_state_attachment": ["trait_weapon"]
 				}
 			},
 			"is_optional_board": true,

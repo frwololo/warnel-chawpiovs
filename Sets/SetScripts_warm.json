@@ -45,11 +45,7 @@
 						}
 					},
 					"subject": "target",
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"filter_state_subject": ["group_enemies"]
 				}
 			]
 		}
@@ -104,7 +100,7 @@
 				},
 				{
 					"name": "deal_damage",
-					"subject": "target",
+					"subject": "an_enemy",
 					"amount": {
 						"if": {
 							"func_name": "count_printed_resources",
@@ -115,13 +111,7 @@
 						},
 						"then": 3,
 						"else": 0
-					},
-					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					}
 				},
 				{
 					"name": "mod_tokens",
@@ -173,12 +163,7 @@
 					"name": "ready_card",
 					"subject": "target",
 					"is_cost": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_allies",
-							"filter_is_exhausted": true
-						}
-					]
+					"filter_state_subject": ["group_allies", "filter_is_exhausted"]
 				}
 			]
 		}
@@ -192,11 +177,7 @@
 					"amount": 1,
 					"subject": "boardseek",
 					"subject_count": "all",
-					"filter_state_seek": [
-						{
-							"filter_group": "group_identities"
-						}
-					]
+					"filter_state_seek": ["group_identities"]
 				}
 			]
 		}
@@ -347,11 +328,7 @@
 				{
 					"name": "attack",
 					"subject": "target",
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					],
+					"filter_state_subject": ["group_enemies"],
 					"amount": 8,
 					"tags": [
 						"overkill"
@@ -410,11 +387,7 @@
 					"needs_selection": true,
 					"selection_count": 1,
 					"is_cost": true,
-					"filter_state_seek": [
-						{
-							"filter_group": "group_allies_my_hero"
-						}
-					]
+					"filter_state_seek": ["group_allies_my_hero"]
 				},
 				{
 					"name": "deal_damage",
@@ -426,11 +399,7 @@
 						}
 					},
 					"subject": "target",
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"filter_state_subject": ["group_enemies"]
 				}
 			]
 		}
@@ -510,11 +479,7 @@
 					"name": "heal",
 					"amount": 1,
 					"subject": "target",
-					"filter_state_subject": [
-						{
-							"filter_group": "group_allies_my_hero"
-						}
-					]
+					"filter_state_subject": ["group_allies_my_hero"]
 				}
 			]
 		}
@@ -612,18 +577,8 @@
 					"name": "discard",
 					"src_container": "upgrade_support",
 					"is_cost": true,
-					"subject": "tutor",
-					"subject_count": "all",
-					"selection_count": 1,
-					"selection_type": "equal",
-					"needs_selection": true,
-					"filter_state_tutor": [
-						{
-							"filter_properties": {
-								"type_code": "upgrade"
-							}
-						}
-					]
+					"subject": "tutor_and_choose",
+					"filter_state_tutor": ["upgrade"]
 				},
 				{
 					"is_else": true,
@@ -643,18 +598,8 @@
 					"name": "discard",
 					"src_container": "upgrade_support",
 					"is_cost": true,
-					"subject": "tutor",
-					"subject_count": "all",
-					"selection_count": 1,
-					"selection_type": "equal",
-					"needs_selection": true,
-					"filter_state_tutor": [
-						{
-							"filter_properties": {
-								"type_code": "upgrade"
-							}
-						}
-					]
+					"subject": "tutor_and_choose",
+					"filter_state_tutor": ["upgrade"]
 				}
 			]
 		}
@@ -675,11 +620,7 @@
 					"subject": "tutor",
 					"subject_count": "all",
 					"src_container": "any_discard",
-					"filter_state_tutor": [
-						{
-							"filter_group": "group_allies"
-						}
-					],
+					"filter_state_tutor": ["group_allies"],
 					"script": {
 						"manual": {
 							"pile": [
@@ -741,13 +682,7 @@
 					"name": "mod_tokens",
 					"modification": 1,
 					"token_name": "stunned",
-					"needs_subject": true,
-					"subject": "target",
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"subject": "an_enemy"
 				}
 			]
 		}
@@ -834,11 +769,7 @@
 				{
 					"name": "attack",
 					"subject": "target",
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					],
+					"filter_state_subject": ["group_enemies"],
 					"amount": 4
 				}
 			]
@@ -862,11 +793,7 @@
 					"needs_selection": true,
 					"selection_count": 1,
 					"is_cost": true,
-					"filter_state_seek": [
-						{
-							"filter_group": "group_allies_my_hero"
-						}
-					]
+					"filter_state_seek": ["group_allies_my_hero"]
 				},
 				{
 					"name": "remove_threat",
@@ -878,11 +805,7 @@
 						}
 					},
 					"subject": "target",
-					"filter_state_subject": [
-						{
-							"filter_group": "group_schemes"
-						}
-					]
+					"filter_state_subject": ["group_schemes"]
 				}
 			]
 		}
@@ -908,11 +831,7 @@
 					"name": "attack",
 					"subject": "boardseek",
 					"subject_count": "all",
-					"filter_state_seek": [
-						{
-							"filter_group": "group_enemies"
-						}
-					],
+					"filter_state_seek": ["group_enemies"],
 					"amount": 3
 				}
 			]
@@ -937,11 +856,7 @@
 					{
 						"name": "attack",
 						"subject": "target",
-						"filter_state_subject": [
-							{
-								"filter_group": "group_enemies"
-							}
-						],
+						"filter_state_subject": ["group_enemies"],
 						"amount": 1
 					},
 					{
@@ -972,11 +887,7 @@
 					{
 						"name": "attack",
 						"subject": "target",
-						"filter_state_subject": [
-							{
-								"filter_group": "group_enemies"
-							}
-						],
+						"filter_state_subject": ["group_enemies"],
 						"amount": 1
 					}
 				]
@@ -1005,21 +916,10 @@
 			"hand": [
 				{
 					"name": "move_card_to_board",
-					"subject": "tutor",
+					"subject": "tutor_and_choose",
 					"src_container": "hand",
-					"subject_count": "all",
-					"selection_count": 1,
-					"selection_type": "equal",
-					"needs_selection": true,
 					"needs_subject": true,
-					"filter_state_tutor": [
-						{
-							"filter_properties": {
-								"type_code": "ally"
-							},
-							"filter_shares_trait_with_identity": true
-						}
-					]
+					"filter_state_tutor": ["ally", "filter_shares_trait_with_identity"]
 				},
 				{
 					"name": "add_script",
@@ -1046,11 +946,7 @@
 				"tags": [
 					"attack"
 				],
-				"filter_state_event_target": [
-					{
-						"filter_group": "group_friendly"
-					}
-				]
+				"filter_state_event_target": ["group_friendly"]
 			},
 			"hand": [
 				{
@@ -1119,11 +1015,7 @@
 				{
 					"name": "thwart",
 					"subject": "target",
-					"filter_state_subject": [
-						{
-							"filter_group": "group_schemes"
-						}
-					],
+					"filter_state_subject": ["group_schemes"],
 					"amount": 3
 				}
 			]

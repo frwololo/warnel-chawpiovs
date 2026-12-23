@@ -166,13 +166,7 @@
 						"discard_my_hero"
 					],
 					"dest_container": "hand_my_hero",
-					"filter_state_tutor": [
-						{
-							"filter_properties": {
-								"type_code": "ally"
-							}
-						}
-					]
+					"filter_state_tutor": ["ally"]
 				},
 				{
 					"name": "shuffle_container",
@@ -390,13 +384,7 @@
 					"name": "villain_attacks_you"
 				}
 			],
-			"filter_state_trigger": [
-				{
-					"filter_properties": {
-						"type_code": "treachery"
-					}
-				}
-			]
+			"filter_state_trigger": ["treachery"]
 		}
 	},
 	"Indomitable": {
@@ -990,15 +978,7 @@
 				{
 					"name": "ready_card",
 					"subject": "target",
-					"filter_state_subject": [
-						{
-							"filter_group": "group_friendly",
-							"filter_properties": {
-								"trait_android": 1,
-								"comparison": "ge"
-							}
-						}
-					]
+					"filter_state_subject": ["group_friendly", "trait_android"]
 				},
 				{
 					"name": "heal",
@@ -1087,13 +1067,7 @@
 				{
 					"name": "deal_damage",
 					"amount": 1,
-					"subject": "target",
-					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"subject": "an_enemy"
 				}
 			]
 		}

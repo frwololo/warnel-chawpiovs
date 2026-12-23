@@ -1550,7 +1550,7 @@ mastersync func test_finalized(result):
 
 #converts test data in place into json format loadable by the game engine
 func format_for_game(gamestate):
-	var board_data = gamestate["board"]
+	var board_data = gamestate.get("board", {})
 	for zone in board_data.keys():
 		var new_zone_data = []
 		var zone_data = board_data[zone]

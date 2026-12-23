@@ -627,13 +627,7 @@
 										"func_name": "count_attachments",
 										"func_params": {
 											"subject": "my_attack_target",
-											"filter_state_attachment": [
-												{
-													"filter_properties": {
-														"type_code": "upgrade"
-													}
-												}
-											]
+											"filter_state_attachment": ["upgrade"]
 										}
 									},
 									"trigger": "self"
@@ -999,11 +993,7 @@
 					"subject": "tutor",
 					"subject_count": "all",
 					"src_container": "hand_my_hero",
-					"filter_state_tutor": [
-						{
-							"filter_shares_trait_with_identity": true
-						}
-					]
+					"filter_state_tutor": ["filter_shares_trait_with_identity"]
 				}
 			},
 			"board": [
@@ -1041,11 +1031,7 @@
 							]
 						}
 					},
-					"filter_state_tutor": [
-						{
-							"filter_shares_trait_with_identity": true
-						}
-					]
+					"filter_state_tutor": ["filter_shares_trait_with_identity"]
 				},
 				{
 					"name": "execute_scripts",

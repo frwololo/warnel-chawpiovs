@@ -13,13 +13,7 @@
 					"name": "discard",
 					"subject": "grab_until",
 					"src_container": "deck_villain",
-					"filter_state_grab_until": [
-						{
-							"filter_properties": {
-								"type_code": "minion"
-							}
-						}
-					]
+					"filter_state_grab_until": ["minion"]
 				},
 				{
 					"name": "move_card_to_board",
@@ -51,26 +45,14 @@
 					"subject": "boardseek",
 					"subject_count": "all",
 					"is_cost": true,
-					"filter_state_seek": [
-						{
-							"filter_properties": {
-								"type_code": "minion"
-							}
-						}
-					]
+					"filter_state_seek": ["minion"]
 				},
 				{
 					"is_else": true,
 					"name": "discard",
 					"subject": "grab_until",
 					"src_container": "deck_villain",
-					"filter_state_grab_until": [
-						{
-							"filter_properties": {
-								"type_code": "minion"
-							}
-						}
-					]
+					"filter_state_grab_until": ["minion"]
 				},
 				{
 					"is_else": true,
@@ -99,13 +81,7 @@
 					"is_cost": true,
 					"subject": "tutor",
 					"src_container": "hand",
-					"filter_state_tutor": [
-						{
-							"filter_properties": {
-								"shortname": "Bamf!"
-							}
-						}
-					]
+					"filter_state_tutor": ["Bamf!"]
 				},
 				{
 					"name": "change_form",
@@ -131,13 +107,7 @@
 				{
 					"name": "attack",
 					"amount": 3,
-					"subject": "target",
-					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"subject": "an_enemy"
 				},
 				{
 					"name": "attack",
@@ -153,13 +123,7 @@
 								"func_name": "count_attachments",
 								"func_params": {
 									"subject": "trigger",
-									"filter_state_attachment": [
-										{
-											"filter_properties": {
-												"shortname": "Bamf!"
-											}
-										}
-									]
+									"filter_state_attachment": ["Bamf!"]
 								}
 							},
 							"filter_group": "group_enemies"
@@ -179,11 +143,7 @@
 					"modification": 1,
 					"subject": "boardseek",
 					"subject_count": "all",
-					"filter_state_seek": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"filter_state_seek": ["group_enemies"]
 				},
 				{
 					"name": "mod_tokens",
@@ -191,25 +151,13 @@
 					"modification": 1,
 					"subject": "boardseek",
 					"subject_count": "all",
-					"filter_state_seek": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"filter_state_seek": ["group_enemies"]
 				}
 			]
 		},
 		"interrupt": {
 			"event_name": "defense_happened",
-			"filter_state_trigger": [
-				{
-					"filter_group": "group_friendly",
-					"filter_properties": {
-						"trait_x-men": 1,
-						"comparison": "ge"
-					}
-				}
-			],
+			"filter_state_trigger": ["group_friendly", "trait_x-men"],
 			"event_filters": {
 				"damage": "<1"
 			},
@@ -311,14 +259,7 @@
 				{
 					"name": "deal_encounter",
 					"subject": "find",
-					"filter_state_tutor": [
-						{
-							"filter_properties": {
-								"shortname": "Azazel"
-							},
-							"filter_faceup": true
-						}
-					],
+					"filter_state_tutor": ["Azazel", "filter_faceup"],
 					"target_identity": "event_source_hero"
 				}
 			]
@@ -330,14 +271,7 @@
 				{
 					"name": "reveal_encounter",
 					"subject": "find",
-					"filter_state_tutor": [
-						{
-							"filter_properties": {
-								"shortname": "Azazel"
-							},
-							"filter_faceup": true
-						}
-					]
+					"filter_state_tutor": ["Azazel", "filter_faceup"]
 				},
 				{
 					"name": "enemy_schemes",
@@ -350,14 +284,7 @@
 				{
 					"name": "reveal_encounter",
 					"subject": "find",
-					"filter_state_tutor": [
-						{
-							"filter_properties": {
-								"shortname": "Azazel"
-							},
-							"filter_faceup": true
-						}
-					]
+					"filter_state_tutor": ["Azazel", "filter_faceup"]
 				}
 			]
 		}
@@ -365,11 +292,7 @@
 	"Change of Fortune": {
 		"give_to_player_max1": {},
 		"response_card_defeated": {
-			"filter_state_trigger": [
-				{
-					"filter_group": "group_enemies"
-				}
-			],
+			"filter_state_trigger": ["group_enemies"],
 			"event_filters": {
 				"source": "my_hero"
 			},
@@ -400,53 +323,20 @@
 				{
 					"name": "exhaust_card",
 					"is_cost": true,
-					"subject": "boardseek",
-					"subject_count": "all",
-					"needs_selection": true,
-					"selection_count": 1,
-					"selection_type": "equal",
-					"filter_state_seek": [
-						{
-							"filter_group": "group_friendly",
-							"filter_properties": {
-								"trait_x-men": 1,
-								"comparison": "ge"
-							}
-						}
-					]
+					"subject": "boardseek_and_choose",
+					"filter_state_seek": ["group_friendly", "trait_x-men"]
 				},
 				{
 					"name": "exhaust_card",
 					"is_cost": true,
-					"subject": "boardseek",
-					"subject_count": "all",
-					"needs_selection": true,
-					"selection_count": 1,
-					"selection_type": "equal",
-					"filter_state_seek": [
-						{
-							"filter_group": "group_friendly",
-							"filter_properties": {
-								"trait_x-force": 1,
-								"comparison": "ge"
-							}
-						}
-					]
+					"subject": "boardseek_and_choose",
+					"filter_state_seek": ["group_friendly", "trait_x-force"]
 				},
 				{
 					"name": "defeat_card",
 					"needs_subject": true,
 					"subject": "target",
-					"filter_state_subject": [
-						{
-							"filter_properties": {
-								"type_code": "minion"
-							},
-							"filter_properties2": {
-								"trait_elite": 0
-							}
-						}
-					]
+					"filter_state_subject": ["minion", "!trait_elite"]
 				}
 			]
 		}
@@ -553,13 +443,7 @@
 						"discard",
 						"deck"
 					],
-					"filter_state_tutor": [
-						{
-							"filter_properties": {
-								"shortname": "Bamf!"
-							}
-						}
-					]
+					"filter_state_tutor": ["Bamf!"]
 				},
 				{
 					"name": "save_variable",
@@ -579,14 +463,8 @@
 			"all": [
 				{
 					"name": "nop",
-					"subject": "target",
-					"needs_subject": true,
-					"is_cost": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"subject": "an_enemy",
+					"is_cost": true
 				},
 				{
 					"name": "host_card",
@@ -609,13 +487,7 @@
 								"func_name": "count_attachments",
 								"func_params": {
 									"subject": "trigger",
-									"filter_state_attachment": [
-										{
-											"filter_properties": {
-												"shortname": "Bamf!"
-											}
-										}
-									]
+									"filter_state_attachment": ["Bamf!"]
 								}
 							},
 							"filter_group": "group_enemies"
@@ -637,11 +509,7 @@
 					"func_params": {
 						"property": "attack"
 					},
-					"filter_state_seek": [
-						{
-							"filter_group": "group_friendly"
-						}
-					],
+					"filter_state_seek": ["group_friendly"],
 					"tags": [
 						"executioner"
 					]
@@ -723,20 +591,8 @@
 				{
 					"name": "exhaust_card",
 					"is_cost": true,
-					"subject": "boardseek",
-					"subject_count": "all",
-					"needs_selection": true,
-					"selection_count": 1,
-					"selection_type": "equal",
-					"filter_state_seek": [
-						{
-							"filter_group": "group_friendly",
-							"filter_properties": {
-								"trait_x-force": 1,
-								"comparison": "ge"
-							}
-						}
-					]
+					"subject": "boardseek_and_choose",
+					"filter_state_seek": ["group_friendly", "trait_x-force"]
 				},
 				{
 					"name": "save_variable",
@@ -749,20 +605,8 @@
 				{
 					"name": "exhaust_card",
 					"is_cost": true,
-					"subject": "boardseek",
-					"subject_count": "all",
-					"needs_selection": true,
-					"selection_count": 1,
-					"selection_type": "equal",
-					"filter_state_seek": [
-						{
-							"filter_group": "group_friendly",
-							"filter_properties": {
-								"trait_x-men": 1,
-								"comparison": "ge"
-							}
-						}
-					]
+					"subject": "boardseek_and_choose",
+					"filter_state_seek": ["group_friendly", "trait_x-men"]
 				},
 				{
 					"name": "save_variable",
@@ -794,11 +638,7 @@
 					"selection_type": "as_much_as_possible",
 					"selection_what_to_count": "remove_threat",
 					"needs_selection": true,
-					"filter_state_seek": [
-						{
-							"filter_group": "group_schemes"
-						}
-					]
+					"filter_state_seek": ["group_schemes"]
 				},
 				{
 					"name": "attack",
@@ -822,11 +662,7 @@
 					"selection_type": "as_much_as_possible",
 					"selection_what_to_count": "assign_any_damage",
 					"needs_selection": true,
-					"filter_state_seek": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"filter_state_seek": ["group_enemies"]
 				}
 			]
 		}
@@ -846,14 +682,7 @@
 					},
 					"selection_type": "equal",
 					"needs_selection": true,
-					"filter_state_seek": [
-						{
-							"filter_same_controller": true,
-							"filter_properties": {
-								"type_code": "support"
-							}
-						}
-					]
+					"filter_state_seek": ["filter_same_controller", "support"]
 				},
 				{
 					"name": "mod_tokens",
@@ -890,13 +719,7 @@
 						"dest_container": "hand",
 						"subject": "tutor",
 						"src_container": "deck",
-						"filter_state_tutor": [
-							{
-								"filter_properties": {
-									"shortname": "Bamf!"
-								}
-							}
-						]
+						"filter_state_tutor": ["Bamf!"]
 					}
 				]
 			}
@@ -933,16 +756,7 @@
 				{
 					"name": "draw_cards",
 					"amount": 1,
-					"subject": "boardseek",
-					"subject_count": "all",
-					"selection_count": 1,
-					"selection_type": "equal",
-					"needs_selection": true,
-					"filter_state_seek": [
-						{
-							"filter_group": "group_identities"
-						}
-					]
+					"subject": "a_player"
 				}
 			]
 		}
@@ -1077,13 +891,7 @@
 						"subject": "tutor",
 						"src_container": "discard",
 						"dest_container": "hand",
-						"filter_state_tutor": [
-							{
-								"filter_properties": {
-									"shortname": "Bamf!"
-								}
-							}
-						]
+						"filter_state_tutor": ["Bamf!"]
 					}
 				]
 			}
@@ -1143,13 +951,7 @@
 			]
 		},
 		"resource": {
-			"filter_state_trigger": [
-				{
-					"filter_properties": {
-						"type_code": "event"
-					}
-				}
-			],
+			"filter_state_trigger": ["event"],
 			"board": [
 				{
 					"name": "exhaust_card",
@@ -1273,11 +1075,7 @@
 						"is_cost": true,
 						"subject": "target",
 						"subject_exclude": "self",
-						"filter_state_subject": [
-							{
-								"filter_group": "group_friendly"
-							}
-						]
+						"filter_state_subject": ["group_friendly"]
 					},
 					{
 						"name": "save_variable",
@@ -1350,13 +1148,7 @@
 					{
 						"name": "thwart",
 						"amount": 3,
-						"subject": "target",
-						"needs_subject": true,
-						"filter_state_subject": [
-							{
-								"filter_group": "group_schemes"
-							}
-						]
+						"subject": "a_scheme"
 					}
 				],
 				"Remove 3x2": [
@@ -1372,24 +1164,12 @@
 						"is_cost": true,
 						"subject": "tutor",
 						"src_container": "hand",
-						"filter_state_tutor": [
-							{
-								"filter_properties": {
-									"shortname": "Bamf!"
-								}
-							}
-						]
+						"filter_state_tutor": ["Bamf!"]
 					},
 					{
 						"name": "thwart",
 						"amount": 3,
-						"subject": "target",
-						"needs_subject": true,
-						"filter_state_subject": [
-							{
-								"filter_group": "group_schemes"
-							}
-						]
+						"subject": "a_scheme"
 					},
 					{
 						"name": "thwart",
@@ -1397,14 +1177,8 @@
 							"collateral_thwart"
 						],
 						"amount": 3,
-						"subject": "target",
-						"subject_exclude": "previous",
-						"needs_subject": true,
-						"filter_state_subject": [
-							{
-								"filter_group": "group_schemes"
-							}
-						]
+						"subject": "a_scheme",
+						"subject_exclude": "previous"
 					}
 				]
 			}
@@ -1462,13 +1236,7 @@
 								"func_name": "count_attachments",
 								"func_params": {
 									"subject": "trigger",
-									"filter_state_attachment": [
-										{
-											"filter_properties": {
-												"shortname": "Bamf!"
-											}
-										}
-									]
+									"filter_state_attachment": ["Bamf!"]
 								}
 							},
 							"filter_group": "group_enemies"
@@ -1485,13 +1253,7 @@
 					"name": "discard",
 					"subject": "attachments",
 					"attachments_host": "previous",
-					"filter_state_attachment": [
-						{
-							"filter_properties": {
-								"shortname": "Bamf!"
-							}
-						}
-					]
+					"filter_state_attachment": ["Bamf!"]
 				}
 			]
 		}
@@ -1499,16 +1261,7 @@
 	"The Crazy Gang": {
 		"enemy_scheme_happened": {
 			"display_section": "forced response",
-			"filter_state_trigger": [
-				{
-					"filter_properties": {
-						"type_code": "minion"
-					},
-					"filter_properties2": {
-						"trait_elite": 0
-					}
-				}
-			],
+			"filter_state_trigger": ["minion", "!trait_elite"],
 			"board": [
 				{
 					"name": "deal_encounter",
@@ -1542,14 +1295,7 @@
 					},
 					"selection_type": "equal",
 					"needs_selection": true,
-					"filter_state_seek": [
-						{
-							"filter_same_controller": true,
-							"filter_properties": {
-								"type_code": "upgrade"
-							}
-						}
-					]
+					"filter_state_seek": ["filter_same_controller", "upgrade"]
 				},
 				{
 					"name": "mod_tokens",
@@ -1573,11 +1319,7 @@
 		},
 		"response": {
 			"event_name": "defense_happened",
-			"filter_state_trigger": [
-				{
-					"filter_group": "group_identities"
-				}
-			],
+			"filter_state_trigger": ["group_identities"],
 			"event_filters": {
 				"attacker": "host",
 				"damage": "<1"

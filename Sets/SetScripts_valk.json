@@ -18,13 +18,7 @@
 					"selection_what_to_count": {
 						"func_name": "check_validity",
 						"func_params": {
-							"filter_state_trigger": [
-								{
-									"filter_properties": {
-										"type_code": "minion"
-									}
-								}
-							]
+							"filter_state_trigger": ["minion"]
 						}
 					}
 				},
@@ -99,13 +93,7 @@
 			"event_filters": {
 				"destination_grid": "enemies_my_hero"
 			},
-			"filter_state_trigger": [
-				{
-					"filter_properties": {
-						"type_code": "minion"
-					}
-				}
-			],
+			"filter_state_trigger": ["minion"],
 			"is_optional_board": true,
 			"board": [
 				{
@@ -252,13 +240,7 @@
 						"deck",
 						"discard"
 					],
-					"filter_state_tutor": [
-						{
-							"filter_properties": {
-								"shortname": "Death-Glow"
-							}
-						}
-					]
+					"filter_state_tutor": ["Death-Glow"]
 				}
 			]
 		},
@@ -276,13 +258,7 @@
 								"func_name": "count_cards>0",
 								"func_params": {
 									"subject": "boardseek",
-									"filter_state_seek": [
-										{
-											"filter_properties": {
-												"shortname": "Death-Glow"
-											}
-										}
-									]
+									"filter_state_seek": ["Death-Glow"]
 								}
 							}
 						]
@@ -291,13 +267,7 @@
 						"name": "move_card_to_container",
 						"dest_container": "set_aside",
 						"subject": "boardseek",
-						"filter_state_seek": [
-							{
-								"filter_properties": {
-									"shortname": "Death-Glow"
-								}
-							}
-						]
+						"filter_state_seek": ["Death-Glow"]
 					}
 				]
 			}
@@ -322,23 +292,13 @@
 					"name": "move_card_to_board",
 					"grid_name": "enemies_my_hero",
 					"is_cost": true,
-					"subject": "tutor",
+					"subject": "tutor_and_choose",
 					"src_container": [
 						"deck_villain",
 						"discard_villain"
 					],
-					"subject_count": "all",
-					"selection_count": 1,
-					"selection_type": "equal",
 					"selection_optional": false,
-					"needs_selection": true,
-					"filter_state_tutor": [
-						{
-							"filter_properties": {
-								"type_code": "minion"
-							}
-						}
-					]
+					"filter_state_tutor": ["minion"]
 				},
 				{
 					"name": "sequence",
@@ -365,11 +325,7 @@
 					"filter_task": "get_property",
 					"filter_property_name": "attack",
 					"filter_same_controller": true,
-					"filter_state_trigger": [
-						{
-							"filter_group": "group_identities"
-						}
-					],
+					"filter_state_trigger": ["group_identities"],
 					"alteration": 1
 				}
 			]
@@ -489,13 +445,7 @@
 							"func_name": "count_attachments",
 							"func_params": {
 								"subject": "trigger",
-								"filter_state_attachment": [
-									{
-										"filter_properties": {
-											"shortname": "Death-Glow"
-										}
-									}
-								]
+								"filter_state_attachment": ["Death-Glow"]
 							}
 						}
 					}
@@ -562,13 +512,7 @@
 						"func_name": "count_attachments",
 						"func_params": {
 							"subject": "trigger",
-							"filter_state_attachment": [
-								{
-									"filter_properties": {
-										"shortname": "Death-Glow"
-									}
-								}
-							]
+							"filter_state_attachment": ["Death-Glow"]
 						}
 					}
 				}
@@ -727,13 +671,7 @@
 							"func_name": "count_attachments",
 							"func_params": {
 								"subject": "my_enemy",
-								"filter_state_attachment": [
-									{
-										"filter_properties": {
-											"shortname": "Death-Glow"
-										}
-									}
-								]
+								"filter_state_attachment": ["Death-Glow"]
 							}
 						},
 						"then": [
@@ -773,15 +711,11 @@
 				},
 				{
 					"name": "shuffle_card_into_container",
-					"subject": "tutor",
+					"subject": "tutor_and_choose",
 					"dest_container": "deck",
 					"src_container": "discard",
 					"needs_subject": true,
-					"subject_count": "all",
-					"needs_selection": true,
-					"selection_count": 1,
 					"selection_optional": true,
-					"selection_type": "equal",
 					"filter_state_tutor": [
 						{
 							"filter_properties": {
@@ -843,11 +777,7 @@
 					},
 					"subject": "boardseek",
 					"subject_count": "all",
-					"filter_state_seek": [
-						{
-							"filter_group": "group_schemes"
-						}
-					]
+					"filter_state_seek": ["group_schemes"]
 				}
 			]
 		}
@@ -896,18 +826,7 @@
 				{
 					"filter_task": "get_property",
 					"filter_property_name": "cannot_play",
-					"filter_state_trigger": [
-						{
-							"filter_properties": {
-								"trait_attack": 1,
-								"comparison": "ge"
-							},
-							"filter_properties2": {
-								"type_code": "event"
-							},
-							"filter_same_controller": true
-						}
-					],
+					"filter_state_trigger": ["trait_attack", "event", "filter_same_controller"],
 					"alteration": 1
 				}
 			]
@@ -928,13 +847,7 @@
 						"func_name": "count_attachments",
 						"func_params": {
 							"subject": "trigger",
-							"filter_state_attachment": [
-								{
-									"filter_properties": {
-										"shortname": "Death-Glow"
-									}
-								}
-							]
+							"filter_state_attachment": ["Death-Glow"]
 						}
 					}
 				}
@@ -1056,12 +969,8 @@
 				},
 				{
 					"name": "force_play_card",
-					"subject": "tutor",
-					"subject_count": "all",
+					"subject": "tutor_and_choose",
 					"src_container": "deck",
-					"needs_selection": true,
-					"selection_count": 1,
-					"selection_type": "equal",
 					"filter_state_tutor": [
 						{
 							"filter_properties": {
@@ -1089,13 +998,7 @@
 		"interrupt_attack_started": {
 			"trigger": "self",
 			"event_filters": {
-				"filter_state_event_target": [
-					{
-						"filter_properties": {
-							"type_code": "minion"
-						}
-					}
-				]
+				"filter_state_event_target": ["minion"]
 			},
 			"is_optional_board": true,
 			"board": [
@@ -1115,14 +1018,7 @@
 					"name": "nop",
 					"subject": "boardseek",
 					"subject_count": "all",
-					"filter_state_seek": [
-						{
-							"filter_properties": {
-								"type_code": "minion"
-							},
-							"filter_group": "group_enemies_previous_subject"
-						}
-					],
+					"filter_state_seek": ["minion", "group_enemies_previous_subject"],
 					"_comments": "group_enemies_previous_subject ensures we select the enemies engaged with the same hero as the previously set variable"
 				},
 				{
@@ -1140,14 +1036,7 @@
 				"func_name": "count_cards",
 				"func_params": {
 					"subject": "boardseek",
-					"filter_state_seek": [
-						{
-							"filter_group": "group_enemies_my_hero",
-							"filter_properties": {
-								"type_code": "minion"
-							}
-						}
-					]
+					"filter_state_seek": ["group_enemies_my_hero", "minion"]
 				}
 			},
 			"is_optional_board": true,
@@ -1195,13 +1084,7 @@
 										"func_name": "!count_attachments",
 										"func_params": {
 											"subject": "trigger",
-											"filter_state_attachment": [
-												{
-													"filter_properties": {
-														"shortname": "Death-Glow"
-													}
-												}
-											]
+											"filter_state_attachment": ["Death-Glow"]
 										}
 									}
 								}
@@ -1254,13 +1137,7 @@
 						"func_name": "count_attachments",
 						"func_params": {
 							"subject": "trigger",
-							"filter_state_attachment": [
-								{
-									"filter_properties": {
-										"shortname": "Death-Glow"
-									}
-								}
-							]
+							"filter_state_attachment": ["Death-Glow"]
 						}
 					}
 				}
@@ -1305,13 +1182,7 @@
 								"func_params": {
 									"subject": "tutor",
 									"src_container": "set_aside",
-									"filter_state_tutor": [
-										{
-											"filter_properties": {
-												"shortname": "Death-Glow"
-											}
-										}
-									]
+									"filter_state_tutor": ["Death-Glow"]
 								}
 							}
 						]
@@ -1320,13 +1191,7 @@
 						"name": "force_play_card",
 						"subject": "tutor",
 						"src_container": "set_aside",
-						"filter_state_tutor": [
-							{
-								"filter_properties": {
-									"shortname": "Death-Glow"
-								}
-							}
-						]
+						"filter_state_tutor": ["Death-Glow"]
 					}
 				]
 			}
@@ -1344,13 +1209,7 @@
 							"func_name": "count_attachments",
 							"func_params": {
 								"subject": "current_activation_enemy",
-								"filter_state_attachment": [
-									{
-										"filter_properties": {
-											"shortname": "Death-Glow"
-										}
-									}
-								]
+								"filter_state_attachment": ["Death-Glow"]
 							}
 						},
 						"then": 2,
@@ -1372,15 +1231,11 @@
 				},
 				{
 					"name": "move_card_to_container",
-					"subject": "tutor",
+					"subject": "tutor_and_choose",
 					"dest_container": "hand",
 					"src_container": "discard",
 					"needs_subject": true,
-					"subject_count": "all",
-					"needs_selection": true,
-					"selection_count": 1,
 					"selection_optional": true,
-					"selection_type": "equal",
 					"filter_state_tutor": [
 						{
 							"filter_properties": {

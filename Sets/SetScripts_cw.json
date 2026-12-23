@@ -39,11 +39,7 @@
 						"func_params": {
 							"subject": "boardseek",
 							"subject_count": "all",
-							"filter_state_seek": [
-								{
-									"filter_group": "group_enemies_my_hero"
-								}
-							]
+							"filter_state_seek": ["group_enemies_my_hero"]
 						}
 					}
 				}
@@ -263,13 +259,7 @@
 			"event_filters": {
 				"target": "host"
 			},
-			"filter_state_trigger": [
-				{
-					"filter_properties": {
-						"type_code": "hero"
-					}
-				}
-			],
+			"filter_state_trigger": ["hero"],
 			"is_optional_board": true,
 			"board": [
 				{
@@ -650,13 +640,7 @@
 					"selection_what_to_count": {
 						"func_name": "check_validity",
 						"func_params": {
-							"filter_state_trigger": [
-								{
-									"filter_properties": {
-										"type_code": "event"
-									}
-								}
-							]
+							"filter_state_trigger": ["event"]
 						}
 					}
 				},
@@ -731,13 +715,7 @@
 			"event_filters": {
 				"target": "host"
 			},
-			"filter_state_trigger": [
-				{
-					"filter_properties": {
-						"type_code": "hero"
-					}
-				}
-			],
+			"filter_state_trigger": ["hero"],
 			"is_optional_board": true,
 			"board": [
 				{
@@ -1256,13 +1234,7 @@
 			"event_filters": {
 				"target": "host"
 			},
-			"filter_state_trigger": [
-				{
-					"filter_properties": {
-						"type_code": "hero"
-					}
-				}
-			],
+			"filter_state_trigger": ["hero"],
 			"is_optional_board": true,
 			"board": [
 				{
@@ -1641,16 +1613,7 @@
 					"end_condition": "phase_ended",
 					"subject": "target",
 					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_properties": {
-								"type_code": "minion"
-							},
-							"filter_properties2": {
-								"trait_elite": 0
-							}
-						}
-					],
+					"filter_state_subject": ["minion", "!trait_elite"],
 					"script": {
 						"alterants": {
 							"all": [
@@ -1742,13 +1705,7 @@
 		},
 		"once_per_phase_per_player": {},
 		"interrupt_reveal_encounter": {
-			"filter_state_trigger": [
-				{
-					"filter_properties": {
-						"type_code": "treachery"
-					}
-				}
-			],
+			"filter_state_trigger": ["treachery"],
 			"condition_board": {
 				"func_name": "count_tokens",
 				"func_params": {
@@ -1868,12 +1825,7 @@
 				{
 					"name": "exhaust_card",
 					"subject": "enemy_team_boardseek_and_choose",
-					"filter_state_seek": [
-						{
-							"filter_group": "group_friendly_my_hero",
-							"filter_is_exhausted": false
-						}
-					]
+					"filter_state_seek": ["group_friendly_my_hero", "!filter_is_exhausted"]
 				}
 			]
 		},
@@ -1882,12 +1834,7 @@
 				{
 					"name": "exhaust_card",
 					"subject": "boardseek_and_choose",
-					"filter_state_seek": [
-						{
-							"filter_group": "group_friendly_current_hero_target",
-							"filter_is_exhausted": false
-						}
-					]
+					"filter_state_seek": ["group_friendly_current_hero_target", "!filter_is_exhausted"]
 				}
 			]
 		}
@@ -2068,13 +2015,7 @@
 							"subject": "grab_until",
 							"src_container": "deck_villain",
 							"dest_container": "discard_villain",
-							"filter_state_grab_until": [
-								{
-									"filter_properties": {
-										"type_code": "minion"
-									}
-								}
-							]
+							"filter_state_grab_until": ["minion"]
 						},
 						{
 							"name": "reveal_encounter",
@@ -2560,13 +2501,7 @@
 			]
 		},
 		"interrupt_reveal_encounter": {
-			"filter_state_trigger": [
-				{
-					"filter_properties": {
-						"type_code": "treachery"
-					}
-				}
-			],
+			"filter_state_trigger": ["treachery"],
 			"condition_board": {
 				"func_name": "count_tokens<3",
 				"func_params": {
@@ -3686,19 +3621,7 @@
 					"name": "exhaust_card",
 					"subject": "boardseek_and_choose",
 					"is_cost": true,
-					"filter_state_seek": [
-						{
-							"filter_same_controller": true,
-							"filter_is_exhausted": false,
-							"filter_properties": {
-								"type_code": "ally"
-							},
-							"filter_properties2": {
-								"trait_avenger": 1,
-								"comparison": "ge"
-							}
-						}
-					]
+					"filter_state_seek": ["filter_same_controller", "!filter_is_exhausted", "ally", "trait_avenger"]
 				},
 				{
 					"name": "save_variable",
@@ -3745,19 +3668,7 @@
 					"name": "exhaust_card",
 					"subject": "boardseek_and_choose",
 					"is_cost": true,
-					"filter_state_seek": [
-						{
-							"filter_same_controller": true,
-							"filter_is_exhausted": false,
-							"filter_properties": {
-								"type_code": "ally"
-							},
-							"filter_properties2": {
-								"trait_avenger": 1,
-								"comparison": "ge"
-							}
-						}
-					]
+					"filter_state_seek": ["filter_same_controller", "!filter_is_exhausted", "ally", "trait_avenger"]
 				},
 				{
 					"name": "save_variable",
@@ -4125,13 +4036,7 @@
 					"subject": "boardseek",
 					"subject_count": "all",
 					"is_cost": true,
-					"filter_state_seek": [
-						{
-							"filter_properties": {
-								"type_code": "minion"
-							}
-						}
-					]
+					"filter_state_seek": ["minion"]
 				},
 				{
 					"is_else": true,
@@ -4441,13 +4346,7 @@
 			"event_filters": {
 				"target": "host"
 			},
-			"filter_state_trigger": [
-				{
-					"filter_properties": {
-						"type_code": "hero"
-					}
-				}
-			],
+			"filter_state_trigger": ["hero"],
 			"is_optional_board": true,
 			"board": [
 				{
@@ -4567,11 +4466,7 @@
 						"func_name": "count_attachments",
 						"func_params": {
 							"subject": "self",
-							"filter_state_attachment": [
-								{
-									"filter_faceup": false
-								}
-							]
+							"filter_state_attachment": ["!filter_faceup"]
 						},
 						"multiplier": -1
 					}
@@ -4737,13 +4632,7 @@
 		},
 		"once_per_phase_per_player": {},
 		"interrupt_reveal_encounter": {
-			"filter_state_trigger": [
-				{
-					"filter_properties": {
-						"type_code": "treachery"
-					}
-				}
-			],
+			"filter_state_trigger": ["treachery"],
 			"board": [
 				{
 					"name": "mod_tokens",
@@ -4823,13 +4712,7 @@
 			"event_filters": {
 				"destination_grid": "enemies_my_hero"
 			},
-			"filter_state_trigger": [
-				{
-					"filter_properties": {
-						"type_code": "minion"
-					}
-				}
-			],
+			"filter_state_trigger": ["minion"],
 			"is_optional_board": true,
 			"board": [
 				{
@@ -4956,13 +4839,7 @@
 			"event_filters": {
 				"target": "host"
 			},
-			"filter_state_trigger": [
-				{
-					"filter_properties": {
-						"type_code": "hero"
-					}
-				}
-			],
+			"filter_state_trigger": ["hero"],
 			"is_optional_board": true,
 			"board": [
 				{
@@ -5397,13 +5274,7 @@
 			"event_filters": {
 				"target": "host"
 			},
-			"filter_state_trigger": [
-				{
-					"filter_properties": {
-						"type_code": "hero"
-					}
-				}
-			],
+			"filter_state_trigger": ["hero"],
 			"is_optional_board": true,
 			"board": [
 				{
@@ -6005,12 +5876,7 @@
 				{
 					"name": "exhaust_card",
 					"subject": "boardseek_and_choose",
-					"filter_state_seek": [
-						{
-							"filter_group": "group_friendly_current_hero_target",
-							"filter_is_exhausted": false
-						}
-					]
+					"filter_state_seek": ["group_friendly_current_hero_target", "!filter_is_exhausted"]
 				}
 			]
 		}
@@ -6040,13 +5906,7 @@
 					"token_name": "stunned",
 					"needs_subject": true,
 					"subject": "target",
-					"filter_state_subject": [
-						{
-							"filter_properties": {
-								"type_code": "minion"
-							}
-						}
-					]
+					"filter_state_subject": ["minion"]
 				},
 				{
 					"name": "mod_tokens",
@@ -6445,13 +6305,7 @@
 					"subject": "boardseek",
 					"subject_count": "all",
 					"is_cost": true,
-					"filter_state_seek": [
-						{
-							"filter_properties": {
-								"type_code": "minion"
-							}
-						}
-					]
+					"filter_state_seek": ["minion"]
 				},
 				{
 					"is_else": true,
@@ -6870,13 +6724,7 @@
 					"name": "mod_tokens",
 					"token_name": "stunned",
 					"modification": 1,
-					"subject": "target",
-					"needs_subject": true,
-					"filter_state_subject": [
-						{
-							"filter_group": "group_enemies"
-						}
-					]
+					"subject": "an_enemy"
 				},
 				{
 					"name": "attack",
@@ -7192,13 +7040,7 @@
 			"event_filters": {
 				"target": "host"
 			},
-			"filter_state_trigger": [
-				{
-					"filter_properties": {
-						"type_code": "hero"
-					}
-				}
-			],
+			"filter_state_trigger": ["hero"],
 			"is_optional_board": true,
 			"board": [
 				{
@@ -7493,13 +7335,7 @@
 								"func_name": "count_attachments",
 								"func_params": {
 									"subject": "trigger",
-									"filter_state_attachment": [
-										{
-											"filter_properties": {
-												"shortname": "Hunted"
-											}
-										}
-									]
+									"filter_state_attachment": ["Hunted"]
 								}
 							}
 						}
@@ -7940,13 +7776,7 @@
 					"selection_what_to_count": {
 						"func_name": "check_validity",
 						"func_params": {
-							"filter_state_trigger": [
-								{
-									"filter_properties": {
-										"type_code": "upgrade"
-									}
-								}
-							]
+							"filter_state_trigger": ["upgrade"]
 						}
 					}
 				}

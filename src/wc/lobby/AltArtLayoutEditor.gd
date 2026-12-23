@@ -3,7 +3,8 @@
 #positions the side icons and the portrait area of the alternate art shown,
 #and saves them in res://Sets/_alternate_art.json ("_side_icons_meta" and
 #"wc_meta"/"portrait" of that art).
-# - "Layout" shows the handles: drag them. Mouse wheel on an icon: scale of
+# - "Layout" shows the icons (drawn as SideIcons draws them, semi-transparent)
+#   and the portrait area: drag them. Mouse wheel on an icon: scale of
 #   all the icons; on the portrait: its size (shift: height only, ctrl: width
 #   only)
 # - "Save" writes the json (and updates the card data in memory)
@@ -12,13 +13,6 @@
 extends Control
 
 const JSON_PATH := "res://Sets/_alternate_art.json"
-const ICON_COLORS := {
-	"thwart": Color(0.2, 0.4, 1, 0.6),
-	"attack": Color(1, 0.15, 0.15, 0.6),
-	"defense": Color(0.1, 0.8, 0.2, 0.6),
-	"recover": Color(1, 0.8, 0, 0.6),
-	"heart": Color(1, 0.4, 0.7, 0.6),
-}
 const PORTRAIT_COLOR := Color(1, 1, 1, 0.25)
 const ICON_SIZE := 38.0
 
@@ -28,6 +22,7 @@ var art_name := ""
 var icons := {}        # icon -> Vector2 (card units)
 var icon_scale := 1.0
 var portrait := Rect2()  # image pixels
+var icon_offset := Vector2()  # offsets_by_type_code / _side_icons_meta "offsets" x, y
 var handles := {}
 var _dragging := ""
 var _drag_offset := Vector2()
@@ -72,22 +67,28 @@ func refresh(_card_id) -> void:
 	var type_code = card.get("type_code", "")
 	var side_icons = load("res://src/wc/SideIcons.gd").new()
 	var defaults: Dictionary = side_icons.icons_by_type_code.get(type_code, {})
-	var default_scale = side_icons.offsets_by_type_code.get(type_code, {}).get("scale", 1.0)
+	var default_offsets: Dictionary = side_icons.offsets_by_type_code.get(type_code, {})
+	var default_scale = default_offsets.get("scale", 1.0)
 	side_icons.free()
 	var art = card.get("alt_art", {}).get(art_name, {}) if art_name else {}
 	var meta = art.get("_side_icons_meta", {})
 	icons = {}
+	_icon_sizes = {}
 	for icon in defaults:
 		var v = meta.get("icons", {}).get(icon, defaults[icon])
 		icons[icon] = Vector2(v[0], v[1])
-	icon_scale = float(meta.get("offsets", {}).get("scale", default_scale))
+		if v.size() > 3:
+			_icon_sizes[icon] = Vector2(v[2], v[3])
+	var offsets = meta.get("offsets", {})
+	icon_scale = float(offsets.get("scale", default_scale))
+	icon_offset = Vector2(offsets.get("x", default_offsets.get("x", 0)), offsets.get("y", default_offsets.get("y", 0)))
 	var p = cfc.get_wc_meta(card_id).get("portrait", {})
 	var default_area = Rect2(60, 40, 170, 180) if type_code in ["hero", "alter_ego"] else Rect2(65, 45, 155, 155)
 	portrait = Rect2(p.get("x", default_area.position.x), p.get("y", default_area.position.y),
 			p.get("w", default_area.size.x), p.get("h", default_area.size.y))
-	for icon in icons:
-		handles[icon] = _handle(icon, ICON_COLORS.get(icon, Color(1, 1, 1, 0.6)))
 	handles["portrait"] = _handle("portrait", PORTRAIT_COLOR)
+	for icon in icons:
+		handles[icon] = _icon_handle(icon)
 	_on_layout_toggled()
 	_place_handles()
 
@@ -106,6 +107,20 @@ func _handle(name, color) -> ColorRect:
 		move_child(h, 0)
 	return h
 
+#an icon as SideIcons draws it (same texture, expand, keep aspect centered),
+#semi-transparent
+func _icon_handle(icon) -> TextureRect:
+	var h = TextureRect.new()
+	h.texture = load(CFConst.PATH_ASSETS + "icons/" + icon + ".png")
+	h.expand = true
+	h.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	h.modulate = Color(1, 1, 1, 0.55)
+	h.mouse_filter = MOUSE_FILTER_STOP
+	h.hint_tooltip = icon
+	h.connect("gui_input", self, "_on_handle_input", [icon])
+	add_child(h)
+	return h
+
 #where the image is drawn in the picture (stretch mode "keep aspect covered")
 func _image_rect() -> Rect2:
 	var tex = picture.texture if picture else null
@@ -116,6 +131,10 @@ func _image_rect() -> Rect2:
 			else min(rect_size.x / ts.x, rect_size.y / ts.y)
 	var ds = ts * s
 	return Rect2((rect_size - ds) / 2, ds)
+
+var _icon_sizes := {}
+func _icon_size(icon) -> Vector2:
+	return _icon_sizes.get(icon, Vector2(ICON_SIZE, ICON_SIZE))
 
 func _units_to_screen() -> Vector2:
 	return _image_rect().size / CFConst.CARD_SIZE
@@ -130,8 +149,10 @@ func _place_handles() -> void:
 	var r = _image_rect()
 	var u = _units_to_screen()
 	for icon in icons:
-		handles[icon].rect_position = r.position + icons[icon] * u
-		handles[icon].rect_size = Vector2(ICON_SIZE, ICON_SIZE) * icon_scale * u
+		#as SideIcons.set_icons: (x, y) + offset, texture size * scale
+		handles[icon].rect_position = r.position + (icons[icon] + icon_offset) * u
+		handles[icon].rect_min_size = _icon_size(icon) * icon_scale * u
+		handles[icon].rect_size = handles[icon].rect_min_size
 	var k = _pixels_to_screen()
 	handles["portrait"].rect_position = r.position + portrait.position * k
 	handles["portrait"].rect_size = portrait.size * k
@@ -150,10 +171,10 @@ func _on_handle_input(event, name) -> void:
 				portrait.size += d
 				portrait.position -= d / 2
 			else:
-				var center = icons[name] + Vector2(ICON_SIZE, ICON_SIZE) * icon_scale / 2
+				var center = icons[name] + _icon_size(name) * icon_scale / 2
 				icon_scale = max(0.1, icon_scale + 0.01 * step)
 				#keeps the icon under the mouse centered
-				icons[name] = center - Vector2(ICON_SIZE, ICON_SIZE) * icon_scale / 2
+				icons[name] = center - _icon_size(name) * icon_scale / 2
 			_place_handles()
 		accept_event()
 	elif event is InputEventMouseMotion and _dragging == name:
@@ -161,7 +182,7 @@ func _on_handle_input(event, name) -> void:
 		if name == "portrait":
 			portrait.position = pos / _pixels_to_screen()
 		else:
-			icons[name] = pos / _units_to_screen()
+			icons[name] = pos / _units_to_screen() - icon_offset
 		_place_handles()
 		accept_event()
 
@@ -191,6 +212,8 @@ func _on_save() -> void:
 	var saved_icons = {}
 	for icon in icons:
 		saved_icons[icon] = [stepify(icons[icon].x, 0.1), stepify(icons[icon].y, 0.1)]
+		if _icon_sizes.has(icon):
+			saved_icons[icon] += [_icon_sizes[icon].x, _icon_sizes[icon].y]
 	meta["icons"] = saved_icons
 	art["_side_icons_meta"] = meta
 	var wc_meta: Dictionary = art.get("wc_meta", {})

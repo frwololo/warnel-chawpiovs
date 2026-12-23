@@ -3734,13 +3734,13 @@
 			},
 			"_side_icons_meta": {
 				"offsets": {
-					"scale": 0.75
+					"scale": 0.81
 				},
 				"icons": {
-					"thwart": [7.4, 70.4],
-					"attack": [8.5, 101.7],
-					"defense": [7.4, 133.2],
-					"heart": [8.4, 169.9]
+					"thwart": [7.2, 66.5],
+					"attack": [7.6, 96.1],
+					"defense": [7.4, 126.7],
+					"heart": [8.4, 166.2]
 				}
 			},
 			"wc_meta": {
@@ -3822,11 +3822,11 @@
 			},
 			"_side_icons_meta": {
 				"offsets": {
-					"scale": 0.81
+					"scale": 0.84
 				},
 				"icons": {
-					"recover": [4.4, 68.9],
-					"heart": [2.2, 164.7]
+					"recover": [2.9, 64.6],
+					"heart": [5.9, 164.7]
 				}
 			},
 			"wc_meta": {

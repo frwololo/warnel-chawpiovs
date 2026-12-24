@@ -149,6 +149,48 @@
 					"h": 152
 				}
 			}
+		},
+		"M3t4lb0x": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/01001a_m3t4lb0x.jpg"
+				]
+			},
+			"wc_meta": {
+				"portrait": {
+					"x": 112,
+					"y": 50,
+					"w": 170,
+					"h": 180
+				}
+			}
+		},
+		"Regalia Jungler": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/01001a_regalia_jungler.jpg"
+				]
+			},
+			"_side_icons_meta": {
+				"icons": {
+					"thwart": [16, 70],
+					"attack": [17, 99.5],
+					"defense": [16, 128.5],
+					"heart": [8, 179]
+				},
+				"traits": {
+					"x": 169.4,
+					"y": 47.3
+				}
+			},
+			"wc_meta": {
+				"portrait": {
+					"x": 81,
+					"y": 83,
+					"w": 170,
+					"h": 180
+				}
+			}
 		}
 	},
 	"01001b": {
@@ -275,6 +317,31 @@
 					"h": 164
 				}
 			}
+		},
+		"Regalia Jungler": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/01001b_regalia_jungler.jpg"
+				]
+			},
+			"_side_icons_meta": {
+				"icons": {
+					"recover": [16, 69],
+					"heart": [15, 169]
+				},
+				"traits": {
+					"x": 105.1,
+					"y": 335.8
+				}
+			},
+			"wc_meta": {
+				"portrait": {
+					"x": 94,
+					"y": 118,
+					"w": 170,
+					"h": 180
+				}
+			}
 		}
 	},
 	"01010a": {
@@ -399,6 +466,59 @@
 					"h": 180
 				}
 			}
+		},
+		"M3t4lb0x": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/01010a_m3t4lb0x.jpg"
+				]
+			},
+			"_side_icons_meta": {
+				"icons": {
+					"thwart": [-1, 36],
+					"attack": [0, 74.5],
+					"defense": [0, 114.5],
+					"heart": [0, 155]
+				}
+			},
+			"wc_meta": {
+				"portrait": {
+					"x": 126,
+					"y": 31,
+					"w": 144,
+					"h": 154
+				}
+			}
+		},
+		"Regalia Jungler": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/01010a_regalia_jungler.jpg"
+				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.93
+				},
+				"icons": {
+					"thwart": [18.9, 71],
+					"attack": [17.9, 101.5],
+					"defense": [18.3, 129.8],
+					"heart": [17.9, 172]
+				},
+				"traits": {
+					"x": 184.4,
+					"y": 42.8
+				}
+			},
+			"wc_meta": {
+				"portrait": {
+					"x": 132,
+					"y": 103,
+					"w": 146,
+					"h": 156
+				}
+			}
 		}
 	},
 	"01010b": {
@@ -497,6 +617,34 @@
 				"traits": {
 					"x": 87.2,
 					"y": 338.4
+				}
+			}
+		},
+		"Regalia Jungler": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/01010b_regalia_jungler.jpg"
+				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.95
+				},
+				"icons": {
+					"recover": [17.9, 70.9],
+					"heart": [10, 184]
+				},
+				"traits": {
+					"x": 94.7,
+					"y": 335.8
+				}
+			},
+			"wc_meta": {
+				"portrait": {
+					"x": 103,
+					"y": 44,
+					"w": 170,
+					"h": 180
 				}
 			}
 		}
@@ -615,6 +763,55 @@
 					"h": 180
 				}
 			}
+		},
+		"M3t4lb0x": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/01019a_m3t4lb0x.jpg"
+				]
+			}
+		},
+		"Regalia Jungler": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/01019a_regalia_jungler.jpg"
+				]
+			},
+			"_side_icons_meta": {
+				"icons": {
+					"thwart": [17, 71],
+					"attack": [17.9, 99.5],
+					"defense": [17, 129.5],
+					"heart": [10, 188]
+				},
+				"traits": {
+					"x": 181.4,
+					"y": 44.3
+				}
+			},
+			"wc_meta": {
+				"portrait": {
+					"x": 73,
+					"y": 121,
+					"w": 170,
+					"h": 180
+				}
+			}
+		},
+		"Rose of Gondolin": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/01019a_rose_of_gondolin.jpg"
+				]
+			},
+			"wc_meta": {
+				"portrait": {
+					"x": 103,
+					"y": 19,
+					"w": 158,
+					"h": 168
+				}
+			}
 		}
 	},
 	"01019b": {
@@ -721,6 +918,46 @@
 					"y": 40,
 					"w": 170,
 					"h": 180
+				}
+			}
+		},
+		"Regalia Jungler": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/01019b_regalia_jungler.jpg"
+				]
+			},
+			"_side_icons_meta": {
+				"icons": {
+					"recover": [16, 70],
+					"heart": [17.9, 157]
+				},
+				"traits": {
+					"x": 97.7,
+					"y": 328.3
+				}
+			},
+			"wc_meta": {
+				"portrait": {
+					"x": 101,
+					"y": 52,
+					"w": 144,
+					"h": 154
+				}
+			}
+		},
+		"Rose of Gondolin": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/01019b_rose_of_gondolin.jpg"
+				]
+			},
+			"wc_meta": {
+				"portrait": {
+					"x": 96,
+					"y": 19,
+					"w": 164,
+					"h": 174
 				}
 			}
 		}
@@ -870,6 +1107,35 @@
 					"y": 32.6
 				}
 			}
+		},
+		"M3t4lb0x": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/01029a_m3t4lb0x.jpg"
+				]
+			}
+		},
+		"Regalia Jungler": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/01029a_regalia_jungler.jpg"
+				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.98
+				},
+				"icons": {
+					"thwart": [16.3, 70.3],
+					"attack": [16, 99.5],
+					"defense": [16, 128.5],
+					"heart": [11, 183]
+				},
+				"traits": {
+					"x": 162,
+					"y": 45.8
+				}
+			}
 		}
 	},
 	"01029b": {
@@ -976,6 +1242,26 @@
 				"icons": {
 					"recover": [8.4, 34.8],
 					"heart": [8.4, 132.6]
+				}
+			}
+		},
+		"Regalia Jungler": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/01029b_regalia_jungler.jpg"
+				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.96
+				},
+				"icons": {
+					"recover": [16.7, 70.7],
+					"heart": [14, 170]
+				},
+				"traits": {
+					"x": 102.1,
+					"y": 328.3
 				}
 			}
 		}
@@ -1094,6 +1380,36 @@
 					"h": 158
 				}
 			}
+		},
+		"Regalia Jungler": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/01040a_regalia_jungler.jpg"
+				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.89
+				},
+				"icons": {
+					"thwart": [17.9, 73],
+					"attack": [17.9, 103.4],
+					"defense": [18.1, 131.6],
+					"heart": [19.9, 172]
+				},
+				"traits": {
+					"x": 200.9,
+					"y": 42.8
+				}
+			},
+			"wc_meta": {
+				"portrait": {
+					"x": 77,
+					"y": 52,
+					"w": 138,
+					"h": 148
+				}
+			}
 		}
 	},
 	"01040b": {
@@ -1192,6 +1508,34 @@
 					"y": 51,
 					"w": 140,
 					"h": 150
+				}
+			}
+		},
+		"Regalia Jungler": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/01040b_regalia_jungler.jpg"
+				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.89
+				},
+				"icons": {
+					"recover": [19, 67.1],
+					"heart": [17, 144]
+				},
+				"traits": {
+					"x": 97.7,
+					"y": 326.8
+				}
+			},
+			"wc_meta": {
+				"portrait": {
+					"x": 105,
+					"y": 44,
+					"w": 142,
+					"h": 152
 				}
 			}
 		}
@@ -1474,6 +1818,51 @@
 					"h": 170
 				}
 			}
+		},
+		"M3t4lb0x": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/03001a_m3t4lb0x.jpg"
+				]
+			},
+			"wc_meta": {
+				"portrait": {
+					"x": 72,
+					"y": 32,
+					"w": 148,
+					"h": 158
+				}
+			}
+		},
+		"Regalia Jungler": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/03001a_regalia_jungler.jpg"
+				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.86
+				},
+				"icons": {
+					"thwart": [18.9, 73],
+					"attack": [20.9, 102.5],
+					"defense": [19.6, 132.1],
+					"heart": [17, 170]
+				},
+				"traits": {
+					"x": 194.9,
+					"y": 44.3
+				}
+			},
+			"wc_meta": {
+				"portrait": {
+					"x": 97,
+					"y": 89,
+					"w": 144,
+					"h": 154
+				}
+			}
 		}
 	},
 	"03001b": {
@@ -1560,6 +1949,34 @@
 					"y": 43,
 					"w": 170,
 					"h": 180
+				}
+			}
+		},
+		"Regalia Jungler": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/03001b_regalia_jungler.jpg"
+				]
+			},
+			"_side_icons_meta": {
+				"offsets": {
+					"scale": 0.96
+				},
+				"icons": {
+					"recover": [16.7, 70.7],
+					"heart": [14, 158]
+				},
+				"traits": {
+					"x": 99.1,
+					"y": 326.8
+				}
+			},
+			"wc_meta": {
+				"portrait": {
+					"x": 89,
+					"y": 47,
+					"w": 148,
+					"h": 158
 				}
 			}
 		}
@@ -1657,6 +2074,21 @@
 					"h": 170
 				}
 			}
+		},
+		"M3t4lb0x": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/04001a_m3t4lb0x.jpg"
+				]
+			},
+			"wc_meta": {
+				"portrait": {
+					"x": 99,
+					"y": 41,
+					"w": 170,
+					"h": 180
+				}
+			}
 		}
 	},
 	"04001b": {
@@ -1673,11 +2105,19 @@
 				},
 				"icons": {
 					"recover": [7.3, 72.5],
-					"heart": [7.3, 158.4]
+					"heart": [5.3, 180.4]
 				},
 				"traits": {
-					"x": 87.2,
-					"y": 338.4
+					"x": 106.6,
+					"y": 313
+				}
+			},
+			"wc_meta": {
+				"portrait": {
+					"x": 57,
+					"y": 82,
+					"w": 170,
+					"h": 180
 				}
 			}
 		},
@@ -1919,6 +2359,39 @@
 					"h": 122
 				}
 			}
+		},
+		"Regalia Jungler": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/05001a_regalia_jungler.jpg"
+				]
+			},
+			"_side_icons_meta": {
+				"icons": {
+					"thwart": [16, 70],
+					"attack": [15, 99.5],
+					"defense": [16, 129.5],
+					"heart": [9, 182]
+				},
+				"traits": {
+					"x": 179.9,
+					"y": 42.8
+				}
+			}
+		},
+		"Rose of Gondolin": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/05001a_rose_of_gondolin.jpg"
+				]
+			}
+		},
+		"Rose of Gondolin 2": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/05001a_rose_of_gondolin_2.jpg"
+				]
+			}
 		}
 	},
 	"05001b": {
@@ -2006,6 +2479,45 @@
 					"w": 152,
 					"h": 162
 				}
+			}
+		},
+		"Regalia Jungler": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/05001b_regalia_jungler.jpg"
+				]
+			},
+			"_side_icons_meta": {
+				"icons": {
+					"recover": [16, 71],
+					"heart": [20.9, 161]
+				},
+				"traits": {
+					"x": 99.1,
+					"y": 331.3
+				}
+			},
+			"wc_meta": {
+				"portrait": {
+					"x": 112,
+					"y": 44,
+					"w": 170,
+					"h": 180
+				}
+			}
+		},
+		"Rose of Gondolin": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/05001b_rose_of_gondolin.jpg"
+				]
+			}
+		},
+		"Rose of Gondolin 2": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/05001b_rose_of_gondolin_2.jpg"
+				]
 			}
 		}
 	},
@@ -2132,6 +2644,33 @@
 					"h": 164
 				}
 			}
+		},
+		"Regalia Jungler": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/06001a_regalia_jungler.jpg"
+				]
+			},
+			"_side_icons_meta": {
+				"icons": {
+					"thwart": [16, 71],
+					"attack": [16, 99.5],
+					"defense": [16, 128.5],
+					"heart": [15, 180]
+				},
+				"traits": {
+					"x": 173.9,
+					"y": 42.8
+				}
+			},
+			"wc_meta": {
+				"portrait": {
+					"x": 124,
+					"y": 89,
+					"w": 170,
+					"h": 180
+				}
+			}
 		}
 	},
 	"06001b": {
@@ -2218,6 +2757,31 @@
 					"y": 45,
 					"w": 154,
 					"h": 164
+				}
+			}
+		},
+		"Regalia Jungler": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/06001b_regalia_jungler.jpg"
+				]
+			},
+			"_side_icons_meta": {
+				"icons": {
+					"recover": [17, 71],
+					"heart": [12, 160]
+				},
+				"traits": {
+					"x": 99.1,
+					"y": 331.3
+				}
+			},
+			"wc_meta": {
+				"portrait": {
+					"x": 105,
+					"y": 51,
+					"w": 160,
+					"h": 170
 				}
 			}
 		}
@@ -3246,6 +3810,20 @@
 					"h": 180
 				}
 			}
+		},
+		"Rose of Gondolin": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/15001a_rose_of_gondolin.jpg"
+				]
+			}
+		},
+		"Rose of Gondolin 2": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/15001a_rose_of_gondolin_2.jpg"
+				]
+			}
 		}
 	},
 	"15001b": {
@@ -3297,6 +3875,20 @@
 					"w": 164,
 					"h": 174
 				}
+			}
+		},
+		"Rose of Gondolin": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/15001b_rose_of_gondolin.jpg"
+				]
+			}
+		},
+		"Rose of Gondolin 2": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/15001b_rose_of_gondolin_2.jpg"
+				]
 			}
 		}
 	},
@@ -5352,10 +5944,10 @@
 			},
 			"wc_meta": {
 				"portrait": {
-					"x": 141,
-					"y": 82,
-					"w": 158,
-					"h": 168
+					"x": 70,
+					"y": 103,
+					"w": 178,
+					"h": 188
 				}
 			}
 		},
@@ -5387,6 +5979,21 @@
 					"y": 102,
 					"w": 154,
 					"h": 164
+				}
+			}
+		},
+		"Rose of Gondolin": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/31001a_rose_of_gondolin.jpg"
+				]
+			},
+			"wc_meta": {
+				"portrait": {
+					"x": 90,
+					"y": 73,
+					"w": 170,
+					"h": 180
 				}
 			}
 		}
@@ -5448,6 +6055,13 @@
 					"w": 144,
 					"h": 154
 				}
+			}
+		},
+		"Rose of Gondolin": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/31002a_rose_of_gondolin.jpg"
+				]
 			}
 		}
 	},
@@ -5797,6 +6411,13 @@
 					"h": 178
 				}
 			}
+		},
+		"Rose of Gondolin": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/32030a_rose_of_gondolin.jpg"
+				]
+			}
 		}
 	},
 	"32030b": {
@@ -5912,6 +6533,13 @@
 					"w": 160,
 					"h": 170
 				}
+			}
+		},
+		"Rose of Gondolin": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/32030b_rose_of_gondolin.jpg"
+				]
 			}
 		}
 	},
@@ -7803,6 +8431,13 @@
 					"y": 32.6
 				}
 			}
+		},
+		"Rose of Gondolin": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/38001a_rose_of_gondolin.jpg"
+				]
+			}
 		}
 	},
 	"38001b": {
@@ -7923,6 +8558,13 @@
 					"x": 87.2,
 					"y": 338.4
 				}
+			}
+		},
+		"Rose of Gondolin": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/38001b_rose_of_gondolin.jpg"
+				]
 			}
 		}
 	},
@@ -8272,6 +8914,13 @@
 					"h": 160
 				}
 			}
+		},
+		"Rose of Gondolin": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/40037a_rose_of_gondolin.jpg"
+				]
+			}
 		}
 	},
 	"40037b": {
@@ -8379,6 +9028,13 @@
 					"w": 148,
 					"h": 158
 				}
+			}
+		},
+		"Rose of Gondolin": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/40037b_rose_of_gondolin.jpg"
+				]
 			}
 		}
 	},
@@ -9614,6 +10270,28 @@
 					"h": 180
 				}
 			}
+		},
+		"Rose of Gondolin": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/43001a_rose_of_gondolin.jpg"
+				]
+			}
+		},
+		"Rose of Gondolin 2": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/43001a_rose_of_gondolin_2.jpg"
+				]
+			},
+			"wc_meta": {
+				"portrait": {
+					"x": 103,
+					"y": 34,
+					"w": 170,
+					"h": 180
+				}
+			}
 		}
 	},
 	"43001b": {
@@ -9717,6 +10395,36 @@
 				"portrait": {
 					"x": 78,
 					"y": 50,
+					"w": 170,
+					"h": 180
+				}
+			}
+		},
+		"Rose of Gondolin": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/43001b_rose_of_gondolin.jpg"
+				]
+			},
+			"wc_meta": {
+				"portrait": {
+					"x": 130,
+					"y": 25,
+					"w": 162,
+					"h": 172
+				}
+			}
+		},
+		"Rose of Gondolin 2": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/43001b_rose_of_gondolin_2.jpg"
+				]
+			},
+			"wc_meta": {
+				"portrait": {
+					"x": 88,
+					"y": 40,
 					"w": 170,
 					"h": 180
 				}
@@ -11747,6 +12455,40 @@
 					"w": 156,
 					"h": 166
 				}
+			}
+		}
+	},
+	"31001b": {
+		"Rose of Gondolin": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/31001b_rose_of_gondolin.jpg"
+				]
+			}
+		}
+	},
+	"31002b": {
+		"Rose of Gondolin": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/31002b_rose_of_gondolin.jpg"
+				]
+			}
+		}
+	},
+	"38002": {
+		"Rose of Gondolin": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/38002_rose_of_gondolin.jpg"
+				]
+			}
+		},
+		"Rose of Gondolin 2": {
+			"urls": {
+				"en": [
+					"https://wololo.net/wc/images/alt_art/EN/38002_rose_of_gondolin_2.jpg"
+				]
 			}
 		}
 	}

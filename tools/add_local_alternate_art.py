@@ -13,7 +13,7 @@ added twice; everything else of the file is kept.
 """
 import argparse, glob, json, os, re
 
-ART_NAMES = ["Promo Art", "Promo Art 2", "Band of Sirens", "MC4DB Promo", "Merlin Promo", "Corbintm"]
+ART_NAMES = ["Promo Art", "Promo Art 2", "Band of Sirens", "MC4DB Promo", "Merlin Promo", "Corbintm", "Regalia Jungler", "Rose of Gondolin", "Rose of Gondolin 2", "M3t4lb0x"]
 URL = "https://wololo.net/wc/images/alt_art/{folder}/{filename}"
 FOLDERS = {"EN": "en", "FR": "fr"}
 

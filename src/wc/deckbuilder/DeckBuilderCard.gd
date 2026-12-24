@@ -17,7 +17,7 @@ var compress_height = false
 const QTY_DISPLAY_POS = Vector2(130, 30)
 const QTY_DISPLAY_POS_SMALL = Vector2(130, 5)	
 const QTY_EDIT_POS = Vector2(10, 30)
-const ALT_ART_SIZE = Vector2(24, 24)
+const ALT_ART_SIZE = Vector2(16, 16)
 const ALT_ART_MARGIN = 3.0
 const ALT_ART_BACKGROUND = Color(0, 0, 0, 0.6)
 
@@ -236,3 +236,11 @@ func _on_alt_art_downloaded(_card_id) -> void:
 func _place_alt_art_box() -> void:
 	if alt_art_box:
 		alt_art_box.rect_position = Vector2(card_size.x - alt_art_box.rect_size.x - 4, 4)
+
+#shows the texture of the card it replaces (DeckEdit.change_deck_card_id),
+#then its own art: CardFront plays the art transition between the two
+func transition_art_from(texture: Texture) -> void:
+	if !card_front or !texture:
+		return
+	card_front.art.texture = texture
+	set_card_art(true)

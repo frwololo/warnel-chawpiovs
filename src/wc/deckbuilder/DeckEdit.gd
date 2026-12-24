@@ -342,7 +342,11 @@ func change_deck_card_id(card, new_id):
 	var was_active = (card == current_active_card)
 	if was_active:
 		current_active_card = null
-	card.get_parent().remove_child(card)
+	var container = card.get_parent()
+	var index = card.get_index()
+	var position = card.position
+	var old_texture = card.card_front.art.texture if card.card_front else null
+	container.remove_child(card)
 	$Garbage.add_child(card)
 	if deck_data["slots"].has(new_id):
 		deck_data["slots"][new_id] += quantity
@@ -351,6 +355,15 @@ func change_deck_card_id(card, new_id):
 		var card_data = cfc.get_card_by_id(new_id)
 		var new_card = new_deck_card(card_data)
 		add_card_to_deck_container(new_card, card_data)
+		#in place of the old card (same container, same rank), not at the end
+		if new_card.get_parent() != container:
+			new_card.get_parent().remove_child(new_card)
+			container.add_child(new_card)
+		container.move_child(new_card, index)
+		new_card.position = position
+		#the art transition shader, as for an alternate art of the same id
+		if old_texture:
+			new_card.call_deferred("transition_art_from", old_texture)
 		if was_active:
 			current_active_card = new_card
 			new_card.set_target_highlight(CFConst.FOCUS_COLOUR_ACTIVE)

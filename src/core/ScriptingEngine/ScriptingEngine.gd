@@ -636,6 +636,15 @@ func _find_subjects_after_costs(script: ScriptTask, current_prev_subjects: Array
 	return result != before
 
 func call_task(_script_name, script) -> int: 
+	#a previous task of the same script may have changed the board (a card
+	#moved: flush_cache() only requests a flush, done at the next frame).
+	#Without this, a task run in the same frame read stale alterants:
+	#Doctor Octopus moved to set aside (Taunting Presence discarded with it),
+	#then remove_threat on Light at the End was still refused by Taunting
+	#Presence's cannot_remove_threat (test_1p_sinister_six_villain_defeat_taunting_presence,
+	#failed or passed depending on frame timing)
+	if !costs_dry_run():
+		cfc.flush_cache_as_needed()
 	var retcode = self.call(script.script_name, script)
 	if retcode is GDScriptFunctionState:
 		retcode = yield(retcode, "completed")

@@ -1,0 +1,173 @@
+{
+	"_comments": "Organizational Support exhausts Support Staff to pay for The Iliad: Support Staff can't then pay with its own resource too",
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Maria Hill"
+				}
+			},
+			{
+				"herodeckdata": {
+					"hero": "Iron Man"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				"Mister sinister - 1"
+			],
+			"schemes": [
+				"Taking Off - 2B"
+			],
+			"deck_villain": [
+				"Advance",
+				"Hydra Regular",
+				"Hydra Mercenary"
+			],
+			"others": [
+				{
+					"card": "Flight #40151",
+					"host": "Mister sinister"
+				}
+			],
+			"deck1": [
+				"Mockingbird"
+			],
+			"identity1": [
+				"Maria Hill"
+			],
+			"allies1": [],
+			"upgrade_support1": [
+				{
+					"card": "Support Staff",
+					"tokens": {
+						"staff": 2
+					}
+				},
+				{
+					"card": "Command Team"
+				}
+			],
+			"hand1": [
+				"The Iliad",
+				"Organizational Support",
+				"Strength",
+				"On the double"
+			],
+			"deck2": [
+				"Rocket Boots #01039"
+			],
+			"identity2": [
+				"Iron Man"
+			],
+			"upgrade_support2": [
+				"Mark V Helmet #01037"
+			],
+			"hand2": [
+				"Powered Gauntlets"
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "play",
+			"value": "The Iliad"
+		},
+		{
+			"type": "select",
+			"value": [
+				"Organizational Support"
+			]
+		},
+		{
+			"type": "select",
+			"value": [
+				"Support Staff",
+				"Command Team"
+			]
+		},
+		{
+			"type": "select",
+			"value": [
+				"Support Staff",
+				"Strength"
+			],
+			"expected_to_fail": true
+		},
+		{
+			"type": "select",
+			"value": "cancel",
+		}			
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Maria Hill"
+				}
+			},
+			{
+				"herodeckdata": {
+					"hero": "Iron Man"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				"Mister sinister - 1"
+			],
+			"schemes": [
+				"Taking Off - 2B"
+			],
+			"deck_villain": [
+				"Advance",
+				"Hydra Regular",
+				"Hydra Mercenary"
+			],
+			"others": [
+				{
+					"card": "Flight #40151",
+					"host": "Mister sinister"
+				}
+			],
+			"deck1": [
+				"Mockingbird"
+			],
+			"identity1": [
+				"Maria Hill"
+			],
+			"allies1": [],
+			"upgrade_support1": [
+				{
+					"card": "Support Staff",
+					"tokens": {
+						"staff": 2
+					}
+				},
+				{
+					"card": "Command Team"
+				}
+			],
+			"hand1": [
+				"The Iliad",
+				"Organizational Support",
+				"Strength"
+			],
+			"deck2": [
+				"Rocket Boots #01039"
+			],
+			"identity2": [
+				"Iron Man"
+			],
+			"upgrade_support2": [
+				"Mark V Helmet #01037"
+			],
+			"hand2": [
+				"Powered Gauntlets"
+			]
+		}
+	}
+}

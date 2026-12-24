@@ -342,6 +342,9 @@ func on_script_flushed(stack_object) -> void:
 func _get_tokens_state() -> Dictionary:
 	var state := {}
 	for guid in guidMaster.guid_to_object:
+		#ghost cards: created on each client's own schedule
+		if guidMaster.is_local_guid(guid):
+			continue
 		var object = guidMaster.guid_to_object[guid]
 		if typeof(object) != TYPE_OBJECT or !is_instance_valid(object) or !("tokens" in object):
 			continue
@@ -589,7 +592,10 @@ func _diff_token_snapshots(uid, snapshots:Dictionary) -> String:
 		for guid in sorted_guids:
 			var a = ref_state.get(guid, {})
 			var b = other_state.get(guid, {})
-			if !WCUtils.json_equal(a, b):
+			#both ways: json_equal(a, b) only checks that a's keys are in b
+			#(a token only the other client has was reported as identical,
+			#test_2p_echo_katana_other_player_event)
+			if !WCUtils.json_equal(a, b) or !WCUtils.json_equal(b, a):
 				lines.append("   " + str(guid) + " (" + str(guidMaster.guid_to_name.get(guid, "?")) + "): client " \
 					+ str(reference_id) + " " + to_json(a) + " vs client " + str(client_id) + " " + to_json(b))
 	if !lines:

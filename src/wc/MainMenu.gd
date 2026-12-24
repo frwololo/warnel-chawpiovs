@@ -697,7 +697,7 @@ func _on_OptionButton_item_selected(index):
 #otherwise
 #runs the sanity test suite in parallel instances (see TestShards.gd)
 func _on_Tests_pressed():
-	var test_filters = ["sanity"]
+	var test_filters = ["all"] #["sanity"]
 	var file:File = File.new()
 	if file.file_exists("res://Test/_tests.txt"):
 		_start_test_run(test_filters, false)

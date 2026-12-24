@@ -1481,7 +1481,12 @@ func flow_blocks_new_action() -> bool:
 	var work = next_ready_work()
 	if work == "death":
 		return true
-	return work == "phase" and stack_idle_pending()
+	#also while the stack_idle just fired is settling: the flow's next "phase"
+	#pick takes the stack objects created since as stack_idle's own, and
+	#doesn't fire stack_idle for them. A click in between (the very next
+	#frame) would get its stack_idle swallowed (Echo's Watch and Learn: the
+	#event tucked from another player never became Echo's player's)
+	return work == "phase" and (stack_idle_pending() or _stack_idle_settling)
 
 #called by PhaseContainer when the pick is "phase". Returns true if it just
 #emitted stack_idle: the phase step waits a frame for what it triggered
@@ -4241,6 +4246,25 @@ remotesync func remote_load_gamedata(json_data:Dictionary):
 
 	#Board State ()
 	cfc.NMAP.board.loadstate_from_json(json_data)
+
+	#ghosts of the previous game's cards
+	for i in range(get_team_size()):
+		var ghosthand = cfc.NMAP.get("ghosthand" + str(i+1), null)
+		if is_instance_valid(ghosthand) and ghosthand.has_method("purge_orphan_ghosts"):
+			ghosthand.purge_orphan_ghosts()
+
+	#start_phaseContainer starts the loaded step again once all clients are
+	#loaded, and step_about_to_start isn't on the stack: its card effects
+	#(a hero's __can_change_form at PLAYER_TURN) happened at a different time
+	#on each client (the master runs the rpc right away, the others when it
+	#arrives), while the stack already ran (Daredevil's
+	#signal_enable_daredevil_top_sense): tokens desync in
+	#test_2p_echo_katana_other_player_event (Echo, no token in the save).
+	#Applied here, during the load, on every client; the restart changes nothing
+	var step_details = {"step" : phaseContainer.current_step, "step_name": phaseContainer.get_current_phase_name()}
+	for card in cfc.NMAP.board.get_all_cards(true):
+		if is_instance_valid(card) and card.has_method("_game_step_about_to_start"):
+			card._game_step_about_to_start(null, step_details)
 
 	#gameobserver
 	theGameObserver.load_from_json(json_data.get("game_observer", {}))

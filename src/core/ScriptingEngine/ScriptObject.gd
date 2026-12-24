@@ -688,6 +688,11 @@ func get_excluded_subjects(run_type, stored_integer):
 			pass		
 		else:
 			to_exclude = _local_find_subjects(stored_integer, run_type, {"subject" : exclude_definition, "subject_exclude" : ""})
+	#a special payment primed in a payment window can't use the cards
+	#already used for the same payment (CardTemplate.get_resource_value_as_int_special)
+	for card in trigger_details.get(CFConst.PAYMENT_EXCLUDED_SUBJECTS, []):
+		if !card in to_exclude:
+			to_exclude.append(card)
 	return to_exclude	
 
 func _boardseek_subjects(stored_integer: int) -> Array:

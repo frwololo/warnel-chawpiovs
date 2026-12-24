@@ -6317,10 +6317,10 @@ func pay_as_resource(script):
 func _get_resource_sceng(script = null):	
 	return _get_script_sceng( "resource", script)
 
-func _get_script_sceng(trigger, script = null, run_bg_cost_check = true):
+func _get_script_sceng(trigger, script = null, run_bg_cost_check = true, extra_trigger_details := {}):
 	#var my_state = _state if _state else get_state_exec()
 	var trigger_card = script.owner if script else self
-	var trigger_details = {}
+	var trigger_details = extra_trigger_details.duplicate()
 	var card_scripts = retrieve_filtered_scripts(trigger_card, trigger, trigger_details)	
 	var state_scripts = get_state_scripts(card_scripts, trigger_card, trigger_details)
 	
@@ -6449,6 +6449,23 @@ func refresh_special_mana_resource_cache():
 	_resource_special_precompute_cache = {}				
 	set_resource_special_sceng(null)	
 
+#the cards this card's special payment (primed in a payment window) uses up:
+#the cards Organizational Support exhausts. The same payment can't use them
+#again (Support Staff exhausted for Organizational Support, then paying with
+#its own resource)
+func get_payment_reserved_subjects() -> Array:
+	var result = []
+	if !_resource_special_sceng:
+		return result
+	for task in _resource_special_sceng.scripts_queue:
+		if !task.is_cost:
+			continue
+		for subject in task.subjects:
+			if typeof(subject) == TYPE_OBJECT and is_instance_valid(subject) \
+					and subject != self and !subject in result:
+				result.append(subject)
+	return result
+
 func set_resource_special_sceng(new_sceng):
 	if _resource_special_sceng:
 		if !new_sceng:
@@ -6516,7 +6533,9 @@ func _build_resource_special_sceng_from_network(script, special_data):
 	sceng.network_prepaid_prime()
 	return sceng
 
-func get_resource_value_as_int_special(mode, script):
+#params (mode "prime"): "excluded_subjects", the cards already used for the
+#same payment, which this card's special payment can't use too
+func get_resource_value_as_int_special(mode, script, params := {}):
 	var cache_key = {
 		"owner": script.owner
 	}.hash()
@@ -6538,7 +6557,10 @@ func get_resource_value_as_int_special(mode, script):
 		"prime":
 			_cache_resource_value.erase(cache_key)	
 			_resource_special_precompute_cache.erase(cache_key)	
-			set_resource_special_sceng(_get_script_sceng("resource_special", script, false))
+			var extra_details = {}
+			if params.get("excluded_subjects"):
+				extra_details[CFConst.PAYMENT_EXCLUDED_SUBJECTS] = params["excluded_subjects"]
+			set_resource_special_sceng(_get_script_sceng("resource_special", script, false, extra_details))
 			if !_resource_special_sceng:
 				return null		
 			var sceng_return = _resource_special_sceng.execute(CFInt.RunType.PRIME_ONLY)
@@ -6974,6 +6996,14 @@ func get_translated_property(property):
 func _notification(what):
 	if what == NOTIFICATION_PREDELETE:
 		_free_orphaned_nodes()
+		#queue_free() unregisters too, but isn't called on every deletion
+		#path: a deleted card that stayed registered (Acute Tactility's
+		#interrupt_last_threat_removed, from a previous test) put
+		#last_threat_removed on the stack on one client only
+		#(test_2p_encounter_highway-robbery_return desync).
+		#At quit, the scripting bus can be freed first
+		if is_instance_valid(scripting_bus):
+			scripting_bus.unregister_card(self)
 
 func _free_orphaned_nodes():
 	var orphans = _removed_control_nodes.duplicate()

@@ -249,6 +249,19 @@ func register_card_signal(card, signal_name, has_interrupt:=false ):
 		
 		registered_signals[signal_name][card] = true		
 
+#true if a card still in the game listens to signal_name. Deleted cards are
+#dropped: a stale listener decided, on one client only, that a signal goes
+#on the stack (desync)
+func _has_valid_listener(registry:Dictionary, signal_name) -> bool:
+	var listeners:Dictionary = registry.get(signal_name, {})
+	if !listeners:
+		return false
+	for card in listeners.keys():
+		if is_instance_valid(card):
+			return true
+		listeners.erase(card)
+	return false
+
 func unregister_card(card):
 	for key in registered_signals:
 		registered_signals[key].erase(card)
@@ -257,10 +270,10 @@ func unregister_card(card):
 		registered_interrupt_signals[key].erase(card)		
 
 func get_signal_registered(signal_name):
-	if registered_interrupt_signals.get(signal_name, {}):
+	if _has_valid_listener(registered_interrupt_signals, signal_name):
 		return SignalLevel.INTERRUPT
 		
-	if registered_signals.get(signal_name, {}):
+	if _has_valid_listener(registered_signals, signal_name):
 		return SignalLevel.NORMAL
 	
 	return SignalLevel.NONE

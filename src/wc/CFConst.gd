@@ -1141,6 +1141,10 @@ enum PHASE_STEP {
 	SYSTEMS_CHECK		
 }
 
+#trigger_details key: cards a special payment primed in a payment window
+#can't use (already used for the same payment)
+const PAYMENT_EXCLUDED_SUBJECTS := "payment_excluded_subjects"
+
 const CAN_PRECOMPUTE : = [
 	"add_resource"
 ]

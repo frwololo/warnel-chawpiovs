@@ -11,6 +11,9 @@ var guid_to_object:Dictionary = {}
 var guid_to_name: Dictionary = {}
 var object_to_guid:Dictionary = {}
 var _guids_check_data_cache = {}	
+#guids of objects each client creates on its own schedule (ghost cards):
+#not from the shared counter, and left out of the sync checks
+var _local_guids:Dictionary = {}
 var _guids_check_data_hash_cache = ""	
 
 func int_to_guid(int_guid:int) -> String:
@@ -42,6 +45,28 @@ func set_guid(stuff) -> int:
 		guid_to_name[current_guid] = stuff.name
 	object_to_guid[stuff] = current_guid
 	return current_guid
+
+#a guid built from a name (e.g. from the real card's guid), not from the
+#shared counter: a ghost card is created when its card's alterants are
+#refreshed (frame timing, not stack order), so it is created at different
+#times on each client. Taking a number from the counter shifted the guids of
+#every card created after it, and the guid maps differed between clients
+#(Daredevil's top Sense card, test_2p_echo_watch_and_learn_hero_event_not_tucked)
+func set_local_guid(stuff, guid:String) -> String:
+	var previous = object_to_guid.get(stuff, "")
+	if previous == guid:
+		return guid
+	_local_guids[guid] = true
+	add_guid_to_object(guid, stuff)
+	if "canonical_name" in stuff:
+		guid_to_name[guid] = stuff.canonical_name
+	else:
+		guid_to_name[guid] = stuff.name
+	object_to_guid[stuff] = guid
+	return guid
+
+func is_local_guid(guid) -> bool:
+	return _local_guids.has(guid)
 
 func add_guid_to_object(guid, stuff):
 	_guids_check_data_cache = {}
@@ -95,6 +120,8 @@ func array_of_guid_to_objects(uids:Array, int_passthrough = false)-> Array:
 func get_guids_check_data(hash_mode = false):
 	if !_guids_check_data_cache:
 		for guid in guid_to_object:
+			if _local_guids.has(guid):
+				continue
 			_guids_check_data_cache[guid] = guid_to_name[guid]
 		_guids_check_data_hash_cache = WCUtils.ordered_hash(_guids_check_data_cache)
 	if hash_mode:
@@ -106,6 +133,7 @@ func reset():
 	guid_to_object = {}
 	guid_to_name = {}
 	object_to_guid = {}
+	_local_guids = {}
 	_guids_check_data_cache = {}	
 
 func replace_guids_to_objects (script_definition):

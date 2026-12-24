@@ -2248,9 +2248,11 @@ func instance_ghost_card(original_card, controller_id) -> Card:
 	var card = ._instance_card(card_id)
 	card.set_script(load("res://src/wc/GhostCard.gd"))
 
-	#TODO We set GUID here in the hope that all clients create their cards in the exact 
-	#same order. This might be a very flawed assertion could need a significant overhaul	
-	var _guid = guidMaster.set_guid(card)
+	#ghost cards are created when the real card's alterants are refreshed
+	#(frame timing): their guid comes from the real card, not from the shared
+	#counter (see GUID.set_local_guid)
+	var _guid = guidMaster.set_local_guid(card, "guid_ghost_" \
+			+ str(guidMaster.get_guid(original_card)).trim_prefix("guid_") + "_" + str(controller_id))
 	card.init_owner_hero_id(controller_id)
 	card.set_controller_hero_id(controller_id)	
 

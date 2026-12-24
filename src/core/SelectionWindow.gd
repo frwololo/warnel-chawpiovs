@@ -810,6 +810,10 @@ func card_clicked(dupe_selection: Card, origin_card) -> void:
 		dupe_selection.highlight.set_highlight(false)
 		grid_card_obj.set_selected(false)
 	else:
+		#a card a selected card's special payment already uses (Support
+		#Staff exhausted by Organizational Support) can't pay a second time
+		if origin_card in _get_reserved_by_selection():
+			return
 		var ret = _add_card_to_selection(origin_card)
 		if ret is GDScriptFunctionState && ret.is_valid(): # Still working.
 			ret = yield(ret, "completed")
@@ -826,11 +830,22 @@ func card_clicked(dupe_selection: Card, origin_card) -> void:
 		dupe.get_parent().set_selected(false)
 		selected_cards.remove(0)	
 
+#the cards the special payments of the selected cards use up
+func _get_reserved_by_selection() -> Array:
+	var result = []
+	for card in selected_cards:
+		if is_instance_valid(card) and card.has_method("get_payment_reserved_subjects"):
+			result += card.get_payment_reserved_subjects()
+	return result
+
 func _add_card_to_selection(origin_card):
 	if typeof(what_to_count) == TYPE_STRING:
 		var additional_method = what_to_count + "_special"
 		if origin_card.has_method(additional_method):
-			var ret = origin_card.call(additional_method, "prime", my_script)
+			#the cards already selected, and those their own special payments
+			#use, can't be used by this card's special payment too
+			var excluded = selected_cards + _get_reserved_by_selection()
+			var ret = origin_card.call(additional_method, "prime", my_script, {"excluded_subjects": excluded})
 			if ret is GDScriptFunctionState && ret.is_valid(): # Still working.
 				self.visible = false
 				ret = yield(ret, "completed")

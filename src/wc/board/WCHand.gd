@@ -213,9 +213,28 @@ func refresh_ghost_cards():
 	if self.name.to_lower().begins_with("ghost"):
 		_refresh_ghost_cards_needed = true
 
+#removes the ghosts whose real card is gone (deleted, or about to be).
+#check_ghost_card can't: it finds a ghost from its real card. Ghosts left
+#from a previous game stayed in the ghost hand, still listening to signals:
+#two Acute Tactility ghosts from a Daredevil test put last_threat_removed on
+#the stack on one client only (test_2p_encounter_highway-robbery_return)
+func purge_orphan_ghosts():
+	if !self.name.to_lower().begins_with("ghost"):
+		return
+	for c in self.get_all_cards():
+		if !c.has_method("get_real_card"):
+			continue
+		var real_card = c.get_real_card()
+		if is_instance_valid(real_card) and !real_card.is_queued_for_deletion() \
+				and real_card.is_inside_tree():
+			continue
+		remove_child(c)
+		c.queue_free()
+
 func check_ghost_cards():
 	if !_refresh_ghost_cards_needed:
 		return
+	purge_orphan_ghosts()
 	var hero_id = get_my_hero_id()
 	for pile_name_prefix in ["discard", "deck"]:
 		var pile_name = pile_name_prefix + str(hero_id)

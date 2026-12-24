@@ -341,7 +341,8 @@ static func get_villains_from_scheme(scheme_id, expert_mode:= false, villain_key
 	return results
 
 #every villain card id of a scenario: all stages of all its villains, normal
-#and expert, for every villain choice (alternate art chosen for the scenario)
+#and expert, for every villain choice, and their back sides (Norman Osborn's
+#Green Goblin - 1) (alternate art chosen for the scenario)
 static func get_all_villain_ids(scheme_id) -> Array:
 	var keys = [""]
 	var choice = get_villain_choice(scheme_id)
@@ -352,8 +353,13 @@ static func get_all_villain_ids(scheme_id) -> Array:
 		for expert_mode in [false, true]:
 			for villain_ids in get_villain_id_groups_from_scheme(scheme_id, expert_mode, villain_key):
 				for villain_id in villain_ids:
-					if !(villain_id in results):
-						results.append(villain_id)
+					var card = cfc.get_card_by_id(villain_id)
+					var back_id = str(card.get("back_card_code", "")) if card else ""
+					if back_id:
+						back_id = cfc.get_corrected_card_id(back_id, {}, false)
+					for card_id in [villain_id, back_id]:
+						if card_id and !(card_id in results):
+							results.append(card_id)
 	return results
 
 #returns an array of arrays, representing multiple stages of several villains

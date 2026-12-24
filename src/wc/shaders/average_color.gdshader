@@ -10,6 +10,9 @@ shader_type canvas_item;
 //from the current colour count less), so that a bit of art or text doesn't
 //darken it. Cheap for a small item, nothing to compute on the CPU. Its edges
 //can fade to transparent (fade)
+//With text_mode, it colours text instead (the traits label, drawn over that
+//background, with the same parameters): text_dark on a light background,
+//text_light on a dark one
 
 uniform sampler2D source;
 //the region, in uv of source: x, y, width, height
@@ -24,6 +27,13 @@ uniform float tolerance = 0.25;
 //the edges fade to transparent over this distance (left/right, top/bottom),
 //in uv of the item (0: no fade)
 uniform vec2 fade = vec2(0.0, 0.0);
+//text_mode: the item is text (glyph alpha from TEXTURE), coloured to stay
+//readable on the background colour
+uniform bool text_mode = false;
+uniform vec4 text_dark : hint_color = vec4(0.0, 0.0, 0.0, 1.0);
+uniform vec4 text_light : hint_color = vec4(0.85, 0.85, 0.85, 1.0);
+//background luminance (0 to 1) under which the text is text_light
+uniform float light_text_under = 0.4;
 
 //constant loop bounds (GLES2): 24 samples
 vec2 ring_uv(int i) {
@@ -60,13 +70,19 @@ void fragment() {
 			result = sum / weight_sum;
 		}
 	}
-	float alpha = 1.0;
-	if (fade.x > 0.0) {
-		alpha *= smoothstep(0.0, fade.x, UV.x) * smoothstep(0.0, fade.x, 1.0 - UV.x);
+	if (text_mode) {
+		float luminance = dot(result, vec3(0.299, 0.587, 0.114));
+		vec4 text = mix(text_dark, text_light, step(luminance, light_text_under));
+		COLOR = vec4(text.rgb, text.a * texture(TEXTURE, UV).a * COLOR.a);
+	} else {
+		float alpha = 1.0;
+		if (fade.x > 0.0) {
+			alpha *= smoothstep(0.0, fade.x, UV.x) * smoothstep(0.0, fade.x, 1.0 - UV.x);
+		}
+		if (fade.y > 0.0) {
+			alpha *= smoothstep(0.0, fade.y, UV.y) * smoothstep(0.0, fade.y, 1.0 - UV.y);
+		}
+		//modulate (and the ColorRect's own colour, white) still apply
+		COLOR = vec4(result, alpha) * COLOR;
 	}
-	if (fade.y > 0.0) {
-		alpha *= smoothstep(0.0, fade.y, UV.y) * smoothstep(0.0, fade.y, 1.0 - UV.y);
-	}
-	//modulate (and the ColorRect's own colour, white) still apply
-	COLOR = vec4(result, alpha) * COLOR;
 }

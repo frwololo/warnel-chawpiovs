@@ -102,6 +102,11 @@ var traits_y_by_type_code := {
 }
 var traits_x_offset_by_type_code := {}
 var traits_text_color := Color(0, 0, 0)
+#the text colour on a dark background (luminance under
+#traits_light_text_under, 0 to 1): the background's colour is computed by
+#a shader, the label uses the same shader to choose (text_mode)
+var traits_text_light_color := Color(0.85, 0.85, 0.85)
+var traits_light_text_under := 0.4
 #spacing added to the font's own kerning, in pixels of the font at
 #TRAITS_FONT_LOAD_SIZE (negative: tighter). Between every two letters, and
 #on spaces (also the gap between two traits). Read once, when the first
@@ -889,6 +894,10 @@ func _update_traits_background_color():
 		if traits_background.material:
 			traits_background.material = null
 		traits_background.color = traits_background_color
+		traits_label.material = null
+		var luminance = 0.299 * traits_background_color.r + 0.587 * traits_background_color.g + 0.114 * traits_background_color.b
+		traits_label.add_color_override("font_color",
+				traits_text_light_color if luminance < traits_light_text_under else traits_text_color)
 		return
 	var art_size = art.rect_size
 	if !art_size.x or !art_size.y:
@@ -921,3 +930,20 @@ func _update_traits_background_color():
 			fade.x / max(1.0, background_size.x), fade.y / max(1.0, background_size.y)))
 	#the shader multiplies its colour by the ColorRect's
 	traits_background.color = Color(1, 1, 1)
+
+	#the text: the same colour computation, black or light grey depending on it
+	if !traits_label.material:
+		var label_material = ShaderMaterial.new()
+		label_material.shader = AVERAGE_COLOR_SHADER
+		label_material.set_shader_param("text_mode", true)
+		traits_label.material = label_material
+	var text_material: ShaderMaterial = traits_label.material
+	text_material.set_shader_param("source", texture)
+	text_material.set_shader_param("region",
+			Color(region_position.x, region_position.y, region_size.x, region_size.y))
+	text_material.set_shader_param("margin", margin)
+	text_material.set_shader_param("text_dark", traits_text_color)
+	text_material.set_shader_param("text_light", traits_text_light_color)
+	text_material.set_shader_param("light_text_under", traits_light_text_under)
+	#the shader only keeps the glyphs' alpha
+	traits_label.add_color_override("font_color", Color(1, 1, 1))

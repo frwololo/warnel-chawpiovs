@@ -1,0 +1,96 @@
+{
+	"_comments": "Deathlok - Henry Hayes enters play: he searches the deck for S.H.I.E.L.D. Sidearm and attaches it to himself. Sidearm must not then use its own attach rule (choose another S.H.I.E.L.D. character: Maria Hill is in play), and still gets its 3 ammo counters (Uses)",
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Daredevil"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Rhino - 1 #01094",
+					"owner_hero_id": 0
+				}
+			],
+			"deck_villain": [
+				"Hydra Mercenary",
+				"Hydra Mercenary"
+			],
+			"schemes": [
+				{
+					"card": "01097b",
+					"tokens": {
+						"threat": 1
+					}
+				}
+			],
+			"identity1": [
+				{
+					"card": "Daredevil #60001a",
+					"owner_hero_id": 1,
+					"tokens": {
+						"__can_change_form": 1
+					}
+				}
+			],
+			"deck1": [
+				"Cross-Examination #60008",
+				"S.H.I.E.L.D. Sidearm #54020",
+				"Cross-Examination #60008"
+			],
+			"allies1": [
+				"Maria Hill #01067"
+			],
+			"hand1": [
+				"Deathlok #54013",
+				"Living Lie Detector #60010",
+				"Deposition #60009",
+				"Raising Hell #60011"
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "play",
+			"value": "Deathlok #54013",
+			"_comments": "paid with the 3 single-resource cards"
+		},
+		{
+			"type": "choose",
+			"value": "Yes"
+		},		
+		{
+			"type": "target",
+			"value": "Maria Hill #01067",
+			"expected_to_fail": true,
+			"_comments": "Sidearm must not offer to move to another S.H.I.E.L.D. character"
+		},
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"board": {
+			"allies1": [
+				"Maria Hill #01067",
+				"Deathlok #54013"
+			],
+			"deck1": [
+				"Cross-Examination #60008",
+				"Cross-Examination #60008"
+			],
+			"others": [
+				{
+					"card": "S.H.I.E.L.D. Sidearm #54020",
+					"host": "54013",
+					"tokens": {
+						"ammo": 3
+					}
+				}
+			],
+			"hand1": []
+		}
+	}
+}

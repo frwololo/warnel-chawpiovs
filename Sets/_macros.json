@@ -46,6 +46,21 @@
 									"var_name": "my_target"
 								}
 							]
+						},
+						{
+							"_comments": "already attached by the effect that put it into play (host_card: Deathlok - Henry Hayes and S.H.I.E.L.D. Sidearm): its own attach rule doesn't apply",
+							"condition": {
+								"func_name": "is_attached",
+								"func_params": {
+									"subject": "self"
+								}
+							},
+							"nested_tasks": [
+								{
+									"name": "forget_variable",
+									"var_name": "my_target"
+								}
+							]
 						}
 					],
 					"else": [
@@ -125,6 +140,21 @@
 									"var_name": "my_target"
 								}
 							]
+						},
+						{
+							"_comments": "already attached by the effect that put it into play (host_card: Deathlok - Henry Hayes and S.H.I.E.L.D. Sidearm): its own attach rule doesn't apply",
+							"condition": {
+								"func_name": "is_attached",
+								"func_params": {
+									"subject": "self"
+								}
+							},
+							"nested_tasks": [
+								{
+									"name": "forget_variable",
+									"var_name": "my_target"
+								}
+							]
 						}
 					],
 					"else": [
@@ -189,6 +219,21 @@
 								"func_params": {
 									"subject": "self",
 									"variable": "my_target"
+								}
+							},
+							"nested_tasks": [
+								{
+									"name": "forget_variable",
+									"var_name": "my_target"
+								}
+							]
+						},
+						{
+							"_comments": "already attached by the effect that put it into play (host_card: Deathlok - Henry Hayes and S.H.I.E.L.D. Sidearm): its own attach rule doesn't apply",
+							"condition": {
+								"func_name": "is_attached",
+								"func_params": {
+									"subject": "self"
 								}
 							},
 							"nested_tasks": [

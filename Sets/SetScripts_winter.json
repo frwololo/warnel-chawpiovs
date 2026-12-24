@@ -384,6 +384,7 @@
 	},
 	"Deathlok - Henry Hayes": {
 		"self_moved_to_board": {
+			"is_optional_board": true,
 			"board": [
 				{
 					"name": "host_card",

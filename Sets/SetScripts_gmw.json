@@ -3467,7 +3467,7 @@
 					"subject": "my_identity"
 				},
 				{
-					"name": "remove_threat",
+					"name": "thwart",
 					"amount": 5,
 					"subject": "a_scheme"
 				}

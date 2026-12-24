@@ -6450,13 +6450,14 @@
 			"__discount__": -1
 		},
 		"response_card_played": {
+			"_comments": "a (thwart) ability: thwart, not remove_threat, so that it counts as thwarting (thwart_happened: Superior Taste)",
 			"filter_state_trigger": [
 				"filter_same_controller"
 			],
 			"is_optional_board": true,
 			"board": [
 				{
-					"name": "remove_threat",
+					"name": "thwart",
 					"amount": 1,
 					"subject": "a_scheme"
 				}
@@ -9113,7 +9114,7 @@
 			"is_optional_board": true,
 			"board": [
 				{
-					"name": "remove_threat",
+					"name": "thwart",
 					"amount": 2,
 					"subject": "host"
 				},

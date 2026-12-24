@@ -657,7 +657,7 @@
 					]
 				},
 				{
-					"name": "remove_threat",
+					"name": "thwart",
 					"subject": "boardseek",
 					"subject_count": "all",
 					"needs_selection": true,
@@ -678,7 +678,7 @@
 				}
 			]
 		},
-		"_comments": "TODO X cost: X = resources paid; overpaid definition for X-cost cards; tag as thwart"
+		"_comments": "TODO X cost: X = resources paid; overpaid definition for X-cost cards"
 	},
 	"Stronger Together": {
 		"interrupt": {

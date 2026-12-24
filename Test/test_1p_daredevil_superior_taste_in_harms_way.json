@@ -1,0 +1,118 @@
+{
+	"_comments": "In Harm's Way (Hero Action (thwart): take 2 damage, remove 5 threat from a scheme) on Bomb Scare (7 threat) with Superior Taste attached: it thwarts, so Superior Taste responds and removes 2 more: Bomb Scare is defeated",
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Daredevil"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Rhino - 1 #01094",
+					"owner_hero_id": 0
+				}
+			],
+			"deck_villain": [
+				"Hydra Mercenary",
+				"Hydra Mercenary"
+			],
+			"schemes": [
+				{
+					"card": "01097b",
+					"tokens": {
+						"threat": 1
+					}
+				},
+				{
+					"card": "Bomb Scare",
+					"tokens": {
+						"threat": 7
+					}
+				}
+			],
+			"identity1": [
+				{
+					"card": "Daredevil #60001a",
+					"owner_hero_id": 1,
+					"tokens": {
+						"__can_change_form": 1
+					}
+				}
+			],
+			"deck1": [
+				"Cross-Examination #60008",
+				"Cross-Examination #60008"
+			],
+			"deck_sense1": [
+				"Acute Tactility #60002"
+			],
+			"others": [
+				{
+					"card": "Superior Taste #60006",
+					"owner_hero_id": 1,
+					"host": "Bomb Scare"
+				}
+			],
+			"hand1": [
+				"In Harm's Way #16160",
+				"Deposition #60009"
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "play",
+			"value": "In Harm's Way #16160",
+			"_comments": "paid with Deposition"
+		},
+		{
+			"type": "target",
+			"value": "Bomb Scare",
+			"_comments": "remove 5 threat"
+		},
+		{
+			"type": "choose",
+			"value": "yes",
+			"_comments": "Superior Taste: we thwarted the attached scheme, remove 2 more threat"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"board": {
+			"schemes": [
+				{
+					"card": "01097b",
+					"tokens": {
+						"threat": 1
+					}
+				}
+			],
+			"identity1": [
+				{
+					"card": "Daredevil #60001a",
+					"tokens": {
+						"damage": 2
+					}
+				}
+			],
+			"deck_sense1": [
+				"Superior Taste #60006",
+				"Acute Tactility #60002"
+			],
+			"hand1": [],
+			"discard1": [
+				"Deposition #60009",
+				"In Harm's Way #16160"
+			]
+		}
+	},
+	"test_conditions": {
+		"ignore_order": [
+			"discard1"
+		]
+	}
+}

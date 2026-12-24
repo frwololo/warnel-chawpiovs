@@ -1404,7 +1404,7 @@
 					"is_cost": true
 				},
 				{
-					"name": "remove_threat",
+					"name": "thwart",
 					"subject": "a_scheme",
 					"amount": {
 						"func_name": "count_paid_resource_types",

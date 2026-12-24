@@ -2747,34 +2747,65 @@
 		}
 	},
 	"Daredevil": {
-		"manual": {
-			"board": {
-				"Superhuman Senses": [
-					{
-						"name": "constraints",
-						"is_cost": true,
-						"tags": [
-							"action_ability"
-						]
-					},
-					{
-						"name": "pay_cost",
-						"is_cost": true,
-						"cost": "subject_cost",
-						"subject": "index",
-						"subject_index": "top",
-						"subject_count": 1,
-						"src_container": "deck_sense"
-					},
-					{
-						"name": "play_card",
-						"subject": "index",
-						"subject_index": "top",
-						"subject_count": 1,
-						"src_container": "deck_sense"
-					}
-				]
-			}
+		"_comments": "Superhuman Senses: the top card of the Sense deck can be played as if it were in hand (can_play_as_if_in_hand, as Magik's top deck): it shows in the ghost hand, with its cost alterants",
+		"unblank": {
+			"_silent": true,
+			"board": [
+				{
+					"name": "send_signal",
+					"signal_name": "signal_enable_daredevil_top_sense"
+				}
+			]
+		},
+		"pile_top_card_changed": {
+			"_silent": true,
+			"event_filters": {
+				"pile_name": "deck_sense_my_hero"
+			},
+			"board": [
+				{
+					"name": "send_signal",
+					"signal_name": "signal_enable_daredevil_top_sense"
+				}
+			]
+		},
+		"identity_changed_form": {
+			"_silent": true,
+			"trigger": "self",
+			"board": [
+				{
+					"name": "send_signal",
+					"signal_name": "signal_enable_daredevil_top_sense"
+				}
+			]
+		},
+		"response_signal_enable_daredevil_top_sense": {
+			"_silent": true,
+			"board": [
+				{
+					"name": "view_card",
+					"subject": "index",
+					"subject_index": "top",
+					"subject_count": 1,
+					"src_container": "deck_sense"
+				},
+				{
+					"name": "save_variable",
+					"var_name": "my_top_card",
+					"var_type": "subject",
+					"value": "previous"
+				}
+			]
+		},
+		"alterants": {
+			"board": [
+				{
+					"trigger": "my_top_card",
+					"filter_task": "get_property",
+					"filter_property_name": "can_play_as_if_in_hand",
+					"alteration": 1
+				}
+			]
 		},
 		"card_moved_to_pile": {
 			"event_filters": {
@@ -6149,7 +6180,8 @@
 			{
 				"name": "deck_sense",
 				"faceup": true,
-				"can_view": true
+				"can_view": true,
+				"groups": ["player_ghostable_pile"]
 			}
 		],
 		"additional_cards_set_aside": [

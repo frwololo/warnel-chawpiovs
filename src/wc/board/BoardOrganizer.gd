@@ -115,6 +115,9 @@ func setup(def:Dictionary, hero_id, _scale = 0):
 				if new_child:
 					new_child.faceup_cards = child.get("faceup", new_child.faceup_cards)
 					new_child.can_view_if_faceup = child.get("can_view", new_child.can_view_if_faceup)
+					#extra_player_decks "groups" (Daredevil's Sense deck: player_ghostable_pile)
+					for group in child.get("groups", []):
+						new_child.add_to_group(group)
 			"grid":
 				new_child = cfc.NMAP.board.get_grid(child.get("name", "") + hero_id_str)
 			_:

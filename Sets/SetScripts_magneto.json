@@ -1079,7 +1079,10 @@
 					"trait": "superpower",
 					"subject": "tutor",
 					"subject_count": "all",
-					"src_container": "hand_my_hero"
+					"src_container": [
+						"hand_my_hero",
+						"ghosthand_my_hero"
+					]
 				}
 			},
 			"board": [

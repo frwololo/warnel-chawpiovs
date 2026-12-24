@@ -175,7 +175,10 @@ func retrieve_ghostable_scripts(card):
 	if !parent:
 		return null
 
-	if !parent.is_in_group("player_discard") and !parent.is_in_group("player_deck"):
+	#player_ghostable_pile: another pile whose cards can get a ghost
+	#(Daredevil's Sense deck, extra_player_decks "groups")
+	if !parent.is_in_group("player_discard") and !parent.is_in_group("player_deck") \
+			and !parent.is_in_group("player_ghostable_pile"):
 		return	null
 		
 	var card_scripts = card.retrieve_scripts("manual", {"requesting_hero_id" :  get_my_hero_id()})

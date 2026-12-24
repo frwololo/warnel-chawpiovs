@@ -846,7 +846,7 @@ func matches_filters(_filters:Dictionary, owner_card, _trigger_details):
 		{"from":"_event_source_hero" , "to": event_source_hero_id},					
 	]
 
-	var zones = ["hand"] +\
+	var zones = ["hand", "ghosthand"] +\
 	 CFConst.HERO_GRID_SETUP.keys() +\
 	 CFConst.ALL_TYPE_GROUPS +\
 	 CFConst.PER_PLAYER_MODIFIABLE_KEYS +\
@@ -1138,7 +1138,7 @@ static func static_pre_task_prime(script_definition, owner, script = null, prev_
 			var value = script.retrieve_integer_subproperty(key, more_replacements, 0)
 			_replacements.append ({"from" : "_" + key, "to": value})
 
-	var zones = ["", "hand"] +\
+	var zones = ["", "hand", "ghosthand"] +\
 	 CFConst.HERO_GRID_SETUP.keys() +\
 	 CFConst.ALL_TYPE_GROUPS +\
 	 CFConst.PER_PLAYER_MODIFIABLE_KEYS +\

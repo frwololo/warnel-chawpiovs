@@ -538,8 +538,9 @@ func load_hero(_hero_id, _decks_data = []):
 		reload_texture(self)
 		#its alternate arts first in the download queue
 		gameData.cardImageDownloader.add_alt_arts(hero_id, true)
-		if _alter_ego_id():
-			gameData.cardImageDownloader.add_alt_arts(_alter_ego_id(), true)
+		for card_id in _identity_ids():
+			if card_id != hero_id:
+				gameData.cardImageDownloader.add_alt_arts(card_id, true)
 		last_deck_id = load_last_used_deck(hero_id)
 	if (decks_data):	
 		var current_idx = 0
@@ -678,8 +679,23 @@ func _update_alt_art_button() -> void:
 			current = "" #chosen in another language: the normal art is shown
 		alt_art_button.hint_tooltip = current if current else tr("TIP_NORMAL_ART")
 
-#next alternate art of the hero (normal art after the last one); the
-#alter-ego gets the art of the same name if it has it, else its normal art
+#all the hero and alter-ego cards of the hero's set (card_set_code): its
+#alter-ego, and the other levels of a hero with several (Ironheart)
+func _identity_ids() -> Array:
+	var card_data = cfc.get_card_by_id(hero_id) if hero_id else null
+	var set_code = card_data.get("card_set_code", "") if card_data else ""
+	if !set_code:
+		return [str(hero_id)] if card_data else []
+	var result = []
+	for card_id in cfc.card_definitions:
+		var card = cfc.card_definitions[card_id]
+		if card.get("card_set_code", "") == set_code and card.get("type_code", "") in ["hero", "alter_ego"]:
+			result.append(str(card_id))
+	return result
+
+#next alternate art of the hero (normal art after the last one); its other
+#hero and alter-ego cards (_identity_ids) get the art of the same name if
+#they have it, else their normal art
 func _on_AltArt_pressed():
 	if !hero_id:
 		return
@@ -687,11 +703,9 @@ func _on_AltArt_pressed():
 	#an art chosen in another language isn't shown (normal art): next is the first art
 	var idx = max(0, arts.find(cfc.get_selected_alt_art(hero_id)))
 	var next_art = arts[(idx + 1) % arts.size()]
-	cfc.set_selected_alt_art(hero_id, next_art)
-	var alter_ego_id = _alter_ego_id()
-	if alter_ego_id:
-		var same = next_art if (next_art and next_art in cfc.get_available_alt_arts(alter_ego_id)) else ""
-		cfc.set_selected_alt_art(alter_ego_id, same)
+	for card_id in _identity_ids():
+		var same = next_art if (next_art and next_art in cfc.get_available_alt_arts(card_id)) else ""
+		cfc.set_selected_alt_art(card_id, same)
 	reload_texture()
 
 func _on_alt_art_downloaded(card_id) -> void:

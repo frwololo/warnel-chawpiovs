@@ -333,6 +333,31 @@ func card_quantity_changed(card, before, after):
 	count_deck_aspects() #is this necessary ?
 	reorganize_deck()
 	
+#a deck card switched to another id of the same card (an "alternate_art"
+#duplicate, DeckBuilderCard.get_art_options): its slot moves to that id
+func change_deck_card_id(card, new_id):
+	var old_id = card.canonical_id
+	var quantity = deck_data["slots"].get(old_id, 0)
+	deck_data["slots"].erase(old_id)
+	var was_active = (card == current_active_card)
+	if was_active:
+		current_active_card = null
+	card.get_parent().remove_child(card)
+	$Garbage.add_child(card)
+	if deck_data["slots"].has(new_id):
+		deck_data["slots"][new_id] += quantity
+	else:
+		deck_data["slots"][new_id] = quantity
+		var card_data = cfc.get_card_by_id(new_id)
+		var new_card = new_deck_card(card_data)
+		add_card_to_deck_container(new_card, card_data)
+		if was_active:
+			current_active_card = new_card
+			new_card.set_target_highlight(CFConst.FOCUS_COLOUR_ACTIVE)
+			new_card.activate_quantity_editor()
+		show_preview(new_card)
+	reorganize_deck()
+
 func reorganize_deck():
 	var total_cards = 0
 	var hero_cards = 0
@@ -560,6 +585,7 @@ func add_card_to_deck_container(card, card_data):
 	card._control.connect("mouse_exited", card, "lose_focus")
 	card.monitoring = true
 	card.connect("quantity_changed", self, "card_quantity_changed")
+	card.enable_alt_art()
 
 var _max_types_cache = []	
 func compute_max_types():

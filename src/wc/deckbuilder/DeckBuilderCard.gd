@@ -17,6 +17,11 @@ var compress_height = false
 const QTY_DISPLAY_POS = Vector2(130, 30)
 const QTY_DISPLAY_POS_SMALL = Vector2(130, 5)	
 const QTY_EDIT_POS = Vector2(10, 30)
+const ALT_ART_SIZE = Vector2(48, 48)
+
+#alternate art button (deck cards only, DeckEdit.add_card_to_deck_container):
+#cycles through the card's arts, see get_art_options
+var alt_art_button: TextureButton = null
 
 func enforce_deckbuilding_rules(value):
 	enforce_rules = value
@@ -36,6 +41,7 @@ func activate_quantity_editor():
 	init_quantity_scene()
 	quantity_scene.edit_mode()
 	quantity_scene.rect_position = QTY_EDIT_POS 
+	_place_alt_art_button()
 
 func deactivate_quantity_editor():
 	if !quantity_scene:
@@ -44,12 +50,14 @@ func deactivate_quantity_editor():
 	if quantity < 2:
 		quantity_scene.queue_free()
 		quantity_scene = null
+		_place_alt_art_button()
 		return
 		
 	quantity_scene.display_mode()
 	quantity_scene.rect_position = QTY_DISPLAY_POS
 	if compress_height:
 		quantity_scene.rect_position = QTY_DISPLAY_POS_SMALL
+	_place_alt_art_button()
 	
 func set_target_position(next_position):
 	_set_target_position(next_position)
@@ -79,6 +87,7 @@ func init_quantity_scene():
 			quantity_scene.rect_position = QTY_DISPLAY_POS_SMALL			
 		quantity_scene.rect_scale = Vector2(0.7, 0.7)
 	quantity_scene.set_quantity(quantity)		
+	_place_alt_art_button()
 
 func set_compress_height(value:bool):
 	compress_height = value	
@@ -86,6 +95,7 @@ func set_compress_height(value:bool):
 		quantity_scene.rect_position = QTY_DISPLAY_POS
 		if compress_height:
 			quantity_scene.rect_position = QTY_DISPLAY_POS_SMALL	
+	_place_alt_art_button()
 
 func gain_focus():
 	main_scene.show_preview(self)
@@ -126,3 +136,99 @@ func _on_Card_gui_input(event) -> void:
 		if event.is_pressed() and event.get_button_index() == 1 :
 			main_scene.card_clicked(self)	
 			
+
+#the arts a deck card can cycle through, as [card id, alternate art name]
+#("" for the card's normal art):
+# - the card's ids: its normal one, and the duplicates with "alternate_art"
+#   (cfc.reverse_duplicates of the card it duplicates, or of itself). For a
+#   card that is itself an alternate art, its normal one is the first card
+#   of that family without "alternate_art"
+# - for each id, its alternate arts (Sets/_alternate_art.json) on disk
+func get_art_options() -> Array:
+	var card_id = str(canonical_id)
+	var root = str(cfc.duplicates.get(card_id, card_id))
+	var family = [root] + cfc.reverse_duplicates.get(root, [])
+	var normal_id = card_id
+	if _is_alternate_art_id(card_id):
+		for id in family:
+			if !_is_alternate_art_id(id):
+				normal_id = str(id)
+				break
+	var ids = [normal_id]
+	for id in family:
+		if _is_alternate_art_id(id) and !(str(id) in ids):
+			ids.append(str(id))
+	if !(card_id in ids):
+		ids.append(card_id)
+	var options = []
+	for id in ids:
+		options.append([id, ""])
+		for art_name in cfc.get_available_alt_arts(id):
+			options.append([id, art_name])
+	return options
+
+func _is_alternate_art_id(id) -> bool:
+	var card = cfc.get_card_by_id(id)
+	return card != null and card.get("alternate_art", false)
+
+func enable_alt_art() -> void:
+	gameData.cardImageDownloader.add_alt_arts(canonical_id, true)
+	if !alt_art_button:
+		alt_art_button = TextureButton.new()
+		alt_art_button.name = "AltArt"
+		alt_art_button.texture_normal = load("res://assets/icons/alt_art.png")
+		alt_art_button.texture_hover = load("res://assets/icons/alt_art_hover.png")
+		alt_art_button.expand = true
+		alt_art_button.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
+		alt_art_button.rect_min_size = ALT_ART_SIZE
+		alt_art_button.rect_size = ALT_ART_SIZE
+		alt_art_button.connect("pressed", self, "_on_alt_art_pressed")
+		add_child(alt_art_button)
+		gameData.cardImageDownloader.connect("download_complete", self, "_on_alt_art_downloaded")
+	refresh_alt_art_button()
+
+func refresh_alt_art_button() -> void:
+	if !alt_art_button:
+		return
+	var options = get_art_options()
+	alt_art_button.visible = options.size() > 1
+	if alt_art_button.visible:
+		var current = options[_current_art_index(options)]
+		alt_art_button.hint_tooltip = current[1] if current[1] else tr("TIP_NORMAL_ART")
+	_place_alt_art_button()
+
+#an art chosen in another language isn't shown: the card's normal art
+func _current_art_index(options: Array) -> int:
+	var card_id = str(canonical_id)
+	var idx = options.find([card_id, cfc.get_selected_alt_art(card_id)])
+	if idx < 0:
+		idx = options.find([card_id, ""])
+	return int(max(0, idx))
+
+#to the right of the quantity (or where it would be)
+func _place_alt_art_button() -> void:
+	if !alt_art_button:
+		return
+	if quantity_scene:
+		alt_art_button.rect_position = quantity_scene.rect_position \
+				+ Vector2(quantity_scene.rect_size.x * quantity_scene.rect_scale.x + 6, 0)
+	else:
+		alt_art_button.rect_position = QTY_DISPLAY_POS_SMALL if compress_height else QTY_DISPLAY_POS
+
+#next art: an alternate art of the same id is saved in the settings (as for
+#heroes), another id replaces the card in the deck (DeckEdit)
+func _on_alt_art_pressed() -> void:
+	var options = get_art_options()
+	if options.size() < 2:
+		return
+	var next = options[(_current_art_index(options) + 1) % options.size()]
+	cfc.set_selected_alt_art(next[0], next[1])
+	if next[0] != str(canonical_id):
+		main_scene.change_deck_card_id(self, next[0])
+		return
+	set_card_art(true)
+	refresh_alt_art_button()
+	main_scene.show_preview(self)
+
+func _on_alt_art_downloaded(_card_id) -> void:
+	refresh_alt_art_button()

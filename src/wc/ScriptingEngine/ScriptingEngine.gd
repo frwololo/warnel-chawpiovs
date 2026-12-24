@@ -1054,8 +1054,14 @@ func save_variable(script:ScriptTask) -> int:
 			for subject in subjects:
 				subject.script_variables[var_name] = result
 	#alterants can read a variable (Rogue's traits): cached properties
-	#must be computed again
-	cfc.flush_cache()
+	#must be computed again.
+	#Not for a resource precompute (Organizational Support's
+	#"force_run_at_prime" my_precompute_subjects): the variable only feeds that
+	#computation, and the flush made every card check its costs again, which
+	#precomputed Organizational Support's resources again, which flushed
+	#again... every frame, as long as it sat in hand
+	if run_type != CFInt.RunType.PRECOMPUTE:
+		cfc.flush_cache()
 	return retcode
 
 
@@ -1215,8 +1221,9 @@ func forget_variable(script:ScriptTask) -> int:
 		return retcode
 	
 
-	script.owner.script_variables.erase(var_name)
-	cfc.flush_cache()
+	#flush only if there was something to forget
+	if script.owner.script_variables.erase(var_name):
+		cfc.flush_cache()
 	return retcode
 
 func deal_damage(script:ScriptTask) -> int:

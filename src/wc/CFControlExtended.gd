@@ -2791,6 +2791,20 @@ func get_all_cards_from_containers(container_names) -> Array:
 		for i in gameData.get_team_size():
 			var hero_id = i+1
 			container_names.append(prefix + str(hero_id))
+
+	#"all_my_hero" ("all" + hero id): every zone of a hero but the board, its
+	#hand and piles (deck, discard, extra decks such as Daredevil's Sense
+	#deck), e.g. to look for its cards that can be played (can_be_played)
+	for container_name in container_names.duplicate():
+		if !container_name.begins_with("all") or !container_name.substr(3).is_valid_integer():
+			continue
+		var hero_id = container_name.substr(3)
+		container_names.erase(container_name)
+		var zones = ["hand", "deck", "discard"]
+		if NMAP.has("board"):
+			zones += NMAP.board.heroes_extra_deck_names()
+		for zone in zones:
+			container_names.append(zone + hero_id)
 		
 	return .get_all_cards_from_containers(container_names)
 	

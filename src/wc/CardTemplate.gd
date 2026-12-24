@@ -5149,6 +5149,24 @@ func get_param_subjects(params, script:ScriptObject = null):
 		return new_subjects
 	return subjects		
 
+#1 if the subject card can be played by this card's controller where it is:
+#in their hand, or as if it were in their hand (can_play_as_if_in_hand: it
+#has a ghost card in their ghost hand, e.g. the top of Daredevil's Sense
+#deck). Doesn't check its cost or timing (Deft Focus: "is there a card my
+#discount can apply to")
+func can_be_played(params = {}, script:ScriptObject = null) -> int:
+	var subject = get_param_subject(params, script)
+	if !subject:
+		return 0
+	var hero_id = str(get_controller_hero_id())
+	var parent = subject.get_parent()
+	if parent and parent.name.to_lower() == "hand" + hero_id:
+		return 1
+	var ghost = subject.get_ghost_card() if subject.has_method("get_ghost_card") else null
+	if ghost and ghost.get_parent() and ghost.get_parent().name.to_lower() == "ghosthand" + hero_id:
+		return 1
+	return 0
+
 func script_constraints(params = {}, script:ScriptObject = null):
 	var subject = get_param_subject(params, script)
 	if !subject:

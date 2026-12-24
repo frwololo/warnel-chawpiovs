@@ -1,0 +1,139 @@
+{
+	"_comments": "Enhanced Olfaction on the main scheme (1 threat). Daredevil plays Daredevil's Billy Club: Move in Shadow's response (after you play a card) removes the last threat, Enhanced Olfaction is discarded (interrupt) and the next card played this phase costs 2 less. The top card of the Sense deck (Acute Tactility, cost 1) should then be free. Suspected bug: the discount ends with the card_played event of Billy Club, the one Move in Shadow responds to",
+	"test_conditions": {
+		"ignore_order": [
+			"deck_sense1",
+			"upgrade_support1"
+		]
+	},
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Daredevil"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Rhino - 1 #01094",
+					"owner_hero_id": 0
+				}
+			],
+			"deck_villain": [
+				"Hydra Mercenary",
+				"Hydra Mercenary"
+			],
+			"schemes": [
+				{
+					"card": "01097b",
+					"tokens": {
+						"threat": 1
+					}
+				}
+			],
+			"identity1": [
+				{
+					"card": "Daredevil #60001a",
+					"owner_hero_id": 1,
+					"tokens": {
+						"__can_change_form": 1
+					}
+				}
+			],
+			"deck1": [
+				"Cross-Examination #60008",
+				"Cross-Examination #60008"
+			],
+			"deck_sense1": [
+				"Heightened Hearing #60004",
+				"Acute Tactility #60002"
+			],
+			"upgrade_support1": [
+				"Move in Shadow #60027"
+			],
+			"others": [
+				{
+					"card": "Enhanced Olfaction #60003",
+					"owner_hero_id": 1,
+					"host": "01097b"
+				}
+			],
+			"hand1": [
+				"Daredevil's Billy Club #60017",
+				"Living Lie Detector #60010"
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "play",
+			"value": "Daredevil's Billy Club #60017",
+			"_comments": "paid with Living Lie Detector"
+		},
+		{
+			"type": "activate",
+			"value": "Move in Shadow #60027",
+			"_comments": "response: after you play a card, remove 1 threat from a scheme"
+		},
+		{
+			"type": "target",
+			"value": "01097b",
+			"_comments": "the last threat of the main scheme"
+		},
+		{
+			"type": "activate",
+			"value": "Enhanced Olfaction #60003",
+			"_comments": "interrupt: discard it, the next card played costs 2 less"
+		},
+		{
+			"type": "play",
+			"value": "Acute Tactility #60002",
+			"_comments": "top of the Sense deck, as if in hand: costs 0 (no card in hand)"
+		},
+		{
+			"type": "target",
+			"value": "Rhino - 1 #01094"
+		},
+		{
+			"type": "activate",
+			"value": "Move in Shadow #60027",
+			"_comments": "response: after you play a card, remove 1 threat from a scheme"
+		},
+		{
+			"type": "target",
+			"value": "01097b",
+			"_comments": "blank but still need to activate"
+		},		
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"board": {
+			"schemes": [
+				{
+					"card": "01097b"
+				}
+			],
+			"deck_sense1": [
+				"Enhanced Olfaction #60003",
+				"Heightened Hearing #60004"
+			],
+			"upgrade_support1": [
+				"Move in Shadow #60027",
+				"Daredevil's Billy Club #60017"
+			],
+			"others": [
+				{
+					"card": "Acute Tactility #60002",
+					"host": "01094"
+				}
+			],
+			"hand1": [],
+			"discard1": [
+				"Living Lie Detector #60010"
+			]
+		}
+	}
+}

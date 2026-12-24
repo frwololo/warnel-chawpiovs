@@ -1079,9 +1079,16 @@
 					"trait": "superpower",
 					"subject": "tutor",
 					"subject_count": "all",
-					"src_container": [
-						"hand_my_hero",
-						"ghosthand_my_hero"
+					"src_container": "all_my_hero",
+					"filter_state_tutor": [
+						{
+							"filter_func": {
+								"func_name": "can_be_played",
+								"func_params": {
+									"subject": "trigger"
+								}
+							}
+						}
 					]
 				}
 			},

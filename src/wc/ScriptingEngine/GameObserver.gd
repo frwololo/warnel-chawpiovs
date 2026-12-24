@@ -129,12 +129,17 @@ func add_script_removal_effect(_parent_script,subject, script_id = 0, remove_con
 	if typeof(remove_condition_arr) == TYPE_STRING:
 		remove_condition_arr = [remove_condition_arr]
 	
+	#the events already on the stack can't end it: the effect starts during
+	#them (Enhanced Olfaction's discount "until the next card played", gained
+	#in response to a card being played: that card's card_played event is
+	#sent once its responses are done)
+	var events_in_progress = gameData.theStack.stack.duplicate()
 	for remove_condition_str in remove_condition_arr:
 		if script_id:
-			extra_script_removal_conditions.append({"event": remove_condition_str, "event_filters": filters, "card": subject, "script_id": script_id})
+			extra_script_removal_conditions.append({"event": remove_condition_str, "event_filters": filters, "card": subject, "script_id": script_id, "events_in_progress": events_in_progress})
 			cards_with_extra_scripts.append(subject)
 		else:
-			removal_conditions.append({"event": remove_condition_str, "filters": filters, "object": subject})
+			removal_conditions.append({"event": remove_condition_str, "filters": filters, "object": subject, "events_in_progress": events_in_progress})
 
 func early_removal_checks(
 		trigger_card = null,
@@ -194,6 +199,10 @@ func matches_condition(
 		return false
 		
 	if removal_condition.get("event", "") != trigger:
+		return false
+
+	var origin_event = trigger_details.get("origin_event", null)
+	if origin_event and origin_event in removal_condition.get("events_in_progress", []):
 		return false
 		
 	var filters = removal_condition.get("event_filters", {}).duplicate()

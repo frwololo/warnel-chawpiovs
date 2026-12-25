@@ -6993,6 +6993,7 @@
 						"func_name": "count_cards",
 						"func_params": {
 							"subject": "boardseek",
+							"subject_count": "all",
 							"filter_state_seek": [
 								{
 									"filter_group": "play_area_my_hero",

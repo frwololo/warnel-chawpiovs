@@ -1126,6 +1126,7 @@
 					],
 					"amount": 3,
 					"subject": "a_scheme",
+					"needs_subject": false,
 					"subject_exclude": "previous"
 				}
 			]

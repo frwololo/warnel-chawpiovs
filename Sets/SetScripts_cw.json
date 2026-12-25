@@ -1613,7 +1613,19 @@
 					"end_condition": "phase_ended",
 					"subject": "target",
 					"needs_subject": true,
-					"filter_state_subject": ["minion", "!trait_elite"],
+					"filter_state_subject": [
+						{
+							"filter_properties1": {"type_code": "minion"},
+							"filter_properties2": {"trait_elite": 0},
+							"filter_func": {
+								"func_name": "count_attachments",
+								"func_params": {
+									"subject": "trigger",
+									"filter_state_attachment": ["upgrade"]
+								}
+							}
+						}
+					],
 					"script": {
 						"alterants": {
 							"all": [

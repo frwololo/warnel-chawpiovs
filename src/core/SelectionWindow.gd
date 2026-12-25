@@ -362,12 +362,26 @@ func post_initiate_checks():
 	if get_count(card_array) == get_selection_count()\
 			and selection_type in ["equal", "min"]:
 		if !show_cards_with_zero_value:
+			var primed = false
 			for card in card_array:
+				if _has_special_payment(card):
+					primed = true
 				var ret = _add_card_to_selection(card)	
 				if ret is GDScriptFunctionState && ret.is_valid(): # Still working.
 					ret = yield(ret, "completed")
-			emit_signal("confirmed")
-			return
+			#a special payment counts what it can generate at most until it
+			#is primed (SP//dr Suit: all the ready Interface upgrades); the
+			#player may then pick less (one Interface for a 2 cost card).
+			#Counted again: short, the window stays open with the cards
+			#selected, the player picks more or cancels
+			if !primed or _primed_selection_covers_cost():
+				emit_signal("confirmed")
+				return
+			for card in selected_cards:
+				if _card_dupe_map.has(card):
+					var dupe = _card_dupe_map[card]
+					dupe.highlight.set_highlight(true)
+					dupe.get_parent().set_selected(true)
 	
 	set_window_title()
 
@@ -829,6 +843,19 @@ func card_clicked(dupe_selection: Card, origin_card) -> void:
 		dupe.highlight.set_highlight(false)
 		dupe.get_parent().set_selected(false)
 		selected_cards.remove(0)	
+
+#a card whose payment value is decided when it is selected (primed)
+func _has_special_payment(card) -> bool:
+	return typeof(what_to_count) == TYPE_STRING and what_to_count \
+			and is_instance_valid(card) and card.has_method(what_to_count + "_special")
+
+#the selection, counted again once its special payments are primed
+func _primed_selection_covers_cost() -> bool:
+	for card in selected_cards:
+		if _has_special_payment(card):
+			_cache_count_per_card.erase(card)
+			_selection_modifier_per_card.erase(card)
+	return get_count(selected_cards) >= get_selection_count(selected_cards)
 
 #the cards the special payments of the selected cards use up
 func _get_reserved_by_selection() -> Array:

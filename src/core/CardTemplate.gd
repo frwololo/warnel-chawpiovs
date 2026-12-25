@@ -251,6 +251,9 @@ var temp_properties_modifiers := {}
 var _debugger_hook := false
 # Debug for stuck tweens
 var _tween_stuck_time = 0
+#counts the MOVING_TO_CONTAINER movements: one that yielded checks it's
+#still the latest when it resumes
+var _movement_id := 0
 # This variable is being used to avoid an infinite loop when alterants
 # are altering get_property based on filtering properties of cards
 var _is_property_being_altered := {}
@@ -2520,6 +2523,21 @@ func _start_dragging(drag_offset: Vector2) -> void:
 #
 # This is needed because some states are generic
 # and don't always know the state the card should be afterwards
+#a card in a pile far from its place in it, with no animation going on
+#(an interrupted movement), moves there again. True if it did
+const RESUME_COURSE_MIN_DISTANCE := 50.0
+func _resume_course_to_pile() -> bool:
+	var pile = get_parent()
+	if is_animating() or pile.get("is_shuffling"):
+		return false
+	var stack_position = pile.get_stack_position(self)
+	if position.distance_to(stack_position) < RESUME_COURSE_MIN_DISTANCE:
+		return false
+	_set_target_position(stack_position)
+	_set_target_rotation(0.0)
+	set_state(CardState.MOVING_TO_CONTAINER)
+	return true
+
 func _determine_idle_state() -> void:
 	if get_parent().is_in_group("hands"):
 		set_state(CardState.IN_HAND)
@@ -2845,6 +2863,12 @@ func _process_card_state() -> void:
 			# warning-ignore:return_value_discarded
 			# set_card_rotation(0,false,false)
 			if not $Tween.is_active():
+				#a newer movement started since this one yielded (its tween
+				#was removed by a new move_to, then the next movement's
+				#tween_all_completed resumed both): the newer one finishes
+				#the course, this one stops
+				_movement_id += 1
+				var movement_id = _movement_id
 				var intermediate_position: Vector2
 				if not scale.is_equal_approx(Vector2(1,1)):
 					_add_tween_scale(scale, Vector2(1,1),to_container_tween_duration)
@@ -2900,6 +2924,8 @@ func _process_card_state() -> void:
 						to_container_tween_duration)
 					$Tween.start()
 					yield($Tween, "tween_all_completed")
+					if movement_id != _movement_id:
+						return
 					_tween_stuck_time = 0
 					_fancy_move_second_part = true
 				# We need to check again, just in case it's been reorganized instead.
@@ -2910,6 +2936,8 @@ func _process_card_state() -> void:
 						to_container_tween_duration)
 					$Tween.start()
 					yield($Tween, "tween_all_completed")
+					if movement_id != _movement_id:
+						return
 					_determine_idle_state()
 				_fancy_move_second_part = false
 
@@ -3056,6 +3084,10 @@ func _process_card_state() -> void:
 			if scale != Vector2(1,1):
 				set_scale(Vector2(1,1))
 			if get_parent().is_in_group("piles"):
+				#safety net: a card left away from its pile by an
+				#interrupted movement resumes its course
+				if _resume_course_to_pile():
+					return
 				if card_front.resizing_labels.size() and not get_parent().faceup_cards:
 					return
 				var faceup = get_parent().faceup_cards

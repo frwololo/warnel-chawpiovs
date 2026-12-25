@@ -87,6 +87,7 @@
 			"board": [
 				{
 					"name": "conditional_script",
+					"is_cost": true,
 					"options": [
 						{
 							"condition": {
@@ -105,23 +106,27 @@
 					]
 				},
 				{
-					"name": "deal_damage",
+					"name": "attack",
 					"amount": 5,
 					"subject": "villain"
 				},
 				{
-					"name": "deal_damage",
+					"name": "attack",
 					"amount": 5,
 					"subject": "boardseek",
 					"subject_count": "all",
 					"filter_state_seek": [
 						"group_enemies_current_hero_target",
 						"minion"
+					],
+					"tags": [
+						"collateral_attack"
 					]
 				},
 				{
 					"name": "discard",
-					"subject": "self"
+					"subject": "self",
+					"is_cost": true,
 				}
 			]
 		}
@@ -1054,13 +1059,22 @@
 						"is_cost": true
 					},
 					{
-						"name": "mod_tokens",
-						"token_name": "tough",
-						"modification": 1,
-						"subject": "self"
+						"name": "sequence",
+						"sequence_ability": "do_tough",
+						"delay_until_no_activity": true
 					}
 				]
 			}
+		},
+		"do_tough": {
+			"board": [
+				{
+					"name": "mod_tokens",
+					"token_name": "tough",
+					"modification": 1,
+					"subject": "self"
+				}
+			]
 		}
 	},
 	"Mitigated Threat": {
@@ -1266,7 +1280,7 @@
 			]
 		},
 		"do_dmg": {
-			"board": [
+			"all": [
 				{
 					"name": "deal_damage",
 					"amount": 1,
@@ -1287,7 +1301,9 @@
 					"name": "deal_encounter",
 					"subject": "boardseek",
 					"subject_count": "all",
-					"filter_state_seek": ["group_identities"],
+					"filter_state_seek": [
+						"group_identities"
+					],
 					"_comments": "Deal each player 1 facedown encounter card"
 				},
 				{
@@ -1986,7 +2002,10 @@
 						"name": "heal",
 						"amount": 3,
 						"subject": "boardseek",
-						"filter_state_seek": ["Jessica Jones", "group_friendly"]
+						"filter_state_seek": [
+							"Jessica Jones",
+							"group_friendly"
+						]
 					}
 				],
 				"Heal 2 from Jessica Jones, 1 from Luke Cage": [
@@ -2006,7 +2025,10 @@
 								"func_params": {
 									"token_name": "damage",
 									"subject": "boardseek",
-									"filter_state_seek": ["Jessica Jones", "group_friendly"]
+									"filter_state_seek": [
+										"Jessica Jones",
+										"group_friendly"
+									]
 								}
 							},
 							{
@@ -2014,7 +2036,10 @@
 								"func_params": {
 									"token_name": "damage",
 									"subject": "boardseek",
-									"filter_state_seek": ["Luke Cage", "group_friendly"]
+									"filter_state_seek": [
+										"Luke Cage",
+										"group_friendly"
+									]
 								}
 							}
 						]
@@ -2028,13 +2053,19 @@
 						"name": "heal",
 						"amount": 2,
 						"subject": "boardseek",
-						"filter_state_seek": ["Jessica Jones", "group_friendly"]
+						"filter_state_seek": [
+							"Jessica Jones",
+							"group_friendly"
+						]
 					},
 					{
 						"name": "heal",
 						"amount": 1,
 						"subject": "boardseek",
-						"filter_state_seek": ["Luke Cage", "group_friendly"]
+						"filter_state_seek": [
+							"Luke Cage",
+							"group_friendly"
+						]
 					}
 				],
 				"Heal 1 from Jessica Jones, 2 from Luke Cage": [
@@ -2054,7 +2085,10 @@
 								"func_params": {
 									"token_name": "damage",
 									"subject": "boardseek",
-									"filter_state_seek": ["Jessica Jones", "group_friendly"]
+									"filter_state_seek": [
+										"Jessica Jones",
+										"group_friendly"
+									]
 								}
 							},
 							{
@@ -2062,7 +2096,10 @@
 								"func_params": {
 									"token_name": "damage",
 									"subject": "boardseek",
-									"filter_state_seek": ["Luke Cage", "group_friendly"]
+									"filter_state_seek": [
+										"Luke Cage",
+										"group_friendly"
+									]
 								}
 							}
 						]
@@ -2076,13 +2113,19 @@
 						"name": "heal",
 						"amount": 1,
 						"subject": "boardseek",
-						"filter_state_seek": ["Jessica Jones", "group_friendly"]
+						"filter_state_seek": [
+							"Jessica Jones",
+							"group_friendly"
+						]
 					},
 					{
 						"name": "heal",
 						"amount": 2,
 						"subject": "boardseek",
-						"filter_state_seek": ["Luke Cage", "group_friendly"]
+						"filter_state_seek": [
+							"Luke Cage",
+							"group_friendly"
+						]
 					}
 				],
 				"Heal 3 from Luke Cage": [
@@ -2106,7 +2149,10 @@
 						"name": "heal",
 						"amount": 3,
 						"subject": "boardseek",
-						"filter_state_seek": ["Luke Cage", "group_friendly"]
+						"filter_state_seek": [
+							"Luke Cage",
+							"group_friendly"
+						]
 					}
 				]
 			}

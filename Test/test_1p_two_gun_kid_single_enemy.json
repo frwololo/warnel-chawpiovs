@@ -1,0 +1,121 @@
+{
+	"_comments": "Two-Gun Kid: 'Interrupt: When Two-Gun Kid makes a basic attack, choose 2 enemies instead of 1.' With Rhino as the only enemy there is no second enemy: the attack resolves against Rhino and the game moves on (bug: a prompt waited for the player to pass). Deadpool then thwarts",
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Deadpool"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Rhino - 1"
+				}
+			],
+			"deck_villain": [
+				"Hydra Mercenary",
+				"Hydra Mercenary"
+			],
+			"schemes": [
+				{
+					"card": "01097b",
+					"tokens": {
+						"threat": 5
+					}
+				}
+			],
+			"identity1": [
+				{
+					"card": "Deadpool #44001a"
+				}
+			],
+			"deck1": [
+				"Maximum Effort"
+			],
+			"allies1": [
+				{
+					"card": "Two-Gun Kid"
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "activate",
+			"value": "Two-Gun Kid"
+		},
+		{
+			"type": "choose",
+			"value": "attack"
+		},
+		{
+			"type": "target",
+			"value": "Rhino - 1"
+		},
+		{
+			"type": "activate",
+			"value": "Deadpool #44001a"
+		},
+		{
+			"type": "choose",
+			"value": "thwart"
+		},
+		{
+			"type": "target",
+			"value": "The Break-In! - 1B"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Deadpool"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Rhino - 1",
+					"tokens": {
+						"damage": 2
+					}
+				}
+			],
+			"deck_villain": [
+				"Hydra Mercenary",
+				"Hydra Mercenary"
+			],
+			"schemes": [
+				{
+					"card": "01097b",
+					"tokens": {
+						"threat": 3
+					}
+				}
+			],
+			"identity1": [
+				{
+					"card": "Deadpool #44001a",
+					"exhausted": true
+				}
+			],
+			"deck1": [
+				"Maximum Effort"
+			],
+			"allies1": [
+				{
+					"card": "Two-Gun Kid",
+					"tokens": {
+						"damage": 1
+					},
+					"exhausted": true
+				}
+			]
+		}
+	}
+}

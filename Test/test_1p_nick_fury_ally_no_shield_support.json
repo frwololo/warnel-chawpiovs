@@ -1,0 +1,121 @@
+{
+	"_comments": "Nick Fury (ally): 'Response: After Nick Fury uses a basic power, place 1 all-purpose counter on a S.H.I.E.L.D. support.' With no S.H.I.E.L.D. support in play, nothing happens and the game moves on (bug: a prompt waited for the player to pass). Deadpool then thwarts",
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Deadpool"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Rhino - 1"
+				}
+			],
+			"deck_villain": [
+				"Hydra Mercenary",
+				"Hydra Mercenary"
+			],
+			"schemes": [
+				{
+					"card": "01097b",
+					"tokens": {
+						"threat": 5
+					}
+				}
+			],
+			"identity1": [
+				{
+					"card": "Deadpool #44001a"
+				}
+			],
+			"deck1": [
+				"Maximum Effort"
+			],
+			"allies1": [
+				{
+					"card": "Nick Fury #50002"
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "activate",
+			"value": "Nick Fury #50002"
+		},
+		{
+			"type": "choose",
+			"value": "attack"
+		},
+		{
+			"type": "target",
+			"value": "Rhino - 1"
+		},
+		{
+			"type": "activate",
+			"value": "Deadpool #44001a"
+		},
+		{
+			"type": "choose",
+			"value": "thwart"
+		},
+		{
+			"type": "target",
+			"value": "The Break-In! - 1B"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Deadpool"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Rhino - 1",
+					"tokens": {
+						"damage": 2
+					}
+				}
+			],
+			"deck_villain": [
+				"Hydra Mercenary",
+				"Hydra Mercenary"
+			],
+			"schemes": [
+				{
+					"card": "01097b",
+					"tokens": {
+						"threat": 3
+					}
+				}
+			],
+			"identity1": [
+				{
+					"card": "Deadpool #44001a",
+					"exhausted": true
+				}
+			],
+			"deck1": [
+				"Maximum Effort"
+			],
+			"allies1": [
+				{
+					"card": "Nick Fury #50002",
+					"tokens": {
+						"damage": 1
+					},
+					"exhausted": true
+				}
+			]
+		}
+	}
+}

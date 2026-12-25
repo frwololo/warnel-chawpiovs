@@ -2182,13 +2182,24 @@ func can_interrupt(
 		#and they all seem to be ok with this being a MUST instead of a MAY
 		var script_is_optional = card_scripts.get("is_optional_" + get_state_exec(), false)# or  card_scripts.get("is_optional_all", false)
 
-		if script_is_optional:
-			#optional interrupts need to check costs
+		#costs, and the tasks that need a subject (a target), are checked for
+		#optional interrupts and responses, and for the forced ones of a
+		#player card in hand or in play: one that can't resolve (no second
+		#enemy for Two-Gun Kid, no S.H.I.E.L.D. support for Nick Fury)
+		#doesn't wait for the player to pass, the game moves on.
+		#Not for encounter cards (their cost check runs for the hero acting
+		#on them, not for their controller as force_play_card plays them)
+		#nor for cards elsewhere (the cost check refuses any card that isn't
+		#in hand or in play): those keep their forced interrupt
+		var check_costs = script_is_optional \
+				or (!is_encounter() and is_playable_card_state())
+		if check_costs:
 			var cost_check_params = {"state_exec": interrupt_data["state_exec"]}
 			if check_play_costs_no_cache(hero_id, cost_check_params, _debug) == CFConst.CostsState.IMPOSSIBLE:
 				if (_debug):
-					display_debug("allowed to interrupt but can't pay cost")
-				return CFConst.CanInterrupt.NO			
+					display_debug("allowed to interrupt but can't pay cost (or no subject)")
+				return CFConst.CanInterrupt.NO
+		if script_is_optional:
 			may_interrupt =  CFConst.CanInterrupt.MAY
 		else:
 			may_interrupt =  CFConst.CanInterrupt.MUST

@@ -244,6 +244,8 @@ func _save_player_name():
 
 func register_self(info):
 	var id = cfc.get_network_unique_id()
+	#Deadpool's Git Gud: each player's own previous game, from their stats
+	info["previous_game_lost"] = gameData.stats.previous_game_lost() if gameData.stats else false
 	# Store the info
 	players[id] = info
 
@@ -463,8 +465,11 @@ remotesync func multiplayer_database_comparison():
 
 
 
+#info: the values that change (the name), the others are kept
 func set_my_info(info):
-	my_info = info
+	for key in info:
+		my_info[key] = info[key]
+	info = my_info
 	
 	#update info locally
 	var id = cfc.get_network_unique_id()

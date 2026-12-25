@@ -978,6 +978,7 @@ func init_network_players(players:Dictionary):
 				networkManager.set_peer_timeout(player_network_id, 1000, 5000, 15000)
 		var info = players[player_network_id]
 		var new_player_data := PlayerData.new(info.name, info.id, player_network_id)
+		new_player_data.previous_game_lost = bool(info.get("previous_game_lost", false))
 		network_players[player_network_id] = new_player_data 
 		id_to_network_id[info.id] = player_network_id
 	
@@ -1025,7 +1026,8 @@ func get_player_by_index(id) -> PlayerData:
 func init_1player():
 	is_multiplayer_game = false
 	#init_as_server()
-	var dic = {1 : {"name" : "Player1", "id" : 1}}
+	var dic = {1 : {"name" : "Player1", "id" : 1,
+		"previous_game_lost": stats.previous_game_lost() if stats else false}}
 	init_network_players(dic)
 	
 func init_as_server(port = 0):
@@ -4238,6 +4240,11 @@ remotesync func remote_load_gamedata(json_data:Dictionary):
 			var save_meta = json_data.get("save_meta", {})
 			var expert_mode = save_meta.get("expert_mode", null) if typeof(save_meta) == TYPE_DICTIONARY else null
 			scenario.load_from_villain(villain_id, _get_board_card_ids(json_data), expert_mode)
+			#save_meta.scenario_options (optional in tests), e.g.
+			#"previous_game_lost": true
+			var options = save_meta.get("scenario_options", {}) if typeof(save_meta) == TYPE_DICTIONARY else {}
+			for key in options:
+				scenario.set_scenario_option(key, options[key])
 			#a board with cards in the mission area (a test): its grids
 			for grid_name in json_data.get("board", {}):
 				if str(grid_name).begins_with("mission_"):

@@ -1849,6 +1849,17 @@
 		}
 	},
 	"Shopping Spree": {
+		"on_load": {
+			"all": [
+				{
+					"name": "init_properties",
+					"subject": "self",
+					"set_properties": {
+						"meta_warn_threat": 1
+					}
+				}
+			]
+		},	
 		"manual": {
 			"board": [
 				{

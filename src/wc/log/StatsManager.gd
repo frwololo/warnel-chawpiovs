@@ -272,6 +272,22 @@ func _delete_log(log_name: String) -> void:
 		_dirty = true
 
 #
+# Previous game
+#
+
+#true if this player's previous finished game (the last game recorded, by
+#start date) was not a victory: lost, or ended any other way. false when
+#no game was recorded (or in test workers, which keep no stats)
+func previous_game_lost() -> bool:
+	var last_id = ""
+	for game_id in data["games"]:
+		if str(game_id) > last_id:
+			last_id = str(game_id)
+	if !last_id:
+		return false
+	return str(data["games"][last_id].get("result", "")) != "victory"
+
+#
 # Stats
 #
 

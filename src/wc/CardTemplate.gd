@@ -5519,11 +5519,29 @@ func get_subject_int_printed_property(params, script:ScriptObject = null) -> int
 		result += tmp_result
 	return int(result)
 
+#a scenario option. An option with a value per player (a dictionary keyed
+#by player id, e.g. "previous_game_lost") gives the value of:
+#  "player": a player id, or "my_hero" (default): the player of this card's
+#      controller (owner if none)
+#0 for an option or player not set
 func get_scenario_option_value(params, script:ScriptObject = null) -> int:
 	if !params.has("option_name"):
 		return 0
 	var result = gameData.scenario.get_scenario_option(params["option_name"])
+	if typeof(result) == TYPE_DICTIONARY:
+		result = result.get(str(_scenario_option_player_id(params.get("player", "my_hero"))), 0)
+	if typeof(result) == TYPE_BOOL:
+		return 1 if result else 0
 	return result
+
+func _scenario_option_player_id(player) -> int:
+	if typeof(player) in [TYPE_INT, TYPE_REAL]:
+		return int(player)
+	var hero_id = get_controller_hero_id()
+	if hero_id < 1:
+		hero_id = get_owner_hero_id()
+	var owner = gameData.get_hero_owner(hero_id)
+	return owner.get_id() if owner else 0
 
 #a value of the campaign log (CampaignState.get_int_value): counters,
 #flags (1/0), the number of cards of a card list. 0 outside a campaign game.

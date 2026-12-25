@@ -5,6 +5,9 @@ extends Reference
 var name = "Player" setget set_name, get_name
 var id = 0 setget set_id, get_id
 var network_id = 0 setget set_network_id, get_network_id
+#this player's previous game, from their own stats (lobby info): see
+#StatsManager.previous_game_lost
+var previous_game_lost := false
 
 #Getters/Setters
 func _init(_name:String, _id:int, _network_id:int):

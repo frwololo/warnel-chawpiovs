@@ -1729,6 +1729,13 @@ func _launch_server_game():
 	for key in _scenario_options:
 		var option_button:OptionButton =  _scenario_options[key]
 		scenario_options[key] = option_button.get_selected_metadata()
+	#each player's previous game (Git Gud), by player id: decided once at
+	#launch and saved with the game, the same on every client
+	var previous_game_lost = {}
+	for network_id in gameData.network_players:
+		var player:PlayerData = gameData.network_players[network_id]
+		previous_game_lost[str(player.get_id())] = player.previous_game_lost
+	scenario_options["previous_game_lost"] = previous_game_lost
 	if scenario_options.has("villain_key"):
 		#a campaign linking villains to its scenarios: the scenario's
 		if is_campaign_mode() and CampaignData.has_unique_villains(gameData.campaign.campaign_id):

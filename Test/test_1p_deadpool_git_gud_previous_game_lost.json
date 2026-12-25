@@ -1,0 +1,90 @@
+{
+	"_comments": "Git Gud: 'Reduce the cost to play Git Gud by 2 if you did not win your previous game.' The previous game was lost (scenario option previous_game_lost): Git Gud costs 0, Get Rage-y stays in hand",
+	"init": {
+		"phase": "PLAYER_TURN",
+		"save_meta": {
+			"scenario_options": {
+				"previous_game_lost": true
+			}
+		},
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Deadpool"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				"Rhino - 1"
+			],
+			"deck_villain": [
+				"Hydra Mercenary",
+				"Hydra Mercenary"
+			],
+			"schemes": [
+				{
+					"card": "01097b",
+					"tokens": {
+						"threat": 5
+					}
+				}
+			],
+			"identity1": [
+				"Deadpool #44001a"
+			],
+			"deck1": [
+				"Maximum Effort"
+			],
+			"hand1": [
+				"Git Gud",
+				"Get Rage-y"
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "play",
+			"value": "Git Gud"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Deadpool"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				"Rhino - 1"
+			],
+			"deck_villain": [
+				"Hydra Mercenary",
+				"Hydra Mercenary"
+			],
+			"schemes": [
+				{
+					"card": "01097b",
+					"tokens": {
+						"threat": 5
+					}
+				}
+			],
+			"identity1": [
+				"Deadpool #44001a"
+			],
+			"deck1": [
+				"Maximum Effort"
+			],
+			"hand1": [
+				"Get Rage-y"
+			],
+			"upgrade_support1": [
+				"Git Gud"
+			]
+		}
+	}
+}

@@ -1023,7 +1023,22 @@
 				}
 			]
 		},
-		"_comments": "cost reduction for losing your previous game not supported"
+		"alterants": {
+			"all": [
+				{
+					"trigger": "self",
+					"filter_task": "get_property",
+					"filter_property_name": "cost",
+					"alteration": {
+						"func_name": "get_scenario_option_value",
+						"func_params": {
+							"option_name": "previous_game_lost",
+							"multiplier": -2
+						}
+					}
+				}
+			]
+		}
 	},
 	"Healing Factor": {
 		"step_started": {

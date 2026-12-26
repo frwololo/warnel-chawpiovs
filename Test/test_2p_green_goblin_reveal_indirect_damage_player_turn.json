@@ -1,0 +1,139 @@
+{
+	"_comments": "Green Goblin I: 'When Revealed: Deal 3 indirect damage to each player in hero form.' Revealed during the player turn (Spider-Man, hero 2, removes the last infamy from Criminal Enterprise): each player assigns their own indirect damage. Bug: hero 2's assignment was authorized on no client (an encounter card's script outside a manual action only went to the first playing hero, while for_each_player gave it to hero 2), both clients waited for each other",
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "01029a"
+				}
+			},
+			{
+				"herodeckdata": {
+					"hero": "01001a"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Norman Osborn - 1 #02001a",
+					"tokens": {
+						"damage": 0
+					}
+				}
+			],
+			"deck_villain": [
+				"Hydra Mercenary",
+				"Hydra Mercenary"
+			],
+			"schemes": [
+				{
+					"card": "Hostile Takeover - 1B #02004b",
+					"tokens": {
+						"threat": 2
+					}
+				}
+			],
+			"villain_misc": [
+				{
+					"card": "Criminal Enterprise #02006a",
+					"tokens": {
+						"infamy": 1
+					}
+				}
+			],
+			"identity1": [
+				"Iron Man #01029a"
+			],
+			"deck1": [
+				"Genius"
+			],
+			"identity2": [
+				"Spider-Man #01001a"
+			],
+			"deck2": [
+				"Backflip"
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "activate",
+			"value": "Spider-Man #01001a",
+			"hero": 2
+		},
+		{
+			"type": "choose",
+			"value": "attack",
+			"hero": 2
+		},
+		{
+			"type": "target",
+			"value": "Norman Osborn - 1",
+			"hero": 2
+		},
+		{
+			"type": "select",
+			"value": [
+				"Iron Man #01029a",
+				"Iron Man #01029a",
+				"Iron Man #01029a"
+			],
+			"hero": 1
+		},
+		{
+			"type": "select",
+			"value": [
+				"Spider-Man #01001a",
+				"Spider-Man #01001a",
+				"Spider-Man #01001a"
+			],
+			"hero": 2
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "01029a"
+				}
+			},
+			{
+				"herodeckdata": {
+					"hero": "01001a"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Green Goblin - 1 #02001b"
+				}
+			],
+			"villain_misc": [
+				{
+					"card": "State of Madness #02006b"
+				}
+			],
+			"identity1": [
+				{
+					"card": "Iron Man #01029a",
+					"tokens": {
+						"damage": 3
+					}
+				}
+			],
+			"identity2": [
+				{
+					"card": "Spider-Man #01001a",
+					"exhausted": true,
+					"tokens": {
+						"damage": 3
+					}
+				}
+			]
+		}
+	}
+}

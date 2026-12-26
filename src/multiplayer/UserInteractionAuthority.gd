@@ -146,6 +146,15 @@ func compute_authority() -> Dictionary:
 		if requested_hero_id:
 			if requested_hero_id in allowed_heroes:
 				can_i_play_enemy_card = true
+			#a script run once for each player (_rules for_each_player: Green
+			#Goblin's "deal 3 indirect damage to each player") is that
+			#player's decision, whoever is playing right now. Without this,
+			#during the player turn (every hero playing) it went to the first
+			#playing hero only: hero 2's pass was authorized on no client, and
+			#both clients waited for each other. Only one client controls
+			#that hero (the override check above), so it still runs once
+			elif trigger_details.has("override_hero_id") and !(trigger in gameData.ACTION_TRIGGERS):
+				can_i_play_enemy_card = true
 		else:	
 			for my_hero in (gameData.get_my_heroes()):
 				if my_hero in (allowed_heroes):

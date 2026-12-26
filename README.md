@@ -42,48 +42,40 @@ Other than that, scroll below for known limitations of the game
 As of December 2026, this simulator supports *all* official cards from the game, with the following exceptions:
 
 ### Unsupported content
-* Campaign mode is not supported
 * The PvP mode introduced in Civil War is not supported
 * **unsupported** hero packs and expansions:
   * Cycle 1:
     * The Wrecking Crew
   * Cycle 2: 
     * The Once and Future Kang
-  * Cycle 4:
-    * The Hood
   * Cycle 6:
     * Mojo Mania
-  * Cycle 7:
-    * Deadpool
   * Cycle 9:
     * Silk
     * Falcon
     * Trickster Takeover
   * Cycle 10:
-    * Synthezoid Smackdown
     * Wonder Man
     * Hercules
   * Cycle 11:
-    * Jessica Jones
-    * Luke Cage
     * Shadowland
     * Elektra
-    * Iron Fist  
 
-The game currently support 62 heroes and 55 scenarios. This represents roughly 80% of all official cards (excluding campaigns) at the time of this writing.
+The game currently support 66 heroes and 58 scenarios. This represents roughly 80% of all official cards at the time of this writing.
 
 There is no tutorial included, and, although the rules are automatically handled by the engine, it can be confusing if you are not familiar with the original game.
 
 Rules can be found [here](https://images-cdn.fantasyflightgames.com/filer_public/ab/be/abbef836-d5ef-4241-b2bd-1062df73f367/mvc01_learn_to_play_eng-compressed.pdf). (if broken link, go to [fantasy flight's official page](https://www.fantasyflightgames.com/en/products/marvel-champions-the-card-game/), scroll down to "support/rules" and select "Learn to play"
 
-For all intents and purposes, Warnel Chawpiovs works for a single player using 1 or 2 heroes. For other game modes, including Multiplayer, your mileage might vary.
+Warnel Chawpiovs works great with a single hero and does ok with 2 heroes (single player or multiplayer). 3 or 4 heroes has been tested less so your mileage might vary.
 * Single Player Mode:
   * 1 Player, 1 Hero: Generally works well, and this is the most playtested part of the game
   * 1 Player, 2 heroes: Generally works, with the occasional glitch or game-breaking bug
   * 1 Player, 3 or 4 heroes: Should work but is quite untested
 * Multiplayer Mode:
-  * 2 Players, 1 hero each: Generally works well 
-  * The multiplayer mode occasionally runs into desync issues. Those are usually automatically corrected by the game, but if you run into an issue, the host can try and click on the "force sync" option button to force other clients to reload the host's current board state. ![force_resync_image](doc/pictures/resync.png "force resync")
+  * 2 Players, 1 hero each: Generally works well
+  * 2 Players, 2 heroes each: untested but should work
+  * 3/4 players: Untested but should work
 
  
 ### Current Status of the Nintendo Switch version
@@ -249,11 +241,12 @@ With this being said, I have been convinced to start using AI in this project. T
 * Performance improvements for in-game rendering (caches, etc...)
 * To fix minor bugs (rendering in particular)
 * To generate card script drafts for sets added in version 1.9.0 and above. Specifically for card scripts, AI generates a first draft of the set's json file, which I then test and fix.
+* Campaign support and Deck stats are 90% done with AI
 
-As of 11/2026, I estimate that about 8% of the project's code is AI-generated.
+As of 12/2026, I estimate that about 15% of the project's code is AI-generated.
   
 ### What does *not* contain AI generated content in this project:
-Anything not mentioned above, in particular: graphics and sounds. Graphics and sounds in this project are either handmade by me, or acquired via royalty-free licenses notably through Humble Bundle. ( with the obvious exception case of Card images, which are downloaded automatically at runtime from 3rd party servers)
+Anything not mentioned above, in particular: the card scripting engine, as well as graphics and sounds. Graphics and sounds in this project are either handmade by me, or acquired via royalty-free licenses notably through Humble Bundle. ( with the obvious exception case of Card images, which are downloaded automatically at runtime from 3rd party servers)
 
 ## Credits
 

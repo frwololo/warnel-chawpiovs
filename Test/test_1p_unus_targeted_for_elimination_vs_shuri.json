@@ -1,0 +1,124 @@
+{
+	"_comments": "Bug: Targeted for Elimination crisis icon vs Shuri special",
+	"init": {
+		"phase": "VILLAIN_ACTIVATES",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "black Panther #51001a"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				"Unus - 1"
+			],
+			"schemes": [
+				{
+					"card": "Hunting Gene Traitors",
+					"tokens": {
+						"threat": 5
+					}
+				},
+				{
+					"card": "Gene Pool",
+					"tokens": {
+						"threat": 4
+					}
+				}
+			],
+			"deck_villain": [
+				"Advance",
+				"Hydra Mercenary",
+				"Targeted for Extermination"
+			],
+			"deck1": [
+				"Team Training"
+			],
+			"identity1": [
+				"Black Panther #51001a"
+			],
+			"hand1": [
+				"Mockingbird"
+			],
+			"upgrade_support1": [
+				"Kimoyo Beads"
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "select",
+			"value": "Black Panther #51001a",
+			"_comments": "block with Black Panther"
+		},
+		{
+			"type": "activate",
+			"value": "Black Panther #51001a",
+			"_comments": "Activate special"
+		},
+		{
+			"type": "target",
+			"value": "Hunting Gene Traitors",
+			"_comments": "remove threat"
+		},
+		{
+			"type": "choose",
+			"value": "Keep"
+		},
+		{
+			"type": "other",
+			"value": "wait_for_player_turn"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "black Panther #51001a"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				"Unus - 1"
+			],
+			"schemes": [
+				{
+					"card": "Hunting Gene Traitors",
+					"tokens": {
+						"threat": 4
+					}
+				},
+				{
+					"card": "Gene Pool",
+					"tokens": {
+						"threat": 4
+					}
+				}
+			],
+			"discard_villain": [
+				"Targeted for Extermination"
+			],
+			"deck_villain": [
+				"Advance"
+			],
+			"deck1": [
+				"Team Training"
+			],
+			"identity1": [
+				"Black Panther #51001a"
+			],
+			"hand1": [
+				"Mockingbird"
+			],
+			"upgrade_support1": [
+				"Kimoyo Beads"
+			],
+			"enemies1": [
+				"Hydra Mercenary"
+			]
+		}
+	}
+}

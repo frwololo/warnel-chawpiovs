@@ -1896,10 +1896,9 @@ func get_property(property: String, default = null, force_alterant_check = false
 			return default
 
 	#a boost card is not in play: its keywords (guard, patrol, toughness...)
-	#do not apply. It stays attached face up to its enemy once revealed, and
-	#board-wide checks found them (Hydra Mercenary's guard, as Rhino's
-	#boost, made Rhino guarded)
-	if _is_boost and property in CFConst.AUTO_KEYWORDS:
+	#and its scheme icons (crisis, acceleration, amplify, hazard) do not
+	#apply.
+	if _is_boost and (property in CFConst.AUTO_KEYWORDS or property in CFConst.EXTRA_TEXT_BOX_KEYWORDS):
 		return default
 		
 	if CFConst.PERFORMANCE_HACKS:

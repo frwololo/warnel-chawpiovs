@@ -61,7 +61,7 @@ As of December 2026, this simulator supports *all* official cards from the game,
     * Shadowland
     * Elektra
 
-The game currently support 66 heroes and 58 scenarios. This represents roughly 80% of all official cards at the time of this writing.
+The game currently support 66 heroes and 58 scenarios. This represents roughly 90% of all official cards at the time of this writing.
 
 There is no tutorial included, and, although the rules are automatically handled by the engine, it can be confusing if you are not familiar with the original game.
 

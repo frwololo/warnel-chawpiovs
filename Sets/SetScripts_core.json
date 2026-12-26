@@ -343,7 +343,7 @@
 				{
 					"name": "ready_card",
 					"subject": "my_hero",
-					"is_cost": true,
+					"is_cost": true
 				}
 			]
 		}
@@ -384,7 +384,9 @@
 					"filter_task": "get_property",
 					"filter_property_name": "defense",
 					"filter_same_controller": true,
-					"filter_state_trigger": ["group_identities"],
+					"filter_state_trigger": [
+						"group_identities"
+					],
 					"alteration": 1
 				}
 			]
@@ -697,7 +699,10 @@
 						"name": "exhaust_card",
 						"subject": "boardseek",
 						"subject_count": "all",
-						"filter_state_seek": ["group_upgrade_support_my_hero", "upgrade"]
+						"filter_state_seek": [
+							"group_upgrade_support_my_hero",
+							"upgrade"
+						]
 					}
 				],
 				"Exhaust upgrades": [
@@ -875,7 +880,9 @@
 					"subject": "self"
 				}
 			],
-			"filter_state_trigger": ["villain"]
+			"filter_state_trigger": [
+				"villain"
+			]
 		}
 	},
 	"Chase Them Down": {
@@ -954,7 +961,9 @@
 					"subject": "boardseek",
 					"amount": 1,
 					"subject_count": "all",
-					"filter_state_seek": ["group_friendly"]
+					"filter_state_seek": [
+						"group_friendly"
+					]
 				}
 			]
 		},
@@ -965,7 +974,9 @@
 					"subject": "boardseek",
 					"amount": 1,
 					"subject_count": "all",
-					"filter_state_seek": ["group_friendly_my_hero"]
+					"filter_state_seek": [
+						"group_friendly_my_hero"
+					]
 				}
 			]
 		}
@@ -1059,7 +1070,9 @@
 					"filter_task": "get_property",
 					"filter_property_name": "attack",
 					"filter_same_controller": true,
-					"filter_state_trigger": ["group_identities"],
+					"filter_state_trigger": [
+						"group_identities"
+					],
 					"alteration": 1
 				}
 			]
@@ -1158,7 +1171,10 @@
 						"per_boardseek": {
 							"subject": "boardseek",
 							"subject_count": "all",
-							"filter_state_seek": ["group_upgrade_support_my_hero", "upgrade"]
+							"filter_state_seek": [
+								"group_upgrade_support_my_hero",
+								"upgrade"
+							]
 						}
 					}
 				],
@@ -1169,7 +1185,9 @@
 						"src_container": "upgrade_support",
 						"is_cost": true,
 						"subject": "tutor_and_choose",
-						"filter_state_tutor": ["upgrade"]
+						"filter_state_tutor": [
+							"upgrade"
+						]
 					}
 				]
 			}
@@ -1188,7 +1206,9 @@
 					"src_container": "upgrade_support_current_hero_target",
 					"is_cost": true,
 					"subject": "tutor_and_choose",
-					"filter_state_tutor": ["upgrade"]
+					"filter_state_tutor": [
+						"upgrade"
+					]
 				}
 			]
 		}
@@ -1228,7 +1248,9 @@
 	"Emergency": {
 		"interrupt": {
 			"event_name": "commit_scheme",
-			"filter_state_trigger": ["group_villains"],
+			"filter_state_trigger": [
+				"group_villains"
+			],
 			"is_optional_hand": true,
 			"hand": [
 				{
@@ -1368,7 +1390,9 @@
 					},
 					"subject": "boardseek",
 					"subject_count": "all",
-					"filter_state_seek": ["group_enemies_previous_subject"]
+					"filter_state_seek": [
+						"group_enemies_previous_subject"
+					]
 				},
 				{
 					"name": "deal_damage",
@@ -1421,7 +1445,9 @@
 					"subject": "interrupted_event"
 				}
 			],
-			"filter_state_trigger": ["treachery"]
+			"filter_state_trigger": [
+				"treachery"
+			]
 		}
 	},
 	"Eviction Notice": {
@@ -1527,7 +1553,9 @@
 					"selection_type": "as_much_as_possible",
 					"selection_what_to_count": "assign_indirect_damage",
 					"needs_selection": true,
-					"filter_state_seek": ["group_allies_and_heroes"]
+					"filter_state_seek": [
+						"group_allies_and_heroes"
+					]
 				},
 				{
 					"name": "surge",
@@ -1623,7 +1651,9 @@
 					"subject": "target",
 					"amount": 2,
 					"needs_subject": true,
-					"filter_state_subject": ["group_characters"]
+					"filter_state_subject": [
+						"group_characters"
+					]
 				}
 			]
 		}
@@ -1743,7 +1773,9 @@
 					"sort_name": "printed_health",
 					"sort_descending": true,
 					"is_cost": true,
-					"filter_state_seek": ["minion"]
+					"filter_state_seek": [
+						"minion"
+					]
 				},
 				{
 					"name": "move_card_to_container",
@@ -1788,7 +1820,9 @@
 					"name": "villain_attacks_you"
 				}
 			],
-			"filter_state_trigger": ["treachery"]
+			"filter_state_trigger": [
+				"treachery"
+			]
 		}
 	},
 	"Get Ready": {
@@ -1804,7 +1838,9 @@
 				{
 					"name": "ready_card",
 					"subject": "target",
-					"filter_state_subject": ["group_allies"]
+					"filter_state_subject": [
+						"group_allies"
+					]
 				}
 			]
 		}
@@ -1847,7 +1883,9 @@
 					"subject": "boardseek",
 					"amount": 1,
 					"subject_count": "all",
-					"filter_state_seek": ["group_enemies"]
+					"filter_state_seek": [
+						"group_enemies"
+					]
 				}
 			]
 		}
@@ -1933,7 +1971,9 @@
 					"token_name": "tough",
 					"subject": "boardseek",
 					"subject_count": "all",
-					"filter_state_seek": ["group_enemies_my_hero"]
+					"filter_state_seek": [
+						"group_enemies_my_hero"
+					]
 				},
 				{
 					"name": "mod_tokens",
@@ -1951,7 +1991,9 @@
 					"token_name": "tough",
 					"subject": "boardseek",
 					"subject_count": "all",
-					"filter_state_seek": ["villain"]
+					"filter_state_seek": [
+						"villain"
+					]
 				}
 			]
 		}
@@ -2045,7 +2087,9 @@
 					"filter_task": "get_property",
 					"filter_property_name": "thwart",
 					"filter_same_controller": true,
-					"filter_state_trigger": ["group_identities"],
+					"filter_state_trigger": [
+						"group_identities"
+					],
 					"alteration": 1
 				}
 			]
@@ -2128,7 +2172,9 @@
 									"subject": "boardseek",
 									"subject_count": "all",
 									"amount": 1,
-									"filter_state_seek": ["group_characters"]
+									"filter_state_seek": [
+										"group_characters"
+									]
 								}
 							]
 						},
@@ -2167,7 +2213,9 @@
 									"subject": "boardseek",
 									"subject_count": "all",
 									"amount": 1,
-									"filter_state_seek": ["group_characters"]
+									"filter_state_seek": [
+										"group_characters"
+									]
 								},
 								{
 									"name": "move_card_to_container",
@@ -2303,7 +2351,9 @@
 					"name": "remove_threat",
 					"amount": 1,
 					"subject": "target",
-					"filter_state_subject": ["group_schemes"]
+					"filter_state_subject": [
+						"group_schemes"
+					]
 				}
 			]
 		}
@@ -2336,7 +2386,11 @@
 						"func_params": {
 							"subject": "boardseek",
 							"subject_count": "all",
-							"filter_state_seek": ["trait_tech", "upgrade", "filter_same_controller"],
+							"filter_state_seek": [
+								"trait_tech",
+								"upgrade",
+								"filter_same_controller"
+							],
 							"max": 6
 						}
 					}
@@ -2377,7 +2431,9 @@
 					"per_boardseek": {
 						"subject": "boardseek",
 						"subject_count": "all",
-						"filter_state_seek": ["side_scheme"]
+						"filter_state_seek": [
+							"side_scheme"
+						]
 					},
 					"alteration": "per_boardseek"
 				}
@@ -2551,13 +2607,17 @@
 								{
 									"filter_task": "get_property",
 									"filter_property_name": "attack",
-									"filter_state_trigger": ["group_characters{__subject_hero_id__}"],
+									"filter_state_trigger": [
+										"group_characters{__subject_hero_id__}"
+									],
 									"alteration": 1
 								},
 								{
 									"filter_task": "get_property",
 									"filter_property_name": "thwart",
-									"filter_state_trigger": ["group_characters{__subject_hero_id__}"],
+									"filter_state_trigger": [
+										"group_characters{__subject_hero_id__}"
+									],
 									"alteration": 1
 								}
 							]
@@ -2766,7 +2826,9 @@
 					"subject": "tutor",
 					"subject_count": "all",
 					"src_container": "any_discard",
-					"filter_state_tutor": ["group_allies"],
+					"filter_state_tutor": [
+						"group_allies"
+					],
 					"script": {
 						"manual": {
 							"pile": [
@@ -2797,7 +2859,9 @@
 						"subject": "boardseek",
 						"subject_count": "all",
 						"amount": 1,
-						"filter_state_seek": ["group_identities"]
+						"filter_state_seek": [
+							"group_identities"
+						]
 					}
 				]
 			}
@@ -2811,7 +2875,9 @@
 					"filter_property_name": "health",
 					"alteration": 6,
 					"filter_same_controller": true,
-					"filter_state_trigger": ["group_identities"]
+					"filter_state_trigger": [
+						"group_identities"
+					]
 				}
 			]
 		}
@@ -2872,7 +2938,9 @@
 						"subject": "boardseek",
 						"amount": 1,
 						"subject_count": "all",
-						"filter_state_seek": ["group_schemes"]
+						"filter_state_seek": [
+							"group_schemes"
+						]
 					}
 				]
 			}
@@ -2886,7 +2954,9 @@
 					"amount": 4,
 					"subject": "boardseek",
 					"subject_count": "all",
-					"filter_state_seek": ["side_scheme"],
+					"filter_state_seek": [
+						"side_scheme"
+					],
 					"is_cost": true
 				},
 				{
@@ -2895,7 +2965,9 @@
 					"subject": "grab_until",
 					"src_container": "deck_villain",
 					"dest_container": "discard_villain",
-					"filter_state_grab_until": ["side_scheme"]
+					"filter_state_grab_until": [
+						"side_scheme"
+					]
 				},
 				{
 					"is_else": true,
@@ -2980,7 +3052,9 @@
 					"amount": 2,
 					"subject": "target",
 					"needs_subject": true,
-					"filter_state_subject": ["group_friendly"]
+					"filter_state_subject": [
+						"group_friendly"
+					]
 				}
 			]
 		}
@@ -2995,7 +3069,9 @@
 					"name": "exhaust_card",
 					"subject": "boardseek",
 					"subject_count": "all",
-					"filter_state_seek": ["group_allies_my_hero"]
+					"filter_state_seek": [
+						"group_allies_my_hero"
+					]
 				}
 			]
 		}
@@ -3083,7 +3159,9 @@
 						"else": 2
 					},
 					"subject": "target",
-					"filter_state_subject": ["group_enemies"]
+					"filter_state_subject": [
+						"group_enemies"
+					]
 				}
 			]
 		}
@@ -3196,7 +3274,9 @@
 					"is_cost": true,
 					"subject": "target",
 					"amount": 5,
-					"filter_state_subject": ["group_enemies"],
+					"filter_state_subject": [
+						"group_enemies"
+					],
 					"tags": [
 						"attack"
 					]
@@ -3266,10 +3346,14 @@
 					"amount": 1,
 					"subject": "boardseek",
 					"subject_count": "all",
-					"filter_state_seek": ["side_scheme"]
+					"filter_state_seek": [
+						"side_scheme"
+					]
 				}
 			],
-			"filter_state_trigger": ["villain"]
+			"filter_state_trigger": [
+				"villain"
+			]
 		},
 		"manual": {
 			"board": [
@@ -3402,7 +3486,9 @@
 					"subject": "target",
 					"amount": 5,
 					"needs_subject": true,
-					"filter_state_subject": ["minion"],
+					"filter_state_subject": [
+						"minion"
+					],
 					"tags": [
 						"hero_action",
 						"attack"
@@ -3541,7 +3627,9 @@
 					"modification": 1,
 					"subject": "boardseek",
 					"subject_count": "all",
-					"filter_state_seek": ["hero"]
+					"filter_state_seek": [
+						"hero"
+					]
 				}
 			]
 		}
@@ -3612,7 +3700,9 @@
 					"filter_property_name": "health",
 					"alteration": 1,
 					"filter_same_controller": true,
-					"filter_state_trigger": ["group_identities"]
+					"filter_state_trigger": [
+						"group_identities"
+					]
 				}
 			]
 		},
@@ -3665,7 +3755,9 @@
 					"subject": "grab_until",
 					"src_container": "deck_villain",
 					"dest_container": "discard_villain",
-					"filter_state_grab_until": ["minion"]
+					"filter_state_grab_until": [
+						"minion"
+					]
 				},
 				{
 					"name": "move_card_to_board",
@@ -3745,7 +3837,9 @@
 					"amount": 1,
 					"subject": "boardseek",
 					"subject_count": "all",
-					"filter_state_seek": ["hero"]
+					"filter_state_seek": [
+						"hero"
+					]
 				}
 			]
 		}
@@ -3761,7 +3855,9 @@
 					"dest_container": "hand",
 					"subject": "tutor_and_choose",
 					"is_cost": true,
-					"filter_state_tutor": ["upgrade"]
+					"filter_state_tutor": [
+						"upgrade"
+					]
 				}
 			]
 		}
@@ -3819,7 +3915,10 @@
 						"subject": "boardseek",
 						"subject_count": "all",
 						"is_cost": true,
-						"filter_state_seek": ["group_friendly_my_hero", "!filter_is_exhausted"]
+						"filter_state_seek": [
+							"group_friendly_my_hero",
+							"!filter_is_exhausted"
+						]
 					}
 				]
 			}
@@ -3881,7 +3980,9 @@
 					"is_cost": true,
 					"subject": "boardseek",
 					"subject_count": 1,
-					"filter_state_seek": ["Klaw"]
+					"filter_state_seek": [
+						"Klaw"
+					]
 				},
 				{
 					"name": "surge",
@@ -3896,7 +3997,9 @@
 					"amount": 2,
 					"subject": "boardseek",
 					"subject_count": 1,
-					"filter_state_seek": ["Klaw"]
+					"filter_state_seek": [
+						"Klaw"
+					]
 				},
 				{
 					"name": "deal_damage",
@@ -3917,7 +4020,9 @@
 				}
 			],
 			"filter_target_hero": "Spider-Man",
-			"filter_state_trigger": ["group_villains"]
+			"filter_state_trigger": [
+				"group_villains"
+			]
 		}
 	},
 	"Spider-Tracer": {
@@ -4080,7 +4185,9 @@
 					"filter_task": "get_property",
 					"filter_property_name": "attack",
 					"filter_same_controller": true,
-					"filter_state_trigger": ["group_identities"],
+					"filter_state_trigger": [
+						"group_identities"
+					],
 					"alteration": 2
 				}
 			]
@@ -4311,7 +4418,9 @@
 						"else": 1
 					},
 					"subject": "target",
-					"filter_state_subject": ["group_schemes"]
+					"filter_state_subject": [
+						"group_schemes"
+					]
 				}
 			]
 		}
@@ -4515,7 +4624,9 @@
 					"filter_task": "get_property",
 					"filter_property_name": "health",
 					"alteration": 10,
-					"filter_state_trigger": ["Klaw"]
+					"filter_state_trigger": [
+						"Klaw"
+					]
 				}
 			]
 		}
@@ -4530,7 +4641,9 @@
 					"filter_task": "get_property",
 					"filter_property_name": "ally_limit",
 					"filter_same_controller": true,
-					"filter_state_trigger": ["group_identities"],
+					"filter_state_trigger": [
+						"group_identities"
+					],
 					"alteration": 1
 				}
 			]
@@ -4702,7 +4815,7 @@
 						"dest_container": "hand",
 						"selection_count": 1,
 						"needs_selection": true,
-						"selection_type": "equal",
+						"selection_type": "equal"
 					}
 				]
 			}
@@ -4983,7 +5096,9 @@
 					"subject": "grab_until",
 					"src_container": "deck_villain",
 					"dest_container": "discard_villain",
-					"filter_state_grab_until": ["minion"]
+					"filter_state_grab_until": [
+						"minion"
+					]
 				},
 				{
 					"name": "move_card_to_board",
@@ -5068,7 +5183,9 @@
 					"is_cost": true,
 					"subject": "target",
 					"amount": 5,
-					"filter_state_subject": ["group_enemies"],
+					"filter_state_subject": [
+						"group_enemies"
+					],
 					"tags": [
 						"attack"
 					]
@@ -5145,7 +5262,9 @@
 						"else": 1
 					},
 					"subject": "target",
-					"filter_state_subject": ["group_enemies"],
+					"filter_state_subject": [
+						"group_enemies"
+					],
 					"tags": [
 						"attack"
 					]
@@ -5228,8 +5347,6 @@
 			}
 		}
 	},
-	"Vulture": {
-	},
 	"Wakanda Forever!": {
 		"manual": {
 			"hand": [
@@ -5248,11 +5365,9 @@
 					"selection_type": "all",
 					"needs_selection": true,
 					"filter_state_seek": [
-						{
-							"filter_properties": {
-								"trait_black_panther": 1
-							}
-						}
+						"trait_black_panther",
+						"upgrade",
+						"filter_same_controller"
 					]
 				}
 			]
@@ -5285,7 +5400,9 @@
 						"subject": "boardseek",
 						"amount": 1,
 						"subject_count": "all",
-						"filter_state_seek": ["group_enemies"]
+						"filter_state_seek": [
+							"group_enemies"
+						]
 					}
 				]
 			}
@@ -5392,7 +5509,9 @@
 					"subject": "boardseek",
 					"subject_exclude": "my_hero",
 					"subject_count": "all",
-					"filter_state_seek": ["hero"]
+					"filter_state_seek": [
+						"hero"
+					]
 				}
 			]
 		},
@@ -5403,7 +5522,9 @@
 					"amount": 1,
 					"subject": "boardseek",
 					"subject_count": "all",
-					"filter_state_seek": ["hero"]
+					"filter_state_seek": [
+						"hero"
+					]
 				}
 			]
 		}

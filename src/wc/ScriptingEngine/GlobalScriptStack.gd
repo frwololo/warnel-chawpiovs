@@ -1349,7 +1349,7 @@ func _process(delta: float):
 				var interrupters = potential_interrupters.get(hero_id, [])
 				if interrupters:
 						set_run_mode(RUN_MODE.PENDING_USER_INTERACTION, "_process FORCED_INTERRUPT_CHECK")
-						set_interrupting_hero(hero_id, interrupters)
+						set_interrupting_hero(hero_id, interrupters, true)
 						emit_signal("stack_interrupt", stack_object, InterruptMode.FORCED_INTERRUPT_CHECK )
 						force_play_card(interrupters, stack_object)
 						return
@@ -1395,20 +1395,21 @@ func activate_exclusive_hero(hero_id):
 			gameData.phaseContainer.deactivate_hero(hero_index)	
 
 var _interrupting_hero_data = {}
-mastersync func master_set_interrupting_hero(hero_id, interrupters):
+mastersync func master_set_interrupting_hero(hero_id, interrupters, forced := false):
 	var client_id = cfc.get_rpc_sender_id()
 	_interrupting_hero_data[client_id] = hero_id
 	if _interrupting_hero_data.size() == gameData.network_players.size():
 		_interrupting_hero_data = {}
-		cfc._rpc(self,"clients_set_interrupting_hero", hero_id, interrupters)
+		cfc._rpc(self,"clients_set_interrupting_hero", hero_id, interrupters, forced)
 
-func set_interrupting_hero(hero_id, interrupters):
+#forced: a forced interrupt, its card is played right away (force_play_card)
+func set_interrupting_hero(hero_id, interrupters, forced := false):
 	display_debug("set interrupting hero id to " + str(hero_id) + " with interrupters " + to_json(interrupters))
 
 	set_current_interrupting_cards(interrupters)
 	interrupting_hero_id = hero_id
 #	activate_exclusive_hero(hero_id)
-	cfc._rpc_id(self,1, "master_set_interrupting_hero", hero_id, interrupters)
+	cfc._rpc_id(self,1, "master_set_interrupting_hero", hero_id, interrupters, forced)
 
 #show_icon: CFConst.INTERRUPT_ICON above these cards (WCCard.set_interrupt_icon)
 #while they can interrupt. Not for a forced interrupt: the card is played
@@ -1428,7 +1429,15 @@ func set_current_interrupting_cards(interrupters, show_icon := true):
 		if is_instance_valid(card) and card.has_method("set_interrupt_icon"):
 			card.set_interrupt_icon(show_icon)
 
-remotesync func clients_set_interrupting_hero(hero_id, _interrupters):
+#Not for a forced interrupt: nobody has a choice to make, its card was
+#played right away (force_play_card), and in multiplayer this arrives once
+#the master heard from every client, after the interrupt was over:
+#activate_exclusive_hero then waited for each client to be in
+#PENDING_USER_INTERACTION, 5s per client, holding the stack (Norman
+#Osborn's "place 1 infamy counter instead": 10s on both clients)
+remotesync func clients_set_interrupting_hero(hero_id, _interrupters, forced := false):
+	if forced:
+		return
 	activate_exclusive_hero(hero_id)
 
 func reset_interrupt_states():
@@ -2118,8 +2127,17 @@ func is_phasecontainer_allowed_to_next_step(for_sequence := false):
 #we let clients run their own course as much as possible for regular process
 #requests
 #the top event of the stack waits for an enemy activation
+#Interrupt markers above it don't count: one can be added after the event
+#was held, by a script started in interrupt mode that has since resolved
+#(Prism Dust's attack on Speed Demon, then Secret Agent's response): a lone
+#marker on top kept the stack from counting as held, so neither the priority
+#script waiting in the flow nor Speed Demon's attack could start (softlock)
 func is_back_held() -> bool:
-	return !stack.empty() and gameData.is_stack_event_held(stack.back())
+	for i in range(stack.size() - 1, -1, -1):
+		if stack[i].interrupt_marker:
+			continue
+		return gameData.is_stack_event_held(stack[i])
+	return false
 
 #the enemy activation the top event waited for is over
 func resume_held_event():

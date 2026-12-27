@@ -348,7 +348,10 @@ func reorganize_stack() -> void:
 		#and then "fly" from the pile to the pile. The cache of
 		#are_cards_still_animating() doesn't see it: computed before that
 		#card was moved this frame, or not computed while the pile sleeps
+		#Its destination is updated though: its place in the pile may have
+		#changed (a shuffle) since it started
 		if c.state == c.CardState.MOVING_TO_CONTAINER:
+			c._set_target_position(get_stack_position(c))
 			continue
 		if c.position != get_stack_position(c):
 			c.position = get_stack_position(c)

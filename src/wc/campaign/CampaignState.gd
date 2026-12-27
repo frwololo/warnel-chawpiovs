@@ -45,12 +45,12 @@ var pending_steps := []
 var history := []
 
 
-static func new_campaign(code: String, expert := false, human_players := 1):
+static func new_campaign(code: String, expert := false, human_player_count := 1):
 	var script = load("res://src/wc/campaign/CampaignState.gd")
 	var state = script.new()
 	state.campaign_id = code
 	state.expert_campaign = expert
-	state.human_players = human_players
+	state.human_players = human_player_count
 	var now = OS.get_datetime()
 	state.started = "%04d-%02d-%02dT%02d:%02d:%02d" % [now["year"], now["month"], now["day"], now["hour"], now["minute"], now["second"]]
 	state.current_node = CampaignData.get_start_node(code)
@@ -482,6 +482,7 @@ func heal_player(player_index: int) -> String:
 func get_value(key: String, player_index := -1):
 	var definition = _schema().get(key, {})
 	if key == "campaign_cards":
+		#warning-ignore:narrowing_conversion
 		return get_campaign_cards(max(player_index, 0))
 	if key == "hit_points":
 		if player_index < 0 or player_index >= players.size():

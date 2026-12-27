@@ -532,8 +532,9 @@ func _process(delta) -> void:
 	if _movement_delay > 0:
 		_update_movement_delay()
 	var tween_speed = _move_queue_speed() if _queued_move else 1.0
-	if $Tween.playback_speed != tween_speed:
-		$Tween.playback_speed = tween_speed
+	if is_instance_valid($Tween):
+		if $Tween.playback_speed != tween_speed:
+			$Tween.playback_speed = tween_speed
 	_class_specific_process(delta)
 	cfc.stop_performance_tick("card: _process (core state machine)")
 
@@ -1451,7 +1452,7 @@ func move_to(targetHost: Node,
 			card_rotation = 0
 			_set_target_rotation(_recalculate_rotation())
 			if !dropped_by_user:
-				_queue_movement(targetHost)
+				_queue_movement(targetHost, parentHost)
 			set_state(CardState.MOVING_TO_CONTAINER)
 			if emit_signals:
 				signal_to_emit = "card_moved_to_hand"
@@ -1487,7 +1488,7 @@ func move_to(targetHost: Node,
 				_set_target_position(targetHost.get_stack_position(self))
 				_set_target_rotation(0.0)
 				if !dropped_by_user:
-					_queue_movement(targetHost)
+					_queue_movement(targetHost, parentHost)
 				set_state(CardState.MOVING_TO_CONTAINER)
 				if emit_signals:
 					signal_to_emit = "card_moved_to_pile"
@@ -1539,7 +1540,7 @@ func move_to(targetHost: Node,
 				raise()
 			#(attach_to_host above queued it already, with its own move_to)
 			if !dropped_by_user and !_queued_move:
-				_queue_movement(targetHost)
+				_queue_movement(targetHost, parentHost)
 			set_state(CardState.DROPPING_TO_BOARD)
 			#force set is faceup to true when moving to board
 			if "facedown" in tags:
@@ -2277,6 +2278,11 @@ func recalculate_position(index_diff = null) -> Vector2:
 # Animates a card semi-randomly to make it looks like it's being shuffled
 # Then it returns it to its original location
 func animate_shuffle(anim_speed : float, style : int) -> void:
+	#a card on its way to the pile (waiting its turn, or flying) isn't
+	#shuffled visually: the shuffle tween replaced its movement's tween, the
+	#movement then ended where the shuffle left it, mid-way
+	if state == CardState.MOVING_TO_CONTAINER or _movement_delay > 0:
+		return
 	var starting_card_position = position
 	var csize : Vector2
 	var random_x : float
@@ -2605,14 +2611,18 @@ func _move_stagger_disabled() -> bool:
 
 #puts this card's movement to target_host in the queue: it starts once the
 #cards moved before it have started theirs, plus a step (0 when no card is
-#waiting). A card moved to a hidden container doesn't wait
-func _queue_movement(target_host) -> void:
+#waiting). A card moved to a hidden container, or from or to one of
+#CFConst.MOVE_STAGGER_EXCLUDED_CONTAINERS, doesn't wait
+func _queue_movement(target_host, source_host = null) -> void:
 	_queued_move = true
 	_movement_delay = 0.0
 	if _move_stagger_disabled():
 		return
 	if target_host is CanvasItem and !target_host.is_visible_in_tree():
 		return
+	for host in [target_host, source_host]:
+		if host and host.name.to_lower() in CFConst.MOVE_STAGGER_EXCLUDED_CONTAINERS:
+			return
 	var clock = _move_queue_clock()
 	var start = max(clock, _move_queue["next"])
 	var backlog = start - clock

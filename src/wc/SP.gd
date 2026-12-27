@@ -573,7 +573,7 @@ static func attack_guarded_status(card, action_character, owner_card): # , card_
 #mission area is a valid subject only for a script mentioning the mission
 #(group_mission_*, mission_* tasks or tags), for its own scripts, or to
 #attach an upgrade to it (players may attach upgrades to allies there)
-static func mission_area_allows(card, card_scripts, type, owner_card) -> bool:
+static func mission_area_allows(card, card_scripts, _type, owner_card) -> bool:
 	if !card.is_in_group("group_mission"):
 		return true
 	if card == owner_card:

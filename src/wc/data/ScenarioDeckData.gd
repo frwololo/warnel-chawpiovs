@@ -796,14 +796,14 @@ func get_description():
 
 #a scenario's description: its "description" (_scenarios.json), else the
 #flavor text of its main scheme's sides (the campaign screen shows it too)
-static func get_scheme_description(scheme_card_id, description = null):
+static func get_scheme_description(a_scheme_card_id, description = null):
 	if description == null:
 		if !primitives:
 			_load_card_scenarios()
-		description = primitives.get(str(scheme_card_id), {}).get("description", "")
+		description = primitives.get(str(a_scheme_card_id), {}).get("description", "")
 	if !description:
 		description = []
-		var a_side_code = _get_corrected_scheme_card_id(scheme_card_id)
+		var a_side_code = _get_corrected_scheme_card_id(a_scheme_card_id)
 		var a_side_data = cfc.get_card_by_id(a_side_code)
 		if a_side_data:
 			var flavor = WCUtils.get_translated_property(a_side_code, "flavor")

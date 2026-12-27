@@ -303,6 +303,9 @@ const Z_INDEX_STACK_DISPLAY_SUBJECTS := Z_INDEX_ANNOUNCER
 #below the top menus
 const Z_INDEX_TARGETING_ARROW := Z_INDEX_ANNOUNCER + 1
 const Z_INDEX_HAND_CARDS_NORMAL :=200
+#card containers whose card movements (from them or to them) don't wait in
+#the sequential card animations queue: they start at once
+const MOVE_STAGGER_EXCLUDED_CONTAINERS := ["removed_from_game", "set_aside"]
 	
 #signals that will be sent only if cards register for them
 #this is an optimization to avoid calling the stack constantly for games that don't need it

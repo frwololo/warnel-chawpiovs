@@ -80,9 +80,6 @@ const CARD_EFFECT_REVERSE_DURATION := 0.3
 #seconds: once the card got to its pile, the effect holds that long before
 #playing backwards
 const CARD_EFFECT_HOLD_DURATION := 0.5
-#fancy movement: how much bigger the card gets at the middle of its curve
-#(0.3: 30% bigger), back to its size at the end. 0: no zoom
-const FANCY_MOVEMENT_ZOOM := 0.5
 # The focus style selected for this game. See enum `FocusStyle`
 const FOCUS_STYLE = CFInt.FocusStyle.BOTH
 # Controls how the card will be magnified in the focus viewport.

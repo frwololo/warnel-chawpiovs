@@ -230,16 +230,12 @@ var _effect := ""
 var _effect_started_msec := 0
 #the card got to its container: the effect plays backwards
 var _effect_reversing := false
+#how far the effect got (it never goes back: the fancy movement's second
+#part restarts the tween)
+var _effect_progress := 0.0
 var _effect_saved_material = null
 #the card's children made to use the effect's material
 var _effect_nodes := []
-#fancy movement: the card follows one smooth curve (quadratic, through the
-#intermediate point at its middle) from where it was to its target. Start
-#and intermediate point, in the parent's coordinates
-var _curve_start := Vector2.ZERO
-var _curve_middle := Vector2.ZERO
-#and its scale at the start (it ends at Vector2(1,1))
-var _curve_start_scale := Vector2.ONE
 # We use this to track multiple cards
 # when our card is about to drop onto or target them
 var potential_host: Card = null
@@ -3079,35 +3075,14 @@ func _process_card_state() -> void:
 					# Instead we use directly the viewport coords.
 					else:
 						intermediate_position = view_size/2
-					#one curve, A (here) to B (intermediate) to C (target),
-					#eased at both ends only: no stop at B. It takes as long
-					#as the two straight moves it replaced
-					_curve_start = position
-					_curve_middle = get_parent().get_global_transform() \
-							.affine_inverse().xform(intermediate_position)
-					_curve_start_scale = scale
-					_fancy_move_second_part = false
-					#the curve handles the scale too (zoom in to the
-					#intermediate point, out to the target)
-					$Tween.remove(self, 'scale')
-					$Tween.remove(self, 'position')
-					$Tween.interpolate_method(self, "_set_curve_progress",
-							0.0, 1.0, to_container_tween_duration * 2,
-							Tween.TRANS_SINE, Tween.EASE_IN_OUT)
-					_add_tween_rotation($Control.rect_rotation, _target_rotation,
-							to_container_tween_duration * 2)
+					_add_tween_global_position(global_position, intermediate_position,
+						to_container_tween_duration)
 					$Tween.start()
 					yield($Tween, "tween_all_completed")
 					if movement_id != _movement_id:
 						return
 					_tween_stuck_time = 0
-					if state == CardState.MOVING_TO_CONTAINER:
-						position = _target_position
-						scale = Vector2.ONE
-						_fancy_move_second_part = false
-						_reverse_effect_then_idle(movement_id)
-					_fancy_move_second_part = false
-					return
+					_fancy_move_second_part = true
 				# We need to check again, just in case it's been reorganized instead.
 				if state == CardState.MOVING_TO_CONTAINER:
 					_add_tween_position(position, _target_position,
@@ -3425,27 +3400,6 @@ func _process_card_state() -> void:
 
 
 
-#fancy movement: the card's place on its curve, t from 0 (start) to 1
-#(target). The control point makes the curve go through the intermediate
-#point at t = 0.5. The target is read every step: it follows a target that
-#changes during the move (reorganized hand or pile)
-func _set_curve_progress(t: float) -> void:
-	var end = _target_position
-	var control = 2.0 * _curve_middle - (_curve_start + end) / 2.0
-	var u = 1.0 - t
-	var point = u * u * _curve_start + 2.0 * u * t * control + t * t * end
-	#zoom: from the start scale to 1, plus a bump peaking at the
-	#intermediate point (CFConst.FANCY_MOVEMENT_ZOOM)
-	var base_scale = _curve_start_scale.linear_interpolate(Vector2.ONE, t)
-	var zoom = CFConst.FANCY_MOVEMENT_ZOOM * sin(PI * t)
-	scale = base_scale * (1.0 + zoom)
-	#the card grows from its top left corner: the zoom's growth is shifted
-	#half to the left and up, so the card's center follows the curve
-	position = point - card_size * base_scale * zoom / 2.0
-	#past the intermediate point: a hand reorganization may interrupt it,
-	#like the second part of the former two-part movement
-	_fancy_move_second_part = (t >= 0.5)
-
 #tag "no_animation" (move_to, attach_to_host): the card is placed at its
 #destination at once, without waiting in the movement queue nor moving
 func _finish_movement_now() -> void:
@@ -3493,10 +3447,10 @@ func _process_effect() -> void:
 	#reversing: its own tween drives the effect
 	if _effect_reversing:
 		return
-	var progress = 0.0
 	if $Tween.is_active():
-		progress = $Tween.tell() / max(CFConst.CARD_EFFECT_DURATION, 0.01)
-	_update_effect(clamp(progress, 0.0, 1.0))
+		_effect_progress = max(_effect_progress,
+				$Tween.tell() / max(CFConst.CARD_EFFECT_DURATION, 0.01))
+	_update_effect(clamp(_effect_progress, 0.0, 1.0))
 
 #the card got to its container: the effect plays backwards there, then the
 #card goes idle (which ends the effect). It holds a moment before
@@ -3559,6 +3513,7 @@ func _end_effect() -> void:
 	_effect_saved_material = null
 	_effect_started_msec = 0
 	_effect_reversing = false
+	_effect_progress = 0.0
 	_effect = ""
 
 func is_animating():

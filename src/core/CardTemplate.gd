@@ -254,6 +254,16 @@ var _tween_stuck_time = 0
 #counts the MOVING_TO_CONTAINER movements: one that yielded checks it's
 #still the latest when it resumes
 var _movement_id := 0
+#seconds this card waits before its movement to a container starts: cards
+#discarded together (discard_until, several cards in one action) fly to the
+#discard pile one after the other, the first one moved first. The move
+#itself (the card's new pile, the signals) is immediate
+var _movement_delay := 0.0
+const DISCARD_STAGGER_DELAY := 0.2
+const DISCARD_STAGGER_MAX := 2.0
+#per discard pile: the frame of the last card moved there, and how many cards
+#were moved there during that frame
+const _discard_stagger := {}
 # This variable is being used to avoid an infinite loop when alterants
 # are altering get_property based on filtering properties of cards
 var _is_property_being_altered := {}
@@ -1286,6 +1296,8 @@ func move_to(targetHost: Node,
 	# We clear all caches every time the board state changes
 	cfc.flush_cache()
 	cfc.add_ongoing_process(self)
+	#set again below for a move to a discard pile
+	_movement_delay = 0.0
 	# We need to store the parent, because we won't be able to know it later
 	var parentHost = get_parent()
 	var source_str = parentHost.name
@@ -1444,6 +1456,7 @@ func move_to(targetHost: Node,
 				# (this means how far up in the pile the card would appear)
 				_set_target_position(targetHost.get_stack_position(self))
 				_set_target_rotation(0.0)
+				_movement_delay = _get_discard_stagger_delay(targetHost)
 				set_state(CardState.MOVING_TO_CONTAINER)
 				if emit_signals:
 					signal_to_emit = "card_moved_to_pile"
@@ -2526,6 +2539,18 @@ func _start_dragging(drag_offset: Vector2) -> void:
 #a card in a pile far from its place in it, with no animation going on
 #(an interrupted movement), moves there again. True if it did
 const RESUME_COURSE_MIN_DISTANCE := 50.0
+#the delay before this card's movement to target_pile starts: 0 for the
+#first card moved to a discard pile during a frame, then one
+#DISCARD_STAGGER_DELAY more for each other card (at most DISCARD_STAGGER_MAX)
+func _get_discard_stagger_delay(target_pile) -> float:
+	if !target_pile.name.to_lower().begins_with("discard"):
+		return 0.0
+	var frame = Engine.get_idle_frames()
+	var data = _discard_stagger.get(target_pile, {})
+	var count = data.get("count", 0) if data.get("frame", -1) == frame else 0
+	_discard_stagger[target_pile] = {"frame": frame, "count": count + 1}
+	return min(count * DISCARD_STAGGER_DELAY, DISCARD_STAGGER_MAX)
+
 func _resume_course_to_pile() -> bool:
 	var pile = get_parent()
 	if is_animating() or pile.get("is_shuffling"):
@@ -2855,6 +2880,12 @@ func _process_card_state() -> void:
 			# Used when moving card between places
 			# (i.e. deck to hand, hand to discard etc)
 			z_index = CFConst.Z_INDEX_HAND_CARDS_NORMAL + 10
+			#cards waiting their turn to fly to the discard pile keep their
+			#order from the pile they left (the next one to go on top): the
+			#longer the wait, the lower. Else the last one moved, the bottom
+			#card of that pile, showed on top
+			if _movement_delay > 0:
+				z_index -= int(ceil(_movement_delay / DISCARD_STAGGER_DELAY))
 			#z_index = CFConst.Z_INDEX_BOARD_CARDS_NORMAL
 			set_focus(false)
 			clear_highlight()
@@ -2862,7 +2893,9 @@ func _process_card_state() -> void:
 			set_manipulation_buttons_active(false)
 			# warning-ignore:return_value_discarded
 			# set_card_rotation(0,false,false)
-			if not $Tween.is_active():
+			if _movement_delay > 0:
+				_movement_delay -= get_process_delta_time()
+			elif not $Tween.is_active():
 				#a newer movement started since this one yielded (its tween
 				#was removed by a new move_to, then the next movement's
 				#tween_all_completed resumed both): the newer one finishes
@@ -3241,6 +3274,8 @@ func _process_card_state() -> void:
 
 
 func is_animating():
+	if _movement_delay > 0:
+		return true
 	if _tween and _tween.is_active():
 		return true
 	if _flip_tween and _flip_tween.is_active():

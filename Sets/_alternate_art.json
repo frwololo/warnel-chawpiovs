@@ -1241,14 +1241,14 @@
 			},
 			"_side_icons_meta": {
 				"traits": {
-					"x": 87.2,
-					"y": 338.4
+					"x": 99.8,
+					"y": 339.8
 				},
 				"offsets": {
 					"scale": 0.82
 				},
 				"icons": {
-					"recover": [8.4, 34.8],
+					"recover": [5.6, 69.3],
 					"heart": [8.4, 132.6]
 				}
 			}

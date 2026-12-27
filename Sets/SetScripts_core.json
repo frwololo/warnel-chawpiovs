@@ -4006,6 +4006,9 @@
 	"Spider-Man": {
 		"interrupt": {
 			"event_name": "enemy_initiates_attack",
+			"event_filters": {
+				"target_identity": "self"
+			},
 			"is_optional_board": true,
 			"board": [
 				{
@@ -4013,7 +4016,6 @@
 					"amount": 1
 				}
 			],
-			"filter_target_hero": "Spider-Man",
 			"filter_state_trigger": [
 				"group_villains"
 			]

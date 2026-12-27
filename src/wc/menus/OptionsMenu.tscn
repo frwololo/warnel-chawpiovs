@@ -239,10 +239,17 @@ margin_right = 1896.0
 margin_bottom = 178.0
 text = "BTN_ADVENTURE_MODE"
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="PanelContainer/gameplay/VBoxContainer"]
+[node name="SequentialCardAnimations" type="CheckBox" parent="PanelContainer/gameplay/VBoxContainer"]
+unique_name_in_owner = true
 margin_top = 204.0
 margin_right = 1896.0
-margin_bottom = 254.0
+margin_bottom = 234.0
+text = "BTN_SEQUENTIAL_CARD_ANIMATIONS"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="PanelContainer/gameplay/VBoxContainer"]
+margin_top = 260.0
+margin_right = 1896.0
+margin_bottom = 310.0
 
 [node name="Label" type="Label" parent="PanelContainer/gameplay/VBoxContainer/HBoxContainer2"]
 margin_top = 10.0
@@ -270,9 +277,9 @@ rect_min_size = Vector2( 300, 50 )
 rounded = true
 
 [node name="HBoxContainer3" type="HBoxContainer" parent="PanelContainer/gameplay/VBoxContainer"]
-margin_top = 280.0
+margin_top = 336.0
 margin_right = 1896.0
-margin_bottom = 330.0
+margin_bottom = 386.0
 
 [node name="Label" type="Label" parent="PanelContainer/gameplay/VBoxContainer/HBoxContainer3"]
 margin_top = 10.0

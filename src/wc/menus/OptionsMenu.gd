@@ -242,6 +242,9 @@ func load_options():
 	var adv_check:CheckBox = get_node("%AdventureMode")
 	adv_check.set_pressed_no_signal(adventure_mode)		
 
+	var sequential_check:CheckBox = get_node("%SequentialCardAnimations")
+	sequential_check.set_pressed_no_signal(cfc.game_settings.get("sequential_card_animations", true))
+
 	var music_vol_slider:HSlider = get_node("%MusicVol")
 	var music_vol = cfc.game_settings["music_volume"]
 	music_vol_slider.value = int (music_vol)
@@ -257,6 +260,9 @@ func save_options():
 	
 	var adv_check:CheckBox = get_node("%AdventureMode")
 	cfc.game_settings["adventure_mode"] = adv_check.pressed
+
+	var sequential_check:CheckBox = get_node("%SequentialCardAnimations")
+	cfc.game_settings["sequential_card_animations"] = sequential_check.pressed
 
 	var music_vol_slider:HSlider = get_node("%MusicVol")
 	var music_vol = music_vol_slider.value
@@ -278,6 +284,7 @@ const NON_ADVANCED_OPTIONS = [
 	"lang",
 	"music_volume", 	 
 	"notifications_level",
+	"sequential_card_animations",
 	"sfx_volume",	
 ]
 	

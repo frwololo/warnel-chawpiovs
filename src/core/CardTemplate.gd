@@ -2595,8 +2595,11 @@ func _move_queue_clock() -> float:
 	_move_queue["ticks"] = ticks
 	return _move_queue["clock"]
 
-#no queue while tests run (they wait for the animations)
+#no queue when the player turned it off (Options > Gameplay: sequential
+#card animations), or while tests run (they wait for the animations)
 func _move_stagger_disabled() -> bool:
+	if !cfc.game_settings.get("sequential_card_animations", true):
+		return true
 	return cfc.is_testing or gameData.testSuite or gameData.run_auto_tests \
 			or cfc.is_test_worker()
 

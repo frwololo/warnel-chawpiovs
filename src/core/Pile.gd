@@ -342,6 +342,14 @@ func reorganize_stack() -> void:
 #	while are_cards_still_animating():
 #		yield(get_tree().create_timer(0.3), "timeout")
 	for c in get_all_cards():
+		#a card still on its way here (its movement not started yet: waiting
+		#its turn when cards are discarded together, or started on the next
+		#frame) keeps its position: placed now, it would jump to the pile
+		#and then "fly" from the pile to the pile. The cache of
+		#are_cards_still_animating() doesn't see it: computed before that
+		#card was moved this frame, or not computed while the pile sleeps
+		if c.state == c.CardState.MOVING_TO_CONTAINER:
+			continue
 		if c.position != get_stack_position(c):
 			c.position = get_stack_position(c)
 	# The size of the panel has to be modified to be as large as the size

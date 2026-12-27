@@ -259,10 +259,13 @@ var _movement_id := 0
 #discard pile one after the other, the first one moved first. The move
 #itself (the card's new pile, the signals) is immediate
 var _movement_delay := 0.0
-const DISCARD_STAGGER_DELAY := 0.2
-const DISCARD_STAGGER_MAX := 2.0
-#per discard pile: the frame of the last card moved there, and how many cards
-#were moved there during that frame
+const DISCARD_STAGGER_DELAY := 1.0
+const DISCARD_STAGGER_MAX := 20.0
+#per discard pile: when (OS ticks, in seconds) the next card moved there may
+#start its movement. A queue across frames: in a 4 player game, each player's
+#discard_until happens in a later frame, and that player's cards must wait
+#for the previous players' cards, else they land first and the cards moved
+#before them land on top
 const _discard_stagger := {}
 # This variable is being used to avoid an infinite loop when alterants
 # are altering get_property based on filtering properties of cards
@@ -2539,17 +2542,19 @@ func _start_dragging(drag_offset: Vector2) -> void:
 #a card in a pile far from its place in it, with no animation going on
 #(an interrupted movement), moves there again. True if it did
 const RESUME_COURSE_MIN_DISTANCE := 50.0
-#the delay before this card's movement to target_pile starts: 0 for the
-#first card moved to a discard pile during a frame, then one
-#DISCARD_STAGGER_DELAY more for each other card (at most DISCARD_STAGGER_MAX)
+#the delay before this card's movement to target_pile starts: 0 when no
+#card is waiting to move to that discard pile, else one
+#DISCARD_STAGGER_DELAY after the card moved there before it (at most DISCARD_STAGGER_MAX)
 func _get_discard_stagger_delay(target_pile) -> float:
 	if !target_pile.name.to_lower().begins_with("discard"):
 		return 0.0
-	var frame = Engine.get_idle_frames()
-	var data = _discard_stagger.get(target_pile, {})
-	var count = data.get("count", 0) if data.get("frame", -1) == frame else 0
-	_discard_stagger[target_pile] = {"frame": frame, "count": count + 1}
-	return min(count * DISCARD_STAGGER_DELAY, DISCARD_STAGGER_MAX)
+	var now = OS.get_ticks_msec() / 1000.0
+	var start = max(now, _discard_stagger.get(target_pile, 0.0))
+	#capped: the cards over the cap start together, still not before the
+	#cards queued before them
+	var delay = min(start - now, DISCARD_STAGGER_MAX)
+	_discard_stagger[target_pile] = now + delay + DISCARD_STAGGER_DELAY
+	return delay
 
 func _resume_course_to_pile() -> bool:
 	var pile = get_parent()

@@ -33,6 +33,13 @@ uniform vec2 content_pad = vec2(0.0, 0.0);
 uniform float unit = 150.0;
 uniform float separation = 0.0;
 uniform float kick = 0.0;
+// split mode: the halves turn sepia as the card is torn, and back to their
+// colors as the rip closes up (sepia_strength: 0 none, 1 full sepia once
+// torn). sepia_dark and sepia_light: the tone of the darkest and lightest
+// parts
+uniform float sepia_strength : hint_range(0.0, 1.0) = 1.0;
+uniform vec4 sepia_dark : hint_color = vec4(0.18, 0.11, 0.05, 1.0);
+uniform vec4 sepia_light : hint_color = vec4(1.0, 0.93, 0.76, 1.0);
 
 // orientation of the rip, in degrees (0: from the top down)
 uniform float angle_min = 0.0;
@@ -145,6 +152,10 @@ vec4 split_half(sampler2D tex, vec2 q, float sd) {
 		return vec4(0.0);
 	}
 	vec4 c = texture(tex, (cuv * card_size + content_pad) / tex_size);
+	// sepia: the picture's brightness, between the two sepia tones
+	float lum = dot(c.rgb, vec3(0.299, 0.587, 0.114));
+	vec3 sepia = mix(sepia_dark.rgb, sepia_light.rgb, lum);
+	c.rgb = mix(c.rgb, sepia, sepia_strength * clamp(progress, 0.0, 1.0));
 	if (ripped) {
 		c.rgb = rip_edge(c.rgb, abs(side) - half_gap, along, side, shift);
 	}

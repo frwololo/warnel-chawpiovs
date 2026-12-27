@@ -69,6 +69,9 @@ const CARD_SIZE := Vector2(200,280)
 const DESIGN_RESOLUTION := Vector2(1280, 720) #Vector2(1920,1080)
 # Switch this off to disable fancy movement of cards during draw/discard
 const FANCY_MOVEMENT := true
+#fancy movement: how much bigger the card gets at the middle of its curve
+#(0.3: 30% bigger), back to its size at the end. 0: no zoom
+const FANCY_MOVEMENT_ZOOM := 0.5
 # The focus style selected for this game. See enum `FocusStyle`
 const FOCUS_STYLE = CFInt.FocusStyle.BOTH
 # Controls how the card will be magnified in the focus viewport.

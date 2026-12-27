@@ -221,6 +221,13 @@ var _target_rotation: float
 var _focus_completed: bool = false
 # We use this to know at which stage of fancy movement this is.
 var _fancy_move_second_part := false
+#fancy movement: the card follows one smooth curve (quadratic, through the
+#intermediate point at its middle) from where it was to its target. Start
+#and intermediate point, in the parent's coordinates
+var _curve_start := Vector2.ZERO
+var _curve_middle := Vector2.ZERO
+#and its scale at the start (it ends at Vector2(1,1))
+var _curve_start_scale := Vector2.ONE
 # We use this to track multiple cards
 # when our card is about to drop onto or target them
 var potential_host: Card = null
@@ -532,9 +539,9 @@ func _process(delta) -> void:
 	if _movement_delay > 0:
 		_update_movement_delay()
 	var tween_speed = _move_queue_speed() if _queued_move else 1.0
-	if is_instance_valid($Tween):
-		if $Tween.playback_speed != tween_speed:
-			$Tween.playback_speed = tween_speed
+	if is_instance_valid(_tween):
+		if _tween.playback_speed != tween_speed:
+			_tween.playback_speed = tween_speed
 	_class_specific_process(delta)
 	cfc.stop_performance_tick("card: _process (core state machine)")
 
@@ -1631,6 +1638,8 @@ func move_to(targetHost: Node,
 					parentHost.translate_card_index_to_node_index(index))
 		elif "CardPopUpSlot" in parentHost.name:
 			set_state(CardState.IN_POPUP)
+	if "no_animation" in tags:
+		_finish_movement_now()
 	common_post_move_scripts(targetHost.name, parentHost.name, tags)
 	var destination_str = targetHost.name
 	if destination_str.to_lower() == "board" and !considered_in_play():
@@ -2112,6 +2121,8 @@ func attach_to_host(
 		# We offset our position below the host based on a percentage of
 		# the card size, times the index among other attachments
 		reposition_as_attachment()
+		if "no_animation" in tags:
+			_finish_movement_now()
 #		var target_rotation = 0
 #		if CFConst.OPTIONS.get("enable_fuzzy_rotations", false):
 #			target_rotation = randi() % 13
@@ -3045,14 +3056,34 @@ func _process_card_state() -> void:
 					# Instead we use directly the viewport coords.
 					else:
 						intermediate_position = view_size/2
-					_add_tween_global_position(global_position, intermediate_position,
-						to_container_tween_duration)
+					#one curve, A (here) to B (intermediate) to C (target),
+					#eased at both ends only: no stop at B. It takes as long
+					#as the two straight moves it replaced
+					_curve_start = position
+					_curve_middle = get_parent().get_global_transform() \
+							.affine_inverse().xform(intermediate_position)
+					_curve_start_scale = scale
+					_fancy_move_second_part = false
+					#the curve handles the scale too (zoom in to the
+					#intermediate point, out to the target)
+					$Tween.remove(self, 'scale')
+					$Tween.remove(self, 'position')
+					$Tween.interpolate_method(self, "_set_curve_progress",
+							0.0, 1.0, to_container_tween_duration * 2,
+							Tween.TRANS_SINE, Tween.EASE_IN_OUT)
+					_add_tween_rotation($Control.rect_rotation, _target_rotation,
+							to_container_tween_duration * 2)
 					$Tween.start()
 					yield($Tween, "tween_all_completed")
 					if movement_id != _movement_id:
 						return
 					_tween_stuck_time = 0
-					_fancy_move_second_part = true
+					if state == CardState.MOVING_TO_CONTAINER:
+						position = _target_position
+						scale = Vector2.ONE
+						_determine_idle_state()
+					_fancy_move_second_part = false
+					return
 				# We need to check again, just in case it's been reorganized instead.
 				if state == CardState.MOVING_TO_CONTAINER:
 					_add_tween_position(position, _target_position,
@@ -3369,6 +3400,46 @@ func _process_card_state() -> void:
 
 
 
+
+#fancy movement: the card's place on its curve, t from 0 (start) to 1
+#(target). The control point makes the curve go through the intermediate
+#point at t = 0.5. The target is read every step: it follows a target that
+#changes during the move (reorganized hand or pile)
+func _set_curve_progress(t: float) -> void:
+	var end = _target_position
+	var control = 2.0 * _curve_middle - (_curve_start + end) / 2.0
+	var u = 1.0 - t
+	var point = u * u * _curve_start + 2.0 * u * t * control + t * t * end
+	#zoom: from the start scale to 1, plus a bump peaking at the
+	#intermediate point (CFConst.FANCY_MOVEMENT_ZOOM)
+	var base_scale = _curve_start_scale.linear_interpolate(Vector2.ONE, t)
+	var zoom = CFConst.FANCY_MOVEMENT_ZOOM * sin(PI * t)
+	scale = base_scale * (1.0 + zoom)
+	#the card grows from its top left corner: the zoom's growth is shifted
+	#half to the left and up, so the card's center follows the curve
+	position = point - card_size * base_scale * zoom / 2.0
+	#past the intermediate point: a hand reorganization may interrupt it,
+	#like the second part of the former two-part movement
+	_fancy_move_second_part = (t >= 0.5)
+
+#tag "no_animation" (move_to, attach_to_host): the card is placed at its
+#destination at once, without waiting in the movement queue nor moving
+func _finish_movement_now() -> void:
+	_movement_delay = 0.0
+	_queued_move = false
+	#a movement that yielded on a tween stops when it resumes
+	_movement_id += 1
+	$Tween.remove_all()
+	match state:
+		CardState.MOVING_TO_CONTAINER:
+			position = _target_position
+			scale = Vector2.ONE
+			$Control.rect_rotation = _target_rotation
+			_determine_idle_state()
+		CardState.DROPPING_TO_BOARD, CardState.ON_PLAY_BOARD:
+			position = _target_position
+			scale = Vector2.ONE * compute_expected_scale()
+			set_state(CardState.ON_PLAY_BOARD)
 
 func is_animating():
 	if _movement_delay > 0:

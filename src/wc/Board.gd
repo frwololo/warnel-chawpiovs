@@ -2081,11 +2081,12 @@ func swap_card(card:WCCard, to_card_id):
 			host = null
 			slot = _get_grid_slot_for(new_card)
 
+		#no animation: the card is replaced in place
 		if new_card.get_parent():
 			if slot:
-				new_card.move_to(cfc.NMAP.board, -1, slot)
+				new_card.move_to(cfc.NMAP.board, -1, slot, ["Manual", "no_animation"])
 			else:
-				new_card.move_to(cfc.NMAP.board, -1)
+				new_card.move_to(cfc.NMAP.board, -1, null, ["Manual", "no_animation"])
 		else:
 			add_child(new_card)
 		card.copy_modifiers_to(new_card)
@@ -2103,12 +2104,14 @@ func swap_card(card:WCCard, to_card_id):
 				tags = ["as_inactive_attachment"]
 				if !attachment.is_faceup:
 					tags.append("facedown")
+			tags.append("no_animation")
 			attachment.attach_to_host(new_card,false, tags)			
 		
 		if type_code == "main_scheme":
-			gameData.remove_from_game(card)
+			card.move_to(cfc.NMAP["removed_from_game"], -1, null, ["Manual", "no_animation"])
 		else:
-			gameData.set_aside(card) #is more required to remove it?		
+			#is more required to remove it?
+			card.move_to(cfc.NMAP["set_aside"], -1, null, ["Manual", "no_animation"])
 		#a side flipped away during setup doesn't run its Setup (setup_finish:
 		#the cards' "setup" scripts run in any pile, Art Museum Heist's
 		#Completed side, flipped to its Failed side by the campaign setup)
@@ -2122,7 +2125,7 @@ func swap_card(card:WCCard, to_card_id):
 		new_card.set_state(Card.CardState.ON_PLAY_BOARD)
 
 		if host:
-			new_card.attach_to_host(host)
+			new_card.attach_to_host(host, false, ["Manual", "no_animation"])
 
 		var func_return = new_card.execute_scripts(new_card, "reveal")
 		while func_return is GDScriptFunctionState && func_return.is_valid():

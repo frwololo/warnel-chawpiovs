@@ -3722,11 +3722,17 @@ func can_defend(hero_id = 0):
 
 func post_death_move():
 	var card = self
+	#a defeated ally or minion is torn on its way to its pile
+	#(CFConst.DEFEAT_EFFECT), and reconstitutes there
+	var tags = ["Manual"]
+	if properties.get("type_code", "") in ["ally", "minion"] \
+			and CFConst.DEFEAT_EFFECT:
+		tags.append("effect_" + CFConst.DEFEAT_EFFECT)
 	var victory_property = card.get_property("victory", null)
 	if victory_property != null:
-		gameData.move_to_victory(card)
+		gameData.move_to_victory(card, tags)
 	else:
-		card.move_to(cfc.NMAP[card.get_discard_pile_name()])
+		card.move_to(cfc.NMAP[card.get_discard_pile_name()], -1, null, tags)
 
 
 func die(script):

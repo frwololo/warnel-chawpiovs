@@ -2327,8 +2327,8 @@ func set_aside(card):
 func remove_from_game(card):
 	card.move_to(cfc.NMAP["removed_from_game"])
 
-func move_to_victory(card):
-	card.move_to(cfc.NMAP["victory_display"])
+func move_to_victory(card, tags := ["Manual"]):
+	card.move_to(cfc.NMAP["victory_display"], -1, null, tags)
 	cleanup_post_victory_display_move(card)
 
 func cleanup_post_victory_display_move(card):	

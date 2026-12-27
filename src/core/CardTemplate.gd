@@ -221,6 +221,18 @@ var _target_rotation: float
 var _focus_completed: bool = false
 # We use this to know at which stage of fancy movement this is.
 var _fancy_move_second_part := false
+#tag "effect_<name>" (move_to, to a pile or a hand): a shader effect
+#(CFConst.PATH_CUSTOM + "shaders/<name>.gdshader") plays on the card during
+#the first CFConst.CARD_EFFECT_DURATION seconds of its move, holds until it
+#gets there, then plays backwards there
+#(CFConst.CARD_EFFECT_REVERSE_DURATION). "" when none
+var _effect := ""
+var _effect_started_msec := 0
+#the card got to its container: the effect plays backwards
+var _effect_reversing := false
+var _effect_saved_material = null
+#the card's children made to use the effect's material
+var _effect_nodes := []
 #fancy movement: the card follows one smooth curve (quadratic, through the
 #intermediate point at its middle) from where it was to its target. Start
 #and intermediate point, in the parent's coordinates
@@ -277,7 +289,7 @@ var _queued_move := false
 #the step between two cards when none is waiting. It gets smaller as cards
 #pile up in the queue: MOVE_STAGGER_MIN_DELAY once the queue is
 #MOVE_STAGGER_SHRINK_BACKLOG seconds long
-const MOVE_STAGGER_DELAY := 0.15
+const MOVE_STAGGER_DELAY := 0.08
 const MOVE_STAGGER_MIN_DELAY := 0.03
 const MOVE_STAGGER_SHRINK_BACKLOG := 1.0
 #a card never waits longer than that
@@ -542,6 +554,11 @@ func _process(delta) -> void:
 	if is_instance_valid(_tween):
 		if _tween.playback_speed != tween_speed:
 			_tween.playback_speed = tween_speed
+	#an effect plays while the card moves to its container (every frame:
+	#the card's state may be processed less often)
+	if _effect and _movement_delay <= 0 \
+			and state == CardState.MOVING_TO_CONTAINER:
+		_process_effect()
 	_class_specific_process(delta)
 	cfc.stop_performance_tick("card: _process (core state machine)")
 
@@ -1334,6 +1351,8 @@ func move_to(targetHost: Node,
 	var dropped_by_user = (state == CardState.DRAGGED)
 	_movement_delay = 0.0
 	_queued_move = false
+	if _effect:
+		_end_effect()
 	# We need to store the parent, because we won't be able to know it later
 	var parentHost = get_parent()
 	var source_str = parentHost.name
@@ -1460,6 +1479,7 @@ func move_to(targetHost: Node,
 			_set_target_rotation(_recalculate_rotation())
 			if !dropped_by_user:
 				_queue_movement(targetHost, parentHost)
+				_effect = _requested_effect(tags)
 			set_state(CardState.MOVING_TO_CONTAINER)
 			if emit_signals:
 				signal_to_emit = "card_moved_to_hand"
@@ -1496,6 +1516,7 @@ func move_to(targetHost: Node,
 				_set_target_rotation(0.0)
 				if !dropped_by_user:
 					_queue_movement(targetHost, parentHost)
+					_effect = _requested_effect(tags)
 				set_state(CardState.MOVING_TO_CONTAINER)
 				if emit_signals:
 					signal_to_emit = "card_moved_to_pile"
@@ -2663,6 +2684,8 @@ func _resume_course_to_pile() -> bool:
 	return true
 
 func _determine_idle_state() -> void:
+	if _effect:
+		_end_effect()
 	_queued_move = false
 	_movement_delay = 0.0
 	if get_parent().is_in_group("hands"):
@@ -3081,7 +3104,8 @@ func _process_card_state() -> void:
 					if state == CardState.MOVING_TO_CONTAINER:
 						position = _target_position
 						scale = Vector2.ONE
-						_determine_idle_state()
+						_fancy_move_second_part = false
+						_reverse_effect_then_idle(movement_id)
 					_fancy_move_second_part = false
 					return
 				# We need to check again, just in case it's been reorganized instead.
@@ -3094,7 +3118,7 @@ func _process_card_state() -> void:
 					yield($Tween, "tween_all_completed")
 					if movement_id != _movement_id:
 						return
-					_determine_idle_state()
+					_reverse_effect_then_idle(movement_id)
 				_fancy_move_second_part = false
 
 		CardState.REORGANIZING:
@@ -3427,6 +3451,8 @@ func _set_curve_progress(t: float) -> void:
 func _finish_movement_now() -> void:
 	_movement_delay = 0.0
 	_queued_move = false
+	if _effect:
+		_end_effect()
 	#a movement that yielded on a tween stops when it resumes
 	_movement_id += 1
 	$Tween.remove_all()
@@ -3441,7 +3467,103 @@ func _finish_movement_now() -> void:
 			scale = Vector2.ONE * compute_expected_scale()
 			set_state(CardState.ON_PLAY_BOARD)
 
+#the effect asked by move_to's tags ("effect_tear": "tear"), if its shader
+#exists. None while tests run
+func _requested_effect(tags) -> String:
+	if cfc.is_testing or gameData.testSuite or gameData.run_auto_tests \
+			or cfc.is_test_worker():
+		return ""
+	for tag in tags:
+		if typeof(tag) == TYPE_STRING and tag.begins_with("effect_"):
+			var effect = tag.substr(7)
+			if ResourceLoader.exists(_effect_shader_path(effect)):
+				return effect
+	return ""
+
+func _effect_shader_path(effect: String) -> String:
+	return CFConst.PATH_CUSTOM + "shaders/" + effect + ".gdshader"
+
+#MOVING_TO_CONTAINER with an effect, every frame: it plays during the first
+#CFConst.CARD_EFFECT_DURATION seconds of the move (the move's tween time:
+#it follows the tween's speed, faster while the user is prompted), then
+#holds
+func _process_effect() -> void:
+	if !_effect_started_msec:
+		_start_effect()
+	#reversing: its own tween drives the effect
+	if _effect_reversing:
+		return
+	var progress = 0.0
+	if $Tween.is_active():
+		progress = $Tween.tell() / max(CFConst.CARD_EFFECT_DURATION, 0.01)
+	_update_effect(clamp(progress, 0.0, 1.0))
+
+#the card got to its container: the effect plays backwards there, then the
+#card goes idle (which ends the effect). It holds a moment before
+func _reverse_effect_then_idle(movement_id: int) -> void:
+	if _effect and _effect_started_msec \
+			and CFConst.CARD_EFFECT_REVERSE_DURATION > 0:
+		_effect_reversing = true
+		#it holds a moment first (CFConst.CARD_EFFECT_HOLD_DURATION)
+		$Tween.interpolate_method(self, "_update_effect",
+				1.0, 0.0, CFConst.CARD_EFFECT_REVERSE_DURATION,
+				Tween.TRANS_LINEAR, Tween.EASE_IN_OUT,
+				CFConst.CARD_EFFECT_HOLD_DURATION)
+		$Tween.start()
+		yield($Tween, "tween_all_completed")
+		if movement_id != _movement_id \
+				or state != CardState.MOVING_TO_CONTAINER:
+			return
+	_determine_idle_state()
+
+#the effect's shader is set on the card, and its children draw with it
+#(use_parent_material): the effect covers everything on the card
+func _start_effect() -> void:
+	_effect_started_msec = OS.get_ticks_msec()
+	_effect_saved_material = material
+	var effect_material = ShaderMaterial.new()
+	effect_material.shader = load(_effect_shader_path(_effect))
+	material = effect_material
+	#each card's effect is different (the tear's orientation, width...)
+	effect_material.set_shader_param("random_seed", randf())
+	_effect_nodes = []
+	_use_effect_material(self)
+	_update_effect(0.0)
+
+func _use_effect_material(node) -> void:
+	for child in node.get_children():
+		if child is CanvasItem and !child.use_parent_material:
+			child.use_parent_material = true
+			_effect_nodes.append(child)
+		_use_effect_material(child)
+
+#the shader works in the card's coordinates: the inverse of the card's
+#transform on the canvas
+func _update_effect(progress: float) -> void:
+	if !_effect_started_msec or !(material is ShaderMaterial):
+		return
+	var inv = $Control.get_global_transform_with_canvas().affine_inverse()
+	material.set_shader_param("progress", progress)
+	material.set_shader_param("inv_x", inv.x)
+	material.set_shader_param("inv_y", inv.y)
+	material.set_shader_param("inv_origin", inv.origin)
+	material.set_shader_param("card_size", $Control.rect_size)
+
+func _end_effect() -> void:
+	for node in _effect_nodes:
+		if is_instance_valid(node):
+			node.use_parent_material = false
+	_effect_nodes = []
+	if _effect_started_msec:
+		material = _effect_saved_material
+	_effect_saved_material = null
+	_effect_started_msec = 0
+	_effect_reversing = false
+	_effect = ""
+
 func is_animating():
+	if _effect:
+		return true
 	if _movement_delay > 0:
 		return true
 	if _tween and _tween.is_active():

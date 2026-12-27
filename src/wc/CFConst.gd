@@ -69,6 +69,17 @@ const CARD_SIZE := Vector2(200,280)
 const DESIGN_RESOLUTION := Vector2(1280, 720) #Vector2(1920,1080)
 # Switch this off to disable fancy movement of cards during draw/discard
 const FANCY_MOVEMENT := true
+#a defeated ally or minion plays this effect on its way to its pile (shader
+#src/wc/shaders/<name>.gdshader): "tear", or "" for none
+const DEFEAT_EFFECT := "tear"
+#seconds: the effect plays at the start of the card's move, then holds
+const CARD_EFFECT_DURATION := 0.2
+#seconds: once the card got to its pile, the effect plays backwards there
+#(the card reconstitutes). 0: it shows whole at once
+const CARD_EFFECT_REVERSE_DURATION := 0.3
+#seconds: once the card got to its pile, the effect holds that long before
+#playing backwards
+const CARD_EFFECT_HOLD_DURATION := 0.5
 #fancy movement: how much bigger the card gets at the middle of its curve
 #(0.3: 30% bigger), back to its size at the end. 0: no zoom
 const FANCY_MOVEMENT_ZOOM := 0.5

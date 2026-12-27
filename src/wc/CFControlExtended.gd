@@ -1890,9 +1890,9 @@ func _sanity_check_script(scripts_array, trigger):
 				var subject = script.get("subject", "")
 				var is_cost = script.get("is_cost", false)
 				match subject:
-					"grab_until":
+					"discard_until":
 						if is_cost:
-							result += "Warning: grab_until should probably not be a cost. check Return the Favor in SetScripts_sm.json to see how to express grab_until as a cost\n"
+							result += "Warning: discard_until should probably not be a cost. check Return the Favor in SetScripts_sm.json to see how to express discard_until as a cost\n"
 			return result
 		TYPE_DICTIONARY:
 			pass

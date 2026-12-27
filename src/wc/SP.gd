@@ -22,7 +22,11 @@ const KEY_SUBJECT_V_MY_NEMESIS := "my_nemesis"
 const KEY_SUBJECT_V_A_IDENTITY := "identity_"
 const KEY_SUBJECT_V_VILLAIN := "villain"
 const KEY_SUBJECT_V_MAIN_SCHEME := "main_scheme"
-const KEY_SUBJECT_V_GRAB_UNTIL := "grab_until"
+#discard cards from the top of src_container until one matches
+#filter_state_discard_until (it is discarded too) or the container runs out.
+#The matching card is then the subject "discard_until_found"
+const KEY_SUBJECT_V_DISCARD_UNTIL := "discard_until"
+const KEY_SUBJECT_V_DISCARD_UNTIL_FOUND := "discard_until_found"
 const KEY_SUBJECT_CURRENT_ACTIVATION_ENEMY:= "current_activation_enemy"
 const KEY_SUBJECT_CURRENT_ACTIVATION_TARGET:= "current_activation_target"
 const KEY_SUBJECT_CURRENT_HERO_TARGET:= "current_hero_target"

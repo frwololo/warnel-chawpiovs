@@ -393,10 +393,10 @@
 			"board": [
 				{
 					"name": "move_card_to_container",
-					"subject": "grab_until",
+					"subject": "discard_until",
 					"src_container": "deck_villain",
 					"dest_container": "discard_villain",
-					"filter_state_grab_until": [
+					"filter_state_discard_until": [
 						{
 							"filter_properties": {
 								"trait_magnetic": 1
@@ -407,10 +407,7 @@
 				{
 					"name": "deal_encounter",
 					"immediate_reveal": true,
-					"subject": "index",
-					"subject_count": 1,
-					"subject_index": "retrieve_integer",
-					"src_container": "deck_villain"
+					"subject": "discard_until_found"
 				},
 				{
 					"name": "mod_tokens",
@@ -1282,10 +1279,10 @@
 			"all": [
 				{
 					"name": "move_card_to_container",
-					"subject": "grab_until",
+					"subject": "discard_until",
 					"src_container": "deck_villain",
 					"dest_container": "discard_villain",
-					"filter_state_grab_until": [
+					"filter_state_discard_until": [
 						{
 							"filter_properties": {
 								"trait_acolyte": 1
@@ -1299,10 +1296,7 @@
 				{
 					"name": "move_card_to_board",
 					"grid_name": "enemies_event_source_hero",
-					"subject": "index",
-					"subject_count": 1,
-					"subject_index": "retrieve_integer",
-					"src_container": "deck_villain"
+					"subject": "discard_until_found"
 				}
 			]
 		}
@@ -1387,10 +1381,10 @@
 			"board": [
 				{
 					"name": "move_card_to_container",
-					"subject": "grab_until",
+					"subject": "discard_until",
 					"src_container": "deck_villain",
 					"dest_container": "discard_villain",
-					"filter_state_grab_until": [
+					"filter_state_discard_until": [
 						{
 							"filter_properties": {
 								"trait_magnetic": 1
@@ -1401,10 +1395,7 @@
 				{
 					"name": "deal_encounter",
 					"immediate_reveal": true,
-					"subject": "index",
-					"subject_count": 1,
-					"subject_index": "retrieve_integer",
-					"src_container": "deck_villain"
+					"subject": "discard_until_found"
 				},
 				{
 					"name": "mod_tokens",
@@ -2206,10 +2197,10 @@
 			"all": [
 				{
 					"name": "move_card_to_container",
-					"subject": "grab_until",
+					"subject": "discard_until",
 					"src_container": "deck_villain",
 					"dest_container": "discard_villain",
-					"filter_state_grab_until": [
+					"filter_state_discard_until": [
 						{
 							"filter_properties": {
 								"trait_sentinel": 1
@@ -2223,10 +2214,7 @@
 				{
 					"name": "move_card_to_board",
 					"grid_name": "enemies_event_source_hero",
-					"subject": "index",
-					"subject_count": 1,
-					"subject_index": "retrieve_integer",
-					"src_container": "deck_villain"
+					"subject": "discard_until_found"
 				}
 			]
 		}
@@ -3080,10 +3068,10 @@
 			"board": [
 				{
 					"name": "move_card_to_container",
-					"subject": "grab_until",
+					"subject": "discard_until",
 					"src_container": "deck_villain",
 					"dest_container": "discard_villain",
-					"filter_state_grab_until": [
+					"filter_state_discard_until": [
 						{
 							"filter_properties": {
 								"trait_sentinel": 1
@@ -3097,10 +3085,7 @@
 				{
 					"name": "move_card_to_board",
 					"grid_name": "enemies_current_hero_target",
-					"subject": "index",
-					"subject_count": 1,
-					"subject_index": "retrieve_integer",
-					"src_container": "deck_villain"
+					"subject": "discard_until_found"
 				}
 			]
 		}
@@ -3122,10 +3107,10 @@
 			"board": [
 				{
 					"name": "move_card_to_container",
-					"subject": "grab_until",
+					"subject": "discard_until",
 					"src_container": "deck_villain",
 					"dest_container": "discard_villain",
-					"filter_state_grab_until": [
+					"filter_state_discard_until": [
 						{
 							"filter_properties": {
 								"trait_sentinel": 1
@@ -3139,10 +3124,7 @@
 				{
 					"name": "move_card_to_board",
 					"grid_name": "enemies_current_hero_target",
-					"subject": "index",
-					"subject_count": 1,
-					"subject_index": "retrieve_integer",
-					"src_container": "deck_villain"
+					"subject": "discard_until_found"
 				}
 			]
 		}
@@ -3164,10 +3146,10 @@
 			"board": [
 				{
 					"name": "move_card_to_container",
-					"subject": "grab_until",
+					"subject": "discard_until",
 					"src_container": "deck_villain",
 					"dest_container": "discard_villain",
-					"filter_state_grab_until": [
+					"filter_state_discard_until": [
 						{
 							"filter_properties": {
 								"trait_sentinel": 1
@@ -3181,10 +3163,7 @@
 				{
 					"name": "move_card_to_board",
 					"grid_name": "enemies_current_hero_target",
-					"subject": "index",
-					"subject_count": 1,
-					"subject_index": "retrieve_integer",
-					"src_container": "deck_villain"
+					"subject": "discard_until_found"
 				}
 			]
 		}
@@ -3215,10 +3194,10 @@
 				"get_minion": [
 					{
 						"name": "move_card_to_container",
-						"subject": "grab_until",
+						"subject": "discard_until",
 						"src_container": "deck_villain",
 						"dest_container": "discard_villain",
-						"filter_state_grab_until": [
+						"filter_state_discard_until": [
 							{
 								"filter_properties": {
 									"trait_sentinel": 1
@@ -3232,10 +3211,7 @@
 					{
 						"name": "move_card_to_board",
 						"grid_name": "enemies_my_hero",
-						"subject": "index",
-						"subject_count": 1,
-						"subject_index": "retrieve_integer",
-						"src_container": "deck_villain"
+						"subject": "discard_until_found"
 					}
 				]
 			}
@@ -3605,10 +3581,10 @@
 			"all": [
 				{
 					"name": "move_card_to_container",
-					"subject": "grab_until",
+					"subject": "discard_until",
 					"src_container": "deck_villain",
 					"dest_container": "discard_villain",
-					"filter_state_grab_until": [
+					"filter_state_discard_until": [
 						{
 							"filter_properties": {
 								"trait_brotherhood_of_mutants": 1
@@ -3619,10 +3595,7 @@
 				{
 					"name": "deal_encounter",
 					"immediate_reveal": true,
-					"subject": "index",
-					"subject_count": 1,
-					"subject_index": "retrieve_integer",
-					"src_container": "deck_villain"
+					"subject": "discard_until_found"
 				}
 			]
 		}
@@ -4392,9 +4365,9 @@
 				},
 				{
 					"name": "discard",
-					"subject": "grab_until",
+					"subject": "discard_until",
 					"src_container": "deck",
-					"filter_state_grab_until": [
+					"filter_state_discard_until": [
 						{
 							"filter_properties": {
 								"card_set_code": "colossus"
@@ -4405,10 +4378,7 @@
 				{
 					"name": "move_card_to_container",
 					"dest_container": "hand",
-					"subject": "index",
-					"subject_count": 1,
-					"subject_index": "retrieve_integer",
-					"src_container": "deck"
+					"subject": "discard_until_found"
 				}
 			]
 		}
@@ -7074,10 +7044,10 @@
 			"board": [
 				{
 					"name": "move_card_to_container",
-					"subject": "grab_until",
+					"subject": "discard_until",
 					"src_container": "deck_villain",
 					"dest_container": "discard_villain",
-					"filter_state_grab_until": [
+					"filter_state_discard_until": [
 						{
 							"filter_properties": {
 								"trait_magnetic": 1
@@ -7088,10 +7058,7 @@
 				{
 					"name": "deal_encounter",
 					"immediate_reveal": true,
-					"subject": "index",
-					"subject_count": 1,
-					"subject_index": "retrieve_integer",
-					"src_container": "deck_villain"
+					"subject": "discard_until_found"
 				},
 				{
 					"name": "mod_tokens",
@@ -7142,10 +7109,10 @@
 				"Reveal": [
 					{
 						"name": "move_card_to_container",
-						"subject": "grab_until",
+						"subject": "discard_until",
 						"src_container": "deck_villain",
 						"dest_container": "discard_villain",
-						"filter_state_grab_until": [
+						"filter_state_discard_until": [
 							{
 								"filter_properties": {
 									"trait_sentinel": 1
@@ -7159,10 +7126,7 @@
 					{
 						"name": "move_card_to_board",
 						"grid_name": "enemies_my_hero",
-						"subject": "index",
-						"subject_count": 1,
-						"subject_index": "retrieve_integer",
-						"src_container": "deck_villain"
+						"subject": "discard_until_found"
 					}
 				]
 			}
@@ -7859,18 +7823,15 @@
 			"all": [
 				{
 					"name": "move_card_to_container",
-					"subject": "grab_until",
+					"subject": "discard_until",
 					"src_container": "deck_villain",
 					"dest_container": "discard_villain",
-					"filter_state_grab_until": ["minion"]
+					"filter_state_discard_until": ["minion"]
 				},
 				{
 					"name": "deal_encounter",
 					"immediate_reveal": true,
-					"subject": "index",
-					"subject_count": 1,
-					"subject_index": "retrieve_integer",
-					"src_container": "deck_villain"
+					"subject": "discard_until_found"
 				}
 			]
 		}

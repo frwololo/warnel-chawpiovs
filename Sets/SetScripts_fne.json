@@ -1851,9 +1851,9 @@
 			"all": [
 				{
 					"name": "discard",
-					"subject": "grab_until",
+					"subject": "discard_until",
 					"src_container": "deck_villain",
-					"filter_state_grab_until": [
+					"filter_state_discard_until": [
 						"attachment",
 						"trait_vehicle"
 					]
@@ -1877,10 +1877,7 @@
 					"else": [
 						{
 							"name": "reveal_encounter",
-							"subject": "index",
-							"subject_count": 1,
-							"subject_index": "my_stored_integer",
-							"src_container": "deck_villain"
+							"subject": "discard_until_found"
 						}
 					]
 				}
@@ -1900,20 +1897,14 @@
 					{
 						"name": "host_card",
 						"host": "current_hero_target",
-						"subject": "index",
-						"subject_count": 1,
-						"subject_index": "my_stored_integer",
-						"src_container": "deck_villain",
+						"subject": "discard_until_found",
 						"tags": ["skip_attach_rule"]
 					},
 				],
 				"Skip": [
 					{
 						"name": "reveal_encounter",
-						"subject": "index",
-						"subject_count": 1,
-						"subject_index": "my_stored_integer",
-						"src_container": "deck_villain"
+						"subject": "discard_until_found"
 					}
 				]
 			}
@@ -6886,18 +6877,15 @@
 				},
 				{
 					"name": "discard",
-					"subject": "grab_until",
+					"subject": "discard_until",
 					"src_container": "deck_villain",
-					"filter_state_grab_until": [
+					"filter_state_discard_until": [
 						"minion"
 					]
 				},
 				{
 					"name": "reveal_encounter",
-					"subject": "index",
-					"subject_count": 1,
-					"subject_index": "retrieve_integer",
-					"src_container": "deck_villain"
+					"subject": "discard_until_found"
 				}
 			]
 		}
@@ -9612,18 +9600,15 @@
 				},
 				{
 					"name": "discard",
-					"subject": "grab_until",
+					"subject": "discard_until",
 					"src_container": "deck_villain",
-					"filter_state_grab_until": [
+					"filter_state_discard_until": [
 						"minion"
 					]
 				},
 				{
 					"name": "reveal_encounter",
-					"subject": "index",
-					"subject_count": 1,
-					"subject_index": "retrieve_integer",
-					"src_container": "deck_villain"
+					"subject": "discard_until_found"
 				}
 			]
 		}
@@ -9741,19 +9726,16 @@
 				"Prisoner": [
 					{
 						"name": "discard",
-						"subject": "grab_until",
+						"subject": "discard_until",
 						"src_container": "deck_villain",
-						"filter_state_grab_until": [
+						"filter_state_discard_until": [
 							"minion",
 							"trait_prisoner"
 						]
 					},
 					{
 						"name": "reveal_encounter",
-						"subject": "index",
-						"subject_count": 1,
-						"subject_index": "retrieve_integer",
-						"src_container": "deck_villain"
+						"subject": "discard_until_found"
 					}
 				]
 			}
@@ -9995,9 +9977,9 @@
 			"all": [
 				{
 					"name": "discard",
-					"subject": "grab_until",
+					"subject": "discard_until",
 					"src_container": "deck_villain",
-					"filter_state_grab_until": [
+					"filter_state_discard_until": [
 						"minion",
 						"trait_tracksuit"
 					]
@@ -10005,10 +9987,7 @@
 				{
 					"name": "tuck_card_under_me",
 					"host": "self",
-					"subject": "index",
-					"subject_count": 1,
-					"subject_index": "retrieve_integer",
-					"src_container": "deck_villain"
+					"subject": "discard_until_found"
 				}
 			]
 		},
@@ -10552,19 +10531,16 @@
 				},
 				{
 					"name": "discard",
-					"subject": "grab_until",
+					"subject": "discard_until",
 					"src_container": "deck_villain",
-					"filter_state_grab_until": [
+					"filter_state_discard_until": [
 						"minion",
 						"trait_police"
 					]
 				},
 				{
 					"name": "move_card_to_board",
-					"subject": "index",
-					"subject_count": 1,
-					"subject_index": "retrieve_integer",
-					"src_container": "deck_villain",
+					"subject": "discard_until_found",
 					"grid_name": "enemies_active_player"
 				},
 				{

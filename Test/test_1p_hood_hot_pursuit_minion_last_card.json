@@ -1,0 +1,89 @@
+{
+	"_comments": "Hot Pursuit (side scheme): 'When Revealed: Discard cards from the top of the encounter deck until a minion is discarded. Put that minion into play engaged with you.' The minion is the last card of the encounter deck: discarding it empties the deck, and the discard pile (with the minion) is shuffled back into it (acceleration token). The minion is still put into play (discard_until_found follows the card, not the top of the discard pile)",
+	"init": {
+		"phase": "VILLAIN_DEAL_ENCOUNTER",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Captain Marvel"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				"Rhino - 1"
+			],
+			"schemes": [
+				{
+					"card": "01097b",
+					"tokens": {
+						"threat": 1
+					}
+				}
+			],
+			"deck_villain": [
+				"Hydra Mercenary",
+				"Advance",
+				"Hot Pursuit"
+			],
+			"discard_villain": [],
+			"identity1": [
+				"Captain Marvel"
+			],
+			"deck1": [
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy",
+				"Energy"
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "other",
+			"value": "wait_for_player_turn"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Captain Marvel"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				"Rhino - 1"
+			],
+			"schemes": [
+				{
+					"card": "01097b",
+					"tokens": {
+						"threat": 1,
+						"acceleration": 1
+					}
+				},
+				{
+					"card": "Hot Pursuit",
+					"tokens": {
+						"threat": 3
+					}
+				}
+			],
+			"deck_villain": [
+				"Advance"
+			],
+			"discard_villain": [],
+			"enemies1": [
+				"Hydra Mercenary"
+			],
+			"identity1": [
+				"Captain Marvel"
+			]
+		}
+	}
+}

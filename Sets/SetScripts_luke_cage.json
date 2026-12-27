@@ -64,6 +64,19 @@
 						"is_cost": true,
 						"tags": [
 							"action_ability"
+						],
+						"constraints": [
+							{
+								"func_name": "count_cards",
+								"func_params": {
+									"subject": "tutor",
+									"src_container": [
+										"deck",
+										"discard"
+									],
+									"filter_state_tutor": "Burstein Process"
+								}
+							}
 						]
 					},
 					{
@@ -128,6 +141,14 @@
 					"modification": 1,
 					"subject": "Luke Cage"
 				},
+				{
+					"name": "sequence",
+					"sequence_ability": "do_ready"
+				}
+			]
+		},
+		"do_ready": {
+			"all": [
 				{
 					"name": "ready_card",
 					"subject": "boardseek",
@@ -876,7 +897,10 @@
 						"name": "heal",
 						"amount": 3,
 						"subject": "boardseek",
-						"filter_state_seek": ["Jessica Jones", "group_friendly"]
+						"filter_state_seek": [
+							"Jessica Jones",
+							"group_friendly"
+						]
 					}
 				],
 				"Heal 2 from Jessica Jones, 1 from Luke Cage": [
@@ -896,7 +920,10 @@
 								"func_params": {
 									"token_name": "damage",
 									"subject": "boardseek",
-									"filter_state_seek": ["Jessica Jones", "group_friendly"]
+									"filter_state_seek": [
+										"Jessica Jones",
+										"group_friendly"
+									]
 								}
 							},
 							{
@@ -904,7 +931,10 @@
 								"func_params": {
 									"token_name": "damage",
 									"subject": "boardseek",
-									"filter_state_seek": ["Luke Cage", "group_friendly"]
+									"filter_state_seek": [
+										"Luke Cage",
+										"group_friendly"
+									]
 								}
 							}
 						]
@@ -918,13 +948,19 @@
 						"name": "heal",
 						"amount": 2,
 						"subject": "boardseek",
-						"filter_state_seek": ["Jessica Jones", "group_friendly"]
+						"filter_state_seek": [
+							"Jessica Jones",
+							"group_friendly"
+						]
 					},
 					{
 						"name": "heal",
 						"amount": 1,
 						"subject": "boardseek",
-						"filter_state_seek": ["Luke Cage", "group_friendly"]
+						"filter_state_seek": [
+							"Luke Cage",
+							"group_friendly"
+						]
 					}
 				],
 				"Heal 1 from Jessica Jones, 2 from Luke Cage": [
@@ -944,7 +980,10 @@
 								"func_params": {
 									"token_name": "damage",
 									"subject": "boardseek",
-									"filter_state_seek": ["Jessica Jones", "group_friendly"]
+									"filter_state_seek": [
+										"Jessica Jones",
+										"group_friendly"
+									]
 								}
 							},
 							{
@@ -952,7 +991,10 @@
 								"func_params": {
 									"token_name": "damage",
 									"subject": "boardseek",
-									"filter_state_seek": ["Luke Cage", "group_friendly"]
+									"filter_state_seek": [
+										"Luke Cage",
+										"group_friendly"
+									]
 								}
 							}
 						]
@@ -966,13 +1008,19 @@
 						"name": "heal",
 						"amount": 1,
 						"subject": "boardseek",
-						"filter_state_seek": ["Jessica Jones", "group_friendly"]
+						"filter_state_seek": [
+							"Jessica Jones",
+							"group_friendly"
+						]
 					},
 					{
 						"name": "heal",
 						"amount": 2,
 						"subject": "boardseek",
-						"filter_state_seek": ["Luke Cage", "group_friendly"]
+						"filter_state_seek": [
+							"Luke Cage",
+							"group_friendly"
+						]
 					}
 				],
 				"Heal 3 from Luke Cage": [
@@ -996,7 +1044,10 @@
 						"name": "heal",
 						"amount": 3,
 						"subject": "boardseek",
-						"filter_state_seek": ["Luke Cage", "group_friendly"]
+						"filter_state_seek": [
+							"Luke Cage",
+							"group_friendly"
+						]
 					}
 				]
 			}
@@ -1117,19 +1168,16 @@
 			"all": [
 				{
 					"name": "discard",
-					"subject": "grab_until",
+					"subject": "discard_until",
 					"src_container": "deck_villain",
-					"filter_state_grab_until": [
+					"filter_state_discard_until": [
 						"minion",
 						"trait_serpent_society"
 					]
 				},
 				{
 					"name": "reveal_encounter",
-					"subject": "index",
-					"subject_count": 1,
-					"subject_index": "retrieve_integer",
-					"src_container": "deck_villain"
+					"subject": "discard_until_found"
 				}
 			]
 		},

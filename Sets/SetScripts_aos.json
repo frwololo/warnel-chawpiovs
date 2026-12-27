@@ -6318,9 +6318,9 @@
 				},
 				{
 					"name": "discard",
-					"subject": "grab_until",
+					"subject": "discard_until",
 					"src_container": "deck_previous_subject",
-					"filter_state_grab_until": ["ally"]
+					"filter_state_discard_until": ["ally"]
 				},
 				{
 					"name": "nop",
@@ -6329,10 +6329,7 @@
 				{
 					"name": "tuck_card_under_me",
 					"host": "Abduct Superhumans",
-					"subject": "index",
-					"subject_count": 1,
-					"subject_index": "retrieve_integer",
-					"src_container": "deck_previous_subject"
+					"subject": "discard_until_found"
 				},
 				{
 					"name": "add_threat",

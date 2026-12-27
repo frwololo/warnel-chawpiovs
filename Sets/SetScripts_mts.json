@@ -1202,19 +1202,16 @@
 				{
 					"name": "move_card_to_container",
 					"is_else": true,
-					"subject": "grab_until",
+					"subject": "discard_until",
 					"src_container": "deck_villain",
 					"dest_container": "discard_villain",
-					"filter_state_grab_until": ["trait_spell"]
+					"filter_state_discard_until": ["trait_spell"]
 				},
 				{
 					"name": "move_card_to_board",
 					"is_else": true,
 					"grid_name": "enemies_my_hero",
-					"subject": "index",
-					"subject_count": 1,
-					"subject_index": "retrieve_integer",
-					"src_container": "deck_villain"
+					"subject": "discard_until_found"
 				}
 			]
 		}
@@ -1872,18 +1869,15 @@
 				"Reveal Spell": [
 					{
 						"name": "move_card_to_container",
-						"subject": "grab_until",
+						"subject": "discard_until",
 						"src_container": "deck_villain",
 						"dest_container": "discard_villain",
-						"filter_state_grab_until": ["trait_spell"]
+						"filter_state_discard_until": ["trait_spell"]
 					},
 					{
 						"name": "move_card_to_board",
 						"grid_name": "enemies_my_hero",
-						"subject": "index",
-						"subject_count": 1,
-						"subject_index": "retrieve_integer",
-						"src_container": "deck_villain"
+						"subject": "discard_until_found"
 					}
 				]
 			}
@@ -1924,18 +1918,15 @@
 				"Reveal Spell": [
 					{
 						"name": "move_card_to_container",
-						"subject": "grab_until",
+						"subject": "discard_until",
 						"src_container": "deck_villain",
 						"dest_container": "discard_villain",
-						"filter_state_grab_until": ["trait_spell"]
+						"filter_state_discard_until": ["trait_spell"]
 					},
 					{
 						"name": "move_card_to_board",
 						"grid_name": "enemies_my_hero",
-						"subject": "index",
-						"subject_count": 1,
-						"subject_index": "retrieve_integer",
-						"src_container": "deck_villain"
+						"subject": "discard_until_found"
 					}
 				]
 			}
@@ -2105,18 +2096,15 @@
 							"nested_tasks": [
 								{
 									"name": "move_card_to_container",
-									"subject": "grab_until",
+									"subject": "discard_until",
 									"src_container": "deck_current_hero_target",
 									"dest_container": "discard_current_hero_target",
 									"needs_subject": true,
-									"filter_state_grab_until": ["ally"]
+									"filter_state_discard_until": ["ally"]
 								},
 								{
 									"name": "move_card_to_board",
-									"subject": "index",
-									"subject_count": 1,
-									"subject_index": "retrieve_integer",
-									"src_container": "deck_current_hero_target",
+									"subject": "discard_until_found",
 									"tags": [
 										"facedown",
 										"Init"
@@ -2158,11 +2146,11 @@
 					"else": [
 						{
 							"name": "move_card_to_container",
-							"subject": "grab_until",
+							"subject": "discard_until",
 							"src_container": "deck_current_hero_target",
 							"dest_container": "discard_current_hero_target",
 							"needs_subject": true,
-							"filter_state_grab_until": ["ally"]
+							"filter_state_discard_until": ["ally"]
 						},
 						{
 							"name": "move_card_to_container",
@@ -3282,18 +3270,15 @@
 			"board": [
 				{
 					"name": "move_card_to_container",
-					"subject": "grab_until",
+					"subject": "discard_until",
 					"src_container": "deck_villain",
 					"dest_container": "discard_villain",
-					"filter_state_grab_until": ["minion"]
+					"filter_state_discard_until": ["minion"]
 				},
 				{
 					"name": "move_card_to_board",
-					"subject": "index",
-					"grid_name": "enemies_event_source_hero",
-					"subject_count": 1,
-					"subject_index": "retrieve_integer",
-					"src_container": "deck_villain"
+					"subject": "discard_until_found",
+					"grid_name": "enemies_event_source_hero"
 				}
 			]
 		}
@@ -3391,17 +3376,14 @@
 			"all": [
 				{
 					"name": "move_card_to_container",
-					"subject": "grab_until",
+					"subject": "discard_until",
 					"src_container": "deck_villain",
 					"dest_container": "discard_villain",
-					"filter_state_grab_until": ["side_scheme"]
+					"filter_state_discard_until": ["side_scheme"]
 				},
 				{
 					"name": "reveal_encounters",
-					"subject": "index",
-					"subject_count": 1,
-					"subject_index": "retrieve_integer",
-					"src_container": "deck_villain"
+					"subject": "discard_until_found"
 				}
 			]
 		}
@@ -3412,17 +3394,14 @@
 			"all": [
 				{
 					"name": "move_card_to_container",
-					"subject": "grab_until",
+					"subject": "discard_until",
 					"src_container": "deck_villain",
 					"dest_container": "discard_villain",
-					"filter_state_grab_until": ["side_scheme"]
+					"filter_state_discard_until": ["side_scheme"]
 				},
 				{
 					"name": "reveal_encounters",
-					"subject": "index",
-					"subject_count": 1,
-					"subject_index": "retrieve_integer",
-					"src_container": "deck_villain"
+					"subject": "discard_until_found"
 				}
 			]
 		}
@@ -3433,17 +3412,14 @@
 			"all": [
 				{
 					"name": "move_card_to_container",
-					"subject": "grab_until",
+					"subject": "discard_until",
 					"src_container": "deck_villain",
 					"dest_container": "discard_villain",
-					"filter_state_grab_until": ["side_scheme"]
+					"filter_state_discard_until": ["side_scheme"]
 				},
 				{
 					"name": "reveal_encounters",
-					"subject": "index",
-					"subject_count": 1,
-					"subject_index": "retrieve_integer",
-					"src_container": "deck_villain"
+					"subject": "discard_until_found"
 				}
 			]
 		}
@@ -3454,17 +3430,14 @@
 			"all": [
 				{
 					"name": "move_card_to_container",
-					"subject": "grab_until",
+					"subject": "discard_until",
 					"src_container": "deck_villain",
 					"dest_container": "discard_villain",
-					"filter_state_grab_until": ["side_scheme"]
+					"filter_state_discard_until": ["side_scheme"]
 				},
 				{
 					"name": "reveal_encounters",
-					"subject": "index",
-					"subject_count": 1,
-					"subject_index": "retrieve_integer",
-					"src_container": "deck_villain"
+					"subject": "discard_until_found"
 				}
 			]
 		}
@@ -3479,17 +3452,14 @@
 			"all": [
 				{
 					"name": "move_card_to_container",
-					"subject": "grab_until",
+					"subject": "discard_until",
 					"src_container": "deck_villain",
 					"dest_container": "discard_villain",
-					"filter_state_grab_until": ["side_scheme"]
+					"filter_state_discard_until": ["side_scheme"]
 				},
 				{
 					"name": "reveal_encounters",
-					"subject": "index",
-					"subject_count": 1,
-					"subject_index": "retrieve_integer",
-					"src_container": "deck_villain"
+					"subject": "discard_until_found"
 				}
 			]
 		}
@@ -6207,17 +6177,14 @@
 			"board": [
 				{
 					"name": "move_card_to_container",
-					"subject": "grab_until",
+					"subject": "discard_until",
 					"src_container": "deck_villain",
 					"dest_container": "discard_villain",
-					"filter_state_grab_until": ["minion"]
+					"filter_state_discard_until": ["minion"]
 				},
 				{
 					"name": "move_card_to_board",
-					"subject": "index",
-					"subject_count": 1,
-					"subject_index": "retrieve_integer",
-					"src_container": "deck_villain"
+					"subject": "discard_until_found"
 				},
 				{
 					"name": "move_card_to_container",
@@ -6296,17 +6263,14 @@
 				},
 				{
 					"name": "move_card_to_container",
-					"subject": "grab_until",
+					"subject": "discard_until",
 					"src_container": "deck",
 					"dest_container": "discard",
-					"filter_state_grab_until": ["ally"]
+					"filter_state_discard_until": ["ally"]
 				},
 				{
 					"name": "move_card_to_board",
-					"subject": "index",
-					"subject_count": 1,
-					"subject_index": "retrieve_integer",
-					"src_container": "deck"
+					"subject": "discard_until_found"
 				}
 			]
 		}
@@ -6820,18 +6784,15 @@
 				"Reveal Spell": [
 					{
 						"name": "move_card_to_container",
-						"subject": "grab_until",
+						"subject": "discard_until",
 						"src_container": "deck_villain",
 						"dest_container": "discard_villain",
-						"filter_state_grab_until": ["trait_spell"]
+						"filter_state_discard_until": ["trait_spell"]
 					},
 					{
 						"name": "move_card_to_board",
 						"grid_name": "enemies_my_hero",
-						"subject": "index",
-						"subject_count": 1,
-						"subject_index": "retrieve_integer",
-						"src_container": "deck_villain"
+						"subject": "discard_until_found"
 					}
 				]
 			}

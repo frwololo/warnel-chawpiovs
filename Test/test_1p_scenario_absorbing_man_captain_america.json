@@ -49,185 +49,150 @@
 			}
 		],
 		"board": {
-			"discard_villain": [
-				{
-					"card": "04092",
-					"owner_hero_id": 0,
-					"_comments": "Super Absorbing Power"
-				},
-				{
-					"card": "04085",
-					"owner_hero_id": 0,
-					"_comments": "Stall Tactics"
-				},
-				{
-					"card": "01186",
-					"owner_hero_id": 0,
-					"_comments": "Advance"
-				},
-				{
-					"card": "01186",
-					"owner_hero_id": 0,
-					"_comments": "Advance"
-				},
-				{
-					"card": "03026",
-					"owner_hero_id": 0,
-					"_comments": "Man Out of Time"
-				},
-				{
-					"card": "04153",
-					"owner_hero_id": 0,
-					"_comments": "Hydra Soldier"
-				},
-				{
-					"card": "01188",
-					"owner_hero_id": 0,
-					"_comments": "Caught Off Guard"
-				},
-				{
-					"card": "04088",
-					"owner_hero_id": 0,
-					"_comments": "Piercing Thorns"
-				},
-				{
-					"card": "04087",
-					"owner_hero_id": 0,
-					"_comments": "Steel Kick"
-				},
-				{
-					"card": "04091",
-					"owner_hero_id": 0,
-					"_comments": "Avalanche!"
-				}
-			],
+			"discard_villain": [],
 			"deck_villain": [
 				{
-					"card": "04086",
-					"owner_hero_id": 0,
-					"_comments": "Swinging Stone"
+					"card": "Steel Kick #04087",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "04086",
-					"owner_hero_id": 0,
-					"_comments": "Swinging Stone"
+					"card": "Omni-Morph Duplication #04089",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "04089",
-					"owner_hero_id": 0,
-					"_comments": "Omni-Morph Duplication"
+					"card": "Advance #01186",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "04085",
-					"owner_hero_id": 0,
-					"_comments": "Stall Tactics"
+					"card": "Piercing Thorns #04088",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "01187",
-					"owner_hero_id": 0,
-					"_comments": "Assault"
+					"card": "Swinging Stone #04086",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "04084",
-					"owner_hero_id": 0,
-					"_comments": "Ball and Chain"
+					"card": "Stall Tactics #04085",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "04091",
-					"owner_hero_id": 0,
-					"_comments": "Avalanche!"
+					"card": "Caught Off Guard #01188",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "01187",
-					"owner_hero_id": 0,
-					"_comments": "Assault"
+					"card": "Shadow of the Past #01190",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "01189",
-					"owner_hero_id": 0,
-					"_comments": "Gang-Up"
+					"card": "Omni-Morph Duplication #04089",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "04152",
-					"owner_hero_id": 0,
-					"_comments": "Hydra Regular"
+					"card": "Hydra Soldier #04153",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "04154",
-					"owner_hero_id": 0,
-					"_comments": "Hydra Patrol"
+					"card": "Hydra Soldier #04153",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "04089",
-					"owner_hero_id": 0,
-					"_comments": "Omni-Morph Duplication"
+					"card": "Swinging Stone #04086",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "04153",
-					"owner_hero_id": 0,
-					"_comments": "Hydra Soldier"
+					"card": "Hydra Soldier #04153",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "04152",
-					"owner_hero_id": 0,
-					"_comments": "Hydra Regular"
+					"card": "Super Absorbing Power #04092",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "04080",
-					"owner_hero_id": 0,
-					"_comments": "Dense Forest"
+					"card": "Piercing Thorns #04088",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "04090",
-					"owner_hero_id": 0,
-					"_comments": "Icy Grip"
+					"card": "Advance #01186",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "04153",
-					"owner_hero_id": 0,
-					"_comments": "Hydra Soldier"
+					"card": "Abandoned Facility #04083",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "04083",
-					"owner_hero_id": 0,
-					"_comments": "Abandoned Facility"
+					"card": "Avalanche! #04091",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "04082",
-					"owner_hero_id": 0,
-					"_comments": "Rocky Outcrop"
+					"card": "Avalanche! #04091",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "04089",
-					"owner_hero_id": 0,
-					"_comments": "Omni-Morph Duplication"
+					"card": "Steel Kick #04087",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "01190",
-					"owner_hero_id": 0,
-					"_comments": "Shadow of the Past"
+					"card": "Stall Tactics #04085",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "04090",
-					"owner_hero_id": 0,
-					"_comments": "Icy Grip"
+					"card": "Icy Grip #04090",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "04087",
-					"owner_hero_id": 0,
-					"_comments": "Steel Kick"
+					"card": "Icy Grip #04090",
+					"owner_hero_id": 0
 				},
 				{
-					"card": "04088",
-					"owner_hero_id": 0,
-					"_comments": "Piercing Thorns"
+					"card": "Rocky Outcrop #04082",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Dense Forest #04080",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Ball and Chain #04084",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Hydra Patrol #04154",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Assault #01187",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Hydra Regular #04152",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Omni-Morph Duplication #04089",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Man Out of Time #03026",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Hydra Regular #04152",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Assault #01187",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Gang-Up #01189",
+					"owner_hero_id": 0
 				}
 			],
 			"villain": [
 				{
 					"card": "04076",
 					"owner_hero_id": 0,
-					"_comments": "Absorbing Man - 1",
+					"_comments": "Absorbing Man - 1"
 				}
 			],
 			"schemes": [
@@ -236,7 +201,7 @@
 					"owner_hero_id": 0,
 					"_comments": "None Shall Pass - 1B",
 					"tokens": {
-						"threat": 2,
+						"threat": 2
 					}
 				}
 			],
@@ -244,7 +209,7 @@
 				{
 					"card": "04081",
 					"owner_hero_id": 0,
-					"_comments": "Snowy Hillside",
+					"_comments": "Snowy Hillside"
 				}
 			],
 			"victory_display": [],
@@ -283,7 +248,7 @@
 					"card": "04077",
 					"owner_hero_id": 0,
 					"_comments": "Absorbing Man - 2"
-				},
+				}
 			],
 			"removed_from_game": [
 				{

@@ -22,9 +22,9 @@
 					},
 					{
 						"name": "discard",
-						"subject": "grab_until",
+						"subject": "discard_until",
 						"src_container": "deck",
-						"filter_state_grab_until": ["trait_magnetic"]
+						"filter_state_discard_until": ["trait_magnetic"]
 					},
 					{
 						"name": "save_variable",
@@ -34,20 +34,9 @@
 					},
 					{
 						"name": "move_card_to_container",
-						"subject": "index",
-						"subject_count": 1,
-						"subject_index": "retrieve_integer",
-						"src_container": "deck",
+						"subject": "discard_until_found",
 						"dest_container": "hand",
-						"_comments": "pattern from Underground Distribution: the matching card stays at retrieve_integer"
-					},
-					{
-						"name": "save_variable",
-						"var_name": "my_pull_cards",
-						"var_type": "subject",
-						"mode": "add",
-						"value": "previous",
-						"_comments": "need to add the previous card as well"
+						"_comments": "my_pull_cards already has it: discard_until discards the matching card too"
 					}
 				]
 			}
@@ -675,17 +664,14 @@
 				},
 				{
 					"name": "discard",
-					"subject": "grab_until",
+					"subject": "discard_until",
 					"src_container": "deck_villain",
-					"filter_state_grab_until": ["minion"],
+					"filter_state_discard_until": ["minion"],
 					"is_cost": true
 				},
 				{
 					"name": "move_card_to_board",
-					"subject": "index",
-					"subject_count": 1,
-					"subject_index": "retrieve_integer",
-					"src_container": "deck_villain",
+					"subject": "discard_until_found",
 					"grid_name": "enemies_my_hero",
 					"is_cost": true
 				},
@@ -1317,9 +1303,9 @@
 				},
 				{
 					"name": "discard",
-					"subject": "grab_until",
+					"subject": "discard_until",
 					"src_container": "deck_villain",
-					"filter_state_grab_until": [
+					"filter_state_discard_until": [
 						{
 							"filter_properties": {
 								"type_code": "minion",
@@ -1331,10 +1317,7 @@
 				},
 				{
 					"name": "reveal_encounter",
-					"subject": "index",
-					"subject_count": 1,
-					"subject_index": "retrieve_integer",
-					"src_container": "deck_villain",
+					"subject": "discard_until_found",
 					"is_else": true
 				}
 			]

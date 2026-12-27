@@ -2961,10 +2961,10 @@
 					"subject": "main_scheme"
 				},
 				{
-					"name": "reveal_encounter",
-					"subject": "grab_until",
+					"name": "discard",
+					"subject": "discard_until",
 					"src_container": "deck_villain",
-					"filter_state_grab_until": [
+					"filter_state_discard_until": [
 						{
 							"filter_properties": {
 								"type_code": "minion"
@@ -2975,8 +2975,11 @@
 								"type_code": "side_scheme"
 							}
 						}
-					],
-					"_comments": "discard until a minion or side scheme is discarded, then reveal it. TODO verify that grab_until discards the other cards"
+					]
+				},
+				{
+					"name": "reveal_encounter",
+					"subject": "discard_until_found"
 				}
 			]
 		},
@@ -3373,11 +3376,14 @@
 				],
 				"Trip": [
 					{
-						"name": "reveal_encounter",
-						"subject": "grab_until",
+						"name": "discard",
+						"subject": "discard_until",
 						"src_container": "deck_villain",
-						"filter_state_grab_until": ["minion"],
-						"_comments": "discard until a minion is discarded, then reveal it. TODO verify that grab_until discards the other cards"
+						"filter_state_discard_until": ["minion"]
+					},
+					{
+						"name": "reveal_encounter",
+						"subject": "discard_until_found"
 					}
 				]
 			}
@@ -3421,11 +3427,14 @@
 				],
 				"Trip": [
 					{
-						"name": "reveal_encounter",
-						"subject": "grab_until",
+						"name": "discard",
+						"subject": "discard_until",
 						"src_container": "deck_villain",
-						"filter_state_grab_until": ["side_scheme"],
-						"_comments": "discard until a side scheme is discarded, then reveal it. TODO verify that grab_until discards the other cards"
+						"filter_state_discard_until": ["side_scheme"]
+					},
+					{
+						"name": "reveal_encounter",
+						"subject": "discard_until_found"
 					}
 				]
 			}

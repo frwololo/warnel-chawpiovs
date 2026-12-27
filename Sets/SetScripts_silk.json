@@ -160,9 +160,9 @@
 				},
 				{
 					"name": "discard",
-					"subject": "grab_until",
+					"subject": "discard_until",
 					"src_container": "deck_villain",
-					"filter_state_grab_until": [
+					"filter_state_discard_until": [
 						{
 							"filter_properties": {
 								"card_set_code": "compare_with_previous"
@@ -173,10 +173,7 @@
 				{
 					"name": "tuck_card_under_me",
 					"host": "my_identity",
-					"subject": "index",
-					"subject_count": 1,
-					"subject_index": "retrieve_integer",
-					"src_container": "deck_villain",
+					"subject": "discard_until_found",
 					"_comments": "TODO tuck the discarded card"
 				}
 			]

@@ -2705,7 +2705,10 @@ func discard(script: ScriptTask):
 		var card = script.subjects[0]
 		card.discard()
 	else:
-		if script.has_tag("immediate"):
+		#discard_until: the next tasks act on the matching card, discarded
+		#with the others (discard_until_found): it must be in the discard
+		#pile before they run
+		if script.has_tag("immediate") or script.get_property(SP.KEY_SUBJECT) == SP.KEY_SUBJECT_V_DISCARD_UNTIL:
 			for card in script.subjects:
 				card.discard()
 		else:		

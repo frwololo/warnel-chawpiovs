@@ -148,9 +148,9 @@
 					"tasks": [
 						{
 							"name": "discard",
-							"subject": "grab_until",
+							"subject": "discard_until",
 							"src_container": "deck_villain",
-							"filter_state_grab_until": [
+							"filter_state_discard_until": [
 								{
 									"filter_properties": {
 										"type_code": "minion"
@@ -160,10 +160,7 @@
 						},
 						{
 							"name": "move_card_to_board",
-							"subject": "index",
-							"subject_count": 1,
-							"subject_index": "retrieve_integer",
-							"src_container": "deck_villain",
+							"subject": "discard_until_found",
 							"grid_name": "enemies{hero_id}",
 							"summary": "Expert campaign: {hero} discards encounter cards until a minion, which engages them"
 						}
@@ -611,9 +608,9 @@
 					"tasks": [
 						{
 							"name": "discard",
-							"subject": "grab_until",
+							"subject": "discard_until",
 							"src_container": "deck_villain",
-							"filter_state_grab_until": [
+							"filter_state_discard_until": [
 								{
 									"filter_properties": {
 										"type_code": "attachment"
@@ -623,10 +620,7 @@
 						},
 						{
 							"name": "reveal_encounter",
-							"subject": "index",
-							"subject_count": 1,
-							"subject_index": "retrieve_integer",
-							"src_container": "deck_villain",
+							"subject": "discard_until_found",
 							"summary": "Expert campaign: {hero} discards encounter cards until an attachment, and reveals it"
 						}
 					],
@@ -931,9 +925,9 @@
 			"expert_setup": [
 				{
 					"name": "discard",
-					"subject": "grab_until",
+					"subject": "discard_until",
 					"src_container": "deck_villain",
-					"filter_state_grab_until": [
+					"filter_state_discard_until": [
 						{
 							"filter_properties": {
 								"type_code": "attachment"
@@ -946,10 +940,7 @@
 				},
 				{
 					"name": "move_card_to_board",
-					"subject": "index",
-					"subject_count": 1,
-					"subject_index": "retrieve_integer",
-					"src_container": "deck_villain",
+					"subject": "discard_until_found",
 					"summary": "Expert campaign: encounter cards are discarded until a Technique attachment, which is attached to Nebula",
 					"_comments": "expert campaign: a Technique attaches itself to Nebula when it enters play (its card_moved_to_board script)"
 				}

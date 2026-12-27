@@ -115,9 +115,9 @@
 			"all": [
 				{
 					"name": "discard",
-					"subject": "grab_until",
+					"subject": "discard_until",
 					"src_container": "deck",
-					"filter_state_grab_until": [
+					"filter_state_discard_until": [
 						{
 							"filter_properties": {
 								"type_code": "upgrade"
@@ -130,10 +130,7 @@
 				},
 				{
 					"name": "move_card_to_container",
-					"subject": "index",
-					"subject_count": 1,
-					"subject_index": "retrieve_integer",
-					"src_container": "deck",
+					"subject": "discard_until_found",
 					"dest_container": "hand"
 				}
 			]

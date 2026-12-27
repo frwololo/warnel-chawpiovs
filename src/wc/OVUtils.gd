@@ -298,8 +298,8 @@ func get_subjects(script: ScriptObject, _subject_request, _stored_integer : int 
 				results.append(villain)
 		SP.KEY_SUBJECT_V_MAIN_SCHEME:
 			results += gameData.get_main_schemes_for(script.owner)
-		SP.KEY_SUBJECT_V_GRAB_UNTIL:
-			results = _grab_until_find(script, run_type)
+		SP.KEY_SUBJECT_V_DISCARD_UNTIL:
+			results = _discard_until_find(script, run_type)
 		SP.KEY_SUBJECT_CURRENT_ACTIVATION_ENEMY:
 			var activation_script = script.owner.get_current_activation_details()
 			if !activation_script:
@@ -329,32 +329,30 @@ func get_subjects(script: ScriptObject, _subject_request, _stored_integer : int 
 				results.append(card)
 	return results
 
-func _grab_until_find(script: ScriptObject, _run_type) -> Dictionary:
+#subject "discard_until": the cards from the top of src_container down to the
+#first one matching filter_state_discard_until, that one included (all of
+#them get discarded), or the whole container if none matches.
+#The matching card is saved in the owner's script variable
+#"discard_until_found" (an empty array if none), the subject the next tasks
+#use to act on it. It is followed as a card, not as a position: discarding
+#the last card of a deck can shuffle the discard pile (with that card) back
+#into the deck (GameData.check_empty_decks), so it is not always the top
+#card of the discard pile
+func _discard_until_find(script: ScriptObject, _run_type) -> Array:
 	var subjects_array := []
+	var found := []
 	var src_container = script.get_property(SP.KEY_SRC_CONTAINER)
 	src_container = cfc.NMAP.get(src_container, null)
-	if !src_container:
-		return{"subjects" : [], "stored_integer" : 0}
-		
-#	var dest_container = script.get_property(SP.KEY_DEST_CONTAINER)
-#	dest_container = cfc.NMAP.get(dest_container, null)	
-#	if !dest_container:
-#		return{"subjects" : [], "stored_integer" : 0}
-	
-	var src_cards:Array = src_container.get_all_cards()
-	var found_index = 0
-	var found = false
-	while found_index < src_cards.size() and !found:
-		var card = src_cards[src_cards.size() - 1 - found_index]
-		var is_valid = SP.check_validity(card, script.script_definition, "grab_until", script.owner)
-		if !is_valid:
+	if src_container:
+		var src_cards:Array = src_container.get_all_cards()
+		for i in range(src_cards.size() - 1, -1, -1):
+			var card = src_cards[i]
 			subjects_array.append(card)
-			found_index +=1
-		else:
-			found = true
-			
-
-	return{"subjects" : subjects_array, "stored_integer" :  src_cards.size() - 1 - found_index}
+			if SP.check_validity(card, script.script_definition, SP.KEY_SUBJECT_V_DISCARD_UNTIL, script.owner):
+				found.append(card)
+				break
+	script.owner.script_variables[SP.KEY_SUBJECT_V_DISCARD_UNTIL_FOUND] = found
+	return subjects_array
 
 
 func can_pay_as_resource(to_pay:Dictionary, resource_cards:Array, script = null):

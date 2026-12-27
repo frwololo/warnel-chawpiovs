@@ -1116,17 +1116,14 @@
 							"nested_tasks": [
 								{
 									"name": "discard",
-									"subject": "grab_until",
+									"subject": "discard_until",
 									"src_container": "deck_villain",
-									"filter_state_grab_until": ["minion"]
+									"filter_state_discard_until": ["minion"]
 								},
 								{
 									"name": "move_card_to_board",
 									"grid_name": "enemies_my_hero",
-									"subject": "index",
-									"subject_count": 1,
-									"subject_index": "retrieve_integer",
-									"src_container": "deck_villain"
+									"subject": "discard_until_found"
 								},
 								{
 									"name": "ready_card",
@@ -1138,9 +1135,9 @@
 					"else": [
 						{
 							"name": "discard",
-							"subject": "grab_until",
+							"subject": "discard_until",
 							"src_container": "deck_villain",
-							"filter_state_grab_until": ["minion"]
+							"filter_state_discard_until": ["minion"]
 						}
 					]
 				}

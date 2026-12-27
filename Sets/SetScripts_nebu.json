@@ -88,16 +88,13 @@
 					},
 					{
 						"name": "discard",
-						"subject": "grab_until",
+						"subject": "discard_until",
 						"src_container": "deck",
-						"filter_state_grab_until": ["upgrade", "trait_technique"]
+						"filter_state_discard_until": ["upgrade", "trait_technique"]
 					},
 					{
 						"name": "move_card_to_board",
-						"subject": "index",
-						"subject_count": 1,
-						"subject_index": "retrieve_integer",
-						"src_container": "deck"
+						"subject": "discard_until_found"
 					},
 					{
 						"name": "sequence",

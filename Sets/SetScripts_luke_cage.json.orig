@@ -1,0 +1,1434 @@
+{
+	"Luke Cage #62001a": {
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "max_tokens_tough",
+					"alteration": 99,
+					"trigger": "self"
+				},
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "cannot_be_pierced",
+					"alteration": 1,
+					"trigger": "self",
+					"_comments": "attacks against Luke Cage lose piercing: his tough status cards are not discarded by piercing"
+				}
+			]
+		},
+		"card_token_modified": {
+			"trigger": "self",
+			"board": [
+				{
+					"name": "deal_damage",
+					"amount": 1,
+					"subject": "self",
+					"tags": [
+						"unpreventable",
+						"ignore_tough"
+					],
+					"_comments": "unpreventable: prevent effects can't apply to it (engine), ignore_tough"
+				}
+			],
+			"filter_token_name": "tough",
+			"filter_count_difference": "decreased"
+		}
+	},
+	"Luke Cage #62001b": {
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "max_tokens_tough",
+					"alteration": 99,
+					"trigger": "self"
+				},
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "cannot_be_pierced",
+					"alteration": 1,
+					"trigger": "self",
+					"_comments": "attacks against Luke Cage lose piercing: his tough status cards are not discarded by piercing"
+				}
+			]
+		},
+		"once_per_phase": {
+			"__name__": "_burstein"
+		},
+		"manual": {
+			"board": {
+				"Burstein Process": [
+					{
+						"name": "constraints",
+						"is_cost": true,
+						"tags": [
+							"action_ability"
+						],
+						"constraints": [
+							{
+								"func_name": "count_cards",
+								"func_params": {
+									"subject": "tutor",
+									"src_container": [
+										"deck",
+										"discard"
+									],
+									"filter_state_tutor": "Burstein Process"
+								}
+							}
+						]
+					},
+					{
+						"name": "mod_tokens",
+						"token_name": "_burstein",
+						"modification": -1,
+						"subject": "self",
+						"is_cost": true
+					},
+					{
+						"name": "move_card_to_container",
+						"subject": "tutor",
+						"src_container": [
+							"deck",
+							"discard"
+						],
+						"dest_container": "hand",
+						"filter_state_tutor": [
+							"Burstein Process"
+						]
+					},
+					{
+						"name": "shuffle_container",
+						"dest_container": "deck"
+					}
+				]
+			}
+		}
+	},
+	"Jessica Jones": {
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "thwart",
+					"alteration": {
+						"func_name": "count_tokens",
+						"func_params": {
+							"subject": "my_identity",
+							"token_name": "tough",
+							"max": 4
+						}
+					},
+					"trigger": "self"
+				}
+			]
+		}
+	},
+	"Harlem's Hero": {
+		"manual": {
+			"hand": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"hero_action"
+					]
+				},
+				{
+					"name": "mod_tokens",
+					"token_name": "tough",
+					"modification": 1,
+					"subject": "Luke Cage"
+				},
+				{
+					"name": "ready_card",
+					"subject": "boardseek",
+					"subject_count": "all",
+					"needs_selection": true,
+					"selection_type": "max",
+					"selection_count": {
+						"func_name": "count_tokens",
+						"func_params": {
+							"subject": "Luke Cage",
+							"token_name": "tough"
+						}
+					},
+					"filter_state_seek": [
+						"group_friendly_my_hero"
+					]
+				}
+			]
+		}
+	},
+	"Knuckle Sandwich": {
+		"manual": {
+			"hand": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"hero_action"
+					]
+				},
+				{
+					"name": "attack",
+					"amount": 3,
+					"subject": "an_enemy"
+				}
+			]
+		},
+		"card_played": {
+			"trigger": "self",
+			"all": {
+				"Discard a tough status card to return this event to your hand": [
+					{
+						"name": "mod_tokens",
+						"token_name": "tough",
+						"modification": -1,
+						"subject": "my_identity",
+						"is_cost": true
+					},
+					{
+						"name": "move_card_to_container",
+						"subject": "self",
+						"dest_container": "hand"
+					}
+				],
+				"Keep the tough status card": [
+					{
+						"name": "nop"
+					}
+				]
+			}
+		},
+		"_comments": "after resolution (card_played on itself, as Godlike Stamina): the event is in the discard pile when it returns to hand"
+	},
+	"\"Stand with Me!\"": {
+		"manual": {
+			"hand": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"hero_action"
+					]
+				},
+				{
+					"name": "mod_tokens",
+					"token_name": "tough",
+					"modification": 1,
+					"subject": "Luke Cage"
+				},
+				{
+					"name": "thwart",
+					"subject": "a_scheme",
+					"amount": {
+						"func_name": "count_tokens",
+						"func_params": {
+							"subject": "Luke Cage",
+							"token_name": "tough",
+							"max": 5
+						}
+					}
+				}
+			]
+		}
+	},
+	"\"Sweet Christmas!\"": {
+		"alterants": {
+			"all": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "cost",
+					"alteration": {
+						"func_name": "count_tokens",
+						"func_params": {
+							"subject": "Luke Cage",
+							"token_name": "tough",
+							"multiplier": -1
+						}
+					},
+					"trigger": "self"
+				}
+			]
+		},
+		"manual": {
+			"hand": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"hero_action"
+					]
+				},
+				{
+					"name": "attack",
+					"amount": 5,
+					"subject": "villain"
+				},
+				{
+					"name": "attack",
+					"amount": 5,
+					"subject": "boardseek",
+					"subject_count": "all",
+					"filter_state_seek": [
+						"group_enemies_my_hero",
+						"minion"
+					]
+				}
+			]
+		}
+	},
+	"Fogwell's Gym": {
+		"card_token_modified": {
+			"display_section": "response",
+			"filter_state_trigger": [
+				"group_characters",
+				"trait_defender"
+			],
+			"is_optional_board": true,
+			"board": [
+				{
+					"name": "exhaust_card",
+					"subject": "self",
+					"is_cost": true
+				},
+				{
+					"name": "ready_card",
+					"subject": "trigger"
+				}
+			],
+			"filter_token_name": "tough",
+			"filter_count_difference": "decreased"
+		}
+	},
+	"Burstein Process": {
+		"manual": {
+			"board": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"alter_ego_action"
+					]
+				},
+				{
+					"name": "exhaust_card",
+					"subject": "self",
+					"is_cost": true
+				},
+				{
+					"name": "mod_tokens",
+					"token_name": "tough",
+					"subject": "Luke Cage",
+					"modification": {
+						"if": {
+							"func_name": "!count_tokens",
+							"func_params": {
+								"subject": "Luke Cage",
+								"token_name": "tough"
+							}
+						},
+						"then": 2,
+						"else": 1
+					}
+				}
+			]
+		}
+	},
+	"Cruisin' for a Bruisin'": {
+		"attach_upgrade_to_target": {
+			"__filter_state_subject__": [
+				{
+					"filter_properties": {
+						"type_code": "minion"
+					},
+					"filter_max_per_host": 1
+				}
+			]
+		},
+		"interrupt_pre_receive_damage": {
+			"event_filters": {
+				"tags": [
+					"attack"
+				],
+				"target": "host"
+			},
+			"board": [
+				{
+					"name": "increase",
+					"subject": "interrupted_event",
+					"amount": 2
+				},
+				{
+					"name": "replacement_effect",
+					"subject": "interrupted_event",
+					"replacements": {
+						"additional_tags": [
+							"overkill"
+						]
+					}
+				}
+			]
+		},
+		"card_played": {
+			"display_section": "response",
+			"trigger": "self",
+			"is_optional_board": true,
+			"board": [
+				{
+					"name": "engage_player",
+					"subject": "host",
+					"target_identity": "my_identity"
+				}
+			]
+		}
+	},
+	"Metal Bracer": {
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "retaliate",
+					"alteration": 1,
+					"trigger": "Luke Cage"
+				}
+			]
+		},
+		"interrupt": {
+			"event_name": "receive_damage",
+			"event_filters": {
+				"target": "Luke Cage",
+				"amount": ">0"
+			},
+			"is_optional_board": true,
+			"board": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"hero_interrupt"
+					]
+				},
+				{
+					"name": "exhaust_card",
+					"subject": "self",
+					"is_cost": true
+				},
+				{
+					"name": "prevent",
+					"subject": "interrupted_event",
+					"amount": 1
+				}
+			]
+		}
+	},
+	"Power Man": {
+		"card_token_modified": {
+			"display_section": "hero response",
+			"trigger": "Luke Cage",
+			"is_optional_board": true,
+			"board": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"hero_response"
+					]
+				},
+				{
+					"name": "exhaust_card",
+					"subject": "self",
+					"is_cost": true
+				},
+				{
+					"name": "draw_cards",
+					"amount": 1
+				}
+			],
+			"filter_token_name": "tough",
+			"filter_count_difference": "decreased"
+		}
+	},
+	"Iron Fist - Danny Rand": {
+		"interrupt": {
+			"event_name": "receive_damage",
+			"event_filters": {
+				"target": "self",
+				"tags": [
+					"attack",
+					"enemy_attack"
+				],
+				"amount": ">0"
+			},
+			"board": [
+				{
+					"name": "prevent",
+					"subject": "interrupted_event",
+					"amount": {
+						"func_name": "get_subject_int_property",
+						"func_params": {
+							"subject": "self",
+							"property": "attack"
+						}
+					}
+				}
+			],
+			"_comments": "when he defends: damage of an enemy attack on him (undefended attacks hit the hero)"
+		}
+	},
+	"Misty Knight": {
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "attack",
+					"alteration": {
+						"if": {
+							"func_name": "count_tokens",
+							"func_params": {
+								"subject": "self",
+								"token_name": "tough"
+							}
+						},
+						"then": 2,
+						"else": 0
+					},
+					"trigger": "self"
+				},
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "thwart",
+					"alteration": {
+						"if": {
+							"func_name": "count_tokens",
+							"func_params": {
+								"subject": "self",
+								"token_name": "tough"
+							}
+						},
+						"then": 2,
+						"else": 0
+					},
+					"trigger": "self"
+				}
+			]
+		}
+	},
+	"Valkyrie - Brunnhilde": {
+		"interrupt_card_dies": {
+			"trigger": "another",
+			"filter_state_trigger": [
+				"ally"
+			],
+			"is_optional_board": true,
+			"board": [
+				{
+					"name": "discard",
+					"subject": "self",
+					"is_cost": true
+				},
+				{
+					"name": "prevent",
+					"subject": "interrupted_event"
+				},
+				{
+					"name": "mod_tokens",
+					"subject": "trigger",
+					"token_name": "damage",
+					"set_to_mod": true,
+					"modification": {
+						"func_name": "get_subject_int_property",
+						"func_params": {
+							"subject": "trigger",
+							"property": "health",
+							"plus": -1
+						}
+					}
+				}
+			]
+		}
+	},
+	"Take a Stand": {
+		"response": {
+			"event_name": "defense_happened",
+			"event_filters": {
+				"target": "my_hero"
+			},
+			"is_optional_hand": true,
+			"hand": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"hero_response"
+					]
+				},
+				{
+					"name": "add_script",
+					"subject": "self",
+					"end_condition": {
+						"event": "phase_ended",
+						"event_filters": {
+							"phase": "player_phase"
+						}
+					},
+					"script": {
+						"alterants": {
+							"all": [
+								{
+									"filter_task": "get_property",
+									"filter_property_name": "thwart",
+									"alteration": 1,
+									"filter_state_trigger": [
+										"group_allies_my_hero"
+									]
+								},
+								{
+									"filter_task": "get_property",
+									"filter_property_name": "attack",
+									"alteration": 1,
+									"filter_state_trigger": [
+										"group_allies_my_hero"
+									]
+								}
+							]
+						}
+					},
+					"_comments": "until the end of the player phase (played during the villain phase: the next player phase)"
+				}
+			]
+		}
+	},
+	"Innovation": {
+		"response_paid_as_resource": {
+			"trigger": "self",
+			"is_optional_all": true,
+			"all": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"hero_response"
+					]
+				},
+				{
+					"name": "heal",
+					"amount": 1,
+					"subject": "boardseek_and_choose",
+					"filter_state_seek": [
+						"group_allies_my_hero"
+					]
+				}
+			],
+			"_comments": "pattern from Determination/Molecular Acceleration"
+		}
+	},
+	"The Power of Leadership": {
+		"power_of": {
+			"__faction__": "leadership"
+		}
+	},
+	"Defensive Formation": {
+		"uses": {
+			"__name__": "block",
+			"__amount__": 3
+		},
+		"manual": {
+			"board": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"action_ability"
+					]
+				},
+				{
+					"name": "exhaust_card",
+					"subject": "self",
+					"is_cost": true
+				},
+				{
+					"name": "mod_tokens",
+					"token_name": "block",
+					"modification": -1,
+					"subject": "self",
+					"is_cost": true
+				},
+				{
+					"name": "mod_tokens",
+					"token_name": "tough",
+					"modification": 1,
+					"subject": "boardseek_and_choose",
+					"filter_state_seek": [
+						"ally",
+						"trait_defender"
+					]
+				}
+			]
+		}
+	},
+	"Righteous Purpose": {
+		"give_to_player_max1": {},
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "thwart",
+					"alteration": 2,
+					"filter_state_trigger": [
+						{
+							"filter_same_controller": true,
+							"filter_group": "group_friendly",
+							"filter_func": {
+								"func_name": "get_remaining_damage==1",
+								"func_params": {
+									"subject": "trigger"
+								}
+							}
+						}
+					]
+				},
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "attack",
+					"alteration": 2,
+					"filter_state_trigger": [
+						{
+							"filter_same_controller": true,
+							"filter_group": "group_friendly",
+							"filter_func": {
+								"func_name": "get_remaining_damage==1",
+								"func_params": {
+									"subject": "trigger"
+								}
+							}
+						}
+					]
+				}
+			]
+		}
+	},
+	"Hulk - Bruce Banner": {
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "attack",
+					"alteration": {
+						"func_name": "count_tokens",
+						"func_params": {
+							"subject": "self",
+							"token_name": "rage"
+						}
+					},
+					"trigger": "self"
+				}
+			]
+		},
+		"enemy_attack_happened": {
+			"display_section": "response",
+			"trigger": "villain",
+			"event_filters": {
+				"target_identity": "my_identity"
+			},
+			"is_optional_board": true,
+			"board": [
+				{
+					"name": "mod_tokens",
+					"token_name": "rage",
+					"modification": 1,
+					"subject": "self"
+				}
+			],
+			"_comments": "'attacks you': any of your characters (target_identity: the identity of the attacked character's controller)"
+		}
+	},
+	"She-Hulk - Jennifer Walters": {
+		"self_moved_to_board": {
+			"board": [
+				{
+					"name": "mod_tokens",
+					"token_name": "tough",
+					"modification": 1,
+					"subject": "my_identity"
+				}
+			],
+			"is_optional_board": true
+		}
+	},
+	"Dynamic Duo": {
+		"manual": {
+			"hand": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"action_ability"
+					]
+				},
+				{
+					"name": "move_card_to_container",
+					"subject": "tutor_and_choose",
+					"src_container": [
+						"deck",
+						"discard"
+					],
+					"dest_container": "hand",
+					"filter_state_tutor": [
+						{
+							"filter_func": {
+								"func_name": "is_team_up_card",
+								"func_params": {}
+							}
+						}
+					]
+				},
+				{
+					"name": "save_variable",
+					"var_name": "my_team_up",
+					"var_type": "subject",
+					"value": "previous"
+				},
+				{
+					"name": "sequence",
+					"sequence_ability": "fetch_team_up_ally",
+					"_comments": "a new script: its ally search runs after my_team_up is saved"
+				}
+			]
+		},
+		"fetch_team_up_ally": {
+			"all": [
+				{
+					"name": "move_card_to_container",
+					"subject": "tutor_and_choose",
+					"src_container": [
+						"deck",
+						"discard"
+					],
+					"dest_container": "hand",
+					"filter_state_tutor": [
+						{
+							"filter_properties": {
+								"type_code": "ally"
+							},
+							"filter_func": {
+								"func_name": "is_named_in_team_up",
+								"func_params": {
+									"team_up_card": "my_team_up"
+								}
+							}
+						}
+					],
+					"_comments": "an ally named by that card's Team-Up keyword"
+				},
+				{
+					"name": "forget_variable",
+					"var_name": "my_team_up"
+				},
+				{
+					"name": "shuffle_container",
+					"dest_container": "deck"
+				}
+			]
+		}
+	},
+	"Power Man and Iron Fist": {
+		"manual": {
+			"hand": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"hero_action"
+					],
+					"team_up": [
+						"Iron Fist",
+						"Luke Cage"
+					]
+				},
+				{
+					"name": "attack",
+					"amount": 2,
+					"subject": "an_enemy"
+				},
+				{
+					"name": "mod_tokens",
+					"token_name": "tough",
+					"modification": 1,
+					"subject": "boardseek_and_choose",
+					"filter_state_seek": [
+						"group_characters"
+					]
+				}
+			]
+		}
+	},
+	"Unbreakable Bond": {
+		"manual": {
+			"hand": {
+				"Heal 3 from Jessica Jones": [
+					{
+						"name": "constraints",
+						"is_cost": true,
+						"tags": [
+							"hero_action"
+						],
+						"team_up": [
+							"Jessica Jones",
+							"Luke Cage"
+						]
+					},
+					{
+						"name": "thwart",
+						"amount": 3,
+						"subject": "a_scheme"
+					},
+					{
+						"name": "heal",
+						"amount": 3,
+						"subject": "boardseek",
+						"filter_state_seek": [
+							"Jessica Jones",
+							"group_friendly"
+						]
+					}
+				],
+				"Heal 2 from Jessica Jones, 1 from Luke Cage": [
+					{
+						"name": "constraints",
+						"is_cost": true,
+						"tags": [
+							"hero_action"
+						],
+						"team_up": [
+							"Jessica Jones",
+							"Luke Cage"
+						],
+						"constraints": [
+							{
+								"func_name": "count_tokens>=2",
+								"func_params": {
+									"token_name": "damage",
+									"subject": "boardseek",
+									"filter_state_seek": [
+										"Jessica Jones",
+										"group_friendly"
+									]
+								}
+							},
+							{
+								"func_name": "count_tokens>=1",
+								"func_params": {
+									"token_name": "damage",
+									"subject": "boardseek",
+									"filter_state_seek": [
+										"Luke Cage",
+										"group_friendly"
+									]
+								}
+							}
+						]
+					},
+					{
+						"name": "thwart",
+						"amount": 3,
+						"subject": "a_scheme"
+					},
+					{
+						"name": "heal",
+						"amount": 2,
+						"subject": "boardseek",
+						"filter_state_seek": [
+							"Jessica Jones",
+							"group_friendly"
+						]
+					},
+					{
+						"name": "heal",
+						"amount": 1,
+						"subject": "boardseek",
+						"filter_state_seek": [
+							"Luke Cage",
+							"group_friendly"
+						]
+					}
+				],
+				"Heal 1 from Jessica Jones, 2 from Luke Cage": [
+					{
+						"name": "constraints",
+						"is_cost": true,
+						"tags": [
+							"hero_action"
+						],
+						"team_up": [
+							"Jessica Jones",
+							"Luke Cage"
+						],
+						"constraints": [
+							{
+								"func_name": "count_tokens>=1",
+								"func_params": {
+									"token_name": "damage",
+									"subject": "boardseek",
+									"filter_state_seek": [
+										"Jessica Jones",
+										"group_friendly"
+									]
+								}
+							},
+							{
+								"func_name": "count_tokens>=2",
+								"func_params": {
+									"token_name": "damage",
+									"subject": "boardseek",
+									"filter_state_seek": [
+										"Luke Cage",
+										"group_friendly"
+									]
+								}
+							}
+						]
+					},
+					{
+						"name": "thwart",
+						"amount": 3,
+						"subject": "a_scheme"
+					},
+					{
+						"name": "heal",
+						"amount": 1,
+						"subject": "boardseek",
+						"filter_state_seek": [
+							"Jessica Jones",
+							"group_friendly"
+						]
+					},
+					{
+						"name": "heal",
+						"amount": 2,
+						"subject": "boardseek",
+						"filter_state_seek": [
+							"Luke Cage",
+							"group_friendly"
+						]
+					}
+				],
+				"Heal 3 from Luke Cage": [
+					{
+						"name": "constraints",
+						"is_cost": true,
+						"tags": [
+							"hero_action"
+						],
+						"team_up": [
+							"Jessica Jones",
+							"Luke Cage"
+						]
+					},
+					{
+						"name": "thwart",
+						"amount": 3,
+						"subject": "a_scheme"
+					},
+					{
+						"name": "heal",
+						"amount": 3,
+						"subject": "boardseek",
+						"filter_state_seek": [
+							"Luke Cage",
+							"group_friendly"
+						]
+					}
+				]
+			}
+		},
+		"_comments": "a total of 3 healing split among Jessica Jones and Luke Cage, as Regenerative Longevity. The splits are offered when both have enough damage"
+	},
+	"Internal Injury": {
+		"give_obligation": {
+			"__to__": "Luke Cage"
+		},
+		"card_moved_to_board": {
+			"trigger": "self",
+			"board": [
+				{
+					"name": "attach_to_card",
+					"subject": "my_identity"
+				}
+			]
+		},
+		"phase_ended": {
+			"display_section": "forced response",
+			"event_filters": {
+				"phase": "player_phase"
+			},
+			"board": [
+				{
+					"name": "deal_damage",
+					"amount": 3,
+					"subject": "my_identity",
+					"tags": [
+						"unpreventable",
+						"ignore_tough"
+					]
+				}
+			]
+		},
+		"recovery_happened": {
+			"trigger": "my_identity",
+			"board": [
+				{
+					"name": "move_card_to_container",
+					"dest_container": "removed_from_game",
+					"subject": "self"
+				}
+			]
+		}
+	},
+	"Cottonmouth": {
+		"once_per_phase": {
+			"__name__": "_cotton"
+		},
+		"enemy_attack_happened": {
+			"trigger": "self",
+			"condition_board": {
+				"func_name": "count_tokens",
+				"func_params": {
+					"subject": "self",
+					"token_name": "_cotton"
+				}
+			},
+			"board": [
+				{
+					"name": "mod_tokens",
+					"token_name": "_cotton",
+					"modification": -1,
+					"subject": "self"
+				},
+				{
+					"name": "i_attack",
+					"action_owner": "self",
+					"subject": "trigger_details_defender"
+				},
+				{
+					"name": "i_attack",
+					"action_owner": "self",
+					"subject": "trigger_details_defender"
+				}
+			],
+			"_comments": "the same character: the character that took the attack (defender, or the hero if undefended)"
+		},
+		"boost": {
+			"all": [
+				{
+					"name": "deal_encounter",
+					"subject": "self",
+					"target_identity": {
+						"subject": "boardseek",
+						"filter_state_seek": [
+							{
+								"filter_group": "group_identities",
+								"filter_properties": {
+									"Name": "Luke Cage"
+								}
+							}
+						]
+					},
+					"_comments": "the Luke Cage player: his identity only (not the Luke Cage ally)"
+				}
+			]
+		}
+	},
+	"Venomous Whispers": {
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "cannot_be_attacked",
+					"alteration": 1,
+					"filter_state_trigger": [
+						"minion",
+						"trait_serpent_society"
+					]
+				}
+			]
+		},
+		"card_defeated": {
+			"trigger": "self",
+			"all": [
+				{
+					"name": "discard",
+					"subject": "grab_until",
+					"src_container": "deck_villain",
+					"filter_state_grab_until": [
+						"minion",
+						"trait_serpent_society"
+					]
+				},
+				{
+					"name": "reveal_encounter",
+					"subject": "index",
+					"subject_count": 1,
+					"subject_index": "retrieve_integer",
+					"src_container": "deck_villain"
+				}
+			]
+		},
+		"boost": {
+			"all": [
+				{
+					"name": "mod_tokens",
+					"token_name": "confused",
+					"modification": 1,
+					"subject": "current_hero_target"
+				}
+			]
+		}
+	},
+	"Augmented Jaws": {
+		"card_moved_to_board": {
+			"trigger": "self",
+			"board": [
+				{
+					"name": "attach_to_card",
+					"subject": "Cottonmouth",
+					"is_cost": true
+				},
+				{
+					"name": "attach_to_card",
+					"subject": "villain",
+					"is_else": true
+				}
+			]
+		},
+		"interrupt_enemy_initiates_attack": {
+			"trigger": "host",
+			"board": [
+				{
+					"name": "mod_tokens",
+					"token_name": "tough",
+					"modification": 0,
+					"set_to_mod": true,
+					"subject": "trigger_details_target"
+				}
+			],
+			"_comments": "the attacked character: target of the enemy_initiates_attack signal"
+		},
+		"spend_to_discard": {
+			"__ability__": "hero_action",
+			"__cost__": {
+				"mental": 2
+			}
+		}
+	},
+	"Asp": {
+		"enemy_scheme_happened": {
+			"trigger": "self",
+			"board": [
+				{
+					"name": "mod_tokens",
+					"token_name": "stunned",
+					"modification": 1,
+					"subject": "current_hero_target"
+				}
+			]
+		},
+		"boost": {
+			"all": [
+				{
+					"name": "mod_tokens",
+					"token_name": "stunned",
+					"modification": 1,
+					"subject": "current_hero_target"
+				}
+			]
+		}
+	},
+	"Sidewinder": {
+		"interrupt_attack_started": {
+			"event_filters": {
+				"target": "self"
+			},
+			"board": [
+				{
+					"name": "discard",
+					"subject": "index",
+					"subject_index": "top",
+					"subject_count": 1,
+					"src_container": "deck_villain"
+				},
+				{
+					"name": "conditional_script",
+					"options": [
+						{
+							"condition": {
+								"func_name": "has_printed_script",
+								"func_params": {
+									"subject": "previous",
+									"trigger_name": "boost"
+								}
+							},
+							"nested_tasks": [
+								{
+									"name": "deal_encounter",
+									"subject": "self",
+									"target_identity": {
+										"subject": "trigger_details_attacker"
+									},
+									"_comments": "the attacking player: the controller of the attacker"
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"Size Advantage": {
+		"manual": {
+			"hand": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"hero_action"
+					]
+				},
+				{
+					"name": "attack",
+					"subject": "an_enemy",
+					"amount": {
+						"if": {
+							"func_name": "get_subject_int_property||get_remaining_damage>enemy_hp",
+							"func_params": {
+								"subject": "my_hero",
+								"property": "trait_giant",
+								"enemy_hp": {
+									"func_name": "get_remaining_damage",
+									"func_params": {
+										"subject": "current_subject"
+									}
+								}
+							}
+						},
+						"then": 6,
+						"else": 3
+					},
+					"_comments": "6 if Giant, or if your remaining hit points are greater than the target's (current_subject: the enemy attacked)"
+				}
+			]
+		}
+	},
+	"Observe": {
+		"manual": {
+			"hand": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"hero_action"
+					]
+				},
+				{
+					"name": "enemy_schemes",
+					"subject": "villain"
+				},
+				{
+					"name": "mod_tokens",
+					"token_name": "tough",
+					"modification": 1,
+					"subject": "my_hero"
+				}
+			]
+		}
+	},
+	"Toughen Up": {
+		"recovery_happened": {
+			"display_section": "response",
+			"trigger": "my_identity",
+			"is_optional_board": true,
+			"condition_board": {
+				"func_name": "get_remaining_damage>=my_base_hp",
+				"func_params": {
+					"subject": "my_identity",
+					"my_base_hp": {
+						"func_name": "get_subject_int_property",
+						"func_params": {
+							"subject": "my_identity",
+							"property": "printed_health"
+						}
+					}
+				},
+				"_comments": "remaining hit points >= base (printed) hit points"
+			},
+			"board": [
+				{
+					"name": "exhaust_card",
+					"subject": "self",
+					"is_cost": true
+				},
+				{
+					"name": "mod_tokens",
+					"token_name": "tough",
+					"modification": 1,
+					"subject": "my_identity"
+				}
+			]
+		}
+	},
+	"Black Belt": {
+		"manual": {
+			"hand": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"_comments": "Play only if any player controls a Martial Artist card",
+					"constraints": [
+						{
+							"func_name": "has_trait",
+							"func_params": {
+								"subject": "boardseek",
+								"subject_count": "all",
+								"filter_state_seek": [
+									{
+										"filter_group": "group_friendly"
+									},
+									{
+										"filter_group": "group_upgrade_support"
+									}
+								],
+								"trait": "martial_artist"
+							}
+						}
+					]
+				}
+			]
+		},
+		"attach_upgrade_to_target": {
+			"__filter_state_subject__": [
+				{
+					"filter_group": "group_friendly",
+					"filter_max_per_host": 1
+				}
+			]
+		},
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "health",
+					"alteration": 1,
+					"trigger": "host"
+				},
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "trait_martial_artist",
+					"alteration": 1,
+					"trigger": "host"
+				}
+			]
+		}
+	}
+}

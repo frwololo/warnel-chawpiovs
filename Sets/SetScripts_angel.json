@@ -645,16 +645,9 @@
 			"all": [
 				{
 					"name": "discard",
-					"subject": "grab_until",
+					"subject": "discard_until",
 					"src_container": "deck_my_hero",
-					"filter_state_grab_until": "event"
-				},
-				{
-					"name": "discard",
-					"subject": "index",
-					"subject_count": 1,
-					"subject_index": "retrieve_integer",
-					"src_container": "deck_my_hero"
+					"filter_state_discard_until": "event"
 				},
 				{
 					"name": "indirect_damage",
@@ -662,7 +655,7 @@
 					"amount": {
 						"func_name": "get_subject_int_printed_property",
 						"func_params": {
-							"subject": "previous",
+							"subject": "discard_until_found",
 							"property": "cost"
 						}
 					}
@@ -1284,23 +1277,16 @@
 			"all": [
 				{
 					"name": "discard",
-					"subject": "grab_until",
+					"subject": "discard_until",
 					"src_container": "deck_my_hero",
-					"filter_state_grab_until": "event"
-				},
-				{
-					"name": "discard",
-					"subject": "index",
-					"subject_count": 1,
-					"subject_index": "retrieve_integer",
-					"src_container": "deck_my_hero"
+					"filter_state_discard_until": "event"
 				},
 				{
 					"name": "save_variable",
 					"force_run_at_prime": true,
 					"var_name": "my_event",
 					"type": "subject",
-					"value": "previous"
+					"value": "discard_until_found"
 				},
 				{
 					"name": "indirect_damage",

@@ -2962,20 +2962,17 @@
 				{
 					"is_else": true,
 					"name": "move_card_to_container",
-					"subject": "grab_until",
+					"subject": "discard_until",
 					"src_container": "deck_villain",
 					"dest_container": "discard_villain",
-					"filter_state_grab_until": [
+					"filter_state_discard_until": [
 						"side_scheme"
 					]
 				},
 				{
 					"is_else": true,
 					"name": "reveal_encounters",
-					"subject": "index",
-					"subject_count": 1,
-					"subject_index": "retrieve_integer",
-					"src_container": "deck_villain"
+					"subject": "discard_until_found"
 				}
 			]
 		}
@@ -3752,20 +3749,17 @@
 			"all": [
 				{
 					"name": "move_card_to_container",
-					"subject": "grab_until",
+					"subject": "discard_until",
 					"src_container": "deck_villain",
 					"dest_container": "discard_villain",
-					"filter_state_grab_until": [
+					"filter_state_discard_until": [
 						"minion"
 					]
 				},
 				{
 					"name": "move_card_to_board",
-					"subject": "index",
-					"subject_count": 1,
-					"grid_name": "enemies_first_player",
-					"subject_index": "retrieve_integer",
-					"src_container": "deck_villain"
+					"subject": "discard_until_found",
+					"grid_name": "enemies_first_player"
 				},
 				{
 					"name": "flip_doublesided_card",
@@ -4572,10 +4566,10 @@
 			"all": [
 				{
 					"name": "move_card_to_container",
-					"subject": "grab_until",
+					"subject": "discard_until",
 					"src_container": "deck_villain",
 					"dest_container": "discard_villain",
-					"filter_state_grab_until": [
+					"filter_state_discard_until": [
 						{
 							"filter_properties": {
 								"type_code": "minion"
@@ -4588,11 +4582,8 @@
 				},
 				{
 					"name": "move_card_to_board",
-					"subject": "index",
-					"subject_count": 1,
-					"grid_name": "enemies_first_player",
-					"subject_index": "retrieve_integer",
-					"src_container": "deck_villain"
+					"subject": "discard_until_found",
+					"grid_name": "enemies_first_player"
 				}
 			]
 		}
@@ -5093,20 +5084,17 @@
 			"all": [
 				{
 					"name": "move_card_to_container",
-					"subject": "grab_until",
+					"subject": "discard_until",
 					"src_container": "deck_villain",
 					"dest_container": "discard_villain",
-					"filter_state_grab_until": [
+					"filter_state_discard_until": [
 						"minion"
 					]
 				},
 				{
 					"name": "move_card_to_board",
-					"subject": "index",
-					"subject_count": 1,
-					"grid_name": "enemies_first_player",
-					"subject_index": "retrieve_integer",
-					"src_container": "deck_villain"
+					"subject": "discard_until_found",
+					"grid_name": "enemies_first_player"
 				}
 			]
 		}

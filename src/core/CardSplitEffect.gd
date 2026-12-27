@@ -1,7 +1,8 @@
-# The "split" card effect (a defeated ally or minion): a picture of the card,
-# taken from the screen, is torn in two where the card was, its two halves
-# are pushed apart violently, hold a moment, then fly to the card's pile
-# while coming back together, and the rip closes up there.
+# The "split" card effect (a defeated ally or minion): a picture of the card
+# (taken from the screen before it moved, or its art: CFConst.SPLIT_PICTURE)
+# is torn in two where the card was, its two halves are pushed apart
+# violently, hold a moment, then fly to the card's pile while coming back
+# together, and the rip closes up there.
 # The card itself is hidden meanwhile (it is already in its pile): the card
 # creates this effect, starts it with play(), and shows itself again when it
 # gets the "finished" signal. The effect frees itself then.
@@ -18,41 +19,87 @@ var _tween: Tween
 var _source_rotation := 0.0
 #the card's width, in board units, when the picture was taken
 var _source_width := 1.0
+#the last screen read (static: shared by all)
+const _screen_cache := {}
 
-#takes the picture of card where it is drawn now, and places the sprite
-#over it. False if it can't (the card isn't on screen)
-func setup(card) -> bool:
-	_card = card
+#where the card is and how it is drawn now, for the effect (its center and
+#width in board units, its rotation on screen), with a picture of it taken
+#from the screen: the last frame drawn, so call it before the card moves
+#(move_to calls it before changing the card's parent: once in its pile, the
+#card is drawn below other cards). "picture" is null if the card isn't on
+#screen
+static func capture(card) -> Dictionary:
 	var ctrl: Control = card.get_node("Control")
 	var viewport = card.get_viewport()
 	if !viewport:
-		return false
+		return {}
 	#board units to screen pixels
 	var to_screen: Transform2D = viewport.get_final_transform() \
 			* card.get_canvas_transform()
 	var card_xform: Transform2D = ctrl.get_global_transform()
 	var screen_xform = to_screen * card_xform
 	var size = ctrl.rect_size
-	var corners = [Vector2.ZERO, Vector2(size.x, 0), Vector2(0, size.y), size]
-	var bbox := Rect2(screen_xform.xform(corners[0]), Vector2.ZERO)
-	for corner in corners:
-		bbox = bbox.expand(screen_xform.xform(corner))
-	var screen: Image = viewport.get_texture().get_data()
-	if !screen:
+	var captured := {
+		"center": card_xform.xform(size / 2.0),
+		"rotation": screen_xform.get_rotation(),
+		"width": size.x * card_xform.get_scale().x,
+		"size": size,
+		"picture": null,
+	}
+	var picture = _picture_from_screen(viewport, screen_xform, size)
+	if picture:
+		captured["picture"] = picture
+		#the screen picture is turned like the card already
+		captured["pixel_scale"] = Vector2.ONE / to_screen.get_scale()
+		captured["unit"] = size.x * screen_xform.get_scale().x
+	return captured
+
+#places the sprite over the card, with its picture: the screen capture
+#taken before the card moved (captured, see capture()) or the card's art,
+#in the order of CFConst.SPLIT_PICTURE. False if there's neither
+func setup(card, captured := {}) -> bool:
+	_card = card
+	if !captured:
+		captured = capture(card)
+	if !captured:
 		return false
-	screen.flip_y()
-	var area = bbox.clip(Rect2(Vector2.ZERO, screen.get_size()))
-	if area.size.x < 4 or area.size.y < 4:
+	_source_rotation = captured["rotation"]
+	_source_width = captured["width"]
+	var size: Vector2 = captured["size"]
+
+	var picture: Image = null
+	#the picture's pixels to board units, and its rotation
+	var pixel_scale := Vector2.ONE
+	var picture_rotation := 0.0
+	#the card's width, in the picture's pixels
+	var picture_unit := 1.0
+	var sources = ["screen", "art"]
+	if CFConst.SPLIT_PICTURE == "art":
+		sources = ["art", "screen"]
+	for source in sources:
+		if source == "screen" and captured["picture"]:
+			picture = captured["picture"]
+			pixel_scale = captured["pixel_scale"]
+			picture_unit = captured["unit"]
+			picture_rotation = 0.0
+			break
+		if source == "art":
+			picture = _picture_from_art(card, size)
+			if picture:
+				pixel_scale = Vector2.ONE * _source_width / picture.get_width()
+				#the art is upright: the sprite turns like the card
+				picture_rotation = _source_rotation
+				picture_unit = picture.get_width()
+				break
+	if !picture:
 		return false
-	var picture: Image = screen.get_rect(Rect2(area.position.floor(),
-			area.size.floor()))
 	picture.convert(Image.FORMAT_RGBA8)
 	#transparent room around the picture for the halves pushed apart
-	var pad = int(ceil(max(area.size.x, area.size.y)
+	var pad = int(ceil(max(picture.get_width(), picture.get_height())
 			* (0.5 + CFConst.SPLIT_DISTANCE)))
 	var padded := Image.new()
-	padded.create(int(area.size.x) + 2 * pad, int(area.size.y) + 2 * pad,
-			false, Image.FORMAT_RGBA8)
+	padded.create(picture.get_width() + 2 * pad,
+			picture.get_height() + 2 * pad, false, Image.FORMAT_RGBA8)
 	padded.fill(Color(0, 0, 0, 0))
 	padded.blit_rect(picture, Rect2(Vector2.ZERO, picture.get_size()),
 			Vector2(pad, pad))
@@ -69,8 +116,7 @@ func setup(card) -> bool:
 	shader_material.set_shader_param("tex_size", padded.get_size())
 	shader_material.set_shader_param("content_pad", Vector2(pad, pad))
 	shader_material.set_shader_param("card_size", picture.get_size())
-	shader_material.set_shader_param("unit",
-			size.x * screen_xform.get_scale().x)
+	shader_material.set_shader_param("unit", picture_unit)
 	shader_material.set_shader_param("separation", 0.0)
 	shader_material.set_shader_param("kick", 0.0)
 	material = shader_material
@@ -79,17 +125,58 @@ func setup(card) -> bool:
 	z_index = CFConst.Z_INDEX_BOARD_CARDS_ABOVE + 50
 	_tween = Tween.new()
 	add_child(_tween)
-	#on the card's canvas, where the card was: the picture's center, back
-	#from screen pixels to board units
-	var board = cfc.NMAP.board
-	board.add_child(self)
-	var from_screen = to_screen.affine_inverse()
-	global_position = from_screen.xform(area.position + area.size / 2.0
-			+ Vector2(-pad, -pad) + padded.get_size() / 2.0)
-	scale = Vector2.ONE / to_screen.get_scale()
-	_source_rotation = screen_xform.get_rotation()
-	_source_width = size.x * card_xform.get_scale().x
+	#on the card's canvas, where the card was
+	cfc.NMAP.board.add_child(self)
+	global_position = captured["center"]
+	scale = pixel_scale
+	rotation = picture_rotation
 	return true
+
+#the card's art (its front's picture), cropped like the card shows it
+#(keep aspect, covered: centered, to the card's proportions). Null if the
+#card is face down or has no art
+static func _picture_from_art(card, size: Vector2):
+	if !card.is_faceup or !card.card_front:
+		return null
+	var art = card.card_front.get("art")
+	if !art or !art.texture:
+		return null
+	var image: Image = art.texture.get_data()
+	if !image or image.is_empty():
+		return null
+	if image.is_compressed():
+		if image.decompress() != OK:
+			return null
+	var image_size = image.get_size()
+	var cover = max(size.x / image_size.x, size.y / image_size.y)
+	var crop_size = (size / cover).floor()
+	var crop = Rect2(((image_size - crop_size) / 2.0).floor(), crop_size)
+	return image.get_rect(crop)
+
+#the card as drawn on the screen now (whatever is drawn over it included).
+#Null if it isn't on screen
+static func _picture_from_screen(viewport, screen_xform: Transform2D, size: Vector2):
+	var corners = [Vector2.ZERO, Vector2(size.x, 0), Vector2(0, size.y), size]
+	var bbox := Rect2(screen_xform.xform(corners[0]), Vector2.ZERO)
+	for corner in corners:
+		bbox = bbox.expand(screen_xform.xform(corner))
+	#one screen read per frame, if several cards are pictured together
+	var frame = Engine.get_idle_frames()
+	if _screen_cache.get("frame", -1) != frame \
+			or _screen_cache.get("viewport") != viewport:
+		var image: Image = viewport.get_texture().get_data()
+		if image:
+			image.flip_y()
+		_screen_cache["frame"] = frame
+		_screen_cache["viewport"] = viewport
+		_screen_cache["image"] = image
+	var screen: Image = _screen_cache["image"]
+	if !screen:
+		return null
+	var area = bbox.clip(Rect2(Vector2.ZERO, screen.get_size()))
+	if area.size.x < 4 or area.size.y < 4:
+		return null
+	return screen.get_rect(Rect2(area.position.floor(), area.size.floor()))
 
 #the tween runs faster while the user is prompted, like the card's
 func _process(_delta) -> void:
@@ -128,7 +215,7 @@ func play() -> void:
 	#and upright, coming back together on the way
 	var destination = _card.get_split_destination()
 	var target_rotation = rotation + wrapf(
-			destination["rotation"] - _source_rotation - rotation, -PI, PI)
+			destination["rotation"] - _source_rotation, -PI, PI)
 	var target_scale = scale * destination["width"] / max(_source_width, 0.01)
 	_tween.interpolate_property(self, "global_position", global_position,
 			destination["center"], CFConst.SPLIT_FLY_DURATION,

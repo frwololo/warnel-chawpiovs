@@ -238,6 +238,8 @@ var _effect_saved_material = null
 var _effect_nodes := []
 #the "split" effect (CardSplitEffect) playing for this card, hidden meanwhile
 var _split_effect = null
+#for it, the card as it was before it moved (CardSplitEffect.capture)
+var _split_capture := {}
 const CardSplitEffect = preload("res://src/core/CardSplitEffect.gd")
 # We use this to track multiple cards
 # when our card is about to drop onto or target them
@@ -1352,6 +1354,11 @@ func move_to(targetHost: Node,
 	_queued_move = false
 	if _effect:
 		_end_effect()
+	#the split effect pictures the card as it is now, drawn where it is (the
+	#last frame drawn): once in its new container, it's drawn below others
+	_split_capture = {}
+	if !dropped_by_user and _requested_effect(tags) == "split":
+		_split_capture = CardSplitEffect.capture(self)
 	# We need to store the parent, because we won't be able to know it later
 	var parentHost = get_parent()
 	var source_str = parentHost.name
@@ -3522,7 +3529,9 @@ func _update_effect(progress: float) -> void:
 func _start_split() -> void:
 	_effect_started_msec = OS.get_ticks_msec()
 	var effect = CardSplitEffect.new()
-	if !effect.setup(self):
+	var captured = _split_capture
+	_split_capture = {}
+	if !effect.setup(self, captured):
 		effect.free()
 		_effect_started_msec = 0
 		_effect = ""

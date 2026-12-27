@@ -85,6 +85,11 @@ const SPLIT_DISTANCE := 0.3
 const SPLIT_ROTATION := 12.0
 const SPLIT_HOLD_DURATION := 0.5
 const SPLIT_FLY_DURATION := 0.5
+#the picture the split effect tears: "screen" (the card as drawn on screen,
+#taken just before it moved; anything drawn over it comes with it) or "art"
+#(the card's art: nothing over it, but no tokens). The other one if it
+#can't be had
+const SPLIT_PICTURE := "screen"
 #seconds: the effect plays at the start of the card's move, then holds
 const CARD_EFFECT_DURATION := 0.2
 #seconds: once the card got to its pile, the effect plays backwards there

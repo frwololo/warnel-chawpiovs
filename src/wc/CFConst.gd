@@ -69,9 +69,22 @@ const CARD_SIZE := Vector2(200,280)
 const DESIGN_RESOLUTION := Vector2(1280, 720) #Vector2(1920,1080)
 # Switch this off to disable fancy movement of cards during draw/discard
 const FANCY_MOVEMENT := true
-#a defeated ally or minion plays this effect on its way to its pile (shader
-#src/wc/shaders/<name>.gdshader): "tear", or "" for none
-const DEFEAT_EFFECT := "tear"
+#a defeated ally or minion plays this effect on its way to its pile:
+#"split" (torn in two where it is, its halves pushed apart, then fly to the
+#pile while coming back together), "tear" (shader src/wc/shaders/tear.gdshader
+#while it moves), or "" for none
+const DEFEAT_EFFECT := "split"
+#the split effect (seconds; distance in card widths, rotation in degrees):
+#tearing in two, pushing the halves apart (each one SPLIT_DISTANCE away and
+#turned SPLIT_ROTATION), holding, flying to the pile while coming back
+#together; there, after CARD_EFFECT_HOLD_DURATION, the rip closes up
+#(CARD_EFFECT_REVERSE_DURATION)
+const SPLIT_TEAR_DURATION := 0.2
+const SPLIT_SEPARATE_DURATION := 0.25
+const SPLIT_DISTANCE := 0.3
+const SPLIT_ROTATION := 12.0
+const SPLIT_HOLD_DURATION := 0.5
+const SPLIT_FLY_DURATION := 0.5
 #seconds: the effect plays at the start of the card's move, then holds
 const CARD_EFFECT_DURATION := 0.2
 #seconds: once the card got to its pile, the effect plays backwards there

@@ -236,6 +236,9 @@ var _effect_progress := 0.0
 var _effect_saved_material = null
 #the card's children made to use the effect's material
 var _effect_nodes := []
+#the "split" effect (CardSplitEffect) playing for this card, hidden meanwhile
+var _split_effect = null
+const CardSplitEffect = preload("res://src/core/CardSplitEffect.gd")
 # We use this to track multiple cards
 # when our card is about to drop onto or target them
 var potential_host: Card = null
@@ -3017,6 +3020,9 @@ func _process_card_state() -> void:
 			if _movement_delay > 0:
 				#waiting its turn in the movement queue
 				pass
+			elif _effect == "split":
+				#the split effect moves (a picture of) the card
+				pass
 			elif not $Tween.is_active():
 				#a newer movement started since this one yielded (its tween
 				#was removed by a new move_to, then the next movement's
@@ -3435,6 +3441,9 @@ func _requested_effect(tags) -> String:
 	return ""
 
 func _effect_shader_path(effect: String) -> String:
+	#the split effect tears the card with the tear shader
+	if effect == "split":
+		effect = "tear"
 	return CFConst.PATH_CUSTOM + "shaders/" + effect + ".gdshader"
 
 #MOVING_TO_CONTAINER with an effect, every frame: it plays during the first
@@ -3442,6 +3451,10 @@ func _effect_shader_path(effect: String) -> String:
 #it follows the tween's speed, faster while the user is prompted), then
 #holds
 func _process_effect() -> void:
+	if _effect == "split":
+		if !_effect_started_msec:
+			_start_split()
+		return
 	if !_effect_started_msec:
 		_start_effect()
 	#reversing: its own tween drives the effect
@@ -3503,7 +3516,53 @@ func _update_effect(progress: float) -> void:
 	material.set_shader_param("inv_origin", inv.origin)
 	material.set_shader_param("card_size", $Control.rect_size)
 
+#the "split" effect: a picture of the card is torn and its halves fly to
+#the pile (CardSplitEffect), while the card, already there, is hidden. If
+#the picture can't be taken, the card moves normally instead
+func _start_split() -> void:
+	_effect_started_msec = OS.get_ticks_msec()
+	var effect = CardSplitEffect.new()
+	if !effect.setup(self):
+		effect.free()
+		_effect_started_msec = 0
+		_effect = ""
+		return
+	_split_effect = effect
+	visible = false
+	_movement_id += 1
+	effect.connect("finished", self, "_on_split_finished", [_movement_id])
+	effect.play()
+
+func _on_split_finished(movement_id: int) -> void:
+	_split_effect = null
+	if movement_id == _movement_id and state == CardState.MOVING_TO_CONTAINER:
+		position = _target_position
+		scale = Vector2.ONE
+		$Control.rect_rotation = _target_rotation
+		_determine_idle_state()
+
+#the split effect's destination: the card placed at its target in its pile
+#(hidden): its center and width (board units), its rotation on screen
+func get_split_destination() -> Dictionary:
+	position = _target_position
+	scale = Vector2.ONE
+	$Control.rect_rotation = _target_rotation
+	var ctrl = $Control
+	var xform: Transform2D = ctrl.get_global_transform()
+	var to_screen: Transform2D = get_viewport().get_final_transform() \
+			* get_canvas_transform()
+	return {
+		"center": xform.xform(ctrl.rect_size / 2.0),
+		"rotation": (to_screen * xform).get_rotation(),
+		"width": ctrl.rect_size.x * xform.get_scale().x,
+	}
+
 func _end_effect() -> void:
+	if _effect == "split":
+		if is_instance_valid(_split_effect):
+			_split_effect.queue_free()
+		_split_effect = null
+		visible = true
 	for node in _effect_nodes:
 		if is_instance_valid(node):
 			node.use_parent_material = false

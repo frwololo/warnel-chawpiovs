@@ -254,19 +254,35 @@ var _tween_stuck_time = 0
 #counts the MOVING_TO_CONTAINER movements: one that yielded checks it's
 #still the latest when it resumes
 var _movement_id := 0
-#seconds this card waits before its movement to a container starts: cards
-#discarded together (discard_until, several cards in one action) fly to the
-#discard pile one after the other, the first one moved first. The move
-#itself (the card's new pile, the signals) is immediate
+#Card movements are sequential: one queue for all the cards moved (to a pile,
+#to a hand, to the board), across frames. A moved card waits for the cards
+#moved before it to start their movement, plus a short step. The move itself
+#(the card's new parent, the signals, the game logic) is immediate: only the
+#animation waits. Cards discarded together (discard_until) fly one after the
+#other, then the revealed encounter moves.
+#seconds this card still waits before its movement starts (0: not waiting)
 var _movement_delay := 0.0
-const DISCARD_STAGGER_DELAY := 1.0
-const DISCARD_STAGGER_MAX := 20.0
-#per discard pile: when (OS ticks, in seconds) the next card moved there may
-#start its movement. A queue across frames: in a 4 player game, each player's
-#discard_until happens in a later frame, and that player's cards must wait
-#for the previous players' cards, else they land first and the cards moved
-#before them land on top
-const _discard_stagger := {}
+#when its movement starts, on the queue's clock
+var _movement_start_at := 0.0
+#this card's movement went through the queue (its tweens are sped up with
+#the queue's clock while the user is prompted)
+var _queued_move := false
+#the step between two cards when none is waiting. It gets smaller as cards
+#pile up in the queue: MOVE_STAGGER_MIN_DELAY once the queue is
+#MOVE_STAGGER_SHRINK_BACKLOG seconds long
+const MOVE_STAGGER_DELAY := 0.15
+const MOVE_STAGGER_MIN_DELAY := 0.03
+const MOVE_STAGGER_SHRINK_BACKLOG := 1.0
+#a card never waits longer than that
+const MOVE_STAGGER_MAX := 2.0
+#while the user is prompted (selection window, modal menu), the queue's
+#clock and the queued movements run that much faster
+const MOVE_HURRY_SPEED := 6.0
+#the queue (static: shared by all cards). clock: seconds, runs faster while
+#the user is prompted. ticks: OS ticks when the clock was last advanced.
+#next: when the next card moved may start
+const _move_queue := {"clock": 0.0, "ticks": -1, "next": 0.0,
+		"speed_frame": -1, "speed": 1.0}
 # This variable is being used to avoid an infinite loop when alterants
 # are altering get_property based on filtering properties of cards
 var _is_property_being_altered := {}
@@ -511,6 +527,13 @@ func _class_specific_process(delta):
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta) -> void:
 	cfc.start_performance_tick("card: _process (core state machine)")
+	#a queued movement runs faster while the user is prompted
+	#(the wait is counted here too: whatever the state, it ends)
+	if _movement_delay > 0:
+		_update_movement_delay()
+	var tween_speed = _move_queue_speed() if _queued_move else 1.0
+	if $Tween.playback_speed != tween_speed:
+		$Tween.playback_speed = tween_speed
 	_class_specific_process(delta)
 	cfc.stop_performance_tick("card: _process (core state machine)")
 
@@ -1299,8 +1322,10 @@ func move_to(targetHost: Node,
 	# We clear all caches every time the board state changes
 	cfc.flush_cache()
 	cfc.add_ongoing_process(self)
-	#set again below for a move to a discard pile
+	#set again below (_queue_movement), unless the user dropped the card
+	var dropped_by_user = (state == CardState.DRAGGED)
 	_movement_delay = 0.0
+	_queued_move = false
 	# We need to store the parent, because we won't be able to know it later
 	var parentHost = get_parent()
 	var source_str = parentHost.name
@@ -1425,6 +1450,8 @@ func move_to(targetHost: Node,
 			_set_target_position(recalculate_position())
 			card_rotation = 0
 			_set_target_rotation(_recalculate_rotation())
+			if !dropped_by_user:
+				_queue_movement(targetHost)
 			set_state(CardState.MOVING_TO_CONTAINER)
 			if emit_signals:
 				signal_to_emit = "card_moved_to_hand"
@@ -1459,7 +1486,8 @@ func move_to(targetHost: Node,
 				# (this means how far up in the pile the card would appear)
 				_set_target_position(targetHost.get_stack_position(self))
 				_set_target_rotation(0.0)
-				_movement_delay = _get_discard_stagger_delay(targetHost)
+				if !dropped_by_user:
+					_queue_movement(targetHost)
 				set_state(CardState.MOVING_TO_CONTAINER)
 				if emit_signals:
 					signal_to_emit = "card_moved_to_pile"
@@ -1509,6 +1537,9 @@ func move_to(targetHost: Node,
 				else:
 					_determine_target_position_from_mouse()						
 				raise()
+			#(attach_to_host above queued it already, with its own move_to)
+			if !dropped_by_user and !_queued_move:
+				_queue_movement(targetHost)
 			set_state(CardState.DROPPING_TO_BOARD)
 			#force set is faceup to true when moving to board
 			if "facedown" in tags:
@@ -2131,6 +2162,10 @@ func stop_extra_animations():
 # Stops existing card animations then makes sure they're
 # properly cleaned-up to allow future animations to play.
 func interruptTweening() ->void:
+	#a card waiting its turn in the movement queue keeps it (else a card
+	#moved to the hand after it would start its movement)
+	if _movement_delay > 0:
+		return
 	# This if-logic is there to avoid interrupting animations during fancy_movement,
 	# as we want the first part to play always
 	# Effectively we're saying if fancy movement is turned on, and you're
@@ -2542,19 +2577,54 @@ func _start_dragging(drag_offset: Vector2) -> void:
 #a card in a pile far from its place in it, with no animation going on
 #(an interrupted movement), moves there again. True if it did
 const RESUME_COURSE_MIN_DISTANCE := 50.0
-#the delay before this card's movement to target_pile starts: 0 when no
-#card is waiting to move to that discard pile, else one
-#DISCARD_STAGGER_DELAY after the card moved there before it (at most DISCARD_STAGGER_MAX)
-func _get_discard_stagger_delay(target_pile) -> float:
-	if !target_pile.name.to_lower().begins_with("discard"):
-		return 0.0
-	var now = OS.get_ticks_msec() / 1000.0
-	var start = max(now, _discard_stagger.get(target_pile, 0.0))
+#the movement queue's speed this frame: MOVE_HURRY_SPEED while the user is
+#prompted, else 1
+func _move_queue_speed() -> float:
+	var frame = Engine.get_idle_frames()
+	if _move_queue["speed_frame"] != frame:
+		_move_queue["speed_frame"] = frame
+		var hurry = gameData.user_input_ongoing or cfc.get_modal_menu()
+		_move_queue["speed"] = MOVE_HURRY_SPEED if hurry else 1.0
+	return _move_queue["speed"]
+
+#the movement queue's clock, in seconds
+func _move_queue_clock() -> float:
+	var ticks = OS.get_ticks_msec()
+	if _move_queue["ticks"] >= 0:
+		_move_queue["clock"] += (ticks - _move_queue["ticks"]) / 1000.0 * _move_queue_speed()
+	_move_queue["ticks"] = ticks
+	return _move_queue["clock"]
+
+#no queue while tests run (they wait for the animations)
+func _move_stagger_disabled() -> bool:
+	return cfc.is_testing or gameData.testSuite or gameData.run_auto_tests \
+			or cfc.is_test_worker()
+
+#puts this card's movement to target_host in the queue: it starts once the
+#cards moved before it have started theirs, plus a step (0 when no card is
+#waiting). A card moved to a hidden container doesn't wait
+func _queue_movement(target_host) -> void:
+	_queued_move = true
+	_movement_delay = 0.0
+	if _move_stagger_disabled():
+		return
+	if target_host is CanvasItem and !target_host.is_visible_in_tree():
+		return
+	var clock = _move_queue_clock()
+	var start = max(clock, _move_queue["next"])
+	var backlog = start - clock
 	#capped: the cards over the cap start together, still not before the
 	#cards queued before them
-	var delay = min(start - now, DISCARD_STAGGER_MAX)
-	_discard_stagger[target_pile] = now + delay + DISCARD_STAGGER_DELAY
-	return delay
+	var delay = min(backlog, MOVE_STAGGER_MAX)
+	var step = max(MOVE_STAGGER_MIN_DELAY,
+			MOVE_STAGGER_DELAY * (1.0 - backlog / MOVE_STAGGER_SHRINK_BACKLOG))
+	_move_queue["next"] = clock + delay + step
+	_movement_start_at = clock + delay
+	_movement_delay = delay
+
+#a waiting card: how long it still waits (0: its movement can start)
+func _update_movement_delay() -> void:
+	_movement_delay = max(0.0, _movement_start_at - _move_queue_clock())
 
 func _resume_course_to_pile() -> bool:
 	var pile = get_parent()
@@ -2569,6 +2639,8 @@ func _resume_course_to_pile() -> bool:
 	return true
 
 func _determine_idle_state() -> void:
+	_queued_move = false
+	_movement_delay = 0.0
 	if get_parent().is_in_group("hands"):
 		set_state(CardState.IN_HAND)
 	# The extra if is in case the ViewPopup is currently active when the card
@@ -2890,7 +2962,8 @@ func _process_card_state() -> void:
 			#longer the wait, the lower. Else the last one moved, the bottom
 			#card of that pile, showed on top
 			if _movement_delay > 0:
-				z_index -= int(ceil(_movement_delay / DISCARD_STAGGER_DELAY))
+				_update_movement_delay()
+				z_index -= int(ceil(_movement_delay * 20))
 			#z_index = CFConst.Z_INDEX_BOARD_CARDS_NORMAL
 			set_focus(false)
 			clear_highlight()
@@ -2899,7 +2972,8 @@ func _process_card_state() -> void:
 			# warning-ignore:return_value_discarded
 			# set_card_rotation(0,false,false)
 			if _movement_delay > 0:
-				_movement_delay -= get_process_delta_time()
+				#waiting its turn in the movement queue
+				pass
 			elif not $Tween.is_active():
 				#a newer movement started since this one yielded (its tween
 				#was removed by a new move_to, then the next movement's
@@ -3057,6 +3131,8 @@ func _process_card_state() -> void:
 			set_manipulation_buttons_active(false)
 			#TODO this messes up attached components such as the targeting arrow
 			var target_scale = compute_expected_scale()		
+			if _queued_move and not $Tween.is_active():
+				_queued_move = false
 			if not $Tween.is_active():
 				var need_tweening = false
 				if not scale.is_equal_approx(Vector2(1,1) * target_scale):
@@ -3077,7 +3153,10 @@ func _process_card_state() -> void:
 			# Used when dropping the cards to the table
 			# When dragging the card, the card is slightly behind the mouse cursor
 			# so we tween it to the right location
-			if not $Tween.is_active():
+			if _movement_delay > 0:
+				#waiting its turn in the movement queue
+				_update_movement_delay()
+			elif not $Tween.is_active():
 				$Tween.remove(self,'position') # We make sure to remove other tweens of the same type to avoid a deadlock
 #				_target_position = _determine_board_position_from_mouse()
 #				# The below ensures the card doesn't leave the viewport dimentions

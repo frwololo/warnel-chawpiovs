@@ -230,6 +230,9 @@ func re_place() -> void:
 	if not cfc.ut:
 		yield(get_tree(), "idle_frame")
 	for c in get_all_cards():
+		#a card on its way here gets there with its movement
+		if c.state == c.CardState.MOVING_TO_CONTAINER:
+			continue
 		c.position = c.recalculate_position()
 
 func _adjust_collision_area() -> void:

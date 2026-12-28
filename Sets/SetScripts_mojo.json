@@ -30,6 +30,10 @@
 					"subject": "self"
 				},
 				{
+					"name": "send_signal",
+					"signal_name": "magog_reset"
+				},
+				{
 					"name": "mod_tokens",
 					"token_name": "ratings",
 					"modification": "3p",
@@ -55,7 +59,7 @@
 				]
 			}
 		},
-		"TODO": "reset hit points to 10[per_hero] (printed 10); verify health per hero; signal 'hit points reset' for Jolt of Adrenaline/Surge of Aggression"
+		"_comments": "his hit points are reset by removing all damage (health is 10 per player). After the reset, the signal magog_reset (Jolt of Adrenaline, Surge of Aggression)"
 	},
 	"MaGog - B": {
 		"attack_happened": {
@@ -89,6 +93,10 @@
 					"subject": "self"
 				},
 				{
+					"name": "send_signal",
+					"signal_name": "magog_reset"
+				},
+				{
 					"name": "mod_tokens",
 					"token_name": "ratings",
 					"modification": "2p",
@@ -115,7 +123,7 @@
 				]
 			}
 		},
-		"TODO": "reset hit points to 10[per_hero] (printed 10); verify health per hero; signal 'hit points reset' for Jolt of Adrenaline/Surge of Aggression"
+		"_comments": "his hit points are reset by removing all damage (health is 10 per player). After the reset, the signal magog_reset (Jolt of Adrenaline, Surge of Aggression)"
 	},
 	"Melee in the Mojo-seum - 1A": {
 		"setup": {
@@ -194,12 +202,11 @@
 		}
 	},
 	"The Champion #39003b": {
-		"TODO": "After flipping to this side, each player draws 1 card; at 10[per_hero] ratings counters the players lose",
 		"card_token_modified": {
 			"trigger": "self",
 			"filter_token_name": "ratings",
 			"condition_board": {
-				"func_name": "count_tokens>=10p",
+				"func_name": "count_tokens>=10",
 				"func_params": {
 					"subject": "self",
 					"token_name": "ratings"
@@ -210,7 +217,31 @@
 					"name": "defeat"
 				}
 			]
-		}
+		},
+		"reveal": {
+			"all": [
+				{
+					"name": "sequence",
+					"sequence_ability": "do_draw"
+				}
+			]
+		},
+		"do_draw": {
+			"display_section": "forced response",
+			"all": {
+				"_rules": {
+					"forced": true,
+					"for_each_player": true
+				},
+				"Draw": [
+					{
+						"name": "draw_cards",
+						"amount": 1
+					}
+				]
+			}
+		},
+		"_comments": "Underdogs: after The Champion flips to this side (the reveal of the new side). 10 ratings counters (not per player)"
 	},
 	"The Challengers #39004a": {
 		"card_token_modified": {
@@ -233,12 +264,11 @@
 		}
 	},
 	"The Challengers #39004b": {
-		"TODO": "After flipping, fetch Surprise Contender engaged with first player (or tough if in play)",
 		"card_token_modified": {
 			"trigger": "self",
 			"filter_token_name": "ratings",
 			"condition_board": {
-				"func_name": "count_tokens>=10p",
+				"func_name": "count_tokens>=10",
 				"func_params": {
 					"subject": "self",
 					"token_name": "ratings"
@@ -249,7 +279,46 @@
 					"name": "victory"
 				}
 			]
-		}
+		},
+		"reveal": {
+			"display_section": "forced response",
+			"all": [
+				{
+					"name": "if",
+					"func_name": "card_is_in_play",
+					"func_params": {
+						"card_name": "Surprise Contender"
+					},
+					"then": [
+						{
+							"name": "mod_tokens",
+							"token_name": "tough",
+							"modification": 1,
+							"subject": "Surprise Contender"
+						}
+					],
+					"else": [
+						{
+							"name": "move_card_to_board",
+							"subject": "tutor",
+							"src_container": [
+								"deck_villain",
+								"discard_villain"
+							],
+							"grid_name": "enemies_first_player",
+							"filter_state_tutor": [
+								"Surprise Contender"
+							]
+						},
+						{
+							"name": "shuffle_container",
+							"dest_container": "deck_villain"
+						}
+					]
+				}
+			]
+		},
+		"_comments": "Tag Team: after The Challengers flips to this side (the reveal of the new side). 10 ratings counters (not per player)"
 	},
 	"Jolt of Adrenaline": {
 		"card_moved_to_board": {
@@ -285,7 +354,21 @@
 				}
 			]
 		},
-		"TODO": "After MaGog's hit points are reset, place 1[per_hero] ratings counters on The Challengers and discard this card"
+		"response_magog_reset": {
+			"display_section": "forced response",
+			"board": [
+				{
+					"name": "mod_tokens",
+					"token_name": "ratings",
+					"modification": "1p",
+					"subject": "The Challengers"
+				},
+				{
+					"name": "discard",
+					"subject": "self"
+				}
+			]
+		}
 	},
 	"Surge of Aggression": {
 		"card_moved_to_board": {
@@ -321,7 +404,21 @@
 				}
 			]
 		},
-		"TODO": "After MaGog's hit points are reset, place 1[per_hero] ratings counters on The Challengers and discard this card"
+		"response_magog_reset": {
+			"display_section": "forced response",
+			"board": [
+				{
+					"name": "mod_tokens",
+					"token_name": "ratings",
+					"modification": "1p",
+					"subject": "The Challengers"
+				},
+				{
+					"name": "discard",
+					"subject": "self"
+				}
+			]
+		}
 	},
 	"Surprise Contender": {
 		"attack_happened": {
@@ -404,6 +501,28 @@
 					}
 				},
 				{
+					"name": "ask_integer",
+					"ask_int_min": 0,
+					"ask_int_max": {
+						"if": {
+							"func_name": "count_tokens>my_champ",
+							"func_params": {
+								"subject": "The Challengers",
+								"token_name": "ratings"
+							}
+						},
+						"then": 4,
+						"else": 2
+					},
+					"display_title": "ratings counters to place on The Champion (1 less damage each)"
+				},
+				{
+					"name": "mod_tokens",
+					"token_name": "ratings",
+					"modification": "retrieve_integer",
+					"subject": "The Champion"
+				},
+				{
 					"name": "deal_damage",
 					"amount": {
 						"if": {
@@ -416,11 +535,11 @@
 						"then": 4,
 						"else": 2
 					},
-					"subject": "my_identity"
+					"subject": "my_identity",
+					"plus_amount": "-retrieve_integer"
 				}
 			]
-		},
-		"TODO": "TODO You may place ratings counters on The Champion to reduce this damage by 1 each"
+		}
 	},
 	"Defend the Title": {
 		"reveal_alter_ego": {
@@ -3000,6 +3119,22 @@
 		"do_check": {
 			"all": [
 				{
+					"name": "save_variable",
+					"var_name": "my_in_play",
+					"var_type": "int",
+					"value": {
+						"func_name": "count_cards",
+						"func_params": {
+							"subject": "boardseek",
+							"subject_count": "all",
+							"filter_state_seek": [
+								"group_upgrade_support_my_hero",
+								"upgrade"
+							]
+						}
+					}
+				},
+				{
 					"name": "conditional_script",
 					"options": [
 						{
@@ -3022,6 +3157,10 @@
 							]
 						}
 					]
+				},
+				{
+					"name": "forget_variable",
+					"var_name": "my_in_play"
 				}
 			],
 			"_comments": "TODO compute my_in_play (upgrades in play)"

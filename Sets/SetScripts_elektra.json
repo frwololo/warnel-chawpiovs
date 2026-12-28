@@ -227,8 +227,15 @@
 					"name": "deal_damage",
 					"amount": 3,
 					"subject": "boardseek_and_choose",
-					"filter_state_seek": ["group_allies"],
-					"_comments": "TODO another identity or an ally: only allies for now"
+					"filter_state_seek": [
+						{
+							"filter_group": "group_allies"
+						},
+						{
+							"filter_group": "group_identities",
+							"filter_same_controller": false
+						}
+					]
 				}
 			]
 		},

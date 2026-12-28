@@ -122,6 +122,16 @@
 					"sequence_ability": "do_gaze"
 				},
 				{
+					"name": "move_card_to_container",
+					"subject": "tutor",
+					"subject_count": "all",
+					"src_container": "deck_villain",
+					"dest_container": "set_aside",
+					"filter_state_tutor": [
+						"Hypnotic Gaze"
+					]
+				},
+				{
 					"name": "flip_doublesided_card",
 					"subject": "self"
 				}
@@ -149,8 +159,7 @@
 					}
 				]
 			}
-		},
-		"TODO": "set remaining Hypnotic Gaze aside"
+		}
 	},
 	"Prime Real Estate - 1B": {
 		"interrupt": {
@@ -3663,6 +3672,26 @@
 					},
 					"trigger": "self",
 					"_comments": "expert mode: hinder 1[per_hero] (hinder is multiplied by the team size)"
+				},
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "cannot_defend",
+					"alteration": {
+						"if": {
+							"func_name": "check_validity",
+							"func_params": {
+								"subject": "current_attacker",
+								"filter_state_trigger": [
+									"villain"
+								]
+							}
+						},
+						"then": 1,
+						"else": 0
+					},
+					"filter_state_trigger": [
+						"ally"
+					]
 				}
 			]
 		},
@@ -3681,8 +3710,7 @@
 				}
 			],
 			"_comments": "Allies cannot thwart this scheme"
-		},
-		"TODO": "Allies cannot defend against the villain's attacks"
+		}
 	},
 	"Love Triangle": {
 		"card_moved_to_board": {
@@ -3734,7 +3762,29 @@
 				}
 			]
 		},
-		"TODO": "Attached ally cannot attack the villain or defend against the villain's attacks"
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "cannot_defend",
+					"alteration": {
+						"if": {
+							"func_name": "check_validity",
+							"func_params": {
+								"subject": "current_attacker",
+								"filter_state_trigger": [
+									"villain"
+								]
+							}
+						},
+						"then": 1,
+						"else": 0
+					},
+					"trigger": "host"
+				}
+			]
+		},
+		"_comments": "TODO attached ally cannot attack the villain"
 	},
 	"Absorbing Man - Carl Creel": {
 		"alterants": {
@@ -3747,7 +3797,58 @@
 				}
 			]
 		},
-		"TODO": "exhaust an upgrade or support → +X to that power (printed cost, max +3)"
+		"interrupt_attack_started": {
+			"trigger": "self",
+			"is_optional_board": true,
+			"board": [
+				{
+					"name": "exhaust_card",
+					"subject": "boardseek_and_choose",
+					"filter_state_seek": [
+						"group_upgrade_support_my_hero"
+					],
+					"is_cost": true
+				},
+				{
+					"name": "increase",
+					"subject": "interrupted_event",
+					"amount": {
+						"func_name": "get_subject_int_printed_property",
+						"func_params": {
+							"subject": "previous",
+							"property": "cost"
+						}
+					},
+					"max_amount": 3
+				}
+			]
+		},
+		"interrupt_thwart_started": {
+			"trigger": "self",
+			"is_optional_board": true,
+			"board": [
+				{
+					"name": "exhaust_card",
+					"subject": "boardseek_and_choose",
+					"filter_state_seek": [
+						"group_upgrade_support_my_hero"
+					],
+					"is_cost": true
+				},
+				{
+					"name": "increase",
+					"subject": "interrupted_event",
+					"amount": {
+						"func_name": "get_subject_int_printed_property",
+						"func_params": {
+							"subject": "previous",
+							"property": "cost"
+						}
+					},
+					"max_amount": 3
+				}
+			]
+		}
 	},
 	"Titania - Mary MacPherran": {
 		"alterants": {
@@ -3776,7 +3877,53 @@
 				}
 			]
 		},
-		"TODO": "When Whirlwind attacks, remove 1 threat from each scheme, +1 ATK per threat removed"
+		"interrupt_attack_started": {
+			"trigger": "self",
+			"board": [
+				{
+					"name": "save_variable",
+					"var_name": "my_removed",
+					"var_type": "int",
+					"value": {
+						"func_name": "count_cards",
+						"func_params": {
+							"subject": "boardseek",
+							"subject_count": "all",
+							"filter_state_seek": [
+								{
+									"filter_group": "group_schemes",
+									"filter_tokens": [
+										{
+											"filter_token_name": "threat",
+											"filter_count": 1
+										}
+									]
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "remove_threat",
+					"amount": 1,
+					"subject": "boardseek",
+					"subject_count": "all",
+					"filter_state_seek": [
+						"group_schemes"
+					]
+				},
+				{
+					"name": "increase",
+					"subject": "interrupted_event",
+					"amount": "my_removed"
+				},
+				{
+					"name": "forget_variable",
+					"var_name": "my_removed"
+				}
+			],
+			"_comments": "each scheme with threat loses 1: as many threat removed as schemes with threat (a scheme that cannot lose threat would still count)"
+		}
 	},
 	"Zzzax #55066": {
 		"alterants": {

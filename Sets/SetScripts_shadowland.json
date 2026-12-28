@@ -44,6 +44,29 @@
 						"villain"
 					],
 					"_comments": "expert mode: the villain gets +1 SCH"
+				},
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "health",
+					"filter_state_trigger": [
+						"villain"
+					],
+					"alteration": {
+						"if": {
+							"func_name": "get_scenario_option_value",
+							"func_params": {
+								"option_name": "expert_mode"
+							}
+						},
+						"then": {
+							"func_name": "get_team_size",
+							"func_params": {
+								"multiplier": 3
+							}
+						},
+						"else": 0
+					},
+					"_comments": "expert mode: the villain gets +3[per_hero] hit points"
 				}
 			]
 		},
@@ -123,8 +146,7 @@
 					}
 				]
 			}
-		},
-		"TODO": "expert mode: the villain gets +3[per_hero] hit points"
+		}
 	},
 	"Fortress Lockdown - 2A": {
 		"reveal": {
@@ -178,7 +200,33 @@
 				]
 			}
 		},
-		"TODO": "expert mode: the villain gets +3[per_hero] hit points"
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "health",
+					"filter_state_trigger": [
+						"villain"
+					],
+					"alteration": {
+						"if": {
+							"func_name": "get_scenario_option_value",
+							"func_params": {
+								"option_name": "expert_mode"
+							}
+						},
+						"then": {
+							"func_name": "get_team_size",
+							"func_params": {
+								"multiplier": 3
+							}
+						},
+						"else": 0
+					},
+					"_comments": "expert mode: the villain gets +3[per_hero] hit points"
+				}
+			]
+		}
 	},
 	"Fortress Lockdown - 2B": {
 		"alterants": {
@@ -196,6 +244,29 @@
 						"villain"
 					],
 					"_comments": "expert mode: the villain gets +1 SCH"
+				},
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "health",
+					"filter_state_trigger": [
+						"villain"
+					],
+					"alteration": {
+						"if": {
+							"func_name": "get_scenario_option_value",
+							"func_params": {
+								"option_name": "expert_mode"
+							}
+						},
+						"then": {
+							"func_name": "get_team_size",
+							"func_params": {
+								"multiplier": 3
+							}
+						},
+						"else": 0
+					},
+					"_comments": "expert mode: the villain gets +3[per_hero] hit points"
 				}
 			]
 		},
@@ -275,8 +346,7 @@
 					}
 				]
 			}
-		},
-		"TODO": "expert mode: the villain gets +3[per_hero] hit points"
+		}
 	},
 	"The Streets Below #65003a": {
 		"once_per_phase": {
@@ -4238,18 +4308,15 @@
 					"is_cost": true,
 					"tags": [
 						"hero_action"
-					]
-				},
-				{
-					"name": "nop",
-					"is_cost": true,
-					"condition": {
-						"func_name": "get_remaining_damage<=2",
-						"func_params": {
-							"subject": "self"
+					],
+					"constraints": [
+						{
+							"func_name": "get_remaining_damage<=2",
+							"func_params": {
+								"subject": "self"
+							}
 						}
-					},
-					"_comments": "TODO only if Hellbride has 2 or fewer remaining hit points"
+					]
 				},
 				{
 					"name": "exhaust_card",

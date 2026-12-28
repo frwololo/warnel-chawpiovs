@@ -22,8 +22,7 @@
 					"name": "discard",
 					"subject": "attachments",
 					"subject_count": "all",
-					"attachments_host": "Ionic Physiology",
-					"_comments": "TODO discard each card tucked under Ionic Physiology"
+					"attachments_host": "Ionic Physiology"
 				}
 			]
 		}
@@ -308,7 +307,6 @@
 						"needs_selection": true,
 						"selection_count": 1,
 						"selection_type": "equal",
-						"_comments": "TODO select a card tucked under Ionic Physiology",
 						"is_cost": true
 					},
 					{
@@ -368,7 +366,10 @@
 						"subject": "attachments",
 						"attachments_host": "Ionic Physiology",
 						"subject_count": 1,
-						"_comments": "TODO select tucked card"
+						"needs_selection": true,
+						"selection_count": 1,
+						"selection_type": "equal",
+						"display_title": "choose a card to add to your hand"
 					}
 				]
 			}
@@ -687,8 +688,15 @@
 				"amount": ">0"
 			},
 			"filter_state_trigger": [
-				"group_characters",
-				"filter_shares_trait_with_identity"
+				{
+					"filter_group": "group_allies",
+					"filter_shares_trait_with_identity": true
+				},
+				{
+					"filter_group": "group_identities",
+					"filter_same_controller": false,
+					"filter_shares_trait_with_identity": true
+				}
 			],
 			"is_optional_hand": true,
 			"hand": [
@@ -710,12 +718,101 @@
 						}
 					}
 				}
-			],
-			"_comments": "TODO exclude your hero"
+			]
 		}
 	},
 	"Unified Strike": {
-		"TODO": "add your hero's matching power to an ally's basic power; no consequential damage"
+		"interrupt_attack_started": {
+			"filter_state_trigger": [
+				"group_allies"
+			],
+			"event_filters": {
+				"tags": [
+					"basic power"
+				]
+			},
+			"is_optional_hand": true,
+			"hand": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"hero_interrupt"
+					]
+				},
+				{
+					"name": "exhaust_card",
+					"subject": "my_hero",
+					"is_cost": true
+				},
+				{
+					"name": "increase",
+					"subject": "interrupted_event",
+					"amount": {
+						"func_name": "get_subject_int_property",
+						"func_params": {
+							"subject": "my_hero",
+							"property": "attack"
+						}
+					}
+				},
+				{
+					"name": "replacement_effect",
+					"subject": "interrupted_event",
+					"replacements": {
+						"additional_tags": [
+							"skip_consequential_damage"
+						]
+					}
+				}
+			]
+		},
+		"interrupt_thwart_started": {
+			"filter_state_trigger": [
+				"group_allies"
+			],
+			"event_filters": {
+				"tags": [
+					"basic power"
+				]
+			},
+			"is_optional_hand": true,
+			"hand": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"hero_interrupt"
+					]
+				},
+				{
+					"name": "exhaust_card",
+					"subject": "my_hero",
+					"is_cost": true
+				},
+				{
+					"name": "increase",
+					"subject": "interrupted_event",
+					"amount": {
+						"func_name": "get_subject_int_property",
+						"func_params": {
+							"subject": "my_hero",
+							"property": "thwart"
+						}
+					}
+				},
+				{
+					"name": "replacement_effect",
+					"subject": "interrupted_event",
+					"replacements": {
+						"additional_tags": [
+							"skip_consequential_damage"
+						]
+					}
+				}
+			]
+		},
+		"_comments": "no consequential damage for this use: the tag skip_consequential_damage on the attack/thwart"
 	},
 	"Heroic Conditioning": {
 		"give_to_player_max1": {},
@@ -797,7 +894,7 @@
 						}
 					}
 				],
-				"Discard a status card": [
+				"Discard a stunned status card": [
 					{
 						"name": "exhaust_card",
 						"subject": "self",
@@ -808,7 +905,35 @@
 						"token_name": "stunned",
 						"modification": -1,
 						"subject": "trigger",
-						"_comments": "TODO choose stunned/confused/tough"
+						"is_cost": true
+					}
+				],
+				"Discard a confused status card": [
+					{
+						"name": "exhaust_card",
+						"subject": "self",
+						"is_cost": true
+					},
+					{
+						"name": "mod_tokens",
+						"token_name": "confused",
+						"modification": -1,
+						"subject": "trigger",
+						"is_cost": true
+					}
+				],
+				"Discard a tough status card": [
+					{
+						"name": "exhaust_card",
+						"subject": "self",
+						"is_cost": true
+					},
+					{
+						"name": "mod_tokens",
+						"token_name": "tough",
+						"modification": -1,
+						"subject": "trigger",
+						"is_cost": true
 					}
 				]
 			}
@@ -917,8 +1042,29 @@
 		}
 	},
 	"Death Cannot Die": {
-		"__thunderbolt_fetch_and_activate": {
-			"__name__": "Grim Reaper"
+		"reveal": {
+			"all": [
+				{
+					"name": "if",
+					"func_name": "card_is_in_play",
+					"func_params": {
+						"card_name": "Grim Reaper"
+					},
+					"then": [
+						{
+							"name": "enemy_activates_against_you",
+							"subject": "Grim Reaper"
+						}
+					],
+					"else": [
+						{
+							"name": "reveal_encounter",
+							"subject": "find",
+							"filter_state_tutor": "Grim Reaper"
+						}
+					]
+				}
+			]
 		},
 		"boost": {
 			"condition_all": {
@@ -944,8 +1090,7 @@
 					}
 				}
 			]
-		},
-		"_comments": "thunderbolt macro adds surge if no enemy activated: card text instead says nothing; TODO"
+		}
 	},
 	"Caught in the Crossfire": {
 		"attach_upgrade_to_target": {
@@ -1061,12 +1206,19 @@
 						"is_cost": true,
 						"tags": [
 							"action_ability"
+						],
+						"constraints": [
+							{
+								"func_name": "count_attachments==0",
+								"func_params": {
+									"subject": "self"
+								}
+							}
 						]
 					},
 					{
 						"name": "exhaust_card",
 						"subject": "self",
-						"_comments": "TODO only if no ally is tucked here",
 						"is_cost": true
 					},
 					{

@@ -22,8 +22,7 @@
 					"subject": "index",
 					"subject_index": "top",
 					"subject_count": 1,
-					"src_container": "deck_gift_my_hero",
-					"_comments": "TODO gift deck container name"
+					"src_container": "deck_gift_my_hero"
 				},
 				{
 					"name": "ready_card",
@@ -470,8 +469,7 @@
 								"trait_gift"
 							],
 							"multiplier": -1
-						},
-						"_comments": "TODO Appeal to Athena: count as 0"
+						}
 					},
 					"trigger": "self"
 				}
@@ -521,8 +519,7 @@
 										"filter_same_controller",
 										"trait_gift"
 									]
-								},
-								"_comments": "TODO Appeal to Athena: count as 0"
+								}
 							},
 							"nested_tasks": [
 								{
@@ -555,8 +552,7 @@
 										"filter_same_controller",
 										"trait_gift"
 									]
-								},
-								"_comments": "TODO Appeal to Athena: count as 0"
+								}
 							},
 							"nested_tasks": [
 								{
@@ -582,8 +578,7 @@
 										"filter_same_controller",
 										"trait_gift"
 									]
-								},
-								"_comments": "TODO Appeal to Athena: count as 0"
+								}
 							},
 							"nested_tasks": [
 								{
@@ -613,8 +608,7 @@
 								"trait_gift"
 							],
 							"multiplier": -1
-						},
-						"_comments": "TODO Appeal to Athena: count as 0"
+						}
 					},
 					"trigger": "self"
 				}
@@ -656,8 +650,7 @@
 								"filter_same_controller",
 								"trait_gift"
 							]
-						},
-						"_comments": "TODO Appeal to Athena: count as 0"
+						}
 					},
 					"resource_name": "wild"
 				}
@@ -700,8 +693,7 @@
 												"filter_same_controller",
 												"trait_gift"
 											]
-										},
-										"_comments": "TODO Appeal to Athena: count as 0"
+										}
 									},
 									"trigger": "Hercules"
 								}
@@ -746,8 +738,7 @@
 								"filter_same_controller",
 								"trait_gift"
 							]
-						},
-						"_comments": "TODO Appeal to Athena: count as 0"
+						}
 					}
 				},
 				{
@@ -1230,6 +1221,23 @@
 						]
 					},
 					{
+						"name": "add_script",
+						"subject": "previous",
+						"end_condition": "phase_ended",
+						"script": {
+							"alterants": {
+								"all": [
+									{
+										"filter_task": "get_property",
+										"filter_property_name": "cost",
+										"alteration": -2,
+										"trigger": "self"
+									}
+								]
+							}
+						}
+					},
+					{
 						"name": "shuffle_container",
 						"dest_container": "deck_my_hero"
 					}
@@ -1240,8 +1248,7 @@
 					}
 				]
 			}
-		},
-		"TODO": "reduce the cost of each of those cards by 2 until the end of the phase"
+		}
 	},
 	"Helicarrier": {
 		"manual": {
@@ -1377,7 +1384,17 @@
 				]
 			}
 		},
-		"TODO": "When counting Gift cards you control, you are considered to control none"
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "trait_gift",
+					"alteration": -1,
+					"filter_same_controller": true
+				}
+			]
+		},
+		"_comments": "\"you are considered to control no Gift card\": your cards lose the Gift trait while it is in play (every Gift count of the Hercules cards counts trait_gift)"
 	},
 	"Ares": {
 		"enemy_scheme_happened": {
@@ -1462,14 +1479,13 @@
 		"reveal": {
 			"all": [
 				{
-					"name": "enemy_attacks_you",
+					"name": "enemy_attacks_engaged_hero",
 					"is_cost": true,
 					"subject": "boardseek",
 					"subject_count": "all",
 					"filter_state_seek": [
 						"minion"
-					],
-					"_comments": "TODO each minion attacks the player it is engaged with"
+					]
 				},
 				{
 					"name": "discard",

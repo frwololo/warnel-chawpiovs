@@ -237,23 +237,30 @@
 					"amount": 2,
 					"subject": "self"
 				}
-			],
-			"_comments": "TODO any player may trigger"
+			]
 		},
 		"card_defeated": {
 			"trigger": "self",
 			"all": [
 				{
 					"name": "tuck_card_under_me",
-					"host": "Cindy Moon",
+					"host": "my_identity",
 					"subject": "index",
 					"subject_index": "top",
-					"subject_count": 1,
+					"subject_count": 2,
 					"src_container": "deck_villain",
-					"_comments": "TODO look at top 2 and choose 1"
+					"needs_selection": true,
+					"display_title": "choose a card to tuck under your identity",
+					"selection_count": 1,
+					"selection_type": "equal"
 				}
 			]
-		}
+		},
+		"_authority_override": {
+			"func_name": "get_team_size>=1",
+			"func_params": {}
+		},
+		"_comments": "any player may trigger (_authority_override). When Defeated: the side scheme is the Cindy Moon player's, so my_identity is hers"
 	},
 	"Albert Moon": {
 		"manual": {
@@ -631,10 +638,54 @@
 						}
 					},
 					"subject": "my_identity"
+				},
+				{
+					"name": "sequence",
+					"sequence_ability": "do_status"
 				}
 			]
 		},
-		"_comments": "TODO optional status card discard; any player may trigger"
+		"_authority_override": {
+			"func_name": "get_team_size>=1",
+			"func_params": {}
+		},
+		"do_status": {
+			"board": {
+				"Discard a stunned status card": [
+					{
+						"name": "mod_tokens",
+						"token_name": "stunned",
+						"modification": -1,
+						"subject": "my_identity",
+						"is_cost": true
+					}
+				],
+				"Discard a confused status card": [
+					{
+						"name": "mod_tokens",
+						"token_name": "confused",
+						"modification": -1,
+						"subject": "my_identity",
+						"is_cost": true
+					}
+				],
+				"Discard a tough status card": [
+					{
+						"name": "mod_tokens",
+						"token_name": "tough",
+						"modification": -1,
+						"subject": "my_identity",
+						"is_cost": true
+					}
+				],
+				"Keep them": [
+					{
+						"name": "nop"
+					}
+				]
+			}
+		},
+		"_comments": "any player may trigger (_authority_override): my_identity is the identity of the player using it"
 	},
 	"Energy Shield": {
 		"attach_upgrade_to_target": {
@@ -683,9 +734,23 @@
 					"subject": "self"
 				},
 				{
-					"name": "change_form",
-					"subject": "my_identity",
-					"_comments": "TODO only if in alter-ego"
+					"name": "conditional_script",
+					"options": [
+						{
+							"condition": {
+								"func_name": "is_alter_ego_form",
+								"func_params": {
+									"subject": "my_identity"
+								}
+							},
+							"nested_tasks": [
+								{
+									"name": "change_form",
+									"subject": "my_identity"
+								}
+							]
+						}
+					]
 				},
 				{
 					"name": "prevent",
@@ -767,7 +832,33 @@
 		}
 	},
 	"Madame Web - Julia Carpenter": {
-		"TODO": "look at the top X encounter cards, may discard 1 and reorder"
+		"self_moved_to_board": {
+			"is_optional_board": true,
+			"board": [
+				{
+					"name": "discard",
+					"subject": "index",
+					"subject_index": "top",
+					"src_container": "deck_villain",
+					"subject_count": {
+						"func_name": "count_cards",
+						"func_params": {
+							"subject": "boardseek",
+							"subject_count": "all",
+							"filter_state_seek": [
+								"trait_web-warrior",
+								"filter_same_controller"
+							]
+						}
+					},
+					"needs_selection": true,
+					"display_title": "you may discard 1 of these cards",
+					"selection_count": 1,
+					"selection_type": "max"
+				}
+			]
+		},
+		"_comments": "TODO put the rest back in any order (the cards looked at stay in their order)"
 	},
 	"Spider-Man - Peter Parker": {
 		"response": {
@@ -830,13 +921,12 @@
 					"name": "constraints",
 					"is_cost": true,
 					"tags": [
-						"hero_interrupt"
+						"alter_ego_interrupt"
 					],
 					"team_up": [
 						"Cindy Moon",
 						"Peter Parker"
-					],
-					"_comments": "TODO alter-ego interrupt tag"
+					]
 				},
 				{
 					"name": "prevent",
@@ -1140,8 +1230,7 @@
 							"token_name": "growth"
 						}
 					},
-					"subject": "my_identity",
-					"_comments": "TODO players as a group"
+					"all_players": true
 				},
 				{
 					"name": "conditional_script",

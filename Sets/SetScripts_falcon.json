@@ -13,10 +13,14 @@
 					"subject_index": "top",
 					"subject_count": 1,
 					"src_container": "deck_villain"
+				},
+				{
+					"name": "send_signal",
+					"signal_name": "eagle_eyed"
 				}
 			]
 		},
-		"TODO": "During the player phase, play with the top card of the encounter deck faceup"
+		"_comments": "TODO During the player phase, play with the top card of the encounter deck faceup. Eagle-Eyed sends the signal eagle_eyed (Talon Line)"
 	},
 	"Sam Wilson": {
 		"once_per_round": {
@@ -338,10 +342,83 @@
 						}
 					},
 					"subject": "Sam Wilson"
+				},
+				{
+					"name": "mod_tokens",
+					"token_name": "__cost",
+					"subject": "self",
+					"modification": 1,
+					"set_to_mod": true
+				},
+				{
+					"name": "add_script",
+					"subject": "self",
+					"end_condition": "card_played",
+					"event_filters": {
+						"filter_state_event_source": [
+							{
+								"filter_properties": {
+									"type_code": "ally"
+								},
+								"filter_same_controller": true
+							},
+							{
+								"filter_properties": {
+									"type_code": "support"
+								},
+								"filter_same_controller": true
+							}
+						]
+					},
+					"script": {
+						"alterants": {
+							"board": [
+								{
+									"filter_task": "get_property",
+									"filter_property_name": "cost",
+									"alteration": {
+										"if": {
+											"func_name": "count_tokens",
+											"func_params": {
+												"subject": "self",
+												"token_name": "__cost"
+											}
+										},
+										"then": -2,
+										"else": 0
+									},
+									"filter_state_trigger": [
+										{
+											"filter_properties": {
+												"type_code": "ally"
+											},
+											"filter_same_controller": true
+										},
+										{
+											"filter_properties": {
+												"type_code": "support"
+											},
+											"filter_same_controller": true
+										}
+									]
+								}
+							]
+						}
+					}
 				}
 			]
 		},
-		"TODO": "reduce the cost of the next ally or support played this phase by 2"
+		"phase_ended": {
+			"board": [
+				{
+					"name": "mod_tokens",
+					"token_name": "__cost",
+					"subject": "self",
+					"modification": 0,
+					"set_to_mod": true
+				}
+			]
+		}
 	},
 	"Aerial Evacuation": {
 		"interrupt": {
@@ -349,7 +426,13 @@
 			"event_filters": {
 				"amount": ">0",
 				"filter_state_event_target": [
-					"group_friendly"
+					{
+						"filter_group": "group_allies"
+					},
+					{
+						"filter_group": "group_identities",
+						"filter_same_controller": false
+					}
 				]
 			},
 			"is_optional_board": true,
@@ -373,9 +456,27 @@
 				{
 					"name": "change_form",
 					"subject": "my_identity"
+				},
+				{
+					"name": "conditional_script",
+					"options": [
+						{
+							"condition": {
+								"func_name": "is_hero_form",
+								"func_params": {
+									"subject": "trigger_details_target"
+								}
+							},
+							"nested_tasks": [
+								{
+									"name": "change_form",
+									"subject": "trigger_details_target"
+								}
+							]
+						}
+					]
 				}
-			],
-			"_comments": "TODO exclude own hero; if that character is a hero, they also change to alter-ego form"
+			]
 		}
 	},
 	"Aerial Recon": {
@@ -550,7 +651,67 @@
 				}
 			]
 		},
-		"_comments": "TODO basic defense"
+		"interrupt_defender_chosen": {
+			"event_filters": {
+				"tags": [
+					"basic_defense"
+				]
+			},
+			"is_optional_board": true,
+			"board": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"hero_interrupt"
+					]
+				},
+				{
+					"name": "exhaust_card",
+					"subject": "self",
+					"is_cost": true
+				},
+				{
+					"name": "discard",
+					"subject": "index",
+					"subject_index": "top",
+					"subject_count": 1,
+					"src_container": "deck_villain"
+				},
+				{
+					"name": "save_variable",
+					"var_name": "my_icons",
+					"var_type": "int",
+					"value": {
+						"func_name": "count_boost_icons",
+						"func_params": {
+							"subject": "previous",
+							"count_star_icons": true
+						}
+					}
+				},
+				{
+					"name": "add_script",
+					"end_condition": "defense_happened",
+					"subject": "self",
+					"script": {
+						"alterants": {
+							"all": [
+								{
+									"filter_task": "get_property",
+									"filter_property_name": "defense",
+									"alteration": "my_icons",
+									"trigger": "Falcon"
+								}
+							]
+						}
+					}
+				}
+			],
+			"filter_state_trigger": [
+				"Falcon"
+			]
+		}
 	},
 	"Draw Their Fire": {
 		"step_started": {
@@ -592,7 +753,64 @@
 		}
 	},
 	"Talon Line": {
-		"TODO": "After Eagle-Eyed: discard → per icon, ready a character you control or stun an enemy"
+		"response_eagle_eyed": {
+			"filter_state_trigger": [
+				"group_identities_my_hero"
+			],
+			"is_optional_board": true,
+			"board": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"hero_response"
+					]
+				},
+				{
+					"name": "sequence",
+					"sequence_ability": "do_talon",
+					"count": {
+						"func_name": "count_boost_icons",
+						"func_params": {
+							"subject": "index",
+							"subject_index": "top",
+							"subject_count": 1,
+							"src_container": "discard_villain",
+							"count_star_icons": true
+						}
+					}
+				},
+				{
+					"name": "discard",
+					"subject": "self"
+				}
+			]
+		},
+		"do_talon": {
+			"board": {
+				"Ready a character you control": [
+					{
+						"name": "ready_card",
+						"subject": "boardseek_and_choose",
+						"filter_state_seek": [
+							{
+								"filter_group": "group_friendly_my_hero",
+								"filter_is_exhausted": true
+							}
+						]
+					}
+				],
+				"Stun an enemy": [
+					{
+						"name": "mod_tokens",
+						"token_name": "stunned",
+						"modification": 1,
+						"subject": "an_enemy"
+					}
+				]
+			}
+		},
+		"_comments": "the discarded card is the top of the encounter discard pile (Eagle-Eyed just discarded it). Talon Line is discarded after counting its icons"
 	},
 	"Vibranium Microweave": {
 		"alterants": {
@@ -902,7 +1120,79 @@
 		"TODO": "for each different trait on friendly characters, remove 1 threat or deal 1 damage"
 	},
 	"Flight Squadron": {
-		"TODO": "If each of your allies has Aerial: +1 ally limit and response to ready an ally"
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "ally_limit",
+					"filter_same_controller": true,
+					"filter_state_trigger": [
+						"group_identities"
+					],
+					"alteration": {
+						"if": {
+							"func_name": "count_cards==0",
+							"func_params": {
+								"subject": "boardseek",
+								"subject_count": "all",
+								"filter_state_seek": [
+									{
+										"filter_properties": {
+											"type_code": "ally",
+											"trait_aerial": 0
+										},
+										"filter_same_controller": true
+									}
+								]
+							}
+						},
+						"then": 1,
+						"else": 0
+					}
+				}
+			]
+		},
+		"response_card_played": {
+			"filter_state_trigger": [
+				"trait_aerial",
+				"filter_same_controller"
+			],
+			"condition_board": {
+				"func_name": "count_cards==0",
+				"func_params": {
+					"subject": "boardseek",
+					"subject_count": "all",
+					"filter_state_seek": [
+						{
+							"filter_properties": {
+								"type_code": "ally",
+								"trait_aerial": 0
+							},
+							"filter_same_controller": true
+						}
+					]
+				}
+			},
+			"is_optional_board": true,
+			"board": [
+				{
+					"name": "exhaust_card",
+					"subject": "self",
+					"is_cost": true
+				},
+				{
+					"name": "ready_card",
+					"subject": "boardseek_and_choose",
+					"filter_state_seek": [
+						{
+							"filter_group": "group_allies_my_hero",
+							"filter_is_exhausted": true
+						}
+					]
+				}
+			]
+		},
+		"_comments": "\"each of your allies has the Aerial trait\": no ally without it (true with no ally)"
 	},
 	"Resource Reserve": {
 		"manual": {
@@ -967,16 +1257,39 @@
 					"is_cost": true
 				},
 				{
-					"name": "move_card_to_container",
-					"subject": "find",
-					"dest_container": "hand",
-					"filter_state_tutor": [
-						"Captain America's Shield"
+					"name": "if",
+					"func_name": "card_is_in_play",
+					"func_params": {
+						"card_name": "Captain America's Shield"
+					},
+					"then": [
+						{
+							"name": "move_card_to_container",
+							"subject": "find",
+							"dest_container": "hand",
+							"filter_state_tutor": [
+								"Captain America's Shield"
+							]
+						},
+						{
+							"name": "deal_damage",
+							"amount": 4,
+							"subject": "an_enemy"
+						}
+					],
+					"else": [
+						{
+							"name": "move_card_to_container",
+							"subject": "find",
+							"dest_container": "hand",
+							"filter_state_tutor": [
+								"Captain America's Shield"
+							]
+						}
 					]
 				}
 			]
-		},
-		"TODO": "If the Shield leaves play this way, deal 4 damage to an enemy"
+		}
 	},
 	"Wingman": {
 		"attach_upgrade_to_target": {
@@ -1190,8 +1503,7 @@
 					"subject_index": "top",
 					"needs_selection": true,
 					"selection_count": 1,
-					"selection_type": "equal",
-					"_comments": "TODO look at top 2, discard 1"
+					"selection_type": "equal"
 				},
 				{
 					"name": "save_variable",

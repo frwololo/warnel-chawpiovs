@@ -67,8 +67,9 @@
 				}
 			]
 		},
-		"response_reveal_encounter": {
+		"encounter_complete": {
 			"filter_state_trigger": [
+				"filter_same_controller",
 				"treachery"
 			],
 			"is_optional_board": true,
@@ -79,7 +80,7 @@
 					"subject": "trigger"
 				}
 			],
-			"_comments": "TODO 'resolve a treachery card': should be after it reaches the encounter discard pile"
+			"_comments": "after you resolve a treachery (encounter_complete: it is then in the encounter discard pile)"
 		}
 	},
 	"Cindy Moon": {

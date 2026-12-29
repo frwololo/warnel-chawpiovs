@@ -66,18 +66,39 @@
 			},
 			"board": [
 				{
+					"name": "save_variable",
+					"var_name": "my_ionic_event",
+					"var_type": "subject",
+					"value": "trigger",
+					"force_run_at_prime": true
+				},
+				{
+					"name": "sequence",
+					"sequence_ability": "do_tuck",
+					"delay_until_no_activity": true
+				}
+			]
+		},
+		"do_tuck": {
+			"board": [
+				{
 					"name": "tuck_card_under_me",
 					"host": "self",
-					"subject": "trigger",
-					"_comments": "TODO tuck from the discard pile after it resolves"
+					"subject": "my_ionic_event",
+					"is_cost": true
 				},
 				{
 					"name": "heal",
 					"amount": 1,
 					"subject": "my_identity"
+				},
+				{
+					"name": "forget_variable",
+					"var_name": "my_ionic_event"
 				}
 			]
-		}
+		},
+		"_comments": "the event is tucked once it has resolved (sequence delayed until the stack is idle)"
 	},
 	"Active Altruism": {
 		"manual": {

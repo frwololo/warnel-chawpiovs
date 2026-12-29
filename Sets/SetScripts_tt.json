@@ -2237,7 +2237,43 @@
 				}
 			]
 		},
-		"TODO": "after resolving a treachery boost card: deal it facedown to yourself or spend 1 resource"
+		"response_card_discarded": {
+			"display_section": "forced response",
+			"filter_state_trigger": [
+				"treachery"
+			],
+			"event_filters": {
+				"tags": [
+					"boost"
+				]
+			},
+			"condition_board": {
+				"func_name": "current_activation_status",
+				"func_params": {}
+			},
+			"board": {
+				"_rules": {
+					"forced": true
+				},
+				"Deal it to yourself facedown": [
+					{
+						"name": "deal_encounter",
+						"subject": "trigger",
+						"target_identity": "current_activation_target"
+					}
+				],
+				"Spend 1 resource": [
+					{
+						"name": "pay_cost",
+						"cost": {
+							"unc": 1
+						},
+						"is_cost": true
+					}
+				]
+			},
+			"_comments": "after a boost card is resolved (card_discarded with the boost tag) during Loki the Rascal's activation"
+		}
 	},
 	"Fading Figment - A2": {
 		"TODO": "Shatter the illusion; choose a group and place synergy counters on their Unified Front environment (multiple game areas)"
@@ -2262,12 +2298,11 @@
 				}
 			]
 		},
-		"response_card_moved_to_pile": {
+		"encounter_complete": {
 			"display_section": "forced response",
 			"filter_state_trigger": [
 				"treachery"
 			],
-			"filter_destination": "discard_villain",
 			"board": [
 				{
 					"name": "add_threat",
@@ -2283,9 +2318,9 @@
 						"side_scheme"
 					]
 				}
-			],
-			"_comments": "TODO 'after you resolve a treachery'"
-		}
+			]
+		},
+		"_comments": "after you resolve a treachery: encounter_complete"
 	},
 	"Fading Figment - B2": {
 		"TODO": "Shatter the illusion; choose a group and place synergy counters on their Mounting Resistance environment (multiple game areas)"
@@ -2310,12 +2345,11 @@
 				}
 			]
 		},
-		"response_card_moved_to_pile": {
+		"encounter_complete": {
 			"display_section": "forced response",
 			"filter_state_trigger": [
 				"treachery"
 			],
-			"filter_destination": "discard_villain",
 			"board": [
 				{
 					"name": "deal_damage",
@@ -2331,9 +2365,9 @@
 						"group_allies_my_hero"
 					]
 				}
-			],
-			"_comments": "TODO 'after you resolve a treachery'"
-		}
+			]
+		},
+		"_comments": "after you resolve a treachery: encounter_complete"
 	},
 	"Fading Figment - C2": {
 		"TODO": "Shatter the illusion; choose a group and place synergy counters on their Domineering Force environment (multiple game areas)"
@@ -2739,7 +2773,36 @@
 				}
 			]
 		},
-		"TODO": "Treacheries cannot be canceled; Hero Response after you resolve a treachery: spend 2 same-type resources → discard"
+		"encounter_complete": {
+			"display_section": "hero response",
+			"filter_state_trigger": [
+				"filter_same_controller",
+				"treachery"
+			],
+			"is_optional_board": true,
+			"board": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"hero_response"
+					]
+				},
+				{
+					"name": "pay_cost",
+					"cost": {
+						"unc": 2,
+						"type_constraint": "same"
+					},
+					"is_cost": true
+				},
+				{
+					"name": "discard",
+					"subject": "self"
+				}
+			]
+		},
+		"_comments": "Treacheries cannot be canceled: not supported"
 	},
 	"Draugr Buddy": {
 		"card_defeated": {

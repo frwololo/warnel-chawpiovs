@@ -3654,6 +3654,10 @@ func discard(script = null):
 	var source = parent.get_name().to_lower() if parent else ""
 	var hero_id = WCScriptingEngine.get_hero_id_from_script(script) if script else get_controller_hero_id()
 	var tags = script.get_property(SP.KEY_TAGS, []) if script else []
+	#a boost card discarded once resolved (Loki the Rascal: "after you resolve
+	#a boost card"): "event_filters": {"tags": ["boost"]}
+	if is_boost():
+		tags = WCScriptingEngine.add_tags_to_tags(tags if tags else [], ["boost"])
 
 	#move to correct pile
 	self.move_to(cfc.NMAP[get_discard_pile_name()])
@@ -3663,7 +3667,8 @@ func discard(script = null):
 	set_is_inactive_attachment(false)
 
 	#card_discarded (Mojo in the Middle: "after a player discards an
-	#obligation": "event_filters": {"source": "board"})
+	#obligation": "event_filters": {"source": "board"}). tags: the discard
+	#task's, plus "boost" for a boost card
 	scripting_bus.emit_signal_on_stack("card_discarded", self, {
 		"source": source,
 		"trigger_identity_id": hero_id,

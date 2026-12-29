@@ -2760,6 +2760,16 @@ func enemy_attacks_you(script: ScriptTask) -> int:
 		return retcode	
 
 	var target_id = get_hero_id_from_script(script)
+	#"target_identity": the player attacked, when it's not the script's
+	#(Ulik: "Ulik attacks that player", the player who damaged Enchantress:
+	#"target_identity": "event_source_hero")
+	var target_identity = script.get_property("target_identity", "")
+	if target_identity:
+		var identities = script._local_find_subjects(0, CFInt.RunType.NORMAL, {"subject": target_identity})
+		if identities and is_instance_valid(identities[0]):
+			var identity_id = identities[0].get_controller_hero_id()
+			if identity_id > 0:
+				target_id = identity_id
 
 	for card in script.subjects:
 		retcode = gameData.add_enemy_activation(card, "attack", script, target_id)

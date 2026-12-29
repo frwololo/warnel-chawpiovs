@@ -1800,7 +1800,9 @@
 			]
 		},
 		"interrupt_enemy_attack": {
-			"filter_state_trigger": ["group_enemies"],
+			"filter_state_trigger": [
+				"group_enemies"
+			],
 			"event_filters": {
 				"target": "host"
 			},
@@ -1821,9 +1823,33 @@
 							]
 						}
 					}
+				},
+				{
+					"name": "add_script",
+					"subject": "self",
+					"end_condition": "enemy_activation_finished",
+					"script": {
+						"card_defeated": {
+							"filter_state_trigger": [
+								{
+									"filter_group": "group_characters"
+								},
+								{
+									"filter_group": "group_identities"
+								}
+							],
+							"all": [
+								{
+									"name": "add_threat",
+									"amount": 1,
+									"subject": "main_scheme"
+								}
+							]
+						}
+					}
 				}
 			],
-			"_comments": "when an enemy attacks you, it gets +1 ATK for that attack"
+			"_comments": "when an enemy attacks you, it gets +1 ATK for that attack; if that attack defeats a character, 1 threat on the main scheme (as Raise the Stakes)"
 		},
 		"spend_to_discard_villain": {
 			"__ability__": "alter_ego_action",
@@ -1832,8 +1858,7 @@
 				"mental": 1,
 				"physical": 1
 			}
-		},
-		"TODO": "If that attack defeats a character, place 1 threat on the main scheme. Linked: only shuffled into the encounter deck if the chosen villain is one of the listed ones (see notes)"
+		}
 	},
 	"Krahllak's Blessing": {
 		"card_moved_to_board": {
@@ -1849,7 +1874,9 @@
 			"event_filters": {
 				"target": "host",
 				"amount": ">0",
-				"filter_state_actual_source": ["group_characters"]
+				"filter_state_actual_source": [
+					"group_characters"
+				]
 			},
 			"board": [
 				{
@@ -1869,8 +1896,7 @@
 					"subject": "self"
 				}
 			]
-		},
-		"TODO": "Linked: only shuffled into the encounter deck if the chosen villain is one of the listed ones (see notes)"
+		}
 	},
 	"Archpriestess": {
 		"reveal": {
@@ -1901,8 +1927,7 @@
 					"is_else": true
 				}
 			]
-		},
-		"TODO": "Linked: only shuffled into the encounter deck if the chosen villain is one of the listed ones (see notes)"
+		}
 	},
 	"Gorgon": {
 		"attack_happened": {
@@ -1919,15 +1944,14 @@
 				}
 			],
 			"_comments": "after a character attacks and damages Gorgon, stun that character"
-		},
-		"TODO": "Linked: only shuffled into the encounter deck if the chosen villain is one of the listed ones (see notes)"
+		}
 	},
 	"Lady Bullseye": {
 		"attacks_gain": {
 			"__trigger__": "self",
 			"__tags__": "ranged"
 		},
-		"TODO": "she attacks the ally with the highest printed cost you control, if able. Linked: only shuffled into the encounter deck if the chosen villain is one of the listed ones (see notes)"
+		"TODO": "she attacks the ally with the highest printed cost you control, if able"
 	},
 	"White Tiger": {
 		"reveal": {
@@ -1938,8 +1962,7 @@
 					"subject": "my_identity"
 				}
 			]
-		},
-		"TODO": "Linked: only shuffled into the encounter deck if the chosen villain is one of the listed ones (see notes)"
+		}
 	},
 	"Rite of Offering": {
 		"card_defeated": {
@@ -1950,7 +1973,9 @@
 					"dest_container": "removed_from_game",
 					"is_cost": true,
 					"subject": "boardseek_and_choose",
-					"filter_state_seek": ["group_allies_event_source_hero"]
+					"filter_state_seek": [
+						"group_allies_event_source_hero"
+					]
 				},
 				{
 					"name": "deal_damage",
@@ -1959,8 +1984,7 @@
 					"is_else": true
 				}
 			]
-		},
-		"TODO": "Linked: only shuffled into the encounter deck if the chosen villain is one of the listed ones (see notes)"
+		}
 	},
 	"Shadowy Plot": {
 		"card_defeated": {
@@ -1985,8 +2009,7 @@
 					"src_container": "deck_villain"
 				}
 			]
-		},
-		"TODO": "Linked: only shuffled into the encounter deck if the chosen villain is one of the listed ones (see notes)"
+		}
 	},
 	"Darkness Within": {
 		"reveal": {
@@ -2030,12 +2053,56 @@
 					]
 				}
 			]
-		},
-		"TODO": "Linked: only shuffled into the encounter deck if the chosen villain is one of the listed ones (see notes)"
+		}
 	},
 	"Embraced by Darkness": {
 		"reveal": {
 			"all": [
+				{
+					"name": "save_variable",
+					"var_name": "my_threat_limit",
+					"var_type": "int",
+					"value": {
+						"func_name": "count_tokens",
+						"func_params": {
+							"subject": "main_scheme",
+							"token_name": "threat",
+							"plus": 2
+						}
+					}
+				},
+				{
+					"name": "add_script",
+					"subject": "self",
+					"end_condition": "enemy_activation_finished",
+					"script": {
+						"enemy_activation_finished": {
+							"all": [
+								{
+									"name": "if",
+									"func_name": "count_tokens<=my_threat_limit",
+									"func_params": {
+										"subject": "main_scheme",
+										"token_name": "threat"
+									},
+									"then": [
+										{
+											"name": "discard",
+											"subject": "index",
+											"subject_index": "top",
+											"subject_count": 3,
+											"src_container": "deck_villain"
+										}
+									]
+								},
+								{
+									"name": "forget_variable",
+									"var_name": "my_threat_limit"
+								}
+							]
+						}
+					}
+				},
 				{
 					"name": "enemy_schemes",
 					"subject": "villain"
@@ -2060,7 +2127,7 @@
 				}
 			]
 		},
-		"TODO": "If 2 or less threat was placed on the main scheme this way, discard the top 3 cards of the encounter deck. Linked: only shuffled into the encounter deck if the chosen villain is one of the listed ones (see notes)"
+		"_comments": "the threat placed by this scheme is compared once the activation is finished (as Raise the Stakes)"
 	},
 	"Black Mountain": {
 		"alterants": {
@@ -2173,12 +2240,38 @@
 								}
 							]
 						}
-					],
-					"_comments": "TODO 'an ally is defending': this checks that the attack is defended, see the current_activation_status fix"
+					]
 				}
 			]
 		},
-		"TODO": "boost: this card gains [boost][boost]"
+		"boost_alterants": {
+			"all": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "boost",
+					"trigger": "self",
+					"alteration": {
+						"if": {
+							"func_name": "current_activation_status",
+							"func_params": {
+								"undefended": false
+							}
+						},
+						"then": {
+							"if": {
+								"func_name": "!is_defending",
+								"func_params": {
+									"subject": "current_hero_target"
+								}
+							},
+							"then": 2,
+							"else": 0
+						},
+						"else": 0
+					}
+				}
+			]
+		}
 	},
 	"Bo Staff Ninja": {
 		"card_defeated": {
@@ -3094,7 +3187,25 @@
 				}
 			]
 		},
-		"TODO": "boost: this card gains [boost][boost]"
+		"boost_alterants": {
+			"all": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "boost",
+					"trigger": "self",
+					"alteration": {
+						"if": {
+							"func_name": "current_activation_status",
+							"func_params": {
+								"type": "attack"
+							}
+						},
+						"then": 2,
+						"else": 0
+					}
+				}
+			]
+		}
 	},
 	"Sudden Shift": {
 		"reveal": {
@@ -3819,7 +3930,27 @@
 				]
 			}
 		},
-		"TODO": "Forced Interrupt: when this stage would be completed, instead remove all threat from here and each player resolves do_choose. Forced Response: after Krahllak is defeated, advance to stage 2A"
+		"TODO": "Forced Response: after Krahllak is defeated, advance to stage 2A (needs a task to advance the main scheme)",
+		"interrupt_stage_completed": {
+			"trigger": "self",
+			"board": [
+				{
+					"name": "prevent",
+					"subject": "interrupted_event"
+				},
+				{
+					"name": "mod_tokens",
+					"modification": 0,
+					"set_to_mod": true,
+					"token_name": "threat",
+					"subject": "self"
+				},
+				{
+					"name": "sequence",
+					"sequence_ability": "do_choose"
+				}
+			]
+		}
 	},
 	"Beast Be Praised - 2A": {
 		"reveal": {
@@ -4781,12 +4912,31 @@
 				],
 				"This card gains [boost][boost][boost]": [
 					{
-						"name": "nop",
-						"_comments": "TODO boost icons"
+						"name": "mod_tokens",
+						"token_name": "__boost_bonus",
+						"modification": 3,
+						"subject": "self"
 					}
 				]
 			}
-		}
+		},
+		"boost_alterants": {
+			"all": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "boost",
+					"trigger": "self",
+					"alteration": {
+						"func_name": "count_tokens",
+						"func_params": {
+							"subject": "self",
+							"token_name": "__boost_bonus"
+						}
+					}
+				}
+			]
+		},
+		"_comments": "the boost icons it gains: __boost_bonus tokens (as Badoon Warlord's boost_alterants)"
 	},
 	"Binding Ritual": {
 		"reveal": {

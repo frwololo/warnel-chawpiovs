@@ -25,6 +25,7 @@ const PROPERTIES_NUMBERS := [
 	"cannot_activate",
 	"cannot_attack",
 	"cannot_attack_minion",
+	"cannot_attack_villain",
 	"cannot_defend",
 	"cannot_play",
 	"cannot_recover",

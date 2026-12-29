@@ -2465,6 +2465,10 @@ func deal_one_encounter_to(hero_id, immediate = false, encounter = null):
 		encounter = villain_deck.get_top_card()
 	if encounter:
 		var destination  =  get_facedown_encounters_pile(hero_id) 
+		#where it was dealt from (the Show environments only surge when
+		#revealed from the encounter deck: func revealed_from)
+		var from_container = encounter.get_parent()
+		encounter.revealed_from_container = from_container.name.to_lower() if from_container else ""
 		
 		if (immediate):
 			immediate_encounters.append({

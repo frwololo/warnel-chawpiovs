@@ -3648,6 +3648,19 @@ func get_discard_pile_name() -> String:
 			return "discard" + str(controller_id)
 	return "discard_villain"
 
+#the container this encounter card was dealt from before being revealed
+#(GameData.deal_one_encounter_to)
+var revealed_from_container := ""
+
+#true if this encounter card was dealt from one of params "container" (a
+#name or a list of names): {"func_name": "revealed_from",
+#"func_params": {"container": "deck_villain"}}
+func revealed_from(params:Dictionary, _script:ScriptTask = null) -> bool:
+	var containers = params.get("container", [])
+	if typeof(containers) == TYPE_STRING:
+		containers = [containers]
+	return revealed_from_container in containers
+
 #script: the discard task discarding this card, if any (who discards it)
 func discard(script = null):	
 	var parent = get_parent()

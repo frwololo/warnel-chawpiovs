@@ -1905,10 +1905,22 @@
 						"environment",
 						"trait_setting"
 					]
+				},
+				{
+					"name": "if",
+					"func_name": "revealed_from",
+					"func_params": {
+						"container": "deck_villain"
+					},
+					"then": [
+						{
+							"name": "surge"
+						}
+					],
+					"_comments": "gains surge only if revealed from the encounter deck"
 				}
 			]
 		},
-		"_comments": "TODO gains surge only if revealed from the encounter deck",
 		"alterants": {
 			"board": [
 				{
@@ -2198,10 +2210,22 @@
 						"environment",
 						"trait_setting"
 					]
+				},
+				{
+					"name": "if",
+					"func_name": "revealed_from",
+					"func_params": {
+						"container": "deck_villain"
+					},
+					"then": [
+						{
+							"name": "surge"
+						}
+					],
+					"_comments": "gains surge only if revealed from the encounter deck"
 				}
 			]
 		},
-		"_comments": "TODO gains surge only if revealed from the encounter deck",
 		"alterants": {
 			"board": [
 				{
@@ -2525,10 +2549,22 @@
 						"environment",
 						"trait_setting"
 					]
+				},
+				{
+					"name": "if",
+					"func_name": "revealed_from",
+					"func_params": {
+						"container": "deck_villain"
+					},
+					"then": [
+						{
+							"name": "surge"
+						}
+					],
+					"_comments": "gains surge only if revealed from the encounter deck"
 				}
 			]
 		},
-		"_comments": "TODO gains surge only if revealed from the encounter deck",
 		"alterants": {
 			"board": [
 				{
@@ -2859,10 +2895,22 @@
 						"environment",
 						"trait_setting"
 					]
+				},
+				{
+					"name": "if",
+					"func_name": "revealed_from",
+					"func_params": {
+						"container": "deck_villain"
+					},
+					"then": [
+						{
+							"name": "surge"
+						}
+					],
+					"_comments": "gains surge only if revealed from the encounter deck"
 				}
 			]
 		},
-		"_comments": "TODO gains surge only if revealed from the encounter deck",
 		"alterants": {
 			"board": [
 				{
@@ -3080,10 +3128,22 @@
 						"environment",
 						"trait_setting"
 					]
+				},
+				{
+					"name": "if",
+					"func_name": "revealed_from",
+					"func_params": {
+						"container": "deck_villain"
+					},
+					"then": [
+						{
+							"name": "surge"
+						}
+					],
+					"_comments": "gains surge only if revealed from the encounter deck"
 				}
 			]
 		},
-		"_comments": "TODO gains surge only if revealed from the encounter deck",
 		"alterants": {
 			"board": [
 				{
@@ -3455,6 +3515,19 @@
 						"environment",
 						"trait_setting"
 					]
+				},
+				{
+					"name": "if",
+					"func_name": "revealed_from",
+					"func_params": {
+						"container": "deck_villain"
+					},
+					"then": [
+						{
+							"name": "surge"
+						}
+					],
+					"_comments": "gains surge only if revealed from the encounter deck"
 				}
 			]
 		},

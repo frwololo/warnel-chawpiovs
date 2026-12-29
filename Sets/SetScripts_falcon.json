@@ -341,111 +341,99 @@
 					"force_run_at_prime": true
 				},
 				{
-					"name": "view_card",
-					"needs_selection": true,
-					"selection_count": 1,
-					"selection_type": "equal",
-					"display_title": "the boost card it was given",
-					"subject": "attachments",
-					"attachments_host": "my_uuaa_enemy",
-					"subject_count": "all",
-					"filter_state_attachment": [
-						{
-							"filter_func": {
-								"func_name": "is_boost"
-							}
-						}
-					]
-				},
-				{
 					"name": "save_variable",
 					"var_name": "my_uuaa_boost",
 					"var_type": "subject",
-					"value": "previous"
+					"value": {
+						"subject": "attachments",
+						"attachments_host": "my_uuaa_enemy",
+						"subject_count": "all",
+						"filter_state_attachment": [
+							{
+								"filter_func": {
+									"func_name": "is_boost"
+								}
+							}
+						],
+						"force_valid_boost_target": true
+					},
+					"force_run_at_prime": true,
+					"force_valid_boost_target": true
 				},
 				{
-					"name": "view_card",
-					"subject": "index",
-					"subject_index": "top",
-					"subject_count": 1,
-					"src_container": "deck_villain"
+					"name": "save_variable",
+					"var_name": "my_uuaa_cards",
+					"var_type": "subject",
+					"value": "my_uuaa_boost",
+					"force_run_at_prime": true,
+					"force_valid_boost_target": true
 				},
 				{
-					"name": "sequence",
-					"sequence_ability": "do_swap"
-				}
-			],
-			"event_filters": {
-				"script_executed_trigger": "draw_boost_card"
-			}
-		},
-		"do_swap": {
-			"all": {
-				"_rules": {
-					"forced": true
-				},
-				"Swap the cards": [
-					{
-						"name": "nop",
+					"name": "save_variable",
+					"var_name": "my_uuaa_cards",
+					"var_type": "subject",
+					"value": {
 						"subject": "index",
 						"subject_index": "top",
 						"subject_count": 1,
 						"src_container": "deck_villain"
 					},
-					{
-						"name": "save_variable",
-						"var_name": "my_uuaa_top",
-						"var_type": "subject",
-						"value": "previous"
+					"mode": "add",
+					"force_run_at_prime": true,
+					"force_valid_boost_target": true
+				},
+				{
+					"name": "nop",
+					"subject": "my_uuaa_cards",
+					"subject_count": "all",
+					"needs_selection": true,
+					"selection_count": 1,
+					"selection_type": "equal",
+					"display_title": "Choose the attacking enemy's boost card (the other card goes on top of the encounter deck)",
+					"force_valid_boost_target": true
+				},
+				{
+					"name": "save_variable",
+					"var_name": "my_uuaa_choice",
+					"var_type": "subject",
+					"value": "previous",
+					"force_valid_boost_target": true,
+					"force_run_at_prime": true
+				},
+				{
+					"name": "if",
+					"func_name": "!card_is_in_play",
+					"func_params": {
+						"subject": "my_uuaa_choice"
 					},
-					{
-						"name": "give_as_boost_card",
-						"subject": "my_uuaa_top",
-						"host": "my_uuaa_enemy"
-					},
-					{
-						"name": "move_card_to_container",
-						"subject": "my_uuaa_boost",
-						"dest_container": "deck_villain",
-						"dest_index": "top"
-					},
-					{
-						"name": "draw_cards",
-						"subject": "my_hero",
-						"amount": {
-							"func_name": "count_boost_icons",
-							"func_params": {
-								"subject": "my_uuaa_top",
-								"count_star_icons": true
-							}
+					"then": [
+						{
+							"name": "give_as_boost_card",
+							"subject": "my_uuaa_choice",
+							"host": "my_uuaa_enemy",
+							"force_valid_boost_target": true
+						},
+						{
+							"name": "move_card_to_container",
+							"subject": "my_uuaa_boost",
+							"dest_container": "deck_villain",
+							"dest_index": "top",
+							"force_valid_boost_target": true
 						}
-					},
-					{
-						"name": "sequence",
-						"sequence_ability": "do_forget"
-					}
-				],
-				"Keep them": [
-					{
-						"name": "draw_cards",
-						"subject": "my_hero",
-						"amount": {
-							"func_name": "count_boost_icons",
-							"func_params": {
-								"subject": "my_uuaa_boost",
-								"count_star_icons": true
-							}
+					]
+				},
+				{
+					"name": "draw_cards",
+					"subject": "my_hero",
+					"amount": {
+						"func_name": "count_boost_icons",
+						"func_params": {
+							"subject": "my_uuaa_choice",
+							"count_star_icons": true,
+							"force_valid_boost_target": true
 						}
-					},
-					{
-						"name": "sequence",
-						"sequence_ability": "do_forget"
 					}
-				]
-			}
-		},
-		"do_forget": {
-			"all": [
+				},
 				{
 					"name": "forget_variable",
 					"var_name": "my_uuaa_enemy"
@@ -456,11 +444,18 @@
 				},
 				{
 					"name": "forget_variable",
-					"var_name": "my_uuaa_top"
+					"var_name": "my_uuaa_cards"
+				},
+				{
+					"name": "forget_variable",
+					"var_name": "my_uuaa_choice"
 				}
-			]
+			],
+			"event_filters": {
+				"script_executed_trigger": "draw_boost_card"
+			}
 		},
-		"_comments": "after an attacking enemy is given a boost card (script_executed by the draw_boost_card event). Draws 1 card per printed icon ([star] and [boost]) of the boost card it ends up with"
+		"_comments": "after an attacking enemy is given a boost card (script_executed by the draw_boost_card event): both cards are shown in the selection window (faceup), the one chosen is the enemy's boost card, the other goes on top of the encounter deck. Draws 1 card per printed icon ([star] and [boost]) of the chosen card"
 	},
 	"Falcon's Flock": {
 		"uses": {

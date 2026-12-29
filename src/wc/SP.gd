@@ -437,7 +437,7 @@ static func check_max_per_host(target_card, max_value, owner_card) -> bool:
 
 static func check_func_filter(card, owner_card, filter_details) -> bool:
 	var func_name = filter_details["func_name"]
-	var func_params = filter_details["func_params"]
+	var func_params = filter_details.get("func_params", {})
 			
 	var check = cfc.ov_utils.dummy_func_name_run(owner_card, card, func_name, func_params)
 	return check	

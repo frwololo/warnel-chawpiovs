@@ -1,5 +1,5 @@
 {
-	"_comments": "Up, Up, and Away (any hero can play it): Rhino is given Stampede (1 boost icon) as a boost card. Iron Man swaps it with the top encounter card, Explosion (2 boost icons): Rhino attacks with Explosion as his boost card (2+2 damage), Stampede goes back on top of the encounter deck, Iron Man draws 2 cards",
+	"_comments": "Up, Up, and Away: Rhino is given Hydra Regular (2 boost icons) as a boost card. Falcon swaps it with the top encounter card, Assault (no boost icon): Rhino attacks with Assault as his boost card (2 damage), Hydra Regular goes back on top of the encounter deck (then dealt to Falcon in the encounter step), Falcon draws 0 cards (icons of the current boost card)",
 	"init": {
 		"phase": "VILLAIN_ACTIVATES",
 		"heroes": [
@@ -38,12 +38,12 @@
 		{
 			"type": "other",
 			"value": "gain_control"
-		},	
+		},
 		{
 			"type": "select",
 			"value": "cancel",
 			"_comments": "no defender"
-		},	
+		},
 		{
 			"type": "play",
 			"value": "Up, Up, and Away"
@@ -52,12 +52,12 @@
 			"type": "pass",
 			"value": 1,
 			"_comments": "skip Falcon's ability"
-		},		
-		{
-			"type": "choose",
-			"value": "Swap the cards"
 		},
-
+		{
+			"type": "select",
+			"value": "Assault",
+			"_comments": "Assault becomes Rhino's boost card, Hydra Regular goes back on top of the encounter deck"
+		},
 		{
 			"type": "other",
 			"value": "wait_for_player_turn"
@@ -68,7 +68,7 @@
 		"heroes": [
 			{
 				"herodeckdata": {
-					"hero": "Falcon 53001a"
+					"hero": "Falcon #53001a"
 				}
 			}
 		],
@@ -77,8 +77,7 @@
 				"01094"
 			],
 			"deck_villain": [
-				"01104",
-				"01106"
+				"01104"
 			],
 			"discard_villain": [
 				"Assault #01187"
@@ -87,22 +86,20 @@
 				"01097b"
 			],
 			"deck1": [
-				"01085"
+				"01085",
+				"01086",
+				"01087"
 			],
 			"identity1": [
 				{
 					"card": "Falcon #53001a",
 					"tokens": {
-						"damage": 4
+						"damage": 2
 					}
 				}
 			],
 			"enemies1": [
 				"Hydra Regular"
-			],
-			"hand1": [
-				"01086",
-				"01087"
 			],
 			"discard1": [
 				"Up, Up, and Away"

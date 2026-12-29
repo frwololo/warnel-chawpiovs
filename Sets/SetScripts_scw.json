@@ -1122,7 +1122,10 @@
 					"filter_state_trigger": [
 						{
 							"filter_func": {
-								"func_name": "is_encounter"
+								"func_name": "is_encounter",
+								"func_params": {
+									"subject": "trigger"
+								}
 							}
 						}
 					],

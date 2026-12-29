@@ -896,10 +896,14 @@
 						"filter_state_attachment": [
 							{
 								"filter_func": {
-									"func_name": "is_boost"
+									"func_name": "is_boost",
+									"func_params": {
+										"subject": "trigger"
+									}
 								}
 							}
-						]
+						],
+						"force_valid_boost_target": true
 					}
 				],
 				"2 damage to the attacker": [
@@ -953,10 +957,14 @@
 						"filter_state_attachment": [
 							{
 								"filter_func": {
-									"func_name": "is_boost"
+									"func_name": "is_boost",
+									"func_params": {
+										"subject": "trigger"
+									}
 								}
 							}
-						]
+						],
+						"force_valid_boost_target": true
 					}
 				],
 				"Prevent 2 damage, 2 damage to the attacker": [
@@ -1011,10 +1019,14 @@
 						"filter_state_attachment": [
 							{
 								"filter_func": {
-									"func_name": "is_boost"
+									"func_name": "is_boost",
+									"func_params": {
+										"subject": "trigger"
+									}
 								}
 							}
-						]
+						],
+						"force_valid_boost_target": true
 					},
 					{
 						"name": "deal_damage",
@@ -1060,10 +1072,14 @@
 						"filter_state_attachment": [
 							{
 								"filter_func": {
-									"func_name": "is_boost"
+									"func_name": "is_boost",
+									"func_params": {
+										"subject": "trigger"
+									}
 								}
 							}
-						]
+						],
+						"force_valid_boost_target": true
 					},
 					{
 						"name": "deal_damage",

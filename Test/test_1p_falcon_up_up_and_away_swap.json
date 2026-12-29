@@ -36,10 +36,6 @@
 	},
 	"actions": [
 		{
-			"type": "other",
-			"value": "gain_control"
-		},
-		{
 			"type": "select",
 			"value": "cancel",
 			"_comments": "no defender"
@@ -49,15 +45,16 @@
 			"value": "Up, Up, and Away"
 		},
 		{
+			"type": "select",
+			"value": "Assault #01187",
+			"_comments": "Assault becomes Rhino's boost card, Hydra Regular goes back on top of the encounter deck"
+		},		
+		{
 			"type": "pass",
 			"value": 1,
 			"_comments": "skip Falcon's ability"
 		},
-		{
-			"type": "select",
-			"value": "Assault",
-			"_comments": "Assault becomes Rhino's boost card, Hydra Regular goes back on top of the encounter deck"
-		},
+
 		{
 			"type": "other",
 			"value": "wait_for_player_turn"

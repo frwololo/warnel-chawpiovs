@@ -19,6 +19,7 @@
 				"01094"
 			],
 			"deck_villain": [
+				"bomb scare",
 				"01182",
 				"59003"
 			],
@@ -38,7 +39,7 @@
 	},
 	"actions": [
 		{
-			"type": "choose",
+			"type": "select",
 			"value": "01156"
 		},
 		{

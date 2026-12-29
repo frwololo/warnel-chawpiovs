@@ -1898,7 +1898,7 @@ func get_property(property: String, default = null, force_alterant_check = false
 	#a boost card is not in play: its keywords (guard, patrol, toughness...)
 	#and its scheme icons (crisis, acceleration, amplify, hazard) do not
 	#apply.
-	if _is_boost and (property in CFConst.AUTO_KEYWORDS or property in CFConst.EXTRA_TEXT_BOX_KEYWORDS):
+	if _is_boost and (property in CFConst.AUTO_KEYWORDS or property in CFConst.EXTRA_TEXT_BOX_KEYWORDS or property in CFConst.MORE_KEYWORDS):
 		return default
 		
 	if CFConst.PERFORMANCE_HACKS:

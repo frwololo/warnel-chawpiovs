@@ -81,7 +81,7 @@ signal json_parse_error(msg)
 signal locale_changed(new_locale)
 
 func _ready():
-	TEXT_BOX_KEYWORDS = CFConst.AUTO_KEYWORDS.keys() + CFConst.EXTRA_TEXT_BOX_KEYWORDS
+	TEXT_BOX_KEYWORDS = CFConst.AUTO_KEYWORDS.keys() + CFConst.MORE_KEYWORDS.keys() + CFConst.EXTRA_TEXT_BOX_KEYWORDS
 	resize()
 	scale_grids()
 	
@@ -613,6 +613,10 @@ func setup_traits_as_alterants():
 		
 	for keyword in CFConst.AUTO_KEYWORDS:	
 		if CFConst.AUTO_KEYWORDS[keyword] in ["int", "bool"]:
+			CardConfig.PROPERTIES_NUMBERS.append(keyword)
+
+	for keyword in CFConst.MORE_KEYWORDS:	
+		if CFConst.MORE_KEYWORDS[keyword] in ["int", "bool"]:
 			CardConfig.PROPERTIES_NUMBERS.append(keyword)
 
 #we skip some cards from the marvelcdb database,

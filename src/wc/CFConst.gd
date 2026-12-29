@@ -974,7 +974,9 @@ const AUTO_KEYWORDS := {
 	"victory" : "int_no_alterant", #victory 0 is different from no Victory, so we don't want to init it at 0
 	"villainous" : "int",
 	"vulnerable": "int",
-		
+}
+
+const MORE_KEYWORDS := {		
 #additional keywords not officially in the game, for alterants
 	"all_purpose_property": "int",
 	"attack_indirect_damage": "int",

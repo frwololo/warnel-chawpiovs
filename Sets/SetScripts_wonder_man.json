@@ -857,7 +857,31 @@
 				}
 			]
 		},
-		"TODO": "declare as defender after a boost card is turned faceup during an undefended attack"
+		"interrupt_boost_card_revealed": {
+			"display_section": "response",
+			"condition_board": {
+				"func_name": "current_activation_status",
+				"func_params": {
+					"undefended": true
+				}
+			},
+			"is_optional_board": true,
+			"board": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"hero_response"
+					]
+				},
+				{
+					"name": "set_defender",
+					"subject": "self",
+					"is_cost": true
+				}
+			],
+			"_comments": "after the boost card is turned faceup (interrupt of its resolution), during an undefended attack: Swordsman defends, without exhausting"
+		}
 	},
 	"Jarvis": {
 		"response": {
@@ -988,6 +1012,14 @@
 						"is_cost": true,
 						"tags": [
 							"alter_ego_action"
+						],
+						"constraints": [
+							{
+								"func_name": "count_attachments>=3",
+								"func_params": {
+									"subject": "Ionic Physiology"
+								}
+							}
 						]
 					},
 					{
@@ -995,7 +1027,6 @@
 						"subject": "attachments",
 						"attachments_host": "Ionic Physiology",
 						"subject_count": 3,
-						"_comments": "TODO",
 						"is_cost": true
 					},
 					{
@@ -1015,14 +1046,31 @@
 			"board": [
 				{
 					"name": "deal_encounter",
-					"subject": "current_hero_target",
-					"_comments": "TODO deal to that ally's controller"
+					"subject": "trigger_controller"
 				}
 			]
 		}
 	},
 	"Brother vs. Brother": {
-		"TODO": "As an additional cost to attack Grim Reaper, discard 1 card from your hand"
+		"interrupt_attack_started": {
+			"display_section": "forced interrupt",
+			"event_filters": {
+				"target": "Grim Reaper"
+			},
+			"board": [
+				{
+					"name": "discard",
+					"subject": "tutor",
+					"src_container": "hand_event_source_hero",
+					"subject_count": "all",
+					"needs_selection": true,
+					"selection_count": 1,
+					"selection_type": "equal",
+					"display_title": "discard 1 card from your hand to attack Grim Reaper"
+				}
+			]
+		},
+		"_comments": "approximation: the card is discarded when the attack against Grim Reaper starts (it doesn't stop an attack with an empty hand)"
 	},
 	"Scythe Strike": {
 		"reveal": {
@@ -1121,7 +1169,46 @@
 		}
 	},
 	"Cameo": {
-		"TODO": "search your collection for an identity-specific ally (outside the game)"
+		"setup": {
+			"board": [
+				{
+					"name": "shuffle_card_into_container",
+					"subject": "tutor_and_choose",
+					"preload": "preload_collection",
+					"collection_filter": {
+						"type_code": "ally",
+						"faction_code": "hero"
+					},
+					"src_container": "removed_from_game",
+					"filter_state_tutor": [
+						{
+							"filter_properties": {
+								"type_code": "ally",
+								"faction_code": "hero"
+							}
+						}
+					],
+					"dest_container": "deck",
+					"display_title": "an identity-specific ally for an identity not in this game"
+				},
+				{
+					"name": "discard",
+					"subject": "tutor",
+					"src_container": "hand",
+					"subject_count": "all",
+					"needs_selection": true,
+					"selection_count": 2,
+					"selection_type": "equal",
+					"display_title": "discard 2 cards from your hand"
+				},
+				{
+					"name": "move_card_to_container",
+					"dest_container": "removed_from_game",
+					"subject": "self"
+				}
+			]
+		},
+		"_comments": "as Armed to the Teeth (preload_collection). Not filtered on identities not in this game; when the setup script runs vs. the opening hand is untested"
 	},
 	"Coordinated Effort": {
 		"attach_upgrade_to_target": {
@@ -1134,7 +1221,17 @@
 				}
 			]
 		},
-		"TODO": "any player may help pay costs on attached card"
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "alliance",
+					"alteration": 1,
+					"trigger": "host"
+				}
+			]
+		},
+		"_comments": "the attached card gains alliance: any player may help pay its costs"
 	},
 	"Disarming Defense": {
 		"interrupt": {
@@ -1186,10 +1283,20 @@
 										"filter_properties": {
 											"type_code": "attachment"
 										},
-										"filter_is_hosted_by": "trigger"
+										"filter_is_hosted_by": "trigger",
+										"filter_func": {
+											"func_name": "property_contains",
+											"func_params": {
+												"subject": "trigger",
+												"property": "real_text",
+												"value": [
+													"hero action",
+													"hero response"
+												]
+											}
+										}
 									}
-								],
-								"_comments": "TODO only attachments with Hero Action/Hero Response text"
+								]
 							}
 						]
 					}

@@ -218,6 +218,13 @@ func matches_condition(
 			return false
 		filters.erase("trigger")
 
+	#the trigger card's state (Recruitment Drive: ends when an ally is played)
+	if filters.has("filter_state_trigger"):
+		if !is_instance_valid(trigger_card)\
+				or !SP.check_validity(trigger_card, filters, "trigger", owner_card):
+			return false
+		filters.erase("filter_state_trigger")
+
 	#fishy, not sure what card to compare it to at the moment...
 	var result =  cfc.ov_utils.matches_filters( filters, owner_card, trigger_details)
 	return result

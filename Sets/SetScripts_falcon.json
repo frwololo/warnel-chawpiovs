@@ -1858,8 +1858,7 @@
 					"subject": "self"
 				}
 			]
-		},
-		"_comments": "TODO Victory 0: should go to the victory display rather than discard"
+		}
 	},
 	"Viper": {
 		"response": {

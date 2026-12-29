@@ -1595,7 +1595,7 @@ func move_to(targetHost: Node,
 		elif parentHost and parentHost == cfc.NMAP.board:
 			# If the card was or had attachments and it is removed from the table,
 			# all attachments status is cleared
-			_clear_attachment_status()
+			_clear_attachment_status(tags)
 			# If the card has tokens, and tokens_only_on_board is true
 			# we remove all tokens
 			# (The cfc._ut_tokens_only_on_board is there for unit testing)
@@ -2716,7 +2716,8 @@ func _tween_interpolate_visibility(visibility: float, time: float) -> void:
 
 
 #what to do when I'm an attachement and my host is removed from the table
-func host_is_gone(former_host):
+#tags: the tags of the host's move (wc: "defeated")
+func host_is_gone(former_host, _tags := []):
 	# Attachments typically follow their parents to the same container
 	move_to(get_parent())
 
@@ -2741,7 +2742,7 @@ func _clear_attachment_status(tags := ["Manual"]) -> void:
 	detach_self(tags)
 	for card in attachments:
 		card.current_host_card = null
-		card.host_is_gone(self)
+		card.host_is_gone(self, tags)
 		# We do a small wait to make the attachment drag look nicer
 		yield(get_tree().create_timer(0.1), "timeout")
 	attachments.clear()

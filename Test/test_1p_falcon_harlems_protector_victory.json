@@ -1,0 +1,69 @@
+{
+	"_comments": "Harlem's Protector (Victory 0): discarded from play once its last emergency counter is removed, it goes to the victory display",
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Falcon"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				"01094"
+			],
+			"schemes": [
+				"01097b"
+			],
+			"identity1": [
+				"Sam Wilson"
+			],
+			"hand1": [
+				"01085"
+			],
+			"others": [
+				{
+					"card": "Harlem's Protector",
+					"host": "Sam Wilson",
+					"tokens": {
+						"emergency": 1
+					}
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "activate",
+			"value": "Harlem's Protector"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Falcon"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				"01094"
+			],
+			"schemes": [
+				"01097b"
+			],
+			"identity1": [
+				"Sam Wilson"
+			],
+			"discard1": [
+				"01085"
+			],
+			"victory_display": [
+				"Harlem's Protector"
+			]
+		}
+	}
+}

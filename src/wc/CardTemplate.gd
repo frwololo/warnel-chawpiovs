@@ -234,9 +234,24 @@ func _play_as_if_in_hand_scripts() -> Dictionary:
 	return extra_scripts.get(uid, {}).get("script_definition", {})
 
 #what to do when I'm an attachement and my host is removed from the table
-func host_is_gone(former_host):
+func host_is_gone(former_host, tags := []):
+	#an attachment or upgrade with Victory goes to the victory display when
+	#the card it was attached to is defeated (Defeat the Hydra)
+	if "defeated" in tags and has_victory() and !is_inactive_attachment():
+		gameData.move_to_victory(self)
+		return
 	# Attachments typically go to their discard
 	discard()
+
+#true if the card (or the "subject" of params) has the Victory keyword
+#(Victory 0 included)
+func has_victory(params = {}, script = null) -> bool:
+	var subject = self
+	if params and params.has("subject"):
+		subject = get_param_subject(params, script)
+	if !is_instance_valid(subject):
+		return false
+	return subject.properties.get("victory", null) != null
 
 func init_owner_hero_id(hero_id:int):
 	if _owner_hero_id >=0: #already initialized
@@ -3764,7 +3779,9 @@ func post_death_move():
 	var card = self
 	#a defeated ally or minion is torn on its way to its pile
 	#(CFConst.DEFEAT_EFFECT), and reconstitutes there
-	var tags = ["Manual"]
+	#"defeated": its attachments with Victory go to the victory display
+	#(host_is_gone)
+	var tags = ["Manual", "defeated"]
 	if properties.get("type_code", "") in ["ally", "minion"] \
 			and CFConst.DEFEAT_EFFECT:
 		tags.append("effect_" + CFConst.DEFEAT_EFFECT)

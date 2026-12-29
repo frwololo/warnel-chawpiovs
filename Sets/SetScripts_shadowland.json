@@ -892,7 +892,7 @@
 							]
 						}
 					],
-					"_comments": "TODO 'an ally is defending': this checks that the attack is defended, see the current_activation_status fix"
+					"_comments": "'an ally is defending': the attack is defended, and not by the hero"
 				}
 			]
 		}
@@ -2149,7 +2149,7 @@
 							]
 						}
 					],
-					"_comments": "TODO 'an ally is defending': this checks that the attack is defended, see the current_activation_status fix"
+					"_comments": "'an ally is defending': the attack is defended, and not by the hero"
 				}
 			]
 		}

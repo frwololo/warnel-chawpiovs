@@ -363,7 +363,7 @@
 					]
 				}
 			],
-			"_comments": "<=1: this copy is already in the victory display (Victory 0). TODO into the top 10 cards of the encounter deck, not the whole deck"
+			"_comments": "<=1: this copy is already in the victory display (Victory 0)."
 		},
 		"_comments": "<=1: this copy is already in the victory display (Victory 0). into_top: shuffled into the top 10 cards of the encounter deck"
 	},

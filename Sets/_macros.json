@@ -778,8 +778,25 @@
 			"filter_token_name": "__name__",
 			"board": [
 				{
-					"name": "discard",
-					"subject": "self"
+					"name": "if",
+					"func_name": "has_victory",
+					"func_params": {
+						"subject": "self"
+					},
+					"then": [
+						{
+							"name": "move_card_to_container",
+							"subject": "self",
+							"dest_container": "victory_display"
+						}
+					],
+					"else": [
+						{
+							"name": "discard",
+							"subject": "self"
+						}
+					],
+					"_comments": "Victory and Uses: to the victory display when its last counter is removed (Harlem's Protector, Protect Humanity)"
 				}
 			]
 		}

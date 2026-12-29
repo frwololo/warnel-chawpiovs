@@ -238,7 +238,7 @@
 				}
 			]
 		},
-		"_comments": "Victory 0: goes to the victory display when attached minion is defeated (TODO). With a card able to interrupt a minion engaging (Target Spotter), the engagement is a stack event: the minion is still in the encounter deck when the rest of this script runs. What is done to the minion waits in a low priority sequence (delay_until_no_activity), which waits for the stack to be idle and doesn't block clicks (the Target Spotter interrupt)"
+		"_comments": "With a card able to interrupt a minion engaging (Target Spotter), the engagement is a stack event: the minion is still in the encounter deck when the rest of this script runs. What is done to the minion waits in a low priority sequence (delay_until_no_activity), which waits for the stack to be idle and doesn't block clicks (the Target Spotter interrupt)"
 	},
 	"Embody Pathos": {
 		"reveal": {

@@ -1,0 +1,79 @@
+{
+	"_comments": "Victory on an attachment: Nano-Sentinel Tech (Victory 1) goes to the victory display when the minion it is attached to is defeated; the minion is discarded",
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Spider-Man"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				"01094"
+			],
+			"schemes": [
+				"01097b"
+			],
+			"identity1": [
+				"01001a"
+			],
+			"enemies1": [
+				{
+					"card": "01182",
+					"tokens": {
+						"damage": 7
+					}
+				}
+			],
+			"others": [
+				{
+					"card": "32170",
+					"host": "01182"
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "activate",
+			"value": "01001a"
+		},
+		{
+			"type": "choose",
+			"value": "attack"
+		},
+		{
+			"type": "target",
+			"value": "01182"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Spider-Man"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				"01094"
+			],
+			"schemes": [
+				"01097b"
+			],
+			"identity1": [
+				"01001a"
+			],
+			"discard_villain": [
+				"01182"
+			],
+			"victory_display": [
+				"32170"
+			]
+		}
+	}
+}

@@ -20,7 +20,44 @@
 				}
 			]
 		},
-		"_comments": "TODO During the player phase, play with the top card of the encounter deck faceup. Eagle-Eyed sends the signal eagle_eyed (Talon Line)"
+		"_comments": "the top encounter card is viewed during the player phase (as Ironheart). Eagle-Eyed sends the signal eagle_eyed (Talon Line)",
+		"step_started": {
+			"_silent": true,
+			"event_filters": {
+				"step_name": "PLAYER_TURN"
+			},
+			"board": [
+				{
+					"name": "view_card",
+					"subject": "index",
+					"subject_index": "top",
+					"subject_count": 1,
+					"src_container": "deck_villain"
+				},
+				{
+					"name": "add_script",
+					"subject": "self",
+					"end_condition": "phase_ended",
+					"script": {
+						"pile_top_card_changed": {
+							"_silent": true,
+							"event_filters": {
+								"pile_name": "deck_villain"
+							},
+							"board": [
+								{
+									"name": "view_card",
+									"subject": "index",
+									"subject_index": "top",
+									"subject_count": 1,
+									"src_container": "deck_villain"
+								}
+							]
+						}
+					}
+				}
+			]
+		}
 	},
 	"Sam Wilson": {
 		"once_per_round": {
@@ -287,7 +324,6 @@
 			"__amount__": 5
 		},
 		"resource": {
-			"_comments": "TODO verify 'resource' on a board card uses board container; limit once per card",
 			"board": [
 				{
 					"name": "nop",
@@ -1114,10 +1150,177 @@
 		}
 	},
 	"Spectrum - Monica Rambeau": {
-		"TODO": "tuck 1 card used to pay for her under her; bonuses by its printed resource"
+		"self_moved_to_board": {
+			"display_section": "response",
+			"board": [
+				{
+					"name": "tuck_card_under_me",
+					"host": "self",
+					"subject": "paid_with",
+					"subject_count": "all",
+					"needs_selection": true,
+					"selection_count": 1,
+					"selection_type": "equal",
+					"display_title": "tuck 1 card used to pay for Spectrum"
+				}
+			]
+		},
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "thwart",
+					"trigger": "self",
+					"alteration": {
+						"func_name": "count_attachments",
+						"func_params": {
+							"subject": "self",
+							"filter_state_attachment": [
+								{
+									"filter_properties": {
+										"resource_mental": 1,
+										"comparison": "ge",
+										"use_printed_property": true
+									}
+								},
+								{
+									"filter_properties": {
+										"resource_wild": 1,
+										"comparison": "ge",
+										"use_printed_property": true
+									}
+								}
+							],
+							"multiplier": 2
+						}
+					}
+				},
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "attack",
+					"trigger": "self",
+					"alteration": {
+						"func_name": "count_attachments",
+						"func_params": {
+							"subject": "self",
+							"filter_state_attachment": [
+								{
+									"filter_properties": {
+										"resource_physical": 1,
+										"comparison": "ge",
+										"use_printed_property": true
+									}
+								},
+								{
+									"filter_properties": {
+										"resource_wild": 1,
+										"comparison": "ge",
+										"use_printed_property": true
+									}
+								}
+							],
+							"multiplier": 2
+						}
+					}
+				},
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "health",
+					"trigger": "self",
+					"alteration": {
+						"func_name": "count_attachments",
+						"func_params": {
+							"subject": "self",
+							"filter_state_attachment": [
+								{
+									"filter_properties": {
+										"resource_energy": 1,
+										"comparison": "ge",
+										"use_printed_property": true
+									}
+								},
+								{
+									"filter_properties": {
+										"resource_wild": 1,
+										"comparison": "ge",
+										"use_printed_property": true
+									}
+								}
+							],
+							"multiplier": 2
+						}
+					}
+				}
+			]
+		},
+		"_comments": "subject paid_with: the cards used to pay for her. The bonuses count the tucked card's printed resources"
 	},
 	"Strength in Diversity": {
-		"TODO": "for each different trait on friendly characters, remove 1 threat or deal 1 damage"
+		"manual": {
+			"hand": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"hero_action"
+					]
+				},
+				{
+					"name": "save_variable",
+					"var_name": "my_traits",
+					"var_type": "int",
+					"value": {
+						"func_name": "count_traits",
+						"func_params": {
+							"subject": "boardseek",
+							"subject_count": "all",
+							"filter_state_seek": [
+								"group_characters",
+								"group_friendly"
+							]
+						}
+					}
+				},
+				{
+					"name": "ask_integer",
+					"ask_int_min": 0,
+					"ask_int_max": "my_traits",
+					"display_title": "how many times do you choose: remove 1 threat from a scheme (the rest: deal 1 damage to an enemy)"
+				},
+				{
+					"name": "thwart",
+					"amount": 1,
+					"subject": "boardseek",
+					"subject_count": "all",
+					"selection_count": "retrieve_integer",
+					"selection_type": "as_much_as_possible",
+					"selection_what_to_count": "remove_threat",
+					"needs_selection": true,
+					"filter_state_seek": [
+						"group_schemes"
+					]
+				},
+				{
+					"name": "attack",
+					"amount": 1,
+					"subject": "boardseek",
+					"subject_count": "all",
+					"selection_count": "my_traits",
+					"selection_type": "as_much_as_possible",
+					"selection_what_to_count": "assign_any_damage",
+					"needs_selection": true,
+					"filter_state_seek": [
+						"group_enemies"
+					],
+					"plus_selection_count": "-retrieve_integer"
+				},
+				{
+					"name": "forget_variable",
+					"var_name": "my_traits"
+				}
+			]
+		},
+		"_comments": "count_traits counts the different traits among all the friendly characters"
 	},
 	"Flight Squadron": {
 		"alterants": {
@@ -1210,6 +1413,20 @@
 					"is_cost": true
 				},
 				{
+					"name": "nop",
+					"is_cost": true,
+					"subject": "self",
+					"filter_state_subject": [
+						{
+							"filter_func": {
+								"func_name": "count_attachments==0",
+								"func_params": {}
+							}
+						}
+					],
+					"_comments": "max 1 tucked card"
+				},
+				{
 					"name": "tuck_card_under_me",
 					"host": "self",
 					"subject": "tutor_and_choose",
@@ -1220,7 +1437,108 @@
 				}
 			]
 		},
-		"TODO": "any player may spend the tucked resource; max 1 tucked"
+		"script_alterants": {
+			"board": [
+				{
+					"filter_state_trigger": [
+						{
+							"filter_is_hosted_by": "self"
+						}
+					],
+					"script": {
+						"_authority_override": {
+							"func_name": "get_team_size>=1"
+						},
+						"resource": {
+							"board": [
+								{
+									"name": "discard",
+									"subject": "self",
+									"is_cost": true
+								},
+								{
+									"name": "if",
+									"func_name": "get_subject_int_printed_property",
+									"func_params": {
+										"property": "resource_energy"
+									},
+									"then": [
+										{
+											"name": "add_resource",
+											"amount": {
+												"func_name": "get_subject_int_printed_property",
+												"func_params": {
+													"property": "resource_energy"
+												}
+											},
+											"resource_name": "energy"
+										}
+									]
+								},
+								{
+									"name": "if",
+									"func_name": "get_subject_int_printed_property",
+									"func_params": {
+										"property": "resource_mental"
+									},
+									"then": [
+										{
+											"name": "add_resource",
+											"amount": {
+												"func_name": "get_subject_int_printed_property",
+												"func_params": {
+													"property": "resource_mental"
+												}
+											},
+											"resource_name": "mental"
+										}
+									]
+								},
+								{
+									"name": "if",
+									"func_name": "get_subject_int_printed_property",
+									"func_params": {
+										"property": "resource_physical"
+									},
+									"then": [
+										{
+											"name": "add_resource",
+											"amount": {
+												"func_name": "get_subject_int_printed_property",
+												"func_params": {
+													"property": "resource_physical"
+												}
+											},
+											"resource_name": "physical"
+										}
+									]
+								},
+								{
+									"name": "if",
+									"func_name": "get_subject_int_printed_property",
+									"func_params": {
+										"property": "resource_wild"
+									},
+									"then": [
+										{
+											"name": "add_resource",
+											"amount": {
+												"func_name": "get_subject_int_printed_property",
+												"func_params": {
+													"property": "resource_wild"
+												}
+											},
+											"resource_name": "wild"
+										}
+									]
+								}
+							]
+						}
+					}
+				}
+			]
+		},
+		"_comments": "the tucked resource card gets a resource ability (its printed resources) usable by any player (script_alterants, untested)"
 	},
 	"The Triskelion": {
 		"alterants": {
@@ -1311,8 +1629,13 @@
 				]
 			},
 			"filter_state_trigger": [
-				"ally",
-				"trait_aerial"
+				{
+					"filter_properties": {
+						"type_code": "ally",
+						"trait_aerial": 1,
+						"comparison": "ge"
+					}
+				}
 			],
 			"is_optional_board": true,
 			"board": [
@@ -1327,7 +1650,7 @@
 					"amount": 1
 				}
 			],
-			"_comments": "TODO exclude the attached ally itself"
+			"filter_is_host_of": "!self"
 		}
 	},
 	"The Power of Flight": {
@@ -1573,7 +1896,12 @@
 					"subject": "a_scheme"
 				}
 			],
-			"_comments": "TODO only while defending"
+			"condition_board": {
+				"func_name": "is_defending",
+				"func_params": {
+					"subject": "trigger"
+				}
+			}
 		}
 	},
 	"Fixer": {
@@ -1635,7 +1963,53 @@
 				}
 			]
 		},
-		"TODO": "Hero Action: exhaust characters with combined THW greater than attached enemy's SCH → discard this card"
+		"manual": {
+			"board": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"hero_action"
+					]
+				},
+				{
+					"name": "exhaust_card",
+					"is_cost": true,
+					"subject": "boardseek",
+					"subject_count": "all",
+					"needs_selection": true,
+					"selection_type": "min",
+					"selection_count": {
+						"func_name": "get_subject_int_property",
+						"func_params": {
+							"subject": "host",
+							"property": "scheme",
+							"plus": 1
+						}
+					},
+					"selection_what_to_count": {
+						"func_name": "get_subject_int_property",
+						"func_params": {
+							"property": "thwart"
+						}
+					},
+					"display_title": "exhaust characters with a combined THW greater than the attached enemy's SCH",
+					"filter_state_seek": [
+						{
+							"filter_group": "group_characters_my_hero",
+							"filter_is_exhausted": false
+						}
+					]
+				},
+				{
+					"name": "discard",
+					"subject": "self"
+				}
+			]
+		},
+		"_authority_override": {
+			"func_name": "get_team_size>=1"
+		}
 	},
 	"Technological Innovation": {
 		"reveal": {

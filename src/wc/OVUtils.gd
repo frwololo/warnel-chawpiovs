@@ -321,6 +321,14 @@ func get_subjects(script: ScriptObject, _subject_request, _stored_integer : int 
 				activation_script = gameData.get_latest_activity_script()			
 			if activation_script and activation_script.subjects:
 				results+= activation_script.subjects				
+		#the identity of the player controlling the trigger card (Grim Reaper:
+		#"deal that ally's controller a facedown encounter card")
+		"trigger_controller":
+			var trigger_card = script.trigger_object
+			if is_instance_valid(trigger_card) and trigger_card.has_method("get_controller_hero_id"):
+				var controller_id = trigger_card.get_controller_hero_id()
+				if controller_id > 0:
+					results.append(gameData.get_identity_card(controller_id))
 		SP.KEY_SUBJECT_CURRENT_HERO_TARGET:
 			results.append(gameData.get_identity_card(gameData.get_current_activity_hero_target()))							
 		SP.KEY_SUBJECT_EVENT_SOURCE_HERO:

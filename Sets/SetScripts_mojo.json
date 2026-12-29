@@ -3384,7 +3384,22 @@
 				}
 			]
 		},
-		"TODO": "Each encounter card gains peril"
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "peril",
+					"alteration": 1,
+					"filter_state_trigger": [
+						{
+							"filter_properties": {
+								"faction_code": "encounter"
+							}
+						}
+					]
+				}
+			]
+		}
 	},
 	"Watch Me Play": {
 		"incite": {

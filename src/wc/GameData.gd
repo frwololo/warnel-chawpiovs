@@ -2483,7 +2483,12 @@ func all_encounters_finished():
 	phaseContainer.all_encounters_done()
 	pass
 
+#peril: while an encounter card with peril resolves, the other players
+#can't play cards or use abilities (hero id of the player resolving it)
+var peril_hero_id := 0
+
 func current_encounter_finished():
+	peril_hero_id = 0
 	for i in immediate_encounters.size():
 		if immediate_encounters[i]["encounter"] == _current_encounter:
 			immediate_encounters.remove(i)
@@ -2506,6 +2511,8 @@ func reveal_current_encounter(target_id = 0):
 		return
 
 	theAudioManager.play_sfx_from_path(["reveal"], _current_encounter)
+	if _current_encounter.get_property("peril", 0):
+		peril_hero_id = target_id
 	_current_encounter.execute_scripts(_current_encounter, "reveal") 
 #	_current_encounter.execute_scripts(_current_encounter, "post_reveal") 
 
@@ -3811,6 +3818,11 @@ func can_hero_play_this_ability(hero_index, card, trigger := "") -> bool:
 	var card_controller_id = card.get_controller_hero_id()
 	var hero_card = get_identity_card(hero_index)
 
+	#peril: only the player resolving the encounter acts (player cards)
+	if peril_hero_id and hero_index != peril_hero_id \
+			and card.get_property("faction_code", "") != "encounter":
+		return false
+
 	if is_encounter_action_for_all(card, trigger):
 		return true
 	
@@ -3991,6 +4003,7 @@ func erase_pending_scripts(keep_current_encounter := false):
 			_current_encounter.encounter_status = EncounterStatus.NONE
 		_current_encounter = null
 		immediate_encounters = []
+		peril_hero_id = 0
 	restart_point_pending = false
 	
 

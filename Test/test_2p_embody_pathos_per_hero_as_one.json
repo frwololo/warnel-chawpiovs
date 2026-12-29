@@ -1,0 +1,93 @@
+{
+	"_comments": "Embody Pathos (2 players): the side scheme it reveals counts its [per_hero] starting threat as 1 (3 instead of 6), then gets 6 additional threat",
+	"init": {
+		"phase": "VILLAIN_DEAL_ENCOUNTER",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Spider-Man"
+				}
+			},
+			{
+				"herodeckdata": {
+					"hero": "Iron Man"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				"01094"
+			],
+			"deck_villain": [
+				"01182",
+				"59003"
+			],
+			"set_aside": [
+				"01156"
+			],
+			"schemes": [
+				"01097b"
+			],
+			"identity1": [
+				"Spider-Man"
+			],
+			"identity2": [
+				"Iron Man"
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "choose",
+			"value": "01156"
+		},
+		{
+			"type": "other",
+			"value": "wait_for_player_turn"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Spider-Man"
+				}
+			},
+			{
+				"herodeckdata": {
+					"hero": "Iron Man"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				"01094"
+			],
+			"schemes": [
+				"01097b",
+				{
+					"card": "01156",
+					"tokens": {
+						"threat": 9
+					}
+				}
+			],
+			"others": [
+				{
+					"card": "59003",
+					"host": "01156"
+				}
+			],
+			"enemies2": [
+				"01182"
+			],
+			"identity1": [
+				"Spider-Man"
+			],
+			"identity2": [
+				"Iron Man"
+			]
+		}
+	}
+}

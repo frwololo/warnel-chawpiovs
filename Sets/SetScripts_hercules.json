@@ -242,7 +242,7 @@
 		"reveal": {
 			"all": [
 				{
-					"name": "reveal_encounter",
+					"name": "nop",
 					"subject": "tutor_and_choose",
 					"src_container": [
 						"deck_villain",
@@ -252,6 +252,32 @@
 					"filter_state_tutor": [
 						"side_scheme"
 					]
+				},
+				{
+					"name": "add_script",
+					"subject": "previous",
+					"end_condition": {
+						"event": "card_defeated",
+						"event_filters": {
+							"trigger": "self"
+						}
+					},
+					"script": {
+						"alterants": {
+							"all": [
+								{
+									"filter_task": "get_property",
+									"filter_property_name": "per_hero_as_one",
+									"alteration": 1,
+									"trigger": "self"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "reveal_encounter",
+					"subject": "previous"
 				},
 				{
 					"name": "attach_to_card",
@@ -301,7 +327,7 @@
 			],
 			"_comments": "Threat cannot be removed from attached scheme except by Hercules"
 		},
-		"TODO": "per_hero counted as 1 on the revealed side scheme"
+		"_comments": "the chosen side scheme gets per_hero_as_one (its starting threat and hinder count [per_hero] as 1) until it is defeated"
 	},
 	"Protect Humanity": {
 		"uses": {

@@ -983,6 +983,8 @@ const MORE_KEYWORDS := {
 	"blank_abilities": "int",
 	"blank_printed_trigger_abilities": "int",
 	"blank_printed_text_box": "int",
+	#[per_hero] values counted as 1 (Embody Pathos), see scheme_base_threat
+	"per_hero_as_one": "int",
 
 	"bypass_crisis": "int",
 	"bypass_guard": "int",

@@ -1284,10 +1284,17 @@ func scheme_base_threat(script:ScriptTask) -> int:
 	var scheme = script.owner
 	var tags = script.get_property("tags", [])
 	var base_threat = scheme.get_property("base_threat", 0)
+	#per_hero_as_one (Embody Pathos: "treating each [per_hero] on it as 1"):
+	#base_threat was multiplied by the number of players at setup
+	var per_hero_multiplier = gameData.get_team_size()
+	if scheme.get_property("per_hero_as_one", 0, true):
+		if !scheme.get_property("base_threat_fixed", true) and per_hero_multiplier:
+			base_threat = base_threat / per_hero_multiplier
+		per_hero_multiplier = 1
 	
 	#TODO in theory hinder is not always "per hero" but in practice it is always the case
 	#for schemes as of 2026/08
-	var hinder = scheme.get_property("hinder", 0) * gameData.get_team_size()
+	var hinder = scheme.get_property("hinder", 0) * per_hero_multiplier
 	#threat a campaign adds when it reveals the scheme (campaign_reveal)
 	if scheme.has_meta("campaign_extra_threat") and !costs_dry_run():
 		hinder += int(scheme.get_meta("campaign_extra_threat"))

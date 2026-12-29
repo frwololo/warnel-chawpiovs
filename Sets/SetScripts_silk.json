@@ -1,33 +1,46 @@
 {
 	"Silk": {
 		"card_attached": {
-			"trigger": "self",
+			"event_filters": {
+				"host_card": "self"
+			},
 			"board": [
 				{
-					"name": "conditional_script",
-					"options": [
+					"name": "if",
+					"func_name": "count_attachments>4",
+					"func_params": {
+						"subject": "self",
+						"filter_state_attachment": [
+							{
+								"filter_properties": {
+									"faction_code": "encounter",
+									"use_printed_property": true
+								}
+							}
+						]
+					},
+					"then": [
 						{
-							"condition": {
-								"func_name": "count_attachments>4",
-								"func_params": {
-									"subject": "self"
-								}
-							},
-							"nested_tasks": [
+							"name": "discard",
+							"subject": "attachments",
+							"attachments_host": "self",
+							"subject_count": "all",
+							"filter_state_attachment": [
 								{
-									"name": "discard",
-									"subject": "attachments",
-									"subject_count": 1,
-									"needs_selection": true,
-									"selection_count": 1,
-									"selection_type": "equal"
+									"filter_properties": {
+										"faction_code": "encounter",
+										"use_printed_property": true
+									}
 								}
-							]
+							],
+							"needs_selection": true,
+							"selection_count": 1,
+							"selection_type": "equal",
+							"display_title": "more than 4 tucked cards: discard 1"
 						}
 					]
 				}
-			],
-			"_comments": "TODO verify signal when a card is tucked under this identity"
+			]
 		},
 		"response_card_defeated": {
 			"filter_state_trigger": [
@@ -52,8 +65,7 @@
 					"host": "my_identity",
 					"subject": "trigger"
 				}
-			],
-			"_comments": "TODO verify defeat source filter"
+			]
 		},
 		"response_reveal_encounter": {
 			"filter_state_trigger": [
@@ -72,33 +84,46 @@
 	},
 	"Cindy Moon": {
 		"card_attached": {
-			"trigger": "self",
+			"event_filters": {
+				"host_card": "self"
+			},
 			"board": [
 				{
-					"name": "conditional_script",
-					"options": [
+					"name": "if",
+					"func_name": "count_attachments>4",
+					"func_params": {
+						"subject": "self",
+						"filter_state_attachment": [
+							{
+								"filter_properties": {
+									"faction_code": "encounter",
+									"use_printed_property": true
+								}
+							}
+						]
+					},
+					"then": [
 						{
-							"condition": {
-								"func_name": "count_attachments>4",
-								"func_params": {
-									"subject": "self"
-								}
-							},
-							"nested_tasks": [
+							"name": "discard",
+							"subject": "attachments",
+							"attachments_host": "self",
+							"subject_count": "all",
+							"filter_state_attachment": [
 								{
-									"name": "discard",
-									"subject": "attachments",
-									"subject_count": 1,
-									"needs_selection": true,
-									"selection_count": 1,
-									"selection_type": "equal"
+									"filter_properties": {
+										"faction_code": "encounter",
+										"use_printed_property": true
+									}
 								}
-							]
+							],
+							"needs_selection": true,
+							"selection_count": 1,
+							"selection_type": "equal",
+							"display_title": "more than 4 tucked cards: discard 1"
 						}
 					]
 				}
-			],
-			"_comments": "TODO verify signal when a card is tucked under this identity"
+			]
 		},
 		"once_per_round": {
 			"__name__": "_cindy"
@@ -121,12 +146,21 @@
 				},
 				{
 					"name": "discard",
+					"is_cost": true,
 					"subject": "attachments",
-					"subject_count": 1,
+					"attachments_host": "self",
+					"subject_count": "all",
+					"filter_state_attachment": [
+						{
+							"filter_properties": {
+								"faction_code": "encounter",
+								"use_printed_property": true
+							}
+						}
+					],
 					"needs_selection": true,
 					"selection_count": 1,
-					"selection_type": "equal",
-					"is_cost": true
+					"selection_type": "equal"
 				},
 				{
 					"name": "draw_cards",
@@ -173,8 +207,7 @@
 				{
 					"name": "tuck_card_under_me",
 					"host": "my_identity",
-					"subject": "discard_until_found",
-					"_comments": "TODO tuck the discarded card"
+					"subject": "discard_until_found"
 				}
 			]
 		}
@@ -190,13 +223,68 @@
 					]
 				},
 				{
-					"name": "attack",
-					"amount": 7,
-					"subject": "an_enemy"
+					"name": "nop",
+					"subject": "an_enemy",
+					"tags": [
+						"attack"
+					]
+				},
+				{
+					"name": "save_variable",
+					"force_run_at_prime": true,
+					"var_name": "my_enemy",
+					"var_type": "subject",
+					"value": "previous"
+				},
+				{
+					"name": "discard",
+					"subject": "attachments",
+					"attachments_host": "my_identity",
+					"subject_count": "all",
+					"filter_state_attachment": [
+						{
+							"filter_properties": {
+								"card_set_code": "compare_with_previous",
+								"use_printed_property": true
+							}
+						}
+					],
+					"needs_selection": true,
+					"selection_count": 1,
+					"selection_type": "max",
+					"display_title": "you may discard a tucked card from the same encounter set (+2 damage, overkill)"
+				},
+				{
+					"name": "if",
+					"func_name": "count_cards",
+					"func_params": {
+						"subject": "previous"
+					},
+					"then": [
+						{
+							"name": "attack",
+							"amount": 9,
+							"subject": "my_enemy",
+							"tags": [
+								"overkill"
+							]
+						}
+					],
+					"else": [
+						{
+							"name": "attack",
+							"amount": 7,
+							"subject": "my_enemy"
+						}
+					]
+				},
+				{
+					"name": "forget_variable",
+					"var_name": "my_enemy"
 				}
 			]
 		},
-		"TODO": "may discard a tucked card from the same encounter set for +2 damage and overkill"
+		"_comments": "the tucked card is compared with the chosen enemy (previous), using its printed set code"
 	},
 	"Wallcrawl": {
 		"manual": {
@@ -212,10 +300,55 @@
 					"name": "thwart",
 					"amount": 2,
 					"subject": "a_scheme"
+				},
+				{
+					"name": "nop",
+					"subject": "a_scheme"
+				},
+				{
+					"name": "save_variable",
+					"var_name": "my_scheme",
+					"var_type": "subject",
+					"value": "previous"
+				},
+				{
+					"name": "discard",
+					"subject": "attachments",
+					"attachments_host": "my_identity",
+					"subject_count": "all",
+					"filter_state_attachment": [
+						{
+							"filter_properties": {
+								"card_set_code": "compare_with_previous",
+								"use_printed_property": true
+							}
+						}
+					],
+					"needs_selection": true,
+					"selection_count": 1,
+					"selection_type": "max",
+					"display_title": "you may discard a tucked card from the same encounter set (remove 3 threat)"
+				},
+				{
+					"name": "if",
+					"func_name": "count_cards",
+					"func_params": {
+						"subject": "previous"
+					},
+					"then": [
+						{
+							"name": "remove_threat",
+							"amount": 3,
+							"subject": "my_scheme"
+						}
+					]
+				},
+				{
+					"name": "forget_variable",
+					"var_name": "my_scheme"
 				}
 			]
-		},
-		"TODO": "choose a scheme; may discard a tucked card from the same encounter set to remove 3 threat from it"
+		}
 	},
 	"Get the Scoop": {
 		"manual": {
@@ -369,7 +502,59 @@
 		}
 	},
 	"Eidetic Memory": {
-		"TODO": "swap a revealed card with a tucked card from the same encounter set"
+		"interrupt_reveal_encounter": {
+			"is_optional_board": true,
+			"board": [
+				{
+					"name": "exhaust_card",
+					"subject": "self",
+					"is_cost": true
+				},
+				{
+					"name": "nop",
+					"is_cost": true,
+					"needs_subject": true,
+					"subject": "attachments",
+					"attachments_host": "my_identity",
+					"filter_state_attachment": [
+						{
+							"filter_properties": {
+								"card_set_code": "compare_with_trigger",
+								"use_printed_property": true
+							}
+						}
+					],
+					"needs_selection": true,
+					"selection_count": 1,
+					"selection_type": "equal",
+					"display_title": "tucked card to reveal instead"
+				},
+				{
+					"name": "save_variable",
+					"var_name": "my_memory",
+					"var_type": "subject",
+					"value": "previous"
+				},
+				{
+					"name": "prevent",
+					"subject": "interrupted_event"
+				},
+				{
+					"name": "tuck_card_under_me",
+					"host": "my_identity",
+					"subject": "trigger"
+				},
+				{
+					"name": "reveal_encounter",
+					"subject": "my_memory"
+				},
+				{
+					"name": "forget_variable",
+					"var_name": "my_memory"
+				}
+			]
+		},
+		"_comments": "swap: the revealed card (trigger) gets tucked, the chosen tucked card of the same set is revealed instead"
 	},
 	"Organic Webbing": {
 		"alterants": {
@@ -398,13 +583,21 @@
 				},
 				{
 					"name": "discard",
+					"is_cost": true,
 					"subject": "attachments",
-					"subject_count": 1,
+					"attachments_host": "my_identity",
+					"subject_count": "all",
+					"filter_state_attachment": [
+						{
+							"filter_properties": {
+								"faction_code": "encounter",
+								"use_printed_property": true
+							}
+						}
+					],
 					"needs_selection": true,
 					"selection_count": 1,
-					"selection_type": "equal",
-					"_comments": "TODO cards tucked under Silk, not this card",
-					"is_cost": true
+					"selection_type": "equal"
 				},
 				{
 					"name": "ready_card",
@@ -431,7 +624,58 @@
 		}
 	},
 	"Outwit": {
-		"TODO": "+1 THW per tucked card from the same encounter set as the thwarted scheme"
+		"interrupt_thwart_started": {
+			"event_filters": {
+				"tags": [
+					"basic power"
+				]
+			},
+			"trigger": "Silk",
+			"is_optional_board": true,
+			"board": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"hero_interrupt"
+					]
+				},
+				{
+					"name": "exhaust_card",
+					"subject": "self",
+					"is_cost": true
+				},
+				{
+					"name": "nop",
+					"subject": "trigger_details_target"
+				},
+				{
+					"name": "nop",
+					"subject": "attachments",
+					"attachments_host": "my_identity",
+					"subject_count": "all",
+					"filter_state_attachment": [
+						{
+							"filter_properties": {
+								"card_set_code": "compare_with_previous",
+								"use_printed_property": true
+							}
+						}
+					]
+				},
+				{
+					"name": "increase",
+					"subject": "interrupted_event",
+					"amount": {
+						"func_name": "count_cards",
+						"func_params": {
+							"subject": "previous"
+						}
+					}
+				}
+			]
+		},
+		"_comments": "tucked cards of the thwarted scheme's set (previous: the target)"
 	},
 	"Spider Claws": {
 		"interrupt_attack_started": {
@@ -456,6 +700,34 @@
 					"is_cost": true
 				},
 				{
+					"name": "nop",
+					"subject": "trigger_details_target"
+				},
+				{
+					"name": "nop",
+					"subject": "attachments",
+					"attachments_host": "my_identity",
+					"subject_count": "all",
+					"filter_state_attachment": [
+						{
+							"filter_properties": {
+								"card_set_code": "compare_with_previous",
+								"use_printed_property": true
+							}
+						}
+					]
+				},
+				{
+					"name": "increase",
+					"subject": "interrupted_event",
+					"amount": {
+						"func_name": "count_cards",
+						"func_params": {
+							"subject": "previous"
+						}
+					}
+				},
+				{
 					"name": "replacement_effect",
 					"subject": "interrupted_event",
 					"replacements": {
@@ -466,10 +738,110 @@
 				}
 			]
 		},
-		"TODO": "+1 ATK per tucked card from the same encounter set as the attacked enemy"
+		"_comments": "tucked cards of the attacked enemy's set (previous: the target)"
 	},
 	"Spider Reflexes": {
-		"TODO": "+1 DEF per tucked card from the same encounter set as the attacker; then tuck top of encounter discard"
+		"interrupt_defender_chosen": {
+			"trigger": "Silk",
+			"is_optional_board": true,
+			"board": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"hero_interrupt"
+					]
+				},
+				{
+					"name": "exhaust_card",
+					"subject": "self",
+					"is_cost": true
+				},
+				{
+					"name": "nop",
+					"subject": "current_attacker"
+				},
+				{
+					"name": "nop",
+					"subject": "attachments",
+					"attachments_host": "my_identity",
+					"subject_count": "all",
+					"filter_state_attachment": [
+						{
+							"filter_properties": {
+								"card_set_code": "compare_with_previous",
+								"use_printed_property": true
+							}
+						}
+					]
+				},
+				{
+					"name": "save_variable",
+					"var_name": "my_reflexes",
+					"var_type": "int",
+					"value": {
+						"func_name": "count_cards",
+						"func_params": {
+							"subject": "previous"
+						}
+					}
+				},
+				{
+					"name": "mod_tokens",
+					"token_name": "__reflexes",
+					"modification": 1,
+					"set_to_mod": true,
+					"subject": "self"
+				},
+				{
+					"name": "add_script",
+					"subject": "self",
+					"end_condition": "enemy_attack_happened",
+					"script": {
+						"alterants": {
+							"board": [
+								{
+									"filter_task": "get_property",
+									"filter_property_name": "defense",
+									"alteration": "my_reflexes",
+									"trigger": "Silk"
+								}
+							]
+						}
+					}
+				}
+			]
+		},
+		"enemy_attack_happened": {
+			"condition_board": {
+				"func_name": "count_tokens",
+				"func_params": {
+					"subject": "self",
+					"token_name": "__reflexes"
+				}
+			},
+			"board": [
+				{
+					"name": "mod_tokens",
+					"token_name": "__reflexes",
+					"modification": 0,
+					"set_to_mod": true,
+					"subject": "self"
+				},
+				{
+					"name": "forget_variable",
+					"var_name": "my_reflexes"
+				},
+				{
+					"name": "tuck_card_under_me",
+					"host": "my_identity",
+					"subject": "index",
+					"subject_index": "top",
+					"src_container": "discard_villain"
+				}
+			]
+		},
+		"_comments": "tucked cards of the attacking enemy's set; after this attack (token __reflexes), tuck the top card of the encounter discard pile"
 	},
 	"Scarlet Spider - Ben Reilly": {
 		"interrupt": {
@@ -854,11 +1226,61 @@
 					"needs_selection": true,
 					"display_title": "you may discard 1 of these cards",
 					"selection_count": 1,
-					"selection_type": "max"
+					"selection_type": "max",
+					"_before_execute": [
+						"reset_all_previous_counter"
+					]
+				},
+				{
+					"name": "move_card_to_container",
+					"dest_container": "deck_villain",
+					"subject_exclude": "all_previous",
+					"selection_show_cards_with_zero_value": true,
+					"subject": "index",
+					"subject_index": "top",
+					"src_container": "deck_villain",
+					"subject_count": {
+						"func_name": "count_cards",
+						"func_params": {
+							"subject": "boardseek",
+							"subject_count": "all",
+							"filter_state_seek": [
+								"trait_web-warrior",
+								"filter_same_controller"
+							],
+							"plus": {
+								"func_name": "count_cards",
+								"func_params": {
+									"subject": "previous",
+									"multiplier": -1
+								}
+							}
+						}
+					},
+					"needs_selection": true,
+					"display_title": "put the cards back in any order (last chosen ends on top)",
+					"selection_count": {
+						"func_name": "count_cards",
+						"func_params": {
+							"subject": "boardseek",
+							"subject_count": "all",
+							"filter_state_seek": [
+								"trait_web-warrior",
+								"filter_same_controller"
+							],
+							"plus": {
+								"func_name": "count_cards",
+								"func_params": {
+									"subject": "previous",
+									"multiplier": -1
+								}
+							}
+						}
+					},
+					"selection_type": "as_much_as_possible"
 				}
 			]
-		},
-		"_comments": "TODO put the rest back in any order (the cards looked at stay in their order)"
+		}
 	},
 	"Spider-Man - Peter Parker": {
 		"response": {
@@ -969,6 +1391,14 @@
 							"subject_count": "all",
 							"filter_state_seek": [
 								"group_identities"
+							],
+							"filter_state_attachment": [
+								{
+									"filter_properties": {
+										"faction_code": "encounter",
+										"use_printed_property": true
+									}
+								}
 							]
 						}
 					},
@@ -984,6 +1414,14 @@
 							"subject_count": "all",
 							"filter_state_seek": [
 								"group_identities"
+							],
+							"filter_state_attachment": [
+								{
+									"filter_properties": {
+										"faction_code": "encounter",
+										"use_printed_property": true
+									}
+								}
 							]
 						}
 					},
@@ -996,16 +1434,18 @@
 			"all": [
 				{
 					"name": "discard",
-					"subject": "boardseek",
+					"subject": "attachments",
 					"subject_count": "all",
-					"filter_state_seek": [
-						"Hunting the Spider-Bride"
-					],
-					"_comments": "TODO tucked cards may not be found by boardseek"
+					"filter_state_attachment": [
+						{
+							"filter_properties": {
+								"Name": "Hunting the Spider-Bride"
+							}
+						}
+					]
 				}
 			]
-		},
-		"_comments": "TODO count only encounter cards tucked under each identity"
+		}
 	},
 	"The Great Hunt": {
 		"reveal": {
@@ -1032,24 +1472,34 @@
 		"reveal": {
 			"all": [
 				{
-					"name": "conditional_script",
-					"options": [
+					"name": "if",
+					"func_name": "count_attachments>=4",
+					"func_params": {
+						"subject": "my_identity",
+						"filter_state_attachment": [
+							{
+								"filter_properties": {
+									"faction_code": "encounter",
+									"use_printed_property": true
+								}
+							}
+						]
+					},
+					"then": [
 						{
-							"condition": {
-								"func_name": "count_attachments>=4",
-								"func_params": {
-									"subject": "my_identity"
-								}
-							},
-							"nested_tasks": [
+							"name": "discard",
+							"subject": "attachments",
+							"attachments_host": "my_identity",
+							"subject_count": 1,
+							"filter_state_attachment": [
 								{
-									"name": "discard",
-									"subject": "attachments",
-									"subject_count": 1,
-									"subject_index": "random",
-									"_comments": "TODO random tucked card"
+									"filter_properties": {
+										"faction_code": "encounter",
+										"use_printed_property": true
+									}
 								}
-							]
+							],
+							"sort_by": "random"
 						}
 					]
 				},

@@ -253,7 +253,11 @@ static func check_trigger_shares_trait_with_identity(trigger_card,owner_card,_tr
 	return false
 				
 # Returns true if owner_card is attached to a card matching host_description
+#a description starting with "!" negates the check (Wingman: "another ally":
+#"filter_is_host_of": "!self", the trigger is not the card hosting this one)
 static func check_host_filter(trigger_card, owner_card, host_description : String) -> bool:
+	if host_description.begins_with("!"):
+		return !check_host_filter(trigger_card, owner_card, host_description.substr(1))
 	if !is_instance_valid(trigger_card): return false
 	if !is_instance_valid(owner_card): return false
 	

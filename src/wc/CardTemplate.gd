@@ -5325,12 +5325,16 @@ func count_most_common(params, script:ScriptObject= null) -> int:
 				
 	return max_value
 
+#counts the different traits among the subjects
+#(a trait shared by several subjects counts once)
 func count_traits(params, script:ScriptObject= null) -> int:
-	var subject = get_param_subject(params, script)
-	
-	if !subject:
-		return 0
-	var all_traits = subject.get_all_traits()
+	var subjects = get_param_subjects(params, script)
+	var all_traits = {}
+	for subject in subjects:
+		if !subject:
+			continue
+		for trait in subject.get_all_traits():
+			all_traits[trait] = true
 	return all_traits.size()
 			
 	

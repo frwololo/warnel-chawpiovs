@@ -242,6 +242,15 @@ func get_subjects(script: ScriptObject, _subject_request, _stored_integer : int 
 						if SP.check_validity(c, script.script_definition, "attachment", owner):
 							results.append(c)
 			results = _limit_attachments_subject_count(script, results, _stored_integer)
+		#the cards used to pay for this card's last cost (Spectrum: "tuck 1 card
+		#used to pay for her"), filtered by filter_state_paid_with
+		"paid_with":
+			for data in owner._last_paid_with:
+				var c = data.get("source", null)
+				if !is_instance_valid(c) or !(c is WCCard) or c in results:
+					continue
+				if SP.check_validity(c, script.script_definition, "paid_with", owner):
+					results.append(c)
 		SP.KEY_SUBJECT_V_CARDS_PLAYED_THIS_PHASE:
 			var subjects_array = gameData.get_cards_played_this_phase()
 			for c in subjects_array:

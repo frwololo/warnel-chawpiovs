@@ -162,16 +162,33 @@
 		}
 	},
 	"Prime Real Estate - 1B": {
-		"interrupt": {
-			"event_name": "card_token_added",
-			"filter_token_name": "charm",
+		"interrupt_card_token_added": {
+			"display_section": "forced interrupt",
 			"filter_state_trigger": [
-				"trait_enchantment"
+				{
+					"filter_properties": {
+						"trait_enchantment": 1,
+						"comparison": "ge"
+					},
+					"filter_is_hosted_by": "my_identity"
+				}
 			],
+			"event_filters": {
+				"token_name": "charm"
+			},
+			"condition_board": {
+				"func_name": "get_subject_int_property",
+				"func_params": {
+					"subject": "my_identity",
+					"property": "trait_enthralled"
+				}
+			},
 			"board": [
 				{
-					"name": "prevent",
-					"subject": "interrupted_event"
+					"name": "mod_tokens",
+					"token_name": "charm",
+					"modification": -1,
+					"subject": "trigger"
 				},
 				{
 					"name": "add_threat",
@@ -179,7 +196,7 @@
 					"subject": "self"
 				}
 			],
-			"_comments": "TODO not working: card_token_added is not a stack event, so this interrupt never fires. Needs event_name mod_tokens with event_filters token_name charm, and a check that the identity has the Enthralled trait"
+			"_comments": "the charm counter is placed then taken back (card_token_added comes after the placement), before any response to it"
 		}
 	},
 	"Sovereign Sorceress - 2A": {
@@ -235,16 +252,33 @@
 		}
 	},
 	"Sovereign Sorceress - 2B": {
-		"interrupt": {
-			"event_name": "card_token_added",
-			"filter_token_name": "charm",
+		"interrupt_card_token_added": {
+			"display_section": "forced interrupt",
 			"filter_state_trigger": [
-				"trait_enchantment"
+				{
+					"filter_properties": {
+						"trait_enchantment": 1,
+						"comparison": "ge"
+					},
+					"filter_is_hosted_by": "my_identity"
+				}
 			],
+			"event_filters": {
+				"token_name": "charm"
+			},
+			"condition_board": {
+				"func_name": "get_subject_int_property",
+				"func_params": {
+					"subject": "my_identity",
+					"property": "trait_enthralled"
+				}
+			},
 			"board": [
 				{
-					"name": "prevent",
-					"subject": "interrupted_event"
+					"name": "mod_tokens",
+					"token_name": "charm",
+					"modification": -1,
+					"subject": "trigger"
 				},
 				{
 					"name": "add_threat",
@@ -252,7 +286,7 @@
 					"subject": "self"
 				}
 			],
-			"_comments": "TODO not working: card_token_added is not a stack event, so this interrupt never fires. Needs event_name mod_tokens with event_filters token_name charm, and a check that the identity has the Enthralled trait"
+			"_comments": "the charm counter is placed then taken back (card_token_added comes after the placement), before any response to it"
 		}
 	},
 	"Future of Despair": {
@@ -3384,7 +3418,6 @@
 		"_comments": "TODO verify swap_villain with tutor"
 	},
 	"Domineering Force": {
-		"_comments": "TODO Max 1[per_hero] synergy counters here",
 		"interrupt_attack_started": {
 			"filter_state_trigger": [
 				"group_friendly"
@@ -3413,14 +3446,25 @@
 								}
 							]
 						}
+					}
+				}
+			]
+		},
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "max_tokens_synergy",
+					"alteration": {
+						"func_name": "get_team_size",
+						"func_params": {}
 					},
-					"_comments": "TODO 4 additional damage"
+					"trigger": "self"
 				}
 			]
 		}
 	},
 	"Feigned Retreat": {
-		"_comments": "TODO Max 1[per_hero] synergy counters here",
 		"interrupt": {
 			"event_name": "receive_damage",
 			"event_filters": {
@@ -3444,10 +3488,22 @@
 					"amount": 4
 				}
 			]
+		},
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "max_tokens_synergy",
+					"alteration": {
+						"func_name": "get_team_size",
+						"func_params": {}
+					},
+					"trigger": "self"
+				}
+			]
 		}
 	},
 	"Mounting Resistance": {
-		"_comments": "TODO Max 1[per_hero] synergy counters here",
 		"interrupt_thwart_started": {
 			"filter_state_trigger": [
 				"group_friendly"
@@ -3467,10 +3523,22 @@
 					"amount": 4
 				}
 			]
+		},
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "max_tokens_synergy",
+					"alteration": {
+						"func_name": "get_team_size",
+						"func_params": {}
+					},
+					"trigger": "self"
+				}
+			]
 		}
 	},
 	"Unified Front": {
-		"_comments": "TODO Max 1[per_hero] synergy counters here",
 		"resource": {
 			"board": [
 				{
@@ -3484,6 +3552,19 @@
 					"name": "add_resource",
 					"amount": 2,
 					"resource_name": "wild"
+				}
+			]
+		},
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "max_tokens_synergy",
+					"alteration": {
+						"func_name": "get_team_size",
+						"func_params": {}
+					},
+					"trigger": "self"
 				}
 			]
 		}

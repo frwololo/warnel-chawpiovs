@@ -489,8 +489,21 @@ func shuffle_set_aside_modular(script:ScriptTask) -> int:
 	deck.shuffle_cards(script.get_property("animate", true), false)
 	return CFConst.ReturnCode.CHANGED
 
+#"into_top": N shuffles the cards into the top N cards of the container
+#only (Double-Cross): they're put on top, then the top N + their number
+#are shuffled
 func shuffle_card_into_container(script:ScriptTask) -> int:
+	var into_top = script.retrieve_integer_property("into_top") if script.script_definition.has("into_top") else 0
+	if into_top > 0:
+		script.script_definition[SP.KEY_DEST_INDEX] = -1
+	var moved_count = script.subjects.size()
 	var result = move_card_to_container(script)
+	if into_top > 0:
+		if !costs_dry_run():
+			var dest_container = cfc.get_container(str(script.get_property(SP.KEY_DEST_CONTAINER, "")).to_lower())
+			if dest_container:
+				dest_container.shuffle_top_cards(into_top + moved_count)
+		return result
 	shuffle_container(script)
 
 	

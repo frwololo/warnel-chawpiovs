@@ -310,6 +310,25 @@ func shuffle_cards(_animate = true, _shuffle_after_animation = true) -> void:
 		move_child(card, cardsArray.find(card))
 		card.set_is_viewed(false)
 
+# Shuffles only the top "count" cards of this container (the last ones),
+# the others keep their place (Double-Cross: "shuffle into the top 10 cards
+# of the encounter deck"). The whole container if it has no more cards
+func shuffle_top_cards(count: int) -> void:
+	var all_cards := get_all_cards()
+	if count >= all_cards.size():
+		shuffle_cards(false, false)
+		return
+	if count < 2:
+		return
+	var top_cards := []
+	for i in range(all_cards.size() - count, all_cards.size()):
+		top_cards.append(all_cards[i])
+	CFUtils.shuffle_array(top_cards)
+	#each one moved on top in turn: they end up on top in the shuffled order
+	for card in top_cards:
+		move_child(card, get_child_count() - 1)
+		card.set_is_viewed(false)
+
 # Overridable function to allow the container to specify different
 # effects to happen when a card is attempted to be added
 # It should always return a valid node to put the card in

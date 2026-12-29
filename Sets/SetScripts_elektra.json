@@ -344,35 +344,34 @@
 						{
 							"name": "shuffle_card_into_container",
 							"subject": "tutor",
+							"subject_count": "all",
 							"src_container": "set_aside",
 							"dest_container": "deck_villain",
+							"into_top": 10,
 							"filter_state_tutor": [
-								"Backstab"
-							]
-						},
-						{
-							"name": "shuffle_card_into_container",
-							"subject": "tutor",
-							"src_container": "set_aside",
-							"dest_container": "deck_villain",
-							"filter_state_tutor": [
-								"Misdirect"
-							]
-						},
-						{
-							"name": "shuffle_card_into_container",
-							"subject": "tutor",
-							"src_container": "set_aside",
-							"dest_container": "deck_villain",
-							"filter_state_tutor": [
-								"Sabotage"
+								{
+									"filter_properties": {
+										"Name": "Backstab"
+									}
+								},
+								{
+									"filter_properties": {
+										"Name": "Misdirect"
+									}
+								},
+								{
+									"filter_properties": {
+										"Name": "Sabotage"
+									}
+								}
 							]
 						}
 					]
 				}
 			],
 			"_comments": "<=1: this copy is already in the victory display (Victory 0). TODO into the top 10 cards of the encounter deck, not the whole deck"
-		}
+		},
+		"_comments": "<=1: this copy is already in the victory display (Victory 0). into_top: shuffled into the top 10 cards of the encounter deck"
 	},
 	"Elektra": {
 		"response": {

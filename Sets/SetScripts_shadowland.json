@@ -4794,7 +4794,24 @@
 				}
 			]
 		},
-		"TODO": "If there are at least 5 corruption counters here, you are defeated (only this player is eliminated)"
+		"card_token_modified": {
+			"trigger": "self",
+			"filter_token_name": "corruption",
+			"filter_count_difference": "increased",
+			"condition_board": {
+				"func_name": "count_tokens>=5",
+				"func_params": {
+					"subject": "self",
+					"token_name": "corruption"
+				}
+			},
+			"board": [
+				{
+					"name": "defeat"
+				}
+			]
+		},
+		"_comments": "5 corruption counters on the flipped side: the players lose (only that player should be eliminated, not supported yet)"
 	},
 	"Aka": {
 		"interrupt_enemy_would_attack": {

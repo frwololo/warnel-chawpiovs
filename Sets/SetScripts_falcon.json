@@ -404,26 +404,19 @@
 					"force_run_at_prime": true
 				},
 				{
-					"name": "if",
-					"func_name": "!card_is_in_play",
-					"func_params": {
-						"subject": "my_uuaa_choice"
-					},
-					"then": [
-						{
-							"name": "give_as_boost_card",
-							"subject": "my_uuaa_choice",
-							"host": "my_uuaa_enemy",
-							"force_valid_boost_target": true
-						},
-						{
-							"name": "move_card_to_container",
-							"subject": "my_uuaa_boost",
-							"dest_container": "deck_villain",
-							"dest_index": "top",
-							"force_valid_boost_target": true
-						}
-					]
+					"name": "give_as_boost_card",
+					"subject": "my_uuaa_choice",
+					"host": "trigger",
+					"force_valid_boost_target": true
+				},
+				{
+					"name": "move_card_to_container",
+					"subject": "my_uuaa_boost",
+					"subject_count": "all",
+					"subject_exclude": "my_uuaa_choice",
+					"dest_container": "deck_villain",
+					"dest_index": "top",
+					"force_valid_boost_target": true
 				},
 				{
 					"name": "draw_cards",
@@ -458,7 +451,7 @@
 				"script_executed_trigger": "draw_boost_card"
 			}
 		},
-		"_comments": "after an attacking enemy is given a boost card (script_executed by the draw_boost_card event): both cards are shown in the selection window (faceup), the one chosen is the enemy's boost card, the other goes on top of the encounter deck. Draws 1 card per printed icon ([star] and [boost]) of the chosen card"
+		"_comments": "after an attacking enemy is given a boost card (script_executed by the draw_boost_card event): both cards are shown in the selection window (faceup), the one chosen is the enemy's boost card, the other goes on top of the encounter deck. Draws 1 card per printed icon ([star] and [boost]) of the chosen card. No \"if\" around the swap: its \"then\" tasks run after the forget_variable tasks. Choosing the current boost card gives it to the same host (nothing happens) and excludes it from the move"
 	},
 	"Falcon's Flock": {
 		"uses": {

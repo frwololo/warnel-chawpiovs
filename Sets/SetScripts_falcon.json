@@ -316,7 +316,151 @@
 		}
 	},
 	"Up, Up, and Away": {
-		"TODO": "look at the facedown boost card and the top encounter card, may swap, draw 1 per icon"
+		"response_script_executed": {
+			"display_section": "hero response",
+			"condition_board": {
+				"func_name": "current_activation_status",
+				"func_params": {
+					"type": "attack"
+				}
+			},
+			"is_optional_hand": true,
+			"hand": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"hero_response"
+					]
+				},
+				{
+					"name": "save_variable",
+					"var_name": "my_uuaa_enemy",
+					"var_type": "subject",
+					"value": "trigger",
+					"force_run_at_prime": true
+				},
+				{
+					"name": "view_card",
+					"needs_selection": true,
+					"selection_count": 1,
+					"selection_type": "equal",
+					"display_title": "the boost card it was given",
+					"subject": "attachments",
+					"attachments_host": "my_uuaa_enemy",
+					"subject_count": "all",
+					"filter_state_attachment": [
+						{
+							"filter_func": {
+								"func_name": "is_boost"
+							}
+						}
+					]
+				},
+				{
+					"name": "save_variable",
+					"var_name": "my_uuaa_boost",
+					"var_type": "subject",
+					"value": "previous"
+				},
+				{
+					"name": "view_card",
+					"subject": "index",
+					"subject_index": "top",
+					"subject_count": 1,
+					"src_container": "deck_villain"
+				},
+				{
+					"name": "sequence",
+					"sequence_ability": "do_swap"
+				}
+			],
+			"event_filters": {
+				"script_executed_trigger": "draw_boost_card"
+			}
+		},
+		"do_swap": {
+			"all": {
+				"_rules": {
+					"forced": true
+				},
+				"Swap the cards": [
+					{
+						"name": "nop",
+						"subject": "index",
+						"subject_index": "top",
+						"subject_count": 1,
+						"src_container": "deck_villain"
+					},
+					{
+						"name": "save_variable",
+						"var_name": "my_uuaa_top",
+						"var_type": "subject",
+						"value": "previous"
+					},
+					{
+						"name": "give_as_boost_card",
+						"subject": "my_uuaa_top",
+						"host": "my_uuaa_enemy"
+					},
+					{
+						"name": "move_card_to_container",
+						"subject": "my_uuaa_boost",
+						"dest_container": "deck_villain",
+						"dest_index": "top"
+					},
+					{
+						"name": "draw_cards",
+						"subject": "my_hero",
+						"amount": {
+							"func_name": "count_boost_icons",
+							"func_params": {
+								"subject": "my_uuaa_top",
+								"count_star_icons": true
+							}
+						}
+					},
+					{
+						"name": "sequence",
+						"sequence_ability": "do_forget"
+					}
+				],
+				"Keep them": [
+					{
+						"name": "draw_cards",
+						"subject": "my_hero",
+						"amount": {
+							"func_name": "count_boost_icons",
+							"func_params": {
+								"subject": "my_uuaa_boost",
+								"count_star_icons": true
+							}
+						}
+					},
+					{
+						"name": "sequence",
+						"sequence_ability": "do_forget"
+					}
+				]
+			}
+		},
+		"do_forget": {
+			"all": [
+				{
+					"name": "forget_variable",
+					"var_name": "my_uuaa_enemy"
+				},
+				{
+					"name": "forget_variable",
+					"var_name": "my_uuaa_boost"
+				},
+				{
+					"name": "forget_variable",
+					"var_name": "my_uuaa_top"
+				}
+			]
+		},
+		"_comments": "after an attacking enemy is given a boost card (script_executed by the draw_boost_card event). Draws 1 card per printed icon ([star] and [boost]) of the boost card it ends up with"
 	},
 	"Falcon's Flock": {
 		"uses": {

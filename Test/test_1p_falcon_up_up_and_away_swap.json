@@ -1,0 +1,99 @@
+{
+	"_comments": "Up, Up, and Away (any hero can play it): Rhino is given Stampede (1 boost icon) as a boost card. Iron Man swaps it with the top encounter card, Explosion (2 boost icons): Rhino attacks with Explosion as his boost card (2+2 damage), Stampede goes back on top of the encounter deck, Iron Man draws 2 cards",
+	"init": {
+		"phase": "VILLAIN_ACTIVATES",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Iron Man"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				"01094"
+			],
+			"deck_villain": [
+				"01104",
+				"01111",
+				"01106"
+			],
+			"schemes": [
+				"01097b"
+			],
+			"deck1": [
+				"01085",
+				"01086",
+				"01087"
+			],
+			"identity1": [
+				"Iron Man"
+			],
+			"hand1": [
+				"Up, Up, and Away"
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "play",
+			"value": "Up, Up, and Away"
+		},
+		{
+			"type": "choose",
+			"value": "Swap the cards"
+		},
+		{
+			"type": "select",
+			"value": "cancel",
+			"_comments": "no defender"
+		},
+		{
+			"type": "other",
+			"value": "wait_for_player_turn"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Iron Man"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				"01094"
+			],
+			"deck_villain": [
+				"01104",
+				"01106"
+			],
+			"discard_villain": [
+				"01111"
+			],
+			"schemes": [
+				"01097b"
+			],
+			"deck1": [
+				"01085"
+			],
+			"identity1": [
+				{
+					"card": "Iron Man",
+					"tokens": {
+						"damage": 4
+					}
+				}
+			],
+			"hand1": [
+				"01086",
+				"01087"
+			],
+			"discard1": [
+				"Up, Up, and Away"
+			]
+		}
+	}
+}

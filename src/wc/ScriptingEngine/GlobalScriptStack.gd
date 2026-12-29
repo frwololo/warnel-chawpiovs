@@ -1604,6 +1604,11 @@ func flush_script(stack_object):
 			trigger_details["stack_object"] = stack_object
 			trigger_details["event_object"] = stack_object.get_first_task()
 			trigger_details["script_executed_trigger"] = trigger_details.get("trigger_type", "")
+			#a task that is its own stack event: its task name (Up, Up, and
+			#Away: "script_executed_trigger": "draw_boost_card", after an
+			#enemy is given a boost card)
+			if !trigger_details["script_executed_trigger"] and stack_object is SimplifiedStackScript:
+				trigger_details["script_executed_trigger"] = stack_object.task_name
 			#some cards specifically target "abilities" per opposition to "default" (basic power) actions
 			var tags = trigger_details.get("tags", [])
 			if tags == null:

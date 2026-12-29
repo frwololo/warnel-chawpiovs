@@ -594,13 +594,9 @@
 						"name": "constraints",
 						"is_cost": true,
 						"tags": [
-							"action_ability"
+							"action_ability",
+							"first_player"
 						]
-					},
-					{
-						"name": "nop",
-						"is_cost": true,
-						"_comments": "TODO First Player Action: only the first player"
 					},
 					{
 						"name": "add_threat",
@@ -623,13 +619,9 @@
 						"name": "constraints",
 						"is_cost": true,
 						"tags": [
-							"action_ability"
+							"action_ability",
+							"first_player"
 						]
-					},
-					{
-						"name": "nop",
-						"is_cost": true,
-						"_comments": "TODO First Player Action: only the first player"
 					},
 					{
 						"name": "pay_cost",
@@ -648,13 +640,9 @@
 						"name": "constraints",
 						"is_cost": true,
 						"tags": [
-							"action_ability"
+							"action_ability",
+							"first_player"
 						]
-					},
-					{
-						"name": "nop",
-						"is_cost": true,
-						"_comments": "TODO First Player Action: only the first player"
 					},
 					{
 						"name": "pay_cost",
@@ -693,13 +681,9 @@
 						"name": "constraints",
 						"is_cost": true,
 						"tags": [
-							"action_ability"
+							"action_ability",
+							"first_player"
 						]
-					},
-					{
-						"name": "nop",
-						"is_cost": true,
-						"_comments": "TODO First Player Action: only the first player"
 					},
 					{
 						"name": "deal_damage",
@@ -716,13 +700,9 @@
 						"name": "constraints",
 						"is_cost": true,
 						"tags": [
-							"action_ability"
+							"action_ability",
+							"first_player"
 						]
-					},
-					{
-						"name": "nop",
-						"is_cost": true,
-						"_comments": "TODO First Player Action: only the first player"
 					},
 					{
 						"name": "pay_cost",
@@ -741,13 +721,9 @@
 						"name": "constraints",
 						"is_cost": true,
 						"tags": [
-							"action_ability"
+							"action_ability",
+							"first_player"
 						]
-					},
-					{
-						"name": "nop",
-						"is_cost": true,
-						"_comments": "TODO First Player Action: only the first player"
 					},
 					{
 						"name": "discard",

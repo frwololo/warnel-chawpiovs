@@ -5,7 +5,7 @@
 		"heroes": [
 			{
 				"herodeckdata": {
-					"hero": "Iron Man"
+					"hero": "Falcon #53001a"
 				}
 			}
 		],
@@ -15,8 +15,8 @@
 			],
 			"deck_villain": [
 				"01104",
-				"01111",
-				"01106"
+				"Assault #01187",
+				"Hydra Regular"
 			],
 			"schemes": [
 				"01097b"
@@ -27,7 +27,7 @@
 				"01087"
 			],
 			"identity1": [
-				"Iron Man"
+				"Falcon #53001a"
 			],
 			"hand1": [
 				"Up, Up, and Away"
@@ -36,18 +36,28 @@
 	},
 	"actions": [
 		{
-			"type": "play",
-			"value": "Up, Up, and Away"
-		},
-		{
-			"type": "choose",
-			"value": "Swap the cards"
-		},
+			"type": "other",
+			"value": "gain_control"
+		},	
 		{
 			"type": "select",
 			"value": "cancel",
 			"_comments": "no defender"
+		},	
+		{
+			"type": "play",
+			"value": "Up, Up, and Away"
 		},
+		{
+			"type": "pass",
+			"value": 1,
+			"_comments": "skip Falcon's ability"
+		},		
+		{
+			"type": "choose",
+			"value": "Swap the cards"
+		},
+
 		{
 			"type": "other",
 			"value": "wait_for_player_turn"
@@ -58,7 +68,7 @@
 		"heroes": [
 			{
 				"herodeckdata": {
-					"hero": "Iron Man"
+					"hero": "Falcon 53001a"
 				}
 			}
 		],
@@ -71,7 +81,7 @@
 				"01106"
 			],
 			"discard_villain": [
-				"01111"
+				"Assault #01187"
 			],
 			"schemes": [
 				"01097b"
@@ -81,11 +91,14 @@
 			],
 			"identity1": [
 				{
-					"card": "Iron Man",
+					"card": "Falcon #53001a",
 					"tokens": {
 						"damage": 4
 					}
 				}
+			],
+			"enemies1": [
+				"Hydra Regular"
 			],
 			"hand1": [
 				"01086",

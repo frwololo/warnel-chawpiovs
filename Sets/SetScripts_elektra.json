@@ -855,7 +855,238 @@
 		}
 	},
 	"Moon Knight - Marc Spector": {
-		"TODO": "Interrupt: when Moon Knight defends, spend up to 3 resources -> if you spent at least 1: [energy] prevent 2 damage from this attack; [mental] discard 1 boost card from the attacker; [physical] deal 2 damage to the attacker"
+		"interrupt_defender_chosen": {
+			"trigger": "self",
+			"board": {
+				"Prevent 2 damage": [
+					{
+						"name": "pay_cost",
+						"cost": {
+							"energy": 1
+						},
+						"is_cost": true
+					},
+					{
+						"name": "add_script",
+						"subject": "self",
+						"end_condition": "enemy_attack_happened",
+						"script": {
+							"alterants": {
+								"board": [
+									{
+										"filter_task": "get_property",
+										"filter_property_name": "defense",
+										"alteration": 2,
+										"trigger": "self"
+									}
+								]
+							}
+						}
+					}
+				],
+				"Discard 1 boost card": [
+					{
+						"name": "pay_cost",
+						"cost": {
+							"mental": 1
+						},
+						"is_cost": true
+					},
+					{
+						"name": "discard",
+						"subject": "attachments",
+						"attachments_host": "current_attacker",
+						"subject_count": "all",
+						"needs_selection": true,
+						"selection_count": 1,
+						"selection_type": "equal",
+						"filter_state_attachment": [
+							{
+								"filter_func": {
+									"func_name": "is_boost"
+								}
+							}
+						]
+					}
+				],
+				"2 damage to the attacker": [
+					{
+						"name": "pay_cost",
+						"cost": {
+							"physical": 1
+						},
+						"is_cost": true
+					},
+					{
+						"name": "deal_damage",
+						"amount": 2,
+						"subject": "current_attacker"
+					}
+				],
+				"Prevent 2 damage, Discard 1 boost card": [
+					{
+						"name": "pay_cost",
+						"cost": {
+							"energy": 1,
+							"mental": 1
+						},
+						"is_cost": true
+					},
+					{
+						"name": "add_script",
+						"subject": "self",
+						"end_condition": "enemy_attack_happened",
+						"script": {
+							"alterants": {
+								"board": [
+									{
+										"filter_task": "get_property",
+										"filter_property_name": "defense",
+										"alteration": 2,
+										"trigger": "self"
+									}
+								]
+							}
+						}
+					},
+					{
+						"name": "discard",
+						"subject": "attachments",
+						"attachments_host": "current_attacker",
+						"subject_count": "all",
+						"needs_selection": true,
+						"selection_count": 1,
+						"selection_type": "equal",
+						"filter_state_attachment": [
+							{
+								"filter_func": {
+									"func_name": "is_boost"
+								}
+							}
+						]
+					}
+				],
+				"Prevent 2 damage, 2 damage to the attacker": [
+					{
+						"name": "pay_cost",
+						"cost": {
+							"energy": 1,
+							"physical": 1
+						},
+						"is_cost": true
+					},
+					{
+						"name": "add_script",
+						"subject": "self",
+						"end_condition": "enemy_attack_happened",
+						"script": {
+							"alterants": {
+								"board": [
+									{
+										"filter_task": "get_property",
+										"filter_property_name": "defense",
+										"alteration": 2,
+										"trigger": "self"
+									}
+								]
+							}
+						}
+					},
+					{
+						"name": "deal_damage",
+						"amount": 2,
+						"subject": "current_attacker"
+					}
+				],
+				"Discard 1 boost card, 2 damage to the attacker": [
+					{
+						"name": "pay_cost",
+						"cost": {
+							"mental": 1,
+							"physical": 1
+						},
+						"is_cost": true
+					},
+					{
+						"name": "discard",
+						"subject": "attachments",
+						"attachments_host": "current_attacker",
+						"subject_count": "all",
+						"needs_selection": true,
+						"selection_count": 1,
+						"selection_type": "equal",
+						"filter_state_attachment": [
+							{
+								"filter_func": {
+									"func_name": "is_boost"
+								}
+							}
+						]
+					},
+					{
+						"name": "deal_damage",
+						"amount": 2,
+						"subject": "current_attacker"
+					}
+				],
+				"Prevent 2 damage, Discard 1 boost card, 2 damage to the attacker": [
+					{
+						"name": "pay_cost",
+						"cost": {
+							"energy": 1,
+							"mental": 1,
+							"physical": 1
+						},
+						"is_cost": true
+					},
+					{
+						"name": "add_script",
+						"subject": "self",
+						"end_condition": "enemy_attack_happened",
+						"script": {
+							"alterants": {
+								"board": [
+									{
+										"filter_task": "get_property",
+										"filter_property_name": "defense",
+										"alteration": 2,
+										"trigger": "self"
+									}
+								]
+							}
+						}
+					},
+					{
+						"name": "discard",
+						"subject": "attachments",
+						"attachments_host": "current_attacker",
+						"subject_count": "all",
+						"needs_selection": true,
+						"selection_count": 1,
+						"selection_type": "equal",
+						"filter_state_attachment": [
+							{
+								"filter_func": {
+									"func_name": "is_boost"
+								}
+							}
+						]
+					},
+					{
+						"name": "deal_damage",
+						"amount": 2,
+						"subject": "current_attacker"
+					}
+				],
+				"Don't spend": [
+					{
+						"name": "nop",
+						"is_cost": true
+					}
+				]
+			}
+		},
+		"_comments": "spend up to 3 resources (as Husk). Prevent 2 damage: +2 DEF for this attack"
 	},
 	"Moondragon - Heather Douglas": {
 		"interrupt": {
@@ -1290,7 +1521,79 @@
 		}
 	},
 	"Stealth Mastery": {
-		"TODO": "Forced Interrupt: when you attack or are attacked, choose to either increase or reduce the damage that attack deals by 3. Put Stealth Mastery on top of your deck"
+		"interrupt_attack_started": {
+			"display_section": "forced interrupt",
+			"trigger": "my_hero",
+			"board": {
+				"_rules": {
+					"forced": true
+				},
+				"Increase the damage by 3": [
+					{
+						"name": "increase",
+						"amount": 3,
+						"subject": "interrupted_event"
+					},
+					{
+						"name": "move_card_to_container",
+						"subject": "self",
+						"dest_container": "deck",
+						"dest_index": "top"
+					}
+				],
+				"Reduce the damage by 3": [
+					{
+						"name": "increase",
+						"amount": -3,
+						"subject": "interrupted_event"
+					},
+					{
+						"name": "move_card_to_container",
+						"subject": "self",
+						"dest_container": "deck",
+						"dest_index": "top"
+					}
+				]
+			}
+		},
+		"interrupt_enemy_initiates_attack": {
+			"display_section": "forced interrupt",
+			"event_filters": {
+				"target": "my_hero"
+			},
+			"board": {
+				"_rules": {
+					"forced": true
+				},
+				"Increase the damage by 3": [
+					{
+						"name": "increase",
+						"amount": 3,
+						"subject": "interrupted_event"
+					},
+					{
+						"name": "move_card_to_container",
+						"subject": "self",
+						"dest_container": "deck",
+						"dest_index": "top"
+					}
+				],
+				"Reduce the damage by 3": [
+					{
+						"name": "increase",
+						"amount": -3,
+						"subject": "interrupted_event"
+					},
+					{
+						"name": "move_card_to_container",
+						"subject": "self",
+						"dest_container": "deck",
+						"dest_index": "top"
+					}
+				]
+			}
+		},
+		"_comments": "when you attack (attack_started) or are attacked (enemy_initiates_attack)"
 	},
 	"Stone": {
 		"interrupt_card_dies": {

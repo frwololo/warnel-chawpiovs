@@ -841,7 +841,48 @@
 		}
 	},
 	"Deathcry - Sharra Neramani": {
-		"TODO": "deal your hero 1 damage → -1 consequential damage for this basic attack"
+		"interrupt_attack_started": {
+			"trigger": "self",
+			"event_filters": {
+				"tags": [
+					"basic power"
+				]
+			},
+			"is_optional_board": true,
+			"board": [
+				{
+					"name": "constraints",
+					"is_cost": true,
+					"tags": [
+						"hero_interrupt"
+					]
+				},
+				{
+					"name": "deal_damage",
+					"amount": 1,
+					"subject": "my_hero",
+					"is_cost": true
+				},
+				{
+					"name": "add_script",
+					"subject": "self",
+					"end_condition": "attack_happened",
+					"script": {
+						"alterants": {
+							"board": [
+								{
+									"filter_task": "get_property",
+									"filter_property_name": "attack_cost",
+									"alteration": -1,
+									"trigger": "self"
+								}
+							]
+						}
+					}
+				}
+			]
+		},
+		"_comments": "the consequential damage is computed before attack_happened"
 	},
 	"Namora - Aquaria Neptunia": {
 		"alterants": {
@@ -1057,12 +1098,39 @@
 					"is_cost": true
 				},
 				{
-					"name": "nop",
-					"subject": "a_player"
+					"name": "add_script",
+					"subject": "a_player",
+					"end_condition": {
+						"event": "card_played",
+						"event_filters": {
+							"filter_state_trigger": [
+								"ally"
+							]
+						}
+					},
+					"script": {
+						"alterants": {
+							"all": [
+								{
+									"filter_task": "get_property",
+									"filter_property_name": "cost",
+									"filter_state_trigger": [
+										{
+											"filter_properties": {
+												"type_code": "ally"
+											},
+											"filter_same_controller": true
+										}
+									],
+									"alteration": -666
+								}
+							]
+						}
+					}
 				}
 			]
 		},
-		"TODO": "reduce the cost of the next ally that player plays this phase to 0"
+		"_comments": "the chosen identity's allies cost 0 until an ally is played (by anyone)"
 	},
 	"\"Avenge Me!\"": {
 		"attach_upgrade_to_target": {
@@ -1412,7 +1480,12 @@
 			"display_section": "forced response",
 			"event_filters": {
 				"target": "self",
-				"damage": ">0"
+				"damage": ">0",
+				"filter_state_event_source": [
+					{
+						"filter_same_controller": true
+					}
+				]
 			},
 			"board": {
 				"_rules": {
@@ -1434,8 +1507,7 @@
 						"subject": "self"
 					}
 				]
-			},
-			"_comments": "TODO only characters you control"
+			}
 		}
 	},
 	"Olympic Feud": {

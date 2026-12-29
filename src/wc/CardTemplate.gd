@@ -5881,7 +5881,7 @@ func current_activation_status(params:Dictionary, _script:ScriptTask = null) -> 
 		if undefended and script.subjects:
 			if !script.has_tag("undefended"):
 				return false
-		if !undefended and !scripts.subjects:
+		if !undefended and !script.subjects:
 			return false
 			
 	return true				 	

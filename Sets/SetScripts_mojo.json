@@ -555,11 +555,34 @@
 		"reveal_hero": {
 			"all": [
 				{
+					"name": "add_script",
+					"subject": "The Challengers",
+					"end_condition": "enemy_attack_happened",
+					"script": {
+						"defense_happened": {
+							"event_filters": {
+								"damage": "<1",
+								"filter_state_event_target": [
+									"hero"
+								]
+							},
+							"board": [
+								{
+									"name": "mod_tokens",
+									"token_name": "ratings",
+									"modification": 2,
+									"subject": "self"
+								}
+							]
+						}
+					}
+				},
+				{
 					"name": "villain_attacks_you"
 				}
 			]
 		},
-		"TODO": "If a hero defends against this attack and takes no damage, place 2 ratings counters on The Challengers"
+		"_comments": "as Hard to Ignore: a hero defended and took no damage (defense_happened, for this attack only)"
 	},
 	"Stage Fright": {
 		"reveal": {
@@ -1205,8 +1228,7 @@
 					"subject": "my_hero"
 				}
 			]
-		},
-		"_comments": "TODO 'after your turn ends' is checked once per player phase, not per player"
+		}
 	},
 	"Mojo - 2": {
 		"phase_ended": {
@@ -1299,7 +1321,6 @@
 				}
 			]
 		},
-		"_comments": "TODO 'after your turn ends' is checked once per player phase, not per player",
 		"reveal": {
 			"all": [
 				{
@@ -1406,7 +1427,6 @@
 				}
 			]
 		},
-		"_comments": "TODO 'after your turn ends' is checked once per player phase, not per player",
 		"reveal": {
 			"all": [
 				{
@@ -1787,10 +1807,10 @@
 					{
 						"name": "pay_cost",
 						"cost": {
-							"unc": 2
+							"unc": 2,
+							"type_constraint": "different"
 						},
-						"is_cost": true,
-						"_comments": "TODO 2 different resource types"
+						"is_cost": true
 					}
 				],
 				"Mojo schemes": [
@@ -1901,7 +1921,25 @@
 				}
 			]
 		},
-		"TODO": "Each other encounter card gains incite 1"
+		"response_reveal_encounter": {
+			"display_section": "forced response",
+			"trigger": "another",
+			"filter_state_trigger": [
+				{
+					"filter_properties": {
+						"faction_code": "encounter"
+					}
+				}
+			],
+			"board": [
+				{
+					"name": "add_threat",
+					"amount": 1,
+					"subject": "main_scheme"
+				}
+			],
+			"_comments": "each other encounter card gains incite 1 (the incite macro, after the reveal)"
+		}
 	},
 	"Build the Case": {
 		"card_moved_to_board": {
@@ -2503,7 +2541,41 @@
 				}
 			]
 		},
-		"TODO": "Each ally takes -1 consequential damage after attacking a minion"
+		"interrupt_attack_started": {
+			"display_section": "forced interrupt",
+			"filter_state_trigger": [
+				"ally"
+			],
+			"condition_board": {
+				"func_name": "check_validity",
+				"func_params": {
+					"subject": "trigger_details_target",
+					"filter_state_trigger": [
+						"minion"
+					]
+				}
+			},
+			"board": [
+				{
+					"name": "add_script",
+					"subject": "trigger",
+					"end_condition": "attack_happened",
+					"script": {
+						"alterants": {
+							"board": [
+								{
+									"filter_task": "get_property",
+									"filter_property_name": "attack_cost",
+									"alteration": -1,
+									"trigger": "self"
+								}
+							]
+						}
+					}
+				}
+			],
+			"_comments": "-1 consequential damage for an ally attacking a minion"
+		}
 	},
 	"Bandolier of Stakes": {
 		"_surge": {},
@@ -2710,20 +2782,26 @@
 			"all": [
 				{
 					"name": "nop",
-					"is_cost": true,
 					"subject": "boardseek_and_choose",
 					"filter_state_seek": [
 						"group_allies_my_hero"
 					]
 				},
 				{
-					"name": "host_card",
-					"host": "self",
-					"subject": "previous",
-					"tags": [
-						"facedown"
-					],
-					"_comments": "TODO 'defeat an ally and place it facedown under Werewolf Pack'"
+					"name": "save_variable",
+					"var_name": "my_wolf_ally",
+					"var_type": "subject",
+					"value": "previous",
+					"force_run_at_prime": true
+				},
+				{
+					"name": "defeat_card",
+					"subject": "my_wolf_ally"
+				},
+				{
+					"name": "sequence",
+					"sequence_ability": "do_tuck",
+					"delay_until_no_activity": true
 				}
 			]
 		},
@@ -2749,6 +2827,22 @@
 					"name": "heal",
 					"amount": "all",
 					"subject": "self"
+				}
+			]
+		},
+		"do_tuck": {
+			"all": [
+				{
+					"name": "tuck_card_under_me",
+					"host": "self",
+					"subject": "my_wolf_ally",
+					"tags": [
+						"facedown"
+					]
+				},
+				{
+					"name": "forget_variable",
+					"var_name": "my_wolf_ally"
 				}
 			]
 		}
@@ -3043,7 +3137,19 @@
 				}
 			]
 		},
-		"TODO": "Treat the printed text box of each support you control as blank"
+		"alterants": {
+			"all": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "blank_printed_text_box",
+					"alteration": 1,
+					"filter_same_controller": true,
+					"filter_state_trigger": [
+						"support"
+					]
+				}
+			]
+		}
 	},
 	"Growing Pains": {
 		"card_moved_to_board": {

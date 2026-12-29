@@ -383,8 +383,13 @@ const OPTIONAL_SIGNALS:= [
 #CardTemplate._compute_signal_registrations)
 #engage_minion: a minion engaging a player (Target Spotter: "When a minion
 #would engage a player")
+#tuck_card_under_me (Silk Sense Overload: "When a card would be tucked under
+#your identity"), attach_to_card (Fixer: "When a Tech attachment would be
+#attached to the villain"): ScriptingEngine.put_task_on_stack_if_interrupted
 const OPTIONAL_STACK_TASKS:= [
+	"attach_to_card",
 	"engage_minion",
+	"tuck_card_under_me",
 ]
 
 #unless a card registers an interrupt, these signals will
@@ -1396,14 +1401,7 @@ const EXCLUDED_FACTIONS := [
 const BETA_SETS:= [
 	"twc",
 	"toafk",
-	"mojo",
-	"silk",
-	"falcon",
 	"tt",
-	"wonder_man",
-	"hercules",
-	"elektra",
-	"shadowland"
 ]
 
 const SERVER_RESOURCES_URL = "/wc/resources/"
@@ -1496,7 +1494,7 @@ const SCRIPT_BREAKPOINT_TRIGGER_NAME := "interrupt_thwart_started"
 
 
 const GAME_VERSION := "1.11.1"
-const BUILD_NUMBER := "20261226-2028"
+const BUILD_NUMBER := "20261229-1111"
 const VERSION_CHECK_URL := "https://api.github.com/repos/frwololo/warnel-chawpiovs/releases"
 const GITHUB_URL := "https://github.com/frwololo/warnel-chawpiovs/releases"
 

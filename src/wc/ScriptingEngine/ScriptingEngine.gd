@@ -2015,7 +2015,44 @@ func tuck_under_card(script: ScriptTask) -> int:
 
 func tuck_card_under_me(script: ScriptTask) -> int:
 	script.script_definition["tags"] = ["as_inactive_attachment"] + script.get_property(SP.KEY_TAGS)
+	if put_task_on_stack_if_interrupted(script, {"host_card": _get_host_from_script(script)}):
+		return CFConst.ReturnCode.CHANGED
 	return host_card(script)
+
+#the card a host_card / tuck_card_under_me task attaches its subjects to
+func _get_host_from_script(script: ScriptTask):
+	var host = script.owner
+	var host_str = script.get_property_raw("host", "")
+	if host_str and typeof(host_str) == TYPE_STRING:
+		host = script._local_find_subjects(0, CFInt.RunType.NORMAL, {"subject" : host_str})
+		host = host[0] if host else null
+	return host
+
+#Tasks of CFConst.OPTIONAL_STACK_TASKS run right away, unless a card in play
+#can interrupt them: then they become a stack event (interrupt_<task name>,
+#replacement_effect on the interrupted event: Silk Sense Overload changes
+#the host of tuck_card_under_me). Costs always run right away.
+#details: added to the stack event's definition and trigger details (event
+#filters). Returns true if the task was put on the stack
+func put_task_on_stack_if_interrupted(script: ScriptTask, details := {}) -> bool:
+	if costs_dry_run() or script.is_cost:
+		return false
+	if script.get_property("_stack_event", false):
+		return false
+	if !gameData.task_has_interrupt_in_play(script.script_name):
+		return false
+	var definition = script.script_definition.duplicate()
+	definition["_stack_event"] = true
+	var trigger_details = script.trigger_details.duplicate() if script.trigger_details else {}
+	for key in details:
+		definition[key] = details[key]
+		trigger_details[key] = details[key]
+	var task = ScriptTask.new(script.owner, definition, script.trigger_object, trigger_details)
+	task.set_subjects(script.subjects.duplicate())
+	var stack_event = SimplifiedStackScript.new(task)
+	stack_event.add_log(script.script_name + " put on the stack (interrupt in play)")
+	gameData.theStack.add_script(stack_event)
+	return true
 
 
 func detach(script: ScriptTask) -> int:	
@@ -2039,6 +2076,10 @@ func attach_to_card(script: ScriptTask) -> int:
 	if !SP.check_attachment_validity(host, script.owner):
 		return CFConst.ReturnCode.FAILED
 	
+	#Fixer: "interrupt_attach_to_card", replacement_effect on its subject
+	if put_task_on_stack_if_interrupted(script, {"host_card": host}):
+		return CFConst.ReturnCode.CHANGED
+
 	if !costs_dry_run():
 		if script.has_tag("skip_attach_rule"):
 			skip_attach_rules(script)

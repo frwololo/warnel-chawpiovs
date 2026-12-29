@@ -1377,7 +1377,85 @@
 				}
 			]
 		},
-		"TODO": "redirect cards tucked under your identity by player card effects here; discard/remove at 2/3 tucked"
+		"interrupt_tuck_card_under_me": {
+			"display_section": "forced interrupt",
+			"event_filters": {
+				"host_card": "my_identity",
+				"filter_state_event_source": [
+					{
+						"filter_properties": {
+							"faction_code": "encounter",
+							"comparison": "ne"
+						}
+					}
+				]
+			},
+			"board": [
+				{
+					"name": "replacement_effect",
+					"subject": "interrupted_event",
+					"replacements": {
+						"host": "Silk Sense Overload"
+					}
+				}
+			]
+		},
+		"card_attached": {
+			"display_section": "forced interrupt",
+			"event_filters": {
+				"host_card": "self"
+			},
+			"board": [
+				{
+					"name": "if",
+					"func_name": "count_attachments>=3",
+					"func_params": {
+						"subject": "self"
+					},
+					"then": [
+						{
+							"name": "move_card_to_container",
+							"subject": "self",
+							"dest_container": "removed_from_game"
+						}
+					],
+					"else": [
+						{
+							"name": "if",
+							"func_name": "count_attachments==2",
+							"func_params": {
+								"subject": "self"
+							},
+							"then": [
+								{
+									"name": "sequence",
+									"sequence_ability": "do_choose"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		"_comments": "a card a player card would tuck under your identity is tucked here instead (host replaced). With 2 tucked cards you may discard it, 3 or more: removed from the game",
+		"do_choose": {
+			"board": {
+				"_rules": {
+					"forced": true
+				},
+				"Discard Silk Sense Overload": [
+					{
+						"name": "discard",
+						"subject": "self"
+					}
+				],
+				"Keep it": [
+					{
+						"name": "nop"
+					}
+				]
+			}
+		}
 	},
 	"Morlun": {
 		"alterants": {
@@ -1511,7 +1589,37 @@
 				}
 			]
 		},
-		"TODO": "After a player card effect discards this card from under an identity, that identity takes 2 damage"
+		"card_discarded": {
+			"display_section": "forced response",
+			"trigger": "self",
+			"event_filters": {
+				"filter_state_event_source": [
+					{
+						"filter_properties": {
+							"faction_code": "encounter",
+							"comparison": "ne"
+						}
+					}
+				]
+			},
+			"condition_board": {
+				"func_name": "check_validity",
+				"func_params": {
+					"subject": "trigger_details_host",
+					"filter_state_trigger": [
+						"group_identities"
+					]
+				}
+			},
+			"all": [
+				{
+					"name": "deal_damage",
+					"amount": 2,
+					"subject": "trigger_details_host"
+				}
+			],
+			"_comments": "discarded by a player card (card_discarded: event_object is the discard task) from under an identity (host)"
+		}
 	},
 	"Spider-Man 2099 - Miguel O'Hara": {
 		"response": {

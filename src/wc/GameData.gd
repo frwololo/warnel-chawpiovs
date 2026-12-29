@@ -2931,6 +2931,16 @@ func engage_minion_needs_stack(card, grid_name:String) -> bool:
 			return true
 	return false
 
+#true if a card in play has an interrupt or response for this task
+#(CFConst.OPTIONAL_STACK_TASKS: tuck_card_under_me for Silk Sense Overload)
+func task_has_interrupt_in_play(task_name:String) -> bool:
+	if scripting_bus.get_signal_registered(task_name) != WCScriptingBus.SignalLevel.INTERRUPT:
+		return false
+	for listener in scripting_bus.registered_interrupt_signals.get(task_name, {}):
+		if is_instance_valid(listener) and listener.get_parent() == cfc.NMAP.board:
+			return true
+	return false
+
 #engage_minion moves the card to grid_name when the stack executes it
 func add_engage_minion_to_stack(card, grid_name:String, owner = null, tags = []):
 	if !owner:

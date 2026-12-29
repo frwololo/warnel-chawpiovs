@@ -1,0 +1,84 @@
+{
+	"_comments": "Silk Sense Overload: a card a player card would tuck under your identity (Albert Moon) is tucked under Silk Sense Overload instead (interrupt_tuck_card_under_me, host replaced)",
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Silk #52001a"
+				}
+			}
+		],
+		"board": {
+			"deck_villain": [
+				"01182",
+				"01187"
+			],
+			"villain": [
+				"01094"
+			],
+			"schemes": [
+				"01097b"
+			],
+			"identity1": [
+				"Cindy Moon #52001b"
+			],
+			"upgrade_support1": [
+				"Albert Moon"
+			],
+			"others": [
+				{
+					"card": "Silk Sense Overload",
+					"host": "Cindy Moon"
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "activate",
+			"value": "Albert Moon"
+		},
+		{
+			"type": "choose",
+			"value": "Tuck the top encounter card"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Silk #52001a"
+				}
+			}
+		],
+		"board": {
+			"deck_villain": [
+				"01182"
+			],
+			"villain": [
+				"01094"
+			],
+			"schemes": [
+				"01097b"
+			],
+			"identity1": [
+				"Cindy Moon #52001b"
+			],
+			"upgrade_support1": [
+				"Albert Moon"
+			],
+			"others": [
+				{
+					"card": "Silk Sense Overload",
+					"host": "Cindy Moon"
+				},
+				{
+					"card": "01187",
+					"host": "Silk Sense Overload"
+				}
+			]
+		}
+	}
+}

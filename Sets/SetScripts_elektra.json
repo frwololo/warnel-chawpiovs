@@ -281,20 +281,14 @@
 					]
 				},
 				{
-					"name": "save_variable",
-					"var_name": "my_host",
-					"var_type": "subject",
-					"value": "host"
+					"name": "attack",
+					"amount": 3,
+					"subject": "host"
 				},
 				{
 					"name": "discard",
 					"subject": "self",
 					"is_cost": true
-				},
-				{
-					"name": "attack",
-					"amount": 3,
-					"subject": "my_host"
 				}
 			]
 		},
@@ -305,7 +299,7 @@
 				}
 			]
 		}
-	},	
+	},
 	"Daredevil - Matt Murdock": {
 		"response": {
 			"event_name": [

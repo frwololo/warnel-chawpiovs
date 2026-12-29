@@ -1,0 +1,66 @@
+{
+	"_comments": "Fixer: a non-scenario-specific Tech attachment that would attach to the villain (Advanced Glider) attaches to Fixer instead (interrupt_attach_to_card, subject replaced)",
+	"init": {
+		"phase": "VILLAIN_DEAL_ENCOUNTER",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Spider-Man"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				"01094"
+			],
+			"deck_villain": [
+				"Advanced Glider"
+			],
+			"schemes": [
+				"01097b"
+			],
+			"enemies1": [
+				"Fixer"
+			],
+			"identity1": [
+				"Spider-Man"
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "other",
+			"value": "wait_for_player_turn"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Spider-Man"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				"01094"
+			],
+			"schemes": [
+				"01097b"
+			],
+			"enemies1": [
+				"Fixer"
+			],
+			"others": [
+				{
+					"card": "Advanced Glider",
+					"host": "Fixer"
+				}
+			],
+			"identity1": [
+				"Spider-Man"
+			]
+		}
+	}
+}

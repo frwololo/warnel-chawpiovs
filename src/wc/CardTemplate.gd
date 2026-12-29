@@ -3652,6 +3652,7 @@ func get_discard_pile_name() -> String:
 func discard(script = null):	
 	var parent = get_parent()
 	var source = parent.get_name().to_lower() if parent else ""
+	var previous_host = current_host_card
 	var hero_id = WCScriptingEngine.get_hero_id_from_script(script) if script else get_controller_hero_id()
 	var tags = script.get_property(SP.KEY_TAGS, []) if script else []
 	#a boost card discarded once resolved (Loki the Rascal: "after you resolve
@@ -3668,12 +3669,19 @@ func discard(script = null):
 
 	#card_discarded (Mojo in the Middle: "after a player discards an
 	#obligation": "event_filters": {"source": "board"}). tags: the discard
-	#task's, plus "boost" for a boost card
-	scripting_bus.emit_signal_on_stack("card_discarded", self, {
+	#task's, plus "boost" for a boost card. host: the card it was attached
+	#or tucked under (subject trigger_details_host). event_object: the discard
+	#task (filter_state_event_source)
+	var details = {
 		"source": source,
 		"trigger_identity_id": hero_id,
 		"tags": tags,
-	})
+	}
+	if is_instance_valid(previous_host):
+		details["host"] = previous_host
+	if script:
+		details["event_object"] = script
+	scripting_bus.emit_signal_on_stack("card_discarded", self, details)
 
 func can_attack():
 	var atk = get_property("attack", null)

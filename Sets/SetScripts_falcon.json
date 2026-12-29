@@ -1905,7 +1905,37 @@
 		}
 	},
 	"Fixer": {
-		"TODO": "non-scenario-specific Tech attachments that would attach to the villain attach to Fixer instead"
+		"interrupt_attach_to_card": {
+			"display_section": "forced interrupt",
+			"event_filters": {
+				"host_card": "villain",
+				"filter_state_event_source": [
+					{
+						"filter_properties1": {
+							"type_code": "attachment"
+						},
+						"filter_properties2": {
+							"trait_tech": 1,
+							"comparison": "ge"
+						},
+						"filter_properties3": {
+							"card_set_type_name_code": "villain",
+							"comparison": "ne"
+						}
+					}
+				]
+			},
+			"board": [
+				{
+					"name": "replacement_effect",
+					"subject": "interrupted_event",
+					"replacements": {
+						"subject": "Fixer"
+					}
+				}
+			]
+		},
+		"_comments": "non-scenario-specific Tech attachments that would attach to the villain attach to Fixer instead (subject replaced)"
 	},
 	"Jet Pack": {
 		"attach_else_villain": {

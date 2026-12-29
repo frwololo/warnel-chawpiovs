@@ -3096,7 +3096,22 @@
 				}
 			]
 		},
-		"TODO": "After a player discards an obligation, that player draws 1 card"
+		"response_card_discarded": {
+			"filter_state_trigger": [
+				"obligation"
+			],
+			"board": [
+				{
+					"name": "draw_cards",
+					"amount": 1,
+					"subject": "event_source_hero"
+				}
+			],
+			"_comments": "after a player discards an obligation from play (card_discarded, source board), that player draws 1 card",
+			"event_filters": {
+				"source": "board"
+			}
+		}
 	},
 	"Family Matters": {
 		"card_moved_to_board": {

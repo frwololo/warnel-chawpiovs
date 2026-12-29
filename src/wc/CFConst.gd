@@ -393,6 +393,7 @@ const OPTIONAL_STACK_TASKS:= [
 const NO_STACK_BY_DEFAULT_SIGNALS:= [
 	"card_changed_form",
 	"card_damaged",	
+	"card_discarded",
 	"card_moved_to_board",
 	"card_moved_to_hand",	
 	"card_moved_to_pile",

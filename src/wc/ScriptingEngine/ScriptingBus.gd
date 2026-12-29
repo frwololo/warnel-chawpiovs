@@ -13,6 +13,12 @@ signal card_discarded_from_top_of_deck(card,details)
 # warning-ignore:unused_signal
 signal cards_discarded_from_top_of_deck(card,details)
 
+#a card discarded (CardTemplate.discard). details: "source" (the container
+#it came from, "board" when discarded from play), "trigger_identity_id" (the
+#player discarding, the subject event_source_hero)
+# warning-ignore:unused_signal
+signal card_discarded(card,details)
+
 #Age of Apocalypse: a mission attempt was resolved (the MISSION side
 #schemes' Forced Response). details: "participants", "attack", "thwart"
 # warning-ignore:unused_signal

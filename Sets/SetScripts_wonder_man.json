@@ -49,8 +49,10 @@
 		"response_card_played": {
 			"filter_state_trigger": [
 				{
-					"filter_properties": {
-						"type_code": "event",
+					"filter_properties1": {
+						"type_code": "event"
+					},
+					"filter_properties2": {
 						"resource_energy": 1,
 						"comparison": "ge"
 					},
@@ -247,8 +249,10 @@
 						"src_container": "discard",
 						"filter_state_tutor": [
 							{
-								"filter_properties": {
-									"type_code": "event",
+								"filter_properties1": {
+									"type_code": "event"
+								},
+								"filter_properties2": {
 									"resource_energy": 1,
 									"comparison": "ge"
 								}
@@ -365,15 +369,19 @@
 						"src_container": "discard",
 						"filter_state_tutor": [
 							{
-								"filter_properties": {
-									"type_code": "event",
+								"filter_properties1": {
+									"type_code": "event"
+								},
+								"filter_properties2": {
 									"resource_energy": 1,
 									"comparison": "ge"
 								}
 							},
 							{
-								"filter_properties": {
-									"type_code": "resource",
+								"filter_properties1": {
+									"type_code": "resource"
+								},
+								"filter_properties2": {
 									"resource_energy": 1,
 									"comparison": "ge"
 								}
@@ -440,8 +448,10 @@
 					"src_container": "discard",
 					"filter_state_tutor": [
 						{
-							"filter_properties": {
-								"type_code": "event",
+							"filter_properties1": {
+								"type_code": "event"
+							},
+							"filter_properties2": {
 								"resource_energy": 1,
 								"comparison": "ge"
 							}

@@ -1630,8 +1630,10 @@
 			},
 			"filter_state_trigger": [
 				{
-					"filter_properties": {
-						"type_code": "ally",
+					"filter_properties1": {
+						"type_code": "ally"
+					},
+					"filter_properties2": {
 						"trait_aerial": 1,
 						"comparison": "ge"
 					}

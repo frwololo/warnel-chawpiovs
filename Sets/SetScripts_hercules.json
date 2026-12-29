@@ -134,12 +134,14 @@
 					"grid_name": "enemies_active_player",
 					"filter_state_tutor": [
 						{
-							"filter_properties": {
-								"type_code": "minion",
+							"filter_properties1": {
+								"type_code": "minion"
+							},
+							"filter_properties2": {
 								"printed_health": 6,
 								"comparison": "ge"
 							},
-							"filter_properties2": {
+							"filter_properties3": {
 								"trait_elite": 0
 							}
 						}

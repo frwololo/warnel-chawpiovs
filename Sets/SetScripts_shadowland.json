@@ -3930,7 +3930,6 @@
 				]
 			}
 		},
-		"TODO": "Forced Response: after Krahllak is defeated, advance to stage 2A (needs a task to advance the main scheme)",
 		"interrupt_stage_completed": {
 			"trigger": "self",
 			"board": [
@@ -3950,6 +3949,24 @@
 					"sequence_ability": "do_choose"
 				}
 			]
+		},
+		"response_card_defeated": {
+			"display_section": "forced response",
+			"filter_state_trigger": [
+				{
+					"filter_properties": {
+						"shortname": "Krahllak",
+						"type_code": "villain"
+					}
+				}
+			],
+			"board": [
+				{
+					"name": "move_to_next_scheme",
+					"subject": "self"
+				}
+			],
+			"_comments": "after Krahllak is defeated, advance to stage 2A"
 		}
 	},
 	"Beast Be Praised - 2A": {

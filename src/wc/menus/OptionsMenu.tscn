@@ -39,7 +39,7 @@ custom_constants/margin_right = 20
 
 [node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/general"]
 margin_right = 1896.0
-margin_bottom = 1076.0
+margin_bottom = 1109.0
 custom_constants/separation = 26
 
 [node name="Label" type="Label" parent="PanelContainer/general/VBoxContainer"]
@@ -162,15 +162,6 @@ margin_bottom = 1076.0
 size_flags_vertical = 10
 custom_fonts/font = SubResource( 2 )
 text = "BTN_MODS"
-
-[node name="CreditsButton" type="Button" parent="PanelContainer/general/VBoxContainer"]
-unique_name_in_owner = true
-margin_top = 1001.0
-margin_right = 1916.0
-margin_bottom = 1076.0
-size_flags_vertical = 10
-custom_fonts/font = SubResource( 2 )
-text = "BTN_CREDITS"
 
 [node name="AdvancedSettingsButton" type="Button" parent="PanelContainer/general/VBoxContainer"]
 unique_name_in_owner = true
@@ -334,7 +325,7 @@ margin_bottom = 1078.0
 custom_constants/margin_right = 20
 
 [node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/advanced"]
-margin_right = 1896.0
+margin_right = 1974.0
 margin_bottom = 1076.0
 custom_constants/separation = 50
 

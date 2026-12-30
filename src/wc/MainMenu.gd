@@ -53,6 +53,8 @@ const MENU_SETTINGS = {
 		"DeckBuilder": {"image": "deck_editor.png", "center": Vector2(1570, 574), "scale": Vector2(0.72, 0.72), "text": "BTN_DECK_EDITOR"},
 		"Options": {"image": "options.png", "center": Vector2(199, 1017), "scale": Vector2(0.85, 0.85), "text": "BTN_OPTIONS"},
 		"Exit": {"image": "exit.png", "center": Vector2(1772, 994), "scale": Vector2(0.55, 0.55), "rotation": -23.2, "text": "BTN_EXIT"},
+		"Credits": {"image": "credits.png", "center": Vector2(160, 150), "scale": Vector2(0.9, 0.9), "text": "BTN_CREDITS"},		
+
 	},
 	#keyboard / gamepad: where each direction goes from each control (image
 	#buttons by name, the others by their unique name in MainMenu.tscn). A
@@ -60,6 +62,7 @@ const MENU_SETTINGS = {
 	#neighbour's own neighbour in the same direction. A direction not given
 	#stays put. "focus_order": Tab / Shift+Tab
 	"focus": {
+		"Credits": {"down": "Tests", "right": "SinglePlayer"},		
 		"SinglePlayer": {"down": "Multiplayer", "right": "DeckBuilder", "left": "LangButton", "up": "LinkButton"},
 		"Multiplayer": {"up": "SinglePlayer", "down": "Options", "right": "Exit", "left": "FullscreenCheck"},
 		"DeckBuilder": {"left": "SinglePlayer", "down": "Exit", "up": "LinkButton"},
@@ -71,7 +74,7 @@ const MENU_SETTINGS = {
 		"LinkButton": {"down": "DeckBuilder", "left": "SinglePlayer"},
 	},
 	"focus_order": ["SinglePlayer", "Multiplayer", "DeckBuilder", "Exit", "Options",
-		"FullscreenCheck", "LangButton", "Tests", "LinkButton"],
+		"FullscreenCheck", "LangButton", "Tests", "Credits", "LinkButton"],
 
 	#an image button under the mouse (or the gamepad's focus) zooms
 	"hover_scale": 1.15,

@@ -39,7 +39,7 @@ const MENU_SETTINGS = {
 			"animation": {"type": "random_fade", "alpha_min": 0.1, "alpha_max": 3.0,
 				"duration_min": 0.6, "duration_max": 2.0, "pause_min": 0.0, "pause_max": 1.5}},
 		{"name": "LightsGlow2", "image": "main_menu_lights_glow2.png",
-			"animation": {"type": "random_fade", "alpha_min": 0.1, "alpha_max": 3.0,
+			"animation": {"type": "random_fade", "alpha_min": 0.1, "alpha_max": 2.0,
 				"duration_min": 0.6, "duration_max": 2.0, "pause_min": 0.0, "pause_max": 1.5}},
 		{"name": "Title", "image": "main_menu_title.png"},
 	],
@@ -86,7 +86,7 @@ const MENU_SETTINGS = {
 
 	#top right: version, number of cards, what's new
 	"version_box": {"image": "version.png", "center": Vector2(1716, 118), "scale": 0.9,
-		"color": Color(0.12, 0.61, 1.0), "version_font_size": 50, "small_font_size": 22, "separation": 8},
+		"color": Color(0.19, 0.16, 0.36), "version_font_size": 50, "small_font_size": 22, "separation": 8},
 
 	#bottom left, above the Options button: one stripe per option, growing
 	#upwards from "bottom" (the bottom of the lowest stripe). Each stripe's
@@ -145,7 +145,6 @@ func _ready() -> void:
 		return
 	if cfc.game_settings.has("fullscreen"):
 		cfc.set_fullscreen(cfc.game_settings["fullscreen"])
-	_build_menu()
 
 	
 	#no language chosen yet (first launch): use English.
@@ -162,6 +161,8 @@ func _ready() -> void:
 	TranslationServer.set_locale(user_locale)
 	if user_locale != "en":
 		cfc.load_card_translations()		
+	#after the language is set: localized images (example_fr.png)
+	_build_menu()
 		
 	gameData.disconnect_from_network()
 	gameData.sanity_cleanup()	

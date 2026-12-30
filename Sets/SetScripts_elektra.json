@@ -12,10 +12,17 @@
 				{
 					"name": "ready_card",
 					"subject": "my_hero"
+				},
+				{
+					"name": "give_as_boost_card",
+					"subject": "index",
+					"subject_index": "top",
+					"subject_count": 1,
+					"src_container": "deck_villain",
+					"host": "my_identity"
 				}
 			]
-		},
-		"TODO": "give Elektra 1 facedown boost card (boost cards given to a player character are not supported yet)"
+		}
 	},
 	"Aka": {
 		"card_defeated": {
@@ -71,9 +78,19 @@
 					"amount": 2,
 					"subject": "current_activation_enemy"
 				}
-			],
-			"_comments": "an enemy is always activating when a boost card is revealed; TODO otherwise this card gains [boost][boost]"
-		}
+			]
+		},
+		"boost_basic_power": {
+			"all": [
+				{
+					"name": "add_boost",
+					"amount": 2,
+					"subject": "self",
+					"force_valid_boost_target": true
+				}
+			]
+		},
+		"_comments": "boost: an enemy is activating (deal 2 damage to it); boost_basic_power: revealed for a player character's basic power, the card gains [boost][boost]"
 	},
 	"Black Cat - Felicia Hardy": {
 		"TODO": "Villainous: when Black Cat uses a basic power, give her a boost card (boost cards given to a player character are not supported yet)"
@@ -387,7 +404,25 @@
 			],
 			"_comments": "Ninja Training (printed on Elektra Natchios): resolves on this side, which is the one in play after the change"
 		},
-		"TODO": "Villainous: when Elektra uses a basic power, give her a boost card. Killer Instinct - Interrupt: when a boost card given to Elektra is turned faceup, cancel its Boost ability, then that card gains [boost]. (Boost cards given to a player character are not supported yet.) Ninja Training is an interrupt, scripted as a response"
+		"interrupt": {
+			"event_name": "boost_card_revealed",
+			"filter_is_hosted_by": "self",
+			"is_optional_board": true,
+			"board": [
+				{
+					"name": "prevent",
+					"subject": "boost_ability"
+				},
+				{
+					"name": "add_boost",
+					"amount": 1,
+					"subject": "trigger",
+					"force_valid_boost_target": true
+				}
+			],
+			"_comments": "Killer Instinct: cancel the Boost ability of a boost card given to Elektra, it gains [boost] (add_boost)"
+		},
+		"_comments": "Villainous (keyword): given a boost card when she uses a basic power (ScriptingEngine._add_player_boost_events). Ninja Training is an interrupt, scripted as a response"
 	},
 	"Elektra Natchios": {
 		"extra_player_decks": [
@@ -1291,7 +1326,32 @@
 				}
 			]
 		},
-		"TODO": "Boost: if Elektra is using a basic power, draw 2 cards and shuffle this card into the Ninja deck. Otherwise, give this card to Elektra as a facedown boost card (boost cards given to a player character are not supported yet)"
+		"boost_basic_power": {
+			"all": [
+				{
+					"name": "draw_cards",
+					"amount": 2,
+					"subject": "my_hero"
+				},
+				{
+					"name": "shuffle_card_into_container",
+					"subject": "self",
+					"dest_container": "deck_ninja_my_hero",
+					"force_valid_boost_target": true
+				}
+			]
+		},
+		"boost": {
+			"all": [
+				{
+					"name": "give_as_boost_card",
+					"subject": "self",
+					"host": "Elektra",
+					"force_valid_boost_target": true
+				}
+			]
+		},
+		"_comments": "boost_basic_power: when revealed for a basic power of the character it was given to (draw 2 cards); boost: otherwise (an enemy's boost card)"
 	},
 	"Ninja Strike": {
 		"_surge": {},
@@ -1304,7 +1364,33 @@
 				}
 			]
 		},
-		"TODO": "Boost: if Elektra is using a basic power, she gets +3 to that power for this use and shuffle this card into the Ninja deck. Otherwise, give this card to Elektra as a facedown boost card (boost cards given to a player character are not supported yet)"
+		"boost_basic_power": {
+			"all": [
+				{
+					"name": "add_boost",
+					"amount": 3,
+					"subject": "self",
+					"force_valid_boost_target": true
+				},
+				{
+					"name": "shuffle_card_into_container",
+					"subject": "self",
+					"dest_container": "deck_ninja_my_hero",
+					"force_valid_boost_target": true
+				}
+			]
+		},
+		"boost": {
+			"all": [
+				{
+					"name": "give_as_boost_card",
+					"subject": "self",
+					"host": "Elektra",
+					"force_valid_boost_target": true
+				}
+			]
+		},
+		"_comments": "boost_basic_power: when revealed for a basic power of the character it was given to (+3 to that power); boost: otherwise (an enemy's boost card)"
 	},
 	"Ninja Vanish": {
 		"_surge": {},
@@ -1317,7 +1403,33 @@
 				}
 			]
 		},
-		"TODO": "Boost: if Elektra is using a basic power, give her a tough status card and shuffle this card into the Ninja deck. Otherwise, give this card to Elektra as a facedown boost card (boost cards given to a player character are not supported yet)"
+		"boost_basic_power": {
+			"all": [
+				{
+					"name": "mod_tokens",
+					"token_name": "tough",
+					"modification": 1,
+					"subject": "my_identity"
+				},
+				{
+					"name": "shuffle_card_into_container",
+					"subject": "self",
+					"dest_container": "deck_ninja_my_hero",
+					"force_valid_boost_target": true
+				}
+			]
+		},
+		"boost": {
+			"all": [
+				{
+					"name": "give_as_boost_card",
+					"subject": "self",
+					"host": "Elektra",
+					"force_valid_boost_target": true
+				}
+			]
+		},
+		"_comments": "boost_basic_power: when revealed for a basic power of the character it was given to (a tough status card); boost: otherwise (an enemy's boost card)"
 	},
 	"Resurrection Altar": {
 		"interrupt_card_dies": {
@@ -1685,9 +1797,18 @@
 					"dest_container": "deck_villain",
 					"_comments": "shuffle the top card of the Ninja deck into the encounter deck",
 					"is_cost": true
+				},
+				{
+					"name": "give_as_boost_card",
+					"subject": "index",
+					"subject_index": "top",
+					"subject_count": 1,
+					"src_container": "deck_villain",
+					"host": "my_identity",
+					"is_else": true,
+					"_comments": "otherwise (no card in the Ninja deck): give Elektra 1 facedown boost card"
 				}
 			]
-		},
-		"TODO": "Otherwise (no card in the Ninja deck), give Elektra 1 facedown boost card (boost cards given to a player character are not supported yet)"
+		}
 	}
 }

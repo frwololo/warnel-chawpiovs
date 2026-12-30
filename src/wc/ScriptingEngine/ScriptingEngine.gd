@@ -900,6 +900,12 @@ func attack(script: ScriptTask) -> int:
 	#		
 			
 
+	#boost cards of a player character: its attack starts after them
+	if script.has_tag("basic power") and !script.has_tag("collateral_attack") \
+			and _add_player_boost_events(owner, new_script, "attack"):
+		new_script.script_definition["predicted_damage"] = predicted_damage
+		return retcode
+
 	#context creation for multiple damage attacks
 	var context_uid = 0
 	if !script.has_tag("collateral_attack"):
@@ -940,7 +946,10 @@ func attack_started(script) -> int:
 		damage = script.retrieve_integer_property("amount")
 	else:
 		damage = owner.get_property("attack", 0)		
+	#boost cards revealed for a basic power (player_boost_activity)
+	damage += _player_boost_total(script)
 	
+	_discard_player_boost_cards(owner, script)
 	var script_modifications = {
 		"additional_tags" : ["attack", "Scripted"],
 	}
@@ -2395,6 +2404,15 @@ func prevent(script: ScriptTask) -> int:
 			return retcode			
 		"boost_icons_and_ability":
 			gameData.terminate_current_boost()
+		"boost_ability":
+			#cancels the boost ability of the boost card being revealed
+			#(its icons still count): Killer Instinct
+			if (costs_dry_run()):
+				return retcode
+			var activity_script = gameData.get_latest_activity_script()
+			if !activity_script or !activity_script.script_definition.get("current_boost_card", null):
+				return CFConst.ReturnCode.FAILED
+			activity_script.script_definition["cancel_current_boost_ability"] = true
 		"boost_icons":
 			#cancels the boost icons of the boost card being resolved
 			#(its boost ability still resolves): Preemptive Strike
@@ -3274,7 +3292,8 @@ func enemy_boost_activity(boost_script: ScriptTask) -> int:
 		
 	match current_step:						
 		"boost_ability":
-			if script.has_tag("skip_boost_ability"):
+			if script.has_tag("skip_boost_ability") \
+					or script_definition.get("cancel_current_boost_ability", false):
 				pass
 			else:
 				var func_return = boost_card.execute_scripts(boost_card, "boost", boost_trigger_details)
@@ -3341,6 +3360,133 @@ func add_boost(boost_script: ScriptTask) -> int:
 
 	return retcode	
 
+
+#Boost cards given to a player character (Elektra) are turned faceup when it
+#uses a basic power, as an enemy's are during its activation, and each
+#boost icon adds 1 to the power. Villainous: the character is given a boost
+#card first. The steps are stack events, each one adding the next (events
+#added by one task resolve in the order they were added):
+#player_boost_reveal (boost_card_revealed can be interrupted: Killer
+#Instinct), player_boost_activity (its "boost_basic_power", or else "boost",
+#ability, then its icons), the next card's player_boost_reveal, and at last
+#the power's own event (attack_started / thwart_started), which adds the
+#total. The power's script is the character's activity script meanwhile
+#(add_boost, prevent boost_*). Returns true when the power waits for them
+func _add_player_boost_events(owner, power_script, power_name) -> bool:
+	var villainous = owner.get_property("villainous", 0, true)
+	if !villainous and !owner.next_boost_card_to_reveal():
+		return false
+	power_script.script_definition["boost"] = []
+	power_script.script_definition["player_boost_power"] = power_name
+	power_script.script_definition["player_boost_villainous"] = villainous
+	owner.set_activity_script(power_script)
+	_add_player_boost_step("player_boost_reveal", owner)
+	return true
+
+func _add_player_boost_step(step_name, owner):
+	var stack_event = SimplifiedStackScript.new({"name": step_name}, owner, owner, {})
+	gameData.theStack.add_script(stack_event)
+
+#the power's event, once its boost cards are resolved (as attack() and
+#thwart() add it otherwise)
+func _start_player_boosted_power(owner, power_script):
+	var power_name = power_script.get_property("player_boost_power", "")
+	var context_uid = gameData.theStack.add_context_and_script(power_name, power_script)
+	if power_name == "attack":
+		gameData.theStack.add_context_details(context_uid, {
+			"attacker": owner,
+			"amount": power_script.get_property("predicted_damage", 0),
+		})
+	power_script.script_definition["context_uid"] = context_uid
+
+func _player_boost_trigger_details(owner, power_script, boost_card) -> Dictionary:
+	var boost_icons = boost_card.get_property("boost", 0, true)
+	return {
+		"boost_amount" : boost_icons,
+		"boost_icons": boost_icons,
+		"tags": power_script.get_property(SP.KEY_TAGS, []),
+		"player_boost_power": power_script.get_property("player_boost_power", ""),
+		"attacker": owner,
+	}
+
+func player_boost_reveal(boost_script: ScriptTask) -> int:
+	var owner = boost_script.owner
+	var power_script = owner.activity_script
+	if !power_script or !power_script.script_definition.has("player_boost_power"):
+		return CFConst.ReturnCode.FAILED
+	if (costs_dry_run()):
+		return CFConst.ReturnCode.CHANGED
+	#Villainous: "when this character uses a basic power, give it a boost card"
+	if power_script.script_definition.get("player_boost_villainous", false):
+		power_script.script_definition.erase("player_boost_villainous")
+		owner.draw_boost_card()
+	var boost_card = owner.next_boost_card_to_reveal()
+	if !boost_card:
+		_start_player_boosted_power(owner, power_script)
+		return CFConst.ReturnCode.CHANGED
+	boost_card.set_is_faceup(true)
+	boost_card.set_current_activation(power_script)
+	power_script.script_definition["current_boost_card"] = boost_card
+	scripting_bus.emit_signal_on_stack("boost_card_revealed", boost_card,
+			_player_boost_trigger_details(owner, power_script, boost_card))
+	_add_player_boost_step("player_boost_activity", owner)
+	return CFConst.ReturnCode.CHANGED
+
+func player_boost_activity(boost_script: ScriptTask) -> int:
+	var owner = boost_script.owner
+	var power_script = owner.activity_script
+	if !power_script or !power_script.script_definition.has("player_boost_power"):
+		return CFConst.ReturnCode.FAILED
+	var script_definition = power_script.script_definition
+	var boost_card = script_definition.get("current_boost_card", null)
+	if !boost_card:
+		return CFConst.ReturnCode.FAILED
+	if (costs_dry_run()):
+		return CFConst.ReturnCode.CHANGED
+	var boost_trigger_details = _player_boost_trigger_details(owner, power_script, boost_card)
+
+	#its ability, unless cancelled (prevent boost_ability: Killer Instinct).
+	#It resolves now, without the stack: through the stack it would only run
+	#after the next steps, once the power is over ("she gets +3 to that power")
+	if !script_definition.get("cancel_current_boost_ability", false):
+		var trigger = "boost_basic_power" if boost_card.retrieve_scripts("boost_basic_power") else "boost"
+		var func_return = boost_card.execute_scripts_no_stack(boost_card, trigger, boost_trigger_details.duplicate())
+		if func_return is GDScriptFunctionState && func_return.is_valid():
+			yield(func_return, "completed")
+
+	#its icons, unless cancelled (prevent boost_icons). A card the ability
+	#moved away (shuffled into the Ninja deck) still counts its icons
+	if !script_definition.get("cancel_current_boost_icons", false):
+		var boost_amount = boost_card.get_property("boost", 0, true)
+		if boost_amount:
+			boost_card.hint("+" + str(boost_amount), Color8(100,255,150), {"position": "bottom_right"})
+			script_definition["boost"].append(boost_amount)
+	gameData.terminate_current_boost(power_script)
+
+	scripting_bus.emit_signal_on_stack("boost_card_resolved", boost_card, boost_trigger_details)
+	#the next boost card, or the power itself
+	_add_player_boost_step("player_boost_reveal", owner)
+	return CFConst.ReturnCode.CHANGED
+
+#sum of the boost icons (and add_boost amounts) of a basic power
+func _player_boost_total(power_script) -> int:
+	if !power_script.script_definition.has("player_boost_power"):
+		return 0
+	var total = 0
+	for amount in power_script.script_definition.get("boost", []):
+		total += amount
+	return total
+
+#after the power, the boost cards still attached to the character are
+#discarded (as an enemy's after its activation)
+func _discard_player_boost_cards(owner, power_script):
+	if !power_script.script_definition.has("player_boost_power"):
+		return
+	if owner.activity_script == power_script:
+		owner.activity_script = null
+	for boost_card in owner.get_boost_cards(CFConst.FLIP_STATUS.FACEUP):
+		var discard_event = simple_discard_task(boost_card)
+		gameData.theStack.add_script(discard_event)
 
 #assigns defender to attack
 #this only works if there isn't a defender chosen already,
@@ -3856,6 +4002,11 @@ func thwart(script: ScriptTask) -> int:
 	# END Hacks
 	#		
 
+	#boost cards of a player character: its thwart starts after them
+	if script.has_tag("basic power") and !script.has_tag("collateral_thwart") \
+			and _add_player_boost_events(owner, new_script, "thwart"):
+		return retcode
+
 	#context creation for multiple removal thwarts
 	var context_uid = 0
 	if !script.has_tag("collateral_thwart"):
@@ -3887,6 +4038,8 @@ func thwart_started(script: ScriptTask) -> int:
 
 	if !amount:
 		amount = 0
+	#boost cards revealed for a basic power (player_boost_activity)
+	amount += _player_boost_total(script)
 
 	var context_increase = 0
 	var context_uid = script.get_property("context_uid", 0)
@@ -3904,6 +4057,7 @@ func thwart_started(script: ScriptTask) -> int:
 		return retcode	
 	
 	var tags = script.get_property("tags", [])
+	_discard_player_boost_cards(owner, script)
 	
 	for card in script.subjects:
 		var script_modifications = {

@@ -1,0 +1,88 @@
+{
+	"_comments": "Elektra attacks Rhino (ATK 1). Villainous: she is given Ninja Strike, turned faceup. Killer Instinct: its Boost ability (+3) is cancelled, it gains a boost icon: 2 damage",
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "63001a"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				"01094"
+			],
+			"deck_villain": [
+				"01186",
+				"63003"
+			],
+			"schemes": [
+				"01097b"
+			],
+			"identity1": [
+				"63001a"
+			],
+			"deck1": [
+				"01081",
+				"01082",
+				"01085",
+				"01086"
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "activate",
+			"value": "63001a"
+		},
+		{
+			"type": "choose",
+			"value": "Attack"
+		},
+		{
+			"type": "target",
+			"value": "01094"
+		},
+		{
+			"type": "activate",
+			"value": "63001a",
+			"_comments": "Killer Instinct"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "63001a"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "01094",
+					"tokens": {
+						"damage": 2
+					}
+				}
+			],
+			"schemes": [
+				"01097b"
+			],
+			"identity1": [
+				{
+					"card": "63001a",
+					"exhausted": true
+				}
+			],
+			"deck_villain": [
+				"01186"
+			],
+			"discard_villain": [
+				"63003"
+			]
+		}
+	}
+}

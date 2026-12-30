@@ -596,7 +596,7 @@
 			"all": [
 				{
 					"name": "discard",
-					"src_container": "upgrade_support",
+					"src_container": "upgrade_support_current_hero_target",
 					"is_cost": true,
 					"subject": "tutor_and_choose",
 					"filter_state_tutor": ["upgrade"]

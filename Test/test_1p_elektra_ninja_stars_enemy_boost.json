@@ -1,0 +1,77 @@
+{
+	"_comments": "Ninja Stars is Rhino's boost card: its Boost ability (not during Elektra's basic power) gives it to Elektra as a facedown boost card. Rhino deals 2 damage",
+	"init": {
+		"phase": "VILLAIN_ACTIVATES",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "63001a"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				"01094"
+			],
+			"deck_villain": [
+				"01104",
+				"01101",
+				"63002"
+			],
+			"schemes": [
+				"01097b"
+			],
+			"identity1": [
+				"63001a"
+			],
+			"deck1": [
+				"01081",
+				"01082",
+				"01085",
+				"01086",
+				"01087",
+				"01088"
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "select",
+			"value": "cancel",
+			"_comments": "no defender"
+		},
+		{
+			"type": "other",
+			"value": "wait_for_player_turn"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "63001a"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				"01094"
+			],
+			"identity1": [
+				{
+					"card": "63001a",
+					"tokens": {
+						"damage": 2
+					}
+				}
+			],
+			"others": [
+				{
+					"card": "63002",
+					"host": "63001a"
+				}
+			]
+		}
+	}
+}

@@ -1,0 +1,83 @@
+{
+	"_comments": "Acrobatic Prowess: readies Elektra and gives her the top encounter card (Advance) as a facedown boost card",
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "63001a"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				"01094"
+			],
+			"deck_villain": [
+				"01104",
+				"01186"
+			],
+			"schemes": [
+				"01097b"
+			],
+			"identity1": [
+				{
+					"card": "63001a",
+					"exhausted": true
+				}
+			],
+			"hand1": [
+				"63006",
+				"01085"
+			],
+			"deck1": [
+				"01081",
+				"01082"
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "play",
+			"value": "63006"
+		},
+		{
+			"type": "other",
+			"value": "wait_a_bit"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "63001a"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				"01094"
+			],
+			"deck_villain": [
+				"01104"
+			],
+			"identity1": [
+				{
+					"card": "63001a",
+					"exhausted": false
+				}
+			],
+			"discard1": [
+				"01085",
+				"63006"
+			],
+			"others": [
+				{
+					"card": "01186",
+					"host": "63001a"
+				}
+			]
+		}
+	}
+}

@@ -1,0 +1,88 @@
+{
+	"_comments": "Elektra attacks Rhino (ATK 1). Villainous: she is given the top encounter card, Under Fire (3 boost icons), turned faceup: 1 + 3 damage. Under Fire is discarded",
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "63001a"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				"01094"
+			],
+			"deck_villain": [
+				"01186",
+				"01193"
+			],
+			"schemes": [
+				"01097b"
+			],
+			"identity1": [
+				"63001a"
+			],
+			"deck1": [
+				"01081",
+				"01082",
+				"01085",
+				"01086"
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "activate",
+			"value": "63001a"
+		},
+		{
+			"type": "choose",
+			"value": "Attack"
+		},
+		{
+			"type": "target",
+			"value": "01094"
+		},
+		{
+			"type": "pass",
+			"value": "1",
+			"_comments": "Killer Instinct: don't cancel"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "63001a"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "01094",
+					"tokens": {
+						"damage": 4
+					}
+				}
+			],
+			"schemes": [
+				"01097b"
+			],
+			"identity1": [
+				{
+					"card": "63001a",
+					"exhausted": true
+				}
+			],
+			"deck_villain": [
+				"01186"
+			],
+			"discard_villain": [
+				"01193"
+			]
+		}
+	}
+}

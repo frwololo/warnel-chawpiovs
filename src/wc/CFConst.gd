@@ -1095,6 +1095,7 @@ const NOOB_SKIP_ANNOUNCE_STACK_EVENTS:= {
 	"script_name": {
 		#there are multiple boost related events, we only display the initial one (enemy_boost)
 		"enemy_boost_activity": true,		
+		"player_boost_activity": true,
 		"move_to_player_zone": true,
 		"pre_receive_damage": true,		
 		"restore_scripts": true,			
@@ -1126,6 +1127,7 @@ const SKIP_ANNOUNCE_STACK_EVENTS:= {
 	"script_name": {
 		#there are multiple boost related events, we only display the initial one (enemy_boost)
 		"enemy_boost_activity": true,			
+		"player_boost_activity": true,
 		"move_to_player_zone": true,
 		"pre_receive_damage": true,
 		"restore_scripts": true,				

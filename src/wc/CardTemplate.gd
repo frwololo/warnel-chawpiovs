@@ -4871,7 +4871,9 @@ func is_own_event(trigger_details: Dictionary) -> bool:
 func can_execute_scripts():
 	#checks for cases where we don't want to execute scripts on this card	
 	if self.is_boost():
-		return ['boost']
+		#boost_basic_power: its ability when revealed for a player
+		#character's basic power (player_boost_activity)
+		return ['boost', 'boost_basic_power']
 	#if it's tucked under another card in most cases we don't want to execute, but there are execptions	
 	if self.is_inactive_attachment():
 		#tucked but playable as if in hand: only the copy of its hand

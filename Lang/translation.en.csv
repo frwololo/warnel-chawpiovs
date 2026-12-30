@@ -455,3 +455,5 @@ Then play your drafted deck in a scenario."
 
 (If unchecked, you'll have access to all heroes and villains on the scenario selection page.)"
 "TIP_NORMAL_ART","Normal art"
+"LBL_MENU_PRESENTS","WC COMICS PRESENTS"
+"LBL_CARD_COUNT","{cards} cards!"

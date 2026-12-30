@@ -9,12 +9,79 @@ const menu_switch_time = 0.35
 const CampaignStateScript = preload("res://src/wc/campaign/CampaignState.gd")
 const CampaignDataScript = preload("res://src/wc/campaign/CampaignData.gd")
 
-onready var v_buttons := $CenterContainer/VBox/VButtons
-onready var exit_button := get_node("%Exit")
+#
+# LAYOUT: the menu is drawn on a canvas the size of the background image
+# (main_menu.png): every position and scale below is in that image's pixels.
+# The canvas is then scaled to the screen ("scale_mode")
+# Images are in MENU_DIR and localized (WCUtils.get_localized_path: an
+# example_fr.png next to example.png is used in French)
+#
+const MENU_DIR = "res://assets/menu/"
+const MENU_SETTINGS = {
+	"design_size": Vector2(3508, 2480),
+	#"fit": the whole image is shown, with bars on the sides when the
+	#screen's ratio differs. "cover": it fills the screen, cropped
+	"scale_mode": "fit",
+	"font": "res://fonts/Chunk Five Print.otf",
+	#when "font" is missing
+	"fallback_font": "res://themes/darktheme/fonts/Bangers/Bangers-Regular.ttf",
+
+	#from bottom to top. "animation" (optional):
+	# - "random_fade": fades in and out forever, with random alphas, durations
+	#   and pauses within the ranges given (each layer on its own)
+	# - "pulse": fades between alpha_min and alpha_max forever, "duration" each way
+	# - "fade_in": from transparent to alpha_max once, after "delay"
+	"layers": [
+		{"name": "Background", "image": "main_menu.png"},
+		{"name": "LightsGlow1", "image": "main_menu_lights_glow1.png",
+			"animation": {"type": "random_fade", "alpha_min": 0.1, "alpha_max": 1.0,
+				"duration_min": 0.6, "duration_max": 2.0, "pause_min": 0.0, "pause_max": 1.5}},
+		{"name": "LightsGlow2", "image": "main_menu_lights_glow2.png",
+			"animation": {"type": "random_fade", "alpha_min": 0.1, "alpha_max": 1.0,
+				"duration_min": 0.6, "duration_max": 2.0, "pause_min": 0.0, "pause_max": 1.5}},
+		{"name": "Title", "image": "main_menu_title.png"},
+	],
+
+	#image buttons, by the name on_button_pressed() knows. "center": where the
+	#image's center goes, "rotation": degrees, clockwise.
+	#"text": shown instead when the image is missing
+	"buttons": {
+		"SinglePlayer": {"image": "sivgle.png", "center": Vector2(1700, 1507), "scale": Vector2(2.45, 3.3), "text": "BTN_SINGLE_PLAYER"},
+		"Multiplayer": {"image": "wulti.png", "center": Vector2(1826, 2006), "scale": Vector2(2.6, 3.0), "text": "BTN_MULTIPLAYER"},
+		"DeckBuilder": {"image": "deck_editor.png", "center": Vector2(2869, 1318), "scale": Vector2(1.45, 1.45), "text": "BTN_DECK_EDITOR"},
+		"Options": {"image": "options.png", "center": Vector2(364, 2335), "scale": Vector2(1.7, 1.7), "text": "BTN_OPTIONS"},
+		"Exit": {"image": "exit.png", "center": Vector2(3233, 2304), "scale": Vector2(1.27, 1.27), "rotation": -29.4, "text": "BTN_EXIT"},
+	},
+	#an image button under the mouse (or the gamepad's focus) zooms
+	"hover_scale": 1.08,
+	"hover_duration": 0.12,
+	#text under a button when its image doesn't say it all ("toggle full screen")
+	"caption_font_size": 60,
+	"caption_color": Color(1, 1, 1),
+
+	#top left: "position" is where the text's left side and vertical center go
+	"top_left_text": {"text": "LBL_MENU_PRESENTS", "position": Vector2(54, 163),
+		"font_size": 80, "color": Color(1, 1, 1)},
+
+	#top right: version, number of cards, what's new
+	"version_box": {"image": "version.png", "center": Vector2(3135, 271), "scale": 1.85,
+		"color": Color(0.12, 0.61, 1.0), "version_font_size": 130, "small_font_size": 50, "separation": 20},
+
+	#bottom left, above the Options button: one stripe per option, growing
+	#upwards from "bottom" (the bottom of the lowest stripe). Each stripe's
+	#right end is "padding_right" past its option, the rest goes off the left
+	#"element_scale": the options (and their icons) are drawn this much bigger
+	"options_stack": {"stripe": "stripe.png", "bottom": 2190, "separation": 50,
+		"margin_left": 50, "padding_right": 150, "element_scale": 2.2, "color": Color(1, 1, 1)},
+}
+
+onready var menu_canvas := get_node("%MenuCanvas")
+onready var v_buttons := get_node("%Buttons")
+onready var options_stack := get_node("%OptionsStack")
 onready var v_folder_label := get_node("%FolderLabel")
 onready var main_title :=  get_node("%MainTitle")
-onready var texture_rect = get_node("%TextureRect")
-onready var deckbuild_button = get_node("%DeckBuilder")
+var exit_button: BaseButton = null
+var deckbuild_button: BaseButton = null
 
 var http_request: HTTPRequest = null
 var _current_destination = ""
@@ -56,7 +123,7 @@ func _ready() -> void:
 		return
 	if cfc.game_settings.has("fullscreen"):
 		cfc.set_fullscreen(cfc.game_settings["fullscreen"])
-	
+	_build_menu()
 
 	
 	#no language chosen yet (first launch): use English.
@@ -90,11 +157,15 @@ func _ready() -> void:
 	if gamepadHandler.is_controller_input():
 		#disabling options not compatible with gamepad
 		deckbuild_button.disabled = true
-		deckbuild_button.text = "BTN_DECK_EDITOR_NO_GAMEPAD"
+		deckbuild_button.modulate.a = 0.5
+		_set_button_caption(deckbuild_button, "BTN_DECK_EDITOR_NO_GAMEPAD")
 		deckbuild_button.focus_mode = Control.FOCUS_NONE
 
 	if cfc.get_internal_setting("exit_is_toggle_fullscreen"):
-		get_node("%Exit").text = "BTN_TOGGLE_FULLSCREEN"
+		_set_button_caption(exit_button, "BTN_TOGGLE_FULLSCREEN")
+	#the debug test run: from the editor or a debug build
+	get_node("%Tests").visible = OS.has_feature("editor") or OS.is_debug_build()
+	_layout_options_stack()
 	
 	if cfc.get_internal_setting("hide_whats_new"):
 		get_node("%LinkButton").visible = false
@@ -113,13 +184,15 @@ func _ready() -> void:
 	_loading_text_prefix = tr("LBL_LOADING_CARD_DEFINITIONS")
 	set_info_text(_loading_text_prefix)
 	main_title.text = "TITLE_LOADING"
-	get_node("%VersionLabel").text = "v. " + CFConst.GAME_VERSION
+	get_node("%VersionLabel").text = "#" + CFConst.GAME_VERSION
+	get_node("%CardsLabel").text = ""
 		
 	self.connect("one_download_completed", self, "_one_download_completed")
 	self.connect("sets_download_completed", self, "_sets_download_completed")	
 	cfc.connect("json_parse_error", self, "loading_error")
 	fileDownloader.connect("file_downloaded", self, "_file_downloaded")	
 	get_viewport().connect("size_changed", self, 'resize')	
+	cfc.connect("locale_changed", self, "_on_locale_changed")
 
 	_load_status = LOAD_STATUS.NOT_STARTED
 	if cfc.all_loaded:
@@ -141,6 +214,259 @@ func process_menu_command():
 			show_options(subpage)
 	gameData.menu_command = {}		
 
+#
+# MENU LAYOUT (MENU_SETTINGS)
+#
+
+var _rng := RandomNumberGenerator.new()
+var _fonts := {}
+
+func _build_menu():
+	_rng.randomize()
+	_build_layers()
+	_build_buttons()
+	_style_top_left_text()
+	_style_version_box()
+	_style_options_stack()
+
+func _menu_image(file_name: String) -> Texture:
+	return WCUtils.load_localized_texture(MENU_DIR + file_name)
+
+#the menu font at that size (cached), the fallback font when it's missing
+func _menu_font(size: int) -> DynamicFont:
+	if _fonts.has(size):
+		return _fonts[size]
+	var path = MENU_SETTINGS["font"]
+	if !ResourceLoader.exists(path):
+		path = MENU_SETTINGS["fallback_font"]
+	var font = DynamicFont.new()
+	font.font_data = load(path)
+	font.size = size
+	#the canvas is scaled down: smoother text
+	font.use_filter = true
+	font.use_mipmaps = true
+	_fonts[size] = font
+	return font
+
+func _build_layers():
+	var layers = get_node("%Layers")
+	for settings in MENU_SETTINGS["layers"]:
+		var layer = TextureRect.new()
+		layer.name = settings["name"]
+		layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		layer.set_meta("image", settings["image"])
+		layer.texture = _menu_image(settings["image"])
+		layer.rect_position = settings.get("position", Vector2(0, 0))
+		layers.add_child(layer)
+		_animate_layer(layer, settings.get("animation", {}))
+
+func _animate_layer(layer: CanvasItem, animation: Dictionary):
+	match animation.get("type", ""):
+		"random_fade":
+			#each layer starts at a random point, so they are not in sync
+			layer.modulate.a = _rng.randf_range(animation.get("alpha_min", 0.0), animation.get("alpha_max", 1.0))
+			_random_fade_step(layer, animation)
+		"pulse":
+			var alpha_min = animation.get("alpha_min", 0.0)
+			var alpha_max = animation.get("alpha_max", 1.0)
+			var duration = animation.get("duration", 1.0)
+			layer.modulate.a = alpha_max
+			var tween = layer.create_tween().set_loops().set_trans(Tween.TRANS_SINE)
+			tween.tween_property(layer, "modulate:a", alpha_min, duration)
+			tween.tween_property(layer, "modulate:a", alpha_max, duration)
+		"fade_in":
+			layer.modulate.a = 0.0
+			var tween = layer.create_tween().set_trans(Tween.TRANS_SINE)
+			tween.tween_interval(animation.get("delay", 0.0))
+			tween.tween_property(layer, "modulate:a", animation.get("alpha_max", 1.0), animation.get("duration", 1.0))
+
+#random_fade: from the current alpha to a random one on the other side of
+#the range's middle (a fade in after a fade out), after a random pause
+func _random_fade_step(layer: CanvasItem, animation: Dictionary):
+	if !is_instance_valid(layer):
+		return
+	var alpha_min = animation.get("alpha_min", 0.0)
+	var alpha_max = animation.get("alpha_max", 1.0)
+	var middle = (alpha_min + alpha_max) / 2.0
+	var target = _rng.randf_range(alpha_min, middle) if layer.modulate.a > middle else _rng.randf_range(middle, alpha_max)
+	var tween = layer.create_tween().set_trans(Tween.TRANS_SINE)
+	tween.tween_interval(_rng.randf_range(animation.get("pause_min", 0.0), animation.get("pause_max", 1.0)))
+	tween.tween_property(layer, "modulate:a", target,
+			_rng.randf_range(animation.get("duration_min", 0.5), animation.get("duration_max", 2.0)))
+	tween.tween_callback(self, "_random_fade_step", [layer, animation])
+
+func _build_buttons():
+	var buttons = MENU_SETTINGS["buttons"]
+	for button_name in buttons:
+		var settings = buttons[button_name]
+		var texture = _menu_image(settings["image"])
+		var button: BaseButton
+		if texture:
+			button = TextureButton.new()
+			button.texture_normal = texture
+			_set_click_mask(button, texture)
+		else:
+			#image missing: a plain button
+			button = Button.new()
+			button.text = settings.get("text", button_name)
+			button.add_font_override("font", _menu_font(MENU_SETTINGS["caption_font_size"]))
+		button.name = button_name
+		button.focus_mode = Control.FOCUS_ALL
+		button.set_meta("settings", settings)
+		v_buttons.add_child(button)
+		_place_button(button)
+		button.connect("focus_entered", self, "_on_menu_button_focus", [button, true])
+		button.connect("focus_exited", self, "_on_menu_button_focus", [button, false])
+	exit_button = v_buttons.get_node("Exit")
+	deckbuild_button = v_buttons.get_node("DeckBuilder")
+
+#only the image's visible pixels can be clicked (the rotated exit strip,
+#the speech bubbles)
+func _set_click_mask(button: TextureButton, texture: Texture):
+	var image = texture.get_data()
+	if !image:
+		button.texture_click_mask = null
+		return
+	var mask = BitMap.new()
+	mask.create_from_image_alpha(image)
+	button.texture_click_mask = mask
+
+#"center", "scale" and "rotation" around the image's center
+func _place_button(button: Control):
+	var settings = button.get_meta("settings")
+	var size = button.texture_normal.get_size() if button is TextureButton else button.get_combined_minimum_size()
+	button.rect_size = size
+	button.rect_pivot_offset = size / 2
+	button.rect_position = settings["center"] - size / 2
+	button.rect_rotation = settings.get("rotation", 0.0)
+	var scale = settings.get("scale", Vector2(1, 1))
+	button.set_meta("base_scale", scale)
+	button.rect_scale = scale
+
+func _on_menu_button_focus(button: Control, focused: bool):
+	var scale = button.get_meta("base_scale")
+	if focused:
+		scale *= MENU_SETTINGS["hover_scale"]
+	var tween = button.create_tween().set_trans(Tween.TRANS_SINE)
+	tween.tween_property(button, "rect_scale", scale, MENU_SETTINGS["hover_duration"])
+
+#a text under an image button, when the image doesn't say it all:
+#exit toggles full screen, exit clears the cache, no deck editor with a gamepad
+func _set_button_caption(button: Control, text: String):
+	if button is Button:
+		button.text = text
+		return
+	var caption: Label = button.get_node_or_null("Caption")
+	if !caption:
+		caption = Label.new()
+		caption.name = "Caption"
+		caption.align = Label.ALIGN_CENTER
+		caption.add_font_override("font", _menu_font(MENU_SETTINGS["caption_font_size"]))
+		caption.add_color_override("font_color", MENU_SETTINGS["caption_color"])
+		caption.add_color_override("font_color_shadow", Color(0, 0, 0))
+		caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		button.add_child(caption)
+	caption.text = text
+	#under the image, at its own size whatever the button's scale
+	var scale = button.get_meta("base_scale")
+	caption.rect_scale = Vector2(1.0 / scale.x, 1.0 / scale.y)
+	caption.rect_size = Vector2(button.rect_size.x * scale.x, 0)
+	caption.rect_position = Vector2(0, button.rect_size.y)
+
+func _style_top_left_text():
+	var settings = MENU_SETTINGS["top_left_text"]
+	var label: Label = get_node("%TopLeftLabel")
+	label.text = settings["text"]
+	label.add_font_override("font", _menu_font(settings["font_size"]))
+	label.add_color_override("font_color", settings["color"])
+	label.rect_size = Vector2(0, 0)
+	var height = label.get_combined_minimum_size().y
+	label.rect_position = settings["position"] - Vector2(0, height / 2)
+
+func _style_version_box():
+	var settings = MENU_SETTINGS["version_box"]
+	var box: TextureRect = get_node("%VersionBox")
+	box.texture = _menu_image(settings["image"])
+	var size = box.texture.get_size() * settings["scale"] if box.texture else Vector2(488, 488)
+	box.rect_size = size
+	box.rect_position = settings["center"] - size / 2
+	var big = _menu_font(settings["version_font_size"])
+	var small = _menu_font(settings["small_font_size"])
+	for node_name in ["%VersionLabel", "%CardsLabel", "%LinkButton"]:
+		var node = get_node(node_name)
+		node.add_font_override("font", big if node_name == "%VersionLabel" else small)
+		node.add_color_override("font_color", settings["color"])
+	box.get_node("VBox").add_constant_override("separation", settings["separation"])
+	var link: LinkButton = get_node("%LinkButton")
+	link.add_color_override("font_color_hover", settings["color"].lightened(0.3))
+	link.add_color_override("font_color_pressed", settings["color"].darkened(0.2))
+
+func _style_options_stack():
+	var settings = MENU_SETTINGS["options_stack"]
+	var stripe_texture = _menu_image(settings["stripe"])
+	options_stack.add_constant_override("separation", settings["separation"])
+	for row in options_stack.get_children():
+		var stripe: TextureRect = row.get_node("Stripe")
+		stripe.texture = stripe_texture
+		stripe.set_meta("image", settings["stripe"])
+		for element in row.get_children():
+			if element == stripe:
+				continue
+			element.rect_scale = Vector2(settings["element_scale"], settings["element_scale"])
+			for color_name in ["font_color", "font_color_hover", "font_color_pressed", "font_color_focus", "font_color_hover_pressed"]:
+				element.add_color_override(color_name, settings["color"])
+			element.connect("minimum_size_changed", self, "_layout_options_stack")
+	_layout_options_stack()
+
+#each row: its option at margin_left, vertically centered on its stripe; the
+#stripe ends padding_right after the option. The stack's bottom stays put
+func _layout_options_stack():
+	if !is_instance_valid(options_stack):
+		return
+	var settings = MENU_SETTINGS["options_stack"]
+	var width = 0.0
+	for row in options_stack.get_children():
+		var stripe: TextureRect = row.get_node("Stripe")
+		var element: Control = null
+		for child in row.get_children():
+			if child != stripe:
+				element = child
+		row.visible = element.visible
+		if !element.visible:
+			continue
+		var element_size = element.get_combined_minimum_size()
+		var drawn_size = element_size * element.rect_scale
+		var stripe_size = stripe.texture.get_size() if stripe.texture else Vector2(element_size.x, element_size.y)
+		var row_height = max(stripe_size.y, drawn_size.y)
+		var right = settings["margin_left"] + drawn_size.x + settings["padding_right"]
+		stripe.rect_size = stripe_size
+		stripe.rect_position = Vector2(right - stripe_size.x, (row_height - stripe_size.y) / 2)
+		element.rect_size = element_size
+		element.rect_position = Vector2(settings["margin_left"], (row_height - drawn_size.y) / 2)
+		row.rect_min_size = Vector2(right, row_height)
+		width = max(width, right)
+	options_stack.rect_size = Vector2(width, 0)
+	var height = options_stack.get_combined_minimum_size().y
+	options_stack.rect_size = Vector2(width, height)
+	options_stack.rect_position = Vector2(0, settings["bottom"] - height)
+
+#localized images (example_fr.png) for the new language
+func _on_locale_changed(_locale):
+	for layer in get_node("%Layers").get_children():
+		layer.texture = _menu_image(layer.get_meta("image"))
+	for button in v_buttons.get_children():
+		if button is TextureButton:
+			var settings = button.get_meta("settings")
+			button.texture_normal = _menu_image(settings["image"])
+			_set_click_mask(button, button.texture_normal)
+			_place_button(button)
+	_style_top_left_text()
+	_style_version_box()
+	var stripe_texture = _menu_image(MENU_SETTINGS["options_stack"]["stripe"])
+	for row in options_stack.get_children():
+		row.get_node("Stripe").texture = stripe_texture
+	_layout_options_stack()
+
 func set_info_text(msg):
 	v_folder_label.text = tr(msg)
 
@@ -161,7 +487,7 @@ func loading_error(msg):
 	if !_loading_error:
 		v_folder_label.text = tr("LBL_ERROR").format({"msg": msg})
 	main_title.text = "TITLE_SCRIPT_ERROR"
-	exit_button.text = "BTN_CLEAR_CACHE_EXIT"
+	_set_button_caption(exit_button, "BTN_CLEAR_CACHE_EXIT")
 	_loading_error  = true
 	#we force deactivate fanmade mods here
 	cfc.set_setting('enable_fanmade_sets',false)
@@ -274,17 +600,11 @@ func _all_downloads_completed():
 	_show_buttons()
 	display_folder_info()
 
-	main_title.text = "WARNEL CHAWPIOVS"
+	#the title is in the background (main_menu_title.png)
 	main_title.visible = false
 
-#	texture_rect.rect_size = Vector2(50,50)
-#	texture_rect.rect_scale = Vector2(0.5,0.5)
-#	texture_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	texture_rect.visible = true
-#	texture_rect.get_parent().rect_min_size = texture_rect.rect_size * texture_rect.rect_scale
-#	texture_rect.get_parent().rect_size = texture_rect.rect_size * texture_rect.rect_scale
 	cfc.all_loaded = true
-	get_node("%VersionLabel").text = tr("LBL_VERSION_CARDS").format({"version": CFConst.GAME_VERSION, "cards": cfc.count_unique_cards()})
+	get_node("%CardsLabel").text = tr("LBL_CARD_COUNT").format({"cards": cfc.count_unique_cards()})
 	gameData.play_music("menu")
 	check_for_new_release()
 
@@ -510,7 +830,7 @@ func _leave_single_player_menu():
 
 func _on_single_player_menu_closed():
 	_leave_single_player_menu()
-	get_node("%SinglePlayer").grab_focus()
+	v_buttons.get_node("SinglePlayer").grab_focus()
 
 func _on_single_player_scenario():
 	var meta = gameData.saves.get_current_meta(1)
@@ -635,7 +955,7 @@ func _on_save_screen_closed(loaded):
 		_on_single_player_scenario()
 
 func show_options(subpage = ""):
-	$OptionsMenu.show_me($CenterContainer, subpage)
+	$OptionsMenu.show_me(menu_canvas, subpage)
 
 func exit():
 	get_tree().quit()
@@ -646,26 +966,23 @@ func next_scene(scene_path):
 	_next_scene = scene_path
 
 func resize():
-#	var stretch_mode = cfc.get_screen_stretch_mode()
-#	if stretch_mode != SceneTree.STRETCH_MODE_VIEWPORT:
-#		return	
 	var target_size = get_viewport().size / cfc.screen_scale
-	if target_size.x > CFConst.LARGE_SCREEN_WIDTH:
-		#loading a higher res title screen
-		texture_rect.texture = load("res://assets/icons/title.png")
-		texture_rect.rect_min_size = Vector2(1616, 604)
-		texture_rect.rect_size = texture_rect.rect_min_size
-
-
-	v_folder_label.rect_min_size.x = target_size.x - 450
 	self.margin_right = target_size.x
 	self.margin_bottom = target_size.y
 	self.rect_size = target_size
+
+	#the canvas (background image size) scaled to the screen, centered
+	var design_size: Vector2 = MENU_SETTINGS["design_size"]
+	var ratio = Vector2(target_size.x / design_size.x, target_size.y / design_size.y)
+	var canvas_scale = max(ratio.x, ratio.y) if MENU_SETTINGS["scale_mode"] == "cover" else min(ratio.x, ratio.y)
+	menu_canvas.rect_size = design_size
+	menu_canvas.rect_scale = Vector2(canvas_scale, canvas_scale)
+	menu_canvas.rect_position = (target_size - design_size * canvas_scale) / 2
+
+	v_folder_label.rect_min_size.x = min(1080, target_size.x - 450)
 	$CenterContainer.rect_size = target_size
 	$CenterContainer/LoadingPanel/ColorRect.rect_min_size = target_size
-#	$CenterContainer/LoadingPanel/Panel.rect_min_size = target_size
 	$CenterContainer/LoadingPanel/ColorRect.rect_size = target_size
-#	$CenterContainer/LoadingPanel/Panel.rect_size = target_size	
 	$CenterContainer/LoadingPanel.rect_min_size = target_size
 	$CenterContainer/LoadingPanel.rect_size = target_size
 

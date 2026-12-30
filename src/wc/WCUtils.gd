@@ -112,8 +112,37 @@ static func file_exists(file:String):
 	return _file.file_exists(file)	
 
 
-#load Image Data from jpeg/png file	
-#either from resources or from filesystem (filesystem prioritized)	
+#the localized version of a UI image, if it exists, else the image itself:
+#for res://assets/menu/example.png in French, res://assets/menu/example_fr.png
+#(a regional locale such as fr_CA tries example_fr_CA.png, then example_fr.png)
+#locale: the current one (TranslationServer) when empty
+static func get_localized_path(path: String, locale: String = "") -> String:
+	if !locale:
+		locale = TranslationServer.get_locale()
+	var extension = path.get_extension()
+	var base = path.get_basename()
+	var candidates = [locale]
+	var language = locale.split("_")[0]
+	if language != locale:
+		candidates.append(language)
+	for candidate in candidates:
+		if !candidate:
+			continue
+		var localized = base + "_" + candidate + "." + extension
+		if ResourceLoader.exists(localized):
+			return localized
+	return path
+
+#the localized version of a UI image (get_localized_path), loaded. null if
+#neither it nor the image exists
+static func load_localized_texture(path: String, locale: String = "") -> Texture:
+	var localized = get_localized_path(path, locale)
+	if !ResourceLoader.exists(localized):
+		return null
+	return load(localized) as Texture
+
+#load Image Data from jpeg/png file
+#either from resources or from filesystem (filesystem prioritized)
 static func load_img(file) -> Image :
 	var img = Image.new()
 	#attempt from local file first, resource after

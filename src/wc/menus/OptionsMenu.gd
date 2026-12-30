@@ -93,6 +93,9 @@ func on_button_pressed(_button_name : String) -> void:
 			load_game()	
 		"MainMenuButton":
 			back_to_main_menu()
+		"CreditsButton":
+			# warning-ignore:return_value_discarded
+			get_tree().change_scene(CFConst.PATH_CUSTOM + 'menus/Credits.tscn')
 #MODS	
 		"ModsBackButton":
 			hide_mods_options()
@@ -442,6 +445,8 @@ func show_me(container_to_disable = null, subpage = ""):
 		for button_name in ["%LoadSave", "%DebugContainer", "%RestartButton", "%MainMenuButton"]:
 			get_node(button_name).visible = false
 		$PanelContainer.self_modulate.a = 1	
+	#credits leave the current screen: from the main menu only
+	get_node("%CreditsButton").visible = !board_mode
 		
 	visible = true
 	cfc.set_game_paused(true)

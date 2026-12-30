@@ -1,14 +1,15 @@
-[gd_scene load_steps=9 format=2]
+[gd_scene load_steps=8 format=2]
 
 [ext_resource path="res://themes/darktheme/darktheme.theme" type="Theme" id=1]
 [ext_resource path="res://themes/darktheme/fonts/Bangers/Bangers-Regular.ttf" type="DynamicFontData" id=2]
 [ext_resource path="res://src/wc/MainMenu.gd" type="Script" id=3]
-[ext_resource path="res://assets/icons/title_720.png" type="Texture" id=4]
 [ext_resource path="res://src/wc/menus/OptionsMenu.tscn" type="PackedScene" id=5]
 [ext_resource path="res://src/wc/menus/saves/SinglePlayerMenu.tscn" type="PackedScene" id=6]
 
 [sub_resource type="DynamicFont" id=2]
 size = 107
+outline_size = 4
+outline_color = Color( 0, 0, 0, 1 )
 font_data = ExtResource( 2 )
 
 [sub_resource type="DynamicFont" id=3]
@@ -21,207 +22,181 @@ anchor_bottom = 1.0
 theme = ExtResource( 1 )
 script = ExtResource( 3 )
 
-[node name="CenterContainer" type="CenterContainer" parent="."]
+[node name="Letterbox" type="ColorRect" parent="."]
 anchor_right = 1.0
 anchor_bottom = 1.0
+mouse_filter = 2
+color = Color( 0, 0, 0, 1 )
 
-[node name="VBox" type="VBoxContainer" parent="CenterContainer"]
-margin_left = 266.0
-margin_top = 167.0
-margin_right = 1653.0
-margin_bottom = 913.0
-custom_constants/separation = 10
+[node name="MenuCanvas" type="Control" parent="."]
+unique_name_in_owner = true
+margin_right = 3508.0
+margin_bottom = 2480.0
+rect_clip_content = true
+mouse_filter = 2
+
+[node name="Layers" type="Control" parent="MenuCanvas"]
+unique_name_in_owner = true
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="TopLeftLabel" type="Label" parent="MenuCanvas"]
+unique_name_in_owner = true
+margin_right = 1200.0
+margin_bottom = 100.0
+text = "LBL_MENU_PRESENTS"
+valign = 1
+
+[node name="VersionBox" type="TextureRect" parent="MenuCanvas"]
+unique_name_in_owner = true
+margin_right = 488.0
+margin_bottom = 488.0
+expand = true
+stretch_mode = 1
+
+[node name="VBox" type="VBoxContainer" parent="MenuCanvas/VersionBox"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = 20.0
+margin_top = 20.0
+margin_right = -40.0
+margin_bottom = -40.0
 alignment = 1
 
-[node name="FullscreenCheck" type="CheckButton" parent="CenterContainer/VBox"]
+[node name="VersionLabel" type="Label" parent="MenuCanvas/VersionBox/VBox"]
 unique_name_in_owner = true
-margin_left = 1130.0
-margin_right = 1387.0
-margin_bottom = 30.0
-size_flags_horizontal = 8
-text = "BTN_FULL_SCREEN"
-
-[node name="MainTitle" type="Label" parent="CenterContainer/VBox"]
-unique_name_in_owner = true
-margin_top = 40.0
-margin_right = 1387.0
-margin_bottom = 155.0
-size_flags_horizontal = 3
-custom_fonts/font = SubResource( 2 )
-text = "Warnel Chawpiovs"
+margin_top = 166.0
+margin_right = 428.0
+margin_bottom = 196.0
+text = "#1.0.0"
 align = 1
 
-[node name="TitleAndOptionsContainer" type="HBoxContainer" parent="CenterContainer/VBox"]
-margin_top = 165.0
-margin_right = 1387.0
-margin_bottom = 415.0
+[node name="CardsLabel" type="Label" parent="MenuCanvas/VersionBox/VBox"]
+unique_name_in_owner = true
+margin_top = 199.0
+margin_right = 428.0
+margin_bottom = 229.0
+align = 1
+
+[node name="LinkButton" type="LinkButton" parent="MenuCanvas/VersionBox/VBox"]
+unique_name_in_owner = true
+margin_left = 119.0
+margin_top = 232.0
+margin_right = 309.0
+margin_bottom = 262.0
+size_flags_horizontal = 4
+text = "BTN_WHATS_NEW"
+
+[node name="Buttons" type="Control" parent="MenuCanvas"]
+unique_name_in_owner = true
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="OptionsStack" type="VBoxContainer" parent="MenuCanvas"]
+unique_name_in_owner = true
+margin_right = 800.0
+margin_bottom = 400.0
+mouse_filter = 2
 alignment = 2
 
-[node name="TextureRect" type="TextureRect" parent="CenterContainer/VBox/TitleAndOptionsContainer"]
-unique_name_in_owner = true
-margin_right = 1340.0
-margin_bottom = 250.0
-rect_min_size = Vector2( 640, 250 )
-size_flags_horizontal = 7
-size_flags_vertical = 5
-texture = ExtResource( 4 )
-expand = true
-stretch_mode = 6
+[node name="TestsRow" type="Control" parent="MenuCanvas/OptionsStack"]
+margin_top = 394.0
+margin_right = 800.0
+margin_bottom = 394.0
+mouse_filter = 2
 
-[node name="MiniOptionsContainer" type="VBoxContainer" parent="CenterContainer/VBox/TitleAndOptionsContainer"]
-margin_left = 1343.0
-margin_right = 1387.0
-margin_bottom = 250.0
+[node name="Stripe" type="TextureRect" parent="MenuCanvas/OptionsStack/TestsRow"]
+mouse_filter = 2
 
-[node name="LangButton" type="OptionButton" parent="CenterContainer/VBox/TitleAndOptionsContainer/MiniOptionsContainer"]
+[node name="Tests" type="Button" parent="MenuCanvas/OptionsStack/TestsRow"]
 unique_name_in_owner = true
-margin_right = 44.0
-margin_bottom = 40.0
+visible = false
+text = "Tests"
+flat = true
+
+[node name="LangRow" type="Control" parent="MenuCanvas/OptionsStack"]
+margin_top = 397.0
+margin_right = 800.0
+margin_bottom = 397.0
+mouse_filter = 2
+
+[node name="Stripe" type="TextureRect" parent="MenuCanvas/OptionsStack/LangRow"]
+mouse_filter = 2
+
+[node name="LangButton" type="OptionButton" parent="MenuCanvas/OptionsStack/LangRow"]
+unique_name_in_owner = true
 text = "EN"
 items = [ "EN", null, false, 0, null, "FR", null, false, 1, null, "ES", null, false, 2, null ]
 selected = 0
 
-[node name="VButtons" type="VBoxContainer" parent="CenterContainer/VBox"]
-margin_top = 425.0
-margin_right = 1387.0
-margin_bottom = 685.0
-size_flags_horizontal = 3
-custom_constants/separation = 10
+[node name="FullscreenRow" type="Control" parent="MenuCanvas/OptionsStack"]
+margin_top = 400.0
+margin_right = 800.0
+margin_bottom = 400.0
+mouse_filter = 2
 
-[node name="SinglePlayer" type="Button" parent="CenterContainer/VBox/VButtons"]
+[node name="Stripe" type="TextureRect" parent="MenuCanvas/OptionsStack/FullscreenRow"]
+mouse_filter = 2
+
+[node name="FullscreenCheck" type="CheckButton" parent="MenuCanvas/OptionsStack/FullscreenRow"]
 unique_name_in_owner = true
-margin_right = 1387.0
-margin_bottom = 80.0
-rect_min_size = Vector2( 0, 80 )
-size_flags_horizontal = 3
-text = "BTN_SINGLE_PLAYER"
-__meta__ = {
-"_edit_use_anchors_": false
-}
+text = "BTN_FULL_SCREEN"
+flat = true
 
-[node name="DeckBuilder" type="Button" parent="CenterContainer/VBox/VButtons"]
+[node name="ScreenOverlay" type="Control" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="MainTitle" type="Label" parent="ScreenOverlay"]
 unique_name_in_owner = true
-margin_top = 90.0
-margin_right = 1387.0
-margin_bottom = 170.0
-rect_min_size = Vector2( 0, 80 )
-size_flags_horizontal = 3
-text = "BTN_DECK_EDITOR"
-__meta__ = {
-"_edit_use_anchors_": false
-}
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+margin_top = 60.0
+margin_bottom = 175.0
+custom_fonts/font = SubResource( 2 )
+text = "TITLE_LOADING"
+align = 1
 
-[node name="Multiplayer" type="Button" parent="CenterContainer/VBox/VButtons"]
+[node name="InfoBox" type="VBoxContainer" parent="ScreenOverlay"]
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+margin_left = -540.0
+margin_top = -60.0
+margin_right = 540.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+alignment = 2
+
+[node name="FolderLabel" type="RichTextLabel" parent="ScreenOverlay/InfoBox"]
 unique_name_in_owner = true
-visible = false
-margin_top = 180.0
-margin_right = 1341.0
-margin_bottom = 260.0
-rect_min_size = Vector2( 0, 80 )
-size_flags_horizontal = 3
-text = "BTN_MULTIPLAYER"
-__meta__ = {
-"_edit_use_anchors_": false
-}
-
-[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/VBox/VButtons"]
-margin_top = 180.0
-margin_right = 1387.0
-margin_bottom = 260.0
-custom_constants/separation = 100
-
-[node name="Options" type="Button" parent="CenterContainer/VBox/VButtons/HBoxContainer"]
-margin_right = 395.0
-margin_bottom = 80.0
-rect_min_size = Vector2( 0, 80 )
-size_flags_horizontal = 3
-text = "BTN_OPTIONS"
-__meta__ = {
-"_edit_use_anchors_": false
-}
-
-[node name="Credits" type="Button" parent="CenterContainer/VBox/VButtons/HBoxContainer"]
-margin_left = 495.0
-margin_right = 891.0
-margin_bottom = 80.0
-rect_min_size = Vector2( 0, 80 )
-size_flags_horizontal = 3
-text = "BTN_CREDITS"
-__meta__ = {
-"_edit_use_anchors_": false
-}
-
-[node name="Tests" type="Button" parent="CenterContainer/VBox/VButtons/HBoxContainer"]
-unique_name_in_owner = true
-visible = false
-margin_left = 720.0
-margin_right = 980.0
-margin_bottom = 80.0
-rect_min_size = Vector2( 0, 80 )
-size_flags_horizontal = 3
-text = "Tests"
-__meta__ = {
-"_edit_use_anchors_": false
-}
-
-[node name="Exit" type="Button" parent="CenterContainer/VBox/VButtons/HBoxContainer"]
-unique_name_in_owner = true
-margin_left = 991.0
-margin_right = 1387.0
-margin_bottom = 80.0
-rect_min_size = Vector2( 0, 80 )
-size_flags_horizontal = 3
-text = "BTN_EXIT"
-__meta__ = {
-"_edit_use_anchors_": false
-}
-
-[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/VBox"]
-margin_top = 695.0
-margin_right = 1387.0
-margin_bottom = 746.0
-size_flags_horizontal = 0
-size_flags_vertical = 4
-
-[node name="LeftInfo" type="VBoxContainer" parent="CenterContainer/VBox/HBoxContainer"]
+margin_top = 9.0
 margin_right = 1080.0
-margin_bottom = 51.0
-
-[node name="FolderLabel" type="RichTextLabel" parent="CenterContainer/VBox/HBoxContainer/LeftInfo"]
-unique_name_in_owner = true
-margin_right = 1080.0
-margin_bottom = 18.0
+margin_bottom = 27.0
 rect_min_size = Vector2( 1080, 0 )
 bbcode_enabled = true
 fit_content_height = true
+scroll_active = false
 
-[node name="DownloadInfo" type="RichTextLabel" parent="CenterContainer/VBox/HBoxContainer/LeftInfo"]
+[node name="DownloadInfo" type="RichTextLabel" parent="ScreenOverlay/InfoBox"]
 unique_name_in_owner = true
-margin_top = 21.0
+margin_top = 30.0
 margin_right = 1080.0
-margin_bottom = 51.0
+margin_bottom = 60.0
 rect_min_size = Vector2( 0, 30 )
 text = "DL Info"
+scroll_active = false
 
-[node name="RightInfo" type="HBoxContainer" parent="CenterContainer/VBox/HBoxContainer"]
-margin_left = 1083.0
-margin_right = 1387.0
-margin_bottom = 51.0
-
-[node name="VersionLabel" type="Label" parent="CenterContainer/VBox/HBoxContainer/RightInfo"]
-unique_name_in_owner = true
-margin_right = 111.0
-margin_bottom = 30.0
-size_flags_vertical = 0
-text = "v. 1.0.0 - "
-
-[node name="LinkButton" type="LinkButton" parent="CenterContainer/VBox/HBoxContainer/RightInfo"]
-unique_name_in_owner = true
-margin_left = 114.0
-margin_right = 304.0
-margin_bottom = 30.0
-size_flags_vertical = 0
-text = "BTN_WHATS_NEW"
+[node name="CenterContainer" type="CenterContainer" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
 
 [node name="LoadingPanel" type="CenterContainer" parent="CenterContainer"]
 unique_name_in_owner = true
@@ -253,8 +228,8 @@ visible = false
 z_index = 0
 z_as_relative = false
 
-[connection signal="toggled" from="CenterContainer/VBox/FullscreenCheck" to="." method="_on_FullscreenCheck_toggled"]
-[connection signal="item_selected" from="CenterContainer/VBox/TitleAndOptionsContainer/MiniOptionsContainer/LangButton" to="." method="_on_OptionButton_item_selected"]
-[connection signal="pressed" from="CenterContainer/VBox/VButtons/HBoxContainer/Tests" to="." method="_on_Tests_pressed"]
-[connection signal="meta_clicked" from="CenterContainer/VBox/HBoxContainer/LeftInfo/FolderLabel" to="." method="_on_FolderLabel_meta_clicked"]
-[connection signal="pressed" from="CenterContainer/VBox/HBoxContainer/RightInfo/LinkButton" to="." method="_on_LinkButton_pressed"]
+[connection signal="pressed" from="MenuCanvas/VersionBox/VBox/LinkButton" to="." method="_on_LinkButton_pressed"]
+[connection signal="pressed" from="MenuCanvas/OptionsStack/TestsRow/Tests" to="." method="_on_Tests_pressed"]
+[connection signal="item_selected" from="MenuCanvas/OptionsStack/LangRow/LangButton" to="." method="_on_OptionButton_item_selected"]
+[connection signal="toggled" from="MenuCanvas/OptionsStack/FullscreenRow/FullscreenCheck" to="." method="_on_FullscreenCheck_toggled"]
+[connection signal="meta_clicked" from="ScreenOverlay/InfoBox/FolderLabel" to="." method="_on_FolderLabel_meta_clicked"]

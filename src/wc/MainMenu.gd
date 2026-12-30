@@ -13,8 +13,10 @@ const CampaignDataScript = preload("res://src/wc/campaign/CampaignData.gd")
 # LAYOUT: the menu is drawn on a canvas the size of the background image
 # (main_menu.png): every position and scale below is in that image's pixels.
 # The canvas is then scaled to the screen ("scale_mode")
-# Images are in MENU_DIR and localized (WCUtils.get_localized_path: an
-# example_fr.png next to example.png is used in French)
+# Images are in MENU_DIR. Background layers: a player's own in
+# user://assets/menu/ comes first. Other images are localized
+# (WCUtils.get_localized_path: an example_fr.png next to example.png is
+# used in French)
 #
 const MENU_DIR = "res://assets/menu/"
 const MENU_SETTINGS = {
@@ -253,6 +255,10 @@ func _build_menu():
 func _menu_image(file_name: String) -> Texture:
 	return WCUtils.load_localized_texture(MENU_DIR + file_name)
 
+#background layers: the player's own (user://assets/menu/) first, not localized
+func _layer_image(file_name: String) -> Texture:
+	return WCUtils.load_texture_with_user_override(MENU_DIR.replace("res://", "") + file_name)
+
 #the menu font at that size (cached), the fallback font when it's missing
 func _menu_font(size: int) -> DynamicFont:
 	if _fonts.has(size):
@@ -276,7 +282,7 @@ func _build_layers():
 		layer.name = settings["name"]
 		layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		layer.set_meta("image", settings["image"])
-		layer.texture = _menu_image(settings["image"])
+		layer.texture = _layer_image(settings["image"])
 		layer.rect_position = settings.get("position", Vector2(0, 0))
 		layers.add_child(layer)
 		_animate_layer(layer, settings.get("animation", {}))
@@ -475,8 +481,11 @@ func _style_options_stack():
 			if element == stripe:
 				continue
 			element.rect_scale = Vector2(settings["element_scale"], settings["element_scale"])
-			for color_name in ["font_color", "font_color_hover", "font_color_pressed", "font_color_focus", "font_color_hover_pressed"]:
-				element.add_color_override(color_name, settings["color"])
+			element.add_color_override("font_color", settings["color"])
+			#hovered or focused: the theme's orange, as a Button (the theme
+			#has no highlight for a CheckButton, nor a focus style)
+			for color_name in ["font_color_hover", "font_color_focus"]:
+				element.add_color_override(color_name, get_color(color_name, "Button"))
 			element.connect("minimum_size_changed", self, "_layout_options_stack")
 	_layout_options_stack()
 
@@ -514,8 +523,6 @@ func _layout_options_stack():
 
 #localized images (example_fr.png) for the new language
 func _on_locale_changed(_locale):
-	for layer in get_node("%Layers").get_children():
-		layer.texture = _menu_image(layer.get_meta("image"))
 	for button in v_buttons.get_children():
 		if button is TextureButton:
 			var settings = button.get_meta("settings")

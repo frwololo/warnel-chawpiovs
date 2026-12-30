@@ -112,6 +112,21 @@ static func file_exists(file:String):
 	return _file.file_exists(file)	
 
 
+#a texture from user://<file_path> if the player put one there (their own
+#menu background), else from res://<file_path>. null if neither exists.
+#file_path: relative, e.g. "assets/menu/main_menu.png"
+static func load_texture_with_user_override(file_path: String) -> Texture:
+	var user_file = File.new()
+	if user_file.file_exists("user://" + file_path):
+		var img = load_img("user://" + file_path)
+		if img:
+			var texture = ImageTexture.new()
+			texture.create_from_image(img)
+			return texture
+	if ResourceLoader.exists("res://" + file_path):
+		return load("res://" + file_path) as Texture
+	return null
+
 #the localized version of a UI image, if it exists, else the image itself:
 #for res://assets/menu/example.png in French, res://assets/menu/example_fr.png
 #(a regional locale such as fr_CA tries example_fr_CA.png, then example_fr.png)

@@ -353,7 +353,17 @@
 				}
 			]
 		},
-		"TODO": "only to overpay for a card; limit once per card"
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "resource_overpay_only",
+					"alteration": 1,
+					"trigger": "self"
+				}
+			]
+		},
+		"_comments": "resource_overpay_only: the cost of the card is paid without this resource (can_pay_as_resource). Limit once per card: a card is selected once per payment"
 	},
 	"Signature Sunglasses": {
 		"response": {

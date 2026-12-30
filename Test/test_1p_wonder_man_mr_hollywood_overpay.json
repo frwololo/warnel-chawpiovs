@@ -1,0 +1,88 @@
+{
+	"_comments": "Mr. Hollywood overpays: Ionic Blast (cost 1) paid with Emergency, Mr. Hollywood's energy resource overpays it: 3 + 2 damage to Rhino",
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "58001a"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				"01094"
+			],
+			"deck_villain": [
+				"01101"
+			],
+			"schemes": [
+				"01097b"
+			],
+			"identity1": [
+				"58001a"
+			],
+			"upgrade_support1": [
+				"58009"
+			],
+			"hand1": [
+				"58004",
+				"01085"
+			],
+			"deck1": [
+				"01081",
+				"01082"
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "play",
+			"value": "58004"
+		},
+		{
+			"type": "select",
+			"value": [
+				"01085",
+				"58009"
+			],
+			"_comments": "pay with Emergency + Mr. Hollywood"
+		},
+		{
+			"type": "target",
+			"value": "01094",
+			"_comments": "Ionic Blast's target"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "58001a"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "01094",
+					"tokens": {
+						"damage": 5
+					}
+				}
+			],
+			"identity1": [
+				"58001a"
+			],
+			"upgrade_support1": [
+				"58009"
+			],
+			"hand1": [],
+			"discard1": [
+				"01085",
+				"58004"
+			]
+		}
+	}
+}

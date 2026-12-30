@@ -5407,11 +5407,12 @@
 			},
 			"board": [
 				{
-					"name": "defeat"
+					"name": "defeat_card",
+					"subject": "my_identity"
 				}
 			]
 		},
-		"_comments": "5 corruption counters on the flipped side: the players lose (only that player should be eliminated, not supported yet)"
+		"_comments": "5 corruption counters on the flipped side: its player is eliminated (their identity is defeated; for now any defeated hero makes the players lose)"
 	},
 	"Aka": {
 		"interrupt_enemy_would_attack": {

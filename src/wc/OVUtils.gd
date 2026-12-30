@@ -374,11 +374,23 @@ func _discard_until_find(script: ScriptObject, _run_type) -> Array:
 
 func can_pay_as_resource(to_pay:Dictionary, resource_cards:Array, script = null):
 	var total_resources: ManaPool = ManaPool.new()
+	#resources without the cards that can only overpay (resource_overpay_only)
+	var cost_resources: ManaPool = ManaPool.new()
+	var has_overpay_only := false
 	for card in resource_cards:
-		total_resources.add_manacost(card.get_resource_value_as_mana(script))
+		var mana = card.get_resource_value_as_mana(script)
+		total_resources.add_manacost(mana)
+		if card.get_property("resource_overpay_only", 0, true):
+			has_overpay_only = true
+		else:
+			cost_resources.add_manacost(mana)
 	
 	var to_pay_as_cost : ManaCost = ManaCost.new()
 	to_pay_as_cost.init_from_dictionary(to_pay)
+	#Mr. Hollywood: "generate a resource to overpay for a card", the cost is
+	#paid without it
+	if has_overpay_only and !cost_resources.can_pay_total_cost(to_pay_as_cost):
+		return false
 	var post_payment_pool = total_resources.can_pay_total_cost(to_pay_as_cost)
 	if post_payment_pool:
 		return post_payment_pool

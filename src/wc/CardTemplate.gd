@@ -4526,6 +4526,24 @@ func pay_regular_cost_replacement(script, trigger_details) -> Dictionary:
 					break
 	resource_containers += shared_resources_hands
 
+	#a cost without resource types only counts the selected resources. A card
+	#that can only overpay (resource_overpay_only, Mr. Hollywood) needs the
+	#full check: the cost must be paid without it (can_pay_as_resource)
+	if !selection_additional_constraints and manacost.converted_mana_cost():
+		var has_overpay_only := false
+		#only cards in play have it (Mr. Hollywood's alterant is on "board")
+		for hero_id in hero_ids:
+			for card in cfc.NMAP.board.get_all_cards_controlled_by(hero_id):
+				if card.get_property("resource_overpay_only", 0, true):
+					has_overpay_only = true
+					break
+		if has_overpay_only:
+			selection_additional_constraints = {
+				"func_name": "can_pay_as_resource",
+				"using": "all_selection",
+				"func_params": {"unc": manacost.converted_mana_cost()}
+			}
+
 	var result  ={
 				"name": "pay_as_resource",
 				"is_cost": true,

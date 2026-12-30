@@ -34,10 +34,10 @@ const MENU_SETTINGS = {
 	"layers": [
 		{"name": "Background", "image": "main_menu.png"},
 		{"name": "LightsGlow1", "image": "main_menu_lights_glow1.png",
-			"animation": {"type": "random_fade", "alpha_min": 0.1, "alpha_max": 1.0,
+			"animation": {"type": "random_fade", "alpha_min": 0.1, "alpha_max": 3.0,
 				"duration_min": 0.6, "duration_max": 2.0, "pause_min": 0.0, "pause_max": 1.5}},
 		{"name": "LightsGlow2", "image": "main_menu_lights_glow2.png",
-			"animation": {"type": "random_fade", "alpha_min": 0.1, "alpha_max": 1.0,
+			"animation": {"type": "random_fade", "alpha_min": 0.1, "alpha_max": 3.0,
 				"duration_min": 0.6, "duration_max": 2.0, "pause_min": 0.0, "pause_max": 1.5}},
 		{"name": "Title", "image": "main_menu_title.png"},
 	],
@@ -46,8 +46,8 @@ const MENU_SETTINGS = {
 	#image's center goes, "rotation": degrees, clockwise.
 	#"text": shown instead when the image is missing
 	"buttons": {
-		"SinglePlayer": {"image": "sivgle.png", "center": Vector2(930, 656), "scale": Vector2(1.34, 1.44), "text": "BTN_SINGLE_PLAYER"},
-		"Multiplayer": {"image": "wulti.png", "center": Vector2(999, 874), "scale": Vector2(1.42, 1.3), "text": "BTN_MULTIPLAYER"},
+		"SinglePlayer": {"image": "sivgle.png", "center": Vector2(930, 680), "scale": Vector2(1.1, 1.1), "text": "BTN_SINGLE_PLAYER"},
+		"Multiplayer": {"image": "wulti.png", "center": Vector2(999, 860), "scale": Vector2(1.1, 1.1), "text": "BTN_MULTIPLAYER"},
 		"DeckBuilder": {"image": "deck_editor.png", "center": Vector2(1570, 574), "scale": Vector2(0.72, 0.72), "text": "BTN_DECK_EDITOR"},
 		"Options": {"image": "options.png", "center": Vector2(199, 1017), "scale": Vector2(0.85, 0.85), "text": "BTN_OPTIONS"},
 		"Exit": {"image": "exit.png", "center": Vector2(1772, 994), "scale": Vector2(0.55, 0.55), "rotation": -23.2, "text": "BTN_EXIT"},

@@ -1632,6 +1632,12 @@
 	"39015": {
 		"code": "39015",
 		"name": "Across the Mojoverse",
+		"extra_decks": [
+			{
+				"name": "deck_show",
+				"display_name": "Show deck"
+			}
+		],
 		"modular_default": [
 			"crime",
 			"fantasy",
@@ -1673,6 +1679,8 @@
 	"39025": {
 		"code": "39025",
 		"name": "MojoMania",
+		"_comments": "Choose 1 modular set, plus 1[per_hero] additional modular sets, and set them aside (modular_set_aside)",
+		"modular_set_aside": true,
 		"modular_default": [
 			"crime",
 			"fantasy",

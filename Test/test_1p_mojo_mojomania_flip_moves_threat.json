@@ -1,0 +1,77 @@
+{
+	"_comments": "MojoMania (1B): Spider-Man has 2 threat and changes form: the threat moves to the main scheme",
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "01001a"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				"01094"
+			],
+			"schemes": [
+				{
+					"card": "39025b",
+					"tokens": {
+						"threat": 1
+					}
+				}
+			],
+			"identity1": [
+				{
+					"card": "01001a",
+					"tokens": {
+						"threat": 2
+					}
+				}
+			],
+			"deck1": [
+				"01081",
+				"01082",
+				"01085"
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "activate",
+			"value": "01001a"
+		},
+		{
+			"type": "choose",
+			"value": "change form"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "01001a"
+				}
+			}
+		],
+		"board": {
+			"schemes": [
+				{
+					"card": "39025b",
+					"tokens": {
+						"threat": 3
+					}
+				}
+			],
+			"identity1": [
+				{
+					"card": "01001b",
+					"tokens": {
+						"threat": 0
+					}
+				}
+			]
+		}
+	}
+}

@@ -1,0 +1,92 @@
+{
+	"_comments": "Wheel of Genres (Stopped): at the start of villain step 3, the only set-aside modular set (crime) is chosen: Dial M for Mojo (its Show environment) is revealed, Law & Order and Dragnet go on top of the encounter deck and Spider-Man is dealt them facedown (2 side schemes); the Wheel flips to Spinning. Then the regular encounter cards (MojoMania's acceleration)",
+	"init": {
+		"phase": "VILLAIN_ACTIVATES",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "01001a"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				"01094"
+			],
+			"schemes": [
+				"39025b"
+			],
+			"villain_misc": [
+				"39026b"
+			],
+			"deck_villain": [
+				"01104",
+				"01186"
+			],
+			"set_aside": [
+				"39035",
+				"39038",
+				"39039"
+			],
+			"identity1": [
+				"01001a"
+			],
+			"deck1": [
+				"01081",
+				"01082",
+				"01085",
+				"01086",
+				"01087",
+				"01088"
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "pass",
+			"value": "1",
+			"_comments": "Spider-Man's interrupt"
+		},
+		{
+			"type": "select",
+			"value": "cancel",
+			"_comments": "no defender"
+		},
+		{
+			"type": "other",
+			"value": "wait_for_player_turn"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "01001a"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				"01094"
+			],
+			"schemes": [
+				"39025b",
+				"39039",
+				"39038"
+			],
+			"villain_misc": [
+				"39026a",
+				"39035"
+			],
+			"discard_villain": [
+				"01104",
+				"01186"
+			],
+			"set_aside": [
+				"39026b"
+			],
+			"deck_villain": []
+		}
+	}
+}

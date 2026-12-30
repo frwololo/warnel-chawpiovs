@@ -1,0 +1,73 @@
+{
+	"_comments": "Across the Mojoverse (1B), Spiral on her Escaped side, A Game of Mojo's (Show environment) in play. Cornered! is revealed: Spiral flips to her Cornered side, the top card of the show deck (Dial M for Mojo) is revealed and discards A Game of Mojo's, which goes to the bottom of the show deck instead (stage 1B). Cornered! is shuffled into the show deck",
+	"init": {
+		"phase": "VILLAIN_DEAL_ENCOUNTER",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "01001a"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				"39012a"
+			],
+			"schemes": [
+				"39015b"
+			],
+			"villain_misc": [
+				"39041"
+			],
+			"deck_villain": [
+				"01104",
+				"39017"
+			],
+			"deck_show": [
+				"39035"
+			],
+			"identity1": [
+				"01001a"
+			],
+			"deck1": [
+				"01081",
+				"01082",
+				"01085",
+				"01086",
+				"01087",
+				"01088"
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "other",
+			"value": "wait_for_player_turn"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "01001a"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				"39012b"
+			],
+			"villain_misc": [
+				"39035"
+			],
+			"deck_show": [
+				"39041",
+				"39017"
+			],
+			"deck_villain": [
+				"01104"
+			]
+		}
+	}
+}

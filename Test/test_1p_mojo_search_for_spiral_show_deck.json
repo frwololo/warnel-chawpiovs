@@ -1,0 +1,86 @@
+{
+	"_comments": "The Search for Spiral: Spider-Man takes 2 damage to remove its last 3 threat. Forced Interrupt: the top card of the show deck (Dial M for Mojo) is revealed and 3 threat is placed back on it",
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "01001a"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				"39012a"
+			],
+			"schemes": [
+				"39015b",
+				{
+					"card": "39016",
+					"tokens": {
+						"threat": 3
+					}
+				}
+			],
+			"deck_villain": [
+				"01104"
+			],
+			"deck_show": [
+				"39041",
+				"39035"
+			],
+			"identity1": [
+				"01001a"
+			],
+			"deck1": [
+				"01081",
+				"01082"
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "activate",
+			"value": "39016"
+		},
+		{
+			"type": "other",
+			"value": "wait_a_bit"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "01001a"
+				}
+			}
+		],
+		"board": {
+			"schemes": [
+				"39015b",
+				{
+					"card": "39016",
+					"tokens": {
+						"threat": 3
+					}
+				}
+			],
+			"villain_misc": [
+				"39035"
+			],
+			"deck_show": [
+				"39041"
+			],
+			"identity1": [
+				{
+					"card": "01001a",
+					"tokens": {
+						"damage": 2
+					}
+				}
+			]
+		}
+	}
+}

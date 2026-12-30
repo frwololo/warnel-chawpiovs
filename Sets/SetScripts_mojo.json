@@ -179,7 +179,7 @@
 				}
 			]
 		},
-		"TODO": "The players cannot win the game unless they wow the crowd as The Challengers"
+		"_comments": "The players cannot win unless they wow the crowd as The Challengers: MaGog's Forced Interrupt prevents his defeat, and The Challengers #39004b is the only victory"
 	},
 	"The Champion #39003a": {
 		"card_token_modified": {
@@ -938,27 +938,91 @@
 					]
 				},
 				{
+					"name": "move_card_to_container",
+					"subject": "tutor",
+					"subject_count": "all",
+					"src_container": "deck_villain",
+					"filter_state_tutor": [
+						"trait_show"
+					],
+					"dest_container": "deck_show",
+					"_comments": "the Show environments"
+				},
+				{
+					"name": "shuffle_container",
+					"dest_container": "deck_show"
+				},
+				{
+					"name": "move_card_to_board",
+					"subject": "index",
+					"subject_index": "top",
+					"subject_count": 1,
+					"src_container": "deck_show",
+					"_comments": "1 random Show environment into play"
+				},
+				{
+					"name": "move_card_to_container",
+					"subject": "tutor",
+					"subject_count": 1,
+					"src_container": [
+						"deck_villain",
+						"set_aside"
+					],
+					"filter_state_tutor": [
+						"Cornered!"
+					],
+					"dest_container": "deck_show"
+				},
+				{
+					"name": "shuffle_container",
+					"dest_container": "deck_show",
+					"_comments": "the show deck: the other Show environments and Cornered!"
+				},
+				{
 					"name": "flip_doublesided_card",
 					"subject": "self"
 				}
 			]
 		},
-		"TODO": "1 random Show environment into play; build the show deck (other Show environments + Cornered!); flip Spiral to Escaped"
+		"_comments": "deck_show: _scenarios.json extra_decks. Spiral starts on her Escaped side (A)"
 	},
 	"Across the Mojoverse - 1B": {
-		"TODO": "When a Show environment would be discarded, place it on the bottom of the show deck instead"
+		"interrupt_discard": {
+			"display_section": "forced interrupt",
+			"filter_state_trigger": [
+				"trait_show"
+			],
+			"board": [
+				{
+					"name": "replacement_effect",
+					"subject": "interrupted_event",
+					"replacements": {
+						"name": "move_card_to_container",
+						"dest_container": "deck_show",
+						"dest_index": "bottom"
+					}
+				}
+			],
+			"_comments": "a Show environment that would be discarded goes to the bottom of the show deck instead"
+		}
 	},
 	"The Search for Spiral": {
 		"last_threat_removed": {
 			"trigger": "self",
 			"all": [
 				{
+					"name": "reveal_encounters",
+					"subject": "index",
+					"subject_index": "top",
+					"subject_count": 1,
+					"src_container": "deck_show"
+				},
+				{
 					"name": "add_threat",
 					"amount": "3p",
 					"subject": "self"
 				}
-			],
-			"_comments": "TODO reveal the top card of the show deck"
+			]
 		},
 		"manual": {
 			"board": [
@@ -981,19 +1045,56 @@
 					"subject": "self"
 				}
 			]
-		}
+		},
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "cannot_leave_play",
+					"alteration": 1,
+					"trigger": "self"
+				}
+			]
+		},
+		"_comments": "Permanent: cannot_leave_play keeps it in play when its last threat is removed (check_scheme_defeat)"
 	},
 	"Cornered!": {
 		"reveal": {
 			"all": [
 				{
-					"name": "flip_doublesided_card",
-					"subject": "villain",
-					"_comments": "TODO only if Spiral is on her Escaped side"
+					"name": "conditional_script",
+					"options": [
+						{
+							"condition": {
+								"func_name": "get_subject_int_property",
+								"func_params": {
+									"subject": "villain",
+									"property": "trait_escaped"
+								}
+							},
+							"nested_tasks": [
+								{
+									"name": "flip_doublesided_card",
+									"subject": "villain"
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "reveal_encounters",
+					"subject": "index",
+					"subject_index": "top",
+					"subject_count": 1,
+					"src_container": "deck_show"
+				},
+				{
+					"name": "shuffle_card_into_container",
+					"subject": "self",
+					"dest_container": "deck_show"
 				}
 			]
-		},
-		"TODO": "Reveal the top card of the show deck. Shuffle this card into the show deck"
+		}
 	},
 	"Spiral's Swords": {
 		"card_moved_to_board": {
@@ -1082,15 +1183,288 @@
 									"subject": "villain"
 								}
 							]
+						},
+						{
+							"condition": {
+								"func_name": "get_subject_int_property",
+								"func_params": {
+									"subject": "villain",
+									"property": "trait_escaped"
+								}
+							},
+							"nested_tasks": [
+								{
+									"name": "sequence",
+									"sequence_ability": "do_look"
+								}
+							]
 						}
 					]
 				}
 			]
 		},
-		"_comments": "TODO Escaped side: may spend [mental] to look at the top card of the show deck"
+		"do_look": {
+			"is_optional_all": true,
+			"all": [
+				{
+					"name": "pay_cost",
+					"is_cost": true,
+					"cost": {
+						"mental": 1
+					}
+				},
+				{
+					"name": "nop",
+					"subject": "index",
+					"subject_index": "top",
+					"subject_count": 1,
+					"src_container": "deck_show",
+					"needs_selection": true,
+					"selection_count": 1,
+					"selection_type": "equal",
+					"selection_optional": true,
+					"display_title": "Top card of the show deck: select it to put it on the bottom (cancel: it stays on top)"
+				},
+				{
+					"name": "move_card_to_container",
+					"subject": "previous",
+					"dest_container": "deck_show",
+					"dest_index": "bottom"
+				}
+			],
+			"_comments": "Escaped side: you may spend a [mental] resource to look at the top card of the show deck and put it on the top or bottom"
+		}
 	},
 	"The Show Must Go On": {
-		"TODO": "each player fetches a card from the same encounter set as the current Show environment"
+		"reveal": {
+			"all": {
+				"_rules": {
+					"for_each_player": true
+				},
+				"Deal a card from the current Show environment's set": [
+					{
+						"name": "conditional_script",
+						"options": [
+							{
+								"condition": {
+									"func_name": "count_cards",
+									"func_params": {
+										"subject": "boardseek",
+										"subject_count": "all",
+										"filter_state_seek": [
+											{
+												"filter_properties": {
+													"Name": "Dial M for Mojo"
+												}
+											}
+										]
+									}
+								},
+								"nested_tasks": [
+									{
+										"name": "deal_encounter",
+										"subject": "tutor",
+										"subject_count": 1,
+										"src_container": [
+											"deck_villain",
+											"discard_villain"
+										],
+										"filter_state_tutor": [
+											{
+												"filter_properties": {
+													"card_set_code": "crime"
+												}
+											}
+										],
+										"target_identity": "my_identity"
+									}
+								]
+							},
+							{
+								"condition": {
+									"func_name": "count_cards",
+									"func_params": {
+										"subject": "boardseek",
+										"subject_count": "all",
+										"filter_state_seek": [
+											{
+												"filter_properties": {
+													"Name": "A Game of Mojo's"
+												}
+											}
+										]
+									}
+								},
+								"nested_tasks": [
+									{
+										"name": "deal_encounter",
+										"subject": "tutor",
+										"subject_count": 1,
+										"src_container": [
+											"deck_villain",
+											"discard_villain"
+										],
+										"filter_state_tutor": [
+											{
+												"filter_properties": {
+													"card_set_code": "fantasy"
+												}
+											}
+										],
+										"target_identity": "my_identity"
+									}
+								]
+							},
+							{
+								"condition": {
+									"func_name": "count_cards",
+									"func_params": {
+										"subject": "boardseek",
+										"subject_count": "all",
+										"filter_state_seek": [
+											{
+												"filter_properties": {
+													"Name": "The Mojo Files"
+												}
+											}
+										]
+									}
+								},
+								"nested_tasks": [
+									{
+										"name": "deal_encounter",
+										"subject": "tutor",
+										"subject_count": 1,
+										"src_container": [
+											"deck_villain",
+											"discard_villain"
+										],
+										"filter_state_tutor": [
+											{
+												"filter_properties": {
+													"card_set_code": "horror"
+												}
+											}
+										],
+										"target_identity": "my_identity"
+									}
+								]
+							},
+							{
+								"condition": {
+									"func_name": "count_cards",
+									"func_params": {
+										"subject": "boardseek",
+										"subject_count": "all",
+										"filter_state_seek": [
+											{
+												"filter_properties": {
+													"Name": "Mojo Runner"
+												}
+											}
+										]
+									}
+								},
+								"nested_tasks": [
+									{
+										"name": "deal_encounter",
+										"subject": "tutor",
+										"subject_count": 1,
+										"src_container": [
+											"deck_villain",
+											"discard_villain"
+										],
+										"filter_state_tutor": [
+											{
+												"filter_properties": {
+													"card_set_code": "sci-fi"
+												}
+											}
+										],
+										"target_identity": "my_identity"
+									}
+								]
+							},
+							{
+								"condition": {
+									"func_name": "count_cards",
+									"func_params": {
+										"subject": "boardseek",
+										"subject_count": "all",
+										"filter_state_seek": [
+											{
+												"filter_properties": {
+													"Name": "Mojo in the Middle"
+												}
+											}
+										]
+									}
+								},
+								"nested_tasks": [
+									{
+										"name": "deal_encounter",
+										"subject": "tutor",
+										"subject_count": 1,
+										"src_container": [
+											"deck_villain",
+											"discard_villain"
+										],
+										"filter_state_tutor": [
+											{
+												"filter_properties": {
+													"card_set_code": "sitcom"
+												}
+											}
+										],
+										"target_identity": "my_identity"
+									}
+								]
+							},
+							{
+								"condition": {
+									"func_name": "count_cards",
+									"func_params": {
+										"subject": "boardseek",
+										"subject_count": "all",
+										"filter_state_seek": [
+											{
+												"filter_properties": {
+													"Name": "Wild Wild Mojo"
+												}
+											}
+										]
+									}
+								},
+								"nested_tasks": [
+									{
+										"name": "deal_encounter",
+										"subject": "tutor",
+										"subject_count": 1,
+										"src_container": [
+											"deck_villain",
+											"discard_villain"
+										],
+										"filter_state_tutor": [
+											{
+												"filter_properties": {
+													"card_set_code": "western"
+												}
+											}
+										],
+										"target_identity": "my_identity"
+									}
+								]
+							}
+						]
+					},
+					{
+						"name": "shuffle_container",
+						"dest_container": "deck_villain"
+					}
+				]
+			}
+		},
+		"_comments": "the current Show environment (one per MojoMania modular set) gives the encounter set"
 	},
 	"Well-Armed": {
 		"reveal": {
@@ -1463,16 +1837,136 @@
 				}
 			]
 		},
-		"TODO": "Choose 1 + 1[per_hero] modular sets from the MojoMania pack and set them aside"
+		"_comments": "the modular sets are chosen in the lobby and set aside by the scenario (_scenarios.json: modular_set_aside)"
 	},
 	"MojoMania - 1B": {
-		"TODO": "When Revealed: reveal a random set-aside set's Show environment, shuffle the rest in. When a character flips or leaves play, move its threat here"
+		"reveal": {
+			"all": [
+				{
+					"name": "shuffle_set_aside_modular",
+					"reveal_trait": "show",
+					"_comments": "choose 1 set-aside encounter set at random, reveal its Show environment and shuffle its remaining cards into the encounter deck"
+				}
+			]
+		},
+		"interrupt_card_leaves_play": {
+			"display_section": "forced interrupt",
+			"filter_state_trigger": [
+				"group_characters"
+			],
+			"condition_board": {
+				"func_name": "count_tokens",
+				"func_params": {
+					"subject": "trigger",
+					"token_name": "threat"
+				}
+			},
+			"board": [
+				{
+					"name": "add_threat",
+					"amount": {
+						"func_name": "count_tokens",
+						"func_params": {
+							"subject": "trigger",
+							"token_name": "threat"
+						}
+					},
+					"subject": "self"
+				}
+			],
+			"_comments": "a character leaving play: all its threat moves here"
+		},
+		"identity_changed_form": {
+			"display_section": "forced interrupt",
+			"condition_board": {
+				"func_name": "count_tokens",
+				"func_params": {
+					"subject": "trigger",
+					"token_name": "threat"
+				}
+			},
+			"board": [
+				{
+					"name": "add_threat",
+					"amount": {
+						"func_name": "count_tokens",
+						"func_params": {
+							"subject": "trigger",
+							"token_name": "threat"
+						}
+					},
+					"subject": "self"
+				},
+				{
+					"name": "mod_tokens",
+					"token_name": "threat",
+					"modification": 0,
+					"set_to_mod": true,
+					"subject": "trigger"
+				}
+			],
+			"_comments": "an identity flipping keeps its tokens, so its threat moves here right after the flip"
+		},
+		"_comments": "the Forced Interrupt: a character leaving play (interrupt_card_leaves_play) or flipping (identity_changed_form) moves all its threat here"
 	},
 	"Wheel of Genres #39026a": {
-		"TODO": "After the encounter deck resets: lose if no set-aside modular sets remain; otherwise flip"
+		"pile_emptied": {
+			"display_section": "forced response",
+			"event_filters": {
+				"pile_name": "deck_villain"
+			},
+			"board": [
+				{
+					"name": "if",
+					"func_name": "count_cards",
+					"func_params": {
+						"subject": "tutor",
+						"subject_count": "all",
+						"src_container": "set_aside",
+						"filter_state_tutor": [
+							"trait_show"
+						]
+					},
+					"then": [
+						{
+							"name": "flip_doublesided_card",
+							"subject": "self"
+						}
+					],
+					"else": [
+						{
+							"name": "defeat"
+						}
+					]
+				}
+			],
+			"_comments": "after the encounter deck resets (it was emptied): a set-aside modular set remaining (its Show environment is set aside) -> flip, otherwise the players lose"
+		}
 	},
 	"Wheel of Genres #39026b": {
-		"TODO": "Start of villain step 3: reveal a random set-aside set's Show environment, put the rest on top of the deck, deal first player 2 facedown encounter cards, flip"
+		"interrupt_step_started": {
+			"display_section": "forced interrupt",
+			"event_filters": {
+				"step_name": "VILLAIN_DEAL_ENCOUNTER"
+			},
+			"board": [
+				{
+					"name": "shuffle_set_aside_modular",
+					"reveal_trait": "show",
+					"dest_index": "top",
+					"_comments": "randomly choose 1 set-aside modular set, reveal its Show environment, the rest shuffled on top of the encounter deck"
+				},
+				{
+					"name": "deal_encounter",
+					"subject": "first_player",
+					"amount": 2
+				},
+				{
+					"name": "flip_doublesided_card",
+					"subject": "self"
+				}
+			]
+		}
 	},
 	"Major Domo": {
 		"card_moved_to_board": {

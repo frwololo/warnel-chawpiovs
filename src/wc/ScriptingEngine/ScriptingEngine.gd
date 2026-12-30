@@ -452,7 +452,7 @@ func shuffle_card_into_owner_deck(script:ScriptTask) -> int:
 	return CFConst.ReturnCode.CHANGED
 	
 #Choose "count" (default 1) set-aside modular encounter sets at random and
-#shuffle them into the encounter deck (The Hood). A modular set is set aside
+#shuffle them into the encounter deck (The Hood, MojoMania). A modular set is set aside
 #when its cards are in "set_aside" (scenario option modular_set_aside)
 func shuffle_set_aside_modular(script:ScriptTask) -> int:
 	var set_aside = cfc.get_container("set_aside")
@@ -479,14 +479,33 @@ func shuffle_set_aside_modular(script:ScriptTask) -> int:
 		return CFConst.ReturnCode.CHANGED
 
 	var count = int(script.get_property("count", 1))
+	#"reveal_trait": the chosen set's card(s) with that trait are revealed
+	#instead (MojoMania, Wheel of Genres: "reveal its SHOW environment")
+	var reveal_trait = str(script.get_property("reveal_trait", "")).to_lower()
+	#"dest_index": "top": the cards go on top of the encounter deck,
+	#shuffled among themselves (Wheel of Genres)
+	var on_top = str(script.get_property(SP.KEY_DEST_INDEX, "")) == "top"
+	var moved = 0
+	var to_reveal = []
 	for _i in range(min(count, set_codes.size())):
 		#game rng: the same set on every client
 		var index = cfc.game_rng.randi_range(0, set_codes.size() - 1)
 		for card in cards_per_set[set_codes[index]]:
+			if reveal_trait and card.get_property("trait_" + reveal_trait, 0):
+				to_reveal.append(card)
+				continue
 			card.move_to(deck)
+			moved += 1
 		set_codes.remove(index)
 
-	deck.shuffle_cards(script.get_property("animate", true), false)
+	if on_top:
+		deck.shuffle_top_cards(moved)
+	else:
+		deck.shuffle_cards(script.get_property("animate", true), false)
+	if to_reveal:
+		var hero_id = _reveal_hero_id(script)
+		for card in to_reveal:
+			gameData.deal_one_encounter_to(hero_id, true, card)
 	return CFConst.ReturnCode.CHANGED
 
 #"into_top": N shuffles the cards into the top N cards of the container

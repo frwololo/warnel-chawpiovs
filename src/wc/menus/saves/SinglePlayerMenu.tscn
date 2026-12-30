@@ -1,19 +1,19 @@
-[gd_scene load_steps=10 format=2]
+[gd_scene load_steps=9 format=2]
 
 [ext_resource path="res://src/wc/menus/saves/SinglePlayerMenu.gd" type="Script" id=1]
 [ext_resource path="res://themes/darktheme/fonts/Ubuntu-L.ttf" type="DynamicFontData" id=2]
 [ext_resource path="res://themes/darktheme/fonts/Bangers/Bangers-Regular.ttf" type="DynamicFontData" id=3]
 [ext_resource path="res://src/wc/menus/saves/SaveDetails.tscn" type="PackedScene" id=4]
 
-[sub_resource type="DynamicFont" id=1]
-size = 24
-font_data = ExtResource( 2 )
-
 [sub_resource type="DynamicFont" id=2]
 size = 66
 outline_size = 1
 outline_color = Color( 0, 0, 0, 1 )
 font_data = ExtResource( 3 )
+
+[sub_resource type="DynamicFont" id=1]
+size = 24
+font_data = ExtResource( 2 )
 
 [sub_resource type="DynamicFont" id=3]
 size = 44
@@ -40,16 +40,16 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 
 [node name="Panel" type="PanelContainer" parent="Center"]
-margin_left = 215.0
-margin_top = 120.0
-margin_right = 1705.0
-margin_bottom = 960.0
+margin_left = 253.0
+margin_top = 126.0
+margin_right = 1667.0
+margin_bottom = 953.0
 
 [node name="Margin" type="MarginContainer" parent="Center/Panel"]
 margin_left = 7.0
 margin_top = 7.0
-margin_right = 1483.0
-margin_bottom = 833.0
+margin_right = 1407.0
+margin_bottom = 820.0
 custom_constants/margin_right = 40
 custom_constants/margin_top = 30
 custom_constants/margin_left = 40
@@ -58,49 +58,52 @@ custom_constants/margin_bottom = 30
 [node name="VBox" type="VBoxContainer" parent="Center/Panel/Margin"]
 margin_left = 40.0
 margin_top = 30.0
-margin_right = 1436.0
-margin_bottom = 796.0
+margin_right = 1360.0
+margin_bottom = 783.0
 custom_constants/separation = 20
 
 [node name="Title" type="Label" parent="Center/Panel/Margin/VBox"]
 unique_name_in_owner = true
-margin_right = 1396.0
-margin_bottom = 78.0
+margin_right = 1320.0
+margin_bottom = 71.0
 custom_colors/font_color = Color( 1, 0.831373, 0.47451, 1 )
 custom_fonts/font = SubResource( 2 )
 text = "TITLE_SINGLE_PLAYER"
 align = 1
 
 [node name="HBox" type="HBoxContainer" parent="Center/Panel/Margin/VBox"]
-margin_top = 98.0
-margin_right = 1396.0
-margin_bottom = 766.0
+margin_top = 91.0
+margin_right = 1320.0
+margin_bottom = 753.0
 custom_constants/separation = 60
 
 [node name="Buttons" type="VBoxContainer" parent="Center/Panel/Margin/VBox/HBox"]
 margin_right = 500.0
-margin_bottom = 668.0
+margin_bottom = 662.0
 custom_constants/separation = 16
 alignment = 1
 
 [node name="ScenarioButton" type="Button" parent="Center/Panel/Margin/VBox/HBox/Buttons"]
 unique_name_in_owner = true
+margin_top = 93.0
 margin_right = 500.0
-margin_bottom = 80.0
+margin_bottom = 173.0
 rect_min_size = Vector2( 500, 80 )
 text = "BTN_SCENARIO"
 
 [node name="CampaignButton" type="Button" parent="Center/Panel/Margin/VBox/HBox/Buttons"]
 unique_name_in_owner = true
+margin_top = 189.0
 margin_right = 500.0
-margin_bottom = 80.0
+margin_bottom = 269.0
 rect_min_size = Vector2( 500, 80 )
 text = "BTN_CAMPAIGN"
 
 [node name="DraftButton" type="Button" parent="Center/Panel/Margin/VBox/HBox/Buttons"]
 unique_name_in_owner = true
+margin_top = 285.0
 margin_right = 500.0
-margin_bottom = 80.0
+margin_bottom = 365.0
 rect_min_size = Vector2( 500, 80 )
 text = "BTN_DRAFT"
 
@@ -140,29 +143,32 @@ rect_min_size = Vector2( 500, 80 )
 text = "BTN_LOAD"
 
 [node name="Spacer" type="Control" parent="Center/Panel/Margin/VBox/HBox/Buttons"]
+margin_top = 381.0
 margin_right = 500.0
-margin_bottom = 40.0
+margin_bottom = 421.0
 rect_min_size = Vector2( 0, 40 )
 
 [node name="BackButton" type="Button" parent="Center/Panel/Margin/VBox/HBox/Buttons"]
 unique_name_in_owner = true
+margin_top = 437.0
 margin_right = 500.0
-margin_bottom = 80.0
+margin_bottom = 517.0
 rect_min_size = Vector2( 500, 80 )
 text = "BTN_BACK"
 
 [node name="AdventureMode" type="CheckBox" parent="Center/Panel/Margin/VBox/HBox/Buttons"]
 unique_name_in_owner = true
+margin_top = 533.0
 margin_right = 500.0
-margin_bottom = 40.0
+margin_bottom = 569.0
 custom_fonts/font = SubResource( 1 )
 text = "BTN_ADVENTURE_MODE"
 
 [node name="Details" parent="Center/Panel/Margin/VBox/HBox" instance=ExtResource( 4 )]
 unique_name_in_owner = true
 margin_left = 560.0
-margin_right = 1396.0
-margin_bottom = 668.0
+margin_right = 1320.0
+margin_bottom = 662.0
 rect_min_size = Vector2( 760, 0 )
 
 [node name="Description" type="VBoxContainer" parent="Center/Panel/Margin/VBox/HBox"]

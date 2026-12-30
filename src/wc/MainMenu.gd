@@ -72,7 +72,7 @@ const MENU_SETTINGS = {
 		"FullscreenCheck", "LangButton", "Tests", "LinkButton"],
 
 	#an image button under the mouse (or the gamepad's focus) zooms
-	"hover_scale": 1.08,
+	"hover_scale": 1.15,
 	"hover_duration": 0.12,
 	#text under a button when its image doesn't say it all ("toggle full screen")
 	"caption_font_size": 32,
@@ -338,6 +338,8 @@ func _build_buttons():
 		_place_button(button)
 		button.connect("focus_entered", self, "_on_menu_button_focus", [button, true])
 		button.connect("focus_exited", self, "_on_menu_button_focus", [button, false])
+		button.connect("mouse_exited", self, "_on_menu_button_focus", [button, false])
+		button.connect("mouse_entered", self, "_on_menu_button_focus", [button, true])		
 	exit_button = v_buttons.get_node("Exit")
 	deckbuild_button = v_buttons.get_node("DeckBuilder")
 

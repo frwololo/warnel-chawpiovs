@@ -708,6 +708,9 @@ func _show_tab(tab_name):
 
 	selected_tab = tab_name
 	select_tab_animating = true
+	#parallax: the background slides a bit with the tabs (its left part
+	#behind the Team tab, its right part behind the Scenario tab)
+	$Background.slide_to(1.0 if tab_name == "ScenarioSelectionTab" else 0.0, 0.3)
 
 	var tween_h = h_tab.get_node("Tween")
 	var tween_s = s_tab.get_node("Tween")	

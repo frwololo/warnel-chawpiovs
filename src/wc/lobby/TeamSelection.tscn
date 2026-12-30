@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=2]
+[gd_scene load_steps=15 format=2]
 
 [ext_resource path="res://src/wc/lobby/TeamSelection.gd" type="Script" id=1]
 [ext_resource path="res://themes/darktheme/darktheme.theme" type="Theme" id=2]
@@ -10,6 +10,7 @@
 [ext_resource path="res://assets/icons/stats.png" type="Texture" id=8]
 [ext_resource path="res://assets/icons/stats_hover.png" type="Texture" id=9]
 [ext_resource path="res://src/wc/lobby/HeroSelection.tscn" type="PackedScene" id=30]
+[ext_resource path="res://src/wc/menus/MenuBackground.gd" type="Script" id=31]
 
 [sub_resource type="DynamicFont" id=4]
 size = 15
@@ -33,6 +34,11 @@ script = ExtResource( 1 )
 anchor_right = 1.0
 anchor_bottom = 1.0
 color = Color( 0.0705882, 0.0705882, 0.0705882, 1 )
+
+[node name="Background" type="TextureRect" parent="."]
+mouse_filter = 2
+expand = true
+script = ExtResource( 31 )
 
 [node name="MainMenu" type="MarginContainer" parent="."]
 anchor_right = 1.0

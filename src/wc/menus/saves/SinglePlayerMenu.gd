@@ -29,6 +29,8 @@ const SaveDetailsScript = preload("res://src/wc/menus/saves/SaveDetails.gd")
 const CampaignChooserScript = preload("res://src/wc/campaign/CampaignChooser.gd")
 
 const ROOT_BUTTONS := ["ScenarioButton", "CampaignButton", "DraftButton"]
+#adventure mode: DRAFT is off until this many heroes are unlocked
+const DRAFT_MIN_UNLOCKED_HEROES := 5
 const KIND_BUTTONS := ["NewButton", "ContinueButton", "LoadButton"]
 
 #the single player menu's descriptions, shown beside it
@@ -38,6 +40,9 @@ export(String, MULTILINE) var draft_description := "MSG_DRAFT_DESCRIPTION"
 #added to the campaign's description while no campaign is available
 #(adventure mode)
 export(String, MULTILINE) var campaign_locked_description := "MSG_CAMPAIGN_LOCKED"
+#added to the draft's description while too few heroes are unlocked
+#(adventure mode)
+export(String, MULTILINE) var draft_locked_description := "MSG_DRAFT_LOCKED"
 export(String, MULTILINE) var adventure_description := "MSG_ADVENTURE_DESCRIPTION"
 
 #"" on the single player menu, else "scenario" or "campaign"
@@ -94,6 +99,23 @@ func open_root() -> void:
 #with a campaign has an unlocked scenario yet)
 func _update_campaign_button() -> void:
 	get_node("%CampaignButton").disabled = CampaignChooserScript.available_campaigns().empty()
+	_update_draft_button()
+
+#DRAFT is off while fewer than DRAFT_MIN_UNLOCKED_HEROES heroes are unlocked
+#(adventure mode)
+func _update_draft_button() -> void:
+	get_node("%DraftButton").disabled = _count_unlocked_heroes() < DRAFT_MIN_UNLOCKED_HEROES
+
+#all heroes outside adventure mode. Not cfc.get_unlocked_heroes(): with no
+#hero unlocked yet, it unlocks one
+func _count_unlocked_heroes() -> int:
+	if !cfc.is_adventure_mode():
+		return cfc.idx_hero_to_deck_ids.size()
+	var count = 0
+	for hero_id in cfc.game_settings.get("unlocked_heroes", []):
+		if cfc.idx_hero_to_deck_ids.has(hero_id):
+			count += 1
+	return count
 
 #the adventure mode setting (as in the options menu), saved at once
 func _on_adventure_toggled(pressed: bool) -> void:
@@ -145,6 +167,8 @@ func _show_description(button_name: String) -> void:
 	}
 	if get_node("%CampaignButton").disabled:
 		texts["CampaignButton"][1] = tr(campaign_locked_description) + "\n\n" + texts["CampaignButton"][1]
+	if get_node("%DraftButton").disabled:
+		texts["DraftButton"][1] = tr(draft_locked_description) + "\n\n" + texts["DraftButton"][1]
 	var description = get_node("%Description")
 	if !texts.has(button_name):
 		description.modulate.a = 0.0

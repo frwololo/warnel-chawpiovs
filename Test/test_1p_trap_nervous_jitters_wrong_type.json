@@ -1,0 +1,121 @@
+{
+	"_comments": "Nervous Jitters: Spider-Man chooses Avoid on Caltrops (discards Backflip). Forced Interrupt: he names Minion, the top encounter card (Assault) is a treachery: Spider-Man takes 4 indirect damage, Nervous Jitters is discarded",
+	"init": {
+		"phase": "VILLAIN_DEAL_ENCOUNTER",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "01001a"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				"Rhino - 1"
+			],
+			"deck_villain": [
+				"Hydra Mercenary",
+				"Assault #01187",
+				"Caltrops"
+			],
+			"schemes": [
+				"01097b"
+			],
+			"identity1": [
+				"01001a"
+			],
+			"deck1": [
+				"01085",
+				"01086",
+				"01087",
+				"01088",
+				"01089",
+				"01090"
+			],
+			"hand1": [
+				"Backflip"
+			],
+			"others": [
+				{
+					"card": "Nervous Jitters",
+					"owner_hero_id": 0,
+					"host": "01001a"
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "other",
+			"value": "wait_a_bit"
+		},
+		{
+			"type": "choose",
+			"value": "Avoid"
+		},
+		{
+			"type": "choose",
+			"value": "Minion",
+			"_comments": "Nervous Jitters: named type"
+		},
+		{
+			"type": "select",
+			"value": [
+				"01001a",
+				"01001a",
+				"01001a",
+				"01001a"
+			],
+			"_comments": "Nervous Jitters: 4 indirect damage"
+		},
+		{
+			"type": "other",
+			"value": "wait_for_player_turn"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "01001a"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				"Rhino - 1"
+			],
+			"deck_villain": [
+				"Hydra Mercenary"
+			],
+			"discard_villain": [
+				"Assault #01187",
+				"Nervous Jitters",
+				"Caltrops"
+			],
+			"schemes": [
+				"01097b"
+			],
+			"identity1": [
+				{
+					"card": "01001a",
+					"tokens": {
+						"damage": 4
+					}
+				}
+			],
+			"discard1": [
+				"Backflip"
+			],
+			"deck1": [
+				"01085",
+				"01086",
+				"01087",
+				"01088",
+				"01089",
+				"01090"
+			]
+		}
+	}
+}

@@ -1,0 +1,129 @@
+{
+	"_comments": "Hall of Punishment and Path of a Thousand Cuts in play: Spider-Man chooses Trip on Flame Spout. Forced Interrupts: Hall of Punishment discards the top 3 cards of his deck, Path of a Thousand Cuts deals him 2 indirect damage. Then Trip: 3 damage, the next 3 cards of his deck are discarded",
+	"init": {
+		"phase": "VILLAIN_DEAL_ENCOUNTER",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "01001a"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				"Rhino - 1"
+			],
+			"deck_villain": [
+				"Hydra Mercenary",
+				"Flame Spout"
+			],
+			"schemes": [
+				"01097b",
+				{
+					"card": "Hall of Punishment",
+					"tokens": {
+						"threat": 2
+					}
+				},
+				{
+					"card": "Path of a Thousand Cuts",
+					"tokens": {
+						"threat": 5
+					}
+				}
+			],
+			"identity1": [
+				"01001a"
+			],
+			"deck1": [
+				"01081",
+				"01082",
+				"01085",
+				"01086",
+				"01087",
+				"01088",
+				"01089",
+				"01090"
+			],
+			"hand1": []
+		}
+	},
+	"actions": [
+		{
+			"type": "other",
+			"value": "wait_a_bit"
+		},
+		{
+			"type": "choose",
+			"value": "Trip"
+		},
+		{
+			"type": "select",
+			"value": [
+				"01001a",
+				"01001a"
+			],
+			"_comments": "Path of a Thousand Cuts: 2 indirect damage"
+		},
+		{
+			"type": "other",
+			"value": "wait_for_player_turn"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "01001a"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				"Rhino - 1"
+			],
+			"deck_villain": [
+				"Hydra Mercenary"
+			],
+			"discard_villain": [
+				"Flame Spout"
+			],
+			"schemes": [
+				"01097b",
+				{
+					"card": "Hall of Punishment",
+					"tokens": {
+						"threat": 2
+					}
+				},
+				{
+					"card": "Path of a Thousand Cuts",
+					"tokens": {
+						"threat": 5
+					}
+				}
+			],
+			"identity1": [
+				{
+					"card": "01001a",
+					"tokens": {
+						"damage": 5
+					}
+				}
+			],
+			"discard1": [
+				"01090",
+				"01089",
+				"01088",
+				"01087",
+				"01086",
+				"01085"
+			],
+			"deck1": [
+				"01081",
+				"01082"
+			]
+		}
+	}
+}

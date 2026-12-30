@@ -1316,25 +1316,103 @@
 				},
 				{
 					"name": "exhaust_card",
-					"subject": "boardseek_and_choose",
+					"is_cost": true,
+					"subject": "boardseek",
+					"subject_count": "all",
 					"filter_state_seek": [
-						"trait_web-warrior",
-						"filter_same_controller"
+						{
+							"filter_group": "play_area_my_hero",
+							"filter_properties": {
+								"trait_web-warrior": 1,
+								"comparison": "ge"
+							},
+							"filter_is_exhausted": false
+						}
 					],
-					"is_cost": true
+					"needs_selection": true,
+					"selection_count": 1,
+					"display_title": "Exhaust a Web-Warrior card"
 				},
 				{
 					"name": "move_card_to_board",
-					"subject": "tutor_and_choose",
-					"src_container": "discard",
+					"subject": "tutor",
+					"src_container": "discard_my_hero",
+					"subject_count": "all",
 					"filter_state_tutor": [
-						"ally",
-						"trait_web-warrior"
-					]
+						"trait_web-warrior",
+						"ally"
+					],
+					"needs_selection": true,
+					"selection_count": 1,
+					"display_title": "Put a Web-Warrior ally into play"
+				},
+				{
+					"name": "nop",
+					"subject": "a_player",
+					"display_title": "Choose a player: they may spend 3 resources to repeat this ability"
+				},
+				{
+					"name": "sequence",
+					"sequence_ability": "do_repeat",
+					"trigger_identity": "previous"
 				}
 			]
 		},
-		"TODO": "repeat for a chosen player spending 3 resources"
+		"do_repeat": {
+			"is_optional_all": true,
+			"all": [
+				{
+					"name": "pay_cost",
+					"is_cost": true,
+					"cost": {
+						"unc": 3
+					}
+				},
+				{
+					"name": "exhaust_card",
+					"is_cost": true,
+					"subject": "boardseek",
+					"subject_count": "all",
+					"filter_state_seek": [
+						{
+							"filter_group": "play_area_event_source_hero",
+							"filter_properties": {
+								"trait_web-warrior": 1,
+								"comparison": "ge"
+							},
+							"filter_is_exhausted": false
+						}
+					],
+					"needs_selection": true,
+					"selection_count": 1,
+					"display_title": "Exhaust a Web-Warrior card"
+				},
+				{
+					"name": "move_card_to_board",
+					"subject": "tutor",
+					"src_container": "discard_event_source_hero",
+					"subject_count": "all",
+					"filter_state_tutor": [
+						"trait_web-warrior",
+						"ally"
+					],
+					"needs_selection": true,
+					"selection_count": 1,
+					"display_title": "Put a Web-Warrior ally into play"
+				},
+				{
+					"name": "nop",
+					"subject": "a_player",
+					"display_title": "Choose a player: they may spend 3 resources to repeat this ability"
+				},
+				{
+					"name": "sequence",
+					"sequence_ability": "do_repeat",
+					"trigger_identity": "previous"
+				}
+			]
+		},
+		"_comments": "the chosen player (a_player) is the sequence's trigger_identity: do_repeat uses their play area and discard pile (_event_source_hero) and chains to itself. Multiplayer: the 3 resources are paid, and the choices made, by Across the Spider-Verse's owner, as for the other 'choose a player' cards (Tried and True)"
 	},
 	"Investigative Journalism": {
 		"interrupt_enemy_would_scheme": {

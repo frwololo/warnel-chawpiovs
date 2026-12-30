@@ -1,0 +1,96 @@
+{
+	"_comments": "Lady Bullseye (minion) attacks Hercules: she attacks the ally with the highest printed cost he controls instead, Thor (cost 4) rather than Amadeus Cho (cost 2). Undefended: Thor takes 1 damage",
+	"init": {
+		"phase": "VILLAIN_ACTIVATES",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "59001a"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				"01094"
+			],
+			"deck_villain": [
+				"01104",
+				"01102",
+				"01186",
+				"01186"
+			],
+			"schemes": [
+				"01097b"
+			],
+			"identity1": [
+				"59001a"
+			],
+			"allies1": [
+				"59008",
+				"59020"
+			],
+			"enemies1": [
+				"65022"
+			],
+			"deck1": [
+				"01081",
+				"01082",
+				"01085",
+				"01086",
+				"01087",
+				"01088"
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "select",
+			"value": "cancel",
+			"_comments": "Rhino attacks Hercules: no defender"
+		},
+		{
+			"type": "select",
+			"value": "cancel",
+			"_comments": "Lady Bullseye attacks Thor: no defender"
+		},
+		{
+			"type": "other",
+			"value": "wait_for_player_turn"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "59001a"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				"01094"
+			],
+			"schemes": [
+				"01097b"
+			],
+			"identity1": [
+				{
+					"card": "59001a",
+					"tokens": {
+						"damage": 2
+					}
+				}
+			],
+			"allies1": [
+				"59008",
+				{
+					"card": "59020",
+					"tokens": {
+						"damage": 1
+					}
+				}
+			]
+		}
+	}
+}

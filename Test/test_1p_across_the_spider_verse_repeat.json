@@ -1,0 +1,120 @@
+{
+	"_comments": "Across the Spider-Verse (1 player): Ghost-Spider exhausts herself, puts Silk into play from her discard pile, the player is chosen (automatically with 1 player) and spends 3 resources to repeat: Silk is exhausted, Spider-UK put into play. No resource left: no other repeat",
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "27001a"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				"Rhino - 1"
+			],
+			"deck_villain": [
+				"Hydra Mercenary"
+			],
+			"schemes": [
+				"01097b"
+			],
+			"identity1": [
+				"27001a"
+			],
+			"hand1": [
+				"27018",
+				"01085",
+				"01086",
+				"01087",
+				"01091",
+				"01092"
+			],
+			"discard1": [
+				"27010",
+				"27012"
+			],
+			"deck1": [
+				"01081",
+				"01082",
+				"01088"
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "play",
+			"value": "27018"
+		},
+		{
+			"type": "select",
+			"value": [
+				"01085",
+				"01086"
+			],
+			"_comments": "pay for Across the Spider-Verse"
+		},
+		{
+			"type": "select",
+			"value": "27001a",
+			"_comments": "exhaust Ghost-Spider"
+		},
+		{
+			"type": "select",
+			"value": "27010",
+			"_comments": "Silk into play"
+		},
+		{
+			"type": "choose",
+			"value": "yes",
+			"_comments": "repeat"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "27001a"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				"Rhino - 1"
+			],
+			"deck_villain": [
+				"Hydra Mercenary"
+			],
+			"schemes": [
+				"01097b"
+			],
+			"identity1": [
+				{
+					"card": "27001a",
+					"exhausted": true
+				}
+			],
+			"allies1": [
+				{
+					"card": "27010",
+					"exhausted": true
+				},
+				"27012"
+			],
+			"discard1": [
+				"01085",
+				"01086",
+				"27018",
+				"01092",
+				"01091",
+				"01087"
+			],
+			"deck1": [
+				"01081",
+				"01082",
+				"01088"
+			]
+		}
+	}
+}

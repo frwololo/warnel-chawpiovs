@@ -1927,7 +1927,38 @@
 			"__trigger__": "self",
 			"__tags__": "ranged"
 		},
-		"TODO": "she attacks the ally with the highest printed cost you control, if able"
+		"interrupt_enemy_initiates_attack": {
+			"display_section": "forced interrupt",
+			"trigger": "self",
+			"event_filters": {
+				"target": "current_hero_target"
+			},
+			"board": [
+				{
+					"name": "i_attack",
+					"action_owner": "self",
+					"subject": "boardseek",
+					"subject_count": 1,
+					"is_cost": true,
+					"sort_by": "function",
+					"sort_name": "get_subject_int_printed_property",
+					"func_params": {
+						"property": "cost"
+					},
+					"sort_descending": true,
+					"filter_state_seek": [
+						{
+							"filter_group": "group_allies_current_hero_target"
+						}
+					]
+				},
+				{
+					"name": "prevent",
+					"subject": "interrupted_event"
+				}
+			],
+			"_comments": "as Morlock (next_evol): she attacks the ally with the highest printed cost of the player she attacks (the first one when several have the same cost), if any"
+		}
 	},
 	"White Tiger": {
 		"reveal": {
@@ -3246,6 +3277,24 @@
 				},
 				"Avoid": [
 					{
+						"name": "constraints",
+						"is_cost": true,
+						"constraints": [
+							{
+								"func_name": "count_cards==0",
+								"func_params": {
+									"subject": "boardseek",
+									"subject_count": "all",
+									"filter_state_seek": [
+										"Iron Monk",
+										"group_enemies_my_hero"
+									]
+								}
+							}
+						],
+						"_comments": "Iron Monk: you cannot choose Avoid while it is engaged with you"
+					},
+					{
 						"name": "discard",
 						"subject": "tutor_and_choose",
 						"src_container": "hand",
@@ -3258,6 +3307,11 @@
 								}
 							}
 						]
+					},
+					{
+						"name": "send_signal",
+						"signal_name": "trap_effect_chosen",
+						"trap_effect": "Avoid"
 					}
 				],
 				"Disarm": [
@@ -3270,30 +3324,58 @@
 						"is_cost": true
 					},
 					{
-						"name": "mod_tokens",
-						"token_name": "tough",
-						"modification": 1,
-						"subject": "target",
-						"needs_subject": true,
-						"filter_state_subject": ["group_friendly_my_hero"]
+						"name": "send_signal",
+						"signal_name": "trap_effect_chosen",
+						"trap_effect": "Disarm"
+					},
+					{
+						"name": "sequence",
+						"sequence_ability": "do_disarm"
 					}
 				],
 				"Trip": [
 					{
-						"name": "deal_damage",
-						"amount": 2,
-						"subject": "my_identity"
+						"name": "send_signal",
+						"signal_name": "trap_effect_chosen",
+						"trap_effect": "Trip"
 					},
 					{
-						"name": "mod_tokens",
-						"token_name": "confused",
-						"modification": 1,
-						"subject": "my_identity"
+						"name": "sequence",
+						"sequence_ability": "do_trip"
 					}
 				]
 			}
 		},
-		"_comments": "Trap!: the option names are used by Iron Monk, Nervous Jitters, Hall of Punishment and Path of a Thousand Cuts"
+		"do_disarm": {
+			"all": [
+				{
+					"name": "mod_tokens",
+					"token_name": "tough",
+					"modification": 1,
+					"subject": "target",
+					"needs_subject": true,
+					"filter_state_subject": [
+						"group_friendly_my_hero"
+					]
+				}
+			]
+		},
+		"do_trip": {
+			"all": [
+				{
+					"name": "deal_damage",
+					"amount": 2,
+					"subject": "my_identity"
+				},
+				{
+					"name": "mod_tokens",
+					"token_name": "confused",
+					"modification": 1,
+					"subject": "my_identity"
+				}
+			]
+		},
+		"_comments": "Trap!: each option sends the signal trap_effect_chosen (trap_effect: Avoid, Disarm or Trip), interrupted by Nervous Jitters, Hall of Punishment and Path of a Thousand Cuts. The option's effects are a sequence (do_avoid, do_disarm, do_trip), so they resolve after those interrupts. Avoid can't be chosen while Iron Monk is engaged with you"
 	},
 	"Caltrops": {
 		"reveal": {
@@ -3302,6 +3384,24 @@
 					"forced": true
 				},
 				"Avoid": [
+					{
+						"name": "constraints",
+						"is_cost": true,
+						"constraints": [
+							{
+								"func_name": "count_cards==0",
+								"func_params": {
+									"subject": "boardseek",
+									"subject_count": "all",
+									"filter_state_seek": [
+										"Iron Monk",
+										"group_enemies_my_hero"
+									]
+								}
+							}
+						],
+						"_comments": "Iron Monk: you cannot choose Avoid while it is engaged with you"
+					},
 					{
 						"name": "discard",
 						"subject": "tutor_and_choose",
@@ -3315,6 +3415,11 @@
 								}
 							}
 						]
+					},
+					{
+						"name": "send_signal",
+						"signal_name": "trap_effect_chosen",
+						"trap_effect": "Avoid"
 					}
 				],
 				"Disarm": [
@@ -3332,27 +3437,53 @@
 						]
 					},
 					{
-						"name": "deal_damage",
-						"amount": 2,
-						"subject": "an_enemy"
+						"name": "send_signal",
+						"signal_name": "trap_effect_chosen",
+						"trap_effect": "Disarm"
+					},
+					{
+						"name": "sequence",
+						"sequence_ability": "do_disarm"
 					}
 				],
 				"Trip": [
 					{
-						"name": "deal_damage",
-						"amount": 2,
-						"subject": "my_identity"
+						"name": "send_signal",
+						"signal_name": "trap_effect_chosen",
+						"trap_effect": "Trip"
 					},
 					{
-						"name": "mod_tokens",
-						"token_name": "stunned",
-						"modification": 1,
-						"subject": "my_identity"
+						"name": "sequence",
+						"sequence_ability": "do_trip"
 					}
 				]
 			}
 		},
-		"_comments": "Trap!: the option names are used by Iron Monk, Nervous Jitters, Hall of Punishment and Path of a Thousand Cuts"
+		"do_disarm": {
+			"all": [
+				{
+					"name": "deal_damage",
+					"amount": 2,
+					"subject": "an_enemy"
+				}
+			]
+		},
+		"do_trip": {
+			"all": [
+				{
+					"name": "deal_damage",
+					"amount": 2,
+					"subject": "my_identity"
+				},
+				{
+					"name": "mod_tokens",
+					"token_name": "stunned",
+					"modification": 1,
+					"subject": "my_identity"
+				}
+			]
+		},
+		"_comments": "Trap!: each option sends the signal trap_effect_chosen (trap_effect: Avoid, Disarm or Trip), interrupted by Nervous Jitters, Hall of Punishment and Path of a Thousand Cuts. The option's effects are a sequence (do_avoid, do_disarm, do_trip), so they resolve after those interrupts. Avoid can't be chosen while Iron Monk is engaged with you"
 	},
 	"Flame Spout": {
 		"reveal": {
@@ -3362,11 +3493,36 @@
 				},
 				"Avoid": [
 					{
+						"name": "constraints",
+						"is_cost": true,
+						"constraints": [
+							{
+								"func_name": "count_cards==0",
+								"func_params": {
+									"subject": "boardseek",
+									"subject_count": "all",
+									"filter_state_seek": [
+										"Iron Monk",
+										"group_enemies_my_hero"
+									]
+								}
+							}
+						],
+						"_comments": "Iron Monk: you cannot choose Avoid while it is engaged with you"
+					},
+					{
 						"name": "discard",
 						"subject": "tutor_and_choose",
 						"src_container": "hand",
 						"is_cost": true,
-						"filter_state_tutor": ["ally"]
+						"filter_state_tutor": [
+							"ally"
+						]
+					},
+					{
+						"name": "send_signal",
+						"signal_name": "trap_effect_chosen",
+						"trap_effect": "Avoid"
 					}
 				],
 				"Disarm": [
@@ -3374,31 +3530,59 @@
 						"name": "discard",
 						"subject": "boardseek_and_choose",
 						"is_cost": true,
-						"filter_state_seek": ["group_allies_my_hero"]
+						"filter_state_seek": [
+							"group_allies_my_hero"
+						]
 					},
 					{
-						"name": "draw_cards",
-						"amount": 2,
-						"subject": "my_hero"
+						"name": "send_signal",
+						"signal_name": "trap_effect_chosen",
+						"trap_effect": "Disarm"
+					},
+					{
+						"name": "sequence",
+						"sequence_ability": "do_disarm"
 					}
 				],
 				"Trip": [
 					{
-						"name": "deal_damage",
-						"amount": 3,
-						"subject": "my_identity"
+						"name": "send_signal",
+						"signal_name": "trap_effect_chosen",
+						"trap_effect": "Trip"
 					},
 					{
-						"name": "discard",
-						"subject": "index",
-						"subject_index": "top",
-						"subject_count": 3,
-						"src_container": "deck"
+						"name": "sequence",
+						"sequence_ability": "do_trip"
 					}
 				]
 			}
 		},
-		"_comments": "Trap!: the option names are used by Iron Monk, Nervous Jitters, Hall of Punishment and Path of a Thousand Cuts"
+		"do_disarm": {
+			"all": [
+				{
+					"name": "draw_cards",
+					"amount": 2,
+					"subject": "my_hero"
+				}
+			]
+		},
+		"do_trip": {
+			"all": [
+				{
+					"name": "deal_damage",
+					"amount": 3,
+					"subject": "my_identity"
+				},
+				{
+					"name": "discard",
+					"subject": "index",
+					"subject_index": "top",
+					"subject_count": 3,
+					"src_container": "deck"
+				}
+			]
+		},
+		"_comments": "Trap!: each option sends the signal trap_effect_chosen (trap_effect: Avoid, Disarm or Trip), interrupted by Nervous Jitters, Hall of Punishment and Path of a Thousand Cuts. The option's effects are a sequence (do_avoid, do_disarm, do_trip), so they resolve after those interrupts. Avoid can't be chosen while Iron Monk is engaged with you"
 	},
 	"Oil Slick": {
 		"reveal": {
@@ -3408,11 +3592,36 @@
 				},
 				"Avoid": [
 					{
+						"name": "constraints",
+						"is_cost": true,
+						"constraints": [
+							{
+								"func_name": "count_cards==0",
+								"func_params": {
+									"subject": "boardseek",
+									"subject_count": "all",
+									"filter_state_seek": [
+										"Iron Monk",
+										"group_enemies_my_hero"
+									]
+								}
+							}
+						],
+						"_comments": "Iron Monk: you cannot choose Avoid while it is engaged with you"
+					},
+					{
 						"name": "discard",
 						"subject": "tutor_and_choose",
 						"src_container": "hand",
 						"is_cost": true,
-						"filter_state_tutor": ["upgrade"]
+						"filter_state_tutor": [
+							"upgrade"
+						]
+					},
+					{
+						"name": "send_signal",
+						"signal_name": "trap_effect_chosen",
+						"trap_effect": "Avoid"
 					}
 				],
 				"Disarm": [
@@ -3420,31 +3629,60 @@
 						"name": "discard",
 						"subject": "boardseek_and_choose",
 						"is_cost": true,
-						"filter_state_seek": ["upgrade", "filter_same_controller"]
+						"filter_state_seek": [
+							"upgrade",
+							"filter_same_controller"
+						]
 					},
 					{
-						"name": "remove_threat",
-						"amount": 4,
-						"subject": "main_scheme"
+						"name": "send_signal",
+						"signal_name": "trap_effect_chosen",
+						"trap_effect": "Disarm"
+					},
+					{
+						"name": "sequence",
+						"sequence_ability": "do_disarm"
 					}
 				],
 				"Trip": [
 					{
-						"name": "discard",
-						"subject": "tutor_and_choose",
-						"src_container": "hand"
+						"name": "send_signal",
+						"signal_name": "trap_effect_chosen",
+						"trap_effect": "Trip"
 					},
 					{
-						"name": "discard",
-						"subject": "index",
-						"subject_index": "top",
-						"subject_count": 8,
-						"src_container": "deck"
+						"name": "sequence",
+						"sequence_ability": "do_trip"
 					}
 				]
 			}
 		},
-		"_comments": "Trap!: the option names are used by Iron Monk, Nervous Jitters, Hall of Punishment and Path of a Thousand Cuts"
+		"do_disarm": {
+			"all": [
+				{
+					"name": "remove_threat",
+					"amount": 4,
+					"subject": "main_scheme"
+				}
+			]
+		},
+		"do_trip": {
+			"all": [
+				{
+					"name": "discard",
+					"subject": "tutor_and_choose",
+					"src_container": "hand"
+				},
+				{
+					"name": "discard",
+					"subject": "index",
+					"subject_index": "top",
+					"subject_count": 8,
+					"src_container": "deck"
+				}
+			]
+		},
+		"_comments": "Trap!: each option sends the signal trap_effect_chosen (trap_effect: Avoid, Disarm or Trip), interrupted by Nervous Jitters, Hall of Punishment and Path of a Thousand Cuts. The option's effects are a sequence (do_avoid, do_disarm, do_trip), so they resolve after those interrupts. Avoid can't be chosen while Iron Monk is engaged with you"
 	},
 	"Poison Darts": {
 		"reveal": {
@@ -3454,11 +3692,34 @@
 				},
 				"Avoid": [
 					{
+						"name": "constraints",
+						"is_cost": true,
+						"constraints": [
+							{
+								"func_name": "count_cards==0",
+								"func_params": {
+									"subject": "boardseek",
+									"subject_count": "all",
+									"filter_state_seek": [
+										"Iron Monk",
+										"group_enemies_my_hero"
+									]
+								}
+							}
+						],
+						"_comments": "Iron Monk: you cannot choose Avoid while it is engaged with you"
+					},
+					{
 						"name": "pay_cost",
 						"cost": {
 							"energy": 2
 						},
 						"is_cost": true
+					},
+					{
+						"name": "send_signal",
+						"signal_name": "trap_effect_chosen",
+						"trap_effect": "Avoid"
 					}
 				],
 				"Disarm": [
@@ -3471,25 +3732,51 @@
 						"is_cost": true
 					},
 					{
-						"name": "deal_damage",
-						"amount": 3,
-						"subject": "villain"
+						"name": "send_signal",
+						"signal_name": "trap_effect_chosen",
+						"trap_effect": "Disarm"
+					},
+					{
+						"name": "sequence",
+						"sequence_ability": "do_disarm"
 					}
 				],
 				"Trip": [
 					{
-						"name": "deal_damage",
-						"amount": 3,
-						"subject": "my_identity"
+						"name": "send_signal",
+						"signal_name": "trap_effect_chosen",
+						"trap_effect": "Trip"
 					},
 					{
-						"name": "exhaust_card",
-						"subject": "my_identity"
+						"name": "sequence",
+						"sequence_ability": "do_trip"
 					}
 				]
 			}
 		},
-		"_comments": "Trap!: the option names are used by Iron Monk, Nervous Jitters, Hall of Punishment and Path of a Thousand Cuts"
+		"do_disarm": {
+			"all": [
+				{
+					"name": "deal_damage",
+					"amount": 3,
+					"subject": "villain"
+				}
+			]
+		},
+		"do_trip": {
+			"all": [
+				{
+					"name": "deal_damage",
+					"amount": 3,
+					"subject": "my_identity"
+				},
+				{
+					"name": "exhaust_card",
+					"subject": "my_identity"
+				}
+			]
+		},
+		"_comments": "Trap!: each option sends the signal trap_effect_chosen (trap_effect: Avoid, Disarm or Trip), interrupted by Nervous Jitters, Hall of Punishment and Path of a Thousand Cuts. The option's effects are a sequence (do_avoid, do_disarm, do_trip), so they resolve after those interrupts. Avoid can't be chosen while Iron Monk is engaged with you"
 	},
 	"Pressure Plate": {
 		"reveal": {
@@ -3499,11 +3786,34 @@
 				},
 				"Avoid": [
 					{
+						"name": "constraints",
+						"is_cost": true,
+						"constraints": [
+							{
+								"func_name": "count_cards==0",
+								"func_params": {
+									"subject": "boardseek",
+									"subject_count": "all",
+									"filter_state_seek": [
+										"Iron Monk",
+										"group_enemies_my_hero"
+									]
+								}
+							}
+						],
+						"_comments": "Iron Monk: you cannot choose Avoid while it is engaged with you"
+					},
+					{
 						"name": "pay_cost",
 						"cost": {
 							"mental": 2
 						},
 						"is_cost": true
+					},
+					{
+						"name": "send_signal",
+						"signal_name": "trap_effect_chosen",
+						"trap_effect": "Avoid"
 					}
 				],
 				"Disarm": [
@@ -3516,36 +3826,64 @@
 						"is_cost": true
 					},
 					{
-						"name": "move_card_to_container",
-						"subject": "index",
-						"subject_index": "top",
-						"subject_count": 4,
-						"src_container": "deck",
-						"dest_container": "hand",
-						"needs_selection": true,
-						"selection_count": 1,
-						"selection_type": "equal"
+						"name": "send_signal",
+						"signal_name": "trap_effect_chosen",
+						"trap_effect": "Disarm"
 					},
 					{
-						"name": "shuffle_container",
-						"dest_container": "deck"
+						"name": "sequence",
+						"sequence_ability": "do_disarm"
 					}
 				],
 				"Trip": [
 					{
-						"name": "discard",
-						"subject": "discard_until",
-						"src_container": "deck_villain",
-						"filter_state_discard_until": ["minion"]
+						"name": "send_signal",
+						"signal_name": "trap_effect_chosen",
+						"trap_effect": "Trip"
 					},
 					{
-						"name": "reveal_encounter",
-						"subject": "discard_until_found"
+						"name": "sequence",
+						"sequence_ability": "do_trip"
 					}
 				]
 			}
 		},
-		"_comments": "Trap!: the option names are used by Iron Monk, Nervous Jitters, Hall of Punishment and Path of a Thousand Cuts"
+		"do_disarm": {
+			"all": [
+				{
+					"name": "move_card_to_container",
+					"subject": "index",
+					"subject_index": "top",
+					"subject_count": 4,
+					"src_container": "deck",
+					"dest_container": "hand",
+					"needs_selection": true,
+					"selection_count": 1,
+					"selection_type": "equal"
+				},
+				{
+					"name": "shuffle_container",
+					"dest_container": "deck"
+				}
+			]
+		},
+		"do_trip": {
+			"all": [
+				{
+					"name": "discard",
+					"subject": "discard_until",
+					"src_container": "deck_villain",
+					"filter_state_discard_until": [
+						"minion"
+					]
+				},
+				{
+					"name": "reveal_encounter",
+					"subject": "discard_until_found"
+				}
+			]
+		},
+		"_comments": "Trap!: each option sends the signal trap_effect_chosen (trap_effect: Avoid, Disarm or Trip), interrupted by Nervous Jitters, Hall of Punishment and Path of a Thousand Cuts. The option's effects are a sequence (do_avoid, do_disarm, do_trip), so they resolve after those interrupts. Avoid can't be chosen while Iron Monk is engaged with you"
 	},
 	"Tripwire": {
 		"reveal": {
@@ -3554,6 +3892,24 @@
 					"forced": true
 				},
 				"Avoid": [
+					{
+						"name": "constraints",
+						"is_cost": true,
+						"constraints": [
+							{
+								"func_name": "count_cards==0",
+								"func_params": {
+									"subject": "boardseek",
+									"subject_count": "all",
+									"filter_state_seek": [
+										"Iron Monk",
+										"group_enemies_my_hero"
+									]
+								}
+							}
+						],
+						"_comments": "Iron Monk: you cannot choose Avoid while it is engaged with you"
+					},
 					{
 						"name": "discard",
 						"subject": "tutor_and_choose",
@@ -3567,6 +3923,11 @@
 								}
 							}
 						]
+					},
+					{
+						"name": "send_signal",
+						"signal_name": "trap_effect_chosen",
+						"trap_effect": "Avoid"
 					}
 				],
 				"Disarm": [
@@ -3574,29 +3935,60 @@
 						"name": "discard",
 						"subject": "boardseek_and_choose",
 						"is_cost": true,
-						"filter_state_seek": ["support", "filter_same_controller"]
+						"filter_state_seek": [
+							"support",
+							"filter_same_controller"
+						]
 					},
 					{
-						"name": "remove_threat",
-						"amount": 3,
-						"subject": "a_scheme"
+						"name": "send_signal",
+						"signal_name": "trap_effect_chosen",
+						"trap_effect": "Disarm"
+					},
+					{
+						"name": "sequence",
+						"sequence_ability": "do_disarm"
 					}
 				],
 				"Trip": [
 					{
-						"name": "discard",
-						"subject": "discard_until",
-						"src_container": "deck_villain",
-						"filter_state_discard_until": ["side_scheme"]
+						"name": "send_signal",
+						"signal_name": "trap_effect_chosen",
+						"trap_effect": "Trip"
 					},
 					{
-						"name": "reveal_encounter",
-						"subject": "discard_until_found"
+						"name": "sequence",
+						"sequence_ability": "do_trip"
 					}
 				]
 			}
 		},
-		"_comments": "Trap!: the option names are used by Iron Monk, Nervous Jitters, Hall of Punishment and Path of a Thousand Cuts"
+		"do_disarm": {
+			"all": [
+				{
+					"name": "remove_threat",
+					"amount": 3,
+					"subject": "a_scheme"
+				}
+			]
+		},
+		"do_trip": {
+			"all": [
+				{
+					"name": "discard",
+					"subject": "discard_until",
+					"src_container": "deck_villain",
+					"filter_state_discard_until": [
+						"side_scheme"
+					]
+				},
+				{
+					"name": "reveal_encounter",
+					"subject": "discard_until_found"
+				}
+			]
+		},
+		"_comments": "Trap!: each option sends the signal trap_effect_chosen (trap_effect: Avoid, Disarm or Trip), interrupted by Nervous Jitters, Hall of Punishment and Path of a Thousand Cuts. The option's effects are a sequence (do_avoid, do_disarm, do_trip), so they resolve after those interrupts. Avoid can't be chosen while Iron Monk is engaged with you"
 	},
 	"Nervous Jitters": {
 		"card_moved_to_board": {
@@ -3608,10 +4000,195 @@
 				}
 			]
 		},
-		"TODO": "Forced Interrupt: when you choose Avoid or Disarm on a Trap! card, name an encounter card type, discard the top encounter card; if not of the named type, take 4 indirect damage and discard this attachment"
+		"interrupt_trap_effect_chosen": {
+			"event_filters": {
+				"trap_effect": "!Trip",
+				"source": "my_hero"
+			},
+			"board": {
+				"_rules": {
+					"forced": true
+				},
+				"Attachment": [
+					{
+						"name": "discard",
+						"subject": "index",
+						"subject_index": "top",
+						"subject_count": 1,
+						"src_container": "deck_villain"
+					},
+					{
+						"name": "if",
+						"func_name": "!get_subject_int_property",
+						"func_params": {
+							"subject": "previous",
+							"property": "type_code",
+							"property_value": "attachment"
+						},
+						"then": [
+							{
+								"name": "indirect_damage",
+								"amount": 4,
+								"subject": "my_identity"
+							},
+							{
+								"name": "discard",
+								"subject": "self"
+							}
+						]
+					}
+				],
+				"Environment": [
+					{
+						"name": "discard",
+						"subject": "index",
+						"subject_index": "top",
+						"subject_count": 1,
+						"src_container": "deck_villain"
+					},
+					{
+						"name": "if",
+						"func_name": "!get_subject_int_property",
+						"func_params": {
+							"subject": "previous",
+							"property": "type_code",
+							"property_value": "environment"
+						},
+						"then": [
+							{
+								"name": "indirect_damage",
+								"amount": 4,
+								"subject": "my_identity"
+							},
+							{
+								"name": "discard",
+								"subject": "self"
+							}
+						]
+					}
+				],
+				"Minion": [
+					{
+						"name": "discard",
+						"subject": "index",
+						"subject_index": "top",
+						"subject_count": 1,
+						"src_container": "deck_villain"
+					},
+					{
+						"name": "if",
+						"func_name": "!get_subject_int_property",
+						"func_params": {
+							"subject": "previous",
+							"property": "type_code",
+							"property_value": "minion"
+						},
+						"then": [
+							{
+								"name": "indirect_damage",
+								"amount": 4,
+								"subject": "my_identity"
+							},
+							{
+								"name": "discard",
+								"subject": "self"
+							}
+						]
+					}
+				],
+				"Obligation": [
+					{
+						"name": "discard",
+						"subject": "index",
+						"subject_index": "top",
+						"subject_count": 1,
+						"src_container": "deck_villain"
+					},
+					{
+						"name": "if",
+						"func_name": "!get_subject_int_property",
+						"func_params": {
+							"subject": "previous",
+							"property": "type_code",
+							"property_value": "obligation"
+						},
+						"then": [
+							{
+								"name": "indirect_damage",
+								"amount": 4,
+								"subject": "my_identity"
+							},
+							{
+								"name": "discard",
+								"subject": "self"
+							}
+						]
+					}
+				],
+				"Side Scheme": [
+					{
+						"name": "discard",
+						"subject": "index",
+						"subject_index": "top",
+						"subject_count": 1,
+						"src_container": "deck_villain"
+					},
+					{
+						"name": "if",
+						"func_name": "!get_subject_int_property",
+						"func_params": {
+							"subject": "previous",
+							"property": "type_code",
+							"property_value": "side_scheme"
+						},
+						"then": [
+							{
+								"name": "indirect_damage",
+								"amount": 4,
+								"subject": "my_identity"
+							},
+							{
+								"name": "discard",
+								"subject": "self"
+							}
+						]
+					}
+				],
+				"Treachery": [
+					{
+						"name": "discard",
+						"subject": "index",
+						"subject_index": "top",
+						"subject_count": 1,
+						"src_container": "deck_villain"
+					},
+					{
+						"name": "if",
+						"func_name": "!get_subject_int_property",
+						"func_params": {
+							"subject": "previous",
+							"property": "type_code",
+							"property_value": "treachery"
+						},
+						"then": [
+							{
+								"name": "indirect_damage",
+								"amount": 4,
+								"subject": "my_identity"
+							},
+							{
+								"name": "discard",
+								"subject": "self"
+							}
+						]
+					}
+				]
+			}
+		},
+		"_comments": "Forced Interrupt on the signal trap_effect_chosen (sent by each Trap! option): the named type is the menu option"
 	},
 	"Iron Monk": {
-		"TODO": "While Iron Monk is engaged with you, you cannot choose the Avoid effect on Trap! cards"
+		"_comments": "While Iron Monk is engaged with you, you cannot choose Avoid on Trap! cards: each Trap! card's Avoid option has a constraints cost on it"
 	},
 	"Hall of Punishment": {
 		"boost": {
@@ -3624,14 +4201,30 @@
 						"func_params": {
 							"subject": "boardseek",
 							"subject_count": "all",
-							"filter_state_seek": ["group_characters", "filter_same_controller"]
+							"filter_state_seek": [
+								"group_characters",
+								"filter_same_controller"
+							]
 						}
 					},
 					"_comments": "TODO 'you' = the player being activated against"
 				}
 			]
 		},
-		"TODO": "Forced Interrupt: when you choose Trip on a Trap! card, discard the top 3 cards of your deck"
+		"interrupt_trap_effect_chosen": {
+			"event_filters": {
+				"trap_effect": "Trip"
+			},
+			"board": [
+				{
+					"name": "discard",
+					"subject": "index",
+					"subject_index": "top",
+					"subject_count": 3,
+					"src_container": "deck_event_source_hero"
+				}
+			]
+		}
 	},
 	"Path of a Thousand Cuts": {
 		"boost": {
@@ -3641,12 +4234,26 @@
 					"amount": 1,
 					"subject": "boardseek",
 					"subject_count": "all",
-					"filter_state_seek": ["group_characters", "filter_same_controller"],
+					"filter_state_seek": [
+						"group_characters",
+						"filter_same_controller"
+					],
 					"_comments": "TODO 'you' = the player being activated against"
 				}
 			]
 		},
-		"TODO": "Forced Interrupt: when you choose Avoid or Trip on a Trap! card, take 2 indirect damage"
+		"interrupt_trap_effect_chosen": {
+			"event_filters": {
+				"trap_effect": "!Disarm"
+			},
+			"board": [
+				{
+					"name": "indirect_damage",
+					"amount": 2,
+					"subject": "event_source_hero"
+				}
+			]
+		}
 	},
 	"Krahllak - 1": {
 		"interrupt_enemy_attack": {

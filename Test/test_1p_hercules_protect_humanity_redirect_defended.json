@@ -1,0 +1,103 @@
+{
+	"_comments": "Protect Humanity: Rhino would attack Hercules, he attacks Deathcry (the chosen ally) instead. Hercules defends that attack: 1 labor counter is removed from Protect Humanity",
+	"init": {
+		"phase": "VILLAIN_ACTIVATES",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "59001a"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				"01094"
+			],
+			"deck_villain": [
+				"01104",
+				"01101",
+				"01186"
+			],
+			"schemes": [
+				"01097b"
+			],
+			"identity1": [
+				"59001a"
+			],
+			"allies1": [
+				"59018"
+			],
+			"misc_encounter1": [
+				{
+					"card": "59004",
+					"tokens": {
+						"labor": 2
+					}
+				}
+			],
+			"deck1": [
+				"01081",
+				"01082",
+				"01085",
+				"01086",
+				"01087",
+				"01088"
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "select",
+			"value": "59001a",
+			"_comments": "Hercules defends"
+		},
+		{
+			"type": "other",
+			"value": "wait_for_player_turn"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "59001a"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				"01094"
+			],
+			"deck_villain": [
+				"01104"
+			],
+			"discard_villain": [
+				"01186"
+			],
+			"schemes": [
+				"01097b"
+			],
+			"identity1": [
+				{
+					"card": "59001a",
+					"exhausted": true
+				}
+			],
+			"allies1": [
+				"59018"
+			],
+			"enemies1": [
+				"01101"
+			],
+			"misc_encounter1": [
+				{
+					"card": "59004",
+					"tokens": {
+						"labor": 1
+					}
+				}
+			]
+		}
+	}
+}

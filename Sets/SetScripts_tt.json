@@ -2237,20 +2237,13 @@
 				}
 			]
 		},
-		"response_card_discarded": {
+		"response": {
+			"event_name": "boost_card_resolved",
 			"display_section": "forced response",
+			"filter_is_hosted_by": "self",
 			"filter_state_trigger": [
 				"treachery"
 			],
-			"event_filters": {
-				"tags": [
-					"boost"
-				]
-			},
-			"condition_board": {
-				"func_name": "current_activation_status",
-				"func_params": {}
-			},
 			"board": {
 				"_rules": {
 					"forced": true
@@ -2259,7 +2252,8 @@
 					{
 						"name": "deal_encounter",
 						"subject": "trigger",
-						"target_identity": "current_activation_target"
+						"target_identity": "current_activation_target",
+						"force_valid_boost_target": true
 					}
 				],
 				"Spend 1 resource": [
@@ -2272,7 +2266,7 @@
 					}
 				]
 			},
-			"_comments": "after a boost card is resolved (card_discarded with the boost tag) during Loki the Rascal's activation"
+			"_comments": "after one of his boost cards is resolved (boost_card_resolved, as Mysterio - 1)"
 		}
 	},
 	"Fading Figment - A2": {

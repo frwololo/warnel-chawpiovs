@@ -347,7 +347,60 @@
 				}
 			]
 		},
-		"TODO": "villain attacks on Hercules redirected to a chosen ally; remove a counter if Hercules defended"
+		"interrupt_enemy_initiates_attack": {
+			"display_section": "forced interrupt",
+			"event_filters": {
+				"target": "my_hero"
+			},
+			"filter_state_trigger": [
+				"villain"
+			],
+			"board": [
+				{
+					"name": "i_attack",
+					"action_owner": "trigger",
+					"subject": "boardseek_and_choose",
+					"selection_optional": false,
+					"is_cost": true,
+					"filter_state_seek": [
+						{
+							"filter_group": "group_allies_my_hero"
+						}
+					],
+					"display_title": "Choose 1 of your allies: the villain attacks it instead"
+				},
+				{
+					"name": "prevent",
+					"subject": "interrupted_event"
+				}
+			],
+			"_comments": "as Morlock (next_evol). No ally: the villain attacks Hercules"
+		},
+		"enemy_attack_happened": {
+			"filter_state_trigger": [
+				"villain"
+			],
+			"event_filters": {
+				"target": "!Hercules",
+				"filter_state_defender": [
+					{
+						"filter_properties": {
+							"type_code": "hero"
+						},
+						"filter_same_controller": true
+					}
+				]
+			},
+			"board": [
+				{
+					"name": "mod_tokens",
+					"token_name": "labor",
+					"modification": -1,
+					"subject": "self"
+				}
+			],
+			"_comments": "a villain attack against another character (the ally chosen above) that Hercules defended"
+		}
 	},
 	"Nemean Lion Skin": {
 		"alterants": {
@@ -445,21 +498,6 @@
 		}
 	},
 	"Amadeus Cho": {
-		"interrupt_enemy_would_attack": {
-			"event_filters": {
-				"target": "my_hero"
-			},
-			"filter_state_trigger": [
-				"minion"
-			],
-			"board": [
-				{
-					"name": "set_defender",
-					"subject": "self",
-					"_comments": "TODO redirect the minion's attack to Amadeus Cho"
-				}
-			]
-		},
 		"manual": {
 			"board": [
 				{
@@ -479,6 +517,28 @@
 					"amount": 1
 				}
 			]
+		},
+		"interrupt_enemy_initiates_attack": {
+			"display_section": "forced interrupt",
+			"event_filters": {
+				"target": "my_hero"
+			},
+			"filter_state_trigger": [
+				"minion"
+			],
+			"board": [
+				{
+					"name": "i_attack",
+					"action_owner": "trigger",
+					"subject": "self",
+					"is_cost": true
+				},
+				{
+					"name": "prevent",
+					"subject": "interrupted_event"
+				}
+			],
+			"_comments": "as Morlock (next_evol): the minion's attack is prevented, it attacks Amadeus Cho instead"
 		}
 	},
 	"The Gift of Battle": {

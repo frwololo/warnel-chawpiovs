@@ -1,0 +1,95 @@
+{
+	"_comments": "Amadeus Cho: Hydra Mercenary (minion) would attack Hercules, it attacks Amadeus Cho instead (undefended: 1 damage). Rhino's attack on Hercules isn't redirected. Amadeus Cho is attacked, he doesn't defend: he stays ready",
+	"init": {
+		"phase": "VILLAIN_ACTIVATES",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "59001a"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				"01094"
+			],
+			"deck_villain": [
+				"01104",
+				"01102",
+				"01186",
+				"01186"
+			],
+			"schemes": [
+				"01097b"
+			],
+			"identity1": [
+				"59001a"
+			],
+			"allies1": [
+				"59008"
+			],
+			"enemies1": [
+				"01101"
+			],
+			"deck1": [
+				"01081",
+				"01082",
+				"01085",
+				"01086",
+				"01087",
+				"01088"
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "select",
+			"value": "cancel",
+			"_comments": "Rhino attacks Hercules: no defender"
+		},
+		{
+			"type": "select",
+			"value": "cancel",
+			"_comments": "Hydra Mercenary attacks Amadeus Cho: no defender"
+		},
+		{
+			"type": "other",
+			"value": "wait_for_player_turn"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "59001a"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				"01094"
+			],
+			"schemes": [
+				"01097b"
+			],
+			"identity1": [
+				{
+					"card": "59001a",
+					"tokens": {
+						"damage": 2
+					}
+				}
+			],
+			"allies1": [
+				{
+					"card": "59008",
+					"exhausted": false,
+					"tokens": {
+						"damage": 1
+					}
+				}
+			]
+		}
+	}
+}

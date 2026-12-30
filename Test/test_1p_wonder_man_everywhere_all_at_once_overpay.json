@@ -1,0 +1,123 @@
+{
+	"_comments": "Everywhere All at Once, overpaid: 'Pay X+1' with 3 resources, so X = 2: 3 threat removed from each of the 2 chosen side schemes",
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "58001a"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				"01094"
+			],
+			"deck_villain": [
+				"01101"
+			],
+			"schemes": [
+				{
+					"card": "01097b",
+					"tokens": {
+						"threat": 5
+					}
+				},
+				{
+					"card": "01107",
+					"tokens": {
+						"threat": 4
+					}
+				},
+				{
+					"card": "01108",
+					"tokens": {
+						"threat": 4
+					}
+				}
+			],
+			"identity1": [
+				"58001a"
+			],
+			"hand1": [
+				"58018",
+				"01085",
+				"01086",
+				"01087"
+			],
+			"deck1": [
+				"01081",
+				"01082"
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "play",
+			"value": "58018"
+		},
+		{
+			"type": "select",
+			"value": [
+				"01085",
+				"01086",
+				"01087"
+			],
+			"_comments": "3 resources: X = 2"
+		},
+		{
+			"type": "choose",
+			"value": "Pay X+1 (overpay)"
+		},
+		{
+			"type": "select",
+			"value": [
+				"01107",
+				"01108"
+			],
+			"_comments": "the 2 schemes"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "58001a"
+				}
+			}
+		],
+		"board": {
+			"schemes": [
+				{
+					"card": "01097b",
+					"tokens": {
+						"threat": 5
+					}
+				},
+				{
+					"card": "01107",
+					"tokens": {
+						"threat": 1
+					}
+				},
+				{
+					"card": "01108",
+					"tokens": {
+						"threat": 1
+					}
+				}
+			],
+			"identity1": [
+				"58001a"
+			],
+			"hand1": [],
+			"discard1": [
+				"01085",
+				"01086",
+				"01087",
+				"58018"
+			]
+		}
+	}
+}

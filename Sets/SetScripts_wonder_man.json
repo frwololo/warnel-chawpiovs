@@ -697,30 +697,60 @@
 					"tags": [
 						"hero_action"
 					]
-				},
-				{
-					"name": "thwart",
-					"subject": "boardseek",
-					"subject_count": "all",
-					"needs_selection": true,
-					"selection_type": "equal",
-					"selection_count": {
-						"func_name": "count_paid_resources"
-					},
-					"filter_state_seek": [
-						"group_schemes"
-					],
-					"amount": {
-						"if": {
-							"func_name": "get_overpaid_amount"
-						},
-						"then": 3,
-						"else": 2
-					}
 				}
 			]
 		},
-		"_comments": "TODO X cost: X = resources paid; overpaid definition for X-cost cards"
+		"_comments": "X cost (as Lethal Intent, Speed Cyclone): X is the printed cost 0 overpaid (get_overpaid_amount). After paying, the player chooses X = resources paid, or X+1 (overpaid, needs at least 2 resources: X = resources paid - 1, 3 threat per scheme)",
+		"card_played": {
+			"trigger": "self",
+			"all": {
+				"Pay X": [
+					{
+						"name": "thwart",
+						"subject": "boardseek",
+						"subject_count": "all",
+						"needs_selection": true,
+						"selection_type": "equal",
+						"selection_count": {
+							"func_name": "get_overpaid_amount"
+						},
+						"filter_state_seek": [
+							"group_schemes"
+						],
+						"amount": 2
+					}
+				],
+				"Pay X+1 (overpay)": [
+					{
+						"name": "constraints",
+						"is_cost": true,
+						"constraints": [
+							{
+								"func_name": "get_overpaid_amount>=2",
+								"func_params": {}
+							}
+						]
+					},
+					{
+						"name": "thwart",
+						"subject": "boardseek",
+						"subject_count": "all",
+						"needs_selection": true,
+						"selection_type": "equal",
+						"selection_count": {
+							"func_name": "get_overpaid_amount",
+							"func_params": {
+								"plus": -1
+							}
+						},
+						"filter_state_seek": [
+							"group_schemes"
+						],
+						"amount": 3
+					}
+				]
+			}
+		}
 	},
 	"Stronger Together": {
 		"interrupt": {

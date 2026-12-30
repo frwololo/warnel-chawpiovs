@@ -126,7 +126,7 @@
 				{
 					"name": "discard",
 					"subject": "self",
-					"is_cost": true,
+					"is_cost": true
 				}
 			]
 		}
@@ -1558,27 +1558,29 @@
 			]
 		},
 		"manual": {
-			"board": [
-				{
-					"name": "constraints",
-					"is_cost": true,
-					"tags": [
-						"action_ability"
-					]
-				},
-				{
-					"name": "mod_tokens",
-					"token_name": "squirrel",
-					"modification": -1,
-					"subject": "self",
-					"is_cost": true
-				},
-				{
-					"name": "remove_threat",
-					"amount": 1,
-					"subject": "a_scheme"
-				}
-			]
+			"board": {
+				"Remove 1 Threat": [
+					{
+						"name": "constraints",
+						"is_cost": true,
+						"tags": [
+							"action_ability"
+						]
+					},
+					{
+						"name": "mod_tokens",
+						"token_name": "squirrel",
+						"modification": -1,
+						"subject": "self",
+						"is_cost": true
+					},
+					{
+						"name": "remove_threat",
+						"amount": 1,
+						"subject": "a_scheme"
+					}
+				]
+			}
 		}
 	},
 	"Stakeout": {

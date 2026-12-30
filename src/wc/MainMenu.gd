@@ -207,7 +207,7 @@ func _ready() -> void:
 	_loading_text_prefix = tr("LBL_LOADING_CARD_DEFINITIONS")
 	set_info_text(_loading_text_prefix)
 	main_title.text = "TITLE_LOADING"
-	get_node("%VersionLabel").text = "#" + CFConst.GAME_VERSION
+	get_node("%VersionLabel").text = "#" + display_version()
 	get_node("%CardsLabel").text = ""
 		
 	self.connect("one_download_completed", self, "_one_download_completed")
@@ -224,6 +224,11 @@ func _ready() -> void:
 		
 	if gameData.menu_command:
 		process_menu_command()
+
+func display_version():
+	var ver = CFConst.GAME_VERSION
+	var array_ver = ver.split(".")
+	return array_ver[1]
 		
 func process_menu_command():
 	if !gameData.menu_command:

@@ -18,7 +18,7 @@ const CampaignDataScript = preload("res://src/wc/campaign/CampaignData.gd")
 #
 const MENU_DIR = "res://assets/menu/"
 const MENU_SETTINGS = {
-	"design_size": Vector2(3508, 2480),
+	"design_size": Vector2(1920, 1080),
 	#"fit": the whole image is shown, with bars on the sides when the
 	#screen's ratio differs. "cover": it fills the screen, cropped
 	"scale_mode": "fit",
@@ -46,33 +46,34 @@ const MENU_SETTINGS = {
 	#image's center goes, "rotation": degrees, clockwise.
 	#"text": shown instead when the image is missing
 	"buttons": {
-		"SinglePlayer": {"image": "sivgle.png", "center": Vector2(1700, 1507), "scale": Vector2(2.45, 3.3), "text": "BTN_SINGLE_PLAYER"},
-		"Multiplayer": {"image": "wulti.png", "center": Vector2(1826, 2006), "scale": Vector2(2.6, 3.0), "text": "BTN_MULTIPLAYER"},
-		"DeckBuilder": {"image": "deck_editor.png", "center": Vector2(2869, 1318), "scale": Vector2(1.45, 1.45), "text": "BTN_DECK_EDITOR"},
-		"Options": {"image": "options.png", "center": Vector2(364, 2335), "scale": Vector2(1.7, 1.7), "text": "BTN_OPTIONS"},
-		"Exit": {"image": "exit.png", "center": Vector2(3233, 2304), "scale": Vector2(1.27, 1.27), "rotation": -29.4, "text": "BTN_EXIT"},
+		"SinglePlayer": {"image": "sivgle.png", "center": Vector2(930, 656), "scale": Vector2(1.34, 1.44), "text": "BTN_SINGLE_PLAYER"},
+		"Multiplayer": {"image": "wulti.png", "center": Vector2(999, 874), "scale": Vector2(1.42, 1.3), "text": "BTN_MULTIPLAYER"},
+		"DeckBuilder": {"image": "deck_editor.png", "center": Vector2(1570, 574), "scale": Vector2(0.72, 0.72), "text": "BTN_DECK_EDITOR"},
+		"Options": {"image": "options.png", "center": Vector2(199, 1017), "scale": Vector2(0.85, 0.85), "text": "BTN_OPTIONS"},
+		"Exit": {"image": "exit.png", "center": Vector2(1772, 994), "scale": Vector2(0.55, 0.55), "rotation": -23.2, "text": "BTN_EXIT"},
 	},
 	#an image button under the mouse (or the gamepad's focus) zooms
 	"hover_scale": 1.08,
 	"hover_duration": 0.12,
 	#text under a button when its image doesn't say it all ("toggle full screen")
-	"caption_font_size": 60,
+	"caption_font_size": 32,
 	"caption_color": Color(1, 1, 1),
 
 	#top left: "position" is where the text's left side and vertical center go
-	"top_left_text": {"text": "LBL_MENU_PRESENTS", "position": Vector2(54, 163),
-		"font_size": 80, "color": Color(1, 1, 1)},
+	"top_left_text": {"text": "LBL_MENU_PRESENTS", "position": Vector2(30, 71),
+		"font_size": 40, "color": Color(1, 1, 1)},
 
 	#top right: version, number of cards, what's new
-	"version_box": {"image": "version.png", "center": Vector2(3135, 271), "scale": 1.85,
-		"color": Color(0.12, 0.61, 1.0), "version_font_size": 130, "small_font_size": 50, "separation": 20},
+	"version_box": {"image": "version.png", "center": Vector2(1716, 118), "scale": 0.9,
+		"color": Color(0.12, 0.61, 1.0), "version_font_size": 50, "small_font_size": 22, "separation": 8},
 
 	#bottom left, above the Options button: one stripe per option, growing
 	#upwards from "bottom" (the bottom of the lowest stripe). Each stripe's
 	#right end is "padding_right" past its option, the rest goes off the left
-	#"element_scale": the options (and their icons) are drawn this much bigger
-	"options_stack": {"stripe": "stripe.png", "bottom": 2190, "separation": 50,
-		"margin_left": 50, "padding_right": 150, "element_scale": 2.2, "color": Color(1, 1, 1)},
+	#"element_scale": the options (and their icons) are drawn this much bigger.
+	#"stripe_scale": the stripe image's scale
+	"options_stack": {"stripe": "stripe.png", "stripe_scale": 0.45, "bottom": 953, "separation": 20,
+		"margin_left": 25, "padding_right": 65, "element_scale": 1.0, "color": Color(1, 1, 1)},
 }
 
 onready var menu_canvas := get_node("%MenuCanvas")
@@ -408,6 +409,7 @@ func _style_options_stack():
 	for row in options_stack.get_children():
 		var stripe: TextureRect = row.get_node("Stripe")
 		stripe.texture = stripe_texture
+		stripe.expand = true
 		stripe.set_meta("image", settings["stripe"])
 		for element in row.get_children():
 			if element == stripe:
@@ -436,7 +438,7 @@ func _layout_options_stack():
 			continue
 		var element_size = element.get_combined_minimum_size()
 		var drawn_size = element_size * element.rect_scale
-		var stripe_size = stripe.texture.get_size() if stripe.texture else Vector2(element_size.x, element_size.y)
+		var stripe_size = stripe.texture.get_size() * settings["stripe_scale"] if stripe.texture else Vector2(element_size.x, element_size.y)
 		var row_height = max(stripe_size.y, drawn_size.y)
 		var right = settings["margin_left"] + drawn_size.x + settings["padding_right"]
 		stripe.rect_size = stripe_size

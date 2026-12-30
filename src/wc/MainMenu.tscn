@@ -30,8 +30,8 @@ color = Color( 0, 0, 0, 1 )
 
 [node name="MenuCanvas" type="Control" parent="."]
 unique_name_in_owner = true
-margin_right = 3508.0
-margin_bottom = 2480.0
+margin_right = 1920.0
+margin_bottom = 1080.0
 rect_clip_content = true
 mouse_filter = 2
 

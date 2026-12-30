@@ -33,8 +33,14 @@ const MENU_SETTINGS = {
 	#   and pauses within the ranges given (each layer on its own)
 	# - "pulse": fades between alpha_min and alpha_max forever, "duration" each way
 	# - "fade_in": from transparent to alpha_max once, after "delay"
+	#"position": the image's top left corner, "scale": its size.
+	#"frames": the image is a spritesheet of "columns" x "rows" frames, played
+	#at "fps" frames per second; "mode": "loop" (1 2 3 4 1 2...) or
+	#"ping_pong" (1 2 3 4 3 2 1...)
 	"layers": [
 		{"name": "Background", "image": "main_menu.png"},
+		{"name": "Character", "image": "character.png", "position": Vector2(1495, 270), "scale": 0.5,
+			"frames": {"columns": 4, "rows": 1, "fps": 3, "mode": "ping_pong"}},
 		{"name": "LightsGlow1", "image": "main_menu_lights_glow1.png",
 			"animation": {"type": "random_fade", "alpha_min": 0.1, "alpha_max": 3.0,
 				"duration_min": 0.6, "duration_max": 2.0, "pause_min": 0.0, "pause_max": 1.5}},
@@ -293,8 +299,47 @@ func _build_layers():
 		layer.set_meta("image", settings["image"])
 		layer.texture = _layer_image(settings["image"])
 		layer.rect_position = settings.get("position", Vector2(0, 0))
+		var scale = settings.get("scale", 1.0)
+		layer.rect_scale = scale if scale is Vector2 else Vector2(scale, scale)
 		layers.add_child(layer)
+		if settings.has("frames") and layer.texture:
+			_animate_frames(layer, settings["frames"])
 		_animate_layer(layer, settings.get("animation", {}))
+
+#a spritesheet layer: shows one frame at a time (an AtlasTexture on the
+#sheet), the next one every 1/fps seconds
+func _animate_frames(layer: TextureRect, frames: Dictionary):
+	var sheet: Texture = layer.texture
+	var columns = int(frames.get("columns", 1))
+	var rows = int(frames.get("rows", 1))
+	var frame_size = Vector2(sheet.get_width() / columns, sheet.get_height() / rows)
+	var atlas = AtlasTexture.new()
+	atlas.atlas = sheet
+	atlas.region = Rect2(Vector2(0, 0), frame_size)
+	layer.texture = atlas
+	var count = columns * rows
+	#the order frames are shown in
+	var sequence = range(count)
+	if frames.get("mode", "loop") == "ping_pong" and count > 2:
+		sequence += range(count - 2, 0, -1)
+	layer.set_meta("frame_sequence", sequence)
+	layer.set_meta("frame_columns", columns)
+	layer.set_meta("frame_step", 0)
+	var timer = Timer.new()
+	timer.wait_time = 1.0 / max(0.1, float(frames.get("fps", 6)))
+	timer.connect("timeout", self, "_next_frame", [layer])
+	layer.add_child(timer)
+	timer.start()
+
+func _next_frame(layer: TextureRect):
+	var sequence: Array = layer.get_meta("frame_sequence")
+	var step = (layer.get_meta("frame_step") + 1) % sequence.size()
+	layer.set_meta("frame_step", step)
+	var frame = sequence[step]
+	var columns = layer.get_meta("frame_columns")
+	var atlas: AtlasTexture = layer.texture
+	var frame_size = atlas.region.size
+	atlas.region = Rect2(Vector2(frame % columns, frame / columns) * frame_size, frame_size)
 
 func _animate_layer(layer: CanvasItem, animation: Dictionary):
 	match animation.get("type", ""):

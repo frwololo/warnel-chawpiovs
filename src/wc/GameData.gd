@@ -2146,6 +2146,16 @@ func enemy_activates(delta) :
 					var stackEvent = SimplifiedStackScript.new({"name": "enemy_boost_reveal"}, enemy, enemy, signal_details)
 					theStack.add_script(stackEvent)
 				else:
+					#a basic defender's boost cards (Elektra), once
+					#(WCScriptingEngine.start_player_defense_boost)
+					var attack_script = enemy.activity_script
+					if action == "attack" and !attack_script.script_definition.get("defender_boost_started", false):
+						attack_script.script_definition["defender_boost_started"] = true
+						var defender = attack_script.subjects[0] if attack_script.subjects else null
+						if defender and attack_script.has_tag("basic_defense") \
+								and WCScriptingEngine.start_player_defense_boost(defender, attack_script):
+							display_debug("defender boost cards")
+							return
 					display_debug("no more card boosts, going to the next step")
 					_current_enemy_attack_step = EnemyAttackStatus.DAMAGE_OR_THREAT
 		
@@ -2174,6 +2184,11 @@ func enemy_activates(delta) :
 			
 		EnemyAttackStatus.ATTACK_COMPLETE:
 			var boost_cards = enemy.get_boost_cards(CFConst.FLIP_STATUS.FACEUP)
+			#and the basic defender's (start_player_defense_boost)
+			if is_instance_valid(enemy.activity_script):
+				var defender_boost_script = enemy.activity_script.get_property("defender_boost_script", null)
+				if defender_boost_script and is_instance_valid(defender_boost_script.owner):
+					boost_cards += defender_boost_script.owner.get_boost_cards(CFConst.FLIP_STATUS.FACEUP)
 			for boost_card in boost_cards:
 				var discard_event = WCScriptingEngine.simple_discard_task(boost_card)
 				gameData.theStack.add_script(discard_event)	

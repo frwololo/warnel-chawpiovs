@@ -3372,7 +3372,7 @@ func add_boost(boost_script: ScriptTask) -> int:
 #the power's own event (attack_started / thwart_started), which adds the
 #total. The power's script is the character's activity script meanwhile
 #(add_boost, prevent boost_*). Returns true when the power waits for them
-func _add_player_boost_events(owner, power_script, power_name) -> bool:
+static func _add_player_boost_events(owner, power_script, power_name) -> bool:
 	var villainous = owner.get_property("villainous", 0, true)
 	if !villainous and !owner.next_boost_card_to_reveal():
 		return false
@@ -3383,7 +3383,29 @@ func _add_player_boost_events(owner, power_script, power_name) -> bool:
 	_add_player_boost_step("player_boost_reveal", owner)
 	return true
 
-func _add_player_boost_step(step_name, owner):
+#Defense: a basic defender's boost cards (and Villainous), once the enemy's
+#are resolved (GameData, EnemyAttackStatus.BOOST_CARDS). Its total is added
+#to its DEF in enemy_attack_damage. Returns true when there is something to
+#resolve
+static func start_player_defense_boost(defender, attack_script) -> bool:
+	var power_script = ScriptTask.new(defender, {"name": "defense", "tags": ["basic_defense"]}, defender, {})
+	if !_add_player_boost_events(defender, power_script, "defense"):
+		return false
+	power_script.script_definition["attack_script"] = attack_script
+	attack_script.script_definition["defender_boost_script"] = power_script
+	return true
+
+#the total of the boost cards of an attack's basic defender
+static func defender_boost_total(attack_script) -> int:
+	var power_script = attack_script.script_definition.get("defender_boost_script", null)
+	if !power_script:
+		return 0
+	var total = 0
+	for amount in power_script.script_definition.get("boost", []):
+		total += amount
+	return total
+
+static func _add_player_boost_step(step_name, owner):
 	var stack_event = SimplifiedStackScript.new({"name": step_name}, owner, owner, {})
 	gameData.theStack.add_script(stack_event)
 
@@ -3422,7 +3444,13 @@ func player_boost_reveal(boost_script: ScriptTask) -> int:
 		owner.draw_boost_card()
 	var boost_card = owner.next_boost_card_to_reveal()
 	if !boost_card:
-		_start_player_boosted_power(owner, power_script)
+		var attack_script = power_script.get_property("attack_script", null)
+		if attack_script:
+			#defense: the enemy's attack goes on (GameData), with the total
+			owner.activity_script = null
+			gameData.set_latest_activity_script(attack_script)
+		else:
+			_start_player_boosted_power(owner, power_script)
 		return CFConst.ReturnCode.CHANGED
 	boost_card.set_is_faceup(true)
 	boost_card.set_current_activation(power_script)
@@ -3588,6 +3616,8 @@ func enemy_attack_damage(_script: ScriptTask) -> int:
 #			my_hero = defender.get_controller_hero_card()
 		if script.has_tag("basic_defense"):
 			var damage_reduction = defender.get_property("defense", 0)
+			#its boost cards (start_player_defense_boost)
+			damage_reduction += defender_boost_total(script)
 			amount = max(amount-damage_reduction, 0)
 			if damage_reduction and (amount == 0):
 				gameData.play_sfx("hint_tough")	

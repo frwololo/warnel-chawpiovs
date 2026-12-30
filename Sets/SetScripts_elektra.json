@@ -93,7 +93,7 @@
 		"_comments": "boost: an enemy is activating (deal 2 damage to it); boost_basic_power: revealed for a player character's basic power, the card gains [boost][boost]"
 	},
 	"Black Cat - Felicia Hardy": {
-		"TODO": "Villainous: when Black Cat uses a basic power, give her a boost card (boost cards given to a player character are not supported yet)"
+		"_comments": "Villainous (keyword): given a boost card when she uses a basic power (ScriptingEngine._add_player_boost_events)"
 	},
 	"Chain Reaction": {
 		"manual": {

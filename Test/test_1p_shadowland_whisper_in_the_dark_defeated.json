@@ -1,0 +1,117 @@
+{
+	"_comments": "Whisper in the Dark: the chosen villain (Archpriestess A) enters play as a minion with 6 hit points. Swinging Web Kick (8 damage) defeats her: she is set aside with her printed type and hit points back, Whisper is discarded. Spider-Man thwarts the last threat of Into the Labyrinth: Chamber of Vile Secrets reveals her as the villain, and a second Swinging Web Kick leaves her with 8 damage (15 hit points)",
+	"init": {
+		"phase": "VILLAIN_DEAL_ENCOUNTER",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "01001a"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				"65037"
+			],
+			"schemes": [
+				{
+					"card": "65038b",
+					"tokens": {
+						"threat": 1
+					}
+				}
+			],
+			"deck_villain": [
+				"01104",
+				"65040"
+			],
+			"set_aside": [
+				"65012a",
+				"65039a"
+			],
+			"identity1": [
+				"01001a"
+			],
+			"hand1": [
+				"01005",
+				"01005",
+				"01085",
+				"01086",
+				"01087",
+				"01003",
+				"01006",
+				"01007"
+			],
+			"deck1": [
+				"01081",
+				"01082",
+				"01081",
+				"01082",
+				"01081",
+				"01082"
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "other",
+			"value": "wait_for_player_turn"
+		},
+		{
+			"type": "play",
+			"value": "01005"
+		},
+		{
+			"type": "select",
+			"value": [
+				"01085",
+				"01086",
+				"01087"
+			]
+		},
+		{
+			"type": "target",
+			"value": "65012a"
+		},
+		{
+			"type": "activate",
+			"value": "01001a"
+		},
+		{
+			"type": "choose",
+			"value": "thwart"
+		},
+		{
+			"type": "target",
+			"value": "65038b"
+		},
+		{
+			"type": "play",
+			"value": "01005"
+		},
+		{
+			"type": "target",
+			"value": "65012a"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "01001a"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "65012a",
+					"tokens": {
+						"damage": 8
+					}
+				}
+			]
+		}
+	}
+}

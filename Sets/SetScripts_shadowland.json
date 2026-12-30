@@ -2951,21 +2951,81 @@
 		"reveal": {
 			"all": [
 				{
-					"name": "swap_villain",
-					"subject": "tutor",
-					"src_container": [
-						"set_aside",
-						"board"
-					],
-					"filter_state_tutor": [
-						{
-							"filter_properties": {
-								"type_code": "villain",
-								"trait_hand": 1
+					"name": "if",
+					"func_name": "count_cards>=1",
+					"func_params": {
+						"subject": "boardseek",
+						"subject_count": "all",
+						"filter_state_seek": [
+							{
+								"filter_properties": {
+									"type_code": "minion",
+									"trait_hand": 1,
+									"stage": "A"
+								}
 							}
+						]
+					},
+					"then": [
+						{
+							"name": "nop",
+							"subject": "boardseek",
+							"subject_count": "all",
+							"filter_state_seek": [
+								{
+									"filter_properties": {
+										"type_code": "minion",
+										"trait_hand": 1,
+										"stage": "A"
+									}
+								}
+							]
+						},
+						{
+							"name": "modify_properties",
+							"subject": "previous",
+							"set_properties": {
+								"type_code": "villain",
+								"health": {
+									"func_name": "get_subject_int_printed_property",
+									"func_params": {
+										"subject": "previous",
+										"property": "health",
+										"multiplier": "1p"
+									}
+								}
+							},
+							"_comments": "back to its printed type and hit points"
+						},
+						{
+							"name": "move_card_to_container",
+							"subject": "previous",
+							"dest_container": "set_aside",
+							"_comments": "its status cards, tokens and attachments (Whisper in the Dark) are discarded on its way out of play"
+						},
+						{
+							"name": "swap_villain",
+							"subject": "previous",
+							"_comments": "set Shifting Corridors aside and reveal the chosen villain"
 						}
 					],
-					"_comments": "set Shifting Corridors aside and reveal the chosen villain. TODO find it on the board if Whisper in the Dark put it into play as a minion, and discard its status cards, tokens and attachments"
+					"_comments": "the chosen villain is in play as a minion (Whisper in the Dark)",
+					"else": [
+						{
+							"name": "swap_villain",
+							"subject": "tutor",
+							"src_container": "set_aside",
+							"filter_state_tutor": [
+								{
+									"filter_properties": {
+										"type_code": "villain",
+										"trait_hand": 1
+									}
+								}
+							],
+							"_comments": "set Shifting Corridors aside and reveal the chosen villain"
+						}
+					]
 				},
 				{
 					"name": "if",
@@ -3038,7 +3098,135 @@
 		}
 	},
 	"Whisper in the Dark": {
-		"TODO": "Trap!: attached villain is an Elite minion with 6 printed hit points, gains guard, villainous and 'When Defeated: set this minion aside'. When Revealed: put the chosen villain into play engaged with you with this card attached, or set this card aside and the villain schemes"
+		"reveal": {
+			"all": [
+				{
+					"name": "if",
+					"func_name": "count_cards>=1",
+					"func_params": {
+						"subject": "boardseek",
+						"subject_count": "all",
+						"filter_state_seek": [
+							{
+								"filter_properties": {
+									"Name": "Shifting Corridors - A"
+								}
+							}
+						]
+					},
+					"then": [
+						{
+							"name": "modify_properties",
+							"subject": "tutor",
+							"src_container": "set_aside",
+							"filter_state_tutor": [
+								{
+									"filter_properties": {
+										"type_code": "villain",
+										"trait_hand": 1,
+										"stage": "A"
+									}
+								}
+							],
+							"set_properties": {
+								"type_code": "minion",
+								"health": 6
+							},
+							"_comments": "the set-aside chosen villain, side A: treated as a minion with 6 printed hit points (before it enters play, so it goes to the minions area)"
+						},
+						{
+							"name": "move_card_to_board",
+							"subject": "previous",
+							"grid_name": "enemies_current_hero_target",
+							"_comments": "engaged with you"
+						},
+						{
+							"name": "attach_to_card",
+							"subject": "previous"
+						}
+					],
+					"else": [
+						{
+							"name": "move_card_to_container",
+							"subject": "self",
+							"dest_container": "set_aside"
+						},
+						{
+							"name": "enemy_schemes",
+							"subject": "villain"
+						}
+					]
+				}
+			]
+		},
+		"card_attached": {
+			"trigger": "self",
+			"all": [
+				{
+					"name": "save_variable",
+					"var_name": "my_villain",
+					"var_type": "subject",
+					"value": "host"
+				}
+			]
+		},
+		"alterants": {
+			"board": [
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "trait_elite",
+					"trigger": "host",
+					"alteration": 1
+				},
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "guard",
+					"trigger": "host",
+					"alteration": 1
+				},
+				{
+					"filter_task": "get_property",
+					"filter_property_name": "villainous",
+					"trigger": "host",
+					"alteration": 1
+				}
+			]
+		},
+		"card_defeated": {
+			"trigger": "my_villain",
+			"filter_state_trigger": [
+				"minion"
+			],
+			"all": [
+				{
+					"name": "modify_properties",
+					"subject": "trigger",
+					"set_properties": {
+						"type_code": "villain",
+						"health": {
+							"func_name": "get_subject_int_printed_property",
+							"func_params": {
+								"subject": "trigger",
+								"property": "health",
+								"multiplier": "1p"
+							}
+						}
+					},
+					"_comments": "back to its printed type and hit points"
+				},
+				{
+					"name": "move_card_to_container",
+					"subject": "trigger",
+					"dest_container": "set_aside",
+					"_comments": "When Defeated: set this minion aside"
+				},
+				{
+					"name": "forget_variable",
+					"var_name": "my_villain"
+				}
+			]
+		},
+		"_comments": "the villain keeps its properties and scripts: when it enters play, its type_code and health are set to minion and 6 (modify_properties), and set back to its printed values when it is defeated (then set aside) or by Chamber of Vile Secrets 2A. Elite, Guard and Villainous: alterants on its host"
 	},
 	"Lord Deathstrike": {
 		"reveal": {

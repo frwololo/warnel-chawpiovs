@@ -52,6 +52,25 @@ const MENU_SETTINGS = {
 		"Options": {"image": "options.png", "center": Vector2(199, 1017), "scale": Vector2(0.85, 0.85), "text": "BTN_OPTIONS"},
 		"Exit": {"image": "exit.png", "center": Vector2(1772, 994), "scale": Vector2(0.55, 0.55), "rotation": -23.2, "text": "BTN_EXIT"},
 	},
+	#keyboard / gamepad: where each direction goes from each control (image
+	#buttons by name, the others by their unique name in MainMenu.tscn). A
+	#hidden or disabled neighbour is skipped: Godot carries on with that
+	#neighbour's own neighbour in the same direction. A direction not given
+	#stays put. "focus_order": Tab / Shift+Tab
+	"focus": {
+		"SinglePlayer": {"down": "Multiplayer", "right": "DeckBuilder", "left": "LangButton", "up": "LinkButton"},
+		"Multiplayer": {"up": "SinglePlayer", "down": "Options", "right": "Exit", "left": "FullscreenCheck"},
+		"DeckBuilder": {"left": "SinglePlayer", "down": "Exit", "up": "LinkButton"},
+		"Exit": {"up": "DeckBuilder", "left": "Multiplayer"},
+		"Options": {"up": "FullscreenCheck", "right": "Multiplayer"},
+		"FullscreenCheck": {"up": "LangButton", "down": "Options", "right": "Multiplayer"},
+		"LangButton": {"up": "Tests", "down": "FullscreenCheck", "right": "SinglePlayer"},
+		"Tests": {"down": "LangButton", "right": "SinglePlayer"},
+		"LinkButton": {"down": "DeckBuilder", "left": "SinglePlayer"},
+	},
+	"focus_order": ["SinglePlayer", "Multiplayer", "DeckBuilder", "Exit", "Options",
+		"FullscreenCheck", "LangButton", "Tests", "LinkButton"],
+
 	#an image button under the mouse (or the gamepad's focus) zooms
 	"hover_scale": 1.08,
 	"hover_duration": 0.12,
@@ -229,6 +248,7 @@ func _build_menu():
 	_style_top_left_text()
 	_style_version_box()
 	_style_options_stack()
+	_set_focus_neighbours()
 
 func _menu_image(file_name: String) -> Texture:
 	return WCUtils.load_localized_texture(MENU_DIR + file_name)
@@ -351,6 +371,37 @@ func _on_menu_button_focus(button: Control, focused: bool):
 	var tween = button.create_tween().set_trans(Tween.TRANS_SINE)
 	tween.tween_property(button, "rect_scale", scale, MENU_SETTINGS["hover_duration"])
 
+#the control a "focus" entry names: an image button, or a unique name
+func _menu_control(control_name: String) -> Control:
+	var control = v_buttons.get_node_or_null(control_name)
+	if !control:
+		control = get_node_or_null("%" + control_name)
+	return control
+
+func _set_focus_neighbours():
+	var margins = {"left": MARGIN_LEFT, "top": MARGIN_TOP, "up": MARGIN_TOP,
+			"right": MARGIN_RIGHT, "bottom": MARGIN_BOTTOM, "down": MARGIN_BOTTOM}
+	var focus = MENU_SETTINGS["focus"]
+	for control_name in focus:
+		var control = _menu_control(control_name)
+		if !control:
+			continue
+		#a direction not given stays put (rather than Godot's guess)
+		for margin in [MARGIN_LEFT, MARGIN_TOP, MARGIN_RIGHT, MARGIN_BOTTOM]:
+			control.set_focus_neighbour(margin, NodePath("."))
+		for direction in focus[control_name]:
+			var target = _menu_control(focus[control_name][direction])
+			if target:
+				control.set_focus_neighbour(margins[direction], control.get_path_to(target))
+	var order = []
+	for control_name in MENU_SETTINGS["focus_order"]:
+		var control = _menu_control(control_name)
+		if control:
+			order.append(control)
+	for i in order.size():
+		order[i].focus_next = order[i].get_path_to(order[(i + 1) % order.size()])
+		order[i].focus_previous = order[i].get_path_to(order[i - 1])
+
 #a text under an image button, when the image doesn't say it all:
 #exit toggles full screen, exit clears the cache, no deck editor with a gamepad
 func _set_button_caption(button: Control, text: String):
@@ -399,6 +450,13 @@ func _style_version_box():
 		node.add_color_override("font_color", settings["color"])
 	box.get_node("VBox").add_constant_override("separation", settings["separation"])
 	var link: LinkButton = get_node("%LinkButton")
+	#reachable with the keyboard / gamepad, and zooms like the image buttons
+	link.focus_mode = Control.FOCUS_ALL
+	link.rect_pivot_offset = link.get_combined_minimum_size() / 2
+	if !link.has_meta("base_scale"):
+		link.set_meta("base_scale", Vector2(1, 1))
+		link.connect("focus_entered", self, "_on_menu_button_focus", [link, true])
+		link.connect("focus_exited", self, "_on_menu_button_focus", [link, false])
 	link.add_color_override("font_color_hover", settings["color"].lightened(0.3))
 	link.add_color_override("font_color_pressed", settings["color"].darkened(0.2))
 

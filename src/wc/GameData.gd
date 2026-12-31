@@ -3354,7 +3354,8 @@ func victory(cause := "", cause_card = null):
 	var announce_settings = {
 		"text": "Victory Victory",
 		"top_color": Color8(50,50,200, 255),
-		"bottom_color": Color8(200,50,50,255)
+		"bottom_color": Color8(200,50,50,255),
+		"accent_color": Color8(212,175,55,255)
 	}
 
 	var meta_colors = get_hero_meta_colors(get_current_local_hero_id())

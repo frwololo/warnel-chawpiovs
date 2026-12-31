@@ -1,16 +1,121 @@
-[gd_scene load_steps=6 format=2]
+[gd_scene load_steps=19 format=2]
 
 [ext_resource path="res://src/wc/Announce.gd" type="Script" id=1]
 [ext_resource path="res://themes/darktheme/fonts/Bangers/Bangers-Regular.ttf" type="DynamicFontData" id=2]
 [ext_resource path="res://fonts/Bangers-Regular.ttf" type="DynamicFontData" id=3]
+[ext_resource path="res://src/wc/shaders/comic_panel.gdshader" type="Shader" id=4]
+[ext_resource path="res://src/wc/shaders/comic_art.gdshader" type="Shader" id=5]
+[ext_resource path="res://src/wc/shaders/speed_lines.gdshader" type="Shader" id=6]
 
 [sub_resource type="DynamicFont" id=2]
 size = 200
+outline_size = 8
+outline_color = Color( 0.02, 0.02, 0.03, 1 )
 font_data = ExtResource( 2 )
 
 [sub_resource type="DynamicFont" id=3]
 size = 32
+outline_size = 2
+outline_color = Color( 0.02, 0.02, 0.03, 1 )
+extra_spacing_char = 5
 font_data = ExtResource( 3 )
+
+[sub_resource type="ShaderMaterial" id=4]
+resource_local_to_scene = true
+shader = ExtResource( 6 )
+shader_param/rect_size = Vector2( 6000, 1080 )
+shader_param/center = Vector2( 0.5, 0.5 )
+shader_param/rays = 120.0
+shader_param/ray_width = 0.45
+shader_param/inner_radius = 0.45
+shader_param/flicker_fps = 12.0
+shader_param/veil = 0.25
+
+[sub_resource type="ShaderMaterial" id=5]
+resource_local_to_scene = true
+shader = ExtResource( 4 )
+shader_param/panel_size = Vector2( 2000, 336 )
+shader_param/slant = 80.0
+shader_param/ink_width = 6.0
+shader_param/ink_color = Color( 0.02, 0.02, 0.03, 1 )
+shader_param/accent_color = Color( 0.75, 0.06, 0.13, 1 )
+shader_param/accent_width = 10.0
+shader_param/halftone_cell = 14.0
+shader_param/halftone_strength = 0.25
+shader_param/halftone_direction = Vector2( 1, 0.6 )
+shader_param/shadow_mode = true
+shader_param/shadow_color = Color( 0, 0, 0, 0.8 )
+
+[sub_resource type="ShaderMaterial" id=6]
+resource_local_to_scene = true
+shader = ExtResource( 4 )
+shader_param/panel_size = Vector2( 2000, 336 )
+shader_param/slant = 80.0
+shader_param/ink_width = 6.0
+shader_param/ink_color = Color( 0.02, 0.02, 0.03, 1 )
+shader_param/accent_color = Color( 0.75, 0.06, 0.13, 1 )
+shader_param/accent_width = 10.0
+shader_param/halftone_cell = 14.0
+shader_param/halftone_strength = 0.25
+shader_param/halftone_direction = Vector2( 1, 0.6 )
+shader_param/shadow_mode = false
+shader_param/shadow_color = Color( 0, 0, 0, 0.8 )
+
+[sub_resource type="ShaderMaterial" id=7]
+resource_local_to_scene = true
+shader = ExtResource( 5 )
+shader_param/ink_color = Color( 0.02, 0.02, 0.03, 1 )
+shader_param/slant = 0.1
+shader_param/border = 0.025
+
+[sub_resource type="StyleBoxFlat" id=8]
+resource_local_to_scene = true
+content_margin_left = 22.0
+content_margin_right = 16.0
+content_margin_top = 4.0
+content_margin_bottom = 4.0
+bg_color = Color( 0.03, 0.03, 0.04, 0.92 )
+border_width_left = 10
+border_color = Color( 0.75, 0.06, 0.13, 1 )
+shadow_color = Color( 0, 0, 0, 0.8 )
+shadow_offset = Vector2( 6, 6 )
+
+[sub_resource type="ShaderMaterial" id=9]
+resource_local_to_scene = true
+shader = ExtResource( 4 )
+shader_param/panel_size = Vector2( 2000, 336 )
+shader_param/slant = 80.0
+shader_param/ink_width = 6.0
+shader_param/ink_color = Color( 0.02, 0.02, 0.03, 1 )
+shader_param/accent_color = Color( 0.75, 0.06, 0.13, 1 )
+shader_param/accent_width = 10.0
+shader_param/halftone_cell = 14.0
+shader_param/halftone_strength = 0.25
+shader_param/halftone_direction = Vector2( -1, 0.6 )
+shader_param/shadow_mode = true
+shader_param/shadow_color = Color( 0, 0, 0, 0.8 )
+
+[sub_resource type="ShaderMaterial" id=10]
+resource_local_to_scene = true
+shader = ExtResource( 4 )
+shader_param/panel_size = Vector2( 2000, 336 )
+shader_param/slant = 80.0
+shader_param/ink_width = 6.0
+shader_param/ink_color = Color( 0.02, 0.02, 0.03, 1 )
+shader_param/accent_color = Color( 0.75, 0.06, 0.13, 1 )
+shader_param/accent_width = 10.0
+shader_param/halftone_cell = 14.0
+shader_param/halftone_strength = 0.25
+shader_param/halftone_direction = Vector2( -1, 0.6 )
+shader_param/shadow_mode = false
+shader_param/shadow_color = Color( 0, 0, 0, 0.8 )
+
+[sub_resource type="ShaderMaterial" id=11]
+resource_local_to_scene = true
+shader = ExtResource( 5 )
+shader_param/ink_color = Color( 0.02, 0.02, 0.03, 1 )
+shader_param/slant = 0.1
+shader_param/border = 0.025
 
 [node name="Announce" type="Container"]
 margin_right = 6000.0
@@ -18,16 +123,28 @@ margin_bottom = 1080.0
 script = ExtResource( 1 )
 
 [node name="ColorRect" type="ColorRect" parent="."]
+material = SubResource( 4 )
 margin_right = 6000.0
 margin_bottom = 1080.0
-color = Color( 1, 1, 1, 0.309804 )
+color = Color( 0.04, 0.04, 0.06, 0.6 )
 
 [node name="Top" type="Container" parent="."]
 margin_top = 76.0
 margin_right = 2000.0
 margin_bottom = 426.0
+rect_rotation = -2.0
+rect_pivot_offset = Vector2( 1000, 175 )
+
+[node name="Shadow" type="ColorRect" parent="Top"]
+material = SubResource( 5 )
+margin_left = 23.0
+margin_top = 23.0
+margin_right = 2023.0
+margin_bottom = 359.0
+mouse_filter = 2
 
 [node name="ColorRect" type="ColorRect" parent="Top"]
+material = SubResource( 6 )
 margin_left = 7.0
 margin_top = 7.0
 margin_right = 2007.0
@@ -50,6 +167,10 @@ margin_top = 106.0
 margin_right = 775.0
 margin_bottom = 320.0
 size_flags_horizontal = 2
+custom_colors/font_color = Color( 0.93, 0.92, 0.88, 1 )
+custom_colors/font_color_shadow = Color( 0, 0, 0, 0.85 )
+custom_constants/shadow_offset_x = 10
+custom_constants/shadow_offset_y = 10
 custom_fonts/font = SubResource( 2 )
 text = "Hello"
 align = 1
@@ -59,11 +180,14 @@ margin_left = 400.0
 margin_top = 10.0
 margin_right = 1993.0
 margin_bottom = 45.0
-custom_colors/font_color = Color( 0.9, 0.49, 0.31, 1 )
+size_flags_horizontal = 0
+custom_colors/font_color = Color( 0.93, 0.92, 0.88, 1 )
 custom_fonts/font = SubResource( 3 )
+custom_styles/normal = SubResource( 8 )
 text = "Subtitle"
 
 [node name="TextureRect" type="TextureRect" parent="Top"]
+material = SubResource( 7 )
 anchor_left = 0.293
 anchor_top = 0.051
 anchor_right = 0.293
@@ -80,8 +204,19 @@ size_flags_vertical = 0
 margin_top = 500.0
 margin_right = 2000.0
 margin_bottom = 850.0
+rect_rotation = -2.0
+rect_pivot_offset = Vector2( 1000, 175 )
+
+[node name="Shadow" type="ColorRect" parent="Bottom"]
+material = SubResource( 9 )
+margin_left = 23.0
+margin_top = 23.0
+margin_right = 2023.0
+margin_bottom = 359.0
+mouse_filter = 2
 
 [node name="ColorRect" type="ColorRect" parent="Bottom"]
+material = SubResource( 10 )
 margin_left = 7.0
 margin_top = 7.0
 margin_right = 2007.0
@@ -102,11 +237,16 @@ custom_constants/margin_top = 90
 margin_top = 106.0
 margin_right = 1741.0
 margin_bottom = 320.0
+custom_colors/font_color = Color( 0.93, 0.92, 0.88, 1 )
+custom_colors/font_color_shadow = Color( 0, 0, 0, 0.85 )
+custom_constants/shadow_offset_x = 10
+custom_constants/shadow_offset_y = 10
 custom_fonts/font = SubResource( 2 )
 text = "World"
 align = 1
 
 [node name="TextureRect" type="TextureRect" parent="Bottom"]
+material = SubResource( 11 )
 anchor_left = 0.052
 anchor_right = 0.078
 margin_left = 6.0

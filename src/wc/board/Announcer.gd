@@ -34,7 +34,10 @@ const _STACK_GENERIC_SCENE = preload(_STACK_GENERIC_SCENE_FILE)
 
 const DEFAULT_TOP_COLOR:= Color8(50, 50, 50, 255)
 const DEFAULT_BOTTOM_COLOR:= Color8(18, 18, 18, 255)
-const DEFAULT_BG_COLOR = Color8(255,255,255,75)
+#the background veil and its speed lines (Announce.tscn, speed_lines.gdshader)
+const DEFAULT_BG_COLOR = Color8(10,10,16,150)
+#the hero's own color when the player phase starts (else the default accent)
+const VILLAIN_ACCENT_COLOR := Color(0.75, 0.06, 0.13, 1)
 
 const GENERIC_STACK_POSITION = Vector2(1500, 150)
 
@@ -121,12 +124,16 @@ func _step_started(_trigger_object, details:Dictionary):
 			elif my_heroes:
 				hero_to_display = my_heroes[0]
 			var hero_card = gameData.get_identity_card(hero_to_display)
+			var meta_colors = gameData.get_hero_meta_colors(hero_to_display)
+			if meta_colors and typeof(meta_colors) == TYPE_ARRAY:
+				settings["accent_color"] = meta_colors[0]
 			if hero_card:
 				var filename = hero_card.get_art_filename()
 				settings["top_texture_filename"] = filename
 			gameData.play_sfx("player_phase")
 		CFConst.PHASE_STEP.VILLAIN_THREAT:
 			settings["text"] = tr("TITLE_VILLAIN_PHASE")
+			settings["accent_color"] = VILLAIN_ACCENT_COLOR
 			settings["subtitle_text"] = tr("LBL_ROUND_N").format({"round": gameData.current_round})
 			var villain_card = gameData.get_villain()
 			if villain_card:
@@ -735,6 +742,9 @@ func init_simple_announce(settings:Dictionary, announce):
 	
 	if (settings.has("animation_style")):
 		announce_scene .set_animation_style(settings["animation_style"])
+
+	if (settings.has("accent_color")):
+		announce_scene.set_accent_color(settings["accent_color"])
 		
 	announce_scene.set_bg_colors(top_color, bottom_color)
 	announce_scene.set_bg_color(bg_color)	

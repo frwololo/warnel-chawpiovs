@@ -85,12 +85,17 @@ const MENU_SETTINGS = {
 	#image buttons, by the name on_button_pressed() knows. "center": where the
 	#image's center goes, "rotation": degrees, clockwise.
 	#"text": shown instead when the image is missing
+	#"click_area": where the mouse hovers and clicks the button. "image" (the
+	#default): its visible pixels only (overlapping images don't steal each
+	#other's clicks). "rect": the whole image, transparent parts included. A
+	#number: the visible pixels grown by that many pixels
 	"buttons": {
 		"SinglePlayer": {"image": "sivgle.png", "center": Vector2(930, 680), "scale": Vector2(1.1, 1.1), "text": "BTN_SINGLE_PLAYER"},
 		"Multiplayer": {"image": "wulti.png", "center": Vector2(999, 860), "scale": Vector2(1.1, 1.1), "text": "BTN_MULTIPLAYER"},
 		"DeckBuilder": {"image": "deck_editor.png", "center": Vector2(1570, 574), "scale": Vector2(0.72, 0.72), "text": "BTN_DECK_EDITOR"},
 		"Options": {"image": "options.png", "center": Vector2(199, 1017), "scale": Vector2(0.85, 0.85), "text": "BTN_OPTIONS"},
-		"Exit": {"image": "exit.png", "center": Vector2(1772, 994), "scale": Vector2(0.55, 0.55), "rotation": -23.2, "text": "BTN_EXIT"},
+		"Exit": {"image": "exit.png", "center": Vector2(1772, 994), "scale": Vector2(0.55, 0.55), "rotation": -23.2, "text": "BTN_EXIT",
+			"click_area": "rect"},
 		"Credits": {"image": "credits.png", "center": Vector2(160, 150), "scale": Vector2(0.9, 0.9), "text": "BTN_CREDITS"},		
 
 	},
@@ -123,19 +128,23 @@ const MENU_SETTINGS = {
 
 	#top left: "position" is where the text's left side and vertical center go
 	"top_left_text": {"text": "LBL_MENU_PRESENTS", "position": Vector2(30, 71),
-		"font_size": 40, "color": Color(1, 1, 1)},
+		"font_size": 40, "color": Color("edebe0")},
 
 	#top right: version, number of cards, what's new
 	"version_box": {"image": "version.png", "center": Vector2(1716, 118), "scale": 0.9,
-		"color": Color(0.19, 0.16, 0.36), "version_font_size": 50, "small_font_size": 22, "separation": 8},
+		"color": Color("2E2E30"), "version_font_size": 50, "small_font_size": 22, "separation": 8},
 
 	#bottom left, above the Options button: one stripe per option, growing
 	#upwards from "bottom" (the bottom of the lowest stripe). Each stripe's
 	#right end is "padding_right" past its option, the rest goes off the left
 	#"element_scale": the options (and their icons) are drawn this much bigger.
-	#"stripe_scale": the stripe image's scale
+	#"stripe_scale": the stripe image's smallest scale. All stripes share one
+	#scale (keeping their ratio), big enough for each option to fit in the top
+	#"stripe_content" of the stripe (the part above its bottom band) with
+	#"padding_vertical" above and below; the option is centered there
 	"options_stack": {"stripe": "stripe.png", "stripe_scale": 0.45, "bottom": 953, "separation": 20,
-		"margin_left": 25, "padding_right": 65, "element_scale": 1.0, "color": Color(1, 1, 1)},
+		"margin_left": 25, "padding_right": 65, "element_scale": 1.0, "color": Color(1, 1, 1),
+		"stripe_content": 0.85, "padding_vertical": -4},
 }
 
 onready var menu_canvas := get_node("%MenuCanvas")
@@ -546,7 +555,7 @@ func _build_buttons():
 		if texture:
 			button = TextureButton.new()
 			button.texture_normal = texture
-			_set_click_mask(button, texture)
+			_set_click_mask(button, texture, settings)
 		else:
 			#image missing: a plain button
 			button = Button.new()
@@ -564,15 +573,20 @@ func _build_buttons():
 	exit_button = v_buttons.get_node("Exit")
 	deckbuild_button = v_buttons.get_node("DeckBuilder")
 
-#only the image's visible pixels can be clicked (the rotated exit strip,
-#the speech bubbles)
-func _set_click_mask(button: TextureButton, texture: Texture):
-	var image = texture.get_data()
+#where the button can be hovered and clicked: settings "click_area" (see
+#MENU_SETTINGS["buttons"]). By default only the image's visible pixels (the
+#speech bubbles overlap). No mask: the whole image
+func _set_click_mask(button: TextureButton, texture: Texture, settings: Dictionary = {}):
+	var click_area = settings.get("click_area", "image")
+	var whole_image = typeof(click_area) == TYPE_STRING and click_area == "rect"
+	var image = null if whole_image else texture.get_data()
 	if !image:
 		button.texture_click_mask = null
 		return
 	var mask = BitMap.new()
 	mask.create_from_image_alpha(image)
+	if typeof(click_area) in [TYPE_INT, TYPE_REAL] and click_area > 0:
+		mask.grow_mask(int(click_area), Rect2(Vector2.ZERO, mask.get_size()))
 	button.texture_click_mask = mask
 
 #"center", "scale" and "rotation" around the image's center
@@ -710,25 +724,37 @@ func _layout_options_stack():
 	if !is_instance_valid(options_stack):
 		return
 	var settings = MENU_SETTINGS["options_stack"]
+	var content_share = settings.get("stripe_content", 1.0)
+	var padding = settings.get("padding_vertical", 0)
+	#the scale all stripes share: the tallest option fits
+	var stripe_scale = settings["stripe_scale"]
+	for row in options_stack.get_children():
+		var stripe: TextureRect = row.get_node("Stripe")
+		var element = _options_row_element(row)
+		if !element or !element.visible or !stripe.texture:
+			continue
+		var drawn_height = element.get_combined_minimum_size().y * element.rect_scale.y
+		var needed = (drawn_height + 2 * padding) / (stripe.texture.get_size().y * content_share)
+		stripe_scale = max(stripe_scale, needed)
 	var width = 0.0
 	for row in options_stack.get_children():
 		var stripe: TextureRect = row.get_node("Stripe")
-		var element: Control = null
-		for child in row.get_children():
-			if child != stripe:
-				element = child
+		var element = _options_row_element(row)
 		row.visible = element.visible
 		if !element.visible:
 			continue
 		var element_size = element.get_combined_minimum_size()
 		var drawn_size = element_size * element.rect_scale
-		var stripe_size = stripe.texture.get_size() * settings["stripe_scale"] if stripe.texture else Vector2(element_size.x, element_size.y)
+		var stripe_size = stripe.texture.get_size() * stripe_scale if stripe.texture else Vector2(element_size.x, element_size.y)
 		var row_height = max(stripe_size.y, drawn_size.y)
 		var right = settings["margin_left"] + drawn_size.x + settings["padding_right"]
 		stripe.rect_size = stripe_size
-		stripe.rect_position = Vector2(right - stripe_size.x, (row_height - stripe_size.y) / 2)
+		var stripe_top = (row_height - stripe_size.y) / 2
+		stripe.rect_position = Vector2(right - stripe_size.x, stripe_top)
 		element.rect_size = element_size
-		element.rect_position = Vector2(settings["margin_left"], (row_height - drawn_size.y) / 2)
+		#centered in the stripe's content (above its bottom band)
+		var content_height = stripe_size.y * content_share if stripe.texture else row_height
+		element.rect_position = Vector2(settings["margin_left"], stripe_top + (content_height - drawn_size.y) / 2)
 		row.rect_min_size = Vector2(right, row_height)
 		width = max(width, right)
 	options_stack.rect_size = Vector2(width, 0)
@@ -736,13 +762,20 @@ func _layout_options_stack():
 	options_stack.rect_size = Vector2(width, height)
 	options_stack.rect_position = Vector2(0, settings["bottom"] - height)
 
+#the option of an options stack row (its child other than the stripe)
+func _options_row_element(row) -> Control:
+	for child in row.get_children():
+		if child.name != "Stripe":
+			return child
+	return null
+
 #localized images (example_fr.png) for the new language
 func _on_locale_changed(_locale):
 	for button in v_buttons.get_children():
 		if button is TextureButton:
 			var settings = button.get_meta("settings")
 			button.texture_normal = _menu_image(settings["image"])
-			_set_click_mask(button, button.texture_normal)
+			_set_click_mask(button, button.texture_normal, settings)
 			_place_button(button)
 	_style_top_left_text()
 	_style_version_box()

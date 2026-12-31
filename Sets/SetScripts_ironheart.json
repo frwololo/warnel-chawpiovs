@@ -2068,11 +2068,11 @@
 				},
 				{
 					"name": "discard",
-					"subject_exclude": "all_previous",
+					"_comments": "the card added to the hand has left the deck: the other one is on top (the top of the deck is found when this task runs)",
 					"subject": "index",
 					"subject_index": "top",
 					"src_container": "deck",
-					"subject_count": 2
+					"subject_count": 1
 				}
 			]
 		}

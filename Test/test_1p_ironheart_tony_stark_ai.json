@@ -1,0 +1,67 @@
+{
+	"_comments": [
+		"Tony Stark A.I.: look at the top 2 cards of your deck (Strength, Genius), add 1 to your hand (Genius, the second one), discard the other (Strength). Energy, the third card, stays in the deck",
+		"Bug: with the top of the deck found again when the discard runs (after Genius went to hand), the top 2 cards were Strength and Energy: both discarded"
+	],
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "01001a"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				"01094"
+			],
+			"schemes": [
+				"01097b"
+			],
+			"deck1": [
+				"Energy",
+				"Genius",
+				"Strength"
+			],
+			"identity1": [
+				"01001a"
+			],
+			"upgrade_support1": [
+				"Tony Stark A.I. #29011"
+			],
+			"hand1": []
+		}
+	},
+	"actions": [
+		{
+			"type": "activate",
+			"value": "Tony Stark A.I."
+		},
+		{
+			"type": "select",
+			"value": "Genius",
+			"_comments": "the card added to the hand"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"board": {
+			"deck1": [
+				"Energy"
+			],
+			"hand1": [
+				"Genius"
+			],
+			"discard1": [
+				"Strength"
+			],
+			"upgrade_support1": [
+				{
+					"card": "Tony Stark A.I. #29011",
+					"exhausted": true
+				}
+			]
+		}
+	}
+}

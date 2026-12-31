@@ -79,7 +79,7 @@ const MENU_SETTINGS = {
 		"Options": {"up": "FullscreenCheck", "right": "Multiplayer"},
 		"FullscreenCheck": {"up": "LangButton", "down": "Options", "right": "Multiplayer"},
 		"LangButton": {"up": "Tests", "down": "FullscreenCheck", "right": "SinglePlayer"},
-		"Tests": {"down": "LangButton", "right": "SinglePlayer"},
+		"Tests": {"down": "LangButton", "right": "SinglePlayer", "up": "Credits"},
 		"LinkButton": {"down": "DeckBuilder", "left": "SinglePlayer"},
 	},
 	"focus_order": ["SinglePlayer", "Multiplayer", "DeckBuilder", "Exit", "Options",

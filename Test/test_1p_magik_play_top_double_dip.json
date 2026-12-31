@@ -1,0 +1,159 @@
+{
+	"_comments": "Bug: MAgik can sometimes play twice from top of deck",
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Magik"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				"War - A",
+				{
+					"card": "Famine - A",
+					"tokens": {
+						"damage": 1,
+						"active_counter": 1
+					}
+				},
+				"Death - A",
+				"Pestilence - A"
+			],
+			"schemes": [
+				"The Horsemen of Apocalypse",
+				{
+					"card": "Plague and Pestilence",
+					"tokens": {
+						"threat": 6
+					}
+				}
+			],
+			"deck_villain": [
+				"Advance",
+				"Hydra Mercenary"
+			],
+			"discard1": [
+				"Genius"
+			],
+			"deck1": [
+				"Mockingbird",
+				"Soul Strike",
+				"Bloodgem",
+				"Stepping disk",
+				"Spiritual Meditation"
+			],
+			"set_aside": [
+				"Magik"
+			],
+			"identity1": [
+				{
+					"card": "Illyana Rasputin",
+					"tokens": {
+						"damage": 1
+					}
+				}
+			],
+			"allies1": [],
+			"hand1": [
+				"Energy"
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "other",
+			"value": "gain_control"
+		},	
+		{
+			"type": "activate",
+			"value": "Illyana Rasputin"
+		},
+		{
+			"type": "choose",
+			"value": "Change Form"
+		},
+		{
+			"type": "play",
+			"value": "Spiritual Meditation"
+		},
+		{
+			"type": "select",
+			"value": "Energy"
+		},
+		{
+			"type": "play",
+			"value": "Soul Strike",
+			"expected_to_fail": true
+		},
+		{
+			"type": "target",
+			"value": "Famine - A",
+			"expected_to_fail": true
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Magik"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				"War - A",
+				{
+					"card": "Famine - A",
+					"tokens": {
+						"damage": 1,
+						"active_counter": 1
+					}
+				},
+				"Death - A",
+				"Pestilence - A"
+			],
+			"schemes": [
+				"The Horsemen of Apocalypse",
+				{
+					"card": "Plague and Pestilence",
+					"tokens": {
+						"threat": 6
+					}
+				}
+			],
+			"deck_villain": [
+				"Advance",
+				"Hydra Mercenary"
+			],
+			"discard1": [
+				"Genius",
+				"Spiritual Meditation",
+				"Energy"
+			],
+			"deck1": [
+				"Mockingbird",
+				"Soul Strike"
+			],
+			"set_aside": [
+				"Magik"
+			],
+			"identity1": [
+				{
+					"card": "Illyana Rasputin",
+					"tokens": {
+						"damage": 1
+					}
+				}
+			],
+			"allies1": [],
+			"hand1": [
+				"Bloodgem",
+				"Stepping disk"
+			]
+		}
+	}
+}

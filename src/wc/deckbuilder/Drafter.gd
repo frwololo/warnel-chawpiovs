@@ -150,6 +150,12 @@ func generate_draft_pack():
 			var card_data = collection[card_id]
 			if !card_data.get("faction_code", "") in ["basic", draft_aspect]:
 				continue
+			#the collection lists alternate art reprints separately (e.g. Energy).
+			#Keep only the original, so a card doesn't come up more often
+			#because it has several arts
+			var family_id = WCUtils.get_card_family_id(card_id)
+			if family_id != card_id and collection.has(family_id):
+				continue
 			if (card_id in all_team_cards) and !(card_id in my_team_up_cards):
 				continue
 			var trait_constraints = card_data.get("play_only_if_traits", [])
@@ -168,15 +174,20 @@ func generate_draft_pack():
 	
 	var result = []
 	var i = 0
-	while result.size() < cards_per_pack:
+	var currently_in_deck = deck.get_deck_data()
+	#one card per family in a pack: reprints of the same card
+	#(e.g. alternate art Energy) are the same card
+	var families_in_pack = {}
+	while result.size() < cards_per_pack and i < _my_collection.size():
 		var card_id = _my_collection[i]
-		var card_data = cfc.get_card_by_id(card_id)
-		var currently_in_deck = deck.get_deck_data()
-		if DeckEdit.can_add_card_to_deck(card_data, currently_in_deck):			
-			result.append(_my_collection[i])
-		else:
-			pass
 		i += 1
+		var family_id = WCUtils.get_card_family_id(card_id)
+		if families_in_pack.has(family_id):
+			continue
+		var card_data = cfc.get_card_by_id(card_id)
+		if DeckEdit.can_add_card_to_deck(card_data, currently_in_deck):
+			result.append(card_id)
+			families_in_pack[family_id] = true
 	return result
 	
 

@@ -277,15 +277,15 @@ func guess_aspect_from_deck():
 
 static func can_add_card_to_deck(card_data, _deck_data):
 	var card_id = card_data["code"]
-	var currently_in_deck = _deck_data["slots"].get(card_id, 0)
-	
-	#also need to count duplicates
-	if card_data.get("duplicate_of_code"):
-		currently_in_deck += _deck_data["slots"].get(card_data.get("duplicate_of_code"), 0)
-	for duplicate_reverse_id in cfc.reverse_duplicates.get(card_id, []):
-		currently_in_deck += _deck_data["slots"].get(duplicate_reverse_id, 0)
-	
-	return WCUtils.can_add_card_to_deck(card_id, currently_in_deck)	
+	#count this card and all its reprints (duplicates of the same original,
+	#e.g. the alternate art Energy cards)
+	var family_id = WCUtils.get_card_family_id(card_id)
+	var currently_in_deck = 0
+	var slots = _deck_data["slots"]
+	for slot_id in slots:
+		if WCUtils.get_card_family_id(slot_id) == family_id:
+			currently_in_deck += slots[slot_id]
+	return WCUtils.can_add_card_to_deck(card_id, currently_in_deck)
 
 func can_add_card(card):
 	if !rules_enforced:

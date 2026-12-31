@@ -1159,25 +1159,23 @@ static func unique_cards_match(unique_card, card):
 		return card
 	return null
 
+#id of the original card that card_id is a reprint of (duplicate_of_code),
+#or card_id itself. All reprints of the same card share it, and count as
+#the same card for deck limits
+static func get_card_family_id(card_id) -> String:
+	card_id = str(card_id)
+	return str(cfc.duplicates.get(card_id, card_id))
+
 static func can_add_card_to_deck(card_id, currently_in_deck):
-	#if we pass an array of cards, count existing occurrences
+	#if we pass an array of cards, count existing occurrences,
+	#including reprints of the same card
 	if typeof(currently_in_deck) == TYPE_ARRAY:
 		var all_cards = currently_in_deck
 		currently_in_deck = 0
+		var family_id = get_card_family_id(card_id)
 		for card in all_cards:
-			if card.canonical_id == card_id:
+			if get_card_family_id(card.canonical_id) == family_id:
 				currently_in_deck += 1
-				continue	
-		
-			#also need to count duplicates
-			if card.get_property("duplicate_of_code"):
-				if card_id == card.get_property("duplicate_of_code", ""):
-					currently_in_deck += 1
-					continue
-			for duplicate_reverse_id in cfc.reverse_duplicates.get(card_id, []):
-				if card.canonical_id == duplicate_reverse_id:
-						currently_in_deck += 1
-						continue
 
 	if currently_in_deck > 2:
 		return false

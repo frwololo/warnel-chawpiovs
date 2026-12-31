@@ -43,7 +43,7 @@ const MENU_SETTINGS = {
 		{"name": "Background", "image": "main_menu.png"},
 		{"name": "Character", "image": "character.png", "position": Vector2(1495, 270), "scale": 0.5,
 			"frames": {"columns": 4, "rows": 2, "fps": 6, "mode": "ping_pong",
-				"pause_min": 4.0, "pause_max": 12.0, "cycles_min": 3, "cycles_max": 6}},
+				"pause_min": 4.0, "pause_max": 32.0, "cycles_min": 3, "cycles_max": 6}},
 		{"name": "LightsGlow1", "image": "main_menu_lights_glow1.png",
 			"animation": {"type": "random_fade", "alpha_min": 0.1, "alpha_max": 3.0,
 				"duration_min": 0.6, "duration_max": 2.0, "pause_min": 0.0, "pause_max": 1.5}},

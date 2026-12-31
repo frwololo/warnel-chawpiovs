@@ -1472,17 +1472,6 @@
 		}
 	},
 	"Warpath - James Proudstar": {
-		"manual": {
-			"board": [
-				{
-					"name": "constraints",
-					"is_cost": true,
-					"tags": [
-						"hero_action"
-					]
-				}
-			]
-		},
 		"response_defense_happened": {
 			"trigger": "self",
 			"is_optional_board": true,

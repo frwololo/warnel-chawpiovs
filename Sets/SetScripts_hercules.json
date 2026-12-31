@@ -92,33 +92,35 @@
 			]
 		},
 		"manual": {
-			"board": [
-				{
-					"name": "constraints",
-					"is_cost": true,
-					"tags": [
-						"action_ability"
-					],
-					"constraints": [
-						{
-							"func_name": "!count_cards",
-							"func_params": {
-								"subject": "boardseek",
-								"filter_state_seek": [
-									"trait_labor"
-								]
+			"board": {
+				"Reveal a Labor": [
+					{
+						"name": "constraints",
+						"is_cost": true,
+						"tags": [
+							"action_ability"
+						],
+						"constraints": [
+							{
+								"func_name": "!count_cards",
+								"func_params": {
+									"subject": "boardseek",
+									"filter_state_seek": [
+										"trait_labor"
+									]
+								}
 							}
-						}
-					]
-				},
-				{
-					"name": "reveal_encounter",
-					"subject": "index",
-					"subject_index": "top",
-					"subject_count": 1,
-					"src_container": "deck_labor_my_hero"
-				}
-			]
+						]
+					},
+					{
+						"name": "reveal_encounter",
+						"subject": "index",
+						"subject_index": "top",
+						"subject_count": 1,
+						"src_container": "deck_labor_my_hero"
+					}
+				]
+			}
 		}
 	},
 	"Defeat the Hydra": {
@@ -516,24 +518,26 @@
 	},
 	"Amadeus Cho": {
 		"manual": {
-			"board": [
-				{
-					"name": "constraints",
-					"is_cost": true,
-					"tags": [
-						"action_ability"
-					]
-				},
-				{
-					"name": "exhaust_card",
-					"subject": "self",
-					"is_cost": true
-				},
-				{
-					"name": "draw_cards",
-					"amount": 1
-				}
-			]
+			"board": {
+				"Draw 1 Card": [
+					{
+						"name": "constraints",
+						"is_cost": true,
+						"tags": [
+							"action_ability"
+						]
+					},
+					{
+						"name": "exhaust_card",
+						"subject": "self",
+						"is_cost": true
+					},
+					{
+						"name": "draw_cards",
+						"amount": 1
+					}
+				]
+			}
 		},
 		"interrupt_enemy_initiates_attack": {
 			"display_section": "forced interrupt",

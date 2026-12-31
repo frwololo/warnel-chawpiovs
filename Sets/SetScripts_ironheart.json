@@ -251,38 +251,43 @@
 	},
 	"Cloud 9 - Abby Boylen": {
 		"manual": {
-			"board": [
-				{
-					"name": "constraints",
-					"is_cost": true,
-					"tags": [
-						"hero_action"
-					]
-				},
-				{
-					"name": "exhaust_card",
-					"is_cost": true,
-					"subject": "self"
-				},
-				{
-					"name": "temporary_effect",
-					"end_condition": "phase_ended",
-					"subject": "a_player",
-					"needs_subject": true,
-					"effect": {
-						"alterants": {
-							"all": [
-								{
-									"filter_task": "get_property",
-									"filter_property_name": "thwart",
-									"filter_state_trigger": ["group_characters{__subject_hero_id__}", "trait_aerial"],
-									"alteration": 1
-								}
-							]
+			"board": {
+				"+1 THW to Aerial Characters": [
+					{
+						"name": "constraints",
+						"is_cost": true,
+						"tags": [
+							"hero_action"
+						]
+					},
+					{
+						"name": "exhaust_card",
+						"is_cost": true,
+						"subject": "self"
+					},
+					{
+						"name": "temporary_effect",
+						"end_condition": "phase_ended",
+						"subject": "a_player",
+						"needs_subject": true,
+						"effect": {
+							"alterants": {
+								"all": [
+									{
+										"filter_task": "get_property",
+										"filter_property_name": "thwart",
+										"filter_state_trigger": [
+											"group_characters{__subject_hero_id__}",
+											"trait_aerial"
+										],
+										"alteration": 1
+									}
+								]
+							}
 						}
 					}
-				}
-			]
+				]
+			}
 		}
 	},
 	"Cyborg Tech": {

@@ -130,44 +130,46 @@
 			"__name__": "_cindy"
 		},
 		"manual": {
-			"board": [
-				{
-					"name": "constraints",
-					"is_cost": true,
-					"tags": [
-						"action_ability"
-					]
-				},
-				{
-					"name": "mod_tokens",
-					"token_name": "_cindy",
-					"modification": -1,
-					"subject": "self",
-					"is_cost": true
-				},
-				{
-					"name": "discard",
-					"is_cost": true,
-					"subject": "attachments",
-					"attachments_host": "self",
-					"subject_count": "all",
-					"filter_state_attachment": [
-						{
-							"filter_properties": {
-								"faction_code": "encounter",
-								"use_printed_property": true
+			"board": {
+				"Draw 2 Cards": [
+					{
+						"name": "constraints",
+						"is_cost": true,
+						"tags": [
+							"action_ability"
+						]
+					},
+					{
+						"name": "mod_tokens",
+						"token_name": "_cindy",
+						"modification": -1,
+						"subject": "self",
+						"is_cost": true
+					},
+					{
+						"name": "discard",
+						"is_cost": true,
+						"subject": "attachments",
+						"attachments_host": "self",
+						"subject_count": "all",
+						"filter_state_attachment": [
+							{
+								"filter_properties": {
+									"faction_code": "encounter",
+									"use_printed_property": true
+								}
 							}
-						}
-					],
-					"needs_selection": true,
-					"selection_count": 1,
-					"selection_type": "equal"
-				},
-				{
-					"name": "draw_cards",
-					"amount": 2
-				}
-			]
+						],
+						"needs_selection": true,
+						"selection_count": 1,
+						"selection_type": "equal"
+					},
+					{
+						"name": "draw_cards",
+						"amount": 2
+					}
+				]
+			}
 		}
 	},
 	"Smooth as Silk": {

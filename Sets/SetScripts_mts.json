@@ -3248,19 +3248,21 @@
 	},
 	"Lady Sif": {
 		"manual": {
-			"board": [
-				{
-					"name": "pay_cost",
-					"cost": {
-						"physical": 1
+			"board": {
+				"Ready Lady Sif": [
+					{
+						"name": "pay_cost",
+						"cost": {
+							"physical": 1
+						},
+						"is_cost": true
 					},
-					"is_cost": true
-				},
-				{
-					"name": "ready_card",
-					"subject": "self"
-				}
-			]
+					{
+						"name": "ready_card",
+						"subject": "self"
+					}
+				]
+			}
 		}
 	},
 	"Landing Craft": {

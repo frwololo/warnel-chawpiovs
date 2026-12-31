@@ -1,0 +1,61 @@
+{
+	"_comments": "Amadeus Cho's Action (manual board as a dictionary): exhaust him, draw 1 card",
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "01001a"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				"01094"
+			],
+			"schemes": [
+				"01097b"
+			],
+			"deck_villain": [
+				"01104"
+			],
+			"identity1": [
+				"01001a"
+			],
+			"allies1": [
+				"59008"
+			],
+			"hand1": [],
+			"deck1": [
+				"01081",
+				"01082",
+				"01085"
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "activate",
+			"value": "59008"
+		},
+		{
+			"type": "choose",
+			"value": "Draw 1 Card"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "01001a"
+				}
+			}
+		],
+		"board": {
+			"hand1": [
+				"01085"
+			]
+		}
+	}
+}

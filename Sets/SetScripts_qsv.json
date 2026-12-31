@@ -1042,27 +1042,29 @@
 	},
 	"Warlock": {
 		"manual": {
-			"board": [
-				{
-					"name": "constraints",
-					"is_cost": true,
-					"tags": [
-						"action_ability"
-					]
-				},
-				{
-					"name": "pay_cost",
-					"cost": {
-						"mental": 1
+			"board": {
+				"Heal 2 Damage": [
+					{
+						"name": "constraints",
+						"is_cost": true,
+						"tags": [
+							"action_ability"
+						]
 					},
-					"is_cost": true
-				},
-				{
-					"name": "heal",
-					"amount": 2,
-					"subject": "self"
-				}
-			]
+					{
+						"name": "pay_cost",
+						"cost": {
+							"mental": 1
+						},
+						"is_cost": true
+					},
+					{
+						"name": "heal",
+						"amount": 2,
+						"subject": "self"
+					}
+				]
+			}
 		}
 	}
 }

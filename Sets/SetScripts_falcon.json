@@ -64,90 +64,94 @@
 			"__name__": "_birds"
 		},
 		"manual": {
-			"board": [
-				{
-					"name": "constraints",
-					"is_cost": true,
-					"tags": [
-						"action_ability"
-					]
-				},
-				{
-					"name": "mod_tokens",
-					"token_name": "_birds",
-					"modification": -1,
-					"subject": "self",
-					"is_cost": true
-				},
-				{
-					"name": "discard",
-					"subject": "tutor_and_choose",
-					"src_container": "hand",
-					"is_cost": true
-				},
-				{
-					"name": "move_card_to_container",
-					"subject": "tutor_and_choose",
-					"src_container": [
-						"deck",
-						"discard"
-					],
-					"dest_container": "hand",
-					"filter_state_tutor": [
-						"trait_bird"
-					]
-				},
-				{
-					"name": "shuffle_container",
-					"dest_container": "deck"
-				}
-			]
+			"board": {
+				"Search for a Bird": [
+					{
+						"name": "constraints",
+						"is_cost": true,
+						"tags": [
+							"action_ability"
+						]
+					},
+					{
+						"name": "mod_tokens",
+						"token_name": "_birds",
+						"modification": -1,
+						"subject": "self",
+						"is_cost": true
+					},
+					{
+						"name": "discard",
+						"subject": "tutor_and_choose",
+						"src_container": "hand",
+						"is_cost": true
+					},
+					{
+						"name": "move_card_to_container",
+						"subject": "tutor_and_choose",
+						"src_container": [
+							"deck",
+							"discard"
+						],
+						"dest_container": "hand",
+						"filter_state_tutor": [
+							"trait_bird"
+						]
+					},
+					{
+						"name": "shuffle_container",
+						"dest_container": "deck"
+					}
+				]
+			}
 		}
 	},
 	"Redwing": {
 		"manual": {
-			"board": [
-				{
-					"name": "constraints",
-					"is_cost": true,
-					"tags": [
-						"hero_action"
-					]
-				},
-				{
-					"name": "exhaust_card",
-					"subject": "self",
-					"is_cost": true
-				},
-				{
-					"name": "return_card_to_owner_hand",
-					"subject": "self",
-					"is_cost": true
-				},
-				{
-					"name": "discard",
-					"subject": "index",
-					"subject_index": "top",
-					"subject_count": 1,
-					"src_container": "deck_villain"
-				},
-				{
-					"name": "save_variable",
-					"var_name": "my_icons",
-					"var_type": "int",
-					"value": {
-						"func_name": "count_boost_icons",
-						"func_params": {
-							"subject": "previous",
-							"count_star_icons": true
+			"board": {
+				"Return Redwing to Hand": [
+					{
+						"name": "constraints",
+						"is_cost": true,
+						"tags": [
+							"hero_action"
+						]
+					},
+					{
+						"name": "exhaust_card",
+						"subject": "self",
+						"is_cost": true
+					},
+					{
+						"name": "return_card_to_owner_hand",
+						"subject": "self",
+						"is_cost": true
+					},
+					{
+						"name": "discard",
+						"subject": "index",
+						"subject_index": "top",
+						"subject_count": 1,
+						"src_container": "deck_villain"
+					},
+					{
+						"name": "save_variable",
+						"var_name": "my_icons",
+						"var_type": "int",
+						"value": {
+							"func_name": "count_boost_icons",
+							"func_params": {
+								"subject": "previous",
+								"count_star_icons": true
+							}
 						}
+					},
+					{
+						"name": "sequence",
+						"sequence_ability": "do_choose"
 					}
-				},
-				{
-					"name": "sequence",
-					"sequence_ability": "do_choose"
-				}
-			]
+				]
+			}
 		},
 		"do_choose": {
 			"board": {
@@ -1151,81 +1155,85 @@
 	},
 	"Aero": {
 		"manual": {
-			"board": [
-				{
-					"name": "constraints",
-					"is_cost": true,
-					"tags": [
-						"hero_action"
-					]
-				},
-				{
-					"name": "exhaust_card",
-					"subject": "self",
-					"is_cost": true
-				},
-				{
-					"name": "temporary_effect",
-					"end_condition": "phase_ended",
-					"subject": "a_player",
-					"needs_subject": true,
-					"effect": {
-						"alterants": {
-							"all": [
-								{
-									"filter_task": "get_property",
-									"filter_property_name": "attack",
-									"alteration": 1,
-									"filter_state_trigger": [
-										"group_characters{__subject_hero_id__}",
-										"trait_aerial"
-									]
-								}
-							]
+			"board": {
+				"+1 ATK to Aerial Characters": [
+					{
+						"name": "constraints",
+						"is_cost": true,
+						"tags": [
+							"hero_action"
+						]
+					},
+					{
+						"name": "exhaust_card",
+						"subject": "self",
+						"is_cost": true
+					},
+					{
+						"name": "temporary_effect",
+						"end_condition": "phase_ended",
+						"subject": "a_player",
+						"needs_subject": true,
+						"effect": {
+							"alterants": {
+								"all": [
+									{
+										"filter_task": "get_property",
+										"filter_property_name": "attack",
+										"alteration": 1,
+										"filter_state_trigger": [
+											"group_characters{__subject_hero_id__}",
+											"trait_aerial"
+										]
+									}
+								]
+							}
 						}
 					}
-				}
-			]
+				]
+			}
 		},
 		"_comments": "adapted from Cloud 9"
 	},
 	"Cloud 9 - Abby Boylen": {
 		"manual": {
-			"board": [
-				{
-					"name": "constraints",
-					"is_cost": true,
-					"tags": [
-						"hero_action"
-					]
-				},
-				{
-					"name": "exhaust_card",
-					"is_cost": true,
-					"subject": "self"
-				},
-				{
-					"name": "temporary_effect",
-					"end_condition": "phase_ended",
-					"subject": "a_player",
-					"needs_subject": true,
-					"effect": {
-						"alterants": {
-							"all": [
-								{
-									"filter_task": "get_property",
-									"filter_property_name": "thwart",
-									"filter_state_trigger": [
-										"group_characters{__subject_hero_id__}",
-										"trait_aerial"
-									],
-									"alteration": 1
-								}
-							]
+			"board": {
+				"+1 THW to Aerial Characters": [
+					{
+						"name": "constraints",
+						"is_cost": true,
+						"tags": [
+							"hero_action"
+						]
+					},
+					{
+						"name": "exhaust_card",
+						"is_cost": true,
+						"subject": "self"
+					},
+					{
+						"name": "temporary_effect",
+						"end_condition": "phase_ended",
+						"subject": "a_player",
+						"needs_subject": true,
+						"effect": {
+							"alterants": {
+								"all": [
+									{
+										"filter_task": "get_property",
+										"filter_property_name": "thwart",
+										"filter_state_trigger": [
+											"group_characters{__subject_hero_id__}",
+											"trait_aerial"
+										],
+										"alteration": 1
+									}
+								]
+							}
 						}
 					}
-				}
-			]
+				]
+			}
 		}
 	},
 	"Hugin & Munin": {

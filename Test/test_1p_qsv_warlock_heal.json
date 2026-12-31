@@ -1,0 +1,77 @@
+{
+	"_comments": "Warlock's Action (manual board as a dictionary): spend a mental resource (Enhanced Spider-Sense), heal 2 damage from Warlock",
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "01001a"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				"01094"
+			],
+			"schemes": [
+				"01097b"
+			],
+			"deck_villain": [
+				"01104"
+			],
+			"identity1": [
+				"01001a"
+			],
+			"allies1": [
+				{
+					"card": "14013",
+					"tokens": {
+						"damage": 2
+					}
+				}
+			],
+			"hand1": [
+				"01004"
+			],
+			"deck1": [
+				"01081",
+				"01082",
+				"01085"
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "activate",
+			"value": "14013"
+		},
+		{
+			"type": "choose",
+			"value": "Heal 2 Damage"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "01001a"
+				}
+			}
+		],
+		"board": {
+			"allies1": [
+				{
+					"card": "14013",
+					"tokens": {
+						"damage": 0
+					}
+				}
+			],
+			"hand1": [],
+			"discard1": [
+				"01004"
+			]
+		}
+	}
+}

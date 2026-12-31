@@ -1577,35 +1577,37 @@
 			]
 		},
 		"manual": {
-			"board": [
-				{
-					"name": "constraints",
-					"is_cost": true,
-					"tags": [
-						"action_ability"
-					]
-				},
-				{
-					"name": "mod_tokens",
-					"is_cost": true,
-					"modification": -1,
-					"token_name": "__twice",
-					"subject": "self",
-					"_comments": "limit twice per round"
-				},
-				{
-					"name": "mod_tokens",
-					"is_cost": true,
-					"modification": -1,
-					"token_name": "ring",
-					"subject": "self"
-				},
-				{
-					"name": "deal_damage",
-					"amount": 1,
-					"subject": "an_enemy"
-				}
-			]
+			"board": {
+				"Deal 1 Damage": [
+					{
+						"name": "constraints",
+						"is_cost": true,
+						"tags": [
+							"action_ability"
+						]
+					},
+					{
+						"name": "mod_tokens",
+						"is_cost": true,
+						"modification": -1,
+						"token_name": "__twice",
+						"subject": "self",
+						"_comments": "limit twice per round"
+					},
+					{
+						"name": "mod_tokens",
+						"is_cost": true,
+						"modification": -1,
+						"token_name": "ring",
+						"subject": "self"
+					},
+					{
+						"name": "deal_damage",
+						"amount": 1,
+						"subject": "an_enemy"
+					}
+				]
+			}
 		}
 	},
 	"Shuriken": {

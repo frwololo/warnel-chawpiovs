@@ -148,6 +148,11 @@ static func get_progression(code) -> Dictionary:
 static func has_unique_villains(code) -> bool:
 	return bool(get_map(code).get("unique_villains", false))
 
+#the map's "exclude_hero_villains" (Shadowland), with "unique_villains": no
+#villain named as a player's hero (Daredevil, Elektra)
+static func excludes_hero_villains(code) -> bool:
+	return bool(get_map(code).get("exclude_hero_villains", false))
+
 #the scenario of a map node: {"scheme_id", "setup", "victory", "defeat", ...}
 static func get_node_scenario(code, node_id) -> Dictionary:
 	var scenarios = get_campaign(code).get("scenarios", {})

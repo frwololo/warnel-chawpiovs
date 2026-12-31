@@ -1,0 +1,125 @@
+{
+	"_comments": "Campaign (Shadowland): Heart of Shadow setup, the Creeping Corruption Overpowering in Shadows in the Night only, Superhuman Law Division recorded after Shadows in the Night: She-Hulk puts it into play from her deck, so her Creeping Corruption (Dark Invitation's setup) gets 2 corruption counters. She is dealt one Dark Protege minion facedown, the 3 others are in the encounter deck",
+	"init_campaign": {
+		"campaign_id": "shadowland",
+		"current_node": "heart_of_shadow",
+		"players": [
+			{
+				"hero_id": "She-Hulk",
+				"values": {
+					"overpowering_1": 1,
+					"overpowering_2": 0,
+					"recorded_card_1": [
+						"01026"
+					]
+				}
+			}
+		]
+	},
+	"init": {
+		"phase": "GAME_NOT_STARTED",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "She-Hulk"
+				}
+			}
+		]
+	},
+	"actions": [
+		{
+			"type": "other",
+			"value": "wait_a_lot"
+		},
+		{
+			"type": "select",
+			"value": "Superhuman Law Division",
+			"_comments": "the recorded support, put into play"
+		},
+		{
+			"type": "other",
+			"value": "wait_a_bit"
+		},
+		{
+			"type": "select",
+			"value": "cancel",
+			"_comments": "No mulligan"
+		},
+		{
+			"type": "other",
+			"value": "wait_a_bit"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"board": {}
+	},
+	"additional_checks": [
+		{
+			"func_name": "count_tokens==2",
+			"func_params": {
+				"subject": "boardseek",
+				"filter_state_seek": [
+					{
+						"filter_properties": {
+							"Name": "Creeping Corruption"
+						}
+					}
+				],
+				"token_name": "corruption"
+			}
+		},
+		{
+			"func_name": "count_cards==1",
+			"func_params": {
+				"subject": "tutor",
+				"subject_count": "all",
+				"src_container": "encounters_facedown1"
+			}
+		},
+		{
+			"func_name": "count_cards==3",
+			"func_params": {
+				"subject": "tutor",
+				"subject_count": "all",
+				"src_container": "deck_villain",
+				"filter_state_tutor": [
+					{
+						"filter_properties": {
+							"Name": "Archpriestess"
+						}
+					},
+					{
+						"filter_properties": {
+							"Name": "Gorgon"
+						}
+					},
+					{
+						"filter_properties": {
+							"Name": "Lady Bullseye"
+						}
+					},
+					{
+						"filter_properties": {
+							"Name": "White Tiger"
+						}
+					}
+				]
+			}
+		},
+		{
+			"func_name": "count_cards==1",
+			"func_params": {
+				"subject": "boardseek",
+				"subject_count": "all",
+				"filter_state_seek": [
+					{
+						"filter_properties": {
+							"Name": "Superhuman Law Division"
+						}
+					}
+				]
+			}
+		}
+	]
+}

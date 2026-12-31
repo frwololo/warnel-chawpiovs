@@ -43,6 +43,12 @@ static func link_villain(state, node_id: String, villain_keys: Array) -> String:
 		return linked
 	var left = []
 	var used = state.get_used_villains(node_id)
+	#"exclude_hero_villains" (Shadowland): no villain named as a player's
+	#hero (a Daredevil player: no Daredevil villain)
+	if CampaignData.excludes_hero_villains(state.campaign_id):
+		for player in state.players:
+			var hero = cfc.card_definitions.get(cfc.get_corrected_card_id(str(player.get("hero_id", ""))), {})
+			used.append(str(hero.get("Name", hero.get("name", ""))))
 	for key in villain_keys:
 		if !(str(key) in used):
 			left.append(str(key))
@@ -1214,7 +1220,8 @@ static func is_optional(step: Dictionary) -> bool:
 #  "pool": where the cards come from: "cards" (the step's "cards", default),
 #      "aspect_cards" (every aspect card, one per title: Aspect Advantage),
 #      "player_deck" (the cards of the player's deck: Planning Ahead),
-#      "log_cards" (a group card list of the log, "log_pool_key")
+#      "log_cards" (a card list of the log, "log_pool_key": the group's, or
+#      the player's own)
 #  "random": N: each player is dealt N cards of the pool at random (drawn
 #      when the step is queued: deal_step_offers) and picks among them
 #  "searchable": true: a search field, the cards matching it shown (a pool
@@ -1267,9 +1274,10 @@ static func get_step_pool(state, step: Dictionary, player_index: int) -> Array:
 				names[name] = true
 				result.append(card_id)
 		"log_cards":
-			#a card list of the group's log (Mutant Genesis: the captive
-			#allies rescued)
-			var cards = state.get_value(str(step.get("log_pool_key", "")))
+			#a card list of the log (Mutant Genesis: the captive allies
+			#rescued), the player's own for a player list (Shadowland: the
+			#supports and upgrades they controlled)
+			var cards = state.get_value(str(step.get("log_pool_key", "")), player_index)
 			if typeof(cards) == TYPE_ARRAY:
 				for card in cards:
 					var card_id = cfc.get_corrected_card_id(str(card))

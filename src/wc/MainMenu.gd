@@ -63,7 +63,7 @@ const MENU_SETTINGS = {
 		"text_rect": Rect2(30, 28, 180, 88),
 		"font": "res://fonts/yew/YEWBB___.ttf", "font_size": 26, "font_size_min": 14,
 		"color": Color(0, 0, 0),
-		"duration": 3.0, "fade": 0.25, "every_min": 3, "every_max": 5,
+		"duration": 3.0, "fade": 0.25, "every_min": 2, "every_max": 4,
 		"texts": [
 			"With great power...",
 			"I must protect the city",

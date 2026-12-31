@@ -1,0 +1,96 @@
+{
+	"_comments": "Campaign (Shadowland): winning Shadows in the Night with She-Hulk, her Creeping Corruption on its Overpowering side, Superhuman Law Division (cost 1) and Focused Rage (cost 3) in play: Overpowering recorded, only Superhuman Law Division offered for the support/upgrade record, Shadow Labyrinth next",
+	"init_campaign": {
+		"campaign_id": "shadowland",
+		"current_node": "shadows_in_the_night"
+	},
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "She-Hulk"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "Gorgon - A",
+					"tokens": {
+						"damage": 14
+					}
+				}
+			],
+			"deck_villain": [
+				"Hydra Regular",
+				"Hydra Mercenary",
+				"Advance"
+			],
+			"schemes": [
+				{
+					"card": "Shadows in the Night - 1B",
+					"tokens": {
+						"threat": 2
+					}
+				}
+			],
+			"deck1": [
+				"Energy"
+			],
+			"identity1": [
+				"She-Hulk"
+			],
+			"upgrade_support1": [
+				"Creeping Corruption #65072b",
+				"Superhuman Law Division",
+				"Focused Rage"
+			],
+			"enemies1": [],
+			"allies1": [],
+			"hand1": []
+		}
+	},
+	"actions": [
+		{
+			"type": "activate",
+			"value": "She-Hulk"
+		},
+		{
+			"type": "choose",
+			"value": "Attack"
+		},
+		{
+			"type": "target",
+			"value": "Gorgon"
+		},
+		{
+			"type": "others",
+			"value": "wait_a_bit"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"board": {}
+	},
+	"end_campaign": {
+		"current_node": "shadow_labyrinth",
+		"players": [
+			{
+				"hero_id": "She-Hulk",
+				"values": {
+					"overpowering_1": 1,
+					"record_candidates": [
+						"Superhuman Law Division"
+					]
+				}
+			}
+		],
+		"pending_steps": [
+			{
+				"step": "record_card_1",
+				"node": "shadows_in_the_night"
+			}
+		]
+	}
+}

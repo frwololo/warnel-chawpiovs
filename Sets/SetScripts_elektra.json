@@ -385,25 +385,6 @@
 		"_comments": "<=1: this copy is already in the victory display (Victory 0). into_top: shuffled into the top 10 cards of the encounter deck"
 	},
 	"Elektra": {
-		"response": {
-			"event_name": "identity_changed_form",
-			"event_filters": {
-				"after": "hero"
-			},
-			"trigger": "self",
-			"board": [
-				{
-					"name": "shuffle_card_into_container",
-					"subject": "index",
-					"subject_index": "top",
-					"subject_count": 1,
-					"src_container": "deck_ninja_my_hero",
-					"dest_container": "deck_villain",
-					"_comments": "shuffle the top card of the Ninja deck into the encounter deck"
-				}
-			],
-			"_comments": "Ninja Training (printed on Elektra Natchios): resolves on this side, which is the one in play after the change"
-		},
 		"interrupt": {
 			"event_name": "boost_card_revealed",
 			"filter_is_hosted_by": "self",
@@ -476,7 +457,22 @@
 					"dest_container": "deck_ninja_my_hero"
 				}
 			]
-		}
+		},
+		"interrupt_change_form": {
+			"trigger": "self",
+			"is_optional_board": true,
+			"board": [
+				{
+					"name": "shuffle_card_into_container",
+					"subject": "index",
+					"subject_index": "top",
+					"subject_count": 1,
+					"src_container": "deck_ninja_my_hero",
+					"dest_container": "deck_villain",
+					"_comments": "shuffle the top card of the Ninja deck into the encounter deck"
+				}
+			],	
+		},			
 	},
 	"Elektra's Sai": {
 		"self_moved_to_board": {

@@ -1,0 +1,721 @@
+{
+	"code": "shadowland",
+	"name": "Shadowland",
+	"box": "shadowland",
+	"prohibited_cards": [],
+	"prohibited_modular_sets": [
+		"black_flower"
+	],
+	"_comments": "Black Flower is used by the Campaign Instructions: not a modular set. The Dark Protege villains removed from the campaign (scenario 1's, a player's hero's: Daredevil, Elektra) are the map's unique_villains + exclude_hero_villains",
+	"_macros": {
+		"black_flower_setup": [
+			{
+				"name": "campaign_load_cards",
+				"cards": [
+					"65073",
+					"65074",
+					"65075",
+					"65076",
+					"65076",
+					"65077",
+					"65077",
+					"65078",
+					"65078"
+				],
+				"dest_container": "deck_villain",
+				"summary": "The other Black Flower cards are shuffled into the encounter deck"
+			},
+			{
+				"name": "shuffle_container",
+				"dest_container": "deck_villain"
+			},
+			{
+				"name": "campaign_set_aside",
+				"cards": [
+					"65072a",
+					"65072a",
+					"65072a",
+					"65072a"
+				],
+				"_comments": "the 4 Creeping Corruption: one per player into play, the others stay set aside"
+			},
+			{
+				"name": "for_each_player",
+				"as_player": true,
+				"tasks": [
+					{
+						"name": "move_card_to_board",
+						"subject": "tutor",
+						"subject_count": 1,
+						"src_container": "set_aside",
+						"filter_state_tutor": [
+							{
+								"filter_properties": {
+									"code": "65072a"
+								}
+							}
+						],
+						"grid_name": "upgrade_support{hero_id}",
+						"summary": "{hero} puts a Creeping Corruption into play (Setup side faceup)"
+					}
+				]
+			}
+		],
+		"shadowland_expert_setup": [
+			{
+				"name": "for_each_player",
+				"as_player": true,
+				"condition": {
+					"campaign_value": "heal_owed",
+					"comparison": "ge",
+					"value": 1
+				},
+				"tasks": [
+					{
+						"name": "deal_encounter",
+						"subject": "my_hero",
+						"amount": 1,
+						"summary": "Expert campaign: {hero} healed to full before this scenario and is dealt 1 facedown encounter card"
+					}
+				]
+			}
+		]
+	},
+	"log": {
+		"overpowering_1": {
+			"scope": "player",
+			"type": "counter",
+			"label": "Creeping Corruption Overpowering (Shadows in the Night)",
+			"default": 0
+		},
+		"overpowering_2": {
+			"scope": "player",
+			"type": "counter",
+			"label": "Creeping Corruption Overpowering (Shadow Labyrinth)",
+			"default": 0
+		},
+		"recorded_card_1": {
+			"scope": "player",
+			"type": "cards",
+			"label": "Support / Upgrade #1"
+		},
+		"recorded_card_2": {
+			"scope": "player",
+			"type": "cards",
+			"label": "Support / Upgrade #2"
+		},
+		"record_candidates": {
+			"scope": "player",
+			"type": "cards",
+			"label": "Supports and upgrades (cost 2 or less) controlled at the end of the scenario",
+			"hidden": true
+		}
+	},
+	"map": {
+		"layout": "linear",
+		"start": "shadows_in_the_night",
+		"unique_villains": true,
+		"exclude_hero_villains": true,
+		"nodes": {
+			"shadows_in_the_night": {
+				"next": "shadow_labyrinth"
+			},
+			"shadow_labyrinth": {
+				"next": "heart_of_shadow"
+			},
+			"heart_of_shadow": {
+				"final": true
+			}
+		}
+	},
+	"expert": {
+		"heal": {
+			"owed": 1,
+			"button_text": "1 FACEDOWN ENCOUNTER CARD AT SETUP",
+			"text": "Heal to full: at the next scenario's setup, you are dealt 1 facedown encounter card"
+		},
+		"lose_on_final_defeat": false
+	},
+	"scenarios": {
+		"shadows_in_the_night": {
+			"name": "Shadows in the Night",
+			"scheme_id": "65001",
+			"setup": [
+				{
+					"black_flower_setup": {}
+				},
+				{
+					"name": "add_threat",
+					"subject": "boardseek",
+					"subject_count": "all",
+					"filter_state_seek": [
+						{
+							"filter_properties": {
+								"type_code": "main_scheme"
+							}
+						}
+					],
+					"amount": 1,
+					"summary": "1 additional threat on the main scheme"
+				}
+			],
+			"expert_setup": [
+				{
+					"shadowland_expert_setup": {}
+				}
+			],
+			"victory": [
+				{
+					"name": "campaign_log",
+					"op": "set",
+					"key": "overpowering_1",
+					"collect": {
+						"from": "cards",
+						"containers": [
+							"board"
+						],
+						"filter_properties": {
+							"code": "65072b"
+						},
+						"count": true,
+						"per_player": true
+					},
+					"_comments": "each player: their Creeping Corruption has the Overpowering trait (its flipped side)"
+				},
+				{
+					"name": "campaign_log",
+					"op": "set",
+					"key": "record_candidates",
+					"collect": {
+						"from": "cards",
+						"containers": [
+							"board"
+						],
+						"player_cards": true,
+						"per_player": true,
+						"filter_properties": {
+							"type_code": "support"
+						},
+						"filter_properties2": {
+							"cost": 2,
+							"comparison": "le",
+							"use_printed_property": true
+						}
+					},
+					"_comments": "the supports each player controls with a printed cost of 2 or less (a cost of '-' is null: not chosen)"
+				},
+				{
+					"name": "campaign_log",
+					"op": "add",
+					"key": "record_candidates",
+					"collect": {
+						"from": "cards",
+						"containers": [
+							"board"
+						],
+						"player_cards": true,
+						"per_player": true,
+						"filter_properties": {
+							"type_code": "upgrade"
+						},
+						"filter_properties2": {
+							"cost": 2,
+							"comparison": "le",
+							"use_printed_property": true
+						}
+					}
+				},
+				{
+					"name": "step",
+					"step": "record_card_1"
+				}
+			]
+		},
+		"shadow_labyrinth": {
+			"name": "Shadow Labyrinth",
+			"scheme_id": "65038",
+			"setup": [
+				{
+					"black_flower_setup": {}
+				},
+				{
+					"name": "for_each_player",
+					"as_player": true,
+					"condition": {
+						"campaign_value": "overpowering_1",
+						"comparison": "ge",
+						"value": 1
+					},
+					"tasks": [
+						{
+							"name": "mod_tokens",
+							"token_name": "corruption",
+							"modification": 1,
+							"subject": "boardseek",
+							"subject_count": "all",
+							"filter_state_seek": [
+								{
+									"filter_properties": {
+										"Name": "Creeping Corruption"
+									},
+									"filter_group": "group_upgrade_support_my_hero"
+								}
+							],
+							"summary": "{hero}'s Creeping Corruption was Overpowering in Shadows in the Night: 1 corruption counter on it"
+						}
+					]
+				},
+				{
+					"name": "for_each_player",
+					"as_player": true,
+					"tasks": [
+						{
+							"name": "conditional_script",
+							"_comments": "always runs (condition 1): its nested tasks are their own script, so declining (a cost not paid) only skips this card and its counter, not the player's other setup tasks",
+							"summary": "{hero} may put their recorded support or upgrade from their deck into play, for 1 corruption counter on their Creeping Corruption",
+							"options": [
+								{
+									"condition": 1,
+									"nested_tasks": [
+										{
+											"name": "move_card_to_board",
+											"subject": "tutor",
+											"subject_count": "all",
+											"needs_selection": true,
+											"selection_count": 1,
+											"selection_type": "equal",
+											"src_container": "deck{hero_id}",
+											"grid_name": "upgrade_support{hero_id}",
+											"selection_optional": true,
+											"selection_show_cards_with_zero_value": true,
+											"_comments": "the window always shows (otherwise a single card is chosen automatically): the player may decline",
+											"is_cost": true,
+											"filter_state_tutor": [
+												{
+													"filter_properties": {
+														"code": {
+															"campaign_card": "recorded_card_1"
+														}
+													}
+												}
+											]
+										},
+										{
+											"name": "mod_tokens",
+											"token_name": "corruption",
+											"modification": 1,
+											"subject": "boardseek",
+											"subject_count": "all",
+											"filter_state_seek": [
+												{
+													"filter_properties": {
+														"Name": "Creeping Corruption"
+													},
+													"filter_group": "group_upgrade_support_my_hero"
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"name": "shuffle_container",
+							"dest_container": "deck{hero_id}"
+						}
+					],
+					"condition": {
+						"campaign_value": "recorded_card_1",
+						"comparison": "ge",
+						"value": 1
+					}
+				},
+				{
+					"name": "add_threat",
+					"subject": "boardseek",
+					"subject_count": "all",
+					"filter_state_seek": [
+						{
+							"filter_properties": {
+								"type_code": "main_scheme"
+							}
+						}
+					],
+					"amount": 3,
+					"summary": "3 additional threat on the main scheme"
+				}
+			],
+			"expert_setup": [
+				{
+					"shadowland_expert_setup": {}
+				}
+			],
+			"victory": [
+				{
+					"name": "campaign_log",
+					"op": "set",
+					"key": "overpowering_2",
+					"collect": {
+						"from": "cards",
+						"containers": [
+							"board"
+						],
+						"filter_properties": {
+							"code": "65072b"
+						},
+						"count": true,
+						"per_player": true
+					},
+					"_comments": "each player: their Creeping Corruption has the Overpowering trait (its flipped side)"
+				},
+				{
+					"name": "campaign_log",
+					"op": "set",
+					"key": "record_candidates",
+					"collect": {
+						"from": "cards",
+						"containers": [
+							"board"
+						],
+						"player_cards": true,
+						"per_player": true,
+						"filter_properties": {
+							"type_code": "support"
+						},
+						"filter_properties2": {
+							"cost": 2,
+							"comparison": "le",
+							"use_printed_property": true
+						}
+					},
+					"_comments": "the supports each player controls with a printed cost of 2 or less (a cost of '-' is null: not chosen)"
+				},
+				{
+					"name": "campaign_log",
+					"op": "add",
+					"key": "record_candidates",
+					"collect": {
+						"from": "cards",
+						"containers": [
+							"board"
+						],
+						"player_cards": true,
+						"per_player": true,
+						"filter_properties": {
+							"type_code": "upgrade"
+						},
+						"filter_properties2": {
+							"cost": 2,
+							"comparison": "le",
+							"use_printed_property": true
+						}
+					}
+				},
+				{
+					"name": "step",
+					"step": "record_card_2"
+				}
+			]
+		},
+		"heart_of_shadow": {
+			"name": "Heart of Shadow",
+			"scheme_id": "65060",
+			"setup": [
+				{
+					"name": "for_each_player",
+					"as_player": true,
+					"condition": {
+						"campaign_value": "overpowering_1",
+						"comparison": "ge",
+						"value": 1
+					},
+					"tasks": [
+						{
+							"name": "mod_tokens",
+							"token_name": "corruption",
+							"modification": 1,
+							"subject": "boardseek",
+							"subject_count": "all",
+							"filter_state_seek": [
+								{
+									"filter_properties": {
+										"Name": "Creeping Corruption"
+									},
+									"filter_group": "group_upgrade_support_my_hero"
+								}
+							],
+							"summary": "{hero}'s Creeping Corruption was Overpowering in Shadows in the Night: 1 corruption counter on it"
+						}
+					]
+				},
+				{
+					"name": "for_each_player",
+					"as_player": true,
+					"condition": {
+						"campaign_value": "overpowering_2",
+						"comparison": "ge",
+						"value": 1
+					},
+					"tasks": [
+						{
+							"name": "mod_tokens",
+							"token_name": "corruption",
+							"modification": 1,
+							"subject": "boardseek",
+							"subject_count": "all",
+							"filter_state_seek": [
+								{
+									"filter_properties": {
+										"Name": "Creeping Corruption"
+									},
+									"filter_group": "group_upgrade_support_my_hero"
+								}
+							],
+							"summary": "{hero}'s Creeping Corruption was Overpowering in Shadow Labyrinth: 1 corruption counter on it"
+						}
+					]
+				},
+				{
+					"name": "for_each_player",
+					"as_player": true,
+					"tasks": [
+						{
+							"name": "conditional_script",
+							"_comments": "always runs (condition 1): its nested tasks are their own script, so declining (a cost not paid) only skips this card and its counter, not the player's other setup tasks",
+							"summary": "{hero} may put their support or upgrade #1 from their deck into play, for 1 corruption counter on their Creeping Corruption",
+							"options": [
+								{
+									"condition": 1,
+									"nested_tasks": [
+										{
+											"name": "move_card_to_board",
+											"subject": "tutor",
+											"subject_count": "all",
+											"needs_selection": true,
+											"selection_count": 1,
+											"selection_type": "equal",
+											"src_container": "deck{hero_id}",
+											"grid_name": "upgrade_support{hero_id}",
+											"selection_optional": true,
+											"selection_show_cards_with_zero_value": true,
+											"_comments": "the window always shows (otherwise a single card is chosen automatically): the player may decline",
+											"is_cost": true,
+											"filter_state_tutor": [
+												{
+													"filter_properties": {
+														"code": {
+															"campaign_card": "recorded_card_1"
+														}
+													}
+												}
+											]
+										},
+										{
+											"name": "mod_tokens",
+											"token_name": "corruption",
+											"modification": 1,
+											"subject": "boardseek",
+											"subject_count": "all",
+											"filter_state_seek": [
+												{
+													"filter_properties": {
+														"Name": "Creeping Corruption"
+													},
+													"filter_group": "group_upgrade_support_my_hero"
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"name": "shuffle_container",
+							"dest_container": "deck{hero_id}"
+						}
+					],
+					"condition": {
+						"campaign_value": "recorded_card_1",
+						"comparison": "ge",
+						"value": 1
+					}
+				},
+				{
+					"name": "for_each_player",
+					"as_player": true,
+					"tasks": [
+						{
+							"name": "conditional_script",
+							"_comments": "always runs (condition 1): its nested tasks are their own script, so declining (a cost not paid) only skips this card and its counter, not the player's other setup tasks",
+							"summary": "{hero} may put their support or upgrade #2 from their deck into play, for 1 corruption counter on their Creeping Corruption",
+							"options": [
+								{
+									"condition": 1,
+									"nested_tasks": [
+										{
+											"name": "move_card_to_board",
+											"subject": "tutor",
+											"subject_count": "all",
+											"needs_selection": true,
+											"selection_count": 1,
+											"selection_type": "equal",
+											"src_container": "deck{hero_id}",
+											"grid_name": "upgrade_support{hero_id}",
+											"selection_optional": true,
+											"selection_show_cards_with_zero_value": true,
+											"_comments": "the window always shows (otherwise a single card is chosen automatically): the player may decline",
+											"is_cost": true,
+											"filter_state_tutor": [
+												{
+													"filter_properties": {
+														"code": {
+															"campaign_card": "recorded_card_2"
+														}
+													}
+												}
+											]
+										},
+										{
+											"name": "mod_tokens",
+											"token_name": "corruption",
+											"modification": 1,
+											"subject": "boardseek",
+											"subject_count": "all",
+											"filter_state_seek": [
+												{
+													"filter_properties": {
+														"Name": "Creeping Corruption"
+													},
+													"filter_group": "group_upgrade_support_my_hero"
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"name": "shuffle_container",
+							"dest_container": "deck{hero_id}"
+						}
+					],
+					"condition": {
+						"campaign_value": "recorded_card_2",
+						"comparison": "ge",
+						"value": 1
+					}
+				},
+				{
+					"name": "campaign_set_aside",
+					"cards": [
+						"65020",
+						"65021",
+						"65022",
+						"65023"
+					]
+				},
+				{
+					"name": "for_each_player",
+					"tasks": [
+						{
+							"name": "deal_encounter",
+							"subject": "tutor",
+							"subject_count": 1,
+							"sort_by": "random",
+							"src_container": "set_aside",
+							"filter_state_tutor": [
+								{
+									"filter_properties": {
+										"code": "65020"
+									}
+								},
+								{
+									"filter_properties": {
+										"code": "65021"
+									}
+								},
+								{
+									"filter_properties": {
+										"code": "65022"
+									}
+								},
+								{
+									"filter_properties": {
+										"code": "65023"
+									}
+								}
+							],
+							"summary": "{hero} is dealt a Dark Protege minion at random, as a facedown encounter card",
+							"target_hero_id": "{hero_id}"
+						}
+					],
+					"_comments": "not as_player: the common setup runs before the players' own, and its next task shuffles the minions left into the encounter deck"
+				},
+				{
+					"name": "move_card_to_container",
+					"subject": "tutor",
+					"subject_count": "all",
+					"src_container": "set_aside",
+					"filter_state_tutor": [
+						{
+							"filter_properties": {
+								"code": "65020"
+							}
+						},
+						{
+							"filter_properties": {
+								"code": "65021"
+							}
+						},
+						{
+							"filter_properties": {
+								"code": "65022"
+							}
+						},
+						{
+							"filter_properties": {
+								"code": "65023"
+							}
+						}
+					],
+					"dest_container": "deck_villain",
+					"summary": "The other Dark Protege minions are shuffled into the encounter deck"
+				},
+				{
+					"name": "shuffle_container",
+					"dest_container": "deck_villain"
+				}
+			],
+			"expert_setup": [
+				{
+					"shadowland_expert_setup": {}
+				}
+			],
+			"victory": []
+		}
+	},
+	"steps": {
+		"record_card_1": {
+			"type": "choose_card",
+			"pool": "log_cards",
+			"log_pool_key": "record_candidates",
+			"keep": 1,
+			"optional": true,
+			"unique": false,
+			"add_to_deck": false,
+			"log_key": "recorded_card_1",
+			"text": "Each player may record one support or upgrade they controlled at the end of the scenario, with a cost of 2 or less (not '-'). At the next scenarios' setup, they may put it into play from their deck for 1 corruption counter on their Creeping Corruption."
+		},
+		"record_card_2": {
+			"type": "choose_card",
+			"pool": "log_cards",
+			"log_pool_key": "record_candidates",
+			"keep": 1,
+			"optional": true,
+			"unique": false,
+			"add_to_deck": false,
+			"log_key": "recorded_card_2",
+			"text": "Each player may record one support or upgrade they controlled at the end of the scenario, with a cost of 2 or less (not '-'). At the next scenarios' setup, they may put it into play from their deck for 1 corruption counter on their Creeping Corruption."
+		}
+	}
+}

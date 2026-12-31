@@ -1971,6 +1971,7 @@
 						"name": "ready_card",
 						"subject": "boardseek",
 						"subject_count": 1,
+						"is_cost": true,
 						"filter_state_seek": [
 							{
 								"filter_properties": {

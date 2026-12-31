@@ -1,0 +1,109 @@
+{
+	"_comments": [
+		"Bug: Gene Therapy, revealed with Hydra Mercenary (ATK 1) and Rhino (ATK 2) in play, attached to nothing and gained surge (its sort_by function had no sort_name: no enemy found)",
+		"Scott Summers ends his turn: Rhino schemes (Advance as boost card), Hydra Mercenary schemes, then Gene Therapy (dealt facedown) and an Advance (the encounter card) are revealed:",
+		"Gene Therapy is attached to Hydra Mercenary (lowest printed ATK), no surge; Advance: Rhino schemes (another Advance as boost card). 2 Advances left in the encounter deck (0 with the bug: the surge revealed another Advance)"
+	],
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"owner": 1,
+					"hero": "Cyclops #33001a"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				"Rhino - 1 #01094"
+			],
+			"deck_villain": [
+				"Advance #01186",
+				"Advance #01186",
+				"Advance #01186",
+				"Advance #01186",
+				"Advance #01186"
+			],
+			"schemes": [
+				{
+					"card": "The Break-In! - 1B #01097b",
+					"tokens": {
+						"threat": 1
+					}
+				}
+			],
+			"enemies1": [
+				"Hydra Mercenary #08028"
+			],
+			"encounters_facedown1": [
+				"Gene Therapy #33030"
+			],
+			"identity1": [
+				{
+					"card": "Scott Summers #33001b",
+					"owner_hero_id": 1,
+					"tokens": {
+						"__can_change_form": 1
+					}
+				}
+			],
+			"deck1": [
+				{
+					"card": "Energy",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Energy",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Energy",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Energy",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Energy",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Energy",
+					"owner_hero_id": 1
+				}
+			],
+			"hand1": []
+		}
+	},
+	"actions": [
+		{
+			"type": "next_phase",
+			"value": "1",
+			"_comments": "end the player phase, draw up to 6"
+		},
+		{
+			"type": "other",
+			"value": "wait_for_player_turn"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"board": {
+			"deck_villain": [
+				"Advance #01186",
+				"Advance #01186"
+			],
+			"enemies1": [
+				"Hydra Mercenary #08028"
+			],
+			"others": [
+				{
+					"card": "Gene Therapy #33030",
+					"host": "Hydra Mercenary #08028"
+				}
+			]
+		}
+	}
+}

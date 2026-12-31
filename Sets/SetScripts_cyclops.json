@@ -571,7 +571,7 @@
 					"subject_count": 1,
 					"is_cost": true,
 					"sort_by": "function",
-					"func_name": "get_subject_int_printed_property",
+					"sort_name": "get_subject_int_printed_property",
 					"func_params": {
 						"property": "attack"
 					},

@@ -490,10 +490,10 @@
 				}
 			]
 		},
-		"phase_ended": {
-			"display_section": "forced response",
+		"step_ended": {
+			"display_section": "forced response",		
 			"event_filters": {
-				"phase": "player_phase"
+				"step_name": "PLAYER_TURN"
 			},
 			"hand": [
 				{
@@ -502,8 +502,7 @@
 					"subject": "my_identity"
 				}
 			],
-			"_comments": "from the hand state; the player phase ends once for all players"
-		}
+		}		
 	},
 	"Dogpool - Wilson": {
 		"card_defeated": {

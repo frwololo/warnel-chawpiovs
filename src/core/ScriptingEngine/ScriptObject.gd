@@ -1096,6 +1096,9 @@ func sort_subjects(subject_list: Array) -> Array:
 	elif not get_property(SP.KEY_SORT_NAME):
 		print_debug("Warning: sort_by " + sort_by + ' requested '\
 				+ 'but key ' + SP.KEY_SORT_NAME + ' is missing!')
+		#unsorted, but all the subjects (they were all dropped: Gene Therapy
+		#found no enemy to attach to)
+		sorted_subjects = subject_list.duplicate()
 	else:
 		# I don't know if it's going to be a token name
 		# or a property name, so I name the variable accordingly.

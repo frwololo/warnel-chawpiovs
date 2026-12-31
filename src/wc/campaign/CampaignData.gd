@@ -255,3 +255,22 @@ static func get_prohibited_cards(code) -> Array:
 static func get_prohibited_modular_sets(code) -> Array:
 	var result = get_campaign(code).get("prohibited_modular_sets", [])
 	return result if typeof(result) == TYPE_ARRAY else []
+
+#"modular_log": {modular set code: group flag of the log} (MojoMania: the
+#modular sets used are checked off, "check_off_modulars")
+static func get_modular_log(code) -> Dictionary:
+	var result = get_campaign(code).get("modular_log", {})
+	return result if typeof(result) == TYPE_DICTIONARY else {}
+
+#the modular sets a scenario of the campaign can't use: the prohibited ones,
+#and those checked off in the log (TeamSelection: unless there aren't enough
+#others)
+static func get_excluded_modular_sets(state) -> Array:
+	if !state:
+		return []
+	var result = get_prohibited_modular_sets(state.campaign_id).duplicate()
+	var modular_log = get_modular_log(state.campaign_id)
+	for modular_id in modular_log:
+		if state.get_int_value(str(modular_log[modular_id])) and !(modular_id in result):
+			result.append(modular_id)
+	return result

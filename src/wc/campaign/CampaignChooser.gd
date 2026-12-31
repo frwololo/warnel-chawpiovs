@@ -23,6 +23,10 @@ const GameSummaryScreen = preload("res://src/wc/board/GameSummaryScreen.gd")
 const TITLE_FONT_SIZE := 64
 const SUBTITLE_FONT_SIZE := 32
 const CAMPAIGN_BUTTON_HEIGHT := 70
+const CAMPAIGN_BUTTON_SEPARATION := 10
+#too many campaigns for the list's height: the buttons (height, font,
+#separation) shrink to fit, down to this ratio (then the list scrolls)
+const CAMPAIGN_LIST_MIN_RATIO := 0.5
 
 #the campaign buttons, one pressed at a time (set in the scene)
 export var campaign_group: ButtonGroup = null
@@ -44,6 +48,7 @@ func _ready():
 	get_node("%Title").add_color_override("font_color", GameSummaryScreen.VICTORY_COLOR)
 	get_node("%Subtitle").add_font_override("font", GameSummaryScreen.title_font(SUBTITLE_FONT_SIZE))
 	_build_campaign_list()
+	get_node("%Campaigns").get_parent().get_parent().connect("resized", self, "_fit_campaign_list")
 	cfc.buttons_grab_focus_on_mouse_entered(self)
 	if _is_client():
 		get_node("%Subtitle").text = "LBL_HOST_CHOOSING_CAMPAIGN"
@@ -109,6 +114,34 @@ func _build_campaign_list():
 		button.connect("focus_exited", self, "_show_villains", [""])
 		container.add_child(button)
 		_buttons[code] = button
+	call_deferred("_fit_campaign_list")
+
+#the buttons shrink (height, font size, separation) when they don't fit in
+#the list's height, rather than showing a scroll bar
+func _fit_campaign_list():
+	var container = get_node("%Campaigns")
+	var scroll = container.get_parent().get_parent()
+	var count = _buttons.size()
+	if !count or !is_instance_valid(scroll):
+		return
+	var margins = container.get_parent()
+	var available = scroll.rect_size.y - margins.get_constant("margin_top") - margins.get_constant("margin_bottom")
+	var needed = count * CAMPAIGN_BUTTON_HEIGHT + (count - 1) * CAMPAIGN_BUTTON_SEPARATION
+	var ratio = 1.0
+	if available > 0 and needed > available:
+		ratio = max(CAMPAIGN_LIST_MIN_RATIO, available / float(needed))
+	container.add_constant_override("separation", int(floor(CAMPAIGN_BUTTON_SEPARATION * ratio)))
+	var font = null
+	if ratio < 1.0:
+		var base_font = container.get_font("font", "Button")
+		if base_font is DynamicFont:
+			font = base_font.duplicate()
+			font.size = max(8, int(floor(base_font.size * ratio)))
+	for code in _buttons:
+		var button = _buttons[code]
+		button.rect_min_size = Vector2(0, floor(CAMPAIGN_BUTTON_HEIGHT * ratio))
+		#null: back to the theme's font
+		button.add_font_override("font", font)
 
 #the mouse leaves a campaign: it doesn't keep the focus (it would look
 #chosen too): the focus goes back to the campaign chosen, else nowhere

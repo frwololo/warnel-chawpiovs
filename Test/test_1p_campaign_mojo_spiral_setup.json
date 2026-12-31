@@ -1,0 +1,121 @@
+{
+	"_comments": "Campaign (MojoMania): Spiral setup, Longshot in play at the end of MaGog, Superhuman Law Division recorded: the first player reveals Longshot (in play under her control), then puts Superhuman Law Division into play from her deck, 1 threat (its cost) added to the main scheme",
+	"init_campaign": {
+		"campaign_id": "mojo",
+		"current_node": "spiral",
+		"group": {
+			"longshot_in_play": true,
+			"used_crime": true
+		},
+		"players": [
+			{
+				"hero_id": "She-Hulk",
+				"values": {
+					"recorded_card_1": [
+						"01026"
+					]
+				}
+			}
+		]
+	},
+	"init": {
+		"phase": "GAME_NOT_STARTED",
+		"scenario": {
+			"code": "39015",
+			"modular_encounters": [
+				"fantasy",
+				"horror",
+				"sitcom"
+			]
+		},
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "She-Hulk"
+				}
+			}
+		]
+	},
+	"actions": [
+		{
+			"type": "other",
+			"value": "wait_a_lot"
+		},
+		{
+			"type": "select",
+			"value": "Longshot #39071",
+			"_comments": "the first player reveals Longshot"
+		},
+		{
+			"type": "other",
+			"value": "wait_a_bit"
+		},
+		{
+			"type": "select",
+			"value": "Superhuman Law Division",
+			"_comments": "the recorded support, put into play"
+		},
+		{
+			"type": "other",
+			"value": "wait_a_bit"
+		},
+		{
+			"type": "select",
+			"value": "cancel",
+			"_comments": "No mulligan"
+		},
+		{
+			"type": "other",
+			"value": "wait_a_bit"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"board": {}
+	},
+	"additional_checks": [
+		{
+			"func_name": "count_cards==1",
+			"func_params": {
+				"subject": "boardseek",
+				"subject_count": "all",
+				"filter_state_seek": [
+					{
+						"filter_properties": {
+							"code": "39071"
+						}
+					}
+				]
+			}
+		},
+		{
+			"func_name": "count_cards==1",
+			"func_params": {
+				"subject": "boardseek",
+				"subject_count": "all",
+				"filter_state_seek": [
+					{
+						"filter_properties": {
+							"Name": "Superhuman Law Division"
+						}
+					}
+				]
+			}
+		},
+		{
+			"func_name": "count_tokens==2",
+			"func_params": {
+				"subject": "boardseek",
+				"filter_state_seek": [
+					{
+						"filter_properties": {
+							"type_code": "main_scheme"
+						}
+					}
+				],
+				"token_name": "threat"
+			},
+			"_comments": "1 (Across the Mojoverse 1B, 1 player) + 1 (Superhuman Law Division's cost)"
+		}
+	]
+}

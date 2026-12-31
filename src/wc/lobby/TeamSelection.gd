@@ -615,7 +615,7 @@ func display_modular_selection():
 			child.init_status(true)
 		else:
 			child.init_status(false)
-		if is_modular_valid(modular_id, modular_rules):
+		if is_modular_valid(modular_id, modular_rules) and !_campaign_hides_modular(modular_id):
 			child.visible = true
 		else:
 			child.visible = false
@@ -775,10 +775,61 @@ func _select_default_modular(scenario_id):
 	var default_modulars = ScenarioDeckData.get_recommended_modular_encounters(scenario_id, get_current_context())
 	if !default_modulars:
 		return
+	default_modulars = _campaign_default_modulars(scenario_id, default_modulars)
 	reset_selected_modulars()
 	for modular in default_modulars:
 		modular_select(modular)
 	_update_modular_button()	
+
+#campaign mode: the modular sets the campaign excludes (prohibited, checked
+#off in its log: MojoMania)
+func _campaign_excluded_modulars() -> Array:
+	if !is_campaign_mode():
+		return []
+	return CampaignData.get_excluded_modular_sets(gameData.campaign)
+
+#the scenario's own modular sets left to a campaign scenario aren't enough
+#(MojoMania: "if there are not enough sets remaining, you may choose
+#checked-off sets once all others are chosen"): the excluded ones can be
+#chosen too
+func _campaign_modulars_short(scenario_id) -> bool:
+	var excluded = _campaign_excluded_modulars()
+	if !excluded:
+		return false
+	var needed = ScenarioDeckData.get_recommended_modular_encounters(scenario_id, get_current_context()).size()
+	var left = 0
+	for modular_id in ScenarioDeckData.get_array_data(scenario_id, "modular_default"):
+		if !(modular_id in excluded):
+			left += 1
+	return left < needed
+
+#a modular set the campaign excludes isn't shown in the modular selection
+func _campaign_hides_modular(modular_id) -> bool:
+	var excluded = _campaign_excluded_modulars()
+	return modular_id in excluded and !_campaign_modulars_short(_scenario)
+
+#the recommended modular sets without those the campaign excludes: replaced
+#by the scenario's other ones (at random), then, if still short, by
+#excluded ones
+func _campaign_default_modulars(scenario_id, recommended: Array) -> Array:
+	var excluded = _campaign_excluded_modulars()
+	if !excluded:
+		return recommended
+	var result = []
+	for modular_id in recommended:
+		if !(modular_id in excluded):
+			result.append(modular_id)
+	var pool = ScenarioDeckData.get_array_data(scenario_id, "modular_default").duplicate()
+	randomize()
+	pool.shuffle()
+	for allow_excluded in [false, true]:
+		for modular_id in pool:
+			if result.size() >= recommended.size():
+				return result
+			if modular_id in result or (modular_id in excluded) != allow_excluded:
+				continue
+			result.append(modular_id)
+	return result
 
 func reset_selected_modulars():
 	selected_modulars = []

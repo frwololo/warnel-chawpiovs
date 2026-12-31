@@ -1,0 +1,116 @@
+{
+	"_comments": "Campaign (MojoMania): winning MaGog (The Challengers reach 10 ratings counters when MaGog is reset) with the Crime modular set, Longshot in play, The Champion on its Booing Crowd side (A): Longshot recorded as in play, Crime checked off, Superhuman Law Division (cost 1) and Focused Rage (cost 3: Booing Crowd) offered for the record, Spiral next",
+	"init_campaign": {
+		"campaign_id": "mojo",
+		"current_node": "magog"
+	},
+	"init": {
+		"phase": "PLAYER_TURN",
+		"scenario_state": {
+			"modular_encounters": [
+				"crime"
+			]
+		},
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "She-Hulk"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "MaGog - A",
+					"tokens": {
+						"damage": 9
+					}
+				}
+			],
+			"deck_villain": [
+				"Hydra Regular",
+				"Hydra Mercenary",
+				"Advance"
+			],
+			"schemes": [
+				{
+					"card": "Melee in the Mojo-seum - 1B",
+					"tokens": {
+						"threat": 2
+					}
+				}
+			],
+			"villain_misc": [
+				"The Champion #39003a",
+				{
+					"card": "The Challengers #39004b",
+					"tokens": {
+						"ratings": 7
+					}
+				}
+			],
+			"deck1": [
+				"Energy"
+			],
+			"identity1": [
+				"She-Hulk"
+			],
+			"upgrade_support1": [
+				"Superhuman Law Division",
+				"Focused Rage #01027"
+			],
+			"enemies1": [],
+			"allies1": [
+				"Longshot #39071"
+			],
+			"hand1": []
+		}
+	},
+	"actions": [
+		{
+			"type": "activate",
+			"value": "She-Hulk"
+		},
+		{
+			"type": "choose",
+			"value": "Attack"
+		},
+		{
+			"type": "target",
+			"value": "MaGog"
+		},
+		{
+			"type": "others",
+			"value": "wait_a_bit"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"board": {}
+	},
+	"end_campaign": {
+		"current_node": "spiral",
+		"group": {
+			"longshot_in_play": true,
+			"used_crime": true,
+			"used_fantasy": false
+		},
+		"players": [
+			{
+				"hero_id": "She-Hulk",
+				"values": {
+					"record_candidates": [
+						"Superhuman Law Division",
+						"Focused Rage #01027"
+					]
+				}
+			}
+		],
+		"pending_steps": [
+			{
+				"step": "record_card_1",
+				"node": "magog"
+			}
+		]
+	}
+}

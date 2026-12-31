@@ -2057,6 +2057,20 @@ func load_test(test_file)-> bool:
 	if initial_state.has("scenario"):
 		load_scenario(initial_state)
 	else:
+		#"scenario_state" (a test with a board): the scenario of the game, as
+		#a saved game has it: {"code" (default: the campaign's), 
+		#"modular_encounters", "expert_mode"} (MojoMania: the modular sets a
+		#campaign scenario won checks off)
+		if initial_state.has("scenario_state"):
+			initial_state = initial_state.duplicate()
+			var scenario_state = initial_state["scenario_state"]
+			var code = str(scenario_state.get("code", CampaignTestsScript.scheme_code(init_campaign) if init_campaign else ""))
+			initial_state["scenario"] = {
+				"scheme_id": ScenarioDeckData._get_corrected_scheme_card_id(code),
+				"modular_encounters": scenario_state.get("modular_encounters", []),
+				"expert_mode": scenario_state.get("expert_mode", false),
+			}
+			initial_state.erase("scenario_state")
 		gameData.load_gamedata(initial_state)
 		
 		

@@ -15,6 +15,8 @@
 #       (choose_card, upgrade_card)
 #   {"name": "if", "condition", "then": [...], "else": [...]}
 #   {"name": "lose_campaign"}
+#   {"name": "check_off_modulars"}: the flag of each modular set the game
+#       used, in the campaign's "modular_log" (MojoMania), is set
 #   {"name": "progress_node", "node" (default: the scenario played),
 #       "amount": 1}: Fear No Evil, a scenario lost in an expert campaign
 #   {"name": "fail_node", "from": "completed"}: a node of that status at
@@ -789,6 +791,13 @@ static func run_tasks(state, tasks: Array, node_id := ""):
 					run_tasks(state, nested, node_id)
 			"lose_campaign":
 				state.lose_campaign()
+			#the modular sets of this game checked off ("modular_log")
+			"check_off_modulars":
+				var modular_log = CampaignData.get_modular_log(state.campaign_id)
+				var used = gameData.scenario.modular_sets if gameData.scenario else []
+				for modular_id in used:
+					if modular_log.has(modular_id):
+						state.apply({"op": "set", "key": str(modular_log[modular_id]), "value": true, "player": -1})
 			"progress_node":
 				state.progress_node(str(task.get("node", node_id)), int(task.get("amount", 1)))
 			"fail_node":

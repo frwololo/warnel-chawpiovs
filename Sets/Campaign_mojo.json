@@ -1,0 +1,706 @@
+{
+	"code": "mojo",
+	"name": "MojoMania",
+	"box": "mojo",
+	"prohibited_cards": [],
+	"prohibited_modular_sets": [],
+	"_comments": "The modular sets used are checked off (modular_log, check_off_modulars): the next scenarios can't choose them, unless there aren't enough left (TeamSelection)",
+	"modular_log": {
+		"crime": "used_crime",
+		"fantasy": "used_fantasy",
+		"horror": "used_horror",
+		"sci-fi": "used_sci_fi",
+		"sitcom": "used_sitcom",
+		"western": "used_western"
+	},
+	"_macros": {
+		"longshot_setup": [
+			{
+				"name": "if",
+				"condition": {
+					"campaign_value": "longshot_in_play",
+					"comparison": "ge",
+					"value": 1
+				},
+				"then": [
+					{
+						"name": "campaign_set_aside",
+						"cards": [
+							"39071"
+						]
+					},
+					{
+						"name": "conditional_script",
+						"_comments": "the first player may reveal Longshot (he enters play under their control)",
+						"summary": "Longshot was in play at the end of the last scenario: the first player may reveal him, otherwise he is shuffled into the encounter deck",
+						"options": [
+							{
+								"condition": 1,
+								"nested_tasks": [
+									{
+										"name": "reveal_encounter",
+										"subject": "tutor",
+										"subject_count": "all",
+										"src_container": "set_aside",
+										"filter_state_tutor": [
+											{
+												"filter_properties": {
+													"code": "39071"
+												}
+											}
+										],
+										"needs_selection": true,
+										"selection_count": 1,
+										"selection_type": "equal",
+										"selection_optional": true,
+										"selection_show_cards_with_zero_value": true,
+										"display_title": "Campaign: reveal Longshot?"
+									}
+								]
+							}
+						]
+					},
+					{
+						"name": "for_each_player",
+						"as_player": true,
+						"_comments": "the players' own setup runs after the common one: Longshot still set aside (not revealed) is shuffled into the encounter deck (found by the first player's tasks only)",
+						"tasks": [
+							{
+								"name": "move_card_to_container",
+								"subject": "tutor",
+								"subject_count": "all",
+								"src_container": "set_aside",
+								"filter_state_tutor": [
+									{
+										"filter_properties": {
+											"code": "39071"
+										}
+									}
+								],
+								"dest_container": "deck_villain"
+							},
+							{
+								"name": "shuffle_container",
+								"dest_container": "deck_villain"
+							}
+						]
+					}
+				],
+				"else": [
+					{
+						"name": "campaign_load_cards",
+						"cards": [
+							"39071"
+						],
+						"dest_container": "deck_villain",
+						"summary": "The Longshot ally is shuffled into the encounter deck"
+					},
+					{
+						"name": "shuffle_container",
+						"dest_container": "deck_villain"
+					}
+				]
+			}
+		],
+		"mojo_expert_setup": [
+			{
+				"name": "for_each_player",
+				"as_player": true,
+				"condition": {
+					"campaign_value": "heal_owed",
+					"comparison": "ge",
+					"value": 1
+				},
+				"tasks": [
+					{
+						"name": "deal_encounter",
+						"subject": "my_hero",
+						"amount": 1,
+						"summary": "Expert campaign: {hero} healed to full before this scenario and is dealt 1 facedown encounter card"
+					}
+				]
+			}
+		],
+		"longshot_victory": [
+			{
+				"name": "if",
+				"condition": {
+					"card_in_play": "39071"
+				},
+				"then": [
+					{
+						"name": "campaign_log",
+						"op": "set",
+						"key": "longshot_in_play",
+						"value": true
+					}
+				],
+				"else": [
+					{
+						"name": "campaign_log",
+						"op": "set",
+						"key": "longshot_in_play",
+						"value": false
+					}
+				]
+			},
+			{
+				"name": "check_off_modulars",
+				"_comments": "the modular sets of this scenario are checked off"
+			}
+		]
+	},
+	"log": {
+		"longshot_in_play": {
+			"scope": "group",
+			"type": "flag",
+			"label": "Longshot in play?",
+			"default": false
+		},
+		"used_crime": {
+			"scope": "group",
+			"type": "flag",
+			"label": "Crime checked off",
+			"default": false
+		},
+		"used_fantasy": {
+			"scope": "group",
+			"type": "flag",
+			"label": "Fantasy checked off",
+			"default": false
+		},
+		"used_horror": {
+			"scope": "group",
+			"type": "flag",
+			"label": "Horror checked off",
+			"default": false
+		},
+		"used_sci_fi": {
+			"scope": "group",
+			"type": "flag",
+			"label": "Sci-Fi checked off",
+			"default": false
+		},
+		"used_sitcom": {
+			"scope": "group",
+			"type": "flag",
+			"label": "Sitcom checked off",
+			"default": false
+		},
+		"used_western": {
+			"scope": "group",
+			"type": "flag",
+			"label": "Western checked off",
+			"default": false
+		},
+		"recorded_card_1": {
+			"scope": "player",
+			"type": "cards",
+			"label": "Support / Upgrade (MaGog)"
+		},
+		"recorded_card_2": {
+			"scope": "player",
+			"type": "cards",
+			"label": "Support / Upgrade (Spiral)"
+		},
+		"record_candidates": {
+			"scope": "player",
+			"type": "cards",
+			"label": "Supports and upgrades that could be recorded",
+			"hidden": true
+		}
+	},
+	"map": {
+		"layout": "linear",
+		"start": "magog",
+		"nodes": {
+			"magog": {
+				"next": "spiral"
+			},
+			"spiral": {
+				"next": "mojo"
+			},
+			"mojo": {
+				"final": true
+			}
+		}
+	},
+	"expert": {
+		"heal": {
+			"owed": 1,
+			"button_text": "1 FACEDOWN ENCOUNTER CARD AT SETUP",
+			"text": "Heal to full: at the next scenario's setup, you are dealt 1 facedown encounter card"
+		},
+		"lose_on_final_defeat": false
+	},
+	"scenarios": {
+		"magog": {
+			"name": "MaGog",
+			"scheme_id": "39002",
+			"setup": [
+				{
+					"longshot_setup": {}
+				}
+			],
+			"expert_setup": [
+				{
+					"mojo_expert_setup": {}
+				}
+			],
+			"victory": [
+				{
+					"longshot_victory": {}
+				},
+				{
+					"name": "if",
+					"_comments": "cost 3 or less if The Champion is on its Booing Crowd side (A), else 2 or less",
+					"condition": {
+						"card_in_play": "39003a"
+					},
+					"then": [
+						{
+							"name": "campaign_log",
+							"op": "set",
+							"key": "record_candidates",
+							"collect": {
+								"from": "cards",
+								"containers": [
+									"board"
+								],
+								"player_cards": true,
+								"per_player": true,
+								"filter_properties": {
+									"type_code": "support"
+								},
+								"filter_properties2": {
+									"cost": 3,
+									"comparison": "le",
+									"use_printed_property": true
+								}
+							}
+						},
+						{
+							"name": "campaign_log",
+							"op": "add",
+							"key": "record_candidates",
+							"collect": {
+								"from": "cards",
+								"containers": [
+									"board"
+								],
+								"player_cards": true,
+								"per_player": true,
+								"filter_properties": {
+									"type_code": "upgrade"
+								},
+								"filter_properties2": {
+									"cost": 3,
+									"comparison": "le",
+									"use_printed_property": true
+								}
+							}
+						}
+					],
+					"else": [
+						{
+							"name": "campaign_log",
+							"op": "set",
+							"key": "record_candidates",
+							"collect": {
+								"from": "cards",
+								"containers": [
+									"board"
+								],
+								"player_cards": true,
+								"per_player": true,
+								"filter_properties": {
+									"type_code": "support"
+								},
+								"filter_properties2": {
+									"cost": 2,
+									"comparison": "le",
+									"use_printed_property": true
+								}
+							}
+						},
+						{
+							"name": "campaign_log",
+							"op": "add",
+							"key": "record_candidates",
+							"collect": {
+								"from": "cards",
+								"containers": [
+									"board"
+								],
+								"player_cards": true,
+								"per_player": true,
+								"filter_properties": {
+									"type_code": "upgrade"
+								},
+								"filter_properties2": {
+									"cost": 2,
+									"comparison": "le",
+									"use_printed_property": true
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "step",
+					"step": "record_card_1"
+				}
+			]
+		},
+		"spiral": {
+			"name": "Spiral",
+			"scheme_id": "39015",
+			"setup": [
+				{
+					"longshot_setup": {}
+				},
+				{
+					"name": "for_each_player",
+					"as_player": true,
+					"condition": {
+						"campaign_value": "recorded_card_1",
+						"comparison": "ge",
+						"value": 1
+					},
+					"tasks": [
+						{
+							"name": "conditional_script",
+							"_comments": "always runs (condition 1): its nested tasks are their own script, so declining (a cost not paid) only skips this card and its threat",
+							"summary": "{hero} may put a copy of their recorded support or upgrade from any player's deck into play, adding its cost in threat to the main scheme",
+							"options": [
+								{
+									"condition": 1,
+									"nested_tasks": [
+										{
+											"name": "move_card_to_board",
+											"subject": "tutor",
+											"subject_count": "all",
+											"needs_selection": true,
+											"selection_count": 1,
+											"selection_type": "equal",
+											"selection_optional": true,
+											"selection_show_cards_with_zero_value": true,
+											"_comments": "the window always shows (otherwise a single card is chosen automatically): the player may decline",
+											"src_container": "any_deck",
+											"grid_name": "upgrade_support{hero_id}",
+											"is_cost": true,
+											"filter_state_tutor": [
+												{
+													"filter_properties": {
+														"code": {
+															"campaign_card": "recorded_card_1"
+														}
+													}
+												}
+											],
+											"display_title": "Campaign: put your recorded card into play (its cost in threat)?"
+										},
+										{
+											"name": "add_threat",
+											"subject": "main_scheme",
+											"amount": {
+												"func_name": "get_subject_int_property",
+												"func_params": {
+													"subject": "previous",
+													"property": "cost"
+												}
+											}
+										}
+									]
+								}
+							]
+						},
+						{
+							"name": "shuffle_container",
+							"dest_container": "deck{hero_id}"
+						}
+					]
+				}
+			],
+			"expert_setup": [
+				{
+					"mojo_expert_setup": {}
+				}
+			],
+			"victory": [
+				{
+					"longshot_victory": {}
+				},
+				{
+					"name": "if",
+					"_comments": "cost 3 or less if there is less than 10 threat per player on the main scheme, else 2 or less",
+					"condition": {
+						"collect": {
+							"from": "tokens",
+							"subject": "main_scheme",
+							"token_name": "threat"
+						},
+						"comparison": "lt",
+						"value": 10,
+						"value_per_player": true
+					},
+					"then": [
+						{
+							"name": "campaign_log",
+							"op": "set",
+							"key": "record_candidates",
+							"collect": {
+								"from": "cards",
+								"containers": [
+									"board"
+								],
+								"player_cards": true,
+								"per_player": true,
+								"filter_properties": {
+									"type_code": "support"
+								},
+								"filter_properties2": {
+									"cost": 3,
+									"comparison": "le",
+									"use_printed_property": true
+								}
+							}
+						},
+						{
+							"name": "campaign_log",
+							"op": "add",
+							"key": "record_candidates",
+							"collect": {
+								"from": "cards",
+								"containers": [
+									"board"
+								],
+								"player_cards": true,
+								"per_player": true,
+								"filter_properties": {
+									"type_code": "upgrade"
+								},
+								"filter_properties2": {
+									"cost": 3,
+									"comparison": "le",
+									"use_printed_property": true
+								}
+							}
+						}
+					],
+					"else": [
+						{
+							"name": "campaign_log",
+							"op": "set",
+							"key": "record_candidates",
+							"collect": {
+								"from": "cards",
+								"containers": [
+									"board"
+								],
+								"player_cards": true,
+								"per_player": true,
+								"filter_properties": {
+									"type_code": "support"
+								},
+								"filter_properties2": {
+									"cost": 2,
+									"comparison": "le",
+									"use_printed_property": true
+								}
+							}
+						},
+						{
+							"name": "campaign_log",
+							"op": "add",
+							"key": "record_candidates",
+							"collect": {
+								"from": "cards",
+								"containers": [
+									"board"
+								],
+								"player_cards": true,
+								"per_player": true,
+								"filter_properties": {
+									"type_code": "upgrade"
+								},
+								"filter_properties2": {
+									"cost": 2,
+									"comparison": "le",
+									"use_printed_property": true
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "step",
+					"step": "record_card_2"
+				}
+			]
+		},
+		"mojo": {
+			"name": "Mojo",
+			"scheme_id": "39025",
+			"setup": [
+				{
+					"longshot_setup": {}
+				},
+				{
+					"name": "for_each_player",
+					"as_player": true,
+					"condition": {
+						"campaign_value": "recorded_card_1",
+						"comparison": "ge",
+						"value": 1
+					},
+					"tasks": [
+						{
+							"name": "conditional_script",
+							"_comments": "always runs (condition 1): its nested tasks are their own script, so declining (a cost not paid) only skips this card and its threat",
+							"summary": "{hero} may put a copy of their support or upgrade recorded after MaGog from any player's deck into play, adding its cost in threat to the main scheme",
+							"options": [
+								{
+									"condition": 1,
+									"nested_tasks": [
+										{
+											"name": "move_card_to_board",
+											"subject": "tutor",
+											"subject_count": "all",
+											"needs_selection": true,
+											"selection_count": 1,
+											"selection_type": "equal",
+											"selection_optional": true,
+											"selection_show_cards_with_zero_value": true,
+											"_comments": "the window always shows (otherwise a single card is chosen automatically): the player may decline",
+											"src_container": "any_deck",
+											"grid_name": "upgrade_support{hero_id}",
+											"is_cost": true,
+											"filter_state_tutor": [
+												{
+													"filter_properties": {
+														"code": {
+															"campaign_card": "recorded_card_1"
+														}
+													}
+												}
+											],
+											"display_title": "Campaign: put your recorded card into play (its cost in threat)?"
+										},
+										{
+											"name": "add_threat",
+											"subject": "main_scheme",
+											"amount": {
+												"func_name": "get_subject_int_property",
+												"func_params": {
+													"subject": "previous",
+													"property": "cost"
+												}
+											}
+										}
+									]
+								}
+							]
+						},
+						{
+							"name": "shuffle_container",
+							"dest_container": "deck{hero_id}"
+						}
+					]
+				},
+				{
+					"name": "for_each_player",
+					"as_player": true,
+					"condition": {
+						"campaign_value": "recorded_card_2",
+						"comparison": "ge",
+						"value": 1
+					},
+					"tasks": [
+						{
+							"name": "conditional_script",
+							"_comments": "always runs (condition 1): its nested tasks are their own script, so declining (a cost not paid) only skips this card and its threat",
+							"summary": "{hero} may put a copy of their support or upgrade recorded after Spiral from any player's deck into play, adding its cost in threat to the main scheme",
+							"options": [
+								{
+									"condition": 1,
+									"nested_tasks": [
+										{
+											"name": "move_card_to_board",
+											"subject": "tutor",
+											"subject_count": "all",
+											"needs_selection": true,
+											"selection_count": 1,
+											"selection_type": "equal",
+											"selection_optional": true,
+											"selection_show_cards_with_zero_value": true,
+											"_comments": "the window always shows (otherwise a single card is chosen automatically): the player may decline",
+											"src_container": "any_deck",
+											"grid_name": "upgrade_support{hero_id}",
+											"is_cost": true,
+											"filter_state_tutor": [
+												{
+													"filter_properties": {
+														"code": {
+															"campaign_card": "recorded_card_2"
+														}
+													}
+												}
+											],
+											"display_title": "Campaign: put your recorded card into play (its cost in threat)?"
+										},
+										{
+											"name": "add_threat",
+											"subject": "main_scheme",
+											"amount": {
+												"func_name": "get_subject_int_property",
+												"func_params": {
+													"subject": "previous",
+													"property": "cost"
+												}
+											}
+										}
+									]
+								}
+							]
+						},
+						{
+							"name": "shuffle_container",
+							"dest_container": "deck{hero_id}"
+						}
+					]
+				}
+			],
+			"expert_setup": [
+				{
+					"mojo_expert_setup": {}
+				}
+			],
+			"victory": []
+		}
+	},
+	"steps": {
+		"record_card_1": {
+			"type": "choose_card",
+			"pool": "log_cards",
+			"log_pool_key": "record_candidates",
+			"keep": 1,
+			"optional": true,
+			"unique": false,
+			"add_to_deck": false,
+			"log_key": "recorded_card_1",
+			"text": "Each player may record one support or upgrade they control (cost 2 or less, or 3 or less as the scenario says; not '-'). At the setup of the next scenarios, they may put a copy of it into play from any player's deck, adding its cost in threat to the main scheme."
+		},
+		"record_card_2": {
+			"type": "choose_card",
+			"pool": "log_cards",
+			"log_pool_key": "record_candidates",
+			"keep": 1,
+			"optional": true,
+			"unique": false,
+			"add_to_deck": false,
+			"log_key": "recorded_card_2",
+			"text": "Each player may record one support or upgrade they control (cost 2 or less, or 3 or less as the scenario says; not '-'). At the setup of the next scenarios, they may put a copy of it into play from any player's deck, adding its cost in threat to the main scheme."
+		}
+	}
+}

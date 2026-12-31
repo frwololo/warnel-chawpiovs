@@ -1,7 +1,7 @@
 {
 	"_comments": "Bug: Speed Demon attack should resolve first. Captain Marvel dies before doing her attack",
 	"init": {
-		"phase": "PLAYER TURN",
+		"phase": "PLAYER_TURN",
 		"heroes": [
 			{
 				"herodeckdata": {

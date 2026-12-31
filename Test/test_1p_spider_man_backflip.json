@@ -5,7 +5,7 @@
 		"heroes": [
 			{
 				"herodeckdata": {
-					"hero": "Spider-Man"
+					"hero": "Spider-Man #01001a"
 				}
 			}
 		],
@@ -20,7 +20,7 @@
 				"Mockingbird"
 			],
 			"identity1": [
-				"Spider-Man"
+				"Spider-Man #01001a"
 			],
 			"hand1": [
 				"Backflip",
@@ -43,23 +43,23 @@
 			"type": "pass",
 			"value": "1",
 			"_comments": "click on pass to skip Spider-Man draw interrupt"
-		},			
+		},
 		{
 			"type": "select",
 			"value": "cancel",
 			"_comments": "click cancel on defenders to take an undefended attack"
-		},		
+		},
 		{
 			"type": "play",
 			"value": "Backflip"
 		}
-	] ,
+	],
 	"end": {
 		"phase": "PLAYER_TURN",
 		"heroes": [
 			{
 				"herodeckdata": {
-					"hero": "Spider-Man"
+					"hero": "Spider-Man #01001a"
 				}
 			}
 		],
@@ -70,16 +70,15 @@
 			"schemes": [
 				"01097b"
 			],
-			"deck1": [
-			],
+			"deck1": [],
 			"identity1": [
-				"Spider-Man"
+				"Spider-Man #01001a"
 			],
 			"hand1": [
-				"01002",			
+				"01002",
 				"Mockingbird"
 			],
-			"discard1": [	
+			"discard1": [
 				"Backflip"
 			]
 		}

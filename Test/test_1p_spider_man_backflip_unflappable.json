@@ -1,0 +1,114 @@
+{
+	"_comments": [
+		"Bug: Unflappable didn't trigger after Backflip: Spider-Man doesn't defend Rhino's attack, then plays Backflip when he would take the damage (he becomes the defender, no damage): he defended and took no damage, Unflappable draws a card",
+		"Hand of 5: no draw at the end of the player phase. Spider-Man draws with his interrupt, then with Unflappable: 6 cards in hand (Backflip discarded), 2 left in the deck"
+	],
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Spider-Man #01001a"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				"01094"
+			],
+			"schemes": [
+				"01097b"
+			],
+			"deck1": [
+				"Mockingbird",
+				"Genius",
+				"Strength",
+				"Energy"
+			],
+			"identity1": [
+				"Spider-Man #01001a"
+			],
+			"upgrade_support1": [
+				"Unflappable"
+			],
+			"hand1": [
+				"Backflip",
+				"01002",
+				"Energy",
+				"Energy",
+				"Energy"
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "next_phase",
+			"value": "1",
+			"_comments": "ending the player turn: Rhino attacks"
+		},
+		{
+			"type": "select",
+			"value": "cancel",
+			"_comments": "skip the optional discard"
+		},
+		{
+			"type": "activate",
+			"value": "Spider-Man",
+			"_comments": "Spider-Man's interrupt (Spider-Sense): draw a card"
+		},
+		{
+			"type": "select",
+			"value": "cancel",
+			"_comments": "no defender: undefended attack"
+		},
+		{
+			"type": "play",
+			"value": "Backflip",
+			"_comments": "when he would take the damage: Spider-Man becomes the defender, the damage is prevented"
+		},
+		{
+			"type": "activate",
+			"value": "Unflappable",
+			"_comments": "he defended and took no damage: draw a card"
+		},
+		{
+			"type": "other",
+			"value": "wait_for_player_turn"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"board": {
+			"identity1": [
+				"Spider-Man #01001a"
+			],
+			"upgrade_support1": [
+				{
+					"card": "Unflappable",
+					"exhausted": true
+				}
+			],
+			"discard1": [
+				"Backflip"
+			]
+		}
+	},
+	"additional_checks": [
+		{
+			"func_name": "count_cards==6",
+			"func_params": {
+				"subject": "tutor",
+				"subject_count": "all",
+				"src_container": "hand1"
+			}
+		},
+		{
+			"func_name": "count_cards==2",
+			"func_params": {
+				"subject": "tutor",
+				"subject_count": "all",
+				"src_container": "deck1"
+			}
+		}
+	]
+}

@@ -1787,6 +1787,12 @@ func receive_damage(script: ScriptTask) -> int:
 		#enemy attacks do not use the context window (TODO can we migrate to it?), 
 		#so we have to call attack_finished here
 		if ("enemy_attack" in tags):
+			#the attack was undefended when its damage was dealt, then a
+			#character became its defender (Backflip, set_defender): its tags
+			#were copied into this damage script before that
+			if ("undefended" in tags) and is_instance_valid(attacker) and attacker.activity_script \
+					and !attacker.activity_script.has_tag("undefended"):
+				tags.erase("undefended")
 			#the attack's value before the defense (Redirection Mastery:
 			#"exactly defend", the attack equals the defender's DEF)
 			var total_attack = null
@@ -3564,6 +3570,15 @@ func set_defender(script: ScriptTask) -> int:
 	if attack_script.subjects:
 		if attack_script.subjects[0] != defender:
 			return CFConst.ReturnCode.FAILED
+		#an undefended attack against this character (its target, set by
+		#enemy_attack_damage): it becomes the defender, at the time the
+		#damage is dealt (Backflip). The attack is no longer undefended, so
+		#"after you defend" responses trigger (Unflappable: defense_happened,
+		#see receive_damage and attack_finished)
+		if attack_script.has_tag("undefended") and !costs_dry_run():
+			attack_script.script_definition["tags"].erase("undefended")
+			attack_script.script_definition["chosen_defender"] = defender
+			attack_script.script_definition["basic_defense"] = false
 		return CFConst.ReturnCode.CHANGED
 
 	if attack_script.script_definition.has("chosen_defender"):

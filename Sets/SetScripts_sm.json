@@ -8654,9 +8654,9 @@
 				}
 			]
 		},
-		"card_leaves_play": {
+		"card_left_play": {
 			"display_section": "response",
-			"filter_state_trigger": ["trait_web-warrior"],
+			"filter_state_trigger": ["ally", "trait_web-warrior"],
 			"is_optional_board": true,
 			"board": [
 				{

@@ -1750,6 +1750,14 @@ func common_post_move_scripts(new_host: String, old_host: String, _move_tags: Ar
 
 	var moved_to_board = (new_host.to_lower() == "board")
 	var moved_to_pile = !moved_to_board
+	#card_leaves_play: sent by die() for a card defeated. A card leaving play
+	#another way (discarded by the ally, restricted or player side scheme
+	#limit, or by an effect, returned to hand...) sends it here: Abduct
+	#Superhumans ("When an ally leaves play"), Cyclops, the Inhumans
+	if old_host.to_lower() == "board" and !moved_to_board and !_died_signal_sent \
+			and !("disable_move_signals" in _move_tags):
+		scripting_bus.emit_signal_on_stack("card_leaves_play", self,
+				{"source": old_host, "destination": new_host, "tags": _move_tags})
 	#remove controller lock if moved out of board
 	if moved_to_pile:
 		_controller_hero_is_locked = false

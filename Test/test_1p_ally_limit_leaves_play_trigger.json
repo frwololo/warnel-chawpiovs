@@ -1,0 +1,93 @@
+{
+	"_comments": "Ally limit triggers leave play event (Web of life and Destiny)",
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Spider-Man"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				"01094"
+			],
+			"schemes": [
+				"01097b"
+			],
+			"deck1": [
+				"Backflip",
+				"Genius"
+			],
+			"identity1": [
+				"Spider-Man"
+			],
+			"allies1": [
+				"Black Cat - Felicia Hardy",
+				"SP//dr #30021",
+				"Nick Fury"
+			],
+			"upgrade_support1": [
+				"Web of Life and Destiny"
+			],
+			"hand1": [
+				"Jessica Jones",
+				"Strength",
+				"Great Responsibility"
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "play",
+			"value": "Jessica Jones"
+		},
+		{
+			"type": "select",
+			"value": "SP//dr #30021"
+		},
+		{
+			"type": "choose",
+			"value": "Yes",
+			"_comment": "use Web of Life and Destiny"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Spider-Man"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				"01094"
+			],
+			"schemes": [
+				"01097b"
+			],
+			"deck1": [
+				"Backflip"
+			],
+			"identity1": [
+				"Spider-Man"
+			],
+			"allies1": [
+				"Black Cat - Felicia Hardy",
+				"Nick Fury",
+				"Jessica Jones"
+			],
+			"discard1": [
+				"Great Responsibility",
+				"Strength",
+				"SP//dr #30021"
+			],
+			"hand1": [
+				"Genius"
+			]
+		}
+	}
+}

@@ -1,0 +1,94 @@
+{
+	"_comments": "An ally discarded by the ally limit leaves play: Abduct Superhumans ('Forced Interrupt: When an ally leaves play, tuck it under here and place threat here equal to its cost. Then, place 1 acceleration token here.') takes it",
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "01001a"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				"01094"
+			],
+			"schemes": [
+				"01097b",
+				{
+					"card": "Abduct Superhumans #50081",
+					"tokens": {
+						"threat": 2
+					}
+				}
+			],
+			"deck1": [
+				"Backflip #01003"
+			],
+			"identity1": [
+				"Spider-Man #01001a"
+			],
+			"allies1": [
+				"Black Cat - Felicia Hardy #63016",
+				"SP//dr #30021",
+				"Nick Fury #50002"
+			],
+			"hand1": [
+				"Jessica Jones #01059",
+				"Strength #63026",
+				"Great Responsibility #01061"
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "play",
+			"value": "Jessica Jones #01059"
+		},
+		{
+			"type": "select",
+			"value": "SP//dr #30021"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "01001a"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				"01094"
+			],
+			"schemes": [
+				"01097b",
+				{
+					"card": "Abduct Superhumans #50081",
+					"tokens": {
+						"threat": 4,
+						"acceleration": 1
+					}
+				}
+			],
+			"deck1": [
+				"Backflip #01003"
+			],
+			"identity1": [
+				"Spider-Man #01001a"
+			],
+			"allies1": [
+				"Black Cat - Felicia Hardy #63016",
+				"Nick Fury #50002",
+				"Jessica Jones #01059"
+			],
+			"discard1": [
+				"Great Responsibility #01061",
+				"Strength #63026"
+			],
+			"hand1": []
+		}
+	}
+}

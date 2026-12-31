@@ -592,6 +592,17 @@ func parse_keywords(text:String) -> Dictionary:
 				#error
 				pass
 
+	#keywords not in the game's texts, for alterants (invincible, guard_all...):
+	#never read from the text, but set to their default value, as
+	#get_property() only checks the alterants of a property the card has
+	#(Master Manipulator: Kingpin's "invincible")
+	for keyword in CFConst.MORE_KEYWORDS:
+		match CFConst.MORE_KEYWORDS[keyword]:
+			"int":
+				result[keyword] = 0
+			"bool":
+				result[keyword] = false
+
 	return result
 
 func _split_traits(traits:String) -> Array:
@@ -1187,7 +1198,7 @@ func load_card_definitions_from_cache(the_files) -> Dictionary:
 		return {
 			"_error": "md5 not matching for _alternate_art"
 		}
-			
+
 	var md5_list = _get_set_definitions_md5_list(the_files)
 	var comparison_data = get_cache_toc().get("set_definitions", {})
 	if WCUtils.ordered_hash(md5_list) != WCUtils.ordered_hash(comparison_data):

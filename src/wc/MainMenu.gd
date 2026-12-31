@@ -53,6 +53,33 @@ const MENU_SETTINGS = {
 		{"name": "Title", "image": "main_menu_title.png"},
 	],
 
+	#clicking the character: a thought bubble above its head. Shown on the
+	#first click, then every "every_min" to "every_max" clicks. "tail_tip":
+	#where the bubble image's tail ends (its pixels), placed at "anchor" (the
+	#character's head). "text_rect": where the text goes in the bubble image;
+	#the font shrinks (down to "font_size_min") until the text fits
+	"think_bubble": {"layer": "Character", "image": "think.png", "scale": 1.0,
+		"anchor": Vector2(1500, 272), "tail_tip": Vector2(232, 148),
+		"text_rect": Rect2(30, 28, 180, 88),
+		"font": "res://fonts/yew/YEWBB___.ttf", "font_size": 26, "font_size_min": 14,
+		"color": Color(0, 0, 0),
+		"duration": 3.0, "fade": 0.25, "every_min": 3, "every_max": 5,
+		"texts": [
+			"With great power...",
+			"I must protect the city",
+			"Just play the game already!",
+			"Stop bothering me",
+			"I swear, if you touch me again...",
+			"The city is in danger",
+			"My parents died in front of my eyes",
+			"I can do this all night",
+			"Hello darkness my old friend",
+			"Look behind you, a 3 Headed Monkey!",
+			"Crime never sleeps",
+			"Fear is the mind killer",
+			"You're a wizard, Harry!"
+		]},
+
 	#image buttons, by the name on_button_pressed() knows. "center": where the
 	#image's center goes, "rotation": degrees, clockwise.
 	#"text": shown instead when the image is missing
@@ -264,6 +291,7 @@ var _fonts := {}
 func _build_menu():
 	_rng.randomize()
 	_build_layers()
+	_build_think_bubble()
 	_build_buttons()
 	_style_top_left_text()
 	_style_version_box()
@@ -308,6 +336,102 @@ func _build_layers():
 		if settings.has("frames") and layer.texture:
 			_animate_frames(layer, settings["frames"])
 		_animate_layer(layer, settings.get("animation", {}))
+
+#THOUGHT BUBBLE: clicking the character
+
+var _think_bubble: TextureRect = null
+var _think_label: Label = null
+var _think_tween: SceneTreeTween = null
+#clicks since the bubble last showed, and how many it takes to show it
+#again (the first click always does)
+var _think_clicks := 0
+var _think_next := 1
+var _think_last_text := ""
+
+func _build_think_bubble():
+	var settings = MENU_SETTINGS["think_bubble"]
+	var character: Control = get_node("%Layers").get_node_or_null(settings["layer"])
+	var texture = _menu_image(settings["image"])
+	if !character or !texture:
+		return
+	#the character can be clicked
+	character.mouse_filter = Control.MOUSE_FILTER_STOP
+	character.connect("gui_input", self, "_on_character_gui_input")
+
+	_think_bubble = TextureRect.new()
+	_think_bubble.name = "ThinkBubble"
+	_think_bubble.texture = texture
+	_think_bubble.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_think_bubble.rect_scale = Vector2(settings["scale"], settings["scale"])
+	_think_bubble.rect_position = settings["anchor"] - settings["tail_tip"] * settings["scale"]
+	_think_bubble.modulate.a = 0.0
+	_think_bubble.visible = false
+	#above every layer, under the buttons
+	get_node("%Layers").add_child(_think_bubble)
+
+	_think_label = Label.new()
+	_think_label.autowrap = true
+	_think_label.align = Label.ALIGN_CENTER
+	_think_label.valign = Label.VALIGN_CENTER
+	_think_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_think_label.rect_position = settings["text_rect"].position
+	_think_label.rect_size = settings["text_rect"].size
+	_think_label.add_color_override("font_color", settings["color"])
+	_think_bubble.add_child(_think_label)
+
+func _on_character_gui_input(event: InputEvent):
+	if not (event is InputEventMouseButton and event.pressed and event.button_index == BUTTON_LEFT):
+		return
+	_think_clicks += 1
+	if _think_clicks < _think_next:
+		return
+	var settings = MENU_SETTINGS["think_bubble"]
+	_think_clicks = 0
+	_think_next = _rng.randi_range(settings["every_min"], settings["every_max"])
+	_show_thought(_pick_thought())
+
+#a random text, not the last one shown
+func _pick_thought() -> String:
+	var texts: Array = MENU_SETTINGS["think_bubble"]["texts"]
+	var candidates = []
+	for text in texts:
+		if text != _think_last_text:
+			candidates.append(text)
+	if candidates.empty():
+		candidates = texts
+	_think_last_text = candidates[_rng.randi_range(0, candidates.size() - 1)]
+	return _think_last_text
+
+func _show_thought(text: String):
+	if !_think_bubble:
+		return
+	var settings = MENU_SETTINGS["think_bubble"]
+	_think_label.text = text
+	_fit_thought_text(settings)
+	if _think_tween and _think_tween.is_valid():
+		_think_tween.kill()
+	_think_bubble.visible = true
+	_think_tween = _think_bubble.create_tween()
+	_think_tween.tween_property(_think_bubble, "modulate:a", 1.0, settings["fade"])
+	_think_tween.tween_interval(settings["duration"])
+	_think_tween.tween_property(_think_bubble, "modulate:a", 0.0, settings["fade"])
+	_think_tween.tween_callback(_think_bubble, "hide")
+
+#the largest font size (font_size down to font_size_min) whose lines fit
+#in the text area
+func _fit_thought_text(settings: Dictionary):
+	var path = settings["font"] if ResourceLoader.exists(settings["font"]) else MENU_SETTINGS["fallback_font"]
+	var size = settings["font_size"]
+	while true:
+		var font = DynamicFont.new()
+		font.font_data = load(path)
+		font.size = size
+		font.use_filter = true
+		_think_label.add_font_override("font", font)
+		var height = _think_label.get_line_count() * (font.get_height() + _think_label.get_constant("line_spacing"))
+		if height <= settings["text_rect"].size.y or size <= settings["font_size_min"]:
+			return
+		size -= 2
 
 #a spritesheet layer: shows one frame at a time (an AtlasTexture on the
 #sheet), the next one every 1/fps seconds

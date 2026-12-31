@@ -1,0 +1,66 @@
+{
+	"_comments": "Defeat the Hydra finds a minion in the encounter discard pile (Tiger Shark): revealed, engaged with Spider-Man, Defeat the Hydra attached to it",
+	"init": {
+		"phase": "VILLAIN_DEAL_ENCOUNTER",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "01001a"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				"01094"
+			],
+			"schemes": [
+				"01097b"
+			],
+			"deck_villain": [
+				"01104",
+				"59002"
+			],
+			"identity1": [
+				"01001a"
+			],
+			"deck1": [
+				"01081",
+				"01082",
+				"01081",
+				"01082",
+				"01081",
+				"01082"
+			],
+			"discard_villain": [
+				"01131"
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "other",
+			"value": "wait_for_player_turn"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "01001a"
+				}
+			}
+		],
+		"board": {
+			"others": [
+				{
+					"card": "59002",
+					"host": "01131"
+				}
+			],
+			"enemies1": [
+				"01131"
+			]
+		}
+	}
+}

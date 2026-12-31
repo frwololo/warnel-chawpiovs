@@ -3757,8 +3757,12 @@
 						"name": "discard",
 						"subject": "boardseek_and_choose",
 						"filter_state_seek": [
-							"group_upgrade_support_my_hero",
-							"upgrade"
+							{
+								"filter_group": "group_upgrade_support_my_hero",
+								"filter_properties": {
+									"type_code": "upgrade"
+								}
+							}
 						],
 						"is_cost": true
 					},
@@ -3803,8 +3807,12 @@
 							"subject": "boardseek",
 							"subject_count": "all",
 							"filter_state_seek": [
-								"group_upgrade_support_my_hero",
-								"upgrade"
+								{
+									"filter_group": "group_upgrade_support_my_hero",
+									"filter_properties": {
+										"type_code": "upgrade"
+									}
+								}
 							]
 						}
 					}
@@ -3838,7 +3846,7 @@
 					"var_name": "my_in_play"
 				}
 			],
-			"_comments": "TODO compute my_in_play (upgrades in play)"
+			"_comments": "my_in_play: the upgrades you control (an upgrade AND in your upgrades/supports group: a list of filters is an OR)"
 		}
 	},
 	"The Odd Couple": {

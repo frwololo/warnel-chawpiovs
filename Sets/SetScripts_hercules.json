@@ -125,13 +125,13 @@
 		"reveal": {
 			"all": [
 				{
-					"name": "move_card_to_board",
-					"subject": "tutor_and_choose",
-					"src_container": [
-						"deck_villain",
-						"discard_villain"
-					],
-					"grid_name": "enemies_active_player",
+					"name": "nop",
+					"subject": "find",
+					"subject_count": "all",
+					"needs_selection": true,
+					"selection_count": 1,
+					"selection_optional": false,
+					"selection_type": "equal",
 					"filter_state_tutor": [
 						{
 							"filter_properties1": {
@@ -146,13 +146,30 @@
 							}
 						}
 					],
-					"_comments": "TODO 'find' also searches play"
+					"_comments": "find: the encounter deck, its discard pile, the set-aside cards and the cards in play"
 				},
 				{
 					"name": "save_variable",
 					"value": "previous",
 					"var_name": "my_minion",
-					"var_type": "subject"
+					"var_type": "subject",
+					"protect_previous": true
+				},
+				{
+					"name": "reveal_encounter",
+					"subject": "previous",
+					"filter_state_subject": [
+						{
+							"filter_parent": "deck*"
+						},
+						{
+							"filter_parent": "discard*"
+						},
+						{
+							"filter_parent": "set_aside"
+						}
+					],
+					"_comments": "revealed unless it is already in play (it stays engaged where it is). 'previous': a variable would be read before save_variable runs"
 				},
 				{
 					"name": "sequence",

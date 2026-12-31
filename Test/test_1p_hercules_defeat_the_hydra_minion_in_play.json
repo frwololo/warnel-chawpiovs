@@ -1,0 +1,79 @@
+{
+	"_comments": "Defeat the Hydra finds a minion already in play (Tiger Shark, 2 damage): not revealed again, it stays engaged with Spider-Man, is healed, and Defeat the Hydra is attached to it",
+	"init": {
+		"phase": "VILLAIN_DEAL_ENCOUNTER",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "01001a"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				"01094"
+			],
+			"schemes": [
+				"01097b"
+			],
+			"deck_villain": [
+				"01104",
+				"59002"
+			],
+			"identity1": [
+				"01001a"
+			],
+			"deck1": [
+				"01081",
+				"01082",
+				"01081",
+				"01082",
+				"01081",
+				"01082"
+			],
+			"enemies1": [
+				{
+					"card": "01131",
+					"tokens": {
+						"damage": 2
+					}
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "other",
+			"value": "wait_for_player_turn"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "01001a"
+				}
+			}
+		],
+		"board": {
+			"others": [
+				{
+					"card": "59002",
+					"host": "01131"
+				}
+			],
+			"enemies1": [
+				{
+					"card": "01131",
+					"tokens": {
+						"damage": 0
+					}
+				}
+			],
+			"deck_villain": [
+				"01104"
+			]
+		}
+	}
+}

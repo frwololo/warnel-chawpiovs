@@ -1,0 +1,84 @@
+{
+	"_comments": "Growing Pains: Spider-Man discards an upgrade he controls (Web-Shooter). Upgrades: 1 in play (Energy Channel), 2 in the discard pile (Captain Marvel's Helmet, Web-Shooter): more in the discard pile than in play, Growing Pains is discarded. The supports in play (Aunt May, Alpha Flight Station) are not upgrades",
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "01001b"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				"01094"
+			],
+			"schemes": [
+				"01097b"
+			],
+			"deck_villain": [
+				"01104"
+			],
+			"identity1": [
+				"01001b"
+			],
+			"upgrade_support1": [
+				"01008",
+				"01018",
+				"01006",
+				"01015"
+			],
+			"discard1": [
+				"01016"
+			],
+			"others": [
+				{
+					"card": "39062",
+					"host": "01001b"
+				}
+			],
+			"deck1": [
+				"01081",
+				"01082",
+				"01081",
+				"01082",
+				"01081",
+				"01082"
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "activate",
+			"value": "39062"
+		},
+		{
+			"type": "choose",
+			"value": "Discard an upgrade you control"
+		},
+		{
+			"type": "select",
+			"value": [
+				"01008"
+			]
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "01001b"
+				}
+			}
+		],
+		"board": {
+			"upgrade_support1": [
+				"01018",
+				"01006",
+				"01015"
+			],
+			"others": []
+		}
+	}
+}

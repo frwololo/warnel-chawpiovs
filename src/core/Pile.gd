@@ -44,6 +44,9 @@ onready var panel_container := get_node("%PanelContainer")
 onready var _opacity_tween := $OpacityTween
 onready var _tween := $Tween
 var on_empty_modulate = 1.0
+#the pile is not shown at all while it has no card (not even its faint
+#"floor": it can't be seen, hovered or clicked)
+var hidden_when_empty := false
 #the popup shows duplicates of the cards: the cards themselves stay in the
 #pile (scripts looking for them there, e.g. a mission attempt's discarded
 #cards, still find them while a player looks at the pile). card -> duplicate
@@ -227,6 +230,11 @@ func populate_popup(sorted:= sorted_popup) -> void:
 
 # Setter for pile_name.
 # Also sets `pile_name_label` to the provided value.
+func set_hidden_when_empty(value: bool) -> void:
+	hidden_when_empty = value
+	if hidden_when_empty:
+		visible = get_card_count() > 0
+
 func set_pile_name(value: String) -> void:
 	# If the pile name has not been specified
 	# we default to the node name instead
@@ -257,6 +265,8 @@ func add_child(node, _legible_unique_name=false) -> void:
 	if $ViewPopup.visible and node as Card:
 		_slot_card_into_popup(node)
 	if node as Card:
+		if hidden_when_empty:
+			visible = true
 		#TODO there might be cases where this node was explicitly disabled for focus,
 		#and this overrides that. Might lead to bugs ?
 		enable_focus_mode()
@@ -321,6 +331,8 @@ func remove_child(node, _legible_unique_name=false) -> void:
 		_has_cards = false
 		disable_focus_mode()
 		reorganize_stack()
+		if hidden_when_empty:
+			visible = false
 		if CFConst.HIDE_PILE_DETAILS:
 			panel_container.visible = false	
 		if not _opacity_tween.is_active():

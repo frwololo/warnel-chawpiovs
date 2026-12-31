@@ -591,6 +591,18 @@ const GRID_SETUP := {
 		"scale" : 0.5,
 		"focusable": false
 	},	
+	#the cards being played, by all players: faceup, in none of the players'
+	#piles and not in play, until they resolve
+	#(ScriptingEngine.start_playing_card). Shown only when not empty.
+	#A card keeps its controller in it (no hero id in its name)
+	"being_played" :{
+		"x" : 1800,
+		"y" : 450,
+		"type" : "pile",
+		"faceup" : true,
+		"scale" : 0.5,
+		"hidden_when_empty": true
+	},	
 	"set_aside" :{
 		"x" : 3000,
 		"y" : 500,
@@ -695,15 +707,6 @@ const HERO_GRID_SETUP := {
 		"faceup": true,
 		"scale" : 0.5			
 	},	
-	#a card being played: faceup, in none of the player's other piles and not
-	#in play, until it resolves (ScriptingEngine.start_playing_card)
-	"being_played" :{
-		"x" : 300,
-		"y" : 0,
-		"type" : "pile",
-		"faceup": true,
-		"scale" : 0.5			
-	},	
 	"deck" :{
 		"x" : 150,
 		"y" : 440,
@@ -775,11 +778,6 @@ const HERO_GRID_LAYOUT := {
 #					},					
 					{
 						"name": "encounters_reveal",
-						"type": "pile",
-						"scale": 0.5,									
-					},
-					{
-						"name": "being_played",
 						"type": "pile",
 						"scale": 0.5,									
 					}					

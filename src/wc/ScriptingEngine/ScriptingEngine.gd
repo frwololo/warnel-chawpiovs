@@ -711,8 +711,8 @@ func draw_to_hand_size (script: ScriptTask) -> int:
 #A card being played is not in play, nor in the pile it is played from
 #(rules: "If playing a card, the player places that card faceup on the table
 #in front of them. (This card is not in play.)"). Once its cost is paid, it
-#waits in its player's being_played pile until play_card puts it where it
-#goes. Without this, Spiritual Meditation played from the top of Magik's deck
+#waits in the being_played pile (shared by all players, the card keeps its
+#controller) until play_card puts it where it goes. Without this, Spiritual Meditation played from the top of Magik's deck
 #drew itself, and its "card_played" then came from the hand (Magik's once per
 #phase was not used up).
 #A card played from somewhere else than a pile or the hand (a tucked card) stays
@@ -729,7 +729,7 @@ func start_playing_card(script: ScriptTask) -> int:
 	var parentHost = card.get_parent()
 	if !parentHost or !(parentHost.is_in_group("piles") or parentHost.is_in_group("hands")):
 		return retcode
-	var pile = cfc.NMAP.get("being_played" + str(card.get_controller_hero_id()), null)
+	var pile = cfc.NMAP.get("being_played", null)
 	if !pile or pile == parentHost:
 		return retcode
 	card.played_from = parentHost.name.to_lower()

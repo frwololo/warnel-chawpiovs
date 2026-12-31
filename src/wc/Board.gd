@@ -550,6 +550,7 @@ func grid_setup():
 			add_child(pile)
 			current_containers.append(pile)
 			set_groups(pile, grid_info.get("groups", []))
+			pile.set_hidden_when_empty(grid_info.get("hidden_when_empty", false))
 			if x < 0 or y <0:
 				pile.visible = false
 		else:

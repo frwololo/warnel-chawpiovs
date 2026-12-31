@@ -71,13 +71,15 @@ const MENU_SETTINGS = {
 			"Stop bothering me",
 			"I swear, if you touch me again...",
 			"The city is in danger",
-			"My parents died in front of my eyes",
+			"I had a terrible childhood",
 			"I can do this all night",
 			"Hello darkness my old friend",
 			"Look behind you, a 3 Headed Monkey!",
 			"Crime never sleeps",
 			"Fear is the mind killer",
-			"You're a wizard, Harry!"
+			"You're a wizard, Harry!",
+			"I am the law",
+			"Did I forget to turn the oven off?"
 		]},
 
 	#image buttons, by the name on_button_pressed() knows. "center": where the

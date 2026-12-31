@@ -36,11 +36,14 @@ const MENU_SETTINGS = {
 	#"position": the image's top left corner, "scale": its size.
 	#"frames": the image is a spritesheet of "columns" x "rows" frames, played
 	#at "fps" frames per second; "mode": "loop" (1 2 3 4 1 2...) or
-	#"ping_pong" (1 2 3 4 3 2 1...)
+	#"ping_pong" (1 2 3 4 3 2 1...). With "pause_min"/"pause_max" (seconds),
+	#it rests on its first frame for a random time, plays its animation a
+	#random number of times ("cycles_min"/"cycles_max"), and rests again
 	"layers": [
 		{"name": "Background", "image": "main_menu.png"},
 		{"name": "Character", "image": "character.png", "position": Vector2(1495, 270), "scale": 0.5,
-			"frames": {"columns": 4, "rows": 1, "fps": 3, "mode": "ping_pong"}},
+			"frames": {"columns": 4, "rows": 2, "fps": 6, "mode": "ping_pong",
+				"pause_min": 4.0, "pause_max": 12.0, "cycles_min": 3, "cycles_max": 6}},
 		{"name": "LightsGlow1", "image": "main_menu_lights_glow1.png",
 			"animation": {"type": "random_fade", "alpha_min": 0.1, "alpha_max": 3.0,
 				"duration_min": 0.6, "duration_max": 2.0, "pause_min": 0.0, "pause_max": 1.5}},
@@ -325,11 +328,37 @@ func _animate_frames(layer: TextureRect, frames: Dictionary):
 	layer.set_meta("frame_sequence", sequence)
 	layer.set_meta("frame_columns", columns)
 	layer.set_meta("frame_step", 0)
+	layer.set_meta("frames", frames)
 	var timer = Timer.new()
+	timer.name = "FrameTimer"
 	timer.wait_time = 1.0 / max(0.1, float(frames.get("fps", 6)))
 	timer.connect("timeout", self, "_next_frame", [layer])
 	layer.add_child(timer)
-	timer.start()
+	if frames.has("pause_max"):
+		#rests, then plays now and then
+		var pause = Timer.new()
+		pause.name = "PauseTimer"
+		pause.one_shot = true
+		pause.connect("timeout", self, "_play_frames", [layer])
+		layer.add_child(pause)
+		_rest_frames(layer)
+	else:
+		layer.set_meta("cycles_left", -1)
+		timer.start()
+
+#on the first frame for a random time, then _play_frames
+func _rest_frames(layer: TextureRect):
+	var frames = layer.get_meta("frames")
+	layer.get_node("FrameTimer").stop()
+	var pause: Timer = layer.get_node("PauseTimer")
+	pause.wait_time = max(0.05, _rng.randf_range(frames.get("pause_min", 0.0), frames.get("pause_max", 1.0)))
+	pause.start()
+
+#plays the animation a random number of times
+func _play_frames(layer: TextureRect):
+	var frames = layer.get_meta("frames")
+	layer.set_meta("cycles_left", _rng.randi_range(int(frames.get("cycles_min", 1)), int(frames.get("cycles_max", 1))))
+	layer.get_node("FrameTimer").start()
 
 func _next_frame(layer: TextureRect):
 	var sequence: Array = layer.get_meta("frame_sequence")
@@ -340,6 +369,12 @@ func _next_frame(layer: TextureRect):
 	var atlas: AtlasTexture = layer.texture
 	var frame_size = atlas.region.size
 	atlas.region = Rect2(Vector2(frame % columns, frame / columns) * frame_size, frame_size)
+	#back on the first frame: one cycle played
+	if step == 0 and layer.get_meta("cycles_left") > 0:
+		var cycles_left = layer.get_meta("cycles_left") - 1
+		layer.set_meta("cycles_left", cycles_left)
+		if cycles_left == 0:
+			_rest_frames(layer)
 
 func _animate_layer(layer: CanvasItem, animation: Dictionary):
 	match animation.get("type", ""):

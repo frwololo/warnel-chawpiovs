@@ -3924,6 +3924,11 @@ func _process_card_state() -> void:
 
 	_cached_state = state	
 	._process_card_state()
+	#a card in hand choosing targets (its targeting arrow out) is drawn above
+	#its neighbours, as when it is focused
+	if state in [CardState.IN_HAND, CardState.REORGANIZING, CardState.PUSHED_ASIDE] \
+			and is_instance_valid(targeting_arrow) and targeting_arrow.is_targeting:
+		z_index = CFConst.Z_INDEX_HAND_CARDS_NORMAL + 10
 	#the states set the card's z_index: a raised card stays raised
 	if _raised_above_overlays:
 		_apply_raised_above_overlays()

@@ -1614,6 +1614,14 @@ func move_to(targetHost: Node,
 		if parentHost and parentHost.is_in_group("hands"):
 			set_state(CardState.IN_HAND)
 			reorganize_self()
+			#the other cards closed the gap while it was dragged
+			#(_start_dragging): they make room for it again. Otherwise the
+			#card dropped back (dragged to the board to play it) went back to
+			#its place, under the neighbour that had taken it
+			for c in parentHost.get_all_cards():
+				if c != self and c.state != CardState.DRAGGED:
+					c.interruptTweening()
+					c.reorganize_self()
 		elif parentHost == cfc.NMAP.board:
 			# Checking if this is an attachment and we're looking for a new host
 			if potential_host:

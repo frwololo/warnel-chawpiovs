@@ -1133,6 +1133,7 @@
 				},
 				{
 					"name": "enemy_attacks_you",
+					"resolve_first": true,
 					"subject": "trigger"
 				}
 			]

@@ -678,6 +678,7 @@
 				},
 				{
 					"name": "enemy_schemes",
+					"resolve_first": true,
 					"subject": "self"
 				}
 			]
@@ -770,6 +771,7 @@
 				},
 				{
 					"name": "enemy_schemes",
+					"resolve_first": true,
 					"subject": "self"
 				}
 			]
@@ -862,6 +864,7 @@
 				},
 				{
 					"name": "enemy_schemes",
+					"resolve_first": true,
 					"subject": "self"
 				}
 			]

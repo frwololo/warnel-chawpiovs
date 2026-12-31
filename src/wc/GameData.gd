@@ -1887,7 +1887,10 @@ func pre_attack_interrupts_done():
 #interrupt's attack: Speed Demon). It goes first in line, and the stack
 #objects below the one running (the interrupt itself, which called this) wait
 #until it is over ("held_events"). An activation already in progress can't be
-#interrupted that way: then nothing waits
+#interrupted that way: then nothing waits, and this one goes right after it,
+#before the other enemies' activations (Stealth: the scheme replacing an
+#attack resolves before the next enemy attacks, each scheme placing its threat
+#on Stealth in turn), after the ones already added that way (in order)
 func add_enemy_activation(enemy, activation_type:String = "attack", script = null, target_id = 0, resolve_first := false):
 	var attacker_data = {"subject":enemy, "type": activation_type, "script" : script, "target_id" : target_id}
 	if resolve_first and !attack_is_ongoing():
@@ -1896,6 +1899,13 @@ func add_enemy_activation(enemy, activation_type:String = "attack", script = nul
 		held_events.pop_back()
 		attacker_data["held_events"] = held_events
 		attackers.push_front(attacker_data)
+	elif resolve_first and attackers.size():
+		attacker_data["resolve_next"] = true
+		var index = 1
+		while index < attackers.size() and typeof(attackers[index]) == TYPE_DICTIONARY \
+				and attackers[index].get("resolve_next", false):
+			index += 1
+		attackers.insert(index, attacker_data)
 	else:
 		attackers.append(attacker_data)
 	return CFConst.ReturnCode.CHANGED
@@ -2115,7 +2125,13 @@ func enemy_activates(delta) :
 
 				 #some cleanup to prevent any misunderstanding
 				 #activity script will be set once the activity actually starts (which might be a mistake...?)
-				var tmp_script = ScriptTask.new(enemy, {"name": "uninitialized_activity_script"}, enemy, {})
+				#with the tags of the script that started this activation:
+				#the defenders are chosen with this script (Taunt:
+				#"other_characters_cannot_defend", compute_potential_defenders)
+				var tmp_definition = {"name": "uninitialized_activity_script"}
+				if script:
+					tmp_definition["tags"] = script.get_property(SP.KEY_TAGS, []).duplicate()
+				var tmp_script = ScriptTask.new(enemy, tmp_definition, enemy, {})
 				enemy.set_activity_script(tmp_script)
 				scripting_bus.emit_signal_on_stack("enemy_would_" + action, enemy,  signal_details)
 				_current_enemy_attack_step = EnemyAttackStatus.ENEMY_WOULD_ACTIVATE
@@ -3226,6 +3242,12 @@ func compute_potential_defenders(hero_id, attacker):
 	for c in all_cards:
 		if c.can_defend(): #hero_id):
 			defenders.append(c)
+
+	#"other_characters_cannot_defend" (Taunt: "Other characters cannot defend
+	#against this attack"): only the attacked player's identity
+	if script and script.has_tag("other_characters_cannot_defend"):
+		var identity = get_identity_card(hero_id)
+		defenders = [identity] if identity in defenders else []
 
 	var modifiers = attacker.retrieve_scripts("modifiers")
 	var defense_selection_modifier = modifiers.get("defense_selection", "")

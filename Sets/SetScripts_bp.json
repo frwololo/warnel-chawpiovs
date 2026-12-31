@@ -900,6 +900,7 @@
 				},
 				{
 					"name": "enemy_schemes",
+					"resolve_first": true,
 					"subject": "trigger"
 				}
 			]

@@ -3268,6 +3268,7 @@
 				},
 				{
 					"name": "enemy_schemes",
+					"resolve_first": true,
 					"subject": "trigger"
 				}
 			]
@@ -6967,6 +6968,7 @@
 				},
 				{
 					"name": "enemy_attacks_you",
+					"tags": ["other_characters_cannot_defend"],
 					"subject": "villain"
 				}
 			]

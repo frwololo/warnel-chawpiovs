@@ -1,0 +1,113 @@
+{
+	"_comments": [
+		"Bug: Taunt lets me block with another character"
+	],
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Spider-Man #01001a"
+				}
+			}
+		],
+		"board": {
+			"deck_villain": [
+				"Hydra Mercenary",
+				"advance"
+			],
+			"villain": [
+				"01094"
+			],
+			"schemes": [
+				"01097b"
+			],
+			"deck1": [
+				"Mockingbird",
+				"Genius",
+				"Strength",
+				"Energy",
+				"unflappable"
+			],
+			"identity1": [
+				{
+					"card": "Spider-Man #01001a",
+					"exhausted": true
+				}
+			],
+			"allies1": [
+				"Black Cat #01002"
+			],
+			"hand1": [
+				"Taunt",
+				"Backflip"
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "play",
+			"value": "Taunt"
+		},
+		{
+			"type": "activate",
+			"value": "Spider-Man #01001a"
+		},
+		{
+			"type": "select",
+			"value": "Black Cat #01002",
+			"expected_to_fail": true,
+			"_comments": "shouldn't be able to select black cat as a defender"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Spider-Man #01001a"
+				}
+			}
+		],
+		"board": {
+			"discard_villain": [
+				"advance"
+			],
+			"deck_villain": [
+				"Hydra Mercenary"
+			],
+			"villain": [
+				"01094"
+			],
+			"schemes": [
+				"01097b"
+			],
+			"deck1": [
+				"Mockingbird"
+			],
+			"identity1": [
+				{
+					"card": "Spider-Man #01001a",
+					"exhausted": true,
+					"tokens": {
+						"damage": 2
+					}
+				}
+			],
+			"allies1": [
+				"Black Cat #01002"
+			],
+			"discard1": [
+				"Backflip",
+				"Taunt"
+			],
+			"hand1": [
+				"unflappable",
+				"Energy",
+				"Strength",
+				"Genius"
+			]
+		}
+	}
+}

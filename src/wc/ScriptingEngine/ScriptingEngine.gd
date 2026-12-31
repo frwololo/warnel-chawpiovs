@@ -2875,8 +2875,11 @@ func enemy_attacks_you(script: ScriptTask) -> int:
 			if identity_id > 0:
 				target_id = identity_id
 
+	#"resolve_first": see GameData.add_enemy_activation (Ready for a Fight:
+	#the attack replacing a scheme resolves before the next enemy activates)
+	var resolve_first = script.get_property("resolve_first", false)
 	for card in script.subjects:
-		retcode = gameData.add_enemy_activation(card, "attack", script, target_id)
+		retcode = gameData.add_enemy_activation(card, "attack", script, target_id, resolve_first)
 	return retcode
 
 func enemy_activates_against_you(script: ScriptTask) -> int:
@@ -3566,6 +3569,11 @@ func set_defender(script: ScriptTask) -> int:
 	if (costs_dry_run()):
 		if defender.get_property("cannot_defend", 0, true):
 			return CFConst.ReturnCode.FAILED 
+		#Taunt: only the attacked player's identity can defend (see
+		#GameData.compute_potential_defenders)
+		if attack_script.has_tag("other_characters_cannot_defend") \
+				and defender != gameData.get_identity_card(gameData.get_current_activity_hero_target()):
+			return CFConst.ReturnCode.FAILED
 	
 	if attack_script.subjects:
 		if attack_script.subjects[0] != defender:
@@ -3938,8 +3946,11 @@ func enemy_schemes(script: ScriptTask) -> int:
 	if (costs_dry_run()): #Shouldn't be allowed as a cost?
 		return retcode
 	retcode = CFConst.ReturnCode.FAILED
+	#"resolve_first": see GameData.add_enemy_activation (Stealth: the scheme
+	#replacing an attack resolves before the next enemy attacks)
+	var resolve_first = script.get_property("resolve_first", false)
 	for card in script.subjects:
-		retcode = gameData.add_enemy_activation(card, "scheme", script)
+		retcode = gameData.add_enemy_activation(card, "scheme", script, 0, resolve_first)
 	return retcode	
 
 func remove_threat(script: ScriptTask) -> int:

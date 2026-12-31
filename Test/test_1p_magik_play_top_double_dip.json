@@ -42,7 +42,7 @@
 				"Mockingbird",
 				"Soul Strike",
 				"Bloodgem",
-				"Stepping disk",
+				"Stepping disc",
 				"Spiritual Meditation"
 			],
 			"set_aside": [
@@ -62,11 +62,7 @@
 			]
 		}
 	},
-	"actions": [
-		{
-			"type": "other",
-			"value": "gain_control"
-		},	
+	"actions": [	
 		{
 			"type": "activate",
 			"value": "Illyana Rasputin"
@@ -143,7 +139,7 @@
 			],
 			"identity1": [
 				{
-					"card": "Illyana Rasputin",
+					"card": "Magik",
 					"tokens": {
 						"damage": 1
 					}
@@ -151,8 +147,8 @@
 			],
 			"allies1": [],
 			"hand1": [
-				"Bloodgem",
-				"Stepping disk"
+				"Stepping disc",
+				"Bloodgem"
 			]
 		}
 	}

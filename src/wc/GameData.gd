@@ -722,6 +722,37 @@ func _scripting_event_triggered(trigger_object = null,
 
 	return
 
+#the script playing a card ended (or was deleted) without play_card putting
+#the card where it goes (its effects cancelled: GlobalScriptStack.delete_event
+#removes them, play_card with them): a card still in a being_played pile
+#(ScriptingEngine.start_playing_card) goes to its owner's discard pile.
+#sceng: the script of a stack event. Only the script that put its owner in
+#the being_played pile does this (not another of its scripts, run while it
+#is being played)
+func finish_card_being_played(sceng):
+	if !sceng or !is_instance_valid(sceng.owner):
+		return
+	var card = sceng.owner
+	var parentHost = card.get_parent()
+	if !parentHost or !parentHost.name.to_lower().begins_with("being_played"):
+		return
+	var is_play_script = false
+	for task in sceng.scripts_queue:
+		if task.script_name == "start_playing_card":
+			is_play_script = true
+			break
+	if !is_play_script:
+		return
+	var hero_id = card.get_owner_hero_id()
+	if hero_id <= 0:
+		hero_id = card.get_controller_hero_id()
+	var discard = cfc.NMAP.get("discard" + str(hero_id), null)
+	if !discard:
+		return
+	card.played_from = ""
+	card.played_from_controller = 0
+	card.move_to(discard, -1, null, ["Scripted"])
+
 func add_card_played(card, trigger_details):
 	cards_played_this_phase.append(card)
 	cards_played_this_round.append(card)

@@ -35,6 +35,12 @@ var _resource_special_precompute_cache = {}
 var _on_ready_load_from_json:Dictionary = {}
 
 #marvel champions specific variables
+#a card being played waits in its player's being_played pile (rules: a card
+#being played is not in play, nor in the pile it is played from). The pile it
+#came from, and the hero controlling that pile, for its "card_played" event
+#(ScriptingEngine.start_playing_card, play_card)
+var played_from:= ""
+var played_from_controller:= 0
 var _is_exhausted:= false
 var _is_boost:=false
 var _is_inactive_attachment:= false

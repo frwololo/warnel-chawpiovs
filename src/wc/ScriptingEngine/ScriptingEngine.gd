@@ -708,6 +708,35 @@ func draw_to_hand_size (script: ScriptTask) -> int:
 	script.script_definition["to_hand_size"] = true
 	return draw_cards(script)
 
+#A card being played is not in play, nor in the pile it is played from
+#(rules: "If playing a card, the player places that card faceup on the table
+#in front of them. (This card is not in play.)"). Once its cost is paid, it
+#waits in its player's being_played pile until play_card puts it where it
+#goes. Without this, Spiritual Meditation played from the top of Magik's deck
+#drew itself, and its "card_played" then came from the hand (Magik's once per
+#phase was not used up).
+#A card played from somewhere else than a pile or the hand (a tucked card) stays
+#where it is
+func start_playing_card(script: ScriptTask) -> int:
+	var retcode: int = CFConst.ReturnCode.CHANGED
+	if !script.subjects:
+		return CFConst.ReturnCode.FAILED
+	if (costs_dry_run()):
+		return retcode
+	var card = script.subjects[0]
+	if typeof(card) != TYPE_OBJECT or !is_instance_valid(card):
+		return CFConst.ReturnCode.FAILED
+	var parentHost = card.get_parent()
+	if !parentHost or !(parentHost.is_in_group("piles") or parentHost.is_in_group("hands")):
+		return retcode
+	var pile = cfc.NMAP.get("being_played" + str(card.get_controller_hero_id()), null)
+	if !pile or pile == parentHost:
+		return retcode
+	card.played_from = parentHost.name.to_lower()
+	card.played_from_controller = cfc.NMAP.board.get_controller_from_pile_name(card.played_from)
+	card.move_to(pile, -1, null, ["Scripted"])
+	return retcode
+
 #play card and move it either to a pile or a container
 #sends the signal "card played" to the scripting engine
 func play_card(script: ScriptTask) -> int:
@@ -739,6 +768,13 @@ func play_card(script: ScriptTask) -> int:
 	if parentHost:
 		from = parentHost.name.to_lower()
 		from_controller = cfc.NMAP.board.get_controller_from_pile_name(from)
+		#waiting in the being_played pile (start_playing_card): it was played
+		#from the pile it was in before
+		if from.begins_with("being_played") and card_to_play.played_from:
+			from = card_to_play.played_from
+			from_controller = card_to_play.played_from_controller
+	card_to_play.played_from = ""
+	card_to_play.played_from_controller = 0
 #		for i in CFConst.MAX_TEAM_SIZE:
 #			var hero_id = i+1
 #			if (from.ends_with(str(hero_id))):

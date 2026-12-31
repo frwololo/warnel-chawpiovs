@@ -40,6 +40,15 @@ static func get_scripts(scripts: Dictionary, card_id: String, _get_modified = tr
 		"subject": "self",
 #		"is_cost" : true,
 	}	
+	#once its cost is paid, the card leaves the pile it is played from
+	#(a cost: the effects, its own included, run with the card out of the hand
+	#or deck: Spiritual Meditation played from the top of Magik's deck
+	#doesn't draw itself)
+	var start_playing_action : Dictionary = {
+		"name": "start_playing_card",
+		"subject": "self",
+		"is_cost" : true,
+	}	
 
 
 	
@@ -142,6 +151,7 @@ static func get_scripts(scripts: Dictionary, card_id: String, _get_modified = tr
 					"is_cost": true,
 					"cost" : "card_cost", #keyword here to retrieve cost realtime
 				},
+				start_playing_action.duplicate(),
 			]	
 			playFromHand_post += [play_action]
 		
@@ -172,7 +182,7 @@ static func get_scripts(scripts: Dictionary, card_id: String, _get_modified = tr
 							"is_cost": true,
 							"cost" : "card_cost", #keyword here to retrieve cost realtime
 						},
-						
+						start_playing_action.duplicate(),
 					] 
 				}
 			}

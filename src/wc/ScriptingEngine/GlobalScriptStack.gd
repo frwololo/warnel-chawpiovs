@@ -1596,6 +1596,8 @@ func flush_script(stack_object):
 		var sceng = stack_object.get_sceng()
 		if sceng:
 			sceng.add_update_trigger_details_recursive({"script_executed_trigger": ""})
+			#a card played whose effects didn't put it anywhere
+			gameData.finish_card_being_played(sceng)
 		if stack_object.get_first_task_name() != "script_executed" and sceng: # and sceng.trigger_details.get("action_name_id", ""):
 			var trigger_details = sceng.trigger_details.duplicate()
 			#the trigger details of sceng might contain information about the interrupted
@@ -2246,6 +2248,8 @@ func delete_event(event, requester):
 				pay_costs_anyway = false
 		if !pay_costs_anyway:	
 			stack_remove(found_id)
+			#its cost was paid: the card played is discarded
+			gameData.finish_card_being_played(overall_event.get_sceng())
 		#this can be sent whether the event was deleted or just modifid (with remove_non_cost) but this might bite me back later	
 		scripting_bus.emit_signal("stack_event_deleted", overall_event)
 	else:

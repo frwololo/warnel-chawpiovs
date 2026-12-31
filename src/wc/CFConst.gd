@@ -695,6 +695,15 @@ const HERO_GRID_SETUP := {
 		"faceup": true,
 		"scale" : 0.5			
 	},	
+	#a card being played: faceup, in none of the player's other piles and not
+	#in play, until it resolves (ScriptingEngine.start_playing_card)
+	"being_played" :{
+		"x" : 300,
+		"y" : 0,
+		"type" : "pile",
+		"faceup": true,
+		"scale" : 0.5			
+	},	
 	"deck" :{
 		"x" : 150,
 		"y" : 440,
@@ -766,6 +775,11 @@ const HERO_GRID_LAYOUT := {
 #					},					
 					{
 						"name": "encounters_reveal",
+						"type": "pile",
+						"scale": 0.5,									
+					},
+					{
+						"name": "being_played",
 						"type": "pile",
 						"scale": 0.5,									
 					}					
@@ -911,6 +925,7 @@ const PILES_INCLUDED_IN_BOARDSEEK:= [
 #leave empty == all cards will be considered for alterants
 const ALTERANTS_ALLOWED_PILES:= [
 	"hand",
+	"being_played",
 	"victory_display"
 ]
 
@@ -1503,7 +1518,7 @@ const SCRIPT_BREAKPOINT_TRIGGER_NAME := "interrupt_thwart_started"
 
 
 const GAME_VERSION := "1.12.0"
-const BUILD_NUMBER := "20261231-1348"
+const BUILD_NUMBER := "20261231-2048"
 const VERSION_CHECK_URL := "https://api.github.com/repos/frwololo/warnel-chawpiovs/releases"
 const GITHUB_URL := "https://github.com/frwololo/warnel-chawpiovs/releases"
 

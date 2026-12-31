@@ -36,12 +36,11 @@
 				"Energy",
 				"Energy",
 				"Energy",
-				"Energy",
-				"Energy",
-				"This Card is Fire"				
+				"Energy"
 			],
 			"hand1": [
-
+				"Energy",
+				"This Card is Fire"
 			]
 		}
 	},
@@ -49,6 +48,10 @@
 		{
 			"type": "next_phase",
 			"value": "1"
+		},
+		{
+			"type": "select",
+			"value": "cancel"
 		},
 		{
 			"type": "other",

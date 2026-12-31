@@ -960,8 +960,6 @@
 					"subject_count": "per_token_self",
 					"per_token_self": {
 						"token_name": "sand",
-						"plus": 1,
-						"_comments": "we have to add 1 here because the number is computed before actually adding it"
 					}
 				}
 			]

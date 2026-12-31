@@ -362,6 +362,12 @@ func _subjects_found_by_engine() -> bool:
 	#Robertson)" announced, another Daily Bugle support put into play
 	if get_property(SP.KEY_SORT_BY) == "random":
 		return false
+	#a card at an index of a pile ("top"): the pile as it is when the task
+	#runs. The Hood's Foul Play, "discard the top card" twice: primed
+	#together, both were the same card, discarded once. Not a random index
+	#(same reason as sort_by random)
+	if get_property_raw(SP.KEY_SUBJECT) == SP.KEY_SUBJECT_V_INDEX:
+		return str(get_property(SP.KEY_SUBJECT_INDEX)) != SP.KEY_SUBJECT_INDEX_V_RANDOM
 	#"find" is a tutor once primed (preprocess_subject_definition)
 	return get_property_raw(SP.KEY_SUBJECT) in [
 		SP.KEY_SUBJECT_V_TUTOR,

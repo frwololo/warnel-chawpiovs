@@ -329,6 +329,10 @@ func execute(_run_type, execute_mode = CFInt.RunMode.BOTH) -> void:
 	
 		
 	var prev_subjects := []
+	#a task of this run was executed: prev_subjects holds its subjects (the
+	#first task keeps the "previous" it was given: a nested script's comes
+	#from its parent, trigger_details["prev_subjects"])
+	var a_task_ran := false
 	var has_else = self.has_else_condition()
 	#a task found other subjects once the costs were paid: the "previous"
 	#tasks after it are found again too
@@ -455,6 +459,20 @@ func execute(_run_type, execute_mode = CFInt.RunMode.BOTH) -> void:
 			var subjects_ok = script.network_prepaid_sanity_check()
 			if !subjects_ok:
 				var _error = 1	
+			#"previous" is the subjects of the task before this one as it ran.
+			#A task primed earlier (the cost check, before any task ran) kept
+			#the ones found then. When an earlier task found other subjects
+			#once the costs were paid (subjects_changed_after_costs, as for the
+			#"previous" subjects found again below), a conditional_script's
+			#condition and nested tasks looked at the wrong card (The Hood's
+			#Foul Play: the second card discarded was checked as the first
+			#one). Otherwise the primed ones are kept: the subjects of a task
+			#can change while it runs (Tap In: engage_player, then
+			#save_variable of the minion engaged)
+			if run_type == CFInt.RunType.NORMAL \
+					and execute_mode != CFInt.RunMode.COST_SCRIPTS_ONLY \
+					and not script.is_cost and a_task_ran and subjects_changed_after_costs:
+				script.prev_subjects = prev_subjects.duplicate()
 			#the subjects were found before the costs were paid, the effect
 			#looks at the board as it is now (Cloak's "Fetch Dagger" paid
 			#with Dagger: she was locked as a resource in hand when primed,
@@ -589,6 +607,7 @@ func execute(_run_type, execute_mode = CFInt.RunMode.BOTH) -> void:
 			
 			# At the end of the task run, we loop back to the start, but of course
 			# with one less item in our scripts_queue.			
+			a_task_ran = true
 			emit_signal("single_task_completed", task)
 			cfc.card_temp_property_modifiers.erase(self)
 			for card in script.subjects:

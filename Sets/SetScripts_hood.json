@@ -52,7 +52,7 @@
 	},
 	"The Hood - 2": {
 		"special": {
-			"_comments": "One script, in order (no sequences): each player's Foul Play resolves before the next one. my_dealt (on The Hood): a card was dealt to this player (Hood II: only the first one; Promised Prosperity)",
+			"_comments": "One script, in order (no sequences): each player's Foul Play resolves before the next one. my_dealt (on The Hood): a card was dealt to this player (Promised Prosperity). A conditional_script's nested tasks go on the stack: they run after the rest of this script, so my_dealt isn't set yet when the second card is checked. The second card is dealt only if the first one belongs to The Hood's set (my_first_discarded, saved right away)",
 			"all": [
 				{
 					"name": "forget_variable",
@@ -64,6 +64,13 @@
 					"subject_index": "top",
 					"subject_count": 1,
 					"src_container": "deck_villain"
+				},
+				{
+					"name": "save_variable",
+					"value": "previous",
+					"var_name": "my_first_discarded",
+					"var_type": "subject",
+					"protect_previous": true
 				},
 				{
 					"name": "conditional_script",
@@ -107,13 +114,20 @@
 				},
 				{
 					"name": "conditional_script",
+					"_comments": "the first card discarded belongs to The Hood's set (not dealt): the second one is dealt if it doesn't",
 					"options": [
 						{
 							"condition": {
-								"func_name": "!get_subject_int_variable",
+								"func_name": "check_validity",
 								"func_params": {
-									"subject": "self",
-									"variable": "my_dealt"
+									"subject": "my_first_discarded",
+									"filter_state_trigger": [
+										{
+											"filter_properties": {
+												"card_set_code": "the_hood"
+											}
+										}
+									]
 								}
 							},
 							"nested_tasks": [

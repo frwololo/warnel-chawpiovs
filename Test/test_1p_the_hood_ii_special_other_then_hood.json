@@ -1,0 +1,190 @@
+{
+	"_comments": [
+		"The Hood's Foul Play (II): discard the top 2 cards of the encounter deck. first card not from The Hood's set: dealt, the second (Hood) discarded",
+		"Crime State 3B: Foul Play at the villain's threat step, before The Hood attacks (the test ends at the defender choice). Bug: the second card was checked as if it was the first one (the 'previous' of a conditional_script was the one found when it was primed)"
+	],
+	"init": {
+		"phase": "VILLAIN_THREAT",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Jessica Jones #61001a"
+				}
+			}
+		],
+		"board": {
+			"discard_villain": [],
+			"deck_villain": [
+				{
+					"card": "Advance #01186",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Advance #01186",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Madame Masque #24010",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Hydra Regular #04056",
+					"owner_hero_id": 0
+				}
+			],
+			"villain": [
+				{
+					"card": "The Hood - 2",
+					"owner_hero_id": 0
+				}
+			],
+			"schemes": [
+				{
+					"card": "Crime State - 3B",
+					"owner_hero_id": 0,
+					"tokens": {
+						"threat": 1
+					}
+				}
+			],
+			"set_aside": [
+				{
+					"card": "Jessica Jones #61001b",
+					"owner_hero_id": 1
+				},
+				{
+					"card": "Purple Man #61031",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Indomitable Will #61032",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Suggestion ([energy]) #61033a",
+					"owner_hero_id": 0,
+					"script_variables": {
+						"my_all_purpose_token_name": "pheromone"
+					}
+				},
+				{
+					"card": "Suggestion ([mental]) #61033b",
+					"owner_hero_id": 0,
+					"script_variables": {
+						"my_all_purpose_token_name": "pheromone"
+					}
+				},
+				{
+					"card": "Suggestion ([physical]) #61033c",
+					"owner_hero_id": 0,
+					"script_variables": {
+						"my_all_purpose_token_name": "pheromone"
+					}
+				},
+				{
+					"card": "Promised Prosperity - 2A #24005a",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Promised Prosperity - 2B #24005b",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Crime State - 3A #24006a",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Crime State - 3B #24006b",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Self-Experimentation #24033",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Calvin Zabo #24034",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Mister Hyde #24035",
+					"owner_hero_id": 0
+				},
+				{
+					"card": "Hyde Formula #24036",
+					"owner_hero_id": 0
+				}
+			],
+			"removed_from_game": [
+				{
+					"card": "Making Connections - 1A #24004a",
+					"owner_hero_id": 0
+				}
+			],
+			"deck1": [
+				{
+					"card": "Joys of Life #61026",
+					"owner_hero_id": 1
+				}
+			],
+			"discard1": [],
+			"enemies1": [],
+			"identity1": [
+				{
+					"card": "Jessica Jones #61001a",
+					"owner_hero_id": 1,
+					"tokens": {
+						"__can_change_form": 1
+					}
+				}
+			],
+			"allies1": [
+				{
+					"card": "Captain Marvel #61015",
+					"tokens": {
+						"damage": 2
+					}
+				}
+			],
+			"upgrade_support1": [
+				{
+					"card": "Alias Investigations #61002",
+					"owner_hero_id": 1
+				}
+			],
+			"hand1": [
+				{
+					"card": "Unbreakable Bond #61027",
+					"owner_hero_id": 1
+				}
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "other",
+			"value": "wait_a_bit"
+		},
+		{
+			"type": "other",
+			"value": "wait_a_bit",
+			"_comments": "Foul Play resolved, The Hood attacks: the test ends at the defender choice"
+		}
+	],
+	"end": {
+		"phase": "VILLAIN_ACTIVATES",
+		"board": {
+			"discard_villain": [
+				{
+					"card": "Madame Masque #24010",
+					"owner_hero_id": 0
+				}
+			],
+			"encounters_facedown1": [
+				{
+					"card": "Hydra Regular #04056",
+					"owner_hero_id": 0
+				}
+			]
+		}
+	}
+}

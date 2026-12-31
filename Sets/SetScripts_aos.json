@@ -7071,7 +7071,8 @@
 				},
 				{
 					"name": "discard",
-					"subject": "self"
+					"subject": "self",
+					"is_cost": true,
 				},
 				{
 					"name": "mod_tokens",

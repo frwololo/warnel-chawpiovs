@@ -109,7 +109,7 @@ const MENU_SETTINGS = {
 			"text_rect": Rect2(65, 25, 480, 100),
 			"halftone": {"from": Vector2(0.45, 0.4), "to": Vector2(0.05, 0.9), "cell": 12.0, "max_radius": 0.32}},
 		"DeckBuilder": {"image": "deck_editor_bg.png", "center": Vector2(1570, 574), "scale": Vector2(0.72, 0.72), "text": "BTN_DECK_EDITOR",
-			"text_rect": Rect2(60, 85, 320, 215), "text_rotation": -20.0, "text_lines": 2,
+			"text_rect": Rect2(60, 90, 320, 215), "text_rotation": -20.0, "text_lines": 2, "text_font_size": 80,
 			"halftone": {"from": Vector2(0.45, 0.45), "to": Vector2(0.55, 1.0), "cell": 16.0, "max_radius": 0.35}},
 		"Options": {"image": "options.png", "center": Vector2(199, 1017), "scale": Vector2(0.85, 0.85), "text": "BTN_OPTIONS"},
 		"Exit": {"image": "exit_bg.png", "center": Vector2(1772, 994), "scale": Vector2(0.55, 0.55), "rotation": -23.2, "text": "BTN_EXIT",
@@ -602,6 +602,8 @@ func _build_buttons():
 		if button is TextureButton and settings.has("halftone"):
 			_set_halftone(button, settings["halftone"])
 		v_buttons.add_child(button)
+		#once in the tree: the label counts its lines only then
+		_fit_button_text(button)
 		_place_button(button)
 		button.connect("focus_entered", self, "_on_menu_button_focus", [button, true])
 		button.connect("focus_exited", self, "_on_menu_button_focus", [button, false])
@@ -621,7 +623,6 @@ func _add_button_text(button: TextureButton, settings: Dictionary):
 	label.text = settings["text"]
 	button.add_child(label)
 	_style_button_text(button, false)
-	_fit_button_text(button)
 
 #halftone dots on a button's background (MENU_SETTINGS "buttons" "halftone")
 func _set_halftone(button: TextureButton, halftone: Dictionary):
@@ -661,31 +662,32 @@ func _fit_button_text(button: Control):
 	var outline = settings.get("text_outline_size", defaults["outline_size"])
 	var text = tr(settings["text"])
 	var size = settings.get("text_font_size", defaults["font_size"])
+	label.autowrap = lines > 1
+	label.max_lines_visible = -1
+	label.rect_position = rect.position
+	label.rect_size = rect.size
 	var font: DynamicFont
 	while true:
 		font = _menu_font(size, defaults["font"], outline)
-		if size <= defaults["font_size_min"] or _text_fits(font, text, rect.size, lines):
+		label.add_font_override("font", font)
+		label.rect_size = rect.size
+		if size <= defaults["font_size_min"] or _label_fits(label, font, text, rect.size, lines):
 			break
 		size -= 2
-	label.add_font_override("font", font)
-	label.autowrap = lines > 1
 	label.max_lines_visible = lines
-	label.rect_position = rect.position
-	label.rect_size = rect.size
 	label.rect_pivot_offset = rect.size / 2
 	label.rect_rotation = settings.get("text_rotation", 0.0)
 
-#text fits in size, wrapped on at most lines lines (one: no wrapping)
-static func _text_fits(font: Font, text: String, size: Vector2, lines: int) -> bool:
+#the label's text fits in size, on at most lines lines (one: no wrapping).
+#Wrapped: the label's own line count (its word wrap differs from the font's
+#measure: "Editor de mazos" took 3 lines where the font counted 2)
+static func _label_fits(label: Label, font: Font, text: String, size: Vector2, lines: int) -> bool:
 	if lines <= 1:
 		var one_line = font.get_string_size(text)
 		return one_line.x <= size.x and font.get_height() <= size.y
-	for word in text.split(" ", false):
-		if font.get_string_size(word).x > size.x:
-			return false
-	var wrapped = font.get_wordwrap_string_size(text, size.x)
-	var line_count = int(round(wrapped.y / font.get_height()))
-	return line_count <= lines and wrapped.y <= size.y
+	var line_count = label.get_line_count()
+	var height = line_count * (font.get_height() + label.get_constant("line_spacing"))
+	return line_count <= lines and height <= size.y
 
 #where the button can be hovered and clicked: settings "click_area" (see
 #MENU_SETTINGS["buttons"]). By default only the image's visible pixels (the

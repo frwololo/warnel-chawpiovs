@@ -66,25 +66,25 @@ alignment = 1
 
 [node name="VersionLabel" type="Label" parent="MenuCanvas/VersionBox/VBox"]
 unique_name_in_owner = true
-margin_top = 166.0
+margin_top = 172.0
 margin_right = 428.0
-margin_bottom = 196.0
+margin_bottom = 198.0
 text = "#1.0.0"
 align = 1
 
 [node name="CardsLabel" type="Label" parent="MenuCanvas/VersionBox/VBox"]
 unique_name_in_owner = true
-margin_top = 199.0
+margin_top = 201.0
 margin_right = 428.0
-margin_bottom = 229.0
+margin_bottom = 227.0
 align = 1
 
 [node name="LinkButton" type="LinkButton" parent="MenuCanvas/VersionBox/VBox"]
 unique_name_in_owner = true
-margin_left = 119.0
-margin_top = 232.0
-margin_right = 309.0
-margin_bottom = 262.0
+margin_left = 137.0
+margin_top = 230.0
+margin_right = 291.0
+margin_bottom = 256.0
 size_flags_horizontal = 4
 text = "BTN_WHATS_NEW"
 
@@ -176,7 +176,7 @@ alignment = 2
 
 [node name="FolderLabel" type="RichTextLabel" parent="ScreenOverlay/InfoBox"]
 unique_name_in_owner = true
-margin_top = 9.0
+margin_top = 3.0
 margin_right = 1080.0
 margin_bottom = 27.0
 rect_min_size = Vector2( 1080, 0 )

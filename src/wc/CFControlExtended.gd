@@ -741,6 +741,11 @@ func _load_one_card_definition(card_data, box_name:= "core", fanmade = false):
 	for key in patches:
 		card_data[key] = patches[key]	
 
+	#MC4DB has an alt_art entry which is a bool, we erase that to avoid conflict
+	if card_data.has("alt_art"):
+		if typeof(card_data["alt_art"]) != TYPE_DICTIONARY:
+			card_data.erase("alt_art")
+	
 	var alt_art = get_alternate_art_data().get(card_id, {})
 	if alt_art:
 		card_data["alt_art"] = alt_art

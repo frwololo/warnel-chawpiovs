@@ -26,7 +26,8 @@ var _button: Control = null
 var _hovered := false
 var _hot := false
 var _grey: ShaderMaterial
-#where the button was (it can move): redrawn when it changes
+#where the button was when the frame was last drawn (it can move, and be
+#drawn before the button's container has placed it): redrawn when it changes
 var _last_geometry = null
 
 func _ready():
@@ -70,9 +71,7 @@ func _process(_delta):
 		return
 	#the focus with a gamepad (the input can change without a signal)
 	_update_hot()
-	var geometry = _tab_geometry()
-	if geometry != _last_geometry:
-		_last_geometry = geometry
+	if _tab_geometry() != _last_geometry:
 		update()
 
 func _update_hot() -> void:
@@ -130,6 +129,7 @@ func _draw():
 	draw_line(Vector2(right, 0), Vector2(right, rect_size.y), color, width)
 	draw_line(Vector2(0, bottom), Vector2(rect_size.x, bottom), color, width)
 	var tab = _tab_geometry()
+	_last_geometry = tab
 	if tab == null or tab[0] > 0:
 		draw_line(Vector2(left, 0), Vector2(left, rect_size.y), color, width)
 		return

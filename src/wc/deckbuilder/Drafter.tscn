@@ -1,7 +1,7 @@
 [gd_scene load_steps=7 format=2]
 
 [ext_resource path="res://src/wc/deckbuilder/Drafter.gd" type="Script" id=1]
-[ext_resource path="res://themes/darktheme/darktheme.theme" type="Theme" id=2]
+[ext_resource path="res://themes/comic/comic.tres" type="Theme" id=2]
 [ext_resource path="res://src/wc/deckbuilder/CompactDeckContainer.tscn" type="PackedScene" id=3]
 [ext_resource path="res://src/wc/cards/SimpleCardDisplay.tscn" type="PackedScene" id=4]
 [ext_resource path="res://src/wc/deckbuilder/SimpleCardList.tscn" type="PackedScene" id=5]

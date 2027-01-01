@@ -11,7 +11,7 @@ signal closed()
 
 const LogText = preload("res://src/wc/log/LogText.gd")
 const SummaryTimeline = preload("res://src/wc/board/SummaryTimeline.gd")
-const THEME_PATH := "res://themes/darktheme/darktheme.theme"
+const THEME_PATH := "res://themes/comic/comic.tres"
 const TITLE_FONT := "res://fonts/Bangers-Regular.ttf"
 
 const VICTORY_COLOR := Color("#ffd479")

@@ -40,7 +40,7 @@ func _ready():
 	init_button_signals(self)
 	
 	file_dialog.connect("file_selected", self, "_on_file_selected")	
-	file_dialog.set_theme(load("res://themes/darktheme/darktheme.theme"))
+	file_dialog.set_theme(load("res://themes/comic/comic.tres"))
 	resize()
 	self.visible = false
 	select_tab("general")

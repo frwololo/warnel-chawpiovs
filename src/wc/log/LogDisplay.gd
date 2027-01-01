@@ -12,7 +12,7 @@ extends Node2D
 
 const LogTicker = preload("res://src/wc/log/LogTicker.gd")
 const LogWindow = preload("res://src/wc/log/LogWindow.gd")
-const THEME_PATH := "res://themes/darktheme/darktheme.theme"
+const THEME_PATH := "res://themes/comic/comic.tres"
 const ARROW_TEXTURE := "res://assets/icons/up_metal.png"
 
 #all sizes below are for a 1920x1080 screen, scaled by

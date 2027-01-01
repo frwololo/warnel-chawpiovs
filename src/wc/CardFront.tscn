@@ -2,7 +2,7 @@
 
 [ext_resource path="res://fonts/Xolonium-Regular.ttf" type="DynamicFontData" id=1]
 [ext_resource path="res://src/wc/CardFront.gd" type="Script" id=2]
-[ext_resource path="res://themes/darktheme/darktheme.theme" type="Theme" id=3]
+[ext_resource path="res://themes/comic/comic.tres" type="Theme" id=3]
 [ext_resource path="res://assets/icons/rupee.png" type="Texture" id=5]
 [ext_resource path="res://src/wc/cards/NameStyle.tres" type="StyleBox" id=6]
 

@@ -62,7 +62,6 @@ onready var caption_shadow:ColorRect = get_node("%CaptionShadow")
 onready var text_box:Control = get_node("%MarginContainer")
 #the OK button's focus outline (StackEventDisplay.tscn): for the keyboard
 #and the gamepad only, the mouse has the hover style
-onready var _ok_focus_style:StyleBox = ok_button.get_stylebox("focus")
 var _ok_focus_hidden = null
 #a tip's caption, picked once among the CAPTION_MEANWHILE texts ("|" between
 #them). Its own generator: not the game's (deterministic) one
@@ -82,20 +81,20 @@ const COVERING_ALPHA = 0.4
 #how fast the display fades out/in (alpha per second)
 const FADE_SPEED = 4.0
 
-#comic look (StackEventDisplay.tscn holds the colors and borders)
+#comic look: colors, borders and fonts come from the theme (type variations
+#ComicPanel, TabButton, Caption, AlertCaption, PaperPanel, PaperText and
+#ComicButton in themes/comic/comic.tres)
 #the card image is tilted, like a panel pasted on the page (degrees)
 const CARD_TILT = -2.0
 #the caption's box around its text: padding (pixels), slant of the
 #parallelogram (comic_panel.gdshader) and its shadow's offset
 const CAPTION_PADDING = Vector2(8, 3)
 const CAPTION_SHADOW_OFFSET = Vector2(4, 4)
-#"Interrupt!" matters (a player can react): crimson box, off-white Bangers.
-#The other captions are flavor: off-white box, ink text (the scene's)
-const INTERRUPT_CAPTION_COLOR = Color(0.75, 0.06, 0.13)
-const INTERRUPT_CAPTION_TEXT_COLOR = Color(0.93, 0.92, 0.88)
-const INTERRUPT_CAPTION_FONT_SIZE = 24
-const INTERRUPT_CAPTION_FONT_DATA = preload("res://themes/darktheme/fonts/Bangers/Bangers-Regular.ttf")
-var _interrupt_caption_font: DynamicFont = null
+#"Interrupt!" matters (a player can react): the AlertCaption look. The
+#other captions are flavor: the Caption look. Their box's color is the
+#theme's "box_color" of these types
+const CAPTION_TYPE = "Caption"
+const ALERT_CAPTION_TYPE = "AlertCaption"
 #entrance: the display grows from this share of its size, overshooting a
 #little (TRANS_BACK), and turns back from POP_ROTATION degrees
 const POP_SCALE = 0.6
@@ -163,9 +162,6 @@ func _process(delta):
 
 		rect_size = control.rect_size
 		rect_position = control.rect_position
-		#the printed dots of the panel (halftone_panel.gdshader) span it
-		if control.material is ShaderMaterial and control.material.get_shader_param("panel_size") != control.rect_size:
-			control.material.set_shader_param("panel_size", control.rect_size)
 	init_display()
 	show_arrows()
 
@@ -375,34 +371,20 @@ func _update_caption():
 	_style_caption(interrupt)
 	_layout_caption()
 
-#"Interrupt!" stands out (see INTERRUPT_CAPTION_*), the others keep the
-#scene's style. The first call saves the scene's colors
-var _caption_colors_saved := false
-var _caption_box_color: Color
-var _caption_text_color: Color
+#"Interrupt!" stands out (ALERT_CAPTION_TYPE), the others are flavor
+#(CAPTION_TYPE). The first call measures the flavor caption's bottom
+var _caption_bottom_saved := false
 func _style_caption(interrupt: bool):
-	if !_caption_colors_saved:
-		_caption_colors_saved = true
-		#with the scene's font, before any change
+	if !_caption_bottom_saved:
+		_caption_bottom_saved = true
+		caption.theme_type_variation = CAPTION_TYPE
 		_caption_bottom = caption.rect_position.y + caption.get_combined_minimum_size().y
-		_caption_box_color = caption_box.color
-		_caption_text_color = caption.get_color("font_color")
-	if interrupt:
-		if !_interrupt_caption_font:
-			_interrupt_caption_font = DynamicFont.new()
-			_interrupt_caption_font.font_data = INTERRUPT_CAPTION_FONT_DATA
-			_interrupt_caption_font.size = INTERRUPT_CAPTION_FONT_SIZE
-			_interrupt_caption_font.use_filter = true
-		caption_box.color = INTERRUPT_CAPTION_COLOR
-		caption.add_color_override("font_color", INTERRUPT_CAPTION_TEXT_COLOR)
-		caption.add_font_override("font", _interrupt_caption_font)
-	else:
-		caption_box.color = _caption_box_color
-		caption.add_color_override("font_color", _caption_text_color)
-		caption.add_font_override("font", null)
+	caption.theme_type_variation = ALERT_CAPTION_TYPE if interrupt else CAPTION_TYPE
+	if caption.has_color("box_color"):
+		caption_box.color = caption.get_color("box_color")
 
 #the parallelogram and its shadow, around the caption's (translated) text
-#(its bottom stays where the scene's caption's is, see _style_caption: a
+#(its bottom stays where the flavor caption's is, see _style_caption: a
 #bigger one, "Interrupt!", grows upward, not over the card's title)
 var _caption_bottom := 0.0
 func _layout_caption():
@@ -479,7 +461,7 @@ func load_text():
 					text_loaded = text
 					set_text_loaded(text_loaded)
 					return		
-		text_loaded = owner_card.get_printed_text()
+		text_loaded = owner_card.get_printed_text("generic")
 		set_text_loaded(text_loaded)
 		return
 			
@@ -801,7 +783,8 @@ func _update_ok_focus_style():
 	if hidden == _ok_focus_hidden:
 		return
 	_ok_focus_hidden = hidden
-	ok_button.add_stylebox_override("focus", StyleBoxEmpty.new() if hidden else _ok_focus_style)
+	#null: the theme's
+	ok_button.add_stylebox_override("focus", StyleBoxEmpty.new() if hidden else null)
 
 func _on_OKButton_pressed():
 	if ok_checkbox.pressed:

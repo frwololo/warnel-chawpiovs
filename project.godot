@@ -629,6 +629,10 @@ singletons.HTML5=[  ]
 export=false
 transp=false
 
+[gui]
+
+theme/custom="res://themes/comic/comic.tres"
+
 [input]
 
 ui_accept={

@@ -173,8 +173,8 @@ visible = false
 margin_top = 252.0
 margin_right = 140.0
 margin_bottom = 266.0
-custom_colors/font_color = Color( 1, 0.6, 0.4, 1 )
 autowrap = true
+theme_type_variation = "AccentLabel"
 
 [node name="Mode1" type="VBoxContainer" parent="PanelContainer"]
 unique_name_in_owner = true

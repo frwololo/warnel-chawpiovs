@@ -37,7 +37,8 @@ const TICKER_CHECK_SECONDS := 0.25
 const TICKER_SETTLE_CHECKS := 6
 const TICKER_MOVE_SPEED := 1.5
 const SLIDE_SECONDS := 0.2
-const HOVER_COLOR := Color(1, 0.588, 0.467)
+#the tab when hovered: the theme's accent (AccentLabel)
+var _hover_color := Color(1, 1, 1)
 
 var ticker
 var window
@@ -62,6 +63,7 @@ var _ticker_move_votes := 0
 
 func _ready():
 	var theme = load(THEME_PATH)
+	_hover_color = theme.get_color("font_color_hover", "AccentLabel")
 
 	#the ticker is below the stack announces: a StackEventDisplay can go
 	#down to z 0 (when it waits for the OK button). At the same z, what
@@ -192,8 +194,8 @@ func _input(event):
 
 func _on_tab_hover(hovered: bool):
 	if hovered:
-		_tab_label.add_color_override("font_color", HOVER_COLOR)
-		_tab_arrow.modulate = HOVER_COLOR
+		_tab_label.add_color_override("font_color", _hover_color)
+		_tab_arrow.modulate = _hover_color
 	else:
 		_tab_label.add_color_override("font_color", Color(1, 1, 1))
 		_tab_arrow.modulate = Color(1, 1, 1)

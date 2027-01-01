@@ -74,6 +74,7 @@ func do_preload():
 
 		#header		
 		var label = Label.new()
+		label.theme_type_variation = "SmallHeader"
 		label.text = header.to_upper() 
 		phase_info.add_child(label)
 		all_phase_headers.append(label)
@@ -153,7 +154,7 @@ func _game_step_about_to_start(_trigger_object, details:Dictionary):
 			if i == header_index:
 				header.remove_color_override("font_color")
 			else:
-				header.add_color_override("font_color", Color(0.3, 0.3, 0.3))
+				header.add_color_override("font_color", header.get_color("font_color_inactive"))
 		for icon in all_phase_icons:
 			if icon.mode == header_index:
 				if header_index in one_hero_per_step:

@@ -143,7 +143,7 @@ const MENU_SETTINGS = {
 	#(the text shrinks until it fits its text_rect), colors (hover: under the
 	#mouse or the gamepad's focus), outline
 	"text_buttons": {"font": "res://themes/darktheme/fonts/Bangers/Bangers-Regular.ttf",
-		"halftone_color": Color(0.35, 0.35, 0.37), "halftone_hover_color": Color(0.75, 0.06, 0.13),
+		"halftone_color": Color(0.55, 0.55, 0.58), "halftone_hover_color": Color(0.75, 0.06, 0.13),
 		"font_size": 120, "font_size_min": 24, "color": Color(0.02, 0.02, 0.03),
 		"hover_color": Color(0.75, 0.06, 0.13), "outline_size": 0, "outline_color": Color(0.02, 0.02, 0.03)},
 

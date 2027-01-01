@@ -8,6 +8,8 @@ const menu_switch_time = 0.35
 
 const CampaignStateScript = preload("res://src/wc/campaign/CampaignState.gd")
 const CampaignDataScript = preload("res://src/wc/campaign/CampaignData.gd")
+#text buttons' backgrounds: halftone dots (MENU_SETTINGS buttons "halftone")
+const HALFTONE_BG_SHADER = preload("res://src/wc/shaders/halftone_bg.gdshader")
 
 #
 # LAYOUT: the menu is drawn on a canvas the size of the background image
@@ -85,17 +87,35 @@ const MENU_SETTINGS = {
 	#image buttons, by the name on_button_pressed() knows. "center": where the
 	#image's center goes, "rotation": degrees, clockwise.
 	#"text": shown instead when the image is missing
+	#"text_rect": the button is a text button: "image" is its background and
+	#"text" (a translation key) is written in Bangers inside text_rect (in the
+	#image's pixels, it may go past the image: a line is taller than the
+	#letters), centered, as big as fits (see "text_buttons"), turned
+	#by "text_rotation" (degrees, clockwise). "text_lines": how many lines the
+	#text may wrap on (1). "text_color", "text_hover_color",
+	#"text_outline_size", "text_font_size" replace the "text_buttons" ones
+	#"hover_modulate": the button's image (not its text) is tinted with this
+	#color when hovered or focused
 	#"click_area": where the mouse hovers and clicks the button. "image" (the
 	#default): its visible pixels only (overlapping images don't steal each
 	#other's clicks). "rect": the whole image, transparent parts included. A
 	#number: the visible pixels grown by that many pixels
 	"buttons": {
-		"SinglePlayer": {"image": "sivgle.png", "center": Vector2(930, 680), "scale": Vector2(1.1, 1.1), "text": "BTN_SINGLE_PLAYER"},
-		"Multiplayer": {"image": "wulti.png", "center": Vector2(999, 860), "scale": Vector2(1.1, 1.1), "text": "BTN_MULTIPLAYER"},
-		"DeckBuilder": {"image": "deck_editor.png", "center": Vector2(1570, 574), "scale": Vector2(0.72, 0.72), "text": "BTN_DECK_EDITOR"},
+		"SinglePlayer": {"image": "single_bg.png", "center": Vector2(930, 680), "scale": Vector2(1.1, 1.1), "text": "BTN_SINGLE_PLAYER",
+			"text_rect": Rect2(100, 30, 500, 110),
+			"halftone": {"from": Vector2(0.55, 0.4), "to": Vector2(0.95, 0.9), "cell": 12.0, "max_radius": 0.32}},
+
+		"Multiplayer": {"image": "multi_bg.png", "center": Vector2(999, 860), "scale": Vector2(1.1, 1.1), "text": "BTN_MULTIPLAYER",
+			"text_rect": Rect2(65, 25, 480, 100),
+			"halftone": {"from": Vector2(0.45, 0.4), "to": Vector2(0.05, 0.9), "cell": 12.0, "max_radius": 0.32}},
+		"DeckBuilder": {"image": "deck_editor_bg.png", "center": Vector2(1570, 574), "scale": Vector2(0.72, 0.72), "text": "BTN_DECK_EDITOR",
+			"text_rect": Rect2(60, 85, 320, 215), "text_rotation": -20.0, "text_lines": 2,
+			"halftone": {"from": Vector2(0.45, 0.45), "to": Vector2(0.55, 1.0), "cell": 16.0, "max_radius": 0.35}},
 		"Options": {"image": "options.png", "center": Vector2(199, 1017), "scale": Vector2(0.85, 0.85), "text": "BTN_OPTIONS"},
-		"Exit": {"image": "exit.png", "center": Vector2(1772, 994), "scale": Vector2(0.55, 0.55), "rotation": -23.2, "text": "BTN_EXIT",
-			"click_area": "rect"},
+		"Exit": {"image": "exit_bg.png", "center": Vector2(1772, 994), "scale": Vector2(0.55, 0.55), "rotation": -23.2, "text": "BTN_EXIT",
+			"click_area": "rect", "text_rect": Rect2(30, -25, 245, 135),
+			"text_color": Color(0.93, 0.92, 0.88), "text_outline_size": 3,
+			"hover_modulate": Color(0.75, 0.06, 0.13)},
 		"Credits": {"image": "credits.png", "center": Vector2(160, 150), "scale": Vector2(0.9, 0.9), "text": "BTN_CREDITS"},		
 
 	},
@@ -118,6 +138,14 @@ const MENU_SETTINGS = {
 	},
 	"focus_order": ["SinglePlayer", "Multiplayer", "DeckBuilder", "Exit", "Options",
 		"FullscreenCheck", "LangButton", "Tests", "Credits", "LinkButton"],
+
+	#text buttons ("text_rect" in "buttons"): font, largest and smallest size
+	#(the text shrinks until it fits its text_rect), colors (hover: under the
+	#mouse or the gamepad's focus), outline
+	"text_buttons": {"font": "res://themes/darktheme/fonts/Bangers/Bangers-Regular.ttf",
+		"halftone_color": Color(0.02, 0.02, 0.03), "halftone_hover_color": Color(0.75, 0.06, 0.13),
+		"font_size": 120, "font_size_min": 24, "color": Color(0.02, 0.02, 0.03),
+		"hover_color": Color(0.75, 0.06, 0.13), "outline_size": 0, "outline_color": Color(0.02, 0.02, 0.03)},
 
 	#an image button under the mouse (or the gamepad's focus) zooms
 	"hover_scale": 1.15,
@@ -316,20 +344,25 @@ func _menu_image(file_name: String) -> Texture:
 func _layer_image(file_name: String) -> Texture:
 	return WCUtils.load_texture_with_user_override(MENU_DIR.replace("res://", "") + file_name)
 
-#the menu font at that size (cached), the fallback font when it's missing
-func _menu_font(size: int) -> DynamicFont:
-	if _fonts.has(size):
-		return _fonts[size]
-	var path = MENU_SETTINGS["font"]
+#the menu font at that size (cached), the fallback font when it's missing.
+#font_path: another font than MENU_SETTINGS "font". outline_size: a black outline
+func _menu_font(size: int, font_path: String = "", outline_size: int = 0) -> DynamicFont:
+	var path = font_path if font_path else MENU_SETTINGS["font"]
+	var key = [size, path, outline_size]
+	if _fonts.has(key):
+		return _fonts[key]
 	if !ResourceLoader.exists(path):
 		path = MENU_SETTINGS["fallback_font"]
 	var font = DynamicFont.new()
 	font.font_data = load(path)
 	font.size = size
+	if outline_size > 0:
+		font.outline_size = outline_size
+		font.outline_color = MENU_SETTINGS["text_buttons"]["outline_color"]
 	#the canvas is scaled down: smoother text
 	font.use_filter = true
 	font.use_mipmaps = true
-	_fonts[size] = font
+	_fonts[key] = font
 	return font
 
 func _build_layers():
@@ -564,6 +597,10 @@ func _build_buttons():
 		button.name = button_name
 		button.focus_mode = Control.FOCUS_ALL
 		button.set_meta("settings", settings)
+		if button is TextureButton and settings.has("text_rect"):
+			_add_button_text(button, settings)
+		if button is TextureButton and settings.has("halftone"):
+			_set_halftone(button, settings["halftone"])
 		v_buttons.add_child(button)
 		_place_button(button)
 		button.connect("focus_entered", self, "_on_menu_button_focus", [button, true])
@@ -572,6 +609,83 @@ func _build_buttons():
 		button.connect("mouse_entered", self, "_on_menu_button_focus", [button, true])		
 	exit_button = v_buttons.get_node("Exit")
 	deckbuild_button = v_buttons.get_node("DeckBuilder")
+
+#a text button: its label, inside its background (MENU_SETTINGS "buttons"
+#"text_rect"). Not clickable itself: the button under it is
+func _add_button_text(button: TextureButton, settings: Dictionary):
+	var label = Label.new()
+	label.name = "Text"
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	label.align = Label.ALIGN_CENTER
+	label.valign = Label.VALIGN_CENTER
+	label.text = settings["text"]
+	button.add_child(label)
+	_style_button_text(button, false)
+	_fit_button_text(button)
+
+#halftone dots on a button's background (MENU_SETTINGS "buttons" "halftone")
+func _set_halftone(button: TextureButton, halftone: Dictionary):
+	var defaults = MENU_SETTINGS["text_buttons"]
+	var material = ShaderMaterial.new()
+	material.shader = HALFTONE_BG_SHADER
+	material.set_shader_param("dot_color", defaults["halftone_color"])
+	material.set_shader_param("hover_color", defaults["halftone_hover_color"])
+	material.set_shader_param("hover", 0.0)
+	for param in ["from", "to", "cell", "max_radius"]:
+		if halftone.has(param):
+			material.set_shader_param(param, halftone[param])
+	button.material = material
+
+#its color: hovered (or focused) or not
+func _style_button_text(button: Control, hovered: bool):
+	var label: Label = button.get_node_or_null("Text")
+	if !label:
+		return
+	var settings = button.get_meta("settings")
+	var defaults = MENU_SETTINGS["text_buttons"]
+	var color = settings.get("text_color", defaults["color"])
+	if hovered:
+		color = settings.get("text_hover_color", defaults["hover_color"])
+	label.add_color_override("font_color", color)
+
+#the largest font size at which the (translated) text fits its text_rect, on
+#at most "text_lines" lines
+func _fit_button_text(button: Control):
+	var label: Label = button.get_node_or_null("Text")
+	if !label:
+		return
+	var settings = button.get_meta("settings")
+	var defaults = MENU_SETTINGS["text_buttons"]
+	var rect: Rect2 = settings["text_rect"]
+	var lines = settings.get("text_lines", 1)
+	var outline = settings.get("text_outline_size", defaults["outline_size"])
+	var text = tr(settings["text"])
+	var size = settings.get("text_font_size", defaults["font_size"])
+	var font: DynamicFont
+	while true:
+		font = _menu_font(size, defaults["font"], outline)
+		if size <= defaults["font_size_min"] or _text_fits(font, text, rect.size, lines):
+			break
+		size -= 2
+	label.add_font_override("font", font)
+	label.autowrap = lines > 1
+	label.max_lines_visible = lines
+	label.rect_position = rect.position
+	label.rect_size = rect.size
+	label.rect_pivot_offset = rect.size / 2
+	label.rect_rotation = settings.get("text_rotation", 0.0)
+
+#text fits in size, wrapped on at most lines lines (one: no wrapping)
+static func _text_fits(font: Font, text: String, size: Vector2, lines: int) -> bool:
+	if lines <= 1:
+		var one_line = font.get_string_size(text)
+		return one_line.x <= size.x and font.get_height() <= size.y
+	for word in text.split(" ", false):
+		if font.get_string_size(word).x > size.x:
+			return false
+	var wrapped = font.get_wordwrap_string_size(text, size.x)
+	var line_count = int(round(wrapped.y / font.get_height()))
+	return line_count <= lines and wrapped.y <= size.y
 
 #where the button can be hovered and clicked: settings "click_area" (see
 #MENU_SETTINGS["buttons"]). By default only the image's visible pixels (the
@@ -605,8 +719,16 @@ func _on_menu_button_focus(button: Control, focused: bool):
 	var scale = button.get_meta("base_scale")
 	if focused:
 		scale *= MENU_SETTINGS["hover_scale"]
-	var tween = button.create_tween().set_trans(Tween.TRANS_SINE)
+	var tween = button.create_tween().set_trans(Tween.TRANS_SINE).set_parallel(true)
 	tween.tween_property(button, "rect_scale", scale, MENU_SETTINGS["hover_duration"])
+	var hover_modulate = button.get_meta("settings").get("hover_modulate") if button.has_meta("settings") else null
+	if typeof(hover_modulate) == TYPE_COLOR:
+		tween.tween_property(button, "self_modulate", hover_modulate if focused else Color(1, 1, 1),
+				MENU_SETTINGS["hover_duration"])
+	if button.material is ShaderMaterial:
+		tween.tween_property(button.material, "shader_param/hover", 1.0 if focused else 0.0,
+				MENU_SETTINGS["hover_duration"])
+	_style_button_text(button, focused)
 
 #the control a "focus" entry names: an image button, or a unique name
 func _menu_control(control_name: String) -> Control:
@@ -777,6 +899,7 @@ func _on_locale_changed(_locale):
 			button.texture_normal = _menu_image(settings["image"])
 			_set_click_mask(button, button.texture_normal, settings)
 			_place_button(button)
+			_fit_button_text(button)
 	_style_top_left_text()
 	_style_version_box()
 	var stripe_texture = _menu_image(MENU_SETTINGS["options_stack"]["stripe"])

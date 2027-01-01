@@ -1,0 +1,31 @@
+--- src/wc/MainMenu.gd
++++ src/wc/MainMenu.gd
+@@ -96,17 +98,25 @@ const MENU_SETTINGS = {
+ 	#"text_outline_size", "text_font_size" replace the "text_buttons" ones
+ 	#"hover_modulate": the button's image (not its text) is tinted with this
+ 	#color when hovered or focused
++	#"halftone": dots on the image's light parts (halftone_bg.gdshader), in
++	#ink, crimson when hovered or focused (the "text_buttons" colors). "from" /
++	#"to" (0 to 1 across the image): where they start and where they are
++	#largest; "cell": grid step in the image's pixels; "max_radius": largest
++	#dot, share of the cell
+ 	#"click_area": where the mouse hovers and clicks the button. "image" (the
+ 	#default): its visible pixels only (overlapping images don't steal each
+ 	#other's clicks). "rect": the whole image, transparent parts included. A
+ 	#number: the visible pixels grown by that many pixels
+ 	"buttons": {
+ 		"SinglePlayer": {"image": "single_bg.png", "center": Vector2(930, 680), "scale": Vector2(1.1, 1.1), "text": "BTN_SINGLE_PLAYER",
+-			"text_rect": Rect2(100, 30, 500, 110)},
++			"text_rect": Rect2(100, 30, 500, 110),
++			"halftone": {"from": Vector2(0.55, 0.4), "to": Vector2(0.95, 0.9), "cell": 12.0, "max_radius": 0.32}},
+ 		"Multiplayer": {"image": "multi_bg.png", "center": Vector2(999, 860), "scale": Vector2(1.1, 1.1), "text": "BTN_MULTIPLAYER",
+-			"text_rect": Rect2(65, 25, 480, 100)},
++			"text_rect": Rect2(65, 25, 480, 100),
++			"halftone": {"from": Vector2(0.45, 0.4), "to": Vector2(0.05, 0.9), "cell": 12.0, "max_radius": 0.32}},
+ 		"DeckBuilder": {"image": "deck_editor_bg.png", "center": Vector2(1570, 574), "scale": Vector2(0.72, 0.72), "text": "BTN_DECK_EDITOR",
+-			"text_rect": Rect2(90, 100, 320, 215), "text_rotation": -20.0, "text_lines": 2},
++			"text_rect": Rect2(90, 100, 320, 215), "text_rotation": -20.0, "text_lines": 2,
++			"halftone": {"from": Vector2(0.45, 0.45), "to": Vector2(0.55, 1.0), "cell": 16.0, "max_radius": 0.35}},
+ 		"Options": {"image": "options.png", "center": Vector2(199, 1017), "scale": Vector2(0.85, 0.85), "text": "BTN_OPTIONS"},
+ 		"Exit": {"image": "exit_bg.png", "center": Vector2(1772, 994), "scale": Vector2(0.55, 0.55), "rotation": -23.2, "text": "BTN_EXIT",
+ 			"click_area": "rect", "text_rect": Rect2(30, -25, 245, 135),

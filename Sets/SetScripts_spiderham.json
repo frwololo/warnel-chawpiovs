@@ -368,11 +368,19 @@
 					]
 				},
 				{
+					"name": "forget_variable",
+					"var_name": "even_the_odds_defeated"
+				},
+				{
 					"name": "thwart",
 					"amount": "count_players",
 					"subject": "boardseek",
 					"subject_count": "all",
 					"filter_state_seek": ["side_scheme"]
+				},
+				{
+					"name": "sequence",
+					"sequence_ability": "do_damage"
 				}
 			]
 		},
@@ -382,12 +390,34 @@
 			},
 			"all": [
 				{
-					"name": "deal_damage",
-					"amount": 1,
-					"subject": "villain"
+					"name": "save_variable",
+					"var_name": "even_the_odds_defeated",
+					"var_type": "int",
+					"value": 1,
+					"mode": "add"
 				}
 			]
-		}
+		},
+		"do_damage": {
+			"all": [
+				{
+					"name": "deal_damage",
+					"amount": {
+						"func_name": "get_subject_int_variable",
+						"func_params": {
+							"subject": "self",
+							"variable": "even_the_odds_defeated"
+						}
+					},
+					"subject": "villain"
+				},
+				{
+					"name": "forget_variable",
+					"var_name": "even_the_odds_defeated"
+				}
+			]
+		},
+		"_comments": "Each side scheme it defeats is counted (interrupt_card_dies), then the total is dealt once, when everything is finalized (sequence): per scheme, the damage was dealt while The Red House (Red Skull cannot take damage) could still be in play"
 	},
 	"Followed": {
 		"attach_upgrade_to_target": {

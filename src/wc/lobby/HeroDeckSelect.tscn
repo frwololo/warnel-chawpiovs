@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=2]
+[gd_scene load_steps=12 format=2]
 
 [ext_resource path="res://src/wc/lobby/HeroDeckSelect.gd" type="Script" id=1]
 [ext_resource path="res://src/wc/deckbuilder/DeckContainer.tscn" type="PackedScene" id=2]
@@ -6,6 +6,19 @@
 [ext_resource path="res://assets/icons/stats.png" type="Texture" id=4]
 [ext_resource path="res://assets/icons/trash_hover.png" type="Texture" id=5]
 [ext_resource path="res://assets/icons/stats_hover.png" type="Texture" id=6]
+[ext_resource path="res://src/wc/HalftonePanel.gd" type="Script" id=7]
+[ext_resource path="res://src/wc/shaders/halftone_panel.gdshader" type="Shader" id=8]
+
+[sub_resource type="ShaderMaterial" id=3]
+shader = ExtResource( 8 )
+shader_param/panel_size = Vector2( 174, 262 )
+shader_param/dot_color = Color( 0.02, 0.02, 0.03, 1 )
+shader_param/ink_color = Color( 0.02, 0.02, 0.03, 1 )
+shader_param/cell = 9.0
+shader_param/strength = 0.35
+shader_param/from = Vector2( 0.3, 0.2 )
+shader_param/to = Vector2( 1, 1 )
+shader_param/max_radius = 0.42
 
 [sub_resource type="StyleBoxFlat" id=1]
 bg_color = Color( 1, 1, 1, 1 )
@@ -31,9 +44,11 @@ custom_constants/margin_top = -5
 script = ExtResource( 1 )
 
 [node name="PanelContainer" type="PanelContainer" parent="."]
+material = SubResource( 3 )
 margin_top = -5.0
 margin_right = 174.0
 margin_bottom = 257.0
+script = ExtResource( 7 )
 
 [node name="Mode234" type="VBoxContainer" parent="PanelContainer"]
 unique_name_in_owner = true
@@ -173,8 +188,8 @@ visible = false
 margin_top = 252.0
 margin_right = 140.0
 margin_bottom = 266.0
-autowrap = true
 theme_type_variation = "AccentLabel"
+autowrap = true
 
 [node name="Mode1" type="VBoxContainer" parent="PanelContainer"]
 unique_name_in_owner = true

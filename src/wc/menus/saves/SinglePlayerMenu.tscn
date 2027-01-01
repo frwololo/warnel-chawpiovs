@@ -1,9 +1,10 @@
-[gd_scene load_steps=9 format=2]
+[gd_scene load_steps=10 format=2]
 
 [ext_resource path="res://src/wc/menus/saves/SinglePlayerMenu.gd" type="Script" id=1]
 [ext_resource path="res://themes/darktheme/fonts/Ubuntu-L.ttf" type="DynamicFontData" id=2]
 [ext_resource path="res://themes/darktheme/fonts/Bangers/Bangers-Regular.ttf" type="DynamicFontData" id=3]
 [ext_resource path="res://src/wc/menus/saves/SaveDetails.tscn" type="PackedScene" id=4]
+[ext_resource path="res://src/wc/HalftonePanel.gd" type="Script" id=5]
 
 [sub_resource type="DynamicFont" id=2]
 size = 66
@@ -44,6 +45,7 @@ margin_left = 253.0
 margin_top = 126.0
 margin_right = 1667.0
 margin_bottom = 953.0
+script = ExtResource( 5 )
 
 [node name="Margin" type="MarginContainer" parent="Center/Panel"]
 margin_left = 7.0

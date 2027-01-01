@@ -440,18 +440,15 @@
 			"board": [
 				{
 					"name": "nop",
-					"subject": "boardseek_and_choose",
-					"filter_state_seek": "group_identities"
+					"subject": "a_player",
+					"needs_subject": true
 				},
 				{
 					"name": "save_variable",
 					"var_name": "my_player",
 					"var_type": "subject",
-					"value": "previous"
-				},
-				{
-					"name": "nop",
-					"subject": "my_player"
+					"value": "previous",
+					"protect_previous": true
 				},
 				{
 					"name": "deal_damage",
@@ -517,7 +514,7 @@
 				]
 			}
 		},
-		"_comments": "the chosen player is saved as my_player; the nop on my_player right before each minion step makes group_enemies_previous_subject point to that player"
+		"_comments": "the player is chosen at prime (a_player, as Energy Daggers): the minions engaged with them are found at prime too, a player saved in a variable (my_player) is only known once the script runs and the minions of hero 1 were damaged. my_player is saved for do_discard_opt (a separate script, run once it is set)"
 	},
 	"Vibranium Suit": {
 		"special": {

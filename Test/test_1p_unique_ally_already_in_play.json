@@ -1,0 +1,79 @@
+{
+	"_comments": "Unique rule: Mockingbird is in play, the copy in hand can't be played (it isn't shown as playable, the cost check reports the unique rule). Playing it anyway does nothing: no resource spent, it stays in hand",
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Spider-Man"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				"01094"
+			],
+			"schemes": [
+				"01097b"
+			],
+			"identity1": [
+				"Spider-Man"
+			],
+			"allies1": [
+				"01083"
+			],
+			"hand1": [
+				"01083",
+				"Energy",
+				"Strength",
+				"Genius"
+			],
+			"deck1": [
+				"Backflip"
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "play",
+			"value": "01083"
+		},
+		{
+			"type": "other",
+			"value": "wait_a_bit"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Spider-Man"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				"01094"
+			],
+			"schemes": [
+				"01097b"
+			],
+			"identity1": [
+				"Spider-Man"
+			],
+			"allies1": [
+				"01083"
+			],
+			"hand1": [
+				"01083",
+				"Energy",
+				"Strength",
+				"Genius"
+			],
+			"deck1": [
+				"Backflip"
+			]
+		}
+	}
+}

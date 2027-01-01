@@ -1,0 +1,163 @@
+{
+	"_comments": "Spider Bites (Black Panther, hero 2), after his basic attack on Rhino (1 damage): Black Panther is the chosen player, 1 damage to Rhino and to Hydra Bomber (engaged with hero 2), not to Hydra Regular (engaged with hero 1). Kept",
+	"test_conditions": {
+		"bug_type": "card_json",
+		"_comments": "card_json bug indicates the issue was found to be in the card json, not in the engine"
+	},
+	"init": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Spider-Man"
+				}
+			},
+			{
+				"herodeckdata": {
+					"hero": "Black Panther #51001a"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				"01094"
+			],
+			"schemes": [
+				"01097b"
+			],
+			"deck1": [
+				"Backflip"
+			],
+			"enemies1": [
+				"Hydra Regular"
+			],
+			"identity1": [
+				"Spider-Man"
+			],
+			"hand1": [
+				{
+					"card": "01083",
+					"_comments": "MockingBird"
+				},
+				"Energy Absorption"
+			],
+			"deck2": [
+				"Hawkeye - Clint Barton"
+			],
+			"enemies2": [
+				"Hydra Bomber"
+			],
+			"identity2": [
+				"Black Panther #51001a"
+			],
+			"upgrade_support2": [
+				"spider bites"
+			],
+			"hand2": [
+				"Jessica Jones",
+				"Nick Fury"
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "activate",
+			"value": "Black Panther #51001a",
+			"hero": 2
+		},
+		{
+			"type": "choose",
+			"value": "attack",
+			"hero": 2
+		},
+		{
+			"type": "target",
+			"value": "01094",
+			"hero": 2
+		},
+		{
+			"type": "activate",
+			"value": "Black Panther #51001a",
+			"hero": 2,
+			"_comments": "basic power happened, activating special"
+		},
+		{
+			"type": "select",
+			"value": "Black Panther #51001a",
+			"hero": 2
+		},
+		{
+			"type": "choose",
+			"value": "keep",
+			"hero": 2
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "Spider-Man"
+				}
+			},
+			{
+				"herodeckdata": {
+					"hero": "Black Panther #51001a"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				{
+					"card": "01094",
+					"tokens": {
+						"damage": 2
+					}
+				}
+			],
+			"schemes": [
+				"01097b"
+			],
+			"deck1": [
+				"Backflip"
+			],
+			"enemies1": [
+				{
+					"card": "Hydra Regular",
+					"tokens": {}
+				}
+			],
+			"identity1": [
+				"Spider-Man"
+			],
+			"hand1": [
+				{
+					"card": "01083",
+					"_comments": "MockingBird"
+				},
+				"Energy Absorption"
+			],
+			"deck2": [
+				"Hawkeye - Clint Barton"
+			],
+			"enemies2": [
+				{
+					"card": "Hydra Bomber",
+					"tokens": {
+						"damage": 1
+					}
+				}
+			],
+			"identity2": [
+				"Black Panther #51001a"
+			],
+			"upgrade_support2": [
+				"spider bites"
+			],
+			"hand2": [
+				"Jessica Jones",
+				"Nick Fury"
+			]
+		}
+	}
+}

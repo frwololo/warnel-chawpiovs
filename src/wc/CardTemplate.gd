@@ -2073,12 +2073,18 @@ func attempt_to_play(user_click:bool = false, origin_event = null):
 	
 	match state_exec:
 		"hand":
-			if check_play_costs() == CFConst.CostsState.IMPOSSIBLE:
-				return false
-			#unique rule - Move to check costs ?
+			#unique rule: shown on both cards, else the click seems to do
+			#nothing (the cost check also refuses it, see
+			#check_play_cost_refresh)
 			var already_in_play = cfc.NMAP.board.unique_card_in_play(self)
 			if already_in_play:
-				return false	
+				if user_click:
+					_log_click_refused("unique rule: " + already_in_play.canonical_name + " is already in play")
+					self.hint("Unique!", Color8(200,50,50))
+					already_in_play.hint("Unique!", Color8(200,50,50))
+				return false
+			if check_play_costs() == CFConst.CostsState.IMPOSSIBLE:
+				return false
 
 
 	cfc.card_drag_ongoing = null
@@ -4080,6 +4086,18 @@ func check_play_cost_refresh(hero_id, params:Dictionary = {}, _debug = false) ->
 				"status" :_check_play_costs_cache[hero_id]
 			}
 	
+	#unique rule: a card in hand that shares its title with a unique card in
+	#play can't be played. It used to be checked only on click, after the
+	#cost check: the card looked playable and the click did nothing
+	if get_state_exec() == "hand":
+		var already_in_play = cfc.NMAP.board.unique_card_in_play(self)
+		if already_in_play:
+			cant_pay_cost_report("unique", "Unique: " + already_in_play.get_property("shortname", "") + " is already in play")
+			return {
+					"reason": "unique_rule",
+					"status" :_check_play_costs_cache[hero_id]
+				}
+
 	var trigger_details = {
 		"for_hero_id": hero_id,
 		"_debug": _debug

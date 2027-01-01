@@ -10,6 +10,8 @@ var phaseLabel:Label
 var heroesStatus = []
 var heroPhaseScene = preload("res://src/wc/board/HeroPhase.tscn")
 onready var container = $MarginContainer/VBoxContainer
+#space between the hero badges and the phase name under them (pixels)
+const PHASE_LABEL_GAP = 20
 var positioned = false
 var target_cancel_button = null
 var please_start_next_step = false
@@ -198,7 +200,11 @@ func reset(reset_phase:= true):
 		container.add_child(heroButton)
 		heroesStatus.append(heroButton)
 			
-	#Create label
+	#Create label, a bit below the hero badges
+	var gap = Control.new()
+	gap.rect_min_size.y = PHASE_LABEL_GAP
+	gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	container.add_child(gap)
 	phaseLabel = Label.new()
 	phaseLabel.theme_type_variation = "BadgeLabel"
 	container.add_child(phaseLabel)

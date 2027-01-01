@@ -24,12 +24,12 @@ theme = ExtResource( 2 )
 alignment = 2
 
 [node name="Label" type="Label" parent="MarginContainer/VBoxContainer"]
-margin_right = 46.0
-margin_bottom = 30.0
+margin_right = 37.0
+margin_bottom = 26.0
 text = "aaa"
 
 [node name="Label2" type="Label" parent="MarginContainer/VBoxContainer"]
-margin_top = 33.0
-margin_right = 46.0
-margin_bottom = 63.0
+margin_top = 29.0
+margin_right = 37.0
+margin_bottom = 55.0
 text = "test"

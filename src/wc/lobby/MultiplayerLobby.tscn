@@ -3,7 +3,7 @@
 [ext_resource path="res://src/wc/lobby/MultiplayerLobby.gd" type="Script" id=1]
 [ext_resource path="res://themes/comic/comic.tres" type="Theme" id=2]
 [ext_resource path="res://themes/darktheme/fonts/Bangers/Bangers-Regular.ttf" type="DynamicFontData" id=3]
-[ext_resource path="res://src/wc/menus/saves/SaveDetailsPanel.tscn" type="PackedScene" id=5]
+[ext_resource path="res://src/wc/menus/saves/ContinuePreview.tscn" type="PackedScene" id=5]
 [ext_resource path="res://themes/darktheme/fonts/Ubuntu-L.ttf" type="DynamicFontData" id=6]
 
 [sub_resource type="DynamicFont" id=2]
@@ -204,5 +204,6 @@ margin_left = 1000.0
 margin_top = 190.0
 margin_right = 1808.0
 margin_bottom = 890.0
+background = true
 
 [node name="MenuTween" type="Tween" parent="."]

@@ -6,8 +6,8 @@
 # - a scenario or campaign menu: NEW SCENARIO / NEW CAMPAIGN, CONTINUE (with
 #   a one-line summary of what it goes on with under it: "Spider-Man /
 #   Rocket Raccoon vs Rhino"), LOAD and BACK, and the details of what
-#   CONTINUE goes on with (SaveDetails) while it is hovered or focused
-#   (open_kind). MainMenu skips this page when it would only offer NEW.
+#   CONTINUE goes on with (ContinuePreview: greyed, in color while CONTINUE
+#   is hovered) (open_kind). MainMenu skips this page when it would only offer NEW.
 #On the single player menu, the button hovered or focused is described on the
 #right (the texts are exported: SinglePlayerMenu.tscn's inspector).
 #BACK, Esc / B: from a scenario or campaign menu back to the single player
@@ -71,12 +71,9 @@ func _ready():
 	var adventure = get_node("%AdventureMode")
 	adventure.connect("mouse_entered", adventure, "grab_focus")
 	adventure.connect("toggled", self, "_on_adventure_toggled")
-	#the details of what CONTINUE goes on with, while it is hovered or focused
-	var continue_button = get_node("%ContinueButton")
-	continue_button.connect("focus_entered", self, "_show_details", [true])
-	continue_button.connect("mouse_entered", self, "_show_details", [true])
-	continue_button.connect("focus_exited", self, "_show_details", [false])
-	continue_button.connect("mouse_exited", self, "_show_details", [false])
+	#the details of what CONTINUE goes on with, tied to it (in color while
+	#it is hovered)
+	get_node("%Details").link(get_node("%ContinueButton"))
 
 #the single player menu
 func open_root() -> void:
@@ -147,11 +144,10 @@ func open_kind(new_kind: String, meta: Dictionary, thumbnail_path: String, summa
 	get_node("%Summary").text = summary
 	_details = [meta, thumbnail_path] if !meta.empty() else []
 	visible = true
+	_show_details(has_continue)
 	if has_continue:
 		get_node("%ContinueButton").grab_focus()
-		_show_details(true)
 	else:
-		_show_details(false)
 		get_node("%NewButton").grab_focus()
 
 #the single player menu's button described (BACK: nothing). The text keeps its
@@ -189,7 +185,9 @@ func close() -> void:
 	visible = false
 	emit_signal("closed")
 
-#the details keep their place when hidden: the popup does not change size
+#the details of what CONTINUE goes on with, shown all along (ContinuePreview
+#greys them while CONTINUE isn't hovered). They keep their place when
+#hidden: the popup does not change size
 func _show_details(value: bool) -> void:
 	if value and _details:
 		get_node("%Details").show_save(_details[0], _details[1])

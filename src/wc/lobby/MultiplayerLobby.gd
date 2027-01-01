@@ -67,18 +67,14 @@ func _ready() -> void:
 		if option_button.has_signal('pressed'):
 			option_button.connect('pressed', self, 'on_button_pressed', [option_button.name])
 			option_button.connect('mouse_entered', option_button, 'grab_focus')			
-	#hovering or focusing CONTINUE shows the game's details
-	var continue_button = get_node("%Continue")
-	continue_button.connect("focus_entered", self, "_show_continue_details", [true])
-	continue_button.connect("mouse_entered", self, "_show_continue_details", [true])
-	continue_button.connect("focus_exited", self, "_show_continue_details", [false])
-	continue_button.connect("mouse_exited", self, "_show_continue_details", [false])
-	#CONTINUE CAMPAIGN: the campaign's details (its screen's picture)
+	#the details of what CONTINUE goes on with (ContinuePreview, greyed while
+	#its button isn't hovered). CONTINUE CAMPAIGN hovered or focused: the
+	#campaign's (its screen's picture)
 	var campaign_button = get_node("%ContinueCampaign")
-	campaign_button.connect("focus_entered", self, "_show_continue_details", [true, true])
-	campaign_button.connect("mouse_entered", self, "_show_continue_details", [true, true])
-	campaign_button.connect("focus_exited", self, "_show_continue_details", [false, true])
-	campaign_button.connect("mouse_exited", self, "_show_continue_details", [false, true])
+	campaign_button.connect("focus_entered", self, "_update_continue_preview", [true])
+	campaign_button.connect("mouse_entered", self, "_update_continue_preview", [true])
+	campaign_button.connect("focus_exited", self, "_update_continue_preview", [false])
+	campaign_button.connect("mouse_exited", self, "_update_continue_preview", [false])
 	# warning-ignore:return_value_discarded
 	get_viewport().connect("size_changed", self, '_on_Menu_resized')
 	if cfc.game_settings.get("hide_folder_label", false):
@@ -288,8 +284,6 @@ func _update_continue_button():
 	get_node("%Continue").visible = has_game
 	get_node("%ContinueSummary").visible = has_game
 	get_node("%ContinueSummary").text = SaveDetailsScript.summary_text(_continue_meta) if has_game else ""
-	if !has_game:
-		_show_continue_details(false)
 	#the campaign of this number of players
 	_continue_campaign = null
 	if _continue_players >= 2:
@@ -297,8 +291,7 @@ func _update_continue_button():
 	get_node("%ContinueCampaign").visible = _continue_campaign != null
 	get_node("%ContinueCampaignSummary").visible = _continue_campaign != null
 	get_node("%ContinueCampaignSummary").text = _continue_campaign.get_title() if _continue_campaign else ""
-	if !_continue_campaign:
-		_show_continue_details(false, true)
+	_update_continue_preview()
 
 #
 # CONTINUE CAMPAIGN (host): the campaign of the lobby's number of players,
@@ -345,28 +338,29 @@ remotesync func continue_client_campaign():
 	_save_player_name()
 	gameData.init_network_players(players)
 
-#campaign: the campaign of CONTINUE CAMPAIGN (a campaign game in progress
-#isn't continued in multiplayer: the campaign itself)
-func _show_continue_details(value: bool, campaign := false):
+#the details of the game CONTINUE goes on with, else of the campaign of
+#CONTINUE CAMPAIGN, tied to its button. campaign: CONTINUE CAMPAIGN is hovered
+#or focused, its campaign's details (a campaign game in progress isn't
+#continued in multiplayer: the campaign itself)
+func _update_continue_preview(campaign := false):
 	var panel = get_node("%ContinueDetails")
-	if campaign:
-		if !value or !_continue_campaign:
-			panel.visible = false
-			return
+	var show_campaign = _continue_campaign != null and (campaign or _continue_meta.empty())
+	if show_campaign:
 		panel.show_save(_continue_campaign.get_save_meta(), CampaignStateScript.thumbnail_path_for(_continue_players))
-		panel.visible = true
-		return
-	if !value or _continue_meta.empty():
+		panel.link(get_node("%ContinueCampaign"))
+	elif !_continue_meta.empty():
+		panel.show_save(_continue_meta, gameData.saves.current_thumbnail_path(_continue_players))
+		panel.link(get_node("%Continue"))
+	else:
+		panel.link(null)
 		panel.visible = false
 		return
-	panel.show_save(_continue_meta, gameData.saves.current_thumbnail_path(_continue_players))
 	panel.visible = true
 
 func _continue_server_game():
 	var save = gameData.saves.get_current_game(players.size())
 	if !save:
 		return
-	_show_continue_details(false)
 	launch_button.disabled = true
 	get_node("%Continue").disabled = true
 	networkManager.set_room_joinable(false)

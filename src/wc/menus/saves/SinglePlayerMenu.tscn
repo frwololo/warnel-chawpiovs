@@ -3,7 +3,7 @@
 [ext_resource path="res://src/wc/menus/saves/SinglePlayerMenu.gd" type="Script" id=1]
 [ext_resource path="res://themes/darktheme/fonts/Ubuntu-L.ttf" type="DynamicFontData" id=2]
 [ext_resource path="res://themes/darktheme/fonts/Bangers/Bangers-Regular.ttf" type="DynamicFontData" id=3]
-[ext_resource path="res://src/wc/menus/saves/SaveDetails.tscn" type="PackedScene" id=4]
+[ext_resource path="res://src/wc/menus/saves/ContinuePreview.tscn" type="PackedScene" id=4]
 [ext_resource path="res://src/wc/HalftonePanel.gd" type="Script" id=5]
 
 [sub_resource type="DynamicFont" id=2]

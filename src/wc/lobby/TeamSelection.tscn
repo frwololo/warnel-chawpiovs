@@ -1,24 +1,15 @@
-[gd_scene load_steps=15 format=2]
+[gd_scene load_steps=12 format=2]
 
 [ext_resource path="res://src/wc/lobby/TeamSelection.gd" type="Script" id=1]
 [ext_resource path="res://themes/comic/comic.tres" type="Theme" id=2]
 [ext_resource path="res://assets/icons/back.png" type="Texture" id=3]
 [ext_resource path="res://fonts/Bangers-Regular.ttf" type="DynamicFontData" id=4]
-[ext_resource path="res://themes/darktheme/fonts/Reggae_One/ReggaeOne-Regular.ttf" type="DynamicFontData" id=5]
 [ext_resource path="res://assets/icons/back_hover.png" type="Texture" id=6]
 [ext_resource path="res://assets/icons/back_disabled.png" type="Texture" id=7]
 [ext_resource path="res://assets/icons/stats.png" type="Texture" id=8]
 [ext_resource path="res://assets/icons/stats_hover.png" type="Texture" id=9]
 [ext_resource path="res://src/wc/lobby/HeroSelection.tscn" type="PackedScene" id=30]
 [ext_resource path="res://src/wc/menus/MenuBackground.gd" type="Script" id=31]
-
-[sub_resource type="DynamicFont" id=4]
-size = 15
-font_data = ExtResource( 5 )
-
-[sub_resource type="DynamicFont" id=3]
-size = 21
-font_data = ExtResource( 5 )
 
 [sub_resource type="DynamicFont" id=1]
 size = 40
@@ -61,9 +52,9 @@ margin_right = 1170.0
 margin_bottom = 23.0
 rect_min_size = Vector2( 1170, 0 )
 custom_colors/font_color = Color( 0.811765, 0.65098, 0.172549, 1 )
-custom_fonts/font = SubResource( 4 )
 text = "MSG_ADVENTURE_MODE_WARNING"
 autowrap = true
+theme_type_variation = "SmallLabel"
 
 [node name="LinkButton" type="LinkButton" parent="MainMenu/Outercontainer/AdventureContainer"]
 unique_name_in_owner = true
@@ -71,8 +62,8 @@ margin_left = 1174.0
 margin_right = 1344.0
 margin_bottom = 23.0
 custom_colors/font_color = Color( 0.811765, 0.65098, 0.172549, 1 )
-custom_fonts/font = SubResource( 4 )
 text = "BTN_SETTINGS_LINK"
+theme_type_variation = "SmallLinkButton"
 
 [node name="MainContainer" type="MarginContainer" parent="MainMenu/Outercontainer"]
 unique_name_in_owner = true
@@ -376,9 +367,9 @@ margin_left = 170.0
 margin_right = 540.0
 margin_bottom = 36.0
 rect_min_size = Vector2( 370, 0 )
-custom_fonts/font = SubResource( 3 )
 text = "Modular encounter"
 clip_text = true
+theme_type_variation = "MediumButton"
 
 [node name="ScenarioOptions" type="VBoxContainer" parent="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel/ScenarioOptionsVContainer/ScenarioOptionsContainer/VBoxContainer/VBoxContainer"]
 unique_name_in_owner = true
@@ -412,7 +403,6 @@ margin_left = 117.0
 margin_right = 487.0
 margin_bottom = 36.0
 rect_min_size = Vector2( 370, 0 )
-custom_fonts/font = SubResource( 3 )
 clip_text = true
 
 [node name="VSHeroesContainer" type="HBoxContainer" parent="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel/ScenarioOptionsVContainer/ScenarioOptionsContainer/VBoxContainer"]

@@ -200,6 +200,7 @@ func reset(reset_phase:= true):
 			
 	#Create label
 	phaseLabel = Label.new()
+	phaseLabel.theme_type_variation = "BadgeLabel"
 	container.add_child(phaseLabel)
 	update_text()	
 	

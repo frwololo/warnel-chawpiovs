@@ -108,6 +108,7 @@ text = "LBL_IM_DONE"
 align = 1
 valign = 1
 autowrap = true
+theme_type_variation = "BadgeLabel"
 
 [node name="FirstPlayer" type="TextureRect" parent="HBoxContainer/Control"]
 unique_name_in_owner = true

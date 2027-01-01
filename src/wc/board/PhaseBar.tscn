@@ -27,9 +27,9 @@ rect_min_size = Vector2( 666, 62 )
 [node name="LabelRound" type="Label" parent="."]
 unique_name_in_owner = true
 margin_left = 36.0
-margin_top = 62.0
+margin_top = 61.0
 margin_right = 109.0
-margin_bottom = 81.0
+margin_bottom = 80.0
 theme_type_variation = "AccentLabel"
 custom_fonts/font = SubResource( 1 )
 text = "Round 1"
@@ -37,18 +37,18 @@ text = "Round 1"
 [node name="LabelDesc" type="Label" parent="."]
 unique_name_in_owner = true
 margin_left = 102.0
-margin_top = 63.0
+margin_top = 62.0
 margin_right = 708.0
-margin_bottom = 77.0
+margin_bottom = 76.0
 theme_type_variation = "SmallLabel"
 text = "Currently: Game Setup & Mulligan"
 align = 1
 
 [node name="UpDownButton" type="TextureButton" parent="."]
 margin_left = 692.0
-margin_top = 62.0
+margin_top = 61.0
 margin_right = 710.0
-margin_bottom = 80.0
+margin_bottom = 79.0
 rect_pivot_offset = Vector2( 9, 9 )
 texture_normal = ExtResource( 4 )
 expand = true

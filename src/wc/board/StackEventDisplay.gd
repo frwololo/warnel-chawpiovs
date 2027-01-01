@@ -89,6 +89,13 @@ const CARD_TILT = -2.0
 #parallelogram (comic_panel.gdshader) and its shadow's offset
 const CAPTION_PADDING = Vector2(8, 3)
 const CAPTION_SHADOW_OFFSET = Vector2(4, 4)
+#"Interrupt!" matters (a player can react): crimson box, off-white Bangers.
+#The other captions are flavor: off-white box, ink text (the scene's)
+const INTERRUPT_CAPTION_COLOR = Color(0.75, 0.06, 0.13)
+const INTERRUPT_CAPTION_TEXT_COLOR = Color(0.93, 0.92, 0.88)
+const INTERRUPT_CAPTION_FONT_SIZE = 24
+const INTERRUPT_CAPTION_FONT_DATA = preload("res://themes/darktheme/fonts/Bangers/Bangers-Regular.ttf")
+var _interrupt_caption_font: DynamicFont = null
 #entrance: the display grows from this share of its size, overshooting a
 #little (TRANS_BACK), and turns back from POP_ROTATION degrees
 const POP_SCALE = 0.6
@@ -357,18 +364,51 @@ func _update_caption():
 			_caption_rng.randomize()
 			_tip_caption = choices[_caption_rng.randi() % choices.size()] if choices else ""
 		text = _tip_caption
-	elif gameData.is_interrupt_mode():
+	var interrupt = false
+	if !(show_ok or ok_button_initialized) and gameData.is_interrupt_mode():
 		text = tr("BTN_INTERRUPT")
+		interrupt = true
 	if caption.text == text and caption.visible:
 		return
 	caption.text = text
 	caption.visible = true
+	_style_caption(interrupt)
 	_layout_caption()
 
+#"Interrupt!" stands out (see INTERRUPT_CAPTION_*), the others keep the
+#scene's style. The first call saves the scene's colors
+var _caption_colors_saved := false
+var _caption_box_color: Color
+var _caption_text_color: Color
+func _style_caption(interrupt: bool):
+	if !_caption_colors_saved:
+		_caption_colors_saved = true
+		#with the scene's font, before any change
+		_caption_bottom = caption.rect_position.y + caption.get_combined_minimum_size().y
+		_caption_box_color = caption_box.color
+		_caption_text_color = caption.get_color("font_color")
+	if interrupt:
+		if !_interrupt_caption_font:
+			_interrupt_caption_font = DynamicFont.new()
+			_interrupt_caption_font.font_data = INTERRUPT_CAPTION_FONT_DATA
+			_interrupt_caption_font.size = INTERRUPT_CAPTION_FONT_SIZE
+			_interrupt_caption_font.use_filter = true
+		caption_box.color = INTERRUPT_CAPTION_COLOR
+		caption.add_color_override("font_color", INTERRUPT_CAPTION_TEXT_COLOR)
+		caption.add_font_override("font", _interrupt_caption_font)
+	else:
+		caption_box.color = _caption_box_color
+		caption.add_color_override("font_color", _caption_text_color)
+		caption.add_font_override("font", null)
+
 #the parallelogram and its shadow, around the caption's (translated) text
+#(its bottom stays where the scene's caption's is, see _style_caption: a
+#bigger one, "Interrupt!", grows upward, not over the card's title)
+var _caption_bottom := 0.0
 func _layout_caption():
 	var text_size = caption.get_combined_minimum_size()
 	caption.rect_size = text_size
+	caption.rect_position.y = _caption_bottom - text_size.y
 	var slant = caption_box.material.get_shader_param("slant")
 	var box_size = text_size + CAPTION_PADDING * 2 + Vector2(slant, 0)
 	caption_box.rect_position = -CAPTION_PADDING - Vector2(slant / 2, 0)

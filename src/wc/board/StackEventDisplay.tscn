@@ -1,10 +1,182 @@
-[gd_scene load_steps=5 format=2]
+[gd_scene load_steps=24 format=2]
 
 [ext_resource path="res://src/wc/board/StackEventDisplay.gd" type="Script" id=1]
 [ext_resource path="res://assets/card_backs/generic_back.png" type="Texture" id=2]
 [ext_resource path="res://src/wc/board/TooltipAboveOverlays.gd" type="Script" id=3]
+[ext_resource path="res://src/wc/shaders/comic_art.gdshader" type="Shader" id=4]
+[ext_resource path="res://themes/darktheme/fonts/Bangers/Bangers-Regular.ttf" type="DynamicFontData" id=5]
+[ext_resource path="res://src/wc/shaders/comic_panel.gdshader" type="Shader" id=6]
+[ext_resource path="res://src/wc/shaders/halftone_panel.gdshader" type="Shader" id=7]
 
 [sub_resource type="Theme" id=1]
+
+[sub_resource type="StyleBoxFlat" id=2]
+content_margin_left = 5.0
+content_margin_right = 10.0
+content_margin_top = 10.0
+content_margin_bottom = 10.0
+bg_color = Color( 0.32, 0.33, 0.36, 0.97 )
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color( 0.02, 0.02, 0.03, 1 )
+
+[sub_resource type="ShaderMaterial" id=3]
+shader = ExtResource( 4 )
+shader_param/slant = 0.0
+shader_param/border = 0.025
+shader_param/ink_color = Color( 0.02, 0.02, 0.03, 1 )
+
+[sub_resource type="DynamicFont" id=5]
+size = 26
+use_filter = true
+font_data = ExtResource( 5 )
+
+[sub_resource type="StyleBoxFlat" id=6]
+bg_color = Color( 0.93, 0.92, 0.88, 1 )
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color( 0.02, 0.02, 0.03, 1 )
+expand_margin_left = 7.0
+expand_margin_right = 7.0
+expand_margin_top = 5.0
+expand_margin_bottom = 5.0
+shadow_color = Color( 0, 0, 0, 0.8 )
+shadow_offset = Vector2( 3, 3 )
+
+[sub_resource type="StyleBoxFlat" id=7]
+content_margin_left = 10.0
+content_margin_right = 10.0
+content_margin_top = 3.0
+content_margin_bottom = 5.0
+bg_color = Color( 0.2, 0.21, 0.23, 1 )
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 5
+border_color = Color( 0.02, 0.02, 0.03, 1 )
+shadow_color = Color( 0, 0, 0, 0.85 )
+shadow_offset = Vector2( 4, 4 )
+
+[sub_resource type="StyleBoxFlat" id=8]
+content_margin_left = 10.0
+content_margin_right = 10.0
+content_margin_top = 3.0
+content_margin_bottom = 5.0
+bg_color = Color( 0.26, 0.28, 0.32, 1 )
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 5
+border_color = Color( 0.02, 0.02, 0.03, 1 )
+shadow_color = Color( 0, 0, 0, 0.85 )
+shadow_offset = Vector2( 4, 4 )
+
+[sub_resource type="StyleBoxFlat" id=9]
+content_margin_left = 10.0
+content_margin_right = 10.0
+content_margin_top = 3.0
+content_margin_bottom = 5.0
+bg_color = Color( 0.26, 0.28, 0.32, 1 )
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 5
+border_color = Color( 0.02, 0.02, 0.03, 1 )
+expand_margin_left = -4.0
+expand_margin_right = 4.0
+expand_margin_top = -4.0
+expand_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxFlat" id=10]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color( 0.93, 0.92, 0.88, 0.8 )
+expand_margin_left = 3.0
+expand_margin_right = 3.0
+expand_margin_top = 3.0
+expand_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxFlat" id=11]
+content_margin_left = 10.0
+content_margin_right = 10.0
+content_margin_top = 3.0
+content_margin_bottom = 5.0
+bg_color = Color( 0.2, 0.21, 0.23, 0.6 )
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color( 0.02, 0.02, 0.03, 0.6 )
+
+[sub_resource type="DynamicFont" id=12]
+size = 20
+extra_spacing_char = 1
+use_filter = true
+font_data = ExtResource( 5 )
+
+[sub_resource type="StyleBoxFlat" id=13]
+bg_color = Color( 0.2, 0.21, 0.23, 1 )
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color( 0.02, 0.02, 0.03, 1 )
+
+[sub_resource type="StyleBoxFlat" id=14]
+bg_color = Color( 0.3, 0.31, 0.34, 1 )
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color( 0.02, 0.02, 0.03, 1 )
+
+[sub_resource type="ShaderMaterial" id=15]
+resource_local_to_scene = true
+shader = ExtResource( 6 )
+shader_param/panel_size = Vector2( 120, 30 )
+shader_param/slant = 10.0
+shader_param/ink_width = 2.0
+shader_param/ink_color = Color( 0.02, 0.02, 0.03, 1 )
+shader_param/accent_color = Color( 0.75, 0.06, 0.13, 1 )
+shader_param/accent_width = 0.0
+shader_param/halftone_cell = 14.0
+shader_param/halftone_strength = 0.0
+shader_param/halftone_direction = Vector2( 1, 0.6 )
+shader_param/shadow_mode = false
+shader_param/shadow_color = Color( 0, 0, 0, 0.8 )
+
+[sub_resource type="ShaderMaterial" id=16]
+resource_local_to_scene = true
+shader = ExtResource( 6 )
+shader_param/panel_size = Vector2( 120, 30 )
+shader_param/slant = 10.0
+shader_param/ink_width = 2.0
+shader_param/ink_color = Color( 0.02, 0.02, 0.03, 1 )
+shader_param/accent_color = Color( 0.75, 0.06, 0.13, 1 )
+shader_param/accent_width = 0.0
+shader_param/halftone_cell = 14.0
+shader_param/halftone_strength = 0.0
+shader_param/halftone_direction = Vector2( 1, 0.6 )
+shader_param/shadow_mode = true
+shader_param/shadow_color = Color( 0, 0, 0, 0.8 )
+
+[sub_resource type="ShaderMaterial" id=17]
+resource_local_to_scene = true
+shader = ExtResource( 7 )
+shader_param/panel_size = Vector2( 300, 400 )
+shader_param/dot_color = Color( 0.02, 0.02, 0.03, 1 )
+shader_param/cell = 9.0
+shader_param/strength = 0.35
+shader_param/from = Vector2( 0.3, 0.2 )
+shader_param/to = Vector2( 1, 1 )
+shader_param/max_radius = 0.42
 
 [node name="StackEventDisplay" type="Node2D"]
 script = ExtResource( 1 )
@@ -13,82 +185,152 @@ script = ExtResource( 1 )
 unique_name_in_owner = true
 margin_right = 40.0
 margin_bottom = 40.0
-color = Color( 0, 0, 0, 0.215686 )
+mouse_filter = 2
+color = Color( 0, 0, 0, 0.75 )
 
 [node name="Control" type="PanelContainer" parent="."]
 unique_name_in_owner = true
+material = SubResource( 17 )
 margin_right = 40.0
 margin_bottom = 40.0
 theme = SubResource( 1 )
+custom_styles/panel = SubResource( 2 )
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Control"]
-margin_left = 7.0
-margin_top = 7.0
-margin_right = 242.0
-margin_bottom = 250.0
+margin_left = 10.0
+margin_top = 10.0
+margin_right = 245.0
+margin_bottom = 253.0
+custom_constants/separation = -14
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Control/VBoxContainer"]
 margin_right = 235.0
 margin_bottom = 200.0
-custom_constants/separation = 15
+custom_constants/separation = 5
 
 [node name="Button" type="Button" parent="Control/VBoxContainer/HBoxContainer"]
 unique_name_in_owner = true
-margin_right = 20.0
+margin_right = 36.0
 margin_bottom = 200.0
+rect_min_size = Vector2( 36, 0 )
+custom_colors/font_color = Color( 0.93, 0.92, 0.88, 1 )
+custom_colors/font_color_hover = Color( 1, 1, 1, 1 )
+custom_fonts/font = SubResource( 5 )
+custom_styles/hover = SubResource( 14 )
+custom_styles/pressed = SubResource( 13 )
+custom_styles/focus = SubResource( 13 )
+custom_styles/normal = SubResource( 13 )
 text = ">"
 
 [node name="Card" type="TextureRect" parent="Control/VBoxContainer/HBoxContainer"]
 unique_name_in_owner = true
-margin_left = 35.0
-margin_right = 235.0
+material = SubResource( 3 )
+margin_left = 32.0
+margin_right = 232.0
 margin_bottom = 200.0
 rect_min_size = Vector2( 200, 200 )
 texture = ExtResource( 2 )
 expand = true
 stretch_mode = 6
 
+[node name="Caption" type="Label" parent="Control/VBoxContainer/HBoxContainer/Card"]
+unique_name_in_owner = true
+visible = false
+margin_left = -4.0
+margin_top = -12.0
+margin_right = 90.0
+margin_bottom = 7.0
+mouse_filter = 2
+custom_colors/font_color = Color( 0.02, 0.02, 0.03, 1 )
+text = "BTN_THINK_FAST"
+
+[node name="CaptionShadow" type="ColorRect" parent="Control/VBoxContainer/HBoxContainer/Card/Caption"]
+unique_name_in_owner = true
+show_behind_parent = true
+material = SubResource( 16 )
+margin_left = -8.0
+margin_top = 1.0
+margin_right = 112.0
+margin_bottom = 31.0
+mouse_filter = 2
+
+[node name="CaptionBox" type="ColorRect" parent="Control/VBoxContainer/HBoxContainer/Card/Caption"]
+unique_name_in_owner = true
+show_behind_parent = true
+material = SubResource( 15 )
+margin_left = -12.0
+margin_top = -3.0
+margin_right = 108.0
+margin_bottom = 27.0
+mouse_filter = 2
+color = Color( 0.93, 0.92, 0.88, 1 )
+
 [node name="VBoxContainer" type="VBoxContainer" parent="Control/VBoxContainer"]
-margin_top = 204.0
+margin_top = 186.0
 margin_right = 235.0
 margin_bottom = 243.0
+custom_constants/separation = 8
 
 [node name="MarginContainer" type="MarginContainer" parent="Control/VBoxContainer/VBoxContainer"]
 unique_name_in_owner = true
 margin_right = 235.0
-margin_bottom = 15.0
+margin_bottom = 25.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
+custom_constants/margin_right = 8
+custom_constants/margin_top = 5
+custom_constants/margin_left = 8
+custom_constants/margin_bottom = 5
 
 [node name="Panel" type="Panel" parent="Control/VBoxContainer/VBoxContainer/MarginContainer"]
-margin_right = 235.0
-margin_bottom = 15.0
+margin_left = 8.0
+margin_top = 5.0
+margin_right = 227.0
+margin_bottom = 20.0
 rect_min_size = Vector2( 40, 10 )
+mouse_filter = 2
 size_flags_horizontal = 3
+custom_styles/panel = SubResource( 6 )
 
 [node name="DisplayText" type="RichTextLabel" parent="Control/VBoxContainer/VBoxContainer/MarginContainer"]
 unique_name_in_owner = true
-margin_right = 235.0
-margin_bottom = 15.0
+margin_left = 8.0
+margin_top = 5.0
+margin_right = 227.0
+margin_bottom = 20.0
 rect_min_size = Vector2( 40, 10 )
 size_flags_horizontal = 3
+custom_colors/default_color = Color( 0.02, 0.02, 0.03, 1 )
 bbcode_enabled = true
 fit_content_height = true
 
 [node name="OKCheckBox" type="CheckBox" parent="Control/VBoxContainer/VBoxContainer"]
 unique_name_in_owner = true
 visible = false
-margin_top = 223.0
+margin_top = 33.0
 margin_right = 200.0
-margin_bottom = 247.0
+margin_bottom = 57.0
+custom_colors/font_color = Color( 0.86, 0.86, 0.83, 1 )
+custom_colors/font_color_hover = Color( 0.93, 0.92, 0.88, 1 )
 text = "BTN_DONT_SHOW_TIP_AGAIN"
 script = ExtResource( 3 )
 
 [node name="OKButton" type="Button" parent="Control/VBoxContainer/VBoxContainer"]
 unique_name_in_owner = true
-margin_top = 19.0
+visible = false
+margin_top = 33.0
 margin_right = 235.0
-margin_bottom = 39.0
+margin_bottom = 57.0
+custom_colors/font_color_disabled = Color( 0.72, 0.72, 0.7, 1 )
+custom_colors/font_color = Color( 0.93, 0.92, 0.88, 1 )
+custom_colors/font_color_hover = Color( 0.93, 0.92, 0.88, 1 )
+custom_colors/font_color_pressed = Color( 0.93, 0.92, 0.88, 1 )
+custom_fonts/font = SubResource( 12 )
+custom_styles/hover = SubResource( 8 )
+custom_styles/pressed = SubResource( 9 )
+custom_styles/focus = SubResource( 10 )
+custom_styles/disabled = SubResource( 11 )
+custom_styles/normal = SubResource( 7 )
 disabled = true
 text = "BTN_THINK_FAST"
 flat = true

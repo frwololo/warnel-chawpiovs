@@ -56,6 +56,9 @@ onready var shadow:ColorRect = get_node("%Shadow")
 onready var tween:Tween = get_node("Tween")
 onready var ok_checkbox:CheckBox = get_node("%OKCheckBox")
 onready var ok_button = get_node("%OKButton")
+onready var caption:Label = get_node("%Caption")
+onready var caption_box:ColorRect = get_node("%CaptionBox")
+onready var caption_shadow:ColorRect = get_node("%CaptionShadow")
 var show_ok = false
 var ok_button_initialized = false
 
@@ -69,6 +72,19 @@ const MAX_COVERED_SHARE = 0.2
 const COVERING_ALPHA = 0.4
 #how fast the display fades out/in (alpha per second)
 const FADE_SPEED = 4.0
+
+#comic look (StackEventDisplay.tscn holds the colors and borders)
+#the card image is tilted, like a panel pasted on the page (degrees)
+const CARD_TILT = -2.0
+#the caption's box around its text: padding (pixels), slant of the
+#parallelogram (comic_panel.gdshader) and its shadow's offset
+const CAPTION_PADDING = Vector2(8, 3)
+const CAPTION_SHADOW_OFFSET = Vector2(4, 4)
+#entrance: the display grows from this share of its size, overshooting a
+#little (TRANS_BACK), and turns back from POP_ROTATION degrees
+const POP_SCALE = 0.6
+const POP_ROTATION = -4.0
+const POP_DURATION = 0.3
 
 
 func _init():
@@ -125,10 +141,15 @@ func _process(delta):
 		if shadow:
 			shadow.rect_min_size = control.rect_min_size
 			shadow.rect_size = control.rect_size
+			shadow.rect_scale = control.rect_scale
+			shadow.rect_rotation = control.rect_rotation
 			shadow.rect_position = control.rect_position + (Vector2(10, 10) * SCALE)
 
 		rect_size = control.rect_size
 		rect_position = control.rect_position
+		#the printed dots of the panel (halftone_panel.gdshader) span it
+		if control.material is ShaderMaterial and control.material.get_shader_param("panel_size") != control.rect_size:
+			control.material.set_shader_param("panel_size", control.rect_size)
 	init_display()
 	show_arrows()
 
@@ -136,7 +157,7 @@ func _process(delta):
 
 	for arrow in arrows:
 		arrow.owner_object = control
-		arrow.set_global_position(control.get_global_position())
+		arrow.set_global_position(_arrow_origin(arrow))
 		arrow._draw_targeting_arrow()
 	
 	match status:
@@ -169,16 +190,19 @@ func init_display(forced = false):
 		return
 	
 	control.rect_position = owner_card.global_position
-
-	move_to_target_position()	
-	display_text.bbcode_text = text_loaded
-	initialized = load_card_texture()
-
-	init_arrows()
 	$Control.rect_scale = Vector2(SCALE,SCALE) *  cfc.hardcoded_positions_modifier
 	$Shadow.rect_scale = Vector2(SCALE,SCALE) *  cfc.hardcoded_positions_modifier
 
-func move_to_target_position():
+	move_to_target_position(true)
+	display_text.bbcode_text = text_loaded
+	initialized = load_card_texture()
+	_update_caption()
+
+	init_arrows()
+
+#pop_in: the entrance (grows from POP_SCALE with an overshoot, turns back
+#from POP_ROTATION)
+func move_to_target_position(pop_in := false):
 	if tween.is_active():
 		# warning-ignore:return_value_discarded
 		tween.remove_all()
@@ -186,6 +210,16 @@ func move_to_target_position():
 	tween.interpolate_property(control, "rect_position",
 			control.rect_position, target_position, 0.2,
 			Tween.TRANS_LINEAR, Tween.EASE_IN_OUT)
+	if pop_in:
+		var full_scale = control.rect_scale
+		# warning-ignore:return_value_discarded
+		tween.interpolate_property(control, "rect_scale",
+				full_scale * POP_SCALE, full_scale, POP_DURATION,
+				Tween.TRANS_BACK, Tween.EASE_OUT)
+		# warning-ignore:return_value_discarded
+		tween.interpolate_property(control, "rect_rotation",
+				POP_ROTATION, 0.0, POP_DURATION,
+				Tween.TRANS_BACK, Tween.EASE_OUT)
 	# warning-ignore:return_value_discarded		
 	tween.interpolate_property(self, "modulate",
 			Color(1,1,1,0), Color(1,1,1,1), 0.2,
@@ -208,6 +242,17 @@ func show_arrows():
 	self.visible = true
 	
 	arrows_initialized = true	
+
+#an arrow starts from the middle of the display's side facing its target
+#(from its center, it crossed the card image). The arrow draws from its
+#position plus half the display's size
+func _arrow_origin(arrow) -> Vector2:
+	var pos = control.get_global_position()
+	var size = control.rect_size * control.rect_scale
+	var target = arrow.get_stored_destination_position()
+	if target.x < pos.x + size.x / 2:
+		return pos - Vector2(size.x / 2, 0)
+	return pos + Vector2(size.x / 2, 0)
 
 func is_finished() -> bool:
 	return (status == ANIMATION_STATUS.STOPPED)
@@ -284,6 +329,37 @@ func _set_card_texture(tex):
 		width = HORIZONTAL_CARD_IMAGE_WIDTH
 	card_texture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	card_texture.rect_min_size = Vector2(width, round(width * tex_size.y / tex_size.x))
+	card_texture.rect_pivot_offset = card_texture.rect_min_size / 2
+	card_texture.rect_rotation = CARD_TILT
+
+#the caption on the card's corner: what the display is about ("Think
+#fast!!", "Interrupt"), "Meanwhile..." for a tip (OK button)
+func _update_caption():
+	if !caption:
+		return
+	var key = "BTN_THINK_FAST"
+	if show_ok or ok_button_initialized:
+		key = "CAPTION_MEANWHILE"
+	elif gameData.is_interrupt_mode():
+		key = "BTN_INTERRUPT"
+	if caption.text == key and caption.visible:
+		return
+	caption.text = key
+	caption.visible = true
+	_layout_caption()
+
+#the parallelogram and its shadow, around the caption's (translated) text
+func _layout_caption():
+	var text_size = caption.get_combined_minimum_size()
+	caption.rect_size = text_size
+	var slant = caption_box.material.get_shader_param("slant")
+	var box_size = text_size + CAPTION_PADDING * 2 + Vector2(slant, 0)
+	caption_box.rect_position = -CAPTION_PADDING - Vector2(slant / 2, 0)
+	caption_box.rect_size = box_size
+	caption_box.material.set_shader_param("panel_size", box_size)
+	caption_shadow.rect_position = caption_box.rect_position + CAPTION_SHADOW_OFFSET
+	caption_shadow.rect_size = box_size
+	caption_shadow.material.set_shader_param("panel_size", box_size)
 
 func load_card_texture() -> bool:
 	if !owner_card:
@@ -619,8 +695,7 @@ func _display_ok_button():
 		return
 		
 	if !show_ok:
-		if gameData.is_interrupt_mode():
-			ok_button.text = "BTN_INTERRUPT"
+		_update_caption()
 		return
 	
 		
@@ -645,6 +720,7 @@ func _display_ok_button():
 	
 	ok_button.grab_focus()
 	ok_button_initialized = true
+	_update_caption()
 	
 func _on_OKButton_pressed():
 	if ok_checkbox.pressed:

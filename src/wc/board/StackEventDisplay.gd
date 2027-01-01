@@ -59,6 +59,15 @@ onready var ok_button = get_node("%OKButton")
 onready var caption:Label = get_node("%Caption")
 onready var caption_box:ColorRect = get_node("%CaptionBox")
 onready var caption_shadow:ColorRect = get_node("%CaptionShadow")
+onready var text_box:Control = get_node("%MarginContainer")
+#the OK button's focus outline (StackEventDisplay.tscn): for the keyboard
+#and the gamepad only, the mouse has the hover style
+onready var _ok_focus_style:StyleBox = ok_button.get_stylebox("focus")
+var _ok_focus_hidden = null
+#a tip's caption, picked once among the CAPTION_MEANWHILE texts ("|" between
+#them). Its own generator: not the game's (deterministic) one
+var _tip_caption := ""
+var _caption_rng := RandomNumberGenerator.new()
 var show_ok = false
 var ok_button_initialized = false
 
@@ -154,6 +163,8 @@ func _process(delta):
 	show_arrows()
 
 	_display_ok_button()
+	_update_ok_focus_style()
+	_update_bottom_visibility()
 
 	for arrow in arrows:
 		arrow.owner_object = control
@@ -195,6 +206,8 @@ func init_display(forced = false):
 
 	move_to_target_position(true)
 	display_text.bbcode_text = text_loaded
+	#no text: no empty box under the card
+	text_box.visible = text_loaded.strip_edges() != ""
 	initialized = load_card_texture()
 	_update_caption()
 
@@ -337,14 +350,18 @@ func _set_card_texture(tex):
 func _update_caption():
 	if !caption:
 		return
-	var key = "BTN_THINK_FAST"
+	var text = tr("BTN_THINK_FAST")
 	if show_ok or ok_button_initialized:
-		key = "CAPTION_MEANWHILE"
+		if !_tip_caption:
+			var choices = tr("CAPTION_MEANWHILE").split("|", false)
+			_caption_rng.randomize()
+			_tip_caption = choices[_caption_rng.randi() % choices.size()] if choices else ""
+		text = _tip_caption
 	elif gameData.is_interrupt_mode():
-		key = "BTN_INTERRUPT"
-	if caption.text == key and caption.visible:
+		text = tr("BTN_INTERRUPT")
+	if caption.text == text and caption.visible:
 		return
-	caption.text = key
+	caption.text = text
 	caption.visible = true
 	_layout_caption()
 
@@ -722,6 +739,30 @@ func _display_ok_button():
 	ok_button_initialized = true
 	_update_caption()
 	
+#the group under the card (text, checkbox, OK) is hidden when it shows
+#nothing: its overlap with the card (negative separation) shrank the panel
+#below the card
+func _update_bottom_visibility():
+	var bottom = text_box.get_parent()
+	var shown = false
+	for child in bottom.get_children():
+		if child.visible:
+			shown = true
+			break
+	if bottom.visible != shown:
+		bottom.visible = shown
+
+#no focus outline on the OK button with the mouse (the input can change
+#while the display is shown)
+func _update_ok_focus_style():
+	if !ok_button.visible:
+		return
+	var hidden = gamepadHandler.is_mouse_input()
+	if hidden == _ok_focus_hidden:
+		return
+	_ok_focus_hidden = hidden
+	ok_button.add_stylebox_override("focus", StyleBoxEmpty.new() if hidden else _ok_focus_style)
+
 func _on_OKButton_pressed():
 	if ok_checkbox.pressed:
 		gameData.theAnnouncer.add_event_to_ignore_list(owner_card, stack_event)

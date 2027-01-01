@@ -95,8 +95,8 @@ const CAPTION_SHADOW_OFFSET = Vector2(4, 4)
 #theme's "box_color" of these types
 const CAPTION_TYPE = "Caption"
 const ALERT_CAPTION_TYPE = "AlertCaption"
-#entrance: the display grows from this share of its size, overshooting a
-#little (TRANS_BACK), and turns back from POP_ROTATION degrees
+#entrance: the display grows from this share of its size, fast then slowing
+#down (no overshoot), and turns back from POP_ROTATION degrees
 const POP_SCALE = 0.6
 const POP_ROTATION = -4.0
 const POP_DURATION = 0.3
@@ -132,10 +132,12 @@ func _ready():
 #isn't the same between godot 3.6 (default theme) and godot 3.5 (darktheme)
 #possibly this ? https://github.com/godotengine/godot/pull/61588
 #this leads to size issues on 3.5 at runtime
+#The checks use where the display ends up (target_position, full scale), not
+#where its entrance animation has it: they don't wait for the animation's
+#end, where their fixes would show as a jump
 func handle_size_bug():
-	if tween.is_active():
-		return
-	var bottom_right = control.rect_size * control.rect_scale + control.rect_position
+	var full_scale = Vector2(SCALE, SCALE) * cfc.hardcoded_positions_modifier
+	var bottom_right = control.rect_size * full_scale + target_position
 	var view_size = get_viewport().size / cfc.screen_scale
 	if bottom_right.y >  view_size.y:
 		display_text.rect_min_size = Vector2(display_text.rect_min_size.x + 10,0)
@@ -145,8 +147,19 @@ func handle_size_bug():
 	control.rect_size = control.rect_min_size
 	if bottom_right.x >  view_size.x:
 		if get_node("%Button").text !="<":
-			control.rect_position.x -= 100	
-			set_target_position(control.rect_position)	
+			set_target_position(target_position - Vector2(100, 0))
+			if tween.is_active():
+				#the slide goes on, to the new place
+				# warning-ignore:return_value_discarded
+				tween.stop(control, "rect_position")
+				# warning-ignore:return_value_discarded
+				tween.interpolate_property(control, "rect_position",
+						control.rect_position, target_position, 0.1,
+						Tween.TRANS_LINEAR, Tween.EASE_IN_OUT)
+				# warning-ignore:return_value_discarded
+				tween.start()
+			else:
+				control.rect_position = target_position
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
@@ -216,8 +229,8 @@ func init_display(forced = false):
 
 	init_arrows()
 
-#pop_in: the entrance (grows from POP_SCALE with an overshoot, turns back
-#from POP_ROTATION)
+#pop_in: the entrance (grows from POP_SCALE, slowing down, turns back from
+#POP_ROTATION)
 func move_to_target_position(pop_in := false):
 	if tween.is_active():
 		# warning-ignore:return_value_discarded
@@ -231,11 +244,11 @@ func move_to_target_position(pop_in := false):
 		# warning-ignore:return_value_discarded
 		tween.interpolate_property(control, "rect_scale",
 				full_scale * POP_SCALE, full_scale, POP_DURATION,
-				Tween.TRANS_BACK, Tween.EASE_OUT)
+				Tween.TRANS_QUART, Tween.EASE_OUT)
 		# warning-ignore:return_value_discarded
 		tween.interpolate_property(control, "rect_rotation",
 				POP_ROTATION, 0.0, POP_DURATION,
-				Tween.TRANS_BACK, Tween.EASE_OUT)
+				Tween.TRANS_QUART, Tween.EASE_OUT)
 	# warning-ignore:return_value_discarded		
 	tween.interpolate_property(self, "modulate",
 			Color(1,1,1,0), Color(1,1,1,1), 0.2,

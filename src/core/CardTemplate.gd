@@ -297,7 +297,7 @@ const MOVE_STAGGER_SHRINK_BACKLOG := 1.0
 const MOVE_STAGGER_MAX := 2.0
 #while the user is prompted (selection window, modal menu), the queue's
 #clock and the queued movements run that much faster
-const MOVE_HURRY_SPEED := 6.0
+const MOVE_HURRY_SPEED := 1.0
 #the queue (static: shared by all cards). clock: seconds, runs faster while
 #the user is prompted. ticks: OS ticks when the clock was last advanced.
 #next: when the next card moved may start

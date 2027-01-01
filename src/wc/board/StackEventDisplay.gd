@@ -158,7 +158,9 @@ func handle_size_bug():
 						Tween.TRANS_LINEAR, Tween.EASE_IN_OUT)
 				# warning-ignore:return_value_discarded
 				tween.start()
-			else:
+			elif initialized:
+				#at rest: moved at once (before its entrance, the entrance
+				#goes to the new place)
 				control.rect_position = target_position
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

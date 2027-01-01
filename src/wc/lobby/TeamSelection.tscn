@@ -48,9 +48,9 @@ margin_bottom = 16.0
 
 [node name="AdventureModeWarning" type="Label" parent="MainMenu/Outercontainer/AdventureContainer"]
 unique_name_in_owner = true
-margin_right = 1170.0
+margin_right = 970.0
 margin_bottom = 16.0
-rect_min_size = Vector2( 1170, 0 )
+rect_min_size = Vector2( 970, 0 )
 theme_type_variation = "SmallLabel"
 custom_colors/font_color = Color( 0.811765, 0.65098, 0.172549, 1 )
 text = "MSG_ADVENTURE_MODE_WARNING"
@@ -58,8 +58,8 @@ autowrap = true
 
 [node name="LinkButton" type="LinkButton" parent="MainMenu/Outercontainer/AdventureContainer"]
 unique_name_in_owner = true
-margin_left = 1174.0
-margin_right = 1310.0
+margin_left = 974.0
+margin_right = 1110.0
 margin_bottom = 16.0
 theme_type_variation = "SmallLinkButton"
 custom_colors/font_color = Color( 0.811765, 0.65098, 0.172549, 1 )

@@ -642,6 +642,13 @@ func draw_cards (script: ScriptTask) -> int:
 	var subjects = [script.owner]	
 	if script.subjects:
 		subjects = script.subjects
+	else:
+		#the player of the current pass of a for_each_player rule: an
+		#encounter card's "each player draws 1 card" (The Champion) has no
+		#hero controller
+		var override_hero_id = cfc.ov_utils.script_override_hero_id(script.trigger_details)
+		if override_hero_id:
+			subjects = [gameData.get_identity_card(override_hero_id)]
 
 	for subject in subjects:
 		var controller_id = subject.get_controller_hero_id()
@@ -649,6 +656,7 @@ func draw_cards (script: ScriptTask) -> int:
 		if controller_id <= 0:
 			cfc.LOG("{ScriptingEngine}{error}, attempt to draw cards for villain")
 			cfc.LOG_DICT(script.serialize_to_json())
+			continue
 
 		var hand:Hand = cfc.NMAP["hand" + str(controller_id)]
 		var deck = cfc.NMAP["deck" + str(controller_id)]
@@ -3452,6 +3460,10 @@ static func _add_player_boost_events(owner, power_script, power_name) -> bool:
 #to its DEF in enemy_attack_damage. Returns true when there is something to
 #resolve
 static func start_player_defense_boost(defender, attack_script) -> bool:
+	#an ally's defense is not a basic power (only its attack and thwart are):
+	#no Villainous boost card, no boost cards turned faceup (Black Cat)
+	if defender.get_property("type_code", "") == "ally":
+		return false
 	var power_script = ScriptTask.new(defender, {"name": "defense", "tags": ["basic_defense"]}, defender, {})
 	if !_add_player_boost_events(defender, power_script, "defense"):
 		return false

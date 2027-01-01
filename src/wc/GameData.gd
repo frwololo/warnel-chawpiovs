@@ -199,6 +199,7 @@ func sanity_cleanup():
 	if is_instance_valid(theStack):
 		theStack.reset()
 	pending_continue = {}
+	_stage_completion_pending = {}
 
 var _remote_load_requester = 0
 func start_game():
@@ -216,6 +217,7 @@ func start_game():
 	
 	_game_started = true
 	_game_over = ""
+	_stage_completion_pending = {}
 	_leaving_after_disconnect = false
 
 	remote_load_finalize()
@@ -961,6 +963,10 @@ func check_restricted_limit():
 
 		
 #a function that checks regularly (specifically, whenever threat changes) if the main scheme has too much threat	
+#main schemes whose stage_completed was emitted, until their threat goes
+#back under their threshold (check_main_scheme_defeat)
+var _stage_completion_pending := {}
+
 func check_main_scheme_defeat():
 	if !is_game_started():
 		return
@@ -978,7 +984,19 @@ func check_main_scheme_defeat():
 		if !scheme.get_property("threat", 0, true):
 			continue
 		if scheme.get_current_threat() >= scheme.get_property("threat", 0, true):
+			#one completion per crossing of the threshold: further token
+			#changes before it resolves (several threat changes in the same
+			#step) must not complete it again. Else a Forced Interrupt that
+			#prevents the completion resolved twice (Melee in the Mojo-seum
+			#1B: 2x 2 ratings counters on The Champion)
+			if _stage_completion_pending.has(scheme):
+				continue
+			_stage_completion_pending[scheme] = true
 			scripting_bus.emit_signal_on_stack("stage_completed", scheme, {})
+		else:
+			#back under its threshold (the completion was prevented and its
+			#threat removed): it can be completed again
+			_stage_completion_pending.erase(scheme)
 
 func main_scheme_stage_completed(scheme):
 	#the same stage can be completed twice before the first completion

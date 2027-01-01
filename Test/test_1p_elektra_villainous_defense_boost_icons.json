@@ -1,5 +1,5 @@
 {
-	"_comments": "Elektra defends Rhino's attack (ATK 2, Advance as his boost card: no icon). Villainous: she is given Under Fire (3 boost icons), turned faceup: DEF 1 + 3, no damage. Both boost cards are discarded",
+	"_comments": "Elektra defends Rhino's attack (ATK 2, Advance as his boost card: no icon). Villainous: she is given Under Fire (3 boost icons), turned faceup (no Boost ability: Killer Instinct cannot trigger): DEF 1 + 3, no damage. Both boost cards are discarded",
 	"init": {
 		"phase": "VILLAIN_ACTIVATES",
 		"heroes": [
@@ -40,11 +40,6 @@
 			"type": "select",
 			"value": "63001a",
 			"_comments": "Elektra defends"
-		},
-		{
-			"type": "pass",
-			"value": "1",
-			"_comments": "Killer Instinct: don't cancel"
 		},
 		{
 			"type": "other",

@@ -388,6 +388,26 @@
 		"interrupt": {
 			"event_name": "boost_card_revealed",
 			"filter_is_hosted_by": "self",
+			"filter_state_trigger": [
+				{
+					"filter_func": {
+						"func_name": "has_printed_script",
+						"func_params": {
+							"subject": "trigger",
+							"trigger_name": "boost"
+						}
+					}
+				},
+				{
+					"filter_func": {
+						"func_name": "has_printed_script",
+						"func_params": {
+							"subject": "trigger",
+							"trigger_name": "boost_basic_power"
+						}
+					}
+				}
+			],
 			"is_optional_board": true,
 			"board": [
 				{
@@ -401,7 +421,7 @@
 					"force_valid_boost_target": true
 				}
 			],
-			"_comments": "Killer Instinct: cancel the Boost ability of a boost card given to Elektra, it gains [boost] (add_boost)"
+			"_comments": "Killer Instinct: cancel the Boost ability of a boost card given to Elektra, it gains [boost] (add_boost). Only for a card that has a Boost ability (filter_state_trigger)"
 		},
 		"_comments": "Villainous (keyword): given a boost card when she uses a basic power (ScriptingEngine._add_player_boost_events). Ninja Training is an interrupt, scripted as a response"
 	},

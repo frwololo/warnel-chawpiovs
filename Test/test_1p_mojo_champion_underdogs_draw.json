@@ -1,0 +1,112 @@
+{
+	"_comments": "MaGog: Melee in the Mojo-seum (1B) goes from 5 to 7 threat in the villain phase: its Forced Interrupt places 2 ratings counters on The Champion (4 -> 6) and removes all threat. The Champion flips. Underdogs: each player draws 1 card (Mockingbird; used to crash, drawing for hero 0). MaGog attacks She-Hulk (ATK 2 + 1 boost icon vs DEF 2): 1 damage, 1 more ratings counter on The Champion. Hydra Mercenary is dealt",
+	"init": {
+		"phase": "VILLAIN_THREAT",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "She-Hulk"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				"MaGog - A"
+			],
+			"deck_villain": [
+				"Hydra Soldier",
+				"Hydra Mercenary",
+				"Armored Guard"
+			],
+			"schemes": [
+				{
+					"card": "Melee in the Mojo-seum - 1B",
+					"tokens": {
+						"threat": 5
+					}
+				}
+			],
+			"villain_misc": [
+				{
+					"card": "The Champion #39003a",
+					"tokens": {
+						"ratings": 4
+					}
+				},
+				"The Challengers #39004a"
+			],
+			"identity1": [
+				"She-Hulk"
+			],
+			"deck1": [
+				"Energy",
+				"Mockingbird"
+			],
+			"hand1": []
+		}
+	},
+	"actions": [
+		{
+			"type": "select",
+			"value": "She-Hulk",
+			"_comments": "defend MaGog's attack"
+		},
+		{
+			"type": "other",
+			"value": "wait_for_player_turn"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "She-Hulk"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				"MaGog - A"
+			],
+			"deck_villain": [
+				"Hydra Soldier"
+			],
+			"discard_villain": [
+				"Armored Guard"
+			],
+			"schemes": [
+				{
+					"card": "Melee in the Mojo-seum - 1B",
+					"tokens": {}
+				}
+			],
+			"villain_misc": [
+				{
+					"card": "The Champion #39003b",
+					"tokens": {
+						"ratings": 7
+					}
+				},
+				"The Challengers #39004a"
+			],
+			"identity1": [
+				{
+					"card": "She-Hulk",
+					"tokens": {
+						"damage": 1
+					}
+				}
+			],
+			"enemies1": [
+				"Hydra Mercenary"
+			],
+			"deck1": [
+				"Energy"
+			],
+			"hand1": [
+				"Mockingbird"
+			]
+		}
+	}
+}

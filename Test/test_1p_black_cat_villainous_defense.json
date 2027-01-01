@@ -1,0 +1,86 @@
+{
+	"_comments": "Black Cat (ally, HP 3) defends Rhino's attack (ATK 2, Advance as his boost card: no icon). An ally's defense is not a basic power: Villainous doesn't give her a boost card, she takes 2 damage. The next encounter card (Hydra Mercenary) is still dealt during the encounter step",
+	"init": {
+		"phase": "VILLAIN_ACTIVATES",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "63001a"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				"01094"
+			],
+			"deck_villain": [
+				"01104",
+				"01101",
+				"01186"
+			],
+			"schemes": [
+				"01097b"
+			],
+			"identity1": [
+				"63001a"
+			],
+			"allies1": [
+				"63016"
+			],
+			"deck1": [
+				"01081",
+				"01082",
+				"01085",
+				"01086",
+				"01087",
+				"01088"
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "select",
+			"value": "63016",
+			"_comments": "Black Cat defends"
+		},
+		{
+			"type": "other",
+			"value": "wait_for_player_turn"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "63001a"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				"01094"
+			],
+			"identity1": [
+				"63001a"
+			],
+			"allies1": [
+				{
+					"card": "63016",
+					"tokens": {
+						"damage": 2
+					}
+				}
+			],
+			"deck_villain": [
+				"01104"
+			],
+			"discard_villain": [
+				"01186"
+			],
+			"enemies1": [
+				"01101"
+			]
+		}
+	}
+}

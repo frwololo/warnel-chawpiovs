@@ -1,5 +1,5 @@
 {
-	"_comments": "Elektra attacks Rhino (ATK 1). Villainous: she is given the top encounter card, Under Fire (3 boost icons), turned faceup: 1 + 3 damage. Under Fire is discarded",
+	"_comments": "Elektra attacks Rhino (ATK 1). Villainous: she is given the top encounter card, Under Fire (3 boost icons), turned faceup (no Boost ability: Killer Instinct cannot trigger): 1 + 3 damage. Under Fire is discarded",
 	"init": {
 		"phase": "PLAYER_TURN",
 		"heroes": [
@@ -45,9 +45,9 @@
 			"value": "01094"
 		},
 		{
-			"type": "pass",
-			"value": "1",
-			"_comments": "Killer Instinct: don't cancel"
+			"type": "other",
+			"value": "wait_a_bit",
+			"_comments": "no Killer Instinct prompt: Under Fire has no Boost ability"
 		}
 	],
 	"end": {

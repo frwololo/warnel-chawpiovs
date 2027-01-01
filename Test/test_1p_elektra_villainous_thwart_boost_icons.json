@@ -1,5 +1,5 @@
 {
-	"_comments": "Elektra thwarts (THW 0). Villainous: she is given Under Fire (3 boost icons), turned faceup: 3 threat removed from the main scheme",
+	"_comments": "Elektra thwarts (THW 0). Villainous: she is given Under Fire (3 boost icons), turned faceup (no Boost ability: Killer Instinct cannot trigger): 3 threat removed from the main scheme",
 	"init": {
 		"phase": "PLAYER_TURN",
 		"heroes": [
@@ -50,9 +50,9 @@
 			"value": "01097b"
 		},
 		{
-			"type": "pass",
-			"value": "1",
-			"_comments": "Killer Instinct: don't cancel"
+			"type": "other",
+			"value": "wait_a_bit",
+			"_comments": "no Killer Instinct prompt: Under Fire has no Boost ability"
 		}
 	],
 	"end": {

@@ -1,4 +1,3 @@
-tool
 # Prints halftone dots on a Panel's or PanelContainer's own StyleBox (the
 # theme's, or an override), not on its children. Attach this script to the
 # node; the look comes from the theme: the "halftone_*" items of the node's
@@ -9,7 +8,9 @@ tool
 # bottom right.
 # The script keeps the shader's panel_size up to date. A material set on the
 # node (halftone_panel.gdshader) is used as it is, for other directions or
-# sizes
+# sizes.
+# It only runs in the game (no "tool"): in the editor, the material it makes
+# would be saved in the scene, and then taken for a custom one
 extends Control
 
 const SHADER = preload("res://src/wc/shaders/halftone_panel.gdshader")

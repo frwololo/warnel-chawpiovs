@@ -47,10 +47,6 @@ onready var trash_button = get_node("%Trash")
 onready var stats_button = get_node("%Stats")
 
 func _ready():
-	# Create a Panel and apply a StyleBoxFlat with rounded corners
-	var style_box = WCUtils.theme_flatbox_1()
-	$PanelContainer.add_stylebox_override("panel", style_box)
-	
 	var screen_size = get_viewport().size/cfc.screen_scale
 	if screen_size.x <= 1800:
 		enable_deck_container = false

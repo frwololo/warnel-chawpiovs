@@ -200,10 +200,7 @@ func _ready():
 	_start_state_sync()
 	#select_tab("HeroSelectionTab")
 	
-	# More ui changes
-	var style_box = WCUtils.theme_flatbox_1()
-	get_node("%PanelContainerYourTeam").add_stylebox_override("panel", style_box)
-	get_node("%ScenarioOptionsContainer").add_stylebox_override("panel", style_box)
+	#the boxes' look: TeamPanel (theme), set in the scene
 
 	var tween_h = h_tab.get_node("Tween")
 	var tween_s = s_tab.get_node("Tween")	

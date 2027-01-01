@@ -1,28 +1,15 @@
-[gd_scene load_steps=15 format=2]
+[gd_scene load_steps=12 format=2]
 
 [ext_resource path="res://src/wc/lobby/TeamSelection.gd" type="Script" id=1]
 [ext_resource path="res://themes/comic/comic.tres" type="Theme" id=2]
 [ext_resource path="res://assets/icons/back.png" type="Texture" id=3]
 [ext_resource path="res://fonts/Bangers-Regular.ttf" type="DynamicFontData" id=4]
-[ext_resource path="res://src/wc/shaders/halftone_panel.gdshader" type="Shader" id=5]
 [ext_resource path="res://assets/icons/back_hover.png" type="Texture" id=6]
 [ext_resource path="res://assets/icons/back_disabled.png" type="Texture" id=7]
 [ext_resource path="res://assets/icons/stats.png" type="Texture" id=8]
 [ext_resource path="res://assets/icons/stats_hover.png" type="Texture" id=9]
 [ext_resource path="res://src/wc/lobby/HeroSelection.tscn" type="PackedScene" id=30]
 [ext_resource path="res://src/wc/menus/MenuBackground.gd" type="Script" id=31]
-[ext_resource path="res://src/wc/HalftonePanel.gd" type="Script" id=32]
-
-[sub_resource type="ShaderMaterial" id=2]
-shader = ExtResource( 5 )
-shader_param/panel_size = Vector2( 1227, 462 )
-shader_param/dot_color = Color( 0.22, 0.25, 0.33, 1 )
-shader_param/ink_color = Color( 0.02, 0.02, 0.03, 1 )
-shader_param/cell = 9.0
-shader_param/strength = 1.0
-shader_param/from = Vector2( 0.3, 0.2 )
-shader_param/to = Vector2( 1, 1 )
-shader_param/max_radius = 0.42
 
 [sub_resource type="DynamicFont" id=1]
 size = 40
@@ -82,19 +69,19 @@ text = "BTN_SETTINGS_LINK"
 unique_name_in_owner = true
 margin_top = 19.0
 margin_right = 1905.0
-margin_bottom = 510.0
+margin_bottom = 502.0
 
 [node name="HeroSelectionTab" type="MarginContainer" parent="MainMenu/Outercontainer/MainContainer"]
 unique_name_in_owner = true
 visible = false
 margin_right = 1905.0
-margin_bottom = 491.0
+margin_bottom = 483.0
 custom_constants/margin_right = 40
 
 [node name="LeftRight" type="HBoxContainer" parent="MainMenu/Outercontainer/MainContainer/HeroSelectionTab"]
 unique_name_in_owner = true
 margin_right = 1865.0
-margin_bottom = 491.0
+margin_bottom = 483.0
 custom_constants/separation = 50
 
 [node name="HeroesPanel" parent="MainMenu/Outercontainer/MainContainer/HeroSelectionTab/LeftRight" instance=ExtResource( 30 )]
@@ -168,7 +155,7 @@ flip_h = true
 [node name="ScenarioSelectionTab" type="MarginContainer" parent="MainMenu/Outercontainer/MainContainer"]
 unique_name_in_owner = true
 margin_right = 1905.0
-margin_bottom = 491.0
+margin_bottom = 483.0
 custom_constants/margin_right = 40
 custom_constants/margin_left = 7
 
@@ -176,25 +163,26 @@ custom_constants/margin_left = 7
 unique_name_in_owner = true
 margin_left = 7.0
 margin_right = 1865.0
-margin_bottom = 491.0
+margin_bottom = 483.0
 custom_constants/separation = 20
 
 [node name="YourTeamContainer" type="MarginContainer" parent="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel"]
 margin_top = 226.0
-margin_right = 159.0
-margin_bottom = 264.0
+margin_right = 151.0
+margin_bottom = 256.0
 size_flags_vertical = 4
 
 [node name="PanelContainerYourTeam" type="PanelContainer" parent="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel/YourTeamContainer"]
 unique_name_in_owner = true
-margin_right = 159.0
-margin_bottom = 38.0
+margin_right = 151.0
+margin_bottom = 30.0
+theme_type_variation = "TeamPanel"
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel/YourTeamContainer/PanelContainerYourTeam"]
-margin_left = 6.0
-margin_top = 6.0
-margin_right = 153.0
-margin_bottom = 32.0
+margin_left = 2.0
+margin_top = 2.0
+margin_right = 149.0
+margin_bottom = 28.0
 
 [node name="TheTeam" type="VBoxContainer" parent="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel/YourTeamContainer/PanelContainerYourTeam/VBoxContainer"]
 unique_name_in_owner = true
@@ -243,8 +231,8 @@ expand = true
 stretch_mode = 6
 
 [node name="Container" type="Container" parent="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel/YourTeamContainer"]
-margin_right = 159.0
-margin_bottom = 38.0
+margin_right = 151.0
+margin_bottom = 30.0
 
 [node name="ButtonBackToHeroes" type="TextureButton" parent="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel/YourTeamContainer/Container"]
 anchor_top = 0.524
@@ -263,9 +251,9 @@ stretch_mode = 5
 
 [node name="ScenarioOverContainer" type="VBoxContainer" parent="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel"]
 unique_name_in_owner = true
-margin_left = 179.0
-margin_right = 381.0
-margin_bottom = 491.0
+margin_left = 171.0
+margin_right = 373.0
+margin_bottom = 483.0
 custom_constants/separation = 20
 
 [node name="ScenarioHeader" type="Label" parent="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel/ScenarioOverContainer"]
@@ -293,48 +281,47 @@ unique_name_in_owner = true
 columns = 4
 
 [node name="ScenarioOptionsVContainer" type="VBoxContainer" parent="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel"]
-margin_left = 401.0
+margin_left = 393.0
 margin_right = 1628.0
-margin_bottom = 491.0
+margin_bottom = 483.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
 [node name="ScenarioLabel" type="Label" parent="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel/ScenarioOptionsVContainer"]
 unique_name_in_owner = true
-margin_right = 1227.0
+margin_right = 1235.0
 margin_bottom = 26.0
 text = "TITLE_CHOOSE_SCENARIO_OPTIONS"
 align = 1
 
 [node name="ScenarioOptionsContainer" type="PanelContainer" parent="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel/ScenarioOptionsVContainer"]
 unique_name_in_owner = true
-material = SubResource( 2 )
 margin_top = 29.0
-margin_right = 1227.0
-margin_bottom = 491.0
+margin_right = 1235.0
+margin_bottom = 483.0
 size_flags_horizontal = 3
-script = ExtResource( 32 )
+theme_type_variation = "TeamPanel"
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel/ScenarioOptionsVContainer/ScenarioOptionsContainer"]
 unique_name_in_owner = true
-margin_left = 6.0
-margin_top = 6.0
-margin_right = 1221.0
-margin_bottom = 456.0
+margin_left = 2.0
+margin_top = 2.0
+margin_right = 1233.0
+margin_bottom = 452.0
 custom_constants/separation = 20
 
 [node name="ScenarioTitle" type="Label" parent="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel/ScenarioOptionsVContainer/ScenarioOptionsContainer/VBoxContainer"]
 unique_name_in_owner = true
-margin_right = 1215.0
+margin_right = 1231.0
 margin_bottom = 26.0
 text = "LBL_SCENARIO"
 align = 1
 
 [node name="ScenarioPictureContainer" type="HBoxContainer" parent="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel/ScenarioOptionsVContainer/ScenarioOptionsContainer/VBoxContainer"]
 unique_name_in_owner = true
-margin_left = 507.0
+margin_left = 515.0
 margin_top = 46.0
-margin_right = 707.0
+margin_right = 715.0
 margin_bottom = 346.0
 size_flags_horizontal = 4
 size_flags_vertical = 3
@@ -365,11 +352,11 @@ stretch_mode = 4
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel/ScenarioOptionsVContainer/ScenarioOptionsContainer/VBoxContainer"]
 margin_top = 366.0
-margin_right = 1215.0
+margin_right = 1231.0
 margin_bottom = 430.0
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel/ScenarioOptionsVContainer/ScenarioOptionsContainer/VBoxContainer/VBoxContainer"]
-margin_right = 1215.0
+margin_right = 1231.0
 margin_bottom = 32.0
 
 [node name="ModularLabel" type="Label" parent="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel/ScenarioOptionsVContainer/ScenarioOptionsContainer/VBoxContainer/VBoxContainer/HBoxContainer"]
@@ -391,13 +378,13 @@ clip_text = true
 [node name="ScenarioOptions" type="VBoxContainer" parent="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel/ScenarioOptionsVContainer/ScenarioOptionsContainer/VBoxContainer/VBoxContainer"]
 unique_name_in_owner = true
 margin_top = 35.0
-margin_right = 1215.0
+margin_right = 1231.0
 margin_bottom = 35.0
 
 [node name="ExpertMode" type="CheckBox" parent="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel/ScenarioOptionsVContainer/ScenarioOptionsContainer/VBoxContainer/VBoxContainer"]
 unique_name_in_owner = true
 margin_top = 38.0
-margin_right = 1215.0
+margin_right = 1231.0
 margin_bottom = 64.0
 text = "BTN_EXPERT_MODE"
 
@@ -424,30 +411,30 @@ clip_text = true
 
 [node name="VSHeroesContainer" type="HBoxContainer" parent="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel/ScenarioOptionsVContainer/ScenarioOptionsContainer/VBoxContainer"]
 margin_top = 450.0
-margin_right = 1215.0
+margin_right = 1231.0
 margin_bottom = 450.0
 
 [node name="ScenarioButtonPanel" type="VBoxContainer" parent="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel"]
 margin_left = 1648.0
 margin_right = 1858.0
-margin_bottom = 491.0
+margin_bottom = 483.0
 custom_constants/separation = 20
 alignment = 1
 
 [node name="LaunchButton" type="Button" parent="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab/TeamScenarioPanel/ScenarioButtonPanel"]
 unique_name_in_owner = true
-margin_top = 216.0
+margin_top = 212.0
 margin_right = 210.0
-margin_bottom = 275.0
+margin_bottom = 271.0
 size_flags_horizontal = 9
 text = "BTN_LAUNCH"
 
 [node name="Tween" type="Tween" parent="MainMenu/Outercontainer/MainContainer/ScenarioSelectionTab"]
 
 [node name="Margin2" type="MarginContainer" parent="MainMenu/Outercontainer"]
-margin_top = 513.0
+margin_top = 505.0
 margin_right = 1905.0
-margin_bottom = 582.0
+margin_bottom = 574.0
 size_flags_horizontal = 3
 size_flags_vertical = 0
 custom_constants/margin_right = 30

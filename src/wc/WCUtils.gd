@@ -1303,24 +1303,6 @@ static func retrieve_integer_property(property, dict, context):
 		
 	return value	
 
-const _themes_cache = {}
-static func theme_flatbox_1():
-	var id = "flatbox1"
-	if _themes_cache.has(id):
-		return _themes_cache[id]
-		
-	var style_box = StyleBoxFlat.new()
-	style_box.border_color = Color(0.9, 0.9, 0.9) # Set border color
-	style_box.bg_color = Color(0, 0, 0) # Set border color
-	style_box.corner_radius_top_left = 10
-	style_box.corner_radius_top_right = 10
-	style_box.corner_radius_bottom_left = 10
-	style_box.corner_radius_bottom_right = 10
-	style_box.set_border_width_all(2)
-	
-	_themes_cache[id] = style_box
-	return style_box
-
 const _all_team_up_cards = {}
 static func get_team_up_cards():
 	if ! _all_team_up_cards:

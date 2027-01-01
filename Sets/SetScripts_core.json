@@ -3073,7 +3073,7 @@
 					"subject": "boardseek",
 					"subject_count": "all",
 					"filter_state_seek": [
-						"group_allies_my_hero"
+						"group_allies_current_hero_target"
 					]
 				}
 			]

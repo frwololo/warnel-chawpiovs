@@ -1137,7 +1137,10 @@ static func static_pre_task_prime(script_definition, owner, script = null, prev_
 
 	var controller_hero_id = owner.get_controller_hero_id()
 	
-	var current_hero_target = gameData.get_villain_current_hero_target()
+	#the target of the ongoing activation (a defender of another player
+	#becomes it, set_current_attack_target), else the player the villain
+	#phase is activating against
+	var current_hero_target = gameData.get_current_activity_hero_target()
 
 	var event_source_hero_id = gameData.get_current_local_hero_id()
 	if script:

@@ -380,7 +380,8 @@
 				},
 				{
 					"name": "sequence",
-					"sequence_ability": "do_damage"
+					"sequence_ability": "do_damage",
+					"delay_until_no_activity": true
 				}
 			]
 		},

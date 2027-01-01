@@ -6799,11 +6799,7 @@
 				{
 					"name": "constraints",
 					"is_cost": true,
-					"tags": [
-						"hero_form",
-						"alter_ego_form"
-					],
-					"_comments": "never true: cannot be played by itself"
+					"unplayable": "You don't play this card directly: play the events tucked under Echo instead"
 				}
 			]
 		}

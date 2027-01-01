@@ -39,6 +39,7 @@ margin_bottom = 39.0
 [node name="TextureRect" type="TextureRect" parent="VBC/CardDisplay/Left/MsgContainer/HBoxContainer" index="0"]
 margin_right = 32.0
 margin_bottom = 32.0
+size_flags_vertical = 0
 texture = ExtResource( 5 )
 
 [node name="InfoLabel" type="Label" parent="VBC/CardDisplay/Left/MsgContainer/HBoxContainer" index="1"]
@@ -47,6 +48,8 @@ margin_left = 36.0
 margin_top = 9.0
 margin_right = 36.0
 margin_bottom = 23.0
+size_flags_horizontal = 3
+autowrap = true
 
 [node name="Right" type="VBoxContainer" parent="VBC/CardDisplay" index="1"]
 margin_left = 54.0

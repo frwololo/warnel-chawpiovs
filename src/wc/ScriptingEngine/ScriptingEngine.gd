@@ -543,7 +543,9 @@ func move_card_to_container(script: ScriptTask) -> int:
 	if previous_hero and typeof(previous_hero) == TYPE_OBJECT:
 		previous_hero_id = previous_hero.get_controller_hero_id()
 	
-	var enemy_target_hero_id = gameData.get_villain_current_hero_target()
+	#the target of the ongoing activation (a defender of another player
+	#becomes it), else the player the villain phase is activating against
+	var enemy_target_hero_id = gameData.get_current_activity_hero_target()
 	var _replacements = [
 		{"from":"" , "to": owner_hero_id },
 		{"from":"_my_hero" , "to": controller_hero_id },
@@ -3226,6 +3228,13 @@ func enemy_attack(script: ScriptTask) -> int:
 			var _error = 1
 			defender.exhaustme()
 			script.script_definition["tags"].append("basic_defense")
+		#a player other than the attacked player defends with a character
+		#they control: they become the new target of the attack (Melter's
+		#boost, "exhaust each ally you control", exhausted the allies of the
+		#attacked player)
+		var defender_hero_id = defender.get_controller_hero_id()
+		if defender_hero_id > 0 and defender_hero_id != gameData.get_current_activity_hero_target():
+			gameData.set_current_attack_target(defender_hero_id)
 		var signal_trigger_details = {
 			"tags": script.script_definition["tags"],
 			"attacker": attacker
@@ -5130,6 +5139,15 @@ static func script_constraints(subject, params, script = null) -> int:
 	
 	if "ignore_constraints" in _tags:
 		return CFConst.ReturnCode.CHANGED
+
+	#a card that is never played by itself, with the reason shown to the
+	#player (focused card): "unplayable": "You don't play this card..."
+	#(Photographic Reflexes). Contradicting tags (hero_form + alter_ego_form)
+	#used to do it, and showed the wrong form as the reason
+	var unplayable = params.get("unplayable", "")
+	if unplayable:
+		subject.cant_pay_cost_report("unplayable", str(unplayable))
+		return CFConst.ReturnCode.FAILED
 	
 	var tags = []
 	for i in range (_tags.size()):

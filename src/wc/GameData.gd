@@ -1877,6 +1877,23 @@ func get_current_activity_hero_target():
 func get_villain_current_hero_target():
 	return _villain_current_hero_target
 
+#"If a player other than the attacked player defends the attack with a
+#character they control, that player becomes the new target of that attack"
+#(ScriptingEngine.enemy_attack). Only the ongoing attack changes target
+#(get_current_activity_hero_target): the villain phase goes on with the
+#player it was activating against (_villain_current_hero_target)
+func set_current_attack_target(hero_id: int):
+	if !attackers or !hero_id:
+		return
+	var attacker_data = attackers.front()
+	match typeof(attacker_data):
+		TYPE_DICTIONARY:
+			attacker_data["target_id"] = hero_id
+		TYPE_OBJECT:
+			#an activation of the villain phase's list (a card): made a
+			#dictionary, as add_enemy_activation's
+			attackers[0] = {"subject": attacker_data, "type": "attack", "script": null, "target_id": hero_id}
+
 func villain_init_attackers():
 	attackers = []
 	if get_villain():

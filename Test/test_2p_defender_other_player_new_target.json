@@ -1,0 +1,123 @@
+{
+	"_comments": "Rhino attacks She-Hulk (hero 1). Black Panther's player (hero 2) defends with Jessica Jones: hero 2 becomes the target of the attack. Rhino's boost card is Melter (Boost: exhaust each ally you control): hero 2's allies are exhausted (Mockingbird, Jessica Jones already is), not hero 1's Hawkeye. Jessica Jones takes 2 damage. The test stops when Rhino attacks hero 2",
+	"init": {
+		"phase": "VILLAIN_ACTIVATES",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "01019a"
+				}
+			},
+			{
+				"herodeckdata": {
+					"hero": "01040a"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				"01094"
+			],
+			"schemes": [
+				"01097b"
+			],
+			"deck_villain": [
+				"01186",
+				"Hydra Mercenary",
+				"Hydra Mercenary",
+				"01186",
+				"Melter #01132"
+			],
+			"identity1": [
+				"01019a"
+			],
+			"allies1": [
+				"Hawkeye - Clint Barton"
+			],
+			"deck1": [
+				"01081",
+				"01082",
+				"01085",
+				"01086"
+			],
+			"identity2": [
+				"01040a"
+			],
+			"allies2": [
+				"01059",
+				"01083"
+			],
+			"deck2": [
+				"01081",
+				"01082",
+				"01085",
+				"01086"
+			]
+		}
+	},
+	"actions": [
+		{
+			"type": "select",
+			"value": "01059",
+			"_comments": "Jessica Jones (hero 2) defends the attack on hero 1",
+			"hero": 1
+		},
+		{
+			"type": "other",
+			"value": "wait_a_bit",
+			"_comments": "Rhino then attacks hero 2:"
+		},
+		{
+			"type": "select",
+			"value": "cancel",
+			"hero": 2
+		},
+		{
+			"type": "other",
+			"value": "wait_for_player_turn"
+		}
+	],
+	"end": {
+		"phase": "PLAYER_TURN",
+		"heroes": [
+			{
+				"herodeckdata": {
+					"hero": "01019a"
+				}
+			},
+			{
+				"herodeckdata": {
+					"hero": "01040a"
+				}
+			}
+		],
+		"board": {
+			"villain": [
+				"01094"
+			],
+			"identity1": [
+				"01019a"
+			],
+			"allies1": [
+				"Hawkeye - Clint Barton"
+			],
+			"allies2": [
+				{
+					"card": "01059",
+					"exhausted": true,
+					"tokens": {
+						"damage": 2
+					}
+				},
+				{
+					"card": "01083",
+					"exhausted": true
+				}
+			],
+			"discard_villain": [
+				"Melter #01132",
+				"01186"
+			]
+		}
+	}
+}

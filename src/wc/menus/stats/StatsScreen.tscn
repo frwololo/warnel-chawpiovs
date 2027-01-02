@@ -147,6 +147,7 @@ margin_top = 7.0
 margin_right = 904.0
 margin_bottom = 775.0
 scroll_horizontal_enabled = false
+follow_focus = true
 
 [node name="Rows" type="VBoxContainer" parent="Root/Margin/VBox/Body/ListPanel/Scroll"]
 unique_name_in_owner = true

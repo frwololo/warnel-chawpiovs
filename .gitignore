@@ -46,3 +46,4 @@ scripts/gen_scripts.py
 *.patch
 libwebrtc_native.windows.template_release.x86_64.dll
 libwebrtc_native.linux.template_release.x86_64.so
+themes/comic/fonts/GodotDefault/godot_default_font.tres

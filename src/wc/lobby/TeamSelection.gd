@@ -1124,7 +1124,8 @@ func _create_villain_alt_art_button() -> void:
 	column.add_child(stats_button)
 	villain_alt_art_button = TextureButton.new()
 	villain_alt_art_button.name = "VillainAltArt"
-	for property in ["texture_normal", "texture_hover"]:
+	#focused (keyboard/gamepad) shows the hovered icon, as the stats button
+	for property in ["texture_normal", "texture_hover", "texture_focused"]:
 		var suffix = "" if property == "texture_normal" else "_hover"
 		var icon = "res://assets/icons/alt_art%s.png" % suffix
 		if !ResourceLoader.exists(icon):

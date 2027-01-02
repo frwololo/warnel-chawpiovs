@@ -1258,9 +1258,10 @@ var _menu_focus_modes := {}
 var _save_screen = null
 
 func _on_single_player():
-	#the menu behind does not take the focus while the popup is open
+	#the menu behind does not take the focus while the popup is open: all of
+	#it (not only the main buttons: the link, language, fullscreen, tests...)
 	if !_menu_focus_modes:
-		_menu_focus_modes = cfc.disable_focus_mode(v_buttons)
+		_menu_focus_modes = cfc.disable_focus_mode($MenuCanvas)
 	#single player: adventure mode applies (gameData starts as multiplayer)
 	gameData.init_1player()
 	get_node("%SinglePlayerMenu").open_root()

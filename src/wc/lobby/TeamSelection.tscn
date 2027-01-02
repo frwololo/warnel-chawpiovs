@@ -347,6 +347,7 @@ rect_min_size = Vector2( 32, 32 )
 size_flags_vertical = 4
 texture_normal = ExtResource( 8 )
 texture_hover = ExtResource( 9 )
+texture_focused = ExtResource( 9 )
 expand = true
 stretch_mode = 4
 

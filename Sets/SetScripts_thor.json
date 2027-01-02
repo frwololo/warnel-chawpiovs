@@ -364,6 +364,7 @@
 					"name": "attack",
 					"amount": 8,
 					"subject": "target",
+					"needs_subject": true,
 					"filter_state_subject": ["group_enemies"],
 					"tags": [
 						"overkill"

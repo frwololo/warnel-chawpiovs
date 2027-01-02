@@ -20,6 +20,7 @@
 				{
 					"name": "thwart",
 					"subject": "target",
+					"needs_subject": true,
 					"filter_state_subject": ["group_schemes"],
 					"amount": {
 						"func_name": "count_boost_icons",

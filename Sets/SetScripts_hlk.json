@@ -644,6 +644,7 @@
 					"name": "heal",
 					"amount": 1,
 					"subject": "target",
+					"needs_subject": true,
 					"filter_state_subject": ["ally"]
 				},
 				{
@@ -848,6 +849,7 @@
 				{
 					"name": "enemy_attacks_you",
 					"subject": "target",
+					"needs_subject": true,
 					"filter_state_subject": ["group_enemies"]
 				}
 			]

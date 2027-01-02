@@ -3885,6 +3885,7 @@
 				{
 					"name": "attack",
 					"subject": "target",
+					"needs_subject": true,
 					"amount": {
 						"func_name": "get_subject_int_property",
 						"func_params": {

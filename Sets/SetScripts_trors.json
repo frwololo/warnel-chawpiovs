@@ -769,6 +769,7 @@
 					"name": "thwart",
 					"amount": 2,
 					"subject": "target",
+					"needs_subject": true,
 					"filter_state_subject": ["group_schemes"]
 				}
 			]

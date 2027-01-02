@@ -2733,6 +2733,7 @@
 				{
 					"name": "view_card",
 					"subject": "target",
+					"needs_subject": true,
 					"target_include_piles": true,
 					"filter_state_subject": ["!filter_faceup"]
 				},
@@ -3312,6 +3313,7 @@
 					"amount": "count_previous_subjects",
 					"multiplier_amount": 2,
 					"subject": "target",
+					"needs_subject": true,
 					"filter_state_subject": ["group_schemes"]
 				}
 			]

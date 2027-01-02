@@ -908,12 +908,12 @@ func _index_seek_subjects(stored_integer: int) -> Array:
 
 #Tries to find an arbitrary valid target for an ability (for cost check purposes)
 #return the first we find on the board if we find one, null otherwise
+#The same cards as the targeting itself (_initiate_card_targeting): a target
+#among the piles (target_include_piles: Global Logistics, the top card of a
+#deck) was never found by the cost check, and the card could not be played
+#once its target was chosen with the costs (needs_subject)
 func _dry_run_card_targeting(_script_definition, to_exclude = []):
-	var all_cards = cfc.NMAP.board.get_all_cards()
-
-	for pile_name in CFConst.PILES_INCLUDED_IN_BOARDSEEK:
-		if cfc.NMAP.has(pile_name):
-			all_cards += cfc.NMAP[pile_name].get_all_cards()	
+	var all_cards = _targeting_candidates(_script_definition)
 	
 	for c in all_cards:
 		if c in to_exclude:
@@ -923,16 +923,11 @@ func _dry_run_card_targeting(_script_definition, to_exclude = []):
 			return c
 	return null
 
-# Handles initiation of target seeking.
-# and yields until it's found.
-#
-# Returns a Card object.
-func _initiate_card_targeting(to_exclude = []) -> Card:
-	cfc.add_ongoing_process(self, owner.canonical_name)
-
+#the cards a targeting can point at, before the filters
+func _targeting_candidates(_script_definition) -> Array:
 	var all_cards = [] 
-	var include_board = script_definition.get("target_include_board", true)
-	var include_piles = script_definition.get("target_include_piles", false)	
+	var include_board = _script_definition.get("target_include_board", true)
+	var include_piles = _script_definition.get("target_include_piles", false)	
 	
 	if include_board:
 		all_cards+=	cfc.NMAP.board.get_all_cards()
@@ -941,6 +936,16 @@ func _initiate_card_targeting(to_exclude = []) -> Card:
 				all_cards += cfc.NMAP[pile_name].get_all_cards()		
 	if include_piles:
 		all_cards+=cfc.NMAP.board.get_top_card_of_each_pile()
+	return all_cards
+
+# Handles initiation of target seeking.
+# and yields until it's found.
+#
+# Returns a Card object.
+func _initiate_card_targeting(to_exclude = []) -> Card:
+	cfc.add_ongoing_process(self, owner.canonical_name)
+
+	var all_cards = _targeting_candidates(script_definition)
 	var valid_targets = []
 	#TODO also check cards in piles ?
 	for c in all_cards:

@@ -131,6 +131,7 @@
 				{
 					"name": "thwart",
 					"subject": "target",
+					"needs_subject": true,
 					"filter_state_subject": [
 						"group_schemes"
 					],
@@ -156,6 +157,7 @@
 				{
 					"name": "attack",
 					"subject": "target",
+					"needs_subject": true,
 					"filter_state_subject": [
 						"group_enemies"
 					],

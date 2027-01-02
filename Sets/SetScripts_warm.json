@@ -45,6 +45,7 @@
 						}
 					},
 					"subject": "target",
+					"needs_subject": true,
 					"filter_state_subject": ["group_enemies"]
 				}
 			]
@@ -328,6 +329,7 @@
 				{
 					"name": "attack",
 					"subject": "target",
+					"needs_subject": true,
 					"filter_state_subject": ["group_enemies"],
 					"amount": 8,
 					"tags": [
@@ -399,6 +401,7 @@
 						}
 					},
 					"subject": "target",
+					"needs_subject": true,
 					"filter_state_subject": ["group_enemies"]
 				}
 			]
@@ -769,6 +772,7 @@
 				{
 					"name": "attack",
 					"subject": "target",
+					"needs_subject": true,
 					"filter_state_subject": ["group_enemies"],
 					"amount": 4
 				}
@@ -805,6 +809,7 @@
 						}
 					},
 					"subject": "target",
+					"needs_subject": true,
 					"filter_state_subject": ["group_schemes"]
 				}
 			]
@@ -1015,6 +1020,7 @@
 				{
 					"name": "thwart",
 					"subject": "target",
+					"needs_subject": true,
 					"filter_state_subject": ["group_schemes"],
 					"amount": 3
 				}

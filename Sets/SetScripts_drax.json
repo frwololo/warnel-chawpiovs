@@ -441,6 +441,7 @@
 					"name": "attack",
 					"amount": 4,
 					"subject": "target",
+					"needs_subject": true,
 					"filter_state_subject": ["group_enemies"]
 				}
 			]

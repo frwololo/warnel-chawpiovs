@@ -668,6 +668,7 @@
 				{
 					"name": "ready_card",
 					"subject": "target",
+					"needs_subject": true,
 					"filter_state_subject": ["group_allies"]
 				}
 			]

@@ -32,36 +32,36 @@ script = ExtResource( 1 )
 
 [node name="PanelContainer" type="PanelContainer" parent="."]
 margin_top = -5.0
-margin_right = 174.0
-margin_bottom = 257.0
+margin_right = 164.0
+margin_bottom = 267.0
 theme_type_variation = "TeamPanel"
 
 [node name="Mode234" type="VBoxContainer" parent="PanelContainer"]
 unique_name_in_owner = true
-margin_left = 7.0
-margin_top = 7.0
-margin_right = 167.0
-margin_bottom = 255.0
+margin_left = 2.0
+margin_top = 2.0
+margin_right = 162.0
+margin_bottom = 270.0
 
 [node name="Row" type="HBoxContainer" parent="PanelContainer/Mode234"]
 margin_right = 160.0
-margin_bottom = 248.0
+margin_bottom = 268.0
 custom_constants/separation = 20
 
 [node name="HeroContainer" type="VBoxContainer" parent="PanelContainer/Mode234/Row"]
 margin_right = 140.0
-margin_bottom = 248.0
+margin_bottom = 268.0
 
 [node name="PlayerName" type="OptionButton" parent="PanelContainer/Mode234/Row/HeroContainer"]
 unique_name_in_owner = true
 margin_right = 140.0
-margin_bottom = 20.0
+margin_bottom = 31.0
 rect_min_size = Vector2( 100, 0 )
 
 [node name="Panel" type="MarginContainer" parent="PanelContainer/Mode234/Row/HeroContainer"]
-margin_top = 24.0
+margin_top = 34.0
 margin_right = 140.0
-margin_bottom = 224.0
+margin_bottom = 234.0
 
 [node name="HeroPicture" type="TextureRect" parent="PanelContainer/Mode234/Row/HeroContainer/Panel"]
 unique_name_in_owner = true
@@ -87,8 +87,8 @@ stretch_mode = 6
 [node name="AlterEgoPictureMode12" type="TextureRect" parent="PanelContainer/Mode234/Row/HeroContainer/Panel/Mode12Pictures"]
 unique_name_in_owner = true
 visible = false
-margin_left = 150.0
-margin_right = 290.0
+margin_left = 10.0
+margin_right = 10.0
 margin_bottom = 200.0
 expand = true
 stretch_mode = 6
@@ -104,6 +104,7 @@ rect_min_size = Vector2( 32, 32 )
 size_flags_vertical = 4
 texture_normal = ExtResource( 4 )
 texture_hover = ExtResource( 6 )
+texture_focused = ExtResource( 6 )
 expand = true
 stretch_mode = 4
 
@@ -124,15 +125,15 @@ mouse_filter = 2
 custom_styles/panel = SubResource( 2 )
 
 [node name="DeckSelectContainer" type="HBoxContainer" parent="PanelContainer/Mode234/Row/HeroContainer"]
-margin_top = 228.0
+margin_top = 237.0
 margin_right = 140.0
-margin_bottom = 248.0
+margin_bottom = 268.0
 size_flags_horizontal = 3
 
 [node name="DeckSelect" type="OptionButton" parent="PanelContainer/Mode234/Row/HeroContainer/DeckSelectContainer"]
 unique_name_in_owner = true
 margin_right = 140.0
-margin_bottom = 20.0
+margin_bottom = 31.0
 size_flags_horizontal = 3
 clip_text = true
 
@@ -145,6 +146,7 @@ margin_bottom = 32.0
 rect_min_size = Vector2( 32, 32 )
 texture_normal = ExtResource( 3 )
 texture_hover = ExtResource( 5 )
+texture_focused = ExtResource( 5 )
 expand = true
 stretch_mode = 4
 
@@ -157,6 +159,7 @@ margin_bottom = 32.0
 rect_min_size = Vector2( 32, 32 )
 texture_normal = ExtResource( 4 )
 texture_hover = ExtResource( 6 )
+texture_focused = ExtResource( 6 )
 expand = true
 stretch_mode = 4
 
@@ -166,7 +169,7 @@ anchor_right = 0.0
 anchor_bottom = 0.0
 margin_left = 160.0
 margin_right = 160.0
-margin_bottom = 248.0
+margin_bottom = 268.0
 
 [node name="CampaignNote" type="Label" parent="PanelContainer/Mode234"]
 unique_name_in_owner = true
@@ -179,10 +182,10 @@ autowrap = true
 
 [node name="Mode1" type="VBoxContainer" parent="PanelContainer"]
 unique_name_in_owner = true
-margin_left = 7.0
-margin_top = 7.0
-margin_right = 167.0
-margin_bottom = 255.0
+margin_left = 2.0
+margin_top = 2.0
+margin_right = 162.0
+margin_bottom = 270.0
 custom_constants/separation = 20
 
 [node name="HeroContainer" type="VBoxContainer" parent="PanelContainer/Mode1"]

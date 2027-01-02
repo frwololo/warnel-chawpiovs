@@ -67,9 +67,9 @@ texture = ExtResource( 2 )
 
 [node name="ScenarioName" type="Label" parent="."]
 unique_name_in_owner = true
-margin_top = 204.0
+margin_top = 203.0
 margin_right = 200.0
-margin_bottom = 218.0
+margin_bottom = 229.0
 clip_text = true
 
 [node name="Tween" type="Tween" parent="."]

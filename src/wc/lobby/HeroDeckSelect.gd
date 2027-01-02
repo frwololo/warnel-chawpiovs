@@ -645,7 +645,8 @@ func _on_Stats_pressed():
 func _create_alt_art_button() -> void:
 	alt_art_button = TextureButton.new()
 	alt_art_button.name = "AltArt"
-	for property in ["texture_normal", "texture_hover"]:
+	#focused (keyboard/gamepad) shows the hovered icon, as Trash and Stats
+	for property in ["texture_normal", "texture_hover", "texture_focused"]:
 		var icon = "res://assets/icons/alt_art%s.png" % ("" if property == "texture_normal" else "_hover")
 		if !ResourceLoader.exists(icon):
 			icon = "res://assets/icons/stats%s.png" % ("" if property == "texture_normal" else "_hover")

@@ -30,6 +30,9 @@ var current_hover_card = null
 var current_active_card = null
 var show_hero_cards = true
 var can_add_cards = true
+#false: the cards can't get the keyboard/gamepad focus (HeroDeckSelect: a
+#list to look at, many cards with no focus feedback)
+export var cards_focusable := true
 var loaded = 0
 var max_size:= Vector2(0, 0)
 var global_scale:= 1.0
@@ -475,6 +478,8 @@ func add_card_to_deck_container(card, card_data):
 	card.set_is_faceup(true,true)
 
 	card.monitoring = true
+	if !cards_focusable:
+		_disable_focus(card)
 	if !connections.has(card):
 		card._control.connect("mouse_entered", card, "gain_focus")
 		card._control.connect("mouse_exited", card, "lose_focus")
@@ -595,3 +600,9 @@ func can_add_card(_object):
 
 func card_clicked(_object):
 	pass
+
+static func _disable_focus(node: Node) -> void:
+	if node is Control:
+		node.focus_mode = Control.FOCUS_NONE
+	for child in node.get_children():
+		_disable_focus(child)

@@ -68,7 +68,6 @@ unique_name_in_owner = true
 margin_right = 140.0
 margin_bottom = 200.0
 rect_min_size = Vector2( 140, 200 )
-focus_mode = 2
 expand = true
 stretch_mode = 7
 
@@ -170,6 +169,7 @@ anchor_bottom = 0.0
 margin_left = 160.0
 margin_right = 160.0
 margin_bottom = 268.0
+cards_focusable = false
 
 [node name="CampaignNote" type="Label" parent="PanelContainer/Mode234"]
 unique_name_in_owner = true
